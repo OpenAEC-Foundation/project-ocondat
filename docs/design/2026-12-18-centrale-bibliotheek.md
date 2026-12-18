@@ -5,8 +5,8 @@ Status: voorstel, wacht op akkoord. Datum: 18 december 2026.
 ## Doel
 
 Ocondat (Open Construction Data) wordt de ene centrale bibliotheek voor alle
-OpenAEC-tools: 2D-onderdelen, symbolen, 3D-onderdelen, materialen, profielen en
-parametrische families. Alles staat in IFCX, 2D als IFCCAD. Nederland is het
+OpenAEC-tools: 2D-onderdelen, symbolen, 3D-onderdelen, materialen, profielen,
+parametrische families en kosten. Alles staat in IFCX, 2D als IFCCAD. Nederland is het
 eerste land. Mensen gebruiken de bibliotheek via `open-aec.com/library/`, tools
 via een API.
 
@@ -14,18 +14,20 @@ Waarom: nu heeft elke tool een eigen kopie van symbolen, profielen en materialen
 Die lopen uiteen en een verbetering komt maar op één plek terecht.
 
 **Wel:** één bron, versies, herkomst en rechten per onderdeel, bSDD en NL-SfB,
-parametrische informatie in meerdere vormen.
+parametrische informatie in meerdere vormen, en een kostenbibliotheek die naar
+de onderdelen en materialen verwijst.
 
 **Niet in de eerste versie:** alle landen, een server met zoekfunctie, online
-bewerken, en het volledig nabootsen van de parametrische motor van andere
+bewerken, een landelijk dekkende prijzenset, en het volledig nabootsen van de parametrische motor van andere
 programma's.
 
 **Mislukt als:** tools toch eigen kopieën houden, bestanden zonder geldige
-rechten openbaar staan, of niemand ziet waar een waarde vandaan komt.
+rechten openbaar staan, niemand ziet waar een waarde vandaan komt, of een
+voorbeeldprijs ongemerkt als echte prijs in een begroting belandt.
 
 ## Wat er nu staat
 
-98.080 van de bestanden (3,3 GB uitgepakt) staan in `DXF Library/`.
+Van de 99.935 bestanden staan er 98.080 in `DXF Library/` (3,3 GB uitgepakt).
 
 | Deel | Bestanden | Bevinding |
 |---|---:|---|
@@ -79,13 +81,17 @@ aparte beslissing.
 ```
 library/
   shared/                     internationaal, door landen hergebruikt
-    materials/  profiles/  symbols/
+    materials/  profiles/  symbols/  resources/
   nl/
     library.ifcx              naam "Nederland", versie, normen, gebruikte delen
     31-kozijnen/<familie>/
       family.ifcx             identiteit, classificatie, parameters, typen
       2d.ifcx                 IFCCAD (alleen los als het groot is)
       3d.ifcx
+    costs/
+      resources.ifcx          middelen: arbeid, materiaal, materieel
+      assemblies.ifcx         kostenposten met normen
+      prices-<uitgave>.ifcx   prijzen met datum en bron
 sources/                      leveranciers, bronbestanden, hash, rechten, status
 tools/                        omzetten, controleren, index en API maken
 dist/                         gegenereerd: index, API, formaten voor de tools
@@ -125,17 +131,170 @@ Regels:
 - Wat een omzetting uit een ander programma niet aankan, wordt gemeld en niet
   stilzwijgend weggelaten.
 
+### Rekenen aan een familie
+
+Er bestaat nog geen programma dat dit gedrag uitvoert. De eerste proef krijgt
+daarom een kleine rekenkern in `tools/`, die van een familie en een set waarden
+de 2D- en 3D-weergave maakt. Die kern is de referentie; tools mogen hem
+overnemen of zelf iets bouwen dat dezelfde testuitkomsten geeft.
+
+- Formules kennen getallen, `+ - * /`, haakjes, vergelijken, `if`, `min`, `max`,
+  `round`, `sqrt` en namen van parameters. Meer niet.
+- Volgorde: typewaarden, dan formules, dan constraints, dan nodes. Een kring
+  van afhankelijkheden is een fout.
+- Constraints worden in vaste volgorde uitgerekend. Een algemene oplosser voor
+  stelsels hoort niet bij de eerste versie.
+- Lengte staat in millimeter, hoeken in graden, massa in kilogram. Elke
+  parameter noemt zijn eenheid.
+
+## Identiteit
+
+| Wat | Vorm | Voorbeeld |
+|---|---|---|
+| Familie | vast pad, zonder versie | `/library/shared/profiles/hea` |
+| Type | pad onder de familie | `/library/shared/profiles/hea/types/hea-200` |
+| Document | URN met versie | `urn:openaec:library:shared:profiles:hea:1.0.0` |
+
+Een import wijst naar het document en ligt daarmee vast op een versie. Het pad
+verandert nooit en wordt nooit hergebruikt, ook niet als een naam wijzigt. Een
+project gebruikt één versie van een familie tegelijk, omdat twee versies
+dezelfde paden zouden vullen. Vervallen typen blijven staan met status
+`withdrawn` en zo mogelijk een verwijzing naar hun opvolger.
+
+## Kostenbibliotheek
+
+### Wat er al is
+
+| Bron in Open Calc Studio | Inhoud | Bruikbaar |
+|---|---|---|
+| `src/data/price-libraries/NL.json` | 98 middelen; 94 met een richtprijs, geen enkele met datum of aangetoonde bron | namen, codes en eenheden wel; bedragen niet |
+| `src/data/price-libraries/EN.json` | dezelfde 98 middelen in het Engels, zonder prijzen | ja |
+| `public/libraries/middelen-gww.json` | 771 middelen, 71 met prijs, afkomstig uit een commercieel pakket | nee, tot schriftelijke toestemming er is |
+| `docs/examples/own-price-library.json` | verzonnen voorbeeld | alleen als test |
+
+Er is dus nog geen prijs die als echte prijs gepubliceerd kan worden. Normen
+zijn in deze bestanden niet aanwezig. De bibliotheek begint met de middelen en de structuur;
+prijzen komen er pas in als datum, bron en rechten kloppen.
+
+### Drie lagen
+
+| Laag | Inhoud | Wijzigt |
+|---|---|---|
+| **Middel** | arbeid, materiaal, materieel, onderaanneming of overig; code, naam, eenheid | zelden |
+| **Kostenpost** | wat er per eenheid nodig is: middelen met norm en verlies | soms |
+| **Prijs** | bedrag voor één middel, in één land, op één datum | vaak |
+
+Een prijs staat nooit in een familie of materiaal. Kosten verwijzen naar het
+onderdeel, niet andersom. Zo verandert een nieuwe prijs niets aan de versie van
+het onderdeel, en werkt de onderdelenbibliotheek ook zonder prijzen.
+
+### Velden
+
+**Middel** (`openaec::cost::resource`): ID, code, naam per taal, soort, eenheid,
+categorie en status.
+
+**Kostenpost** (`openaec::cost::assembly`): ID, code, naam per taal, eenheid en
+regels. Elke regel noemt het middel, de norm per eenheid, het verliespercentage,
+en de bron, datum, licentie en status van de norm. De norm is een getal of een
+formule met parameters van de gekoppelde familie. Verlies staat los van de norm,
+zodat het niet dubbel telt.
+
+**Prijs** (`openaec::cost::price`):
+
+| Veld | Regel |
+|---|---|
+| middel, bedrag, munt, prijseenheid | verplicht, bijvoorbeeld `EUR/kg` |
+| land, eventueel regio | verplicht; nooit stil een prijs uit een ander land |
+| peildatum | verplicht bij `verified`; geldig tot is optioneel |
+| bron en licentie | verplicht bij `verified`, met link of documentnaam |
+| status | `verified`, `unverified` of `example` |
+| btw | `excl`, `incl` of `unknown`; `verified` vraagt `excl` of `incl` |
+| omvang | wat erin zit: levering, montage, toeslagen, minimale afname |
+
+Een ontbrekende prijs blijft leeg en wordt nooit nul. Een berekening met een lege
+of niet-geverifieerde prijs meldt dat bij het totaal. Opslagen, btw en
+winst horen in de begroting van de gebruiker, niet in de bibliotheek.
+
+### Koppeling met onderdelen
+
+Een kostenpost of materiaalmiddel verwijst via `openaec::links` met relatie
+`costs` naar een materiaal, familie of type. Is er meer dan één, dan wint het
+meest precieze: type boven familie, familie boven materiaal. Meerdere treffers op
+hetzelfde niveau zijn een keuze voor de gebruiker, geen optelsom. Arbeid en
+materieel hoeven geen eigen koppeling te hebben; zij hangen aan de kostenpost.
+
+Voorbeeld: de post "HEA-ligger leveren en monteren" rekent per meter. De
+staalregel gebruikt de massa per meter uit het gekozen type. Eén staalprijs per
+kilogram werkt zo voor alle 24 typen.
+
+### Opslag in IFCX
+
+Voorstel: middelen, kostenposten en prijzen zijn IFCX-nodes in eigen bestanden.
+
+| Aanpak | Voor | Tegen |
+|---|---|---|
+| **Eigen IFCX-bestanden (voorstel)** | één formaat, aparte versies, koppelen op pad | Open Calc Studio heeft een afgeleid bestand nodig |
+| Prijs als eigenschap in de familie | alles bij elkaar | elke prijswijziging wordt een nieuwe familieversie |
+| JSON van Open Calc Studio als bron | werkt direct | breekt de afspraak dat alles IFCX is; geen koppelingen of normen |
+
+De namen sluiten aan op het bestaande `openaec::cost::estimateItem`, dat een regel
+in een begroting blijft. `costItem` wordt niet gebruikt, omdat IFCX Explorer die
+naam al anders gebruikt. De nieuwe schema's worden met de beheerders van beide
+programma's afgestemd.
+
+### Gebruik door Open Calc Studio
+
+`dist/` maakt per land het bestaande JSON-prijsformaat uit de IFCX-bron.
+
+- Alleen een `verified` prijs vult `defaultUnitPrice`. Een `unverified` prijs gaat
+  naar `referenceUnitPrice`. Een `example` gaat niet mee.
+- Bestaande bibliotheeknamen en artikel-ID's blijven exact gelijk, anders breken
+  prijskoppelingen in opgeslagen begrotingen.
+- Het huidige formaat heeft geen kostenposten met normen. Die komen via de
+  IFCX-import beschikbaar; daarvoor is later een aanpassing in de app nodig.
+- Eigen bedrijfsprijzen blijven bij de gebruiker en gaan nooit naar de openbare
+  bibliotheek.
+
+### Bronnen voor Nederland
+
+- **Prijsindex:** het CBS publiceert de inputprijsindex voor nieuwbouwwoningen
+  onder CC BY 4.0. Die is te gebruiken om een prijs naar een andere datum om te
+  rekenen. Het resultaat is een afgeleide schatting met status `unverified`, met
+  de bronprijs en indexmaanden erbij. Het is geen bron van eenheidsprijzen.
+- **Kostenkentallen:** RVO publiceert kosten van verduurzamingsmaatregelen. De
+  licentie van die dataset moet eerst bevestigd worden.
+- **Leveranciers en bedrijven:** prijzen en normen die zij schriftelijk onder de
+  gekozen licentie vrijgeven.
+- **Niet:** betaalde kostendatabases, cao-tabellen of offertes zonder
+  toestemming, ook niet omgerekend of samengevat.
+
+Prijzen komen in een eigen uitgave, zoals `nl-prices 2026.52`. Oude
+uitgaven blijven beschikbaar, zodat een begroting naspeurbaar blijft.
+
 ## Aansluiting op het IFCX-project
 
 Dezelfde spelregels als IFCX Explorer: identiteit via `path`, imports op
 document-ID, onbekende velden blijven bewaard, afgeleiden met een hash van hun
-invoer. Twee punten vragen overleg met de beheerder daarvan:
+invoer. Drie punten vragen overleg met de beheerder daarvan:
 
 - De huidige lader weigert `inherits`. Typen die van een familie erven zijn daar
   wel voor bedoeld. Tot dat werkt, verwijst een type met een gewone verwijzing
   naar zijn familie.
 - De schema's voor parameters, constraints en nodes horen op één plek. Voorstel:
   de schema's in `ifcx-rs`, de inhoud hier.
+- `ifcx-rs` heeft nog geen werkende schemacontrole. De huidige controle van
+  pakketten en verwijzingen zit in `ifcx-explorer`. De proef gebruikt die, plus
+  eigen controles in `tools/` voor rechten, eenheden, ID's en kosten.
+
+De parameterschema's van dat project staan in een besloten repository. Overnemen in deze
+openbare repository vraagt vooraf akkoord.
+
+## Classificatie
+
+De bSDD-dienst bevat NL-SfB 2005 en geeft daarbij aan dat alle rechten zijn
+voorbehouden. De bibliotheek slaat daarom alleen de code en de URI op. De
+omschrijvingen worden niet gekopieerd, maar via de link getoond. Een onderdeel
+zonder passende klasse krijgt een lege waarde met reden, geen gok.
 
 ## Versies
 
@@ -151,22 +310,49 @@ Eerst vaste bestanden, zonder server:
 ```
 /library/api/v1/index.json                  landen en uitgaven
 /library/api/v1/nl/index.json               alle families met filtervelden
-/library/api/v1/nl/<familie>/family.ifcx    de familie zelf
+/library/api/v1/nl/<uitgave>/index.json      dezelfde lijst, vast per uitgave
+/library/api/v1/families/<id>/index.json    beschikbare versies van een familie
+/library/api/v1/families/<id>/<versie>/family.ifcx
+/library/api/v1/nl/costs/<uitgave>/          middelen, kostenposten en prijzen
 /library/api/v1/search/nl.json              zoekindex voor de browser
 ```
 
 De index is JSON, omdat het een wegwijzer is. De inhoud is altijd IFCX.
 
+Een adres met een versie of uitgave verandert nooit meer van inhoud. Alleen de
+gewone indexen wijzen naar de nieuwste. Elk item in de index heeft een hash. Tools
+leggen een uitgave vast en leveren die mee, zodat ze offline blijven werken.
+
+Ocondat publiceert `dist/` als bestand bij een release. De website haalt een vaste
+release op en controleert de hash. De bibliotheek komt dus niet als kopie in de
+broncode van de website. Een push naar Ocondat zet niets live; het kiezen van een
+nieuwe release in de website wel.
+
 ## Website
 
 `open-aec.com/library/` krijgt een landkeuze, zoeken, filters op soort en
 classificatie, en per familie een pagina met voorbeeld, parameters, typen,
-herkomst, licentie en download. De kennisbank staat er als eigen onderdeel naast
+herkomst, licentie, kosten en download. Bij elke prijs staan datum, bron en
+status direct naast het bedrag. De kennisbank staat er als eigen onderdeel naast
 en linkt heen en weer. In het menu: Forum, Academy, Library, Kennisbank.
 
 De inhoud uit de bibliotheek van Open PDF Studio (100 collecties, 41 landen) komt
 hierheen. Die app krijgt zijn huidige formaat uit `dist/`, zodat er voor
 gebruikers niets verandert.
+
+De kennisbank kan beginnen met de 142 bestanden uit `master-builder-library`, maar
+die repository heeft geen licentie. Eerst moet vaststaan wat hergebruikt mag worden.
+
+## Beheer
+
+- Wijzigingen gaan via een pull request. Automatische controle kijkt naar schema,
+  ID's, rechten, eenheden en kapotte verwijzingen. Een beheerder controleert de inhoud.
+- Elk gegeven noemt zijn bron. Zonder vastgestelde rechten wordt het niet gepubliceerd.
+- Tools gaan één voor één over: eerst Open PDF Studio voor symbolen, daarna Open
+  Calc Studio voor middelen en Open BIM Suite voor onderdelen. Een tool is pas over
+  als zijn eigen kopie weg is en de uitvoer gelijk is gebleven.
+- De Nederlandse BIM-bibliotheek van Open BIM Suite (issue #307 daar) wordt deel
+  van deze bibliotheek. Er komt geen tweede verzameling naast.
 
 ## Afgewogen
 
@@ -181,17 +367,24 @@ gebruikers niets verandert.
 1. **HEA-profielen:** een typentabel met een formule, in 2D en 3D.
 2. **Een kozijn:** breedte, hoogte en vakverdeling met constraints, plus een
    klein nodeschema dat de vakken verdeelt.
+3. **Een kostenpost:** een HEA-ligger per meter, met staal per kilogram en arbeid
+   per uur. Alle bedragen en normen zijn verzonnen en hebben status `example`.
 
-Klaar als beide bestanden:
+De kostenproef is klaar als HEA 200 en HEA 300 elk het juiste bedrag uit hun eigen
+massa geven, een lege prijs een melding geeft in plaats van nul, en het afgeleide
+bestand in Open Calc Studio te importeren is zonder de voorbeeldbedragen.
 
-- door de controle in `ifcx-rs` komen;
+De eerste twee zijn klaar als de bestanden:
+
+- door de controle in `ifcx-explorer` en de eigen controles komen;
 - met hun 2D- en 3D-weergave te openen zijn;
-- een bSDD-URI en NL-SfB-code hebben;
+- een geldige bSDD-URI en NL-SfB-code hebben;
 - via de API en op een eerste `/library/`-pagina te vinden zijn;
 - bij een andere maat opnieuw te genereren zijn.
 
-Openstaande datacorrecties in `steelprofile.json` (pull request #5) worden eerst
-nagerekend, omdat de HEA-proef op die tabel bouwt.
+De 24 HEA-maten in `steelprofile.json` zijn gelijk aan die in de bibliotheek van
+Open PDF Studio. De correcties in pull request #5 raken die rijen niet en houden
+de proef dus niet op; ze worden apart nagekeken.
 
 ## Open punten
 
@@ -200,3 +393,8 @@ nagerekend, omdat de HEA-proef op die tabel bouwt.
 2. Welke licentie geldt voor de inhoud? De repository is LGPL-3.0, maar
    `Libraries/Netherlands` noemt GPL-3.0. Voor data past CC BY 4.0 beter; dat
    vraagt toestemming van iedereen die heeft bijgedragen.
+3. Slaan we kosten op in eigen IFCX-bestanden, los van de onderdelen? Voorstel: ja.
+4. Beginnen we zonder echte prijzen, alleen met middelen, structuur en herkenbare
+   voorbeelden? Voorstel: ja.
+5. Mag het parametermodel uit de besloten OpenAEC-repository hier openbaar worden?
+6. Waar komt het privé-archief voor bestanden zonder vastgestelde rechten?
