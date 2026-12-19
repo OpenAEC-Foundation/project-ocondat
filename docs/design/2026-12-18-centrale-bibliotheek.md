@@ -125,8 +125,8 @@ Regels:
 
 - De weergave is altijd meegeleverd. Een programma zonder rekenkern toont het
   onderdeel dus gewoon en negeert het gedrag.
-- Parameters volgen het parametermodel van een ander OpenAEC-project. Constraints ook, waar dat kan.
-  Nodes ontbreken daar en krijgen een eigen schema, `openaec::nodes`.
+- Parameters, constraints en nodes hebben voorlopig een eigen, klein schema:
+  `openaec::parametric` en `openaec::nodes`.
 - Een node heeft een naam, een versie en een vaste betekenis. Nodes voeren geen
   vrije programmacode uit, zodat een bibliotheekbestand veilig te openen is.
 - Wat een omzetting uit een ander programma niet aankan, wordt gemeld en niet
