@@ -390,6 +390,23 @@ De 24 HEA-maten in `steelprofile.json` zijn gelijk aan die in de bibliotheek van
 Open PDF Studio. De correcties in pull request #5 raken die rijen niet en houden
 de proef dus niet op; ze worden apart nagekeken.
 
+## Stand van de proef (19 december 2026)
+
+De proef is lokaal gebouwd in `library/` en `tools/library/`.
+
+| Eis | Uitkomst |
+|---|---|
+| Controle van IFCX Explorer | 16 documenten, 320 nodes, geen meldingen |
+| bSDD en NL-SfB | alle vier de links bestaan in de bSDD-dienst |
+| Andere maten opnieuw maken | werkt, op de pagina en in de tests |
+| Kosten | HEA 200 en HEA 300 geven elk het bedrag uit hun eigen massa; een lege prijs geeft een melding |
+| Open Calc Studio | de importcode van de app leest het bestand, zonder voorbeeldbedragen; niet in de app zelf geprobeerd |
+| API en pagina | werken lokaal, ook op telefoonformaat |
+| Openen in de viewer van IFCX Explorer | nog niet geprobeerd |
+
+Nog nodig voor een eerste publicatie: een controle die voorkomt dat een
+uitgebrachte versie achteraf verandert, en de besluiten hieronder.
+
 ## Voorlopige keuzes
 
 Deze keuzes zijn bij de bouw van de proef gemaakt om door te kunnen. Ze zijn nog

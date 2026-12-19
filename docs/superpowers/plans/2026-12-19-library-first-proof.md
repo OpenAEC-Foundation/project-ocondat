@@ -48,9 +48,9 @@
 
 Each task: write the tests, see them fail, implement, see them pass (`node --test "tools/library/test/*.test.mjs"`).
 
-- [ ] **Task 1: Formulas.** `evaluate("2+3*4")` is 14; supports `+ - * /`, brackets, comparisons, `if min max round sqrt`, `pi`. Division by zero, unknown names and property access such as `a.constructor` throw.
-- [ ] **Task 2: Engine and geometry.** HEA 200 resolves to area 5383 mm² and 42.26 kg/m; the mesh volume matches area × length within 0.5%. A 1800 mm frame with 2 bays and 67 mm members has panes of 799.5 mm; changing width to 2400 gives 1099.5. Meshes are closed with outward normals.
-- [ ] **Task 3: IFCX content and build.** 24 HEA types equal to `steelprofile.json`; four frame types. Each derived document stores the SHA-256 of its `family.ifcx`; `--check` fails when it differs.
-- [ ] **Task 4: Costs.** With example prices of 1.50 EUR/kg and 60 EUR/hour, 5% loss and 0.25 hour/m, HEA 200 costs 81.56 EUR/m. Missing price gives `complete: false` and a message. The derived price file for Open Calc Studio holds no example amounts.
-- [ ] **Task 5: API and page.** Versioned paths as in the spec, SHA-256 per item. The page searches, filters, shows 2D and 3D, recalculates on input and marks example prices.
-- [ ] **Task 6: Verification.** The package loads in the IFCX Explorer validator without unknown attributes. Page checked in a browser, also at phone width. Price file read by Open Calc Studio's own parser.
+- [x] **Task 1: Formulas.** `evaluate("2+3*4")` is 14; supports `+ - * /`, brackets, comparisons, `if min max round sqrt`, `pi`. Division by zero, unknown names and property access such as `a.constructor` throw.
+- [x] **Task 2: Engine and geometry.** HEA 200 resolves to area 5383 mm² and 42.26 kg/m; the mesh volume matches area × length within 0.5%. A 1800 mm frame with 2 bays and 67 mm members has panes of 799.5 mm; changing width to 2400 gives 1099.5. Meshes are closed with outward normals.
+- [x] **Task 3: IFCX content and build.** 24 HEA types equal to `steelprofile.json`; four frame types. Each derived document stores the SHA-256 of its `family.ifcx`; `--check` fails when it differs.
+- [x] **Task 4: Costs.** With example prices of 1.50 EUR/kg and 60 EUR/hour, 5% loss and 0.25 hour/m, HEA 200 costs 81.56 EUR/m. Missing price gives `complete: false` and a message. The derived price file for Open Calc Studio holds no example amounts.
+- [x] **Task 5: API and page.** Versioned paths as in the spec, SHA-256 per item. The page searches, filters, shows 2D and 3D, recalculates on input and marks example prices.
+- [x] **Task 6: Verification.** The package loads in the IFCX Explorer validator without unknown attributes. Page checked in a browser, also at phone width. Price file read by Open Calc Studio's own parser.

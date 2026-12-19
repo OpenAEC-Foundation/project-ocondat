@@ -1,0 +1,9 @@
+{
+  "header": {"id":"urn:openaec:library:nl:costs:resources:1.0.0","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-19T00:00:00Z"},
+  "imports": [{"uri":"urn:openaec:library:schema:0.1.0"}],
+  "schemas": {},
+  "data": [
+    {"path":"/library/nl/costs/resources/profielstaal","attributes":{"openaec::label":"Profielstaal, warmgewalst","openaec::library::names":[{"language":"nl","text":"Profielstaal, warmgewalst"},{"language":"en","text":"Hot-rolled steel section"}],"openaec::cost::resource":{"id":"profielstaal","code":"M.STAAL.001","kind":"materiaal","unit":"kg","category":"Staal","status":"active"}}},
+    {"path":"/library/nl/costs/resources/staalmonteur","attributes":{"openaec::label":"Staalmonteur","openaec::library::names":[{"language":"nl","text":"Staalmonteur"},{"language":"en","text":"Steel erector"}],"openaec::cost::resource":{"id":"staalmonteur","code":"A.STAAL.001","kind":"arbeid","unit":"uur","category":"Arbeid","status":"active"}}}
+  ]
+}

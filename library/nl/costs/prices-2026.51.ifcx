@@ -1,0 +1,9 @@
+{
+  "header": {"id":"urn:openaec:library:nl:costs:prices:2026.51","ifcxVersion":"ifcx_alpha","dataVersion":"2026.51.0","author":"OpenAEC Foundation","timestamp":"2026-12-19T00:00:00Z"},
+  "imports": [{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:costs:resources:1.0.0"}],
+  "schemas": {},
+  "data": [
+    {"path":"/library/nl/costs/prices/2026.51/profielstaal","attributes":{"openaec::label":"Voorbeeldprijs profielstaal","openaec::cost::price":{"resource":"/library/nl/costs/resources/profielstaal","amount":1.5,"currency":"EUR","unit":"EUR/kg","country":"NL","source":"Verzonnen voorbeeld, geen marktgegeven","status":"example","vat":"excl","includes":"Alleen materiaal"}}},
+    {"path":"/library/nl/costs/prices/2026.51/staalmonteur","attributes":{"openaec::label":"Voorbeeldprijs staalmonteur","openaec::cost::price":{"resource":"/library/nl/costs/resources/staalmonteur","amount":60,"currency":"EUR","unit":"EUR/uur","country":"NL","source":"Verzonnen voorbeeld, geen marktgegeven","status":"example","vat":"excl","includes":"Alleen arbeid"}}}
+  ]
+}

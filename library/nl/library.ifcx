@@ -1,0 +1,8 @@
+{
+  "header": {"id":"urn:openaec:library:nl:2026.51","ifcxVersion":"ifcx_alpha","dataVersion":"2026.51.0","author":"OpenAEC Foundation","timestamp":"2026-12-19T00:00:00Z"},
+  "imports": [{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:shared:profiles:hea:1.0.0"},{"uri":"urn:openaec:library:nl:31-kozijnen:vast-kozijn:1.0.0"},{"uri":"urn:openaec:library:shared:materials:1.0.0"},{"uri":"urn:openaec:library:nl:costs:resources:1.0.0"},{"uri":"urn:openaec:library:nl:costs:assemblies:1.0.0"},{"uri":"urn:openaec:library:nl:costs:prices:2026.51"}],
+  "schemas": {},
+  "data": [
+    {"path":"/library/nl","attributes":{"openaec::label":"Nederland","openaec::library::names":[{"language":"nl","text":"Nederland"},{"language":"en","text":"Netherlands"}],"openaec::library::collection":{"country":"NL","edition":"2026.51","families":[{"family":"/library/shared/profiles/hea","version":"1.0.0"},{"family":"/library/nl/31-kozijnen/vast-kozijn","version":"1.0.0"}],"priceEdition":"2026.51"}}}
+  ]
+}

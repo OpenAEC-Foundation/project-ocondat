@@ -1,0 +1,8 @@
+{
+  "header": {"id":"urn:openaec:library:nl:costs:assemblies:1.0.0","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-19T00:00:00Z"},
+  "imports": [{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:costs:resources:1.0.0"},{"uri":"urn:openaec:library:shared:profiles:hea:1.0.0"}],
+  "schemas": {},
+  "data": [
+    {"path":"/library/nl/costs/assemblies/hea-ligger","attributes":{"openaec::label":"HEA-ligger leveren en monteren","openaec::library::names":[{"language":"nl","text":"HEA-ligger leveren en monteren"},{"language":"en","text":"Supply and erect HEA beam"}],"openaec::links":[{"relation":"costs","target":"/library/shared/profiles/hea"}],"openaec::cost::assembly":{"id":"hea-ligger","code":"28.11.001","unit":"m","status":"active","lines":[{"id":"staal","resource":"/library/nl/costs/resources/profielstaal","norm":"massPerMetre","loss":0.05,"source":"Massa uit het type; verlies: verzonnen voorbeeld","status":"example"},{"id":"monteren","resource":"/library/nl/costs/resources/staalmonteur","norm":"0.25","loss":0,"source":"Verzonnen voorbeeld, geen marktgegeven","status":"example"}]}}}
+  ]
+}

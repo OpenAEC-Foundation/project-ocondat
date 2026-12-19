@@ -1,0 +1,122 @@
+// IFCX documents: header, hashes and the derived 2D and 3D representation.
+import { createHash } from 'node:crypto';
+import { lineworkOf, meshOf } from './geometry.mjs';
+import { resolve } from './engine.mjs';
+
+export const SCHEMA_ID = 'urn:openaec:library:schema:0.1.0';
+export const IFCCAD_ID = 'urn:example:ifccad:0.1.0';
+
+/** JSON with one node per line: readable differences without huge files. */
+export function serialize({ header, imports, schemas, data }) {
+  const rows = data.map((node) => `    ${JSON.stringify(node)}`).join(',\n');
+  return `{\n  "header": ${JSON.stringify(header)},\n  "imports": ${JSON.stringify(imports)},\n  "schemas": ${JSON.stringify(schemas)},\n  "data": [\n${rows}\n  ]\n}\n`;
+}
+
+/** SHA-256 of the text with LF line ends, so a Windows checkout gives the same hash. */
+export const sha256 = (text) => createHash('sha256').update(String(text).replace(/\r\n/g, '\n')).digest('hex');
+
+export function header(id, version, date, extra = {}) {
+  return {
+    id, ifcxVersion: 'ifcx_alpha', dataVersion: version, author: 'OpenAEC Foundation', timestamp: `${date}T00:00:00Z`, ...extra,
+  };
+}
+
+const tidy = (value, digits) => Number(value.toFixed(digits)) + 0;
+const imported = (...ids) => ids.map((uri) => ({ uri }));
+const reference = (path) => [{ relation: 'depicts', target: path }];
+
+const LAYERS = {
+  section: { name: 'Doorsnede', rgb: [42, 42, 50], weight: 0.5 },
+  elevation: { name: 'Aanzicht', rgb: [90, 90, 100], weight: 0.25 },
+  glass: { name: 'Glas', rgb: [37, 99, 235], weight: 0.18 },
+};
+
+function drawingNodes(typePath, name, solids) {
+  const root = `${typePath}/2d`;
+  const lines = lineworkOf(solids);
+  const used = Object.keys(LAYERS).filter((key) => lines.some((l) => l.layer === key));
+  const layerPath = (key) => `${root}/layer/${used.indexOf(key)}`;
+  const entities = lines.map(({ layer, outline }, index) => ({
+    path: `${root}/e${index + 1}`,
+    attributes: {
+      'ifccad::entity': { layer: layerPath(layer) },
+      'ifccad::geom::planarPolyline': {
+        vertices: outline.map(([x, y]) => [tidy(x, 4), tidy(y, 4)]),
+        closed: true,
+        ...(outline.some((p) => p[2]) ? { bulges: outline.map((p) => tidy(p[2] ?? 0, 9)) } : {}),
+      },
+      'openaec::links': reference(typePath),
+    },
+  }));
+  return [
+    {
+      path: root,
+      children: {
+        model: `${root}/layout/1`, linePattern0: `${root}/linePattern/0`, ...Object.fromEntries(used.map((key, i) => [`layer${i}`, layerPath(key)])),
+      },
+      attributes: {
+        'openaec::label': `${name} 2D`,
+        'ifccad::drawing': {
+          lengthUnit: 'mm', profileVersion: '0.1.0', nextBlockId: 1, nextEntityId: entities.length + 1, nextLayerId: used.length, nextLayoutId: 2, nextLinePatternId: 1, nextModelWindowId: 1, nextSymbolSourceId: 1, nextUcsId: 1,
+        },
+      },
+    },
+    { path: `${root}/layout/1`, children: Object.fromEntries(entities.map((e, i) => [String(i), e.path])), attributes: { 'ifccad::layout': { kind: 'Model', tabIndex: 0 } } },
+    { path: `${root}/linePattern/0`, attributes: { 'ifccad::linePattern': { name: 'Continuous', pattern: [] } } },
+    ...used.map((key) => ({
+      path: layerPath(key),
+      attributes: {
+        'ifccad::layer': {
+          name: LAYERS[key].name,
+          appearance: { color: { rgb: LAYERS[key].rgb }, linePattern: `${root}/linePattern/0`, lineWeight: LAYERS[key].weight, opacity: 1 },
+        },
+      },
+    })),
+    ...entities,
+  ];
+}
+
+function modelNodes(typePath, name, solids, materials) {
+  const root = `${typePath}/3d`;
+  const parts = solids.map((solid) => {
+    const material = materials.get(solid.material);
+    if (!material) throw new Error(`Unknown material "${solid.material}" in ${typePath}`);
+    const { points, faces } = meshOf(solid);
+    return {
+      path: `${root}/${solid.id}`,
+      attributes: {
+        'openaec::label': `${name} ${solid.id}`,
+        'openaec::links': [{ relation: 'depicts', target: typePath }, { relation: 'material', target: material.path }],
+        'bsi::ifc::presentation::diffuseColor': material.colour,
+        'bsi::ifc::presentation::opacity': material.opacity,
+        'usd::usdgeom::mesh': { faceVertexIndices: faces.flat(), points: points.map((p) => p.map((v) => tidy(v / 1000, 7))) },
+      },
+    };
+  });
+  return [
+    { path: root, children: Object.fromEntries(solids.map((s, i) => [s.id, parts[i].path])), attributes: { 'openaec::label': `${name} 3D` } },
+    ...parts,
+  ];
+}
+
+/** The derived documents of one family. Both name the hash of their source. */
+export function representations(family, familyDocument, familyText, materials, materialsId) {
+  const { id, dataVersion, timestamp } = familyDocument.header;
+  const derived = (kind, imports, nodesOf) => serialize({
+    header: header(`${id}:${kind}`, dataVersion, timestamp.slice(0, 10), { openaecDerivedFrom: { id, sha256: sha256(familyText) } }),
+    imports,
+    schemas: {},
+    data: family.types.flatMap((type) => nodesOf(type.path, type.name, resolve(family, type.path).solids)),
+  });
+  return {
+    '2d.ifcx': derived('2d', imported(IFCCAD_ID, SCHEMA_ID, id), drawingNodes),
+    '3d.ifcx': derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, materialsId), (...args) => modelNodes(...args, materials)),
+  };
+}
+
+export function readMaterials(document) {
+  return new Map(document.data.filter((n) => n.attributes['openaec::library::material']).map((n) => {
+    const material = n.attributes['openaec::library::material'];
+    return [material.id, { path: n.path, name: n.attributes['openaec::label'], ...material }];
+  }));
+}
