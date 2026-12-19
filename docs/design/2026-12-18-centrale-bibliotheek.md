@@ -1,6 +1,7 @@
 # Ontwerp: Ocondat als centrale bouwbibliotheek
 
-Status: voorstel, wacht op akkoord. Datum: 18 december 2026.
+Status: voorstel. De eerste proef wordt lokaal gebouwd; de rest wacht op akkoord.
+Datum: 18 december 2026, bijgewerkt 19 december 2026.
 
 ## Doel
 
@@ -144,8 +145,11 @@ overnemen of zelf iets bouwen dat dezelfde testuitkomsten geeft.
   van afhankelijkheden is een fout.
 - Constraints worden in vaste volgorde uitgerekend. Een algemene oplosser voor
   stelsels hoort niet bij de eerste versie.
-- Lengte staat in millimeter, hoeken in graden, massa in kilogram. Elke
-  parameter noemt zijn eenheid.
+- Parameters en 2D staan in millimeter, hoeken in graden, massa in kilogram. Elke
+  parameter noemt zijn eenheid. 3D staat in meter, zoals IFCX Explorer verwacht.
+- De eerste versie kent drie constraints: afstand, uitlijnen en zichtbaarheid.
+  Gelijk verdelen en herhalen gaan via nodes. Geneste families komen later. Een
+  onbekende constraint of node is een fout, geen stille overslag.
 
 ## Identiteit
 
@@ -229,11 +233,11 @@ kilogram werkt zo voor alle 24 typen.
 
 ### Opslag in IFCX
 
-Voorstel: middelen, kostenposten en prijzen zijn IFCX-nodes in eigen bestanden.
+Gekozen: middelen, kostenposten en prijzen zijn IFCX-nodes in eigen bestanden.
 
 | Aanpak | Voor | Tegen |
 |---|---|---|
-| **Eigen IFCX-bestanden (voorstel)** | één formaat, aparte versies, koppelen op pad | Open Calc Studio heeft een afgeleid bestand nodig |
+| **Eigen IFCX-bestanden (gekozen)** | één formaat, aparte versies, koppelen op pad | Open Calc Studio heeft een afgeleid bestand nodig |
 | Prijs als eigenschap in de familie | alles bij elkaar | elke prijswijziging wordt een nieuwe familieversie |
 | JSON van Open Calc Studio als bron | werkt direct | breekt de afspraak dat alles IFCX is; geen koppelingen of normen |
 
@@ -386,15 +390,28 @@ De 24 HEA-maten in `steelprofile.json` zijn gelijk aan die in de bibliotheek van
 Open PDF Studio. De correcties in pull request #5 raken die rijen niet en houden
 de proef dus niet op; ze worden apart nagekeken.
 
-## Open punten
+## Voorlopige keuzes
 
-1. Mag Halfen-, ArcelorMittal- en communitymateriaal openbaar staan? Tot dat
-   vaststaat gaat het naar het privé-archief.
+Deze keuzes zijn bij de bouw van de proef gemaakt om door te kunnen. Ze zijn nog
+niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
+
+| Keuze | Gevolg |
+|---|---|
+| Kosten staan in eigen IFCX-bestanden, los van de onderdelen | een nieuwe prijs verandert geen onderdeel |
+| We beginnen zonder echte prijzen | de proef heeft alleen voorbeelden, overal zichtbaar gemerkt |
+| Eigen, klein schema voor parameters en nodes | er is niets overgenomen uit de besloten OpenAEC-repository |
+| Schema's staan voorlopig hier in `library/schemas/` | ze verhuizen na overleg naar het IFCX-project |
+| De rekenkern is JavaScript zonder afhankelijkheden | dezelfde code rekent bij het bouwen en op de webpagina |
+| De eerste pagina wordt in deze repository gemaakt | de website zelf blijft ongewijzigd tot er akkoord is |
+
+## Besluiten die op de gebruiker wachten
+
+1. Mag Halfen-, ArcelorMittal- en communitymateriaal openbaar staan, en waar komt
+   het privé-archief voor bestanden zonder vastgestelde rechten?
 2. Welke licentie geldt voor de inhoud? De repository is LGPL-3.0, maar
    `Libraries/Netherlands` noemt GPL-3.0. Voor data past CC BY 4.0 beter; dat
    vraagt toestemming van iedereen die heeft bijgedragen.
-3. Slaan we kosten op in eigen IFCX-bestanden, los van de onderdelen? Voorstel: ja.
-4. Beginnen we zonder echte prijzen, alleen met middelen, structuur en herkenbare
-   voorbeelden? Voorstel: ja.
-5. Mag het parametermodel uit de besloten OpenAEC-repository hier openbaar worden?
-6. Waar komt het privé-archief voor bestanden zonder vastgestelde rechten?
+3. Mag het parametermodel uit de besloten OpenAEC-repository hier openbaar worden?
+4. Mag het opschonen beginnen (verwijderen en verplaatsen van bestaande bestanden)?
+5. Mag de bibliotheek op de website komen, en wanneer?
+6. Wat antwoorden we op issue #3 en pull request #2?
