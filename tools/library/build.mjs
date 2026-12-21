@@ -90,6 +90,11 @@ function writeDist(library, derived, target) {
     const base = `families/${id}/${version}`;
     const derivedText = (name) => derived.find((d) => d.file === `${dirname(file)}/${name}`)?.content;
     const model = derivedText('3d.ifcx');
+    // IFC classes to search on: the class of the whole, then those of its parts.
+    const ifcTypes = [...new Set([
+      family.classification.find((c) => c.system === 'IFC 4.3')?.code,
+      ...resolve(family, family.types[0].path).solids.map((s) => s.part?.ifc),
+    ].filter(Boolean))];
     const item = {
       id,
       path: family.path,
@@ -103,6 +108,7 @@ function writeDist(library, derived, target) {
       names: Object.fromEntries(family.names.map((n) => [n.language, n.text])),
       descriptions: Object.fromEntries(family.descriptions.map((n) => [n.language, n.text])),
       classification: family.classification,
+      ifcTypes,
       types: family.types.map(({ id: typeId, name, aliases, status: typeStatus }) => ({ id: typeId, name, aliases, status: typeStatus })),
       files: {
         family: publish(`${base}/family.ifcx`, text),
@@ -154,6 +160,7 @@ function writeDist(library, derived, target) {
       aliases: t.aliases,
       family: f.id,
       category: f.category,
+      ifc: f.ifcTypes,
       url: `families/${f.id}/${f.version}/types/${t.id}.json`,
     }))));
     return { country, name: list.name, latest: edition, url: `${code}/index.json` };
