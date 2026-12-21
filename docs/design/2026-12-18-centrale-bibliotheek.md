@@ -589,6 +589,13 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   bij Z), en de sloten ontbreken. Rekenen gaat met de catalogus, niet met de schets.
 - Kokers hebben extra namen (Koker, Kokerprofiel, RHS of SHS). Liggers en kolommen
   worden met een lengte van 1000 mm getoond.
+- De pagina `materials/` toont alle materialen als tegels, met kleur, arcering en
+  de naam volgens NAA.K.T. (naam en kenmerk uit `base` en `type`; een toepassing
+  is bij de materialen niet vastgelegd). Daarboven staat een editor voor een
+  laagopbouw: soort, lagen met materiaal en dikte, een doorsnede met de arceringen
+  en het resultaat als IFCX met `openaec::buildup`, de vorm die Open BIM Suite leest
+  (dikte in meters). De editor bewaart niets; je downloadt het bestand.
+  Materialen van leveranciers staan er nog niet in: daarvoor is geen bron aangewezen.
 - De IFCCAD-viewer (`site/cad/`) tekent een IFCCAD-tekening uit een IFCX-bestand in
   de browser: lijnen, polylijnen met bogen, cirkels, ellipsen, vlakken, arceringen
   als vlak, tekst, blokken en maatvoering, per laag aan en uit te zetten. Een
