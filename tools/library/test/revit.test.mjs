@@ -24,8 +24,8 @@ test('an outline puts its loops in the right direction and centres them', () => 
 });
 
 test('a source formula is written with library names, millimetres and degrees', () => {
-  const names = new Map([['Web Angle', 'hoek'], ['A', 'helling'], ['parameter -1005531', 'tb']]);
-  assert.equal(translate('if(tan(90° - Web Angle) * parameter -1005531 > 1 mm, 90° - Web Angle, 0°)', names), 'if(tan(90 - hoek) * tb > 1, 90 - hoek, 0)');
+  const names = new Map([['Web Angle', 'hoek'], ['A', 'helling'], ['parameter -1005531', 'to']]);
+  assert.equal(translate('if(tan(90° - Web Angle) * parameter -1005531 > 1 mm, 90° - Web Angle, 0°)', names), 'if(tan(90 - hoek) * to > 1, 90 - hoek, 0)');
   assert.equal(translate('A = 0°', names), 'helling == 0');
   assert.throws(() => translate('parameter -1005599 / 2', names), /not converted/);
   assert.throws(() => translate('function14(A)', names), /not converted/);
@@ -49,7 +49,7 @@ test('the hat beam follows its parameters', () => {
   const saved = resolve(hat, hat.types[0].path);
   assert.deepEqual([saved.values.h, saved.values.b, saved.values.c, saved.values.helling], [110, 200, 50, 0]);
   close(saved.profiles[0].area, 200 * 10 + 100 * 100 - 80 * 90);
-  const wider = resolve(hat, hat.types[0].path, { bo: 300, hw: 150, tw: 12 });
+  const wider = resolve(hat, hat.types[0].path, { bu: 300, hw: 150, tw: 12 });
   assert.deepEqual([wider.values.h, wider.values.c], [160, 52]);
   close(wider.profiles[0].area, 300 * 10 + 104 * 150 - 80 * 140);
   assert.throws(() => resolve(hat, hat.types[0].path, { hoek: 80 }), /fixed by the type/);
@@ -73,7 +73,19 @@ test('the welded beam is four plates and four welds, each an object of its own',
   const volume = solids.slice(0, 4).reduce((sum, s) => sum + volumeOf(meshOf(s)), 0);
   close(volume, (200 * 10 + 2 * 10 * 90 + (100 - 2 * leg) * 10) * 1000);
   const model = JSON.parse(library('nl/28-draagconstructie/hoedligger-gelast/3d.ifcx'));
-  const classes = model.data.map((n) => n.attributes['bsi::ifc::class']?.code);
+  const classes = model.data.slice(0, 9).map((n) => n.attributes['bsi::ifc::class']?.code);
   assert.deepEqual(classes, ['IfcBeam', ...Array(4).fill('IfcPlate'), ...Array(4).fill('IfcFastener')]);
   assert.equal(model.data[5].attributes['openaec::library::part'].weld.kind, 'fillet');
+});
+
+test('every listed THQ size gives the mass per metre of its table', () => {
+  const { files: { thq } } = JSON.parse(readFileSync(new URL('../sources/stm/hat-beams.json', import.meta.url), 'utf8'));
+  assert.equal(hat.types.length, thq.rows.length + 1);
+  for (const row of thq.rows) {
+    const type = hat.types.find((t) => t.name === `THQ ${row.h}x${row.tw}-${row.bo}x${row.to}-${row.bu}x${row.tu}`);
+    const { profiles, values } = resolve(hat, type.path);
+    // The table counts 8000 kg/m3, which leaves room for the welds.
+    assert.ok(Math.abs((profiles[0].area * 8000) / 1e6 - row.G) < 0.15, type.name);
+    assert.equal(values.h, row.h + row.to + row.tu, type.name);
+  }
 });

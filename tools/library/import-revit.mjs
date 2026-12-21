@@ -40,10 +40,11 @@ export const FAMILIES = [{
   text: ['Gelast kokerprofiel op een brede onderflens (THQ).', 'Welded box section on a wide bottom flange (THQ).'],
   ifc: 'IfcArbitraryProfileDefWithVoids',
   parameters: {
-    '-1005534': length('bo', 'b_o', 'Breedte onderflens', 'Bottom flange width'),
-    '-1005533': length('to', 't_o', 'Dikte onderflens', 'Bottom flange thickness'),
-    '-1005532': length('bb', 'b_b', 'Breedte tussen de lijven', 'Width between the webs'),
-    '-1005531': length('tb', 't_b', 'Dikte bovenflens', 'Top flange thickness'),
+    // Symbols as the trade writes them: o for the top flange, u for the bottom one.
+    '-1005534': length('bu', 'b_u', 'Breedte onderflens', 'Bottom flange width'),
+    '-1005533': length('tu', 't_u', 'Dikte onderflens', 'Bottom flange thickness'),
+    '-1005532': length('bi', 'b_i', 'Breedte tussen de lijven', 'Width between the webs'),
+    '-1005531': length('to', 't_o', 'Dikte bovenflens', 'Top flange thickness'),
     '-1005526': length('hw', 'h_w', 'Hoogte boven de onderflens', 'Height above the bottom flange'),
     '-1005525': length('tw', 't_w', 'Dikte lijf', 'Web thickness'),
     'Web Angle': { ...angle('hoek', 'α', 'Hoek van het lijf', 'Web angle'), fixed: true },
@@ -64,10 +65,26 @@ export const FAMILIES = [{
     throat: 4,
     length: 6000,
   },
-  type: (v) => ({ id: `hl-${v.bo}x${v.hw + v.to}`, name: `Hoedligger ${v.bo}x${v.hw + v.to}`, aliases: [`THQ ${v.bo}x${v.hw + v.to}`] }),
+  type: (v) => ({ id: `hl-${v.bu}x${v.hw + v.tu}`, name: `Hoedligger ${v.bu}x${v.hw + v.tu}`, aliases: [`THQ ${v.bu}x${v.hw + v.tu}`] }),
+  // The sizes that a supplier lists: web height x thickness, top flange, bottom
+  // flange. The table gives no place for the webs; here they are flush with the
+  // top flange, as in the source family. That does not change the area.
+  moreTypes: () => stm().files.thq.rows.map((r) => ({
+    id: `thq-${r.h}x${r.tw}-${r.bo}x${r.to}-${r.bu}x${r.tu}`,
+    name: `THQ ${r.h}x${r.tw}-${r.bo}x${r.to}-${r.bu}x${r.tu}`,
+    aliases: [`THQ${r.h}x${r.tw}-${r.bo}x${r.to}-${r.bu}x${r.tu}`, `THQ ${r.h}*${r.tw}-${r.bo}*${r.to}-${r.bu}*${r.tu}`],
+    values: { bu: r.bu, tu: r.tu, bi: r.bo - 2 * r.tw, to: r.to, hw: r.h + r.to, tw: r.tw },
+  })),
+  typesNote: 'De THQ-maten komen uit de tabel van STM Steel (hoogte lijf x dikte, bovenflens, onderflens); de lijven liggen gelijk met de rand van de bovenflens.',
 }];
 
 const read = (name) => JSON.parse(readFileSync(new URL(`tools/library/sources/revit/${name}.json`, root), 'utf8'));
+const stm = () => JSON.parse(readFileSync(new URL('tools/library/sources/stm/hat-beams.json', root), 'utf8'));
+/** Where the data comes from and the day it was consulted. */
+const sourcesOf = (config) => [
+  { name: `BIM Tutorials Revit-bibliotheek 2019, ${config.file.split(', ').pop()}`, consulted: DATE, use: 'Vorm, parameters, formules en de eerste maat' },
+  ...(config.moreTypes ? [{ name: 'STM Steel, THQ-tabel', url: stm().url, consulted: stm().consulted, use: 'De THQ-maten' }] : []),
+];
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** A source formula in library form: our names, millimetres and degrees without unit. */
@@ -218,17 +235,25 @@ export function convert(config) {
     `Omgezet uit de Revit-familie ${config.file} met het profiel "${profile.name}".`,
     'Formules, referentievlakken, gelabelde maten en gelijke verdelingen zijn overgenomen.',
     ...(angles.length ? [`Niet omgezet: ${angles.length} gelabelde hoekmaten. De lijven staan daarom vast op de hoek uit de bron.`] : []),
+    ...(config.typesNote ? [config.typesNote] : []),
   ].join(' ');
 
   const type = config.type(values);
-  const typePath = `${config.path}/types/${type.id}`;
+  const types = [{ ...type, values }, ...(config.moreTypes?.() ?? []).map((t) => ({ ...t, values: { ...values, ...t.values } }))];
+  const typeNode = (path, t, list) => ({
+    path: `${path}/types/${t.id}`,
+    attributes: {
+      'openaec::label': t.name,
+      'openaec::library::type': { id: t.id, family: path, status: 'active', aliases: t.aliases, values: list.map(([parameter, number]) => ({ parameter, number })) },
+    },
+  });
   const document = serialize({
     header: header(`urn:openaec${config.path.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
     imports: [{ uri: SCHEMA_ID }],
     schemas: {},
     data: [{
       path: config.path,
-      children: { [type.id]: typePath },
+      children: Object.fromEntries(types.map((t) => [t.id, `${config.path}/types/${t.id}`])),
       attributes: {
         'openaec::label': config.name[0],
         'openaec::library::family': { id: config.id, version: VERSION, status: 'proof', category: 'profiles', region: 'shared', license: 'CC-BY-4.0', licenseStatus: 'final', lod: 300 },
@@ -238,24 +263,15 @@ export function convert(config) {
           { system: 'IFC 4.3', code: config.ifc, uri: `${IFC_DOCS}${config.ifc}.htm`, reason: 'bSDD bevat geen profieldefinities.' },
           { system: 'NL-SfB 2005', reason: 'Een profiel is geen bouwdeel; de code hoort bij het element dat het gebruikt.' },
         ],
-        'openaec::library::provenance': { source: 'BIM Tutorials Revit-bibliotheek 2019', sourceSha256: config.sourceSha256, rights: 'licensed', note },
+        'openaec::library::provenance': { source: 'BIM Tutorials Revit-bibliotheek 2019', sourceSha256: config.sourceSha256, rights: 'licensed', note, sources: sourcesOf(config) },
         'openaec::parametric::parameters': parameters,
         'openaec::parametric::formulas': formulas,
         'openaec::parametric::constraints': placement.constraints,
         'openaec::nodes': { version: '0.1', nodes: [{ id: 'section', type: 'outline@1', inputs: [{ name: 'loops', loops }] }] },
       },
-    }, {
-      path: typePath,
-      attributes: {
-        'openaec::label': type.name,
-        'openaec::library::type': {
-          id: type.id, family: config.path, status: 'active', aliases: type.aliases,
-          values: Object.entries(values).map(([parameter, number]) => ({ parameter, number })),
-        },
-      },
-    }],
+    }, ...types.map((t) => typeNode(config.path, t, Object.entries(t.values)))],
   });
-  return { path: config.path, document, sources: [profile, host], values, type };
+  return { path: config.path, document, sources: [profile, host], types, typeNode };
 }
 
 /**
@@ -264,7 +280,8 @@ export function convert(config) {
  * underside, x along the beam. The top plate lies on the webs, set back by the
  * weld leg, so that the weld fills the ledge.
  */
-export function assemble(config, { values, type }) {
+export function assemble(config, { types, typeNode }) {
+  const [{ values }] = types;
   const { path, id, name, text, throat, length: span } = config.assembly;
   const size = (pname, symbol, nl, en, role = 'type') => ({ name: pname, symbol, kind: 'length', unit: 'mm', role, ...(role === 'computed' ? {} : { minimum: 0.1 }), names: T(nl, en) });
   const section = Object.entries(config.parameters).filter(([, p]) => p.unit === 'mm' && values[p.name] !== undefined).map(([, p]) => size(p.name, p.symbol, ...p.names.map((n) => n.text)));
@@ -277,31 +294,30 @@ export function assemble(config, { values, type }) {
     size('s', 's', 'Beenlengte las', 'Weld leg', 'computed'),
   ];
   const formulas = [
-    { parameter: 'c', expression: 'bb / 2 + tw' },
-    { parameter: 'h', expression: 'hw + to' },
+    { parameter: 'c', expression: 'bi / 2 + tw' },
+    { parameter: 'h', expression: 'hw + tu' },
     { parameter: 's', expression: 'a * sqrt(2)' },
   ];
   const inputs = (object) => Object.entries(object).map(([n, v]) => (n === 'material' ? { name: n, text: v } : { name: n, expression: v }));
   const plate = (pid, y0, y1, z0, z1) => ({ id: pid, type: 'plate@1', inputs: inputs({ x0: '0', x1: 'L', y0, y1, z0, z1, material: 'steel' }) });
   const weld = (wid, y, z, dy, dz) => ({ id: wid, type: 'weld@1', inputs: inputs({ x0: '0', x1: 'L', y, z, dy, dz, material: 'steel' }) });
   const nodes = [
-    plate('onderflens', '-bo / 2', 'bo / 2', '0', 'to'),
-    plate('lijf-links', '-c', '-c + tw', 'to', 'h - tb'),
-    plate('lijf-rechts', 'c - tw', 'c', 'to', 'h - tb'),
-    plate('bovenflens', '-c + s', 'c - s', 'h - tb', 'h'),
-    weld('las-onder-links', '-c', 'to', '-s', 's'),
-    weld('las-onder-rechts', 'c', 'to', 's', 's'),
-    weld('las-boven-links', '-c + s', 'h - tb', '-s', 's'),
-    weld('las-boven-rechts', 'c - s', 'h - tb', 's', 's'),
+    plate('onderflens', '-bu / 2', 'bu / 2', '0', 'tu'),
+    plate('lijf-links', '-c', '-c + tw', 'tu', 'h - to'),
+    plate('lijf-rechts', 'c - tw', 'c', 'tu', 'h - to'),
+    plate('bovenflens', '-c + s', 'c - s', 'h - to', 'h'),
+    weld('las-onder-links', '-c', 'tu', '-s', 's'),
+    weld('las-onder-rechts', 'c', 'tu', 's', 's'),
+    weld('las-boven-links', '-c + s', 'h - to', '-s', 's'),
+    weld('las-boven-rechts', 'c - s', 'h - to', 's', 's'),
   ];
-  const typePath = `${path}/types/${type.id}`;
   const document = serialize({
     header: header(`urn:openaec${path.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
     imports: [{ uri: 'ifc' }, { uri: SCHEMA_ID }],
     schemas: {},
     data: [{
       path,
-      children: { [type.id]: typePath },
+      children: Object.fromEntries(types.map((t) => [t.id, `${path}/types/${t.id}`])),
       attributes: {
         'openaec::label': name[0],
         'openaec::library::family': { id, version: VERSION, status: 'proof', category: 'beams', region: 'NL', license: 'CC-BY-4.0', licenseStatus: 'final', lod: 400 },
@@ -315,23 +331,15 @@ export function assemble(config, { values, type }) {
           source: 'BIM Tutorials Revit-bibliotheek 2019',
           sourceSha256: config.sourceSha256,
           rights: 'licensed',
-          note: `Maten van de doorsnede uit ${config.file}. De opbouw uit platen en hoeklassen en de lasmaat staan niet in de bron; die zijn hier toegevoegd als voorbeeld en zijn geen berekende las.`,
+          sources: sourcesOf(config),
+          note: `Eerste maat uit ${config.file}. ${config.typesNote ?? ''} De opbouw uit platen en hoeklassen en de lasmaat staan niet in de bron; die zijn hier toegevoegd als voorbeeld en zijn geen berekende las.`,
         },
         'openaec::parametric::parameters': parameters,
         'openaec::parametric::formulas': formulas,
         'openaec::parametric::constraints': [],
         'openaec::nodes': { version: '0.1', nodes },
       },
-    }, {
-      path: typePath,
-      attributes: {
-        'openaec::label': type.name,
-        'openaec::library::type': {
-          id: type.id, family: path, status: 'active', aliases: type.aliases,
-          values: [...section.map((p) => ({ parameter: p.name, number: values[p.name] })), { parameter: 'a', number: throat }],
-        },
-      },
-    }],
+    }, ...types.map((t) => typeNode(path, t, [...section.map((p) => [p.name, t.values[p.name]]), ['a', throat]]))],
   });
   return { path, document };
 }

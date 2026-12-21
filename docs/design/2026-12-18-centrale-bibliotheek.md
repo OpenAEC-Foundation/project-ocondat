@@ -538,7 +538,14 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   IFCX-object; een las draagt keeldoorsnede, beenlengten en lengte. De opbouw en de
   lasmaat staan niet in de bron en zijn een voorbeeld, geen berekende las.
 - Voor hoedliggers is geen norm met een maatreeks; leveranciers publiceren eigen
-  tabellen. Die zijn nog niet overgenomen.
+  tabellen. Uit de tabellen van STM Steel (geraadpleegd 21 december 2026) zijn de
+  maten overgenomen, niet de capaciteiten: 199 THQ-maten in het hoedprofiel en de
+  gelaste ligger, en de SFB- en IFB-liggers (`sfb-ligger`, `ifb-ligger`) voor zover
+  het walsprofiel in de bibliotheek staat. De massa per meter uit de tabel is bij
+  elke maat de controle. De rechten op deze tabellen zijn niet vastgesteld
+  (`rights: unknown`); opname is een besluit van de gebruiker.
+- Herkomst noemt per bron de naam, het adres en de dag van raadplegen
+  (`provenance.sources`); de pagina toont die.
 
 ## Besluiten die op de gebruiker wachten
 

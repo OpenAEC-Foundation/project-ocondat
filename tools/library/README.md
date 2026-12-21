@@ -28,6 +28,7 @@ ifcx-reference validate <nieuwe-map>
 | `family.ifcx` van het kozijn, `materials.ifcx`, `schemas/*.ifcx` | bron, met de hand te wijzigen |
 | `shared/profiles/*/family.ifcx`, `nl/library.ifcx` | gemaakt uit `steelprofile.json` met `import-steel.mjs` |
 | `shared/profiles/hoedligger/family.ifcx` | gemaakt uit `sources/revit/*.json` met `import-revit.mjs`; die JSON schrijft de Revit-lezer (`rvt family <bestand> [familie-id]`) |
+| `shared/profiles/sfb-ligger`, `ifb-ligger` | gemaakt met `import-floor-beams.mjs` uit `sources/stm/hat-beams.json` (door `export-stm.py` uit de tabellen van de leverancier gehaald) en de walsprofielen van de bibliotheek |
 | `2d.ifcx`, `3d.ifcx` | gemaakt door de build; bewaart de hash van de bron; profielen hebben geen 3D |
 | `dist/` | gemaakt door de build; staat niet in git |
 
