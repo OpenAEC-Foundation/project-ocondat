@@ -3,6 +3,10 @@
 // manufacturers' catalogues. The section is the outline that the manufacturer's
 // catalogue draws, interlocks included (tools/library/export-sheet-piles.py).
 // A profile without such an outline is left out: its shape is not known.
+// The Larssen and Hoesch piles come from the manufacturer's handbook, tables and
+// drawings both (tools/library/export-terra-sheet-piles.py). That handbook draws
+// a section as a small picture, so the outline is the centre line of the picture
+// given the tabulated thicknesses.
 //   node tools/library/import-sheet-piles.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize, sha256 } from './src/ifcx.mjs';
@@ -11,11 +15,13 @@ import { updateCollection } from './src/collection.mjs';
 const root = new URL('../../', import.meta.url);
 const VERSION = '1.0.0';
 const DATE = '2026-12-21';
+const HANDBOOK_DATE = '2026-12-22';
 const IFC_DOCS = 'https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/';
 const T = (nl, en) => [{ language: 'nl', text: nl }, { language: 'en', text: en }];
 const text = readFileSync(new URL('tools/library/sources/open-geotechniek-studio/sheet-piles.json', root), 'utf8');
 const source = JSON.parse(text);
 const drawn = JSON.parse(readFileSync(new URL('tools/library/sources/arcelormittal/sheet-pile-outlines.json', root), 'utf8'));
+const handbook = JSON.parse(readFileSync(new URL('tools/library/sources/terra-infrastructure/sheet-piles.json', root), 'utf8'));
 const slug = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const SHAPES = { U: ['U-vormig', 'U-shaped'], Z: ['Z-vormig', 'Z-shaped'] };
@@ -50,16 +56,55 @@ const PARAMETERS = [
   value('Wpl', 'W_pl', 'cm3/m', 'Plastisch weerstandsmoment per meter wand', 'Plastic section modulus per metre of wall'),
 ];
 
+/** The outline that the handbook's drawing gave, counter-clockwise, or null when it gave none. */
+export function handbookOutlineOf(p) {
+  const found = handbook.outlines[p.id]?.outline;
+  if (!found) return null;
+  return signed(found) > 0 ? found : [...found].reverse();
+}
+
+/** Where the catalogue families come from; left holds the profiles without an outline. */
+function catalogueProvenance(manufacturer, left) {
+  const catalogue = source.sources.find((s) => (s.manufacturer ?? 'ArcelorMittal') === manufacturer);
+  return {
+    source: `${manufacturer}, ${catalogue.title}`,
+    sourceSha256: drawn.sha256,
+    rights: 'unknown',
+    sources: [
+      { name: `${manufacturer}, ${catalogue.title}, ${catalogue.edition}`, url: drawn.url, consulted: drawn.consulted, use: 'De doorsnede, zoals de catalogus haar tekent, en de waarden per meter wand' },
+      { name: 'Open Geotechniek Studio, apps/desktop/src/calc/library/sheet-piles.json', url: 'https://github.com/OpenAEC-Foundation/open-geotechniek-studio', consulted: DATE, use: 'De uit de catalogus overgenomen tabel' },
+    ],
+    note: `De doorsnede is de omtrek van één plank uit de tekening in de catalogus, met de sloten. De catalogus tekent per walsgroep één vorm; planken van dezelfde groep verschillen een halve tot een hele millimeter in dikte en delen hier die tekening. Reken daarom met de waarden van de catalogus, niet met de oppervlakte van de tekening.${left.length ? ` Niet opgenomen, omdat de catalogus er geen eigen tekening van heeft: ${left.join(', ')}.` : ''}`,
+  };
+}
+
+/** Where the handbook families come from. */
+function handbookProvenance(manufacturer, left) {
+  const name = `${manufacturer}, Steel section and steel beams, Technical handbook`;
+  return {
+    source: name,
+    sourceSha256: handbook.sha256,
+    rights: 'unknown',
+    sources: [{ name, url: handbook.url, consulted: handbook.consulted, use: 'De tekening van de doorsnede en de waarden per meter wand' }],
+    note: `De doorsnede is de hartlijn van de tekening van de fabrikant, met de diktes van flens en lijf uit de tabel; de sloten zijn vereenvoudigd. Het handboek tekent een plank als een klein plaatje, waaruit de dikte niet te meten is. De oppervlakte van de omtrek wijkt ten hoogste 8 % af van die in de tabel. Reken daarom met de waarden van het handboek, niet met de oppervlakte van de tekening.${left.length ? ` Niet opgenomen, omdat de tekening niet op schaal is of de omtrek meer dan 8 % van de tabel afwijkt: ${left.join(', ')}.` : ''}`,
+  };
+}
+
 export function build() {
+  // A section of the handbook is made from the handbook; the table of the
+  // geotechnical source lists the same sections as "TKL ...".
+  const own = new Set(handbook.profiles.map((p) => p.id.toUpperCase().replaceAll(' ', '')));
   const groups = new Map();
-  for (const p of source.profiles) groups.set(`${p.manufacturer}|${p.series}`, [...(groups.get(`${p.manufacturer}|${p.series}`) ?? []), p]);
-  return [...groups.values()].map((profiles) => {
+  const add = (p, from) => groups.set(`${p.manufacturer}|${p.series}`, { ...from, profiles: [...(groups.get(`${p.manufacturer}|${p.series}`)?.profiles ?? []), p] });
+  for (const p of source.profiles) if (!own.has(p.id.toUpperCase().replaceAll(' ', ''))) add(p, { outlineOf, provenance: catalogueProvenance, date: DATE });
+  for (const p of handbook.profiles) add(p, { outlineOf: handbookOutlineOf, provenance: handbookProvenance, date: HANDBOOK_DATE });
+  return [...groups.values()].map(({ profiles, outlineOf: outlineFor, provenance, date }) => {
     const [{ manufacturer, series, shape }] = profiles;
     const id = `damwand-${slug(series.split(' (')[0])}`;
     const path = `/library/shared/profiles/${id}`;
     const left = [];
     const types = profiles.flatMap((p) => {
-      const outline = outlineOf(p);
+      const outline = outlineFor(p);
       if (!outline) { left.push(p.id); return []; }
       const values = {
         b: p.widthMm, h: p.wallHeightMm, tf: p.flangeMm, tw: p.webMm, A: p.areaCm2PerM, G: p.massKgPerM2, I: p.iCm4PerM, Wel: p.welCm3PerM,
@@ -71,9 +116,8 @@ export function build() {
     if (!types.length) return null;
     const parameters = PARAMETERS.filter((q) => types.some((t) => t.values[q.name] !== undefined))
       .map((q) => (types.every((t) => t.values[q.name] !== undefined) ? q : { ...q, default: { number: 0 } }));
-    const catalogue = source.sources.find((s) => (s.manufacturer ?? 'ArcelorMittal') === manufacturer);
     const document = serialize({
-      header: header(`urn:openaec${path.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
+      header: header(`urn:openaec${path.replaceAll('/', ':')}:${VERSION}`, VERSION, date),
       imports: [{ uri: SCHEMA_ID }],
       schemas: {},
       data: [{
@@ -88,16 +132,7 @@ export function build() {
             { system: 'IFC 4.3', code: 'IfcArbitraryClosedProfileDef', uri: `${IFC_DOCS}IfcArbitraryClosedProfileDef.htm`, reason: 'bSDD bevat geen profieldefinities.' },
             { system: 'NL-SfB 2005', reason: 'Een profiel is geen bouwdeel; de code hoort bij het element dat het gebruikt.' },
           ],
-          'openaec::library::provenance': {
-            source: `${manufacturer}, ${catalogue.title}`,
-            sourceSha256: drawn.sha256,
-            rights: 'unknown',
-            sources: [
-              { name: `${manufacturer}, ${catalogue.title}, ${catalogue.edition}`, url: drawn.url, consulted: drawn.consulted, use: 'De doorsnede, zoals de catalogus haar tekent, en de waarden per meter wand' },
-              { name: 'Open Geotechniek Studio, apps/desktop/src/calc/library/sheet-piles.json', url: 'https://github.com/OpenAEC-Foundation/open-geotechniek-studio', consulted: DATE, use: 'De uit de catalogus overgenomen tabel' },
-            ],
-            note: `De doorsnede is de omtrek van één plank uit de tekening in de catalogus, met de sloten. De catalogus tekent per walsgroep één vorm; planken van dezelfde groep verschillen een halve tot een hele millimeter in dikte en delen hier die tekening. Reken daarom met de waarden van de catalogus, niet met de oppervlakte van de tekening.${left.length ? ` Niet opgenomen, omdat de catalogus er geen eigen tekening van heeft: ${left.join(', ')}.` : ''}`,
-          },
+          'openaec::library::provenance': provenance(manufacturer, left),
           'openaec::parametric::parameters': parameters,
           'openaec::parametric::formulas': [],
           'openaec::parametric::constraints': [],

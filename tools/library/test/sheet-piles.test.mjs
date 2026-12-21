@@ -3,18 +3,19 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readFamily, resolve } from '../src/engine.mjs';
 import { familiesFor } from '../src/hatch.mjs';
-import { build, outlineOf } from '../import-sheet-piles.mjs';
+import { build, handbookOutlineOf, outlineOf } from '../import-sheet-piles.mjs';
 
 const library = (path) => readFileSync(new URL(`../../../library/${path}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const source = JSON.parse(readFileSync(new URL('../sources/open-geotechniek-studio/sheet-piles.json', import.meta.url), 'utf8'));
+const handbook = JSON.parse(readFileSync(new URL('../sources/terra-infrastructure/sheet-piles.json', import.meta.url), 'utf8'));
 const close = (a, b, tolerance = 1e-6) => assert.ok(Math.abs(a - b) < tolerance, `${a} is not ${b}`);
 const family = (id) => readFamily(JSON.parse(library(`shared/profiles/${id}/family.ifcx`)));
 
 test('the sheet pile families are the ones in the library, and only profiles with a real outline are in', () => {
   const made = build();
-  assert.deepEqual(made.map((f) => f.path.split('/').pop()), ['damwand-az', 'damwand-au', 'damwand-pu', 'damwand-gu']);
+  assert.deepEqual(made.map((f) => f.path.split('/').pop()), ['damwand-az', 'damwand-au', 'damwand-pu', 'damwand-gu', 'damwand-larssen', 'damwand-hoesch']);
   for (const { path, document } of made) assert.equal(document, library(`${path.replace('/library/', '')}/family.ifcx`));
-  assert.equal(made.reduce((n, f) => n + f.sizes, 0), 77);
+  assert.equal(made.reduce((n, f) => n + f.sizes, 0), 77 + 53 + 13);
   assert.equal(outlineOf(source.profiles.find((p) => p.manufacturer === 'Nippon Steel')), null);
 });
 
@@ -55,6 +56,62 @@ test('a size keeps the values per metre of wall that the catalogue gives', () =>
   const pu = family('damwand-pu');
   assert.equal(new Set(pu.types.map((t) => t.id)).size, pu.types.length);
   assert.ok(pu.types.some((t) => t.id === 'pu-18-plus-1') && pu.types.some((t) => t.id === 'pu-18-1'));
+});
+
+test('a pile of the handbook has a closed counter-clockwise outline with the steel of the table', () => {
+  for (const [id, shape] of [['damwand-larssen', 'U'], ['damwand-hoesch', 'Z']]) {
+    const piles = family(id);
+    assert.deepEqual([piles.identity.lod, piles.identity.material, piles.provenance.rights], [300, 'steel', 'unknown']);
+    assert.equal(piles.provenance.sources[0].url, handbook.url);
+    assert.equal(piles.provenance.sources[0].consulted, '2026-12-22');
+    assert.equal(new Set(piles.types.map((t) => t.id)).size, piles.types.length);
+    for (const type of piles.types) {
+      const row = handbook.profiles.find((p) => p.id === type.name);
+      assert.equal(row.shape, shape);
+      const { profiles, values } = resolve(piles, type.path);
+      assert.equal(profiles[0].loops.length, 1);
+      const points = profiles[0].loops[0];
+      assert.ok(points.length >= 12 && points.length <= 80, `${type.name}: ${points.length} points`);
+      assert.ok(points.every((p, i) => Math.hypot(p[0] - points[(i + 1) % points.length][0], p[1] - points[(i + 1) % points.length][1]) > 0.5), `${type.name} repeats a point`);
+      assert.ok(profiles[0].area > 0, `${type.name} runs clockwise`);
+      const ratio = profiles[0].area / 100 / row.singleAreaCm2;
+      assert.ok(Math.abs(ratio - 1) <= 0.08, `${type.name}: ${ratio.toFixed(3)} times the area of the table`);
+      assert.deepEqual([values.b, values.h, values.tf, values.tw, values.A], [row.widthMm, row.wallHeightMm, row.flangeMm, row.webMm, row.areaCm2PerM]);
+      // The interlocks lie a pile width apart, so the outline is a little wider than the pile.
+      const [xs, ys] = [points.map((p) => p[0]), points.map((p) => p[1])];
+      const width = Math.max(...xs) - Math.min(...xs);
+      assert.ok(width > values.b && width < values.b * 1.13, `${type.name}: ${width} for a pile of ${values.b}`);
+      const height = (Math.max(...ys) - Math.min(...ys)) / values.h;
+      // A Z pile is as high as its wall; a U pile reaches from its flange to just past the wall axis.
+      assert.ok(shape === 'Z' ? Math.abs(height - 1) < 0.01 : height > 0.52 && height < 0.6, `${type.name}: ${height.toFixed(3)} of the wall height`);
+    }
+  }
+});
+
+test('a U pile of the handbook is symmetric and its interlocks lie a pile width apart', () => {
+  const piles = family('damwand-larssen');
+  for (const type of piles.types) {
+    const { profiles, values } = resolve(piles, type.path);
+    const points = profiles[0].loops[0];
+    const has = (x, y) => points.some((p) => Math.abs(p[0] - x) < 0.25 && Math.abs(p[1] - y) < 0.25);
+    assert.ok(points.every(([x, y]) => has(-x, y)), `${type.name} is not symmetric`);
+    // The interlock straddles the line half a pile width from the middle.
+    const beyond = points.filter(([x]) => x < -values.b / 2).length;
+    assert.ok(beyond > 0 && points.some(([x, y]) => x > -values.b / 2 && x < -values.b / 2 + 40 && y > 0), `${type.name}: no interlock at half the width`);
+  }
+});
+
+test('a section of the handbook is made once, and one whose drawing does not fit is left out', () => {
+  const made = build();
+  const names = made.flatMap((f) => readFamily(JSON.parse(f.document)).types.map((t) => t.name.toUpperCase().replaceAll(' ', '')));
+  assert.equal(new Set(names).size, names.length);
+  assert.ok(names.includes('TKL603') && names.includes('HOESCH1707'));
+  assert.deepEqual(made.find((f) => f.path.endsWith('damwand-larssen')).left, ['tkL 603 N', 'tkL 602 +0,7']);
+  assert.equal(handbookOutlineOf({ id: 'tkL 603 N' }), null);
+  const larssen = family('damwand-larssen');
+  const { values } = resolve(larssen, larssen.types.find((t) => t.name === 'tkL 603').path);
+  assert.deepEqual([values.b, values.h, values.tf, values.tw, values.A, values.G, values.I, values.Wel, values.Wpl], [600, 320, 9.6, 8.2, 136.3, 107, 19199, 1200, 1386]);
+  assert.match(larssen.provenance.note, /hartlijn/);
 });
 
 test('a hatch that fits the thickness draws whole crosses from face to face', () => {

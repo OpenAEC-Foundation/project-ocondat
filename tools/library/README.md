@@ -33,6 +33,7 @@ ifcx-reference validate <nieuwe-map>
 | `shared/standards/hatches.ifcx` | gemaakt met `import-standards.mjs` uit `sources/open-bim-suite/hatches-nl.json` |
 | `nl/28-draagconstructie/ligger-*`, `kolom-*` | gemaakt met `import-members.mjs` uit de staalprofielen van de bibliotheek |
 | `shared/profiles/damwand-*` | gemaakt met `import-sheet-piles.mjs` uit `sources/open-geotechniek-studio/sheet-piles.json` en de omtrekken in `sources/arcelormittal/` (met `export-sheet-piles.py` uit de catalogus gehaald) |
+| `shared/profiles/damwand-larssen`, `damwand-hoesch` | gemaakt met `import-sheet-piles.mjs` uit `sources/terra-infrastructure/sheet-piles.json`: de tabellen en de hartlijn van de doorsnedetekeningen uit het handboek van de fabrikant (met `export-terra-sheet-piles.py` uit de pdf gehaald) |
 | `sources/normen/*.json` | formules per norm, met de hand en door lezen van de norm geschreven; controleer met `check-formulas.mjs` en zet ze met `typeset-formulas.mjs` (beide vragen het pad naar de rekenkern van Open CalcSheet Studio) |
 | `shared/normen/formules.ifcx` | gemaakt met `import-texts.mjs` uit `sources/open-calcsheet-studio/formulas.json` (met `export-formulas.mjs` uit Open CalcSheet Studio gehaald) |
 | `nl/bestek/bestek.ifcx`, `nl/uitvoering/technieken.ifcx` | gemaakt met `import-texts.mjs` uit `sources/open-requirements-studio/bestek.json` (met `export-specifications.py` uit de TOML-bestanden gehaald) en `sources/techniques/technieken.json` (met de hand geschreven) |
