@@ -526,7 +526,12 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   familie parametrisch maakt: formules, gelabelde maten, gelijke verdelingen,
   uitlijningen en gekoppelde eigenschappen. Alle 88 families van de uitgave 2019
   worden gelezen. Dat werk staat op een eigen branch van de lezer en is nog niet
-  met de API vergeleken; de omzetting naar IFCX is de volgende stap.
+  met de API vergeleken.
+- De eerste familie is omgezet: de hoedligger (`shared/profiles/hoedligger`) uit
+  `28_SF_THQ.rfa`. `tools/library/import-revit.mjs` neemt parameters en formules
+  over, lost de plaats van elk referentievlak op uit de gelabelde maten en
+  gelijke verdelingen, en legt de hoeken van de schets op die vlakken. Gelabelde
+  hoekmaten worden nog niet omgezet; bogen in een schets ook niet.
 
 ## Besluiten die op de gebruiker wachten
 

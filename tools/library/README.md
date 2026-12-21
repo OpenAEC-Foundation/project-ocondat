@@ -27,13 +27,17 @@ ifcx-reference validate <nieuwe-map>
 |---|---|
 | `family.ifcx` van het kozijn, `materials.ifcx`, `schemas/*.ifcx` | bron, met de hand te wijzigen |
 | `shared/profiles/*/family.ifcx`, `nl/library.ifcx` | gemaakt uit `steelprofile.json` met `import-steel.mjs` |
+| `shared/profiles/hoedligger/family.ifcx` | gemaakt uit `sources/revit/*.json` met `import-revit.mjs`; die JSON schrijft de Revit-lezer (`rvt family <bestand> [familie-id]`) |
 | `2d.ifcx`, `3d.ifcx` | gemaakt door de build; bewaart de hash van de bron; profielen hebben geen 3D |
 | `dist/` | gemaakt door de build; staat niet in git |
 
 ## Grenzen
 
-- Constraints: afstand, uitlijnen en zichtbaarheid. Nodes: acht profielvormen,
-  `extrude`, `box`, `divide` en `boxes`. Geneste families zijn er nog niet.
+- Constraints: afstand, uitlijnen en zichtbaarheid. Nodes: acht profielvormen, een
+  vrij profiel (`outline`), `extrude`, `box`, `divide` en `boxes`. Geneste families
+  zijn er nog niet.
+- Uit Revit-families komen formules, referentievlakken, gelabelde maten, gelijke
+  verdelingen en rechte schetslijnen mee. Gelabelde hoekmaten en bogen nog niet.
 - Het kozijn is vereenvoudigd: geen sponningen, glaslatten of draaiende delen.
 - De build bewaakt nog niet dat een uitgebrachte versie ongewijzigd blijft. Dat moet
   er zijn voor de eerste publicatie.
