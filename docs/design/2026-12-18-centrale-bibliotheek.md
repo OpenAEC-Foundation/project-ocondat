@@ -421,14 +421,23 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
 | De rekenkern is JavaScript zonder afhankelijkheden | dezelfde code rekent bij het bouwen en op de webpagina |
 | De eerste pagina wordt in deze repository gemaakt | de website zelf blijft ongewijzigd tot er akkoord is |
 
+## Licentie (besloten 21 december 2026)
+
+- Inhoud van de bibliotheek valt onder CC BY 4.0: vrij te gebruiken, ook
+  commercieel, met bronvermelding. Zie `library/LICENSE.md`.
+- Nieuwe inhoud krijgt meteen CC BY 4.0. Wie bijdraagt, stemt daarmee in.
+- Bestaande gegevens houden LGPL-3.0 tot iedereen die eraan heeft bijgedragen
+  toestemming geeft. Dat geldt nu voor de HEA-profielen uit `steelprofile.json`.
+  De controle staat geen andere licentie toe.
+- Prijzen en normen van anderen houden de licentie van hun bron en worden alleen
+  opgenomen als die publicatie toestaat.
+- Programmacode blijft LGPL-3.0.
+
 ## Besluiten die op de gebruiker wachten
 
 1. Mag Halfen-, ArcelorMittal- en communitymateriaal openbaar staan, en waar komt
    het privé-archief voor bestanden zonder vastgestelde rechten?
-2. Welke licentie geldt voor de inhoud? De repository is LGPL-3.0, maar
-   `Libraries/Netherlands` noemt GPL-3.0. Voor data past CC BY 4.0 beter; dat
-   vraagt toestemming van iedereen die heeft bijgedragen.
-3. Mag het parametermodel uit de besloten OpenAEC-repository hier openbaar worden?
-4. Mag het opschonen beginnen (verwijderen en verplaatsen van bestaande bestanden)?
-5. Mag de bibliotheek op de website komen, en wanneer?
-6. Wat antwoorden we op issue #3 en pull request #2?
+2. Mag het parametermodel uit de besloten OpenAEC-repository hier openbaar worden?
+3. Mag het opschonen beginnen (verwijderen en verplaatsen van bestaande bestanden)?
+4. Mag de bibliotheek op de website komen, en wanneer?
+5. Wat antwoorden we op issue #3 en pull request #2?

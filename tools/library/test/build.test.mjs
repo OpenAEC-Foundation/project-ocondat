@@ -59,3 +59,13 @@ test('library text can only enter the page as text', () => {
     assert.doesNotMatch(code, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/);
   }
 });
+
+test('content is CC BY 4.0, or waits for the consent of earlier contributors', () => {
+  const families = loadLibrary().families.map((f) => f.family.identity);
+  assert.deepEqual(families.map((f) => [f.id, f.license, f.licenseStatus]).sort(), [
+    ['hea', 'LGPL-3.0', 'awaiting-consent'],
+    ['nl-vast-kozijn', 'CC-BY-4.0', 'final'],
+  ]);
+  assert.match(change((l) => { l.families[1].family.identity.license = 'CC-BY-SA-4.0'; }), /licence must be CC-BY-4.0/);
+  assert.match(change((l) => { Object.assign(l.families[1].family.identity, { license: 'LGPL-3.0', licenseStatus: 'final' }); }), /licence must be CC-BY-4.0/);
+});

@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:shared:profiles:hea:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-19T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:shared:profiles:hea:1.0.0","sha256":"f054a4f3f4803abb4cd0a6d1a5a98f437842f40f74e34acacc5c6776c0d7842a"}},
+  "header": {"id":"urn:openaec:library:shared:profiles:hea:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-19T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:shared:profiles:hea:1.0.0","sha256":"a15cc7dcbc85117d0c3b4d97ccbb084be05f98ce914a1f0a7eb38d75e27a3493"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:shared:profiles:hea:1.0.0"},{"uri":"urn:openaec:library:shared:materials:1.0.0"}],
   "schemas": {},
   "data": [

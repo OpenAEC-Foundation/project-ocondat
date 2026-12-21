@@ -217,7 +217,9 @@ async function component(list, id, typeId, current) {
         el('dl', { class: 'origin' },
           el('dt', {}, 'Versie'), el('dd', {}, `${family.identity.version} (proef)`),
           el('dt', {}, 'Bron'), el('dd', {}, provenance.source),
-          el('dt', {}, 'Licentie'), el('dd', {}, `${family.identity.license}${family.identity.licenseStatus === 'under-review' ? ', wordt nog herzien' : ''}`),
+          el('dt', {}, 'Licentie'), el('dd', {}, family.identity.license === 'CC-BY-4.0'
+            ? link('https://creativecommons.org/licenses/by/4.0/deed.nl', 'CC BY 4.0')
+            : `${family.identity.license}, wordt CC BY 4.0 na toestemming van de bijdragers`),
           ...family.classification.flatMap((c) => [el('dt', {}, c.system), el('dd', {}, link(c.uri, c.code))])),
         provenance.note ? el('p', { class: 'small', style: 'margin-top:12px' }, provenance.note) : null)),
   );

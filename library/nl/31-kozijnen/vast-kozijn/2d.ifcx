@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:31-kozijnen:vast-kozijn:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-19T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:31-kozijnen:vast-kozijn:1.0.0","sha256":"c6109bab8f8c3f166a225951b039f51387a0ba863281854d84b061e0bf35d5da"}},
+  "header": {"id":"urn:openaec:library:nl:31-kozijnen:vast-kozijn:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-19T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:31-kozijnen:vast-kozijn:1.0.0","sha256":"54ca1ce54203ab33d259eaed2a8161dbb2dadde5813f5297c6d4855bcd77cbf4"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:31-kozijnen:vast-kozijn:1.0.0"}],
   "schemas": {},
   "data": [
