@@ -62,8 +62,8 @@ test('text keeps its words and a hatch becomes a filled area', () => {
 test('every 2D file of the library opens and every size has a drawing', () => {
   const read2d = (path) => read(JSON.parse(readFileSync(new URL(`../../../library/${path}/2d.ifcx`, import.meta.url), 'utf8')));
   const floor = read2d('nl/23-vloeren/kanaalplaatvloer');
-  assert.equal(floor.layouts.length, 12);
-  const drawing = flatten(floor, floor.layouts.find((l) => l.path.includes('/types/200-standaard/')).path);
+  assert.equal(floor.layouts.length, 6);
+  const drawing = flatten(floor, floor.layouts.find((l) => l.path.includes('/types/kp-200/')).path);
   assert.equal(drawing.count, 9, 'eight outlines and the hatch');
   close(drawing.bounds.x1 - drawing.bounds.x0, 1196);
   const beam = read2d('nl/28-draagconstructie/hoedligger-gelast');

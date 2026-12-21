@@ -552,8 +552,18 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   BIM Suite (oorspronkelijk uit het INB-Template), onder `openaec::hatchstandard`
   zoals Open BIM Suite die kent. Een arcering is een tegel met tekens; 61 van de 95
   bestaan uit hele lijnen en hebben ook hun lijnfamilies. De API geeft het bestand
-  onder `standards/`. Lijnstijlen, tekststijlen, maatvoeringsstijlen en lagen
-  staan er nog niet in.
+  onder `standards/`.
+- `shared/standards/drawing.ifcx` is de Nederlandse tekenstandaard van Open BIM
+  Suite, in dezelfde vorm (`openaec::drawing::*`) maar met leesbare paden: 15
+  lijnpatronen (ISO 128-2), 9 pendiktes, 11 lijnstijlen, 5 teksthoogten, de schalen
+  en 20 soorten tekeningen. De pagina `standards/` toont alles met voorbeelden.
+  Maatvoeringsstijlen en lagen heeft geen van de bronnen; die staan er niet in.
+- De kanaalplaatvloer is generiek en parametrisch (`hollowCore`): breedte, dikte,
+  aantal kanalen, hun breedte, hoogte, plaats en afstand. De maten per dikte zijn
+  gemeten aan de doorsneden van een leverancier en afgerond; de randprofilering
+  ontbreekt, waardoor de doorsnede 2 tot 8 procent meer beton heeft dan de gemeten
+  vorm. Van andere leveranciers zijn online alleen gewichten en breedten gevonden,
+  geen doorsneden; die zijn niet opgenomen.
 - Een gebied van een vaste doorsnede noemt zijn arcering: prefab beton krijgt
   NEN 47 teken 6, isolatie teken 17. De pagina en de IFCCAD-tekening (als
   `ifccad::hatch` met lijnfamilies) tekenen die voor schaal 1:10.

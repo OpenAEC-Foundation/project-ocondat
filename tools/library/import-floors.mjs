@@ -88,8 +88,75 @@ export function shapeOf({ w, h, paths }) {
 
 const size = (name, symbol, nl, en) => ({ name, symbol, kind: 'length', unit: 'mm', role: 'fixed', minimum: 0.1, names: T(nl, en) });
 
+// The generic hollow core slab. Its sizes are measured from the sections of the
+// source and rounded to whole millimetres: width and number of the cores, their
+// height, the concrete under them and their distance centre to centre.
+const GENERIC = [
+  { h: 150, n: 11, bk: 65, hk: 80, eo: 35, s: 100 },
+  { h: 200, n: 7, bk: 117, hk: 129, eo: 36, s: 157 },
+  { h: 260, n: 7, bk: 117, hk: 180, eo: 45, s: 157 },
+  { h: 320, n: 5, bk: 166, hk: 237, eo: 43, s: 221 },
+  { h: 400, n: 5, bk: 166, hk: 317, eo: 43, s: 221 },
+  { h: 500, n: 5, bk: 164, hk: 417, eo: 43, s: 221 },
+];
+
+export function buildGeneric() {
+  const path = '/library/nl/23-vloeren/kanaalplaatvloer';
+  const size = (name, symbol, nl, en, extra = {}) => ({ name, symbol, kind: 'length', unit: 'mm', role: 'type', minimum: 1, ...extra, names: T(nl, en) });
+  const parameters = [
+    size('b', 'b', 'Breedte', 'Width', { minimum: 100 }),
+    size('h', 'h', 'Dikte', 'Depth', { minimum: 50 }),
+    { name: 'n', symbol: 'n', kind: 'integer', unit: '1', role: 'type', minimum: 1, maximum: 30, names: T('Aantal kanalen', 'Number of cores') },
+    size('bk', 'b_k', 'Breedte kanaal', 'Core width'),
+    size('hk', 'h_k', 'Hoogte kanaal', 'Core height'),
+    size('eo', 'e_o', 'Beton onder het kanaal', 'Concrete below the core'),
+    size('s', 's', 'Afstand kanalen, hart op hart', 'Core spacing, centre to centre'),
+    { name: 'eb', symbol: 'e_b', kind: 'length', unit: 'mm', role: 'computed', names: T('Beton boven het kanaal', 'Concrete above the core') },
+  ];
+  const types = GENERIC.map((g) => ({ id: `kp-${g.h}`, name: `Kanaalplaat ${g.h}`, aliases: [`KPV ${g.h}`, `kanaalplaatvloer ${g.h}`], values: { b: 1196, ...g } }));
+  const document = serialize({
+    header: header(`urn:openaec${path.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
+    imports: [{ uri: SCHEMA_ID }],
+    schemas: {},
+    data: [{
+      path,
+      children: Object.fromEntries(types.map((t) => [t.id, `${path}/types/${t.id}`])),
+      attributes: {
+        'openaec::label': 'Kanaalplaatvloer',
+        'openaec::library::family': { id: 'nl-kanaalplaatvloer', version: VERSION, status: 'proof', category: 'floors', region: 'NL', license: 'CC-BY-4.0', licenseStatus: 'final', lod: 300 },
+        'openaec::library::names': T('Kanaalplaatvloer', 'Hollow core slab'),
+        'openaec::library::descriptions': T('Voorgespannen betonplaat met holle kanalen, generiek: breedte, dikte en kanalen zijn in te stellen.', 'Prestressed concrete slab with hollow cores, generic: width, depth and cores can be set.'),
+        'openaec::library::classification': [
+          { system: 'IFC 4.3', code: 'IfcSlab', uri: 'https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlab' },
+          { system: 'NL-SfB 2005', reason: 'Hangt af van de plaats van de vloer in het gebouw.' },
+        ],
+        'openaec::library::provenance': {
+          source: 'OpenAEC Library, generieke kanaalplaat',
+          sourceSha256: source.sha256,
+          rights: 'own',
+          sources: [{ name: `Open PDF Studio (uitgave ${source.commit}), js/symbols/data/vbi-vloeren.js`, url: source.url, consulted: source.consulted, use: 'Gemeten: aantal, breedte, hoogte en plaats van de kanalen per dikte' }],
+          note: 'Generieke doorsnede: een rechthoek met kanalen met ronde uiteinden. De maten per dikte zijn gemeten aan doorsneden van een leverancier en afgerond op hele millimeters; de randprofilering en de voegen zijn weggelaten. Voor een pasplaat pas je de breedte en het aantal kanalen aan.',
+        },
+        'openaec::library::sectionHatch': HATCH.concrete,
+        'openaec::parametric::parameters': parameters,
+        'openaec::parametric::formulas': [{ parameter: 'eb', expression: 'h - eo - hk' }],
+        'openaec::parametric::constraints': [],
+        'openaec::nodes': { version: '0.1', nodes: [{ id: 'doorsnede', type: 'hollowCore@1', inputs: ['b', 'h', 'n', 'bk', 'hk', 'eo', 's'].map((name) => ({ name, expression: name })) }] },
+      },
+    }, ...types.map((t) => ({
+      path: `${path}/types/${t.id}`,
+      attributes: {
+        'openaec::label': t.name,
+        'openaec::library::type': { id: t.id, family: path, status: 'active', aliases: t.aliases, values: Object.entries(t.values).map(([parameter, number]) => ({ parameter, number })) },
+      },
+    }))],
+  });
+  return { path, document };
+}
+
 export function build() {
-  return source.families.map((f) => {
+  // The hollow core slab is generic; the insulated floors keep the fixed sections of the source.
+  return [buildGeneric(), ...source.families.filter((f) => f.id !== 'kanaalplaatvloer').map((f) => {
     const { prefix, name, text } = FAMILIES[f.id];
     const path = `/library/nl/23-vloeren/${f.id}`;
     const types = f.variants.map((v) => ({ id: slug(v.label), name: `${prefix} ${v.label}`, aliases: [v.label], values: { b: v.w, h: v.h }, shape: shapeOf(v) }));
@@ -131,7 +198,7 @@ export function build() {
       }))],
     });
     return { path, document };
-  });
+  })];
 }
 
 if (process.argv[1]?.replaceAll('\\', '/').endsWith('import-floors.mjs')) {

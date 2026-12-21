@@ -84,7 +84,7 @@ function writeDist(library, derived, target) {
     `schemas/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text,
   ));
   // Drawing standards, such as the hatches.
-  const standards = library.sources.filter((s) => s.document.data.some((n) => n.attributes?.['openaec::library::hatch']))
+  const standards = library.sources.filter((s) => s.file.startsWith('shared/standards/'))
     .map((s) => publish(`standards/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
   const materials = library.materialSources.map((s) => publish(`materials/${dirname(s.file).replaceAll('/', '-')}/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
 

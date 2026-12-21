@@ -42,17 +42,35 @@ test('the standards file is the one in the library and holds every hatch', () =>
 
 test('a precast floor carries the precast hatch into its IFCCAD drawing', () => {
   const family = readFamily(JSON.parse(library('nl/23-vloeren/kanaalplaatvloer/family.ifcx')));
-  const type = family.types.find((t) => t.id === '200-standaard');
+  const type = family.types.find((t) => t.id === 'kp-200');
   assert.equal(resolve(family, type.path).profiles[0].hatch.key, 'nen47-6');
   const drawing = JSON.parse(library('nl/23-vloeren/kanaalplaatvloer/2d.ifcx'));
-  const hatch = drawing.data.find((n) => n.path.includes('/types/200-standaard/') && n.attributes['ifccad::hatch']).attributes['ifccad::hatch'];
+  const hatch = drawing.data.find((n) => n.path.includes('/types/kp-200/') && n.attributes['ifccad::hatch']).attributes['ifccad::hatch'];
   assert.equal(hatch.fill.name, 'nen47-6');
   // Drawn for a scale of 1:10.
   close(hatch.fill.families[0].offset[1], 11.25);
   close(hatch.fill.families[0].angle, Math.PI / 4);
   assert.equal(hatch.loops.length, 8, 'the outline and seven cores');
   const model = read(drawing);
-  const shown = flatten(model, model.layouts.find((l) => l.path.includes('/types/200-standaard/')).path);
+  const shown = flatten(model, model.layouts.find((l) => l.path.includes('/types/kp-200/')).path);
   assert.deepEqual(shown.items.map((i) => i.kind).filter((k) => k === 'pattern').length, 1);
   close(shown.items.find((i) => i.kind === 'pattern').families[0].spacing, 11.25);
+});
+
+test('the drawing standard is the one in the library, in the form Open BIM Suite gives it', async () => {
+  const { buildDrawing } = await import('../import-standards.mjs');
+  const text = buildDrawing();
+  assert.equal(text, library('shared/standards/drawing.ifcx'));
+  const { data } = JSON.parse(text);
+  const count = (attribute) => data.filter((n) => n.attributes[attribute]).length;
+  assert.deepEqual(['linestyle', 'pen', 'line', 'textstyle', 'kind'].map((k) => count(`openaec::drawing::${k}`)), [15, 9, 11, 5, 20]);
+  const source = JSON.parse(readFileSync(new URL('../sources/open-bim-suite/drawing-standard-nl.json', import.meta.url), 'utf8'));
+  for (const node of source.data) {
+    for (const [attribute, value] of Object.entries(node.attributes)) {
+      if (attribute.startsWith('openaec::drawing::')) assert.ok(data.some((n) => JSON.stringify(n.attributes[attribute]) === JSON.stringify(value)), `${attribute} ${value.key}`);
+    }
+  }
+  const hidden = data.find((n) => n.attributes['openaec::drawing::line']?.key === 'hidden').attributes['openaec::drawing::line'];
+  assert.deepEqual([hidden.pen, hidden.pattern], ['0.18', 'dashed']);
+  assert.ok(data.every((n) => /^\/library\/shared\/standards\/drawing\/nl(\/[a-z0-9-]+)*$/.test(n.path)), 'readable paths');
 });
