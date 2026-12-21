@@ -519,6 +519,14 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
 - Prijzen en normen van anderen houden de licentie van hun bron en worden alleen
   opgenomen als die publicatie toestaat.
 - Programmacode blijft LGPL-3.0.
+- De BIM Tutorials-bibliotheek (Revit, uitgaven 2019, 2022 en 2023) mag openbaar
+  worden omgezet en gepubliceerd; besloten 21 december 2026. De herkomst van elke
+  omgezette familie verwijst naar die bibliotheek.
+- De Revit-lezer van Open BIM Suite leest sinds 21 december 2026 ook wat een
+  familie parametrisch maakt: formules, gelabelde maten, gelijke verdelingen,
+  uitlijningen en gekoppelde eigenschappen. Alle 88 families van de uitgave 2019
+  worden gelezen. Dat werk staat op een eigen branch van de lezer en is nog niet
+  met de API vergeleken; de omzetting naar IFCX is de volgende stap.
 
 ## Besluiten die op de gebruiker wachten
 
