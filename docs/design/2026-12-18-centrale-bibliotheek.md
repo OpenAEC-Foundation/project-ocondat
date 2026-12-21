@@ -194,6 +194,48 @@ controleren". Ter controle zijn de massa's van HEA, HEB, HEM, IPE, INP, UPE en
 UNP vergeleken met de tabellen van Bouwen met Staal; die tabellen zelf zijn niet
 overgenomen.
 
+## Eén geheel met Open BIM Suite (besloten 21 december 2026)
+
+Open BIM Suite heeft een eigen bibliotheek in IFCX (`crates/bim-library`, en de
+losse Open BIM Library met 747 objecten en 362 lineaire types). Die is sterk in
+materialen (arceringen per norm, sterkteklassen, fysica), laagopbouwen,
+systeemtypes, LOD en IFC-eigenschappen, maar kent geen parametriek: een object is
+een blok van zijn maat. Ocondat is sterk in parametrische families, 2D en 3D,
+versies, herkomst en de API.
+
+Om één geheel te maken:
+
+- **Ocondat is de bron.** Open BIM Suite leest de bibliotheek via de API, zoals
+  het nu de index van de Open BIM Library leest. De inhoud van die bibliotheek
+  verhuist naar Ocondat.
+- **Waar Open BIM Suite al een schema heeft, geldt dat schema**:
+  `openaec::material`, `openaec::buildup`, `openaec::hatchstandard`,
+  `openaec::profile`, `openaec::lineartype`, `openaec::objecttype`,
+  `nlsfb::class` en IFC's eigen eigenschappen als `bsi::ifc::prop::*`. De eigen
+  varianten in Ocondat (`openaec::library::material`, de wanden en vloeren van één
+  laag) gaan daarin op.
+- **De parametrische laag van Ocondat komt erbovenop**: `openaec::library::family`
+  en `::type`, `openaec::parametric::*` en `openaec::nodes`. Een familie schrijft
+  per type ook de vaste vorm die Open BIM Suite verwacht (bijvoorbeeld
+  `openaec::profile` met de IFC-attribuutnamen), zodat een programma zonder
+  rekenkern het onderdeel toch gebruikt.
+- **LOD in twee lagen, zoals Open BIM Suite ze al kent**: het
+  ontwikkelingsniveau van een type (LOD 200, 300, 350, 400: hoe ver maat,
+  materiaal en eigenschappen vastliggen) en het detailniveau van een tekening
+  (200 omtrek, 350 lagen en arcering, 500 alles). Elke familie levert zijn
+  weergave per detailniveau.
+- **Paden blijven leesbaar** (`/library/shared/profiles/hea`), omdat de API ze
+  toont. Open BIM Suite gebruikt nu UUID's afgeleid van een sleutel; de sleutel
+  wordt daar het leesbare pad.
+- **Op de pagina** is van elk onderdeel de IFCX-code te zien. Materialen maken
+  gebeurt in de materiaaleditor van Open BIM Suite; de bibliotheekpagina krijgt
+  een eenvoudige editor die een IFCX-bestand oplevert om in te sturen.
+
+Revit-families gaan via de Revit-lezer van Open BIM Suite naar IFCX. Die lezer
+haalt parameternamen, waarden per type, materiaal- en zichtbaarheidskoppelingen en
+de vorm uit een familie; formules en maatbeperkingen nog niet. Een omgezette
+familie is dus een typetabel met vormen tot de lezer meer kan.
+
 ## Inhoud uit het INB-Template
 
 Uit het INB-Template (IFC4, LGPL-3.0) zijn overgenomen: 110 materialen met
