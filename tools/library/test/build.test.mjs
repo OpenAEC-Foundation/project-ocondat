@@ -52,3 +52,18 @@ test('all content is CC BY 4.0; older data may only wait for consent under LGPL-
   assert.match(change((l) => { Object.assign(hea(l), { license: 'CC-BY-SA-4.0', licenseStatus: 'awaiting-consent' }); }), /licence must be CC-BY-4.0/);
   assert.match(change((l) => { Object.assign(hea(l), { license: 'LGPL-3.0', licenseStatus: 'final' }); }), /licence must be CC-BY-4.0/);
 });
+
+test('the API has a search index and one endpoint per size', async () => {
+  const { build } = await import('../build.mjs');
+  build();
+  const dist = new URL('../../../dist/library/api/v1/', import.meta.url);
+  const search = JSON.parse(readFileSync(new URL('nl/search.json', dist)));
+  const library = loadLibrary();
+  assert.equal(search.length, library.families.reduce((n, f) => n + f.family.types.length, 0));
+  const hit = search.find((s) => s.aliases.includes('HE200A'));
+  const size = JSON.parse(readFileSync(new URL(hit.url, dist)));
+  assert.equal(size.name, 'HEA 200');
+  assert.equal(size.ifc, 'IfcIShapeProfileDef');
+  assert.equal(size.section.massPerMetre, 42.26);
+  assert.deepEqual(size.values.find((v) => v.name === 'tw'), { name: 'tw', symbol: 't_w', ifc: 'WebThickness', unit: 'mm', value: 6.5 });
+});

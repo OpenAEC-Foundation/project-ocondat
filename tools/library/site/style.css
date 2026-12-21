@@ -27,6 +27,7 @@ main:focus { outline: none; }
 .brand b { color: #F59E0B; }
 .brand span { font-weight: 500; margin-left: 6px; }
 .proof { font-size: 0.85rem; }
+.proof a { color: #FFF; }
 
 main { max-width: 1280px; margin: 0 auto; padding: clamp(24px, 4vw, 44px) clamp(16px, 4vw, 40px) 72px; }
 .intro { max-width: 62ch; margin-top: 10px; }
@@ -108,3 +109,23 @@ dl.origin dd { text-align: left; }
   dl.origin { grid-template-columns: 1fr; gap: 2px; }
   dl.origin dd { margin-bottom: 8px; }
 }
+
+/* API page */
+.doc { max-width: 900px; }
+.doc section { margin-top: 40px; }
+.doc h2 { margin-bottom: 12px; }
+.doc p + p { margin-top: 10px; }
+.try { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 10px; }
+.try label { flex: 1 1 260px; }
+.doc pre { background: #2A2A32; color: #F4F2EF; padding: 16px 18px; border-radius: 4px; overflow-x: auto; font: 0.85rem/1.5 "JetBrains Mono", ui-monospace, monospace; max-height: 460px; }
+.doc pre:empty { display: none; }
+.doc code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.88em; }
+.doc td code { white-space: nowrap; }
+.rules { padding-left: 20px; display: grid; gap: 6px; }
+
+/* Inside the website: the shared stylesheet sets its own type and spacing. */
+body.website { background: var(--ground); }
+body.website main { padding-top: clamp(28px, 5vw, 56px); }
+body.website h1, body.website h2 { color: var(--ink); }
+body.website p { max-width: none; }
+body.website .intro { max-width: 62ch; }

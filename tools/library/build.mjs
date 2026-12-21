@@ -3,7 +3,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { readFamily } from './src/engine.mjs';
+import { readFamily, resolve } from './src/engine.mjs';
 import { readMaterials, representations, sha256 } from './src/ifcx.mjs';
 import { checkFamily, checkPaths } from './src/validate.mjs';
 
@@ -67,6 +67,9 @@ export function staleFiles(library, derived = derivedFiles(library)) {
   }).map(({ file }) => file);
 }
 
+const DENSITY = 7850;
+const round = (value, digits) => Math.round(value * 10 ** digits) / 10 ** digits;
+
 function writeDist(library, derived, target) {
   const put = (path, content) => {
     const full = join(target, 'library', path);
@@ -107,6 +110,27 @@ function writeDist(library, derived, target) {
       },
     };
     put(`api/v1/families/${id}/index.json`, { id, latest: version, versions: [{ version, files: item.files }] });
+    // One small endpoint per size, so a tool can fetch exactly what it needs.
+    const ifc = family.classification.find((c) => c.system === 'IFC 4.3')?.code;
+    for (const type of family.types) {
+      const { values, profiles } = resolve(family, type.path);
+      const area = profiles.reduce((sum, p) => sum + p.area, 0);
+      put(`api/v1/${base}/types/${type.id}.json`, {
+        family: id,
+        familyVersion: version,
+        id: type.id,
+        name: type.name,
+        aliases: type.aliases,
+        status: type.status,
+        ifc,
+        values: family.parameters.map((p) => ({
+          name: p.name, symbol: p.symbol, ifc: p.ifc, unit: p.unit, value: values[p.name],
+        })),
+        ...(category === 'profiles' ? { section: { area: round(area, 1), areaUnit: 'mm2', massPerMetre: round((area * DENSITY) / 1e6, 2), massUnit: 'kg/m', density: DENSITY } } : {}),
+        license,
+        files: item.files,
+      });
+    }
     return [family.path, item];
   }));
 
@@ -123,6 +147,14 @@ function writeDist(library, derived, target) {
     };
     put(`api/v1/${code}/${edition}/index.json`, list);
     put(`api/v1/${code}/index.json`, list);
+    // Search index: every name and other name of every size.
+    put(`api/v1/${code}/search.json`, list.families.flatMap((f) => f.types.map((t) => ({
+      name: t.name,
+      aliases: t.aliases,
+      family: f.id,
+      category: f.category,
+      url: `families/${f.id}/${f.version}/types/${t.id}.json`,
+    }))));
     return { country, name: list.name, latest: edition, url: `${code}/index.json` };
   });
   put('api/v1/index.json', { api: 'v1', countries: editions, schemas });
