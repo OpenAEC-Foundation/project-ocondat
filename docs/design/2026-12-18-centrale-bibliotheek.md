@@ -391,6 +391,11 @@ gebruikers niets verandert.
 De kennisbank kan beginnen met de 142 bestanden uit `master-builder-library`, maar
 die repository heeft geen licentie. Eerst moet vaststaan wat hergebruikt mag worden.
 
+Stand op 21 december 2026: de bibliotheek staat op `open-aec.com/library/`, nog
+zonder link in het menu en met `noindex`. De API-uitleg staat op
+`/library/api/`. `tools/library/publish-website.mjs` kopieert een build naar de
+website, met de gedeelde navigatie.
+
 ## Beheer
 
 - Wijzigingen gaan via een pull request. Automatische controle kijkt naar schema,
