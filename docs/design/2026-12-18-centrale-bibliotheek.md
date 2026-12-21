@@ -429,7 +429,9 @@ De proef is lokaal gebouwd in `library/` en `tools/library/`.
 | Openen in de viewer van IFCX Explorer | nog niet geprobeerd |
 
 Ontbreekt nog ten opzichte van gangbare tabellen: INP 600, koudgevormde C- en
-Z-profielen, en veel buis- en kokermaten. Nog nodig voor een eerste publicatie:
+Z-profielen, en veel buis- en kokermaten. Koudgevormde C-profielen met lippen en
+sigma-profielen uit de tabel van Open FEM Studio blijven weg zolang hun bron
+onbekend is (besloten 21 december 2026). Nog nodig voor een eerste publicatie:
 een controle die voorkomt dat een uitgebrachte versie achteraf verandert, en de
 besluiten hieronder.
 
