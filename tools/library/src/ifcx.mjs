@@ -21,6 +21,7 @@ export function header(id, version, date, extra = {}) {
   };
 }
 
+const IFC_CLASS = 'https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/';
 const tidy = (value, digits) => Number(value.toFixed(digits)) + 0;
 const imported = (...ids) => ids.map((uri) => ({ uri }));
 const reference = (path) => [{ relation: 'depicts', target: path }];
@@ -76,7 +77,7 @@ function drawingNodes(typePath, name, { solids, profiles }) {
   ];
 }
 
-function modelNodes(typePath, name, { solids }, materials) {
+function modelNodes(typePath, name, { solids }, materials, ifc) {
   const root = `${typePath}/3d`;
   const parts = solids.map((solid) => {
     const material = materials.get(solid.material);
@@ -87,6 +88,13 @@ function modelNodes(typePath, name, { solids }, materials) {
       attributes: {
         'openaec::label': `${name} ${solid.id}`,
         'openaec::links': [{ relation: 'depicts', target: typePath }, { relation: 'material', target: material.path }],
+        ...(solid.part ? {
+          'bsi::ifc::class': { code: solid.part.ifc, uri: `${IFC_CLASS}${solid.part.ifc}` },
+          'openaec::library::part': {
+            ...(solid.part.predefinedType ? { predefinedType: solid.part.predefinedType } : {}),
+            ...(solid.part.weld ? { weld: { kind: solid.part.weld.kind, throat: tidy(solid.part.weld.throat, 3), legs: solid.part.weld.legs.map((v) => tidy(v, 3)), length: tidy(solid.part.weld.length, 3), unit: 'mm' } } : {}),
+          },
+        } : {}),
         'bsi::ifc::presentation::diffuseColor': material.colour,
         'bsi::ifc::presentation::opacity': material.opacity,
         'usd::usdgeom::mesh': { faceVertexIndices: faces.flat(), points: points.map((p) => p.map((v) => tidy(v / 1000, 7))) },
@@ -94,7 +102,7 @@ function modelNodes(typePath, name, { solids }, materials) {
     };
   });
   return [
-    { path: root, children: Object.fromEntries(solids.map((s, i) => [s.id, parts[i].path])), attributes: { 'openaec::label': `${name} 3D` } },
+    { path: root, children: Object.fromEntries(solids.map((s, i) => [s.id, parts[i].path])), attributes: { 'openaec::label': `${name} 3D`, ...(ifc ? { 'bsi::ifc::class': { code: ifc.code, uri: ifc.uri } } : {}) } },
     ...parts,
   ];
 }
@@ -113,9 +121,11 @@ export function representations(family, familyDocument, familyText, materials, m
     schemas: {},
     data: results.flatMap(({ type, result }) => nodesOf(type.path, type.name, result)),
   });
+  // The whole is an element of the family's IFC class, where bSDD has that class.
+  const ifc = family.classification.find((c) => c.system === 'IFC 4.3' && c.uri?.startsWith(IFC_CLASS));
   const made = { '2d.ifcx': derived('2d', imported(IFCCAD_ID, SCHEMA_ID, id), drawingNodes) };
   if (results.some(({ result }) => result.solids.length)) {
-    made['3d.ifcx'] = derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, materialsId), (...args) => modelNodes(...args, materials));
+    made['3d.ifcx'] = derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, materialsId), (...args) => modelNodes(...args, materials, ifc));
   }
   return made;
 }

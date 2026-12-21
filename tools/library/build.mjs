@@ -86,7 +86,7 @@ function writeDist(library, derived, target) {
   const materials = library.materialSources.map((s) => publish(`materials/${dirname(s.file).replaceAll('/', '-')}/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
 
   const items = new Map(library.families.map(({ file, text, family }) => {
-    const { id, version, category, status, license, licenseStatus, historic = false } = family.identity;
+    const { id, version, category, status, license, licenseStatus, historic = false, lod } = family.identity;
     const base = `families/${id}/${version}`;
     const derivedText = (name) => derived.find((d) => d.file === `${dirname(file)}/${name}`)?.content;
     const model = derivedText('3d.ifcx');
@@ -99,6 +99,7 @@ function writeDist(library, derived, target) {
       license,
       licenseStatus,
       historic,
+      ...(lod ? { lod } : {}),
       names: Object.fromEntries(family.names.map((n) => [n.language, n.text])),
       descriptions: Object.fromEntries(family.descriptions.map((n) => [n.language, n.text])),
       classification: family.classification,

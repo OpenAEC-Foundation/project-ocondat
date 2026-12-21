@@ -532,6 +532,13 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   over, lost de plaats van elk referentievlak op uit de gelabelde maten en
   gelijke verdelingen, en legt de hoeken van de schets op die vlakken. Gelabelde
   hoekmaten worden nog niet omgezet; bogen in een schets ook niet.
+- Detailniveau staat per familie in `lod`. Het hoedprofiel is LOD 300. De gelaste
+  hoedligger (`nl/28-draagconstructie/hoedligger-gelast`) is LOD 400: een IfcBeam
+  uit vier platen (IfcPlate) en vier hoeklassen (IfcFastener, WELD), elk een eigen
+  IFCX-object; een las draagt keeldoorsnede, beenlengten en lengte. De opbouw en de
+  lasmaat staan niet in de bron en zijn een voorbeeld, geen berekende las.
+- Voor hoedliggers is geen norm met een maatreeks; leveranciers publiceren eigen
+  tabellen. Die zijn nog niet overgenomen.
 
 ## Besluiten die op de gebruiker wachten
 

@@ -34,7 +34,7 @@ ifcx-reference validate <nieuwe-map>
 ## Grenzen
 
 - Constraints: afstand, uitlijnen en zichtbaarheid. Nodes: acht profielvormen, een
-  vrij profiel (`outline`), `extrude`, `box`, `divide` en `boxes`. Geneste families
+  vrij profiel (`outline`), `extrude`, `box`, `plate`, `weld`, `divide` en `boxes`. Geneste families
   zijn er nog niet.
 - Uit Revit-families komen formules, referentievlakken, gelabelde maten, gelijke
   verdelingen en rechte schetslijnen mee. Gelabelde hoekmaten en bogen nog niet.

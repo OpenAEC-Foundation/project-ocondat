@@ -54,6 +54,16 @@ export const FAMILIES = [{
     '-1005503': length('h', 'h', 'Hoogte', 'Depth', 'OverallDepth'),
     '-1005502': length('b', 'b', 'Breedte', 'Width', 'OverallWidth'),
   },
+  // The same section as a beam built from plates and fillet welds. The source
+  // has no plates or welds: this build-up and the weld size are ours.
+  assembly: {
+    path: '/library/nl/28-draagconstructie/hoedligger-gelast',
+    id: 'nl-hoedligger-gelast',
+    name: ['Hoedligger, gelast', 'Hat beam, welded'],
+    text: ['Hoedligger uit vier platen met vier hoeklassen; elke plaat en las is een eigen object.', 'Hat beam of four plates with four fillet welds; each plate and weld is an object of its own.'],
+    throat: 4,
+    length: 6000,
+  },
   type: (v) => ({ id: `hl-${v.bo}x${v.hw + v.to}`, name: `Hoedligger ${v.bo}x${v.hw + v.to}`, aliases: [`THQ ${v.bo}x${v.hw + v.to}`] }),
 }];
 
@@ -221,7 +231,7 @@ export function convert(config) {
       children: { [type.id]: typePath },
       attributes: {
         'openaec::label': config.name[0],
-        'openaec::library::family': { id: config.id, version: VERSION, status: 'proof', category: 'profiles', region: 'shared', license: 'CC-BY-4.0', licenseStatus: 'final' },
+        'openaec::library::family': { id: config.id, version: VERSION, status: 'proof', category: 'profiles', region: 'shared', license: 'CC-BY-4.0', licenseStatus: 'final', lod: 300 },
         'openaec::library::names': T(...config.name),
         'openaec::library::descriptions': T(...config.text),
         'openaec::library::classification': [
@@ -245,11 +255,92 @@ export function convert(config) {
       },
     }],
   });
-  return { path: config.path, document, sources: [profile, host] };
+  return { path: config.path, document, sources: [profile, host], values, type };
+}
+
+/**
+ * The welded beam of a converted hat section, at LOD 400: four plates and four
+ * fillet welds, each an object of its own. y runs across, z up from the
+ * underside, x along the beam. The top plate lies on the webs, set back by the
+ * weld leg, so that the weld fills the ledge.
+ */
+export function assemble(config, { values, type }) {
+  const { path, id, name, text, throat, length: span } = config.assembly;
+  const size = (pname, symbol, nl, en, role = 'type') => ({ name: pname, symbol, kind: 'length', unit: 'mm', role, ...(role === 'computed' ? {} : { minimum: 0.1 }), names: T(nl, en) });
+  const section = Object.entries(config.parameters).filter(([, p]) => p.unit === 'mm' && values[p.name] !== undefined).map(([, p]) => size(p.name, p.symbol, ...p.names.map((n) => n.text)));
+  const parameters = [
+    ...section,
+    size('a', 'a', 'Keeldoorsnede las', 'Weld throat'),
+    { ...size('L', 'L', 'Lengte', 'Length', 'instance'), default: { number: span }, minimum: 100 },
+    size('c', 'c', 'Halve breedte koker', 'Half box width', 'computed'),
+    size('h', 'h', 'Hoogte', 'Depth', 'computed'),
+    size('s', 's', 'Beenlengte las', 'Weld leg', 'computed'),
+  ];
+  const formulas = [
+    { parameter: 'c', expression: 'bb / 2 + tw' },
+    { parameter: 'h', expression: 'hw + to' },
+    { parameter: 's', expression: 'a * sqrt(2)' },
+  ];
+  const inputs = (object) => Object.entries(object).map(([n, v]) => (n === 'material' ? { name: n, text: v } : { name: n, expression: v }));
+  const plate = (pid, y0, y1, z0, z1) => ({ id: pid, type: 'plate@1', inputs: inputs({ x0: '0', x1: 'L', y0, y1, z0, z1, material: 'steel' }) });
+  const weld = (wid, y, z, dy, dz) => ({ id: wid, type: 'weld@1', inputs: inputs({ x0: '0', x1: 'L', y, z, dy, dz, material: 'steel' }) });
+  const nodes = [
+    plate('onderflens', '-bo / 2', 'bo / 2', '0', 'to'),
+    plate('lijf-links', '-c', '-c + tw', 'to', 'h - tb'),
+    plate('lijf-rechts', 'c - tw', 'c', 'to', 'h - tb'),
+    plate('bovenflens', '-c + s', 'c - s', 'h - tb', 'h'),
+    weld('las-onder-links', '-c', 'to', '-s', 's'),
+    weld('las-onder-rechts', 'c', 'to', 's', 's'),
+    weld('las-boven-links', '-c + s', 'h - tb', '-s', 's'),
+    weld('las-boven-rechts', 'c - s', 'h - tb', 's', 's'),
+  ];
+  const typePath = `${path}/types/${type.id}`;
+  const document = serialize({
+    header: header(`urn:openaec${path.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
+    imports: [{ uri: 'ifc' }, { uri: SCHEMA_ID }],
+    schemas: {},
+    data: [{
+      path,
+      children: { [type.id]: typePath },
+      attributes: {
+        'openaec::label': name[0],
+        'openaec::library::family': { id, version: VERSION, status: 'proof', category: 'beams', region: 'NL', license: 'CC-BY-4.0', licenseStatus: 'final', lod: 400 },
+        'openaec::library::names': T(...name),
+        'openaec::library::descriptions': T(...text),
+        'openaec::library::classification': [
+          { system: 'IFC 4.3', code: 'IfcBeam', uri: 'https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBeam' },
+          { system: 'NL-SfB 2005', reason: 'Hangt af van de constructie waarin de ligger zit.' },
+        ],
+        'openaec::library::provenance': {
+          source: 'BIM Tutorials Revit-bibliotheek 2019',
+          sourceSha256: config.sourceSha256,
+          rights: 'licensed',
+          note: `Maten van de doorsnede uit ${config.file}. De opbouw uit platen en hoeklassen en de lasmaat staan niet in de bron; die zijn hier toegevoegd als voorbeeld en zijn geen berekende las.`,
+        },
+        'openaec::parametric::parameters': parameters,
+        'openaec::parametric::formulas': formulas,
+        'openaec::parametric::constraints': [],
+        'openaec::nodes': { version: '0.1', nodes },
+      },
+    }, {
+      path: typePath,
+      attributes: {
+        'openaec::label': type.name,
+        'openaec::library::type': {
+          id: type.id, family: path, status: 'active', aliases: type.aliases,
+          values: [...section.map((p) => ({ parameter: p.name, number: values[p.name] })), { parameter: 'a', number: throat }],
+        },
+      },
+    }],
+  });
+  return { path, document };
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll('\\', '/').split('/').pop())) {
-  const made = FAMILIES.map(convert);
+  const made = FAMILIES.flatMap((config) => {
+    const profile = convert(config);
+    return config.assembly ? [profile, assemble(config, profile)] : [profile];
+  });
   for (const { path, document } of made) {
     const url = new URL(`library/${path.replace('/library/', '')}/family.ifcx`, root);
     mkdirSync(new URL('.', url), { recursive: true });

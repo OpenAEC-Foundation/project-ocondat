@@ -54,3 +54,26 @@ test('the hat beam follows its parameters', () => {
   close(wider.profiles[0].area, 300 * 10 + 104 * 150 - 80 * 140);
   assert.throws(() => resolve(hat, hat.types[0].path, { hoek: 80 }), /fixed by the type/);
 });
+
+test('the welded beam is four plates and four welds, each an object of its own', async () => {
+  const { meshOf, volumeOf } = await import('../src/geometry.mjs');
+  const beam = readFamily(JSON.parse(library('nl/28-draagconstructie/hoedligger-gelast/family.ifcx')));
+  assert.equal(beam.identity.lod, 400);
+  assert.equal(hat.identity.lod, 300);
+  const { solids, values } = resolve(beam, beam.types[0].path, { L: 1000 });
+  assert.deepEqual(solids.map((s) => s.part.ifc), [...Array(4).fill('IfcPlate'), ...Array(4).fill('IfcFastener')]);
+  const leg = 4 * Math.SQRT2;
+  close(values.s, leg);
+  for (const weld of solids.slice(4)) {
+    assert.equal(weld.part.predefinedType, 'WELD');
+    close(weld.part.weld.throat, 4);
+    close(volumeOf(meshOf(weld)), (leg * leg / 2) * 1000);
+  }
+  // Plates: bottom flange, two webs under the top plate, top plate set back by the weld leg.
+  const volume = solids.slice(0, 4).reduce((sum, s) => sum + volumeOf(meshOf(s)), 0);
+  close(volume, (200 * 10 + 2 * 10 * 90 + (100 - 2 * leg) * 10) * 1000);
+  const model = JSON.parse(library('nl/28-draagconstructie/hoedligger-gelast/3d.ifcx'));
+  const classes = model.data.map((n) => n.attributes['bsi::ifc::class']?.code);
+  assert.deepEqual(classes, ['IfcBeam', ...Array(4).fill('IfcPlate'), ...Array(4).fill('IfcFastener')]);
+  assert.equal(model.data[5].attributes['openaec::library::part'].weld.kind, 'fillet');
+});
