@@ -6,7 +6,10 @@ import { viewer } from './viewer.js';
 
 const API = 'api/v1/';
 const COUNTRY = 'NL';
-const CATEGORIES = { profiles: 'Profielen', windows: 'Kozijnen' };
+// Kinds in the order of the overview.
+const CATEGORIES = { profiles: 'Profielen', reinforcement: 'Wapening', walls: 'Wanden', floors: 'Vloeren', windows: 'Kozijnen' };
+const ORDER = Object.keys(CATEGORIES);
+const rank = (item) => (ORDER.includes(item.category) ? ORDER.indexOf(item.category) : ORDER.length) * 2 + (item.historic ? 1 : 0);
 const UNITS = { mm2: 'mm²', m2: 'm²', 'kg/m3': 'kg/m³', 1: '' };
 const DENSITY = 7850;
 const app = document.getElementById('app');
@@ -48,18 +51,20 @@ function load(path) {
 }
 const loadFamily = async (item) => readFamily(await load(API + item.files.family.url));
 async function loadMaterials(list) {
-  const { data } = await load(API + list.materials.url);
-  return new Map(data.map((n) => n.attributes['openaec::library::material']).map((m) => [m.id, m]));
+  const documents = await Promise.all(list.materials.map((file) => load(API + file.url)));
+  return new Map(documents.flatMap(({ data }) => data).filter((n) => n.attributes['openaec::library::material'])
+    .map((n) => [n.attributes['openaec::library::material'].id, { name: n.attributes['openaec::label'], ...n.attributes['openaec::library::material'] }]));
 }
 
 async function overview(list) {
   const search = el('input', { type: 'search', autocomplete: 'off' });
-  const kinds = [...new Set(list.families.map((f) => f.category))];
+  const families = [...list.families].sort((a, b) => rank(a) - rank(b));
+  const kinds = [...new Set(families.map((f) => f.category))];
   const kind = el('select', {}, el('option', { value: '' }, 'Alles'), ...kinds.map((k) => el('option', { value: k }, CATEGORIES[k] ?? k)));
   const found = el('p', { class: 'found', role: 'status' });
   const items = el('ul', { class: 'items' });
 
-  const rows = await Promise.all(list.families.map(async (item) => {
+  const rows = await Promise.all(families.map(async (item) => {
     const family = await loadFamily(item);
     const first = family.types[Math.min(1, family.types.length - 1)];
     const words = [
@@ -125,7 +130,12 @@ async function component(list, id, typeId, current) {
   const editable = family.parameters.filter((p) => ['type', 'instance'].includes(p.role));
   const first = resolve(family, type.path);
   const standard = first.values;
-  const area = first.profiles.length > 0;
+  const area = item.category === 'profiles';
+  // A family with a material per type shows its section in that colour.
+  const fillOf = (values) => {
+    const material = materials.get(values.material);
+    return material?.colour ? `rgb(${material.colour.map((c) => Math.round(c * 255)).join(',')})` : undefined;
+  };
 
   const sheet = el('div', { class: 'view' });
   const canvas = el('canvas', { tabindex: '0', role: 'img', 'aria-label': `3D-model van ${name} ${type.name}. Draai met de pijltjestoetsen.` });
@@ -164,16 +174,18 @@ async function component(list, id, typeId, current) {
     const changed = editable.some((p) => result.values[p.name] !== standard[p.name]);
     message.className = 'message';
     message.textContent = changed ? 'Je bekijkt aangepaste maten.' : 'Je bekijkt de standaardmaten.';
-    sheet.replaceChildren(drawing(result, { label: `2D-tekening van ${name} ${type.name}` }));
+    sheet.replaceChildren(drawing(result, { label: `2D-tekening van ${name} ${type.name}`, fill: fillOf(result.values), axes: area }));
     space?.show(result.solids, materials);
     // Profiles: area and mass per metre follow from the shape itself.
-    const surface = result.profiles.reduce((sum, p) => sum + p.area, 0);
+    const surface = area ? result.profiles.reduce((sum, p) => sum + p.area, 0) : 0;
     const shape = surface ? [
       el('dt', {}, 'Oppervlakte (', symbolOf('A'), ')'), el('dd', {}, `${number(surface, 0)} mm²`),
       el('dt', {}, 'Massa per meter (', symbolOf('G'), ')'), el('dd', {}, `${number((surface * DENSITY) / 1e6, 1)} kg/m`),
     ] : [];
     computed.replaceChildren(...family.parameters.filter((p) => ['computed', 'fixed'].includes(p.role))
-      .flatMap((p) => [el('dt', {}, ...labelOf(p)), el('dd', {}, `${number(result.values[p.name])} ${unitOf(p)}`)]), ...shape);
+      .flatMap((p) => [el('dt', {}, ...labelOf(p)), el('dd', {}, p.kind === 'choice'
+        ? materials.get(result.values[p.name])?.name ?? result.values[p.name]
+        : `${number(result.values[p.name])} ${unitOf(p)}`)]), ...shape);
   }
 
   const choose = el('select', { onchange: (event) => { window.location.hash = `#/${id}/${event.target.value}`; } },

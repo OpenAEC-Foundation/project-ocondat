@@ -3,6 +3,7 @@
 //   node tools/library/import-steel.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize, sha256 } from './src/ifcx.mjs';
+import { updateCollection } from './src/collection.mjs';
 
 const root = new URL('../../', import.meta.url);
 const VERSION = '1.0.0';
@@ -210,19 +211,14 @@ for (const family of families) {
   writeFileSync(new URL('family.ifcx', folder), familyDocument(family));
 }
 
-const FRAME = { path: '/library/nl/31-kozijnen/vast-kozijn', id: 'urn:openaec:library:nl:31-kozijnen:vast-kozijn:1.0.0' };
-const listed = [...families.map((f) => ({ path: f.path, id: `urn:openaec:library:shared:profiles:${f.series.id}:${VERSION}` })), FRAME];
-writeFileSync(new URL('library/nl/library.ifcx', root), serialize({
-  header: header('urn:openaec:library:nl:2026.52', '2026.52.0', DATE),
-  imports: [{ uri: SCHEMA_ID }, { uri: 'urn:openaec:library:shared:materials:1.0.0' }, ...listed.map((f) => ({ uri: f.id }))],
-  schemas: {},
-  data: [{
-    path: '/library/nl',
-    attributes: {
-      'openaec::label': 'Nederland',
-      'openaec::library::names': T('Nederland', 'Netherlands'),
-      'openaec::library::collection': { country: 'NL', edition: '2026.52', families: listed.map((f) => ({ family: f.path, version: VERSION })) },
-    },
-  }],
-}));
+updateCollection(new URL('library/nl/library.ifcx', root), {
+  owned: (path) => families.some((f) => f.path === path) || path === '/library/nl/31-kozijnen/vast-kozijn',
+  families: [
+    ...families.map((f) => ({ family: f.path, version: VERSION })),
+    { family: '/library/nl/31-kozijnen/vast-kozijn', version: '1.0.0' },
+  ],
+  materials: ['urn:openaec:library:shared:materials:1.0.0'],
+  edition: '2026.52',
+  date: DATE,
+});
 console.log(`${families.length} series, ${placed.size} rows, ${families.reduce((n, f) => n + f.types.length, 0)} sizes`);

@@ -247,10 +247,12 @@
        "dataType": "String"
       },
       "density": {
-       "dataType": "Real"
+       "dataType": "Real",
+       "optional": true
       },
       "densityUnit": {
-       "dataType": "String"
+       "dataType": "String",
+       "optional": true
       },
       "colour": {
        "dataType": "Array",
@@ -262,6 +264,30 @@
       },
       "opacity": {
        "dataType": "Real"
+      },
+      "category": {
+       "dataType": "String",
+       "optional": true
+      },
+      "base": {
+       "dataType": "String",
+       "optional": true
+      },
+      "type": {
+       "dataType": "String",
+       "optional": true
+      },
+      "grade": {
+       "dataType": "String",
+       "optional": true
+      },
+      "pattern": {
+       "dataType": "String",
+       "optional": true
+      },
+      "wikidata": {
+       "dataType": "String",
+       "optional": true
       }
      }
     }

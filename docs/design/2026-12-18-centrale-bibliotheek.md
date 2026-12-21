@@ -194,6 +194,18 @@ controleren". Ter controle zijn de massa's van HEA, HEB, HEM, IPE, INP, UPE en
 UNP vergeleken met de tabellen van Bouwen met Staal; die tabellen zelf zijn niet
 overgenomen.
 
+## Inhoud uit het INB-Template
+
+Uit het INB-Template (IFC4, LGPL-3.0) zijn overgenomen: 110 materialen met
+categorie, kleur, arcering en Wikidata-link; 36 wandtypes en 35 vloertypes van
+één laag; 44 rechthoekige en 5 ronde profielen; 13 wapeningsdiameters. Deze inhoud
+houdt LGPL-3.0 tot de bijdragers instemmen met CC BY 4.0.
+
+Nog niet overgenomen: de balk- en kolomtypes (die verwijzen naar een profiel en
+vragen eerst geneste families), de NEN 47-arceringen en 2D-symbolen, en de
+3D-objecten (palen, meubels, sanitair, deur). De NL-SfB- en STABU-tabellen en de
+NAA.K.T.-termen blijven buiten de bibliotheek, omdat de rechten bij derden liggen.
+
 ## Kostenbibliotheek
 
 Uitgesteld (21 december 2026). Kosten komen later. Op de pagina komen ze achter

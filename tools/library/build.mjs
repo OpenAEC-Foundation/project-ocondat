@@ -22,12 +22,17 @@ export function loadLibrary(root = join(repository, 'library')) {
     return { file, text, document: JSON.parse(text) };
   });
   const holding = (attribute) => sources.filter((s) => s.document.data.some((n) => n.attributes?.[attribute]));
-  const [materialSource] = holding('openaec::library::material');
+  // Materials can come from several files; the shared one holds those used in 3D.
+  const materialSources = holding('openaec::library::material');
+  const materialSource = materialSources.find((s) => s.file.startsWith('shared/'));
+  const materialMaps = materialSources.map((s) => readMaterials(s.document));
   return {
     root,
     sources,
     materialSource,
-    materials: readMaterials(materialSource.document),
+    materialSources,
+    materials: new Map(materialMaps.flatMap((m) => [...m])),
+    materialCount: materialMaps.reduce((n, m) => n + m.size, 0),
     families: holding('openaec::library::family').map((s) => ({ ...s, family: readFamily(s.document) })),
     collections: holding('openaec::library::collection').map((s) => ({
       ...s, node: s.document.data.find((n) => n.attributes['openaec::library::collection']),
@@ -47,6 +52,7 @@ export function problemsOf(library) {
   const families = library.families.map((f) => f.family);
   return [
     ...checkPaths(library.sources),
+    ...(library.materialCount === library.materials.size ? [] : ['Two material files use the same material ID']),
     ...library.families.flatMap(({ family, document }) => checkFamily(family, document, library.materials)),
     ...library.collections.flatMap(({ node }) => node.attributes['openaec::library::collection'].families
       .filter((l) => !families.some((f) => f.path === l.family && f.identity.version === l.version))
@@ -74,7 +80,7 @@ function writeDist(library, derived, target) {
   const schemas = library.sources.filter((s) => s.file.startsWith('schemas/')).map((s) => publish(
     `schemas/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text,
   ));
-  const materials = publish(`materials/${library.materialSource.document.header.dataVersion}/materials.ifcx`, library.materialSource.text);
+  const materials = library.materialSources.map((s) => publish(`materials/${dirname(s.file).replaceAll('/', '-')}/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
 
   const items = new Map(library.families.map(({ file, text, family }) => {
     const { id, version, category, status, license, licenseStatus, historic = false } = family.identity;

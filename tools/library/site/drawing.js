@@ -45,7 +45,7 @@ function bounds(lines) {
   return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
 }
 
-export function drawing({ solids, profiles = [] }, { dimensions = true, label = '' } = {}) {
+export function drawing({ solids, profiles = [] }, { dimensions = true, label = '', fill, axes = true } = {}) {
   const lines = lineworkOf(solids, profiles);
   const all = bounds(lines);
   const front = lines.filter((l) => l.layer === 'elevation');
@@ -69,6 +69,7 @@ export function drawing({ solids, profiles = [] }, { dimensions = true, label = 
     const { layer } = group[0];
     svg.append(make('path', {
       class: layer,
+      ...(fill && layer === 'section' ? { style: `fill:${fill}` } : {}),
       'fill-rule': 'evenodd',
       'vector-effect': 'non-scaling-stroke',
       'stroke-width': layer === 'section' ? 1.4 : 1,
@@ -78,7 +79,7 @@ export function drawing({ solids, profiles = [] }, { dimensions = true, label = 
   if (!dimensions) return svg;
 
   const line = (kind, x1, y1, x2, y2) => svg.append(make('line', { class: kind, 'vector-effect': 'non-scaling-stroke', x1, y1, x2, y2 }));
-  if (profile) {
+  if (profile && axes) {
     // Centre lines through the centre of gravity, a little past the edges.
     const over = scale * 0.06;
     const [cx, cy] = centroidOf(profiles[0].loops);

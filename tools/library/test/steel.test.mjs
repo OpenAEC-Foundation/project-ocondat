@@ -4,7 +4,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { readFamily, resolve } from '../src/engine.mjs';
 
 const folder = new URL('../../../library/shared/profiles/', import.meta.url);
-const families = readdirSync(folder).map((id) => readFamily(JSON.parse(readFileSync(new URL(`${id}/family.ifcx`, folder)))));
+const families = readdirSync(folder).map((id) => readFamily(JSON.parse(readFileSync(new URL(`${id}/family.ifcx`, folder)))))
+  .filter((f) => f.provenance.source === 'steelprofile.json');
 const byId = Object.fromEntries(families.map((f) => [f.identity.id, f]));
 const massOf = (family, typeId) => (resolve(family, `${family.path}/types/${typeId}`).profiles[0].area * 7850) / 1e6;
 

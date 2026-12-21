@@ -44,6 +44,9 @@ export function checkFamily(family, document, materials) {
     check(NODE_TYPES[node.type], `unknown node type ${node.type}`);
     for (const input of node.inputs) if (input.name === 'material') check(materials.has(input.text), `unknown material ${input.text}`);
   }
+  for (const p of family.parameters.filter((x) => x.name === 'material' && x.kind === 'choice')) {
+    for (const choice of p.choices ?? []) check(materials.has(choice), `material choice ${choice} is not in the library`);
+  }
   check(family.types.length > 0, 'has no types');
   const ids = new Set();
   for (const type of family.types) {
