@@ -3,8 +3,6 @@
 Maakt van de bronnen in `library/` de 2D- en 3D-weergave, een statische API en een
 webpagina. Het ontwerp staat in `docs/design/2026-12-18-centrale-bibliotheek.md`.
 
-Alle prijzen en normen zijn verzonnen voorbeelden. Gebruik ze niet in een begroting.
-
 ## Gebruik
 
 Nodig: Node 24. Er zijn geen pakketten om te installeren.
@@ -27,16 +25,19 @@ ifcx-reference validate <nieuwe-map>
 
 | Bestand | Soort |
 |---|---|
-| `family.ifcx`, `materials.ifcx`, `library.ifcx`, `costs/*.ifcx`, `schemas/*.ifcx` | bron, met de hand te wijzigen |
-| `shared/profiles/hea/family.ifcx` | gemaakt uit `steelprofile.json` met `import-hea.mjs` |
-| `2d.ifcx`, `3d.ifcx` | gemaakt door de build; bewaart de hash van de bron |
+| `family.ifcx` van het kozijn, `materials.ifcx`, `schemas/*.ifcx` | bron, met de hand te wijzigen |
+| `shared/profiles/*/family.ifcx`, `nl/library.ifcx` | gemaakt uit `steelprofile.json` met `import-steel.mjs` |
+| `2d.ifcx`, `3d.ifcx` | gemaakt door de build; bewaart de hash van de bron; profielen hebben geen 3D |
 | `dist/` | gemaakt door de build; staat niet in git |
 
 ## Grenzen
 
-- Constraints: afstand, uitlijnen en zichtbaarheid. Nodes: `iSection`, `extrude`,
-  `box`, `divide` en `boxes`. Geneste families zijn er nog niet.
+- Constraints: afstand, uitlijnen en zichtbaarheid. Nodes: acht profielvormen,
+  `extrude`, `box`, `divide` en `boxes`. Geneste families zijn er nog niet.
 - Het kozijn is vereenvoudigd: geen sponningen, glaslatten of draaiende delen.
 - De build bewaakt nog niet dat een uitgebrachte versie ongewijzigd blijft. Dat moet
   er zijn voor de eerste publicatie.
 - De pagina is alleen in het Nederlands.
+- T-profielen zijn vereenvoudigd: lijf en flens zonder helling.
+- Na een nieuwe build kan de browser oude scripts uit zijn cache gebruiken; voor de
+  website is een versienummer in de bestandsnamen nodig.

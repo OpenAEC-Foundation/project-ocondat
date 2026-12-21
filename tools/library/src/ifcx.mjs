@@ -31,9 +31,9 @@ const LAYERS = {
   glass: { name: 'Glas', rgb: [37, 99, 235], weight: 0.18 },
 };
 
-function drawingNodes(typePath, name, solids) {
+function drawingNodes(typePath, name, { solids, profiles }) {
   const root = `${typePath}/2d`;
-  const lines = lineworkOf(solids);
+  const lines = lineworkOf(solids, profiles);
   const used = Object.keys(LAYERS).filter((key) => lines.some((l) => l.layer === key));
   const layerPath = (key) => `${root}/layer/${used.indexOf(key)}`;
   const entities = lines.map(({ layer, outline }, index) => ({
@@ -76,7 +76,7 @@ function drawingNodes(typePath, name, solids) {
   ];
 }
 
-function modelNodes(typePath, name, solids, materials) {
+function modelNodes(typePath, name, { solids }, materials) {
   const root = `${typePath}/3d`;
   const parts = solids.map((solid) => {
     const material = materials.get(solid.material);
@@ -99,19 +99,25 @@ function modelNodes(typePath, name, solids, materials) {
   ];
 }
 
-/** The derived documents of one family. Both name the hash of their source. */
+/**
+ * The derived documents of one family; each names the hash of its source. A
+ * family without solids, such as a profile, has no 3D: its shape only gets a
+ * length in the element that uses it.
+ */
 export function representations(family, familyDocument, familyText, materials, materialsId) {
   const { id, dataVersion, timestamp } = familyDocument.header;
+  const results = family.types.map((type) => ({ type, result: resolve(family, type.path) }));
   const derived = (kind, imports, nodesOf) => serialize({
     header: header(`${id}:${kind}`, dataVersion, timestamp.slice(0, 10), { openaecDerivedFrom: { id, sha256: sha256(familyText) } }),
     imports,
     schemas: {},
-    data: family.types.flatMap((type) => nodesOf(type.path, type.name, resolve(family, type.path).solids)),
+    data: results.flatMap(({ type, result }) => nodesOf(type.path, type.name, result)),
   });
-  return {
-    '2d.ifcx': derived('2d', imported(IFCCAD_ID, SCHEMA_ID, id), drawingNodes),
-    '3d.ifcx': derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, materialsId), (...args) => modelNodes(...args, materials)),
-  };
+  const made = { '2d.ifcx': derived('2d', imported(IFCCAD_ID, SCHEMA_ID, id), drawingNodes) };
+  if (results.some(({ result }) => result.solids.length)) {
+    made['3d.ifcx'] = derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, materialsId), (...args) => modelNodes(...args, materials));
+  }
+  return made;
 }
 
 export function readMaterials(document) {

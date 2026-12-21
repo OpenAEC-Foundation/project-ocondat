@@ -2,12 +2,8 @@
 // messages; an empty list means that everything is in order.
 import { references } from './formula.mjs';
 import { NODE_TYPES, resolve } from './engine.mjs';
-import { priceAssembly } from './cost.mjs';
 
-const UNITS = new Set(['mm', 'deg', 'kg', 'm', 'mm2', 'm2', 'kg/m', 'kg/m3', '1']);
-const COST_UNITS = new Set(['uur', 'dag', 'week', 'mnd', 'm', 'm²', 'm³', 'kg', 'ton', 'km', 'st', 'post']);
-const RESOURCE_KINDS = new Set(['arbeid', 'materiaal', 'materieel', 'onderaannemer', 'overig']);
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const UNITS = new Set(['mm', 'deg', '%', 'kg', 'm', 'mm2', 'm2', 'kg/m', 'kg/m3', '1']);
 
 export function checkFamily(family, document, materials) {
   const problems = [];
@@ -28,7 +24,10 @@ export function checkFamily(family, document, materials) {
   check(family.names.some((n) => n.language === 'en'), 'English name is missing');
   for (const system of ['IFC 4.3', 'NL-SfB 2005']) {
     const found = family.classification.find((c) => c.system === system);
-    check(found && (found.uri?.startsWith('https://identifier.buildingsmart.org/uri/') || found.reason), `${system} needs a bSDD URI or a reason`);
+    // A bSDD link where bSDD has the class; otherwise a reason, and a link to the definition where there is one.
+    const bsdd = found?.uri?.startsWith('https://identifier.buildingsmart.org/uri/');
+    check(found && (bsdd || found.reason), `${system} needs a bSDD URI or a reason`);
+    check(!found?.uri || found.uri.startsWith('https://'), `${system} link must use https`);
   }
   const names = new Set();
   for (const p of family.parameters) {
@@ -52,47 +51,6 @@ export function checkFamily(family, document, materials) {
     check(!ids.has(type.id), `type ${type.id} occurs twice`);
     ids.add(type.id);
     try { resolve(family, type.path); } catch (error) { check(false, `${type.id}: ${error.message}`); }
-  }
-  return problems;
-}
-
-export function checkCosts(costs, families, country) {
-  const problems = [];
-  const check = (condition, message) => { if (!condition) problems.push(message); };
-  for (const r of costs.resources.values()) {
-    check(COST_UNITS.has(r.unit), `${r.path}: unknown unit ${r.unit}`);
-    check(RESOURCE_KINDS.has(r.kind), `${r.path}: unknown kind ${r.kind}`);
-  }
-  for (const p of costs.prices) {
-    check(costs.resources.has(p.resource), `${p.path}: unknown resource`);
-    check(p.amount === undefined || (Number.isFinite(p.amount) && p.amount >= 0), `${p.path}: amount must be a number from 0`);
-    check(/^[A-Z]{3}$/.test(p.currency), `${p.path}: unknown currency`);
-    check(p.country === country, `${p.path}: price of another country`);
-    check(p.source, `${p.path}: source is missing`);
-    check(['verified', 'unverified', 'example'].includes(p.status), `${p.path}: unknown status`);
-    check(p.date === undefined || DATE.test(p.date), `${p.path}: date must look like 2026-12-31`);
-    if (p.status === 'verified') {
-      check(p.date && p.license && p.amount !== undefined, `${p.path}: a verified price needs amount, date and licence`);
-      check(['excl', 'incl'].includes(p.vat), `${p.path}: a verified price needs its VAT basis`);
-    }
-  }
-  for (const a of costs.assemblies) {
-    check(COST_UNITS.has(a.unit), `${a.path}: unknown unit ${a.unit}`);
-    for (const line of a.lines) {
-      check(line.loss >= 0 && line.loss < 1, `${a.path}/${line.id}: loss must be a fraction from 0 to 1`);
-      check(line.source && line.status, `${a.path}/${line.id}: norm needs a source and status`);
-      check(line.status !== 'verified' || (line.date && line.license), `${a.path}/${line.id}: a verified norm needs date and licence`);
-    }
-    check(a.links.length > 0, `${a.path}: is not linked to a family`);
-    for (const target of a.links) {
-      const family = families.find((f) => target === f.path || f.types.some((t) => t.path === target));
-      check(family, `${a.path}: links to unknown ${target}`);
-      for (const type of family?.types.filter((t) => target === family.path || target === t.path) ?? []) {
-        try {
-          priceAssembly({ ...costs, assembly: a, country, values: resolve(family, type.path).values });
-        } catch (error) { check(false, `${a.path} with ${type.id}: ${error.message}`); }
-      }
-    }
   }
   return problems;
 }

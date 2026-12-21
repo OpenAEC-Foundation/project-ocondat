@@ -4,10 +4,8 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readFamily } from './src/engine.mjs';
-import { readCosts } from './src/cost.mjs';
 import { readMaterials, representations, sha256 } from './src/ifcx.mjs';
-import { checkCosts, checkFamily, checkPaths } from './src/validate.mjs';
-import { calcPriceLibrary } from './src/calc-studio.mjs';
+import { checkFamily, checkPaths } from './src/validate.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const repository = join(here, '..', '..');
@@ -34,7 +32,6 @@ export function loadLibrary(root = join(repository, 'library')) {
     collections: holding('openaec::library::collection').map((s) => ({
       ...s, node: s.document.data.find((n) => n.attributes['openaec::library::collection']),
     })),
-    costs: (country) => readCosts(sources.filter((s) => s.file.startsWith(`${country.toLowerCase()}/costs/`)).map((s) => s.document)),
   };
 }
 
@@ -51,14 +48,9 @@ export function problemsOf(library) {
   return [
     ...checkPaths(library.sources),
     ...library.families.flatMap(({ family, document }) => checkFamily(family, document, library.materials)),
-    ...library.collections.flatMap(({ node }) => {
-      const { country, families: listed } = node.attributes['openaec::library::collection'];
-      return [
-        ...listed.filter((l) => !families.some((f) => f.path === l.family && f.identity.version === l.version))
-          .map((l) => `${node.path}: ${l.family} ${l.version} does not exist`),
-        ...checkCosts(library.costs(country), families, country),
-      ];
-    }),
+    ...library.collections.flatMap(({ node }) => node.attributes['openaec::library::collection'].families
+      .filter((l) => !families.some((f) => f.path === l.family && f.identity.version === l.version))
+      .map((l) => `${node.path}: ${l.family} ${l.version} does not exist`)),
   ];
 }
 
@@ -85,9 +77,10 @@ function writeDist(library, derived, target) {
   const materials = publish(`materials/${library.materialSource.document.header.dataVersion}/materials.ifcx`, library.materialSource.text);
 
   const items = new Map(library.families.map(({ file, text, family }) => {
-    const { id, version, category, status, license, licenseStatus } = family.identity;
+    const { id, version, category, status, license, licenseStatus, historic = false } = family.identity;
     const base = `families/${id}/${version}`;
-    const derivedText = (name) => derived.find((d) => d.file === `${dirname(file)}/${name}`).content;
+    const derivedText = (name) => derived.find((d) => d.file === `${dirname(file)}/${name}`)?.content;
+    const model = derivedText('3d.ifcx');
     const item = {
       id,
       path: family.path,
@@ -96,6 +89,7 @@ function writeDist(library, derived, target) {
       status,
       license,
       licenseStatus,
+      historic,
       names: Object.fromEntries(family.names.map((n) => [n.language, n.text])),
       descriptions: Object.fromEntries(family.descriptions.map((n) => [n.language, n.text])),
       classification: family.classification,
@@ -103,7 +97,7 @@ function writeDist(library, derived, target) {
       files: {
         family: publish(`${base}/family.ifcx`, text),
         '2d': publish(`${base}/2d.ifcx`, derivedText('2d.ifcx')),
-        '3d': publish(`${base}/3d.ifcx`, derivedText('3d.ifcx')),
+        ...(model ? { '3d': publish(`${base}/3d.ifcx`, model) } : {}),
       },
     };
     put(`api/v1/families/${id}/index.json`, { id, latest: version, versions: [{ version, files: item.files }] });
@@ -111,13 +105,8 @@ function writeDist(library, derived, target) {
   }));
 
   const editions = library.collections.map(({ node, document }) => {
-    const { country, edition, families, priceEdition } = node.attributes['openaec::library::collection'];
+    const { country, edition, families } = node.attributes['openaec::library::collection'];
     const code = country.toLowerCase();
-    const costs = Object.fromEntries(library.sources.filter((s) => s.file.startsWith(`${code}/costs/`)).map((s) => {
-      const name = s.file.split('/').pop();
-      return [name.replace(/(-[\d.]+)?\.ifcx$/, ''), publish(`${code}/costs/${priceEdition}/${name}`, s.text)];
-    }));
-    const calc = `${JSON.stringify(calcPriceLibrary(library.costs(country), { country, edition: priceEdition }), null, 2)}\n`;
     const list = {
       country,
       name: Object.fromEntries(node.attributes['openaec::library::names'].map((n) => [n.language, n.text])),
@@ -125,7 +114,6 @@ function writeDist(library, derived, target) {
       date: document.header.timestamp.slice(0, 10),
       families: families.map((f) => items.get(f.family)),
       materials,
-      costs: { edition: priceEdition, files: costs, openCalcStudio: publish(`${code}/costs/${priceEdition}/open-calc-studio.json`, calc) },
     };
     put(`api/v1/${code}/${edition}/index.json`, list);
     put(`api/v1/${code}/index.json`, list);
@@ -134,7 +122,7 @@ function writeDist(library, derived, target) {
   put('api/v1/index.json', { api: 'v1', countries: editions, schemas });
 
   cpSync(join(here, 'site'), join(target, 'library'), { recursive: true });
-  for (const module of ['formula', 'geometry', 'engine', 'cost']) {
+  for (const module of ['formula', 'geometry', 'profiles', 'engine']) {
     // As .js: not every web server knows the .mjs file type.
     put(`core/${module}.js`, readText(join(here, 'src', `${module}.mjs`)).replaceAll(".mjs'", ".js'"));
   }

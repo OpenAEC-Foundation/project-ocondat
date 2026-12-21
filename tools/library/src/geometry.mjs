@@ -2,26 +2,6 @@
 // is tan(angle / 4) of the arc to the next point, as in CAD polylines.
 const ARC_STEPS = 6;
 
-/** Parallel-flange I-section, centred on its own axes. */
-export function iSection({ h, b, tw, tf, r }) {
-  const wrong = Object.entries({ h, b, tw, tf }).find(([, value]) => !(value > 0));
-  if (wrong) throw new Error(`I-section: ${wrong[0]} must be larger than 0`);
-  if (r < 0 || tw + 2 * r > b || 2 * tf + 2 * r > h) throw new Error('I-section: the sizes do not fit together');
-  const [x, y, w, f] = [b / 2, h / 2, tw / 2, h / 2 - tf];
-  const fillet = r > 0 ? -Math.tan(Math.PI / 8) : 0;
-  const points = [
-    [-x, -y, 0], [x, -y, 0], [x, -f, 0],
-    [w + r, -f, fillet], [w, -f + r, 0], [w, f - r, fillet], [w + r, f, 0],
-    [x, f, 0], [x, y, 0], [-x, y, 0], [-x, f, 0],
-    [-w - r, f, fillet], [-w, f - r, 0], [-w, -f + r, fillet], [-w - r, -f, 0],
-    [-x, -f, 0],
-  ];
-  return points.filter((p, i) => {
-    const q = points[(i + 1) % points.length];
-    return p[0] !== q[0] || p[1] !== q[1];
-  });
-}
-
 /** Replace arcs by short straight pieces. */
 export function flatten(outline, steps = ARC_STEPS) {
   return outline.flatMap(([x1, y1, bulge = 0], index) => {
@@ -101,12 +81,15 @@ export function volumeOf({ points, faces }) {
 const rectangle = (x0, y0, x1, y1) => [[x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0]];
 
 /**
- * 2D linework: the section of an extrusion, or the front view of boxes with
+ * 2D linework: a profile or the section of an extrusion, or the front view of boxes with
  * the horizontal section below it. That section is taken halfway up the first
  * pane of glass, or halfway up the whole when there is no glass.
  */
-export function lineworkOf(solids) {
-  const lines = solids.filter((s) => s.kind === 'extrusion').map((s) => ({ layer: 'section', outline: s.outline }));
+export function lineworkOf(solids, profiles = []) {
+  const lines = [
+    ...profiles.flatMap((p) => p.loops.map((outline) => ({ layer: 'section', outline, group: p.id }))),
+    ...solids.filter((s) => s.kind === 'extrusion').map((s) => ({ layer: 'section', outline: s.outline })),
+  ];
   const boxes = solids.filter((s) => s.kind === 'box');
   if (!boxes.length) return lines;
   for (const s of boxes) {

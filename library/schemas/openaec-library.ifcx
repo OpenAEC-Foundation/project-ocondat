@@ -105,6 +105,10 @@
       },
       "licenseStatus": {
        "dataType": "String"
+      },
+      "historic": {
+       "dataType": "Boolean",
+       "optional": true
       }
      }
     }
@@ -126,6 +130,7 @@
        "enumRestrictions": {
         "options": [
          "active",
+         "review",
          "withdrawn"
         ]
        }
@@ -290,9 +295,6 @@
          }
         }
        }
-      },
-      "priceEdition": {
-       "dataType": "String"
       }
      }
     }
@@ -391,6 +393,10 @@
          }
         },
         "symbol": {
+         "dataType": "String",
+         "optional": true
+        },
+        "ifc": {
          "dataType": "String",
          "optional": true
         }
@@ -519,188 +525,6 @@
          }
         }
        }
-      }
-     }
-    }
-   }
-  },
-  "openaec::cost::resource": {
-   "value": {
-    "dataType": "Object",
-    "objectRestrictions": {
-     "values": {
-      "id": {
-       "dataType": "String"
-      },
-      "code": {
-       "dataType": "String"
-      },
-      "kind": {
-       "dataType": "Enum",
-       "enumRestrictions": {
-        "options": [
-         "arbeid",
-         "materiaal",
-         "materieel",
-         "onderaannemer",
-         "overig"
-        ]
-       }
-      },
-      "unit": {
-       "dataType": "String"
-      },
-      "category": {
-       "dataType": "String"
-      },
-      "status": {
-       "dataType": "Enum",
-       "enumRestrictions": {
-        "options": [
-         "active",
-         "withdrawn"
-        ]
-       }
-      }
-     }
-    }
-   }
-  },
-  "openaec::cost::assembly": {
-   "value": {
-    "dataType": "Object",
-    "objectRestrictions": {
-     "values": {
-      "id": {
-       "dataType": "String"
-      },
-      "code": {
-       "dataType": "String"
-      },
-      "unit": {
-       "dataType": "String"
-      },
-      "status": {
-       "dataType": "Enum",
-       "enumRestrictions": {
-        "options": [
-         "active",
-         "withdrawn"
-        ]
-       }
-      },
-      "lines": {
-       "dataType": "Array",
-       "arrayRestrictions": {
-        "value": {
-         "dataType": "Object",
-         "objectRestrictions": {
-          "values": {
-           "id": {
-            "dataType": "String"
-           },
-           "resource": {
-            "dataType": "Reference"
-           },
-           "norm": {
-            "dataType": "String"
-           },
-           "loss": {
-            "dataType": "Real"
-           },
-           "source": {
-            "dataType": "String"
-           },
-           "date": {
-            "dataType": "String",
-            "optional": true
-           },
-           "license": {
-            "dataType": "String",
-            "optional": true
-           },
-           "status": {
-            "dataType": "Enum",
-            "enumRestrictions": {
-             "options": [
-              "verified",
-              "unverified",
-              "example"
-             ]
-            }
-           }
-          }
-         }
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "openaec::cost::price": {
-   "value": {
-    "dataType": "Object",
-    "objectRestrictions": {
-     "values": {
-      "resource": {
-       "dataType": "Reference"
-      },
-      "amount": {
-       "dataType": "Real",
-       "optional": true
-      },
-      "currency": {
-       "dataType": "String"
-      },
-      "unit": {
-       "dataType": "String"
-      },
-      "country": {
-       "dataType": "String"
-      },
-      "region": {
-       "dataType": "String",
-       "optional": true
-      },
-      "date": {
-       "dataType": "String",
-       "optional": true
-      },
-      "validUntil": {
-       "dataType": "String",
-       "optional": true
-      },
-      "source": {
-       "dataType": "String"
-      },
-      "license": {
-       "dataType": "String",
-       "optional": true
-      },
-      "status": {
-       "dataType": "Enum",
-       "enumRestrictions": {
-        "options": [
-         "verified",
-         "unverified",
-         "example"
-        ]
-       }
-      },
-      "vat": {
-       "dataType": "Enum",
-       "enumRestrictions": {
-        "options": [
-         "excl",
-         "incl",
-         "unknown"
-        ]
-       }
-      },
-      "includes": {
-       "dataType": "String",
-       "optional": true
       }
      }
     }

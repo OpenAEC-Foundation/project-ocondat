@@ -19,10 +19,10 @@ const assertClosed = ({ faces }) => {
   for (const edge of edges) assert.ok(edges.has(edge.split('-').reverse().join('-')), `open edge ${edge}`);
 };
 
-test('HEA 200 has the known area and mass', () => {
-  const { values } = resolve(hea, hea200);
-  near(values.area, 5383.1, 0.1);
-  near(values.massPerMetre, 42.26, 0.01);
+test('HEA 200 is a profile with the known area', () => {
+  const { solids, profiles } = resolve(hea, hea200);
+  assert.equal(solids.length, 0);
+  near(profiles[0].area, 2 * 200 * 10 + 170 * 6.5 + (4 - Math.PI) * 18 * 18, 1e-6);
 });
 
 test('HEA rows equal the existing steel table', () => {
@@ -34,26 +34,22 @@ test('HEA rows equal the existing steel table', () => {
   }
 });
 
-test('every type gives closed solids with the right volume', () => {
-  for (const family of [hea, frame]) {
-    for (const type of family.types) {
-      const { solids, values } = resolve(family, type.path);
-      assert.ok(solids.length > 0);
-      for (const solid of solids) {
-        const mesh = meshOf(solid);
-        assertClosed(mesh);
-        const volume = volumeOf(mesh);
-        if (solid.kind === 'box') near(volume, (solid.x1 - solid.x0) * (solid.y1 - solid.y0) * (solid.z1 - solid.z0), 1e-3);
-        else near(volume / (values.area * values.length), 1, 0.005);
-      }
+test('the frame gives closed solids with the right volume', () => {
+  for (const type of frame.types) {
+    const { solids } = resolve(frame, type.path);
+    assert.ok(solids.length > 0);
+    for (const solid of solids) {
+      const mesh = meshOf(solid);
+      assertClosed(mesh);
+      near(volumeOf(mesh), (solid.x1 - solid.x0) * (solid.y1 - solid.y0) * (solid.z1 - solid.z0), 1e-3);
     }
   }
 });
 
 test('fillets stay inside the outline', () => {
-  const [solid] = resolve(hea, hea200).solids;
-  assert.equal(solid.outline.filter((p) => p[2]).length, 4);
-  for (const [x, y] of flatten(solid.outline)) assert.ok(Math.abs(x) <= 100 && Math.abs(y) <= 95);
+  const [loop] = resolve(hea, hea200).profiles[0].loops;
+  assert.equal(loop.filter((p) => p[2]).length, 4);
+  for (const [x, y] of flatten(loop)) assert.ok(Math.abs(x) <= 100 && Math.abs(y) <= 95);
 });
 
 test('panes follow the width and the number of bays', () => {
@@ -107,15 +103,15 @@ test('too narrow for the bays is an error that names the parameter', () => {
 });
 
 test('computed or unknown parameters cannot be set', () => {
-  assert.throws(() => resolve(hea, hea200, { area: 1 }), /follows from a formula/);
+  assert.throws(() => resolve(frame, twoBays, { paneWidth: 1 }), /follows from a formula/);
   assert.throws(() => resolve(hea, hea200, { colour: 1 }), /Unknown parameter/);
   assert.throws(() => resolve(hea, hea200, { h: 200 }), /fixed by the type/);
 });
 
 test('a circle of formulas names the cycle', () => {
-  const broken = structuredClone(hea);
-  broken.formulas.find((f) => f.parameter === 'area').expression = 'massPerMetre';
-  assert.throws(() => resolve(broken, hea200), /area → massPerMetre → area/);
+  const broken = structuredClone(frame);
+  broken.formulas.find((f) => f.parameter === 'paneWidth').expression = 'glassArea';
+  assert.throws(() => resolve(broken, twoBays), /paneWidth → glassArea → paneWidth/);
 });
 
 test('unknown constraints and nodes are errors', () => {
@@ -130,16 +126,17 @@ test('unknown constraints and nodes are errors', () => {
 test('2D shows section, front view and glass', () => {
   const layers = new Set(lineworkOf(resolve(frame, twoBays).solids).map((l) => l.layer));
   assert.deepEqual([...layers].sort(), ['elevation', 'glass', 'section']);
-  assert.equal(lineworkOf(resolve(hea, hea200).solids).length, 1);
+  const { solids, profiles } = resolve(hea, hea200);
+  assert.equal(lineworkOf(solids, profiles).length, 1);
 });
 
 test('every HEA parameter has a symbol', () => {
   const symbols = Object.fromEntries(hea.parameters.map((p) => [p.name, p.symbol]));
-  assert.deepEqual(symbols, { h: 'h', b: 'b', tw: 't_w', tf: 't_f', r: 'r', length: 'L', density: 'ρ', area: 'A', massPerMetre: 'G', mass: 'm' });
+  assert.deepEqual(symbols, { h: 'h', b: 'b', tw: 't_w', tf: 't_f', r: 'r' });
 });
 
 test('HEA types keep the other names from the steel table', () => {
   const type = hea.types.find((t) => t.id === 'hea-200');
-  assert.deepEqual(type.aliases, ['HEA200', 'HE200A', 'HEA 200']);
+  assert.deepEqual(type.aliases, ['HEA200', 'HE200A']);
   for (const t of hea.types) assert.equal(new Set(t.aliases.map((a) => a.toLowerCase())).size, t.aliases.length, t.id);
 });

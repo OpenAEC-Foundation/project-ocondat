@@ -55,6 +55,7 @@ input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0
 .views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--sheet); border: 1px solid var(--line); }
 .view { position: relative; height: clamp(300px, 46vw, 520px); }
 .view + .view { border-left: 1px solid var(--line); }
+.views.single { grid-template-columns: minmax(0, 1fr); }
 .view > svg { width: 100%; height: 100%; padding: 14px; }
 .view canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
 .view canvas:active { cursor: grabbing; }

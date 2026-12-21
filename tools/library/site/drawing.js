@@ -16,8 +16,8 @@ function bounds(lines) {
   return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
 }
 
-export function drawing(solids, { dimensions = true, label = '' } = {}) {
-  const lines = lineworkOf(solids);
+export function drawing({ solids, profiles = [] }, { dimensions = true, label = '' } = {}) {
+  const lines = lineworkOf(solids, profiles);
   const all = bounds(lines);
   const front = lines.filter((l) => l.layer === 'elevation');
   const main = bounds(front.length ? front : lines);
@@ -28,13 +28,21 @@ export function drawing(solids, { dimensions = true, label = '' } = {}) {
     viewBox: [all.x0 - side, -all.y1 - side, all.x1 - all.x0 + side + edge, all.y1 - all.y0 + side + edge].join(' '),
     ...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' }),
   });
-  // Glass first, so the edges of the frame stay whole.
-  for (const { layer, outline } of [...lines].sort((a, b) => (b.layer === 'glass') - (a.layer === 'glass'))) {
-    svg.append(make('polygon', {
+  // Glass first, so the edges of the frame stay whole. Loops of one profile
+  // form one shape, so a hole stays open.
+  const groups = new Map();
+  for (const line of [...lines].sort((a, b) => (b.layer === 'glass') - (a.layer === 'glass'))) {
+    const key = line.group ?? Symbol('line');
+    groups.set(key, [...(groups.get(key) ?? []), line]);
+  }
+  for (const group of groups.values()) {
+    const { layer } = group[0];
+    svg.append(make('path', {
       class: layer,
+      'fill-rule': 'evenodd',
       'vector-effect': 'non-scaling-stroke',
       'stroke-width': layer === 'section' ? 1.8 : 1.1,
-      points: flatten(outline, 12).map(([x, y]) => `${x},${-y}`).join(' '),
+      d: group.map(({ outline }) => `M${flatten(outline, 12).map(([x, y]) => `${x},${-y}`).join('L')}Z`).join(''),
     }));
   }
   if (!dimensions) return svg;

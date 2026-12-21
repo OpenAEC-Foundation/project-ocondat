@@ -15,7 +15,7 @@ CC BY 4.0 als iedereen die eraan heeft bijgedragen toestemming geeft.
 
 | Inhoud | Bron | Toestemming |
 |---|---|---|
-| `shared/profiles/hea/` | `steelprofile.json` | alle bijdragers, 21 december 2026 |
+| `shared/profiles/` | `steelprofile.json` | alle bijdragers, 21 december 2026 |
 
 Elke familie noemt haar eigen licentie in `openaec::library::family`.
 

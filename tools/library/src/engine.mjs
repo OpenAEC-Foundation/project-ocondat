@@ -1,7 +1,9 @@
 // Resolves a library family: type values, then formulas, then constraints,
 // then nodes. Pure and dependency-free, so the build and the web page share it.
 import { evaluate } from './formula.mjs';
-import { iSection } from './geometry.mjs';
+import {
+  areaOf, circleHollow, iShape, lShape, rectangle, rectangleHollow, solidCircle, tShape, uShape,
+} from './profiles.mjs';
 
 export const PARAMETRIC_VERSION = '0.1';
 
@@ -11,17 +13,25 @@ const box = ({ x0, x1, y0, y1, z0, z1, material }, id) => {
   return { kind: 'box', id, material, x0, x1, y0, y1, z0, z1 };
 };
 
+const numbers = (...names) => Object.fromEntries(names.map((n) => [n, 'number']));
+const profileNode = (make, ...names) => ({ inputs: numbers(...names), run: (v) => ({ profile: make(v) }) });
+
 /** Fixed node types. A changed meaning gets a new version next to the old one. */
 export const NODE_TYPES = {
-  'iSection@1': {
-    inputs: { h: 'number', b: 'number', tw: 'number', tf: 'number', r: 'number' },
-    run: (v) => ({ profile: iSection(v) }),
-  },
+  'iShape@1': profileNode(iShape, 'h', 'b', 'tw', 'tf', 'r', 'r2', 'slope'),
+  'uShape@1': profileNode(uShape, 'h', 'b', 'tw', 'tf', 'r', 'r2', 'slope'),
+  'tShape@1': profileNode(tShape, 'h', 'b', 'tw', 'tf', 'r', 'r2', 'r3'),
+  'lShape@1': profileNode(lShape, 'h', 'b', 't', 'r', 'r2'),
+  'rectangleHollow@1': profileNode(rectangleHollow, 'h', 'b', 't', 'ro', 'ri'),
+  'circleHollow@1': profileNode(circleHollow, 'd', 't'),
+  'rectangle@1': profileNode(rectangle, 'b', 'h'),
+  'circle@1': profileNode(solidCircle, 'd'),
   'extrude@1': {
     inputs: { profile: 'port', length: 'number', material: 'text' },
     run: (v, id) => {
       if (!(v.length > 0)) throw new Error(`Node "${id}": length must be larger than 0`);
-      return { solids: [{ kind: 'extrusion', id, material: v.material, outline: v.profile, length: v.length }] };
+      if (v.profile.length !== 1) throw new Error(`Node "${id}": profiles with holes cannot be extruded yet`);
+      return { solids: [{ kind: 'extrusion', id, material: v.material, outline: v.profile[0], length: v.length }] };
     },
   },
   'box@1': {
@@ -161,6 +171,7 @@ function applyConstraints(family, values) {
 function runNodes(family, hidden, look) {
   const outputs = new Map();
   const solids = [];
+  const profiles = [];
   for (const node of family.graph.nodes) {
     const fail = (message) => { throw new Error(`Node "${node.id}": ${message}`); };
     const definition = own(NODE_TYPES, node.type) ? NODE_TYPES[node.type] : fail(`unknown type "${node.type}"`);
@@ -189,8 +200,9 @@ function runNodes(family, hidden, look) {
     const result = skip ? null : definition.run(input, node.id);
     outputs.set(node.id, result);
     if (result?.solids) solids.push(...result.solids);
+    if (result?.profile) profiles.push({ id: node.id, loops: result.profile, area: areaOf(result.profile) });
   }
-  return solids;
+  return { solids, profiles };
 }
 
 /** Work out one type, optionally with other values. */
@@ -200,5 +212,5 @@ export function resolve(family, typePath, overrides = {}) {
   if (!type) throw new Error(`Unknown type ${typePath}`);
   const values = resolveValues(family, type, overrides);
   const { planes, hidden, look } = applyConstraints(family, values);
-  return { type, values, planes, solids: runNodes(family, hidden, look) };
+  return { type, values, planes, ...runNodes(family, hidden, look) };
 }

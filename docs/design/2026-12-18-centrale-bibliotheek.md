@@ -165,7 +165,40 @@ project gebruikt één versie van een familie tegelijk, omdat twee versies
 dezelfde paden zouden vullen. Vervallen typen blijven staan met status
 `withdrawn` en zo mogelijk een verwijzing naar hun opvolger.
 
+## Profielen
+
+Een staalprofiel is een doorsnede, geen bouwdeel. In IFC is het een
+profieldefinitie, zoals `IfcIShapeProfileDef` of `IfcRectangleHollowProfileDef`.
+Of een HEA een ligger of een kolom wordt, bepaalt het element dat het profiel
+gebruikt. Daarom:
+
+- heeft een profiel alleen een 2D-doorsnede, geen lengte en geen 3D;
+- noemen naam en omschrijving geen toepassing;
+- krijgt een profiel geen NL-SfB-code; die hoort bij het element;
+- verwijst de IFC-classificatie naar de IFC-documentatie, omdat bSDD geen
+  profieldefinities bevat;
+- noemt elke parameter zijn symbool (`h`, `t_w`) en zijn IFC-attribuut
+  (`OverallDepth`, `WebThickness`);
+- volgen oppervlakte (A) en massa per meter (G) exact uit de vorm, met
+  7850 kg/m³.
+
+Alle 1074 rijen van `steelprofile.json` staan in 23 reeksen, samen 1054 maten,
+met de andere namen uit de bron. De oude N.P.-namen zijn andere namen van de
+INP-maten met dezelfde afmetingen. Oude reeksen (DIN, DIE, DIL, DIR, Differdinger
+B) zijn als zodanig gemarkeerd.
+
+Bekende fouten in de bron worden bij het inlezen gecorrigeerd en bij de herkomst
+genoemd, totdat `steelprofile.json` zelf is verbeterd. Maten die afwijken van
+gepubliceerde tabellen krijgen de status `review` en de pagina toont ze als "te
+controleren". Ter controle zijn de massa's van HEA, HEB, HEM, IPE, INP, UPE en
+UNP vergeleken met de tabellen van Bouwen met Staal; die tabellen zelf zijn niet
+overgenomen.
+
 ## Kostenbibliotheek
+
+Uitgesteld (21 december 2026). Kosten komen later. Op de pagina komen ze achter
+een knop die een aparte weergave opent, omdat één onderdeel bij veel kostenposten
+hoort (één op veel). Wat hieronder staat, is de richting voor dan.
 
 ### Wat er al is
 
@@ -227,9 +260,9 @@ meest precieze: type boven familie, familie boven materiaal. Meerdere treffers o
 hetzelfde niveau zijn een keuze voor de gebruiker, geen optelsom. Arbeid en
 materieel hoeven geen eigen koppeling te hebben; zij hangen aan de kostenpost.
 
-Voorbeeld: de post "HEA-ligger leveren en monteren" rekent per meter. De
-staalregel gebruikt de massa per meter uit het gekozen type. Eén staalprijs per
-kilogram werkt zo voor alle 24 typen.
+Voorbeeld: de post "stalen ligger leveren en monteren" rekent per meter en hoort
+bij het element ligger. De staalregel gebruikt de massa per meter van het profiel
+dat die ligger heeft. Eén staalprijs per kilogram werkt zo voor elk profiel.
 
 ### Opslag in IFCX
 
@@ -317,7 +350,6 @@ Eerst vaste bestanden, zonder server:
 /library/api/v1/nl/<uitgave>/index.json      dezelfde lijst, vast per uitgave
 /library/api/v1/families/<id>/index.json    beschikbare versies van een familie
 /library/api/v1/families/<id>/<versie>/family.ifcx
-/library/api/v1/nl/costs/<uitgave>/          middelen, kostenposten en prijzen
 /library/api/v1/search/nl.json              zoekindex voor de browser
 ```
 
@@ -368,44 +400,38 @@ die repository heeft geen licentie. Eerst moet vaststaan wat hergebruikt mag wor
 
 ## Eerste proef
 
-1. **HEA-profielen:** een typentabel met een formule, in 2D en 3D.
+1. **Staalprofielen:** alle reeksen uit `steelprofile.json` als profieldefinitie
+   met een 2D-doorsnede.
 2. **Een kozijn:** breedte, hoogte en vakverdeling met constraints, plus een
-   klein nodeschema dat de vakken verdeelt.
-3. **Een kostenpost:** een HEA-ligger per meter, met staal per kilogram en arbeid
-   per uur. Alle bedragen en normen zijn verzonnen en hebben status `example`.
+   klein nodeschema dat de vakken verdeelt, in 2D en 3D.
 
-De kostenproef is klaar als HEA 200 en HEA 300 elk het juiste bedrag uit hun eigen
-massa geven, een lege prijs een melding geeft in plaats van nul, en het afgeleide
-bestand in Open Calc Studio te importeren is zonder de voorbeeldbedragen.
+Kosten zitten niet in de eerste proef.
 
-De eerste twee zijn klaar als de bestanden:
+Klaar als de bestanden:
 
 - door de controle in `ifcx-explorer` en de eigen controles komen;
-- met hun 2D- en 3D-weergave te openen zijn;
-- een geldige bSDD-URI en NL-SfB-code hebben;
+- met hun weergave te openen zijn;
+- een geldige classificatie hebben, of een reden waarom niet;
 - via de API en op een eerste `/library/`-pagina te vinden zijn;
 - bij een andere maat opnieuw te genereren zijn.
 
-De 24 HEA-maten in `steelprofile.json` zijn gelijk aan die in de bibliotheek van
-Open PDF Studio. De correcties in pull request #5 raken die rijen niet en houden
-de proef dus niet op; ze worden apart nagekeken.
-
-## Stand van de proef (19 december 2026)
+## Stand van de proef (21 december 2026)
 
 De proef is lokaal gebouwd in `library/` en `tools/library/`.
 
 | Eis | Uitkomst |
 |---|---|
-| Controle van IFCX Explorer | 16 documenten, 320 nodes, geen meldingen |
-| bSDD en NL-SfB | alle vier de links bestaan in de bSDD-dienst |
+| Staalprofielen | 23 reeksen, 1054 maten; alle 1074 bronrijen geplaatst |
+| Massa tegen gepubliceerde tabellen | HEA, HEB, HEM, IPE, INP en UNP binnen 1,5%; UPE 80 tot en met 270 niet: te controleren |
+| Kozijn | constraints en nodes werken; andere maten opnieuw te maken |
 | Andere maten opnieuw maken | werkt, op de pagina en in de tests |
-| Kosten | HEA 200 en HEA 300 geven elk het bedrag uit hun eigen massa; een lege prijs geeft een melding |
-| Open Calc Studio | de importcode van de app leest het bestand, zonder voorbeeldbedragen; niet in de app zelf geprobeerd |
 | API en pagina | werken lokaal, ook op telefoonformaat |
 | Openen in de viewer van IFCX Explorer | nog niet geprobeerd |
 
-Nog nodig voor een eerste publicatie: een controle die voorkomt dat een
-uitgebrachte versie achteraf verandert, en de besluiten hieronder.
+Ontbreekt nog ten opzichte van gangbare tabellen: INP 600, koudgevormde C- en
+Z-profielen, en veel buis- en kokermaten. Nog nodig voor een eerste publicatie:
+een controle die voorkomt dat een uitgebrachte versie achteraf verandert, en de
+besluiten hieronder.
 
 ## Voorlopige keuzes
 
@@ -414,8 +440,7 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
 
 | Keuze | Gevolg |
 |---|---|
-| Kosten staan in eigen IFCX-bestanden, los van de onderdelen | een nieuwe prijs verandert geen onderdeel |
-| We beginnen zonder echte prijzen | de proef heeft alleen voorbeelden, overal zichtbaar gemerkt |
+| Kosten staan later in eigen IFCX-bestanden, los van de onderdelen | een nieuwe prijs verandert geen onderdeel |
 | Eigen, klein schema voor parameters en nodes | er is niets overgenomen uit de besloten OpenAEC-repository |
 | Schema's staan voorlopig hier in `library/schemas/` | ze verhuizen na overleg naar het IFCX-project |
 | De rekenkern is JavaScript zonder afhankelijkheden | dezelfde code rekent bij het bouwen en op de webpagina |
@@ -428,7 +453,7 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
 - Nieuwe inhoud krijgt meteen CC BY 4.0. Wie bijdraagt, stemt daarmee in.
 - Bestaande gegevens houden LGPL-3.0 tot iedereen die eraan heeft bijgedragen
   toestemming geeft; de controle staat in die tijd geen andere licentie toe. Voor
-  de HEA-profielen uit `steelprofile.json` is die toestemming er sinds
+  de staalprofielen uit `steelprofile.json` is die toestemming er sinds
   21 december 2026.
 - Prijzen en normen van anderen houden de licentie van hun bron en worden alleen
   opgenomen als die publicatie toestaat.

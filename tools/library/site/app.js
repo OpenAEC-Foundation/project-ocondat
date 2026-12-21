@@ -1,7 +1,6 @@
 // Library page: overview and one page per component. Text from the library only
 // enters the page as text, never as HTML.
 import { readFamily, resolve } from './core/engine.js';
-import { priceAssembly, readCosts } from './core/cost.js';
 import { drawing } from './drawing.js';
 import { viewer } from './viewer.js';
 
@@ -9,11 +8,10 @@ const API = 'api/v1/';
 const COUNTRY = 'NL';
 const CATEGORIES = { profiles: 'Profielen', windows: 'Kozijnen' };
 const UNITS = { mm2: 'mm²', m2: 'm²', 'kg/m3': 'kg/m³', 1: '' };
-const STATUS = { verified: 'geverifieerd', unverified: 'niet geverifieerd', example: 'voorbeeld' };
+const DENSITY = 7850;
 const app = document.getElementById('app');
 
 const number = (value, digits = 2) => new Intl.NumberFormat('nl-NL', { maximumFractionDigits: digits }).format(value);
-const money = (value, currency) => new Intl.NumberFormat('nl-NL', { style: 'currency', currency }).format(value);
 const dutch = (texts) => (Array.isArray(texts) ? texts.find((t) => t.language === 'nl')?.text : texts?.nl) ?? '';
 const unitOf = (parameter) => UNITS[parameter.unit] ?? parameter.unit;
 
@@ -69,9 +67,9 @@ async function overview(list) {
       ...item.classification.map((c) => c.code), ...item.types.flatMap((t) => [t.name, ...(t.aliases ?? [])]),
     ].join(' ').toLowerCase();
     const row = el('li', {}, el('a', { href: `#/${item.id}` },
-      el('div', { class: 'thumb' }, drawing(resolve(family, first.path).solids, { dimensions: false })),
+      el('div', { class: 'thumb' }, drawing(resolve(family, first.path), { dimensions: false })),
       el('div', {}, el('h2', {}, dutch(item.names)), el('p', {}, dutch(item.descriptions))),
-      el('p', { class: 'facts' }, `${item.types.length} maten`, el('br'), `NL-SfB ${item.classification.find((c) => c.system.startsWith('NL-SfB'))?.code ?? 'onbekend'}`)));
+      el('p', { class: 'facts' }, `${item.types.length} ${item.types.length === 1 ? 'maat' : 'maten'}`, ...(item.historic ? [el('br'), 'oude reeks'] : []))));
     return { item, words, row };
   }));
   const filter = () => {
@@ -91,7 +89,7 @@ async function overview(list) {
   filter();
   app.replaceChildren(
     el('h1', {}, 'Bouwonderdelen voor Nederland'),
-    el('p', { class: 'intro' }, 'Kies een onderdeel, pas de maten aan en bekijk de tekening, het model en de kosten. Alles is te downloaden als IFCX.'),
+    el('p', { class: 'intro' }, 'Kies een onderdeel en bekijk maten, tekening en model. Alles is te downloaden als IFCX.'),
     el('div', { class: 'search' }, el('label', {}, el('span', {}, 'Zoeken op naam, maat of code'), search), el('label', {}, el('span', {}, 'Soort'), kind)),
     found,
     items,
@@ -113,45 +111,27 @@ function explain(error, family) {
   return `${name}: vul een getal in.`;
 }
 
-function costTable(assembly, result) {
-  const row = (line) => el('tr', {},
-    el('td', {}, line.resource.name, el('div', { class: 'small' }, `Norm: ${STATUS[line.status]}${line.loss ? `, inclusief ${number(line.loss * 100)}% verlies` : ''}`)),
-    el('td', { class: 'number' }, `${number(line.quantity)} ${line.resource.unit}`),
-    el('td', { class: 'number' }, line.price ? money(line.price.amount, line.price.currency) : 'geen prijs', el('div', { class: 'small' }, line.price ? STATUS[line.price.status] : '')),
-    el('td', { class: 'number' }, line.amount === null ? 'ontbreekt' : money(line.amount, result.currency)));
-  const examples = result.lines.some((l) => l.price?.status === 'example' || l.status === 'example');
-  return el('section', {},
-    el('h2', {}, `Kosten: ${assembly.name}`),
-    examples ? el('p', { class: 'warning' }, 'Voorbeeldbedragen. Deze prijzen en normen zijn verzonnen en niet bruikbaar voor een begroting.') : null,
-    result.complete ? null : el('p', { class: 'warning' }, 'Niet alle prijzen zijn bekend. Het totaal is niet compleet.'),
-    el('div', { class: 'scroll' }, el('table', {},
-      el('thead', {}, el('tr', {}, el('th', {}, 'Middel'), el('th', { class: 'number' }, `Per ${assembly.unit}`), el('th', { class: 'number' }, 'Prijs'), el('th', { class: 'number' }, 'Bedrag'))),
-      el('tbody', {}, ...result.lines.map(row)),
-      el('tfoot', {}, el('tr', {}, el('td', { colspan: '3' }, `${result.complete ? 'Totaal' : 'Bekend deel'} per ${assembly.unit}, zonder btw en opslagen`), el('td', { class: 'number' }, result.currency ? money(result.subtotal, result.currency) : 'onbekend'))))));
-}
-
 async function component(list, id, typeId, current) {
   const item = list.families.find((f) => f.id === id);
   if (!item) {
     app.replaceChildren(el('h1', {}, 'Onderdeel niet gevonden'), el('p', { class: 'notice' }, el('a', { href: '#/' }, 'Bekijk alle onderdelen')));
     return;
   }
-  const [family, materials, costDocuments] = await Promise.all([
-    loadFamily(item), loadMaterials(list), Promise.all(Object.values(list.costs.files).map((f) => load(API + f.url))),
-  ]);
+  const [family, materials] = await Promise.all([loadFamily(item), loadMaterials(list)]);
   if (!current()) return;
-  const costs = readCosts(costDocuments);
+  const has3d = Boolean(item.files['3d']);
   const type = family.types.find((t) => t.id === typeId) ?? family.types[Math.min(1, family.types.length - 1)];
   const name = dutch(family.names);
   const editable = family.parameters.filter((p) => ['type', 'instance'].includes(p.role));
-  const standard = resolve(family, type.path).values;
+  const first = resolve(family, type.path);
+  const standard = first.values;
+  const area = first.profiles.length > 0;
 
   const sheet = el('div', { class: 'view' });
   const canvas = el('canvas', { tabindex: '0', role: 'img', 'aria-label': `3D-model van ${name} ${type.name}. Draai met de pijltjestoetsen.` });
-  const model = el('div', { class: 'view' }, canvas, el('p', { class: 'hint' }, 'Sleep om te draaien'));
+  const model = has3d ? el('div', { class: 'view' }, canvas, el('p', { class: 'hint' }, 'Sleep om te draaien')) : null;
   const message = el('p', { class: 'message', role: 'status' });
   const computed = el('dl');
-  const prices = el('div');
   const inputs = new Map();
 
   for (const parameter of editable) {
@@ -176,30 +156,32 @@ async function component(list, id, typeId, current) {
       message.className = 'message problem';
       message.textContent = `${explain(error, family)} De pagina toont nog de vorige maten.`;
       sheet.classList.add('old');
-      model.classList.add('old');
+      model?.classList.add('old');
       return;
     }
     sheet.classList.remove('old');
-    model.classList.remove('old');
+    model?.classList.remove('old');
     const changed = editable.some((p) => result.values[p.name] !== standard[p.name]);
     message.className = 'message';
     message.textContent = changed ? 'Je bekijkt aangepaste maten.' : 'Je bekijkt de standaardmaten.';
-    sheet.replaceChildren(drawing(result.solids, { label: `2D-tekening van ${name}` }));
+    sheet.replaceChildren(drawing(result, { label: `2D-tekening van ${name} ${type.name}` }));
     space?.show(result.solids, materials);
+    // Profiles: area and mass per metre follow from the shape itself.
+    const surface = result.profiles.reduce((sum, p) => sum + p.area, 0);
+    const shape = surface ? [
+      el('dt', {}, 'Oppervlakte (', symbolOf('A'), ')'), el('dd', {}, `${number(surface, 0)} mm²`),
+      el('dt', {}, 'Massa per meter (', symbolOf('G'), ')'), el('dd', {}, `${number((surface * DENSITY) / 1e6, 1)} kg/m`),
+    ] : [];
     computed.replaceChildren(...family.parameters.filter((p) => ['computed', 'fixed'].includes(p.role))
-      .flatMap((p) => [el('dt', {}, ...labelOf(p)), el('dd', {}, `${number(result.values[p.name])} ${unitOf(p)}`)]));
-    const linked = costs.assemblies.filter((a) => a.links.includes(type.path));
-    const chosen = linked.length ? linked : costs.assemblies.filter((a) => a.links.includes(family.path));
-    prices.replaceChildren(...(chosen.length
-      ? chosen.map((assembly) => costTable(assembly, priceAssembly({ ...costs, assembly, country: COUNTRY, values: result.values })))
-      : [el('section', {}, el('h2', {}, 'Kosten'), el('p', {}, 'Voor dit onderdeel zijn nog geen kosten vastgelegd.'))]));
+      .flatMap((p) => [el('dt', {}, ...labelOf(p)), el('dd', {}, `${number(result.values[p.name])} ${unitOf(p)}`)]), ...shape);
   }
 
   const choose = el('select', { onchange: (event) => { window.location.hash = `#/${id}/${event.target.value}`; } },
-    ...family.types.map((t) => el('option', { value: t.id, selected: t === type }, t.name)));
+    ...family.types.map((t) => el('option', { value: t.id, selected: t === type }, t.status === 'review' ? `${t.name} (te controleren)` : t.name)));
   const form = el('form', { class: 'controls', oninput: (event) => { if (event.target !== choose) update(); }, onsubmit: (event) => event.preventDefault() },
     el('label', {}, el('span', {}, 'Standaardmaat'), choose),
     type.aliases.some((a) => a !== type.name) ? el('p', { class: 'small' }, `Ook bekend als ${type.aliases.filter((a) => a !== type.name).join(', ')}`) : null,
+    type.status === 'review' ? el('p', { class: 'warning' }, 'Deze maten wijken af van gepubliceerde tabellen en worden nog gecontroleerd.') : null,
     el('div', { class: 'pair' }, ...editable.map((p) => (p.kind === 'boolean'
       ? el('label', { class: 'check' }, inputs.get(p.name), el('span', {}, ...labelOf(p)))
       : el('label', {}, el('span', {}, ...labelOf(p), unitOf(p) ? ` [${unitOf(p)}]` : ''), inputs.get(p.name))))),
@@ -220,13 +202,14 @@ async function component(list, id, typeId, current) {
     el('a', { class: 'back', href: '#/' }, 'Alle onderdelen'),
     el('h1', {}, name),
     el('p', { class: 'intro' }, dutch(family.descriptions)),
-    el('div', { class: 'bench' }, el('div', { class: 'views' }, sheet, model), form),
+    el('div', { class: 'bench' }, el('div', { class: has3d ? 'views' : 'views single' }, sheet, model), form),
     el('div', { class: 'details' },
-      prices,
-      el('section', {}, el('h2', {}, 'Eigenschappen'), computed),
+      el('section', {}, el('h2', {}, 'Eigenschappen'), computed,
+        area ? el('p', { class: 'small', style: 'margin-top:12px' }, `Oppervlakte en massa zijn uit de vorm berekend, met ${number(DENSITY, 0)} kg/m³.`) : null),
       el('section', {}, el('h2', {}, 'Downloaden'),
         el('ul', { class: 'files' },
-          ...[['family', 'Onderdeel met parameters en maten'], ['2d', '2D-tekeningen (IFCCAD)'], ['3d', '3D-modellen']]
+          ...[['family', 'Parameters en maten'], ['2d', '2D-tekeningen (IFCCAD)'], ['3d', '3D-modellen']]
+            .filter(([key]) => item.files[key])
             .map(([key, text]) => el('li', {}, el('a', { href: API + item.files[key].url, download: `${item.id}-${key}.ifcx` }, text)))),
         el('p', { class: 'small' }, 'De bestanden bevatten alle standaardmaten, niet je aangepaste maten.')),
       el('section', {}, el('h2', {}, 'Herkomst'),
@@ -236,11 +219,11 @@ async function component(list, id, typeId, current) {
           el('dt', {}, 'Licentie'), el('dd', {}, family.identity.license === 'CC-BY-4.0'
             ? link('https://creativecommons.org/licenses/by/4.0/deed.nl', 'CC BY 4.0')
             : `${family.identity.license}, wordt CC BY 4.0 na toestemming van de bijdragers`),
-          ...family.classification.flatMap((c) => [el('dt', {}, c.system), el('dd', {}, link(c.uri, c.code))])),
+          ...family.classification.flatMap((c) => [el('dt', {}, c.system), el('dd', {}, c.code ? link(c.uri, c.code) : c.reason)])),
         provenance.note ? el('p', { class: 'small', style: 'margin-top:12px' }, provenance.note) : null)),
   );
-  space = viewer(canvas);
-  if (!space) model.replaceChildren(el('p', { class: 'notice', style: 'padding:24px' }, 'Deze browser kan het 3D-model niet tonen. Download het 3D-bestand hieronder.'));
+  space = has3d ? viewer(canvas) : null;
+  if (has3d && !space) model.replaceChildren(el('p', { class: 'notice', style: 'padding:24px' }, 'Deze browser kan het 3D-model niet tonen. Download het 3D-bestand hieronder.'));
   document.title = `${name} | OpenAEC Library`;
   update();
 }
