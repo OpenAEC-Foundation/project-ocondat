@@ -582,11 +582,13 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
 - Isolatie in een laag wordt van vlak tot vlak gearceerd (`fit: thickness`): de
   kruisende lijnen beginnen in een hoek en raken beide vlakken, zodat er hele
   kruisen in de dikte passen.
-- Damwandprofielen (`shared/profiles/damwand-*`, 12 reeksen, 184 maten) komen uit
-  Open Geotechniek Studio, dat de waarden per meter wand uit de catalogi van de
-  fabrikanten heeft. De doorsnede is een schets op LOD 200: de catalogi geven geen
-  flensbreedte, dus die is aangenomen (0,45 van de plankbreedte bij U en hoed, 0,35
-  bij Z), en de sloten ontbreken. Rekenen gaat met de catalogus, niet met de schets.
+- Damwandprofielen (`shared/profiles/damwand-az`, `-au`, `-pu` en `-gu`, 77 maten)
+  hebben de omtrek die de catalogus van de fabrikant tekent, met de sloten; die is
+  met `export-sheet-piles.py` uit de vectortekeningen van de catalogus gehaald. De
+  waarden per meter wand komen uit Open Geotechniek Studio. Per walsgroep tekent de
+  catalogus één vorm, dus dunnere en dikkere planken van een groep delen die. Een
+  eerdere schets met een aangenomen flensbreedte klopte niet en is verwijderd.
+  Profielen zonder eigen tekening, en die van andere fabrikanten, staan er niet in.
 - Kokers hebben extra namen (Koker, Kokerprofiel, RHS of SHS). Liggers en kolommen
   worden met een lengte van 1000 mm getoond.
 - De pagina `materials/` toont alle materialen als tegels, met kleur, arcering en
@@ -596,6 +598,15 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   en het resultaat als IFCX met `openaec::buildup`, de vorm die Open BIM Suite leest
   (dikte in meters). De editor bewaart niets; je downloadt het bestand.
   Materialen van leveranciers staan er nog niet in: daarvoor is geen bron aangewezen.
+- De bibliotheek begint met tegels per richting: bouwonderdelen per soort,
+  materialen en laagopbouw, arceringen, tekenstandaarden, de IFCCAD-viewer en de
+  API. Uitvoeringstechnieken en bestekartikelen staan er als lege tegels; daarvoor
+  is nog geen inhoud of bron.
+- Arceringen zijn ook objecten: elke arcering heeft een tegel en een eigen pagina
+  met haar eigenschappen en IFCX.
+- De spouw is een materiaal (`air`) en staat in de spouwmuur van de laagopbouw.
+- De hartlijnen van een samengestelde doorsnede (SFB, IFB) gaan door het
+  zwaartepunt van het geheel.
 - De IFCCAD-viewer (`site/cad/`) tekent een IFCCAD-tekening uit een IFCX-bestand in
   de browser: lijnen, polylijnen met bogen, cirkels, ellipsen, vlakken, arceringen
   als vlak, tekst, blokken en maatvoering, per laag aan en uit te zetten. Een

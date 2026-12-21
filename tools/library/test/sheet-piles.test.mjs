@@ -3,54 +3,58 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readFamily, resolve } from '../src/engine.mjs';
 import { familiesFor } from '../src/hatch.mjs';
-import { sheetPile } from '../src/profiles.mjs';
-import { FLANGE_SHARE, build, sketchOf } from '../import-sheet-piles.mjs';
+import { build, outlineOf } from '../import-sheet-piles.mjs';
 
 const library = (path) => readFileSync(new URL(`../../../library/${path}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const source = JSON.parse(readFileSync(new URL('../sources/open-geotechniek-studio/sheet-piles.json', import.meta.url), 'utf8'));
 const close = (a, b, tolerance = 1e-6) => assert.ok(Math.abs(a - b) < tolerance, `${a} is not ${b}`);
-const box = (loops) => { const p = loops.flat(); return [Math.max(...p.map((q) => q[0])) - Math.min(...p.map((q) => q[0])), Math.max(...p.map((q) => q[1])) - Math.min(...p.map((q) => q[1]))]; };
+const family = (id) => readFamily(JSON.parse(library(`shared/profiles/${id}/family.ifcx`)));
 
-test('the sheet pile families are the ones in the library and hold every profile of the source', () => {
+test('the sheet pile families are the ones in the library, and only profiles with a real outline are in', () => {
   const made = build();
-  assert.equal(made.length, 12);
+  assert.deepEqual(made.map((f) => f.path.split('/').pop()), ['damwand-az', 'damwand-au', 'damwand-pu', 'damwand-gu']);
   for (const { path, document } of made) assert.equal(document, library(`${path.replace('/library/', '')}/family.ifcx`));
-  assert.equal(made.reduce((n, f) => n + f.sizes, 0), source.profiles.length);
+  assert.equal(made.reduce((n, f) => n + f.sizes, 0), 77);
+  assert.equal(outlineOf(source.profiles.find((p) => p.manufacturer === 'Nippon Steel')), null);
 });
 
-test('a sketch is as wide and as high as the catalogue says', () => {
-  const [w, h] = box(sheetPile({ kind: 'Z', b: 800, hp: 449, tf: 8.5, tw: 8.5, f: 280 }));
-  close(w, 800);
-  close(h, 449);
-  const [uw, uh] = box(sheetPile({ kind: 'U', b: 750, hp: 204, tf: 10, tw: 8.3, f: 337.5 }));
-  close(uw, 750);
-  close(uh, 204);
-  assert.deepEqual(box(sheetPile({ kind: 'straight', b: 500, tw: 11 })), [500, 11]);
-  assert.throws(() => sheetPile({ kind: 'U', b: 100, hp: 10, tf: 20, tw: 5, f: 45 }), /do not fit/);
+test('an outline is the pile of the catalogue: as high as the wall, a little wider than the pile for its interlocks', () => {
+  for (const id of ['damwand-az']) {
+    const piles = family(id);
+    for (const type of piles.types) {
+      const { profiles, values } = resolve(piles, type.path);
+      const points = profiles[0].loops[0];
+      const [xs, ys] = [points.map((p) => p[0]), points.map((p) => p[1])];
+      close(Math.max(...ys) - Math.min(...ys), values.h, 0.01 * values.h);
+      const width = Math.max(...xs) - Math.min(...xs);
+      assert.ok(width > values.b && width < values.b * 1.08, `${type.name}: ${width} for a pile of ${values.b}`);
+    }
+  }
 });
 
-test('a U pile is half as high as its wall; its flange width is an assumption', () => {
-  const au = source.profiles.find((p) => p.id === 'AU 14');
-  const sketch = sketchOf(au);
-  assert.equal(sketch.hp, au.wallHeightMm / 2);
-  assert.equal(sketch.f, au.widthMm * FLANGE_SHARE.U);
-  assert.equal(sketchOf({ ...au, flangeMm: null }), null);
+test('the drawn steel is that of the catalogue, within the spread of one rolling group', () => {
+  for (const id of ['damwand-az', 'damwand-au', 'damwand-pu', 'damwand-gu']) {
+    const piles = family(id);
+    assert.deepEqual([piles.identity.lod, piles.identity.material], [300, 'steel']);
+    const ratios = piles.types.map((type) => {
+      const { profiles, values } = resolve(piles, type.path);
+      assert.ok(profiles[0].area > 0, 'counter-clockwise');
+      return profiles[0].area / 100 / (values.b / 1000) / values.A;
+    });
+    // Per rolling group the catalogue draws one outline; thinner and thicker piles share it.
+    assert.ok(ratios.every((r) => r > 0.85 && r < 1.25), `${id}: ${ratios.map((r) => r.toFixed(2)).join(' ')}`);
+    assert.ok(ratios.some((r) => Math.abs(r - 1) < 0.03), `${id} has a pile whose drawing fits`);
+  }
 });
 
 test('a size keeps the values per metre of wall that the catalogue gives', () => {
-  const family = readFamily(JSON.parse(library('shared/profiles/damwand-az/family.ifcx')));
-  assert.deepEqual([family.identity.lod, family.identity.material], [200, 'steel']);
-  const { values, profiles } = resolve(family, family.types.find((t) => t.name === 'AZ 18-800').path);
-  assert.deepEqual([values.b, values.h, values.A, values.G, values.I, values.Wel, values.Wpl], [800, 449, 128.6, 100.9, 41320, 1840, 2135]);
-  // Without interlocks the sketch has less steel than the catalogue.
-  assert.ok(profiles[0].area / 100 / 0.8 < values.A);
-  assert.ok(family.provenance.sources[0].url.startsWith('https://'));
-});
-
-test('two sizes that differ by a plus and a minus keep their own id', () => {
-  const family = readFamily(JSON.parse(library('shared/profiles/damwand-pu/family.ifcx')));
-  assert.equal(new Set(family.types.map((t) => t.id)).size, family.types.length);
-  assert.ok(family.types.some((t) => t.id === 'pu-18-plus-1') && family.types.some((t) => t.id === 'pu-18-1'));
+  const piles = family('damwand-az');
+  const { values } = resolve(piles, piles.types.find((t) => t.name === 'AZ 18-800').path);
+  assert.deepEqual([values.b, values.h, values.tf, values.tw, values.A, values.G, values.I, values.Wel, values.Wpl], [800, 449, 8.5, 8.5, 128.6, 100.9, 41320, 1840, 2135]);
+  assert.ok(piles.provenance.sources[0].url.startsWith('https://'));
+  const pu = family('damwand-pu');
+  assert.equal(new Set(pu.types.map((t) => t.id)).size, pu.types.length);
+  assert.ok(pu.types.some((t) => t.id === 'pu-18-plus-1') && pu.types.some((t) => t.id === 'pu-18-1'));
 });
 
 test('a hatch that fits the thickness draws whole crosses from face to face', () => {
