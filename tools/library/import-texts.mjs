@@ -1,7 +1,7 @@
 // Writes the texts of the library as IFCX: specification paragraphs, taken
 // over from Open Requirements Studio, and execution techniques.
 //   node tools/library/import-texts.mjs
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize, sha256 } from './src/ifcx.mjs';
 
 const root = new URL('../../', import.meta.url);
@@ -12,6 +12,10 @@ const specText = read('open-requirements-studio/bestek.json');
 const spec = JSON.parse(specText);
 const techniqueText = read('techniques/technieken.json');
 const formulaText = read('open-calcsheet-studio/formulas.json');
+// Formulas written for this library from the standards themselves, one file per standard.
+const typeset = JSON.parse(read('formulas-typeset.json'));
+const ownFormulaFiles = readdirSync(new URL('tools/library/sources/normen/', root)).filter((f) => f.endsWith('.json')).sort();
+const ownFormulas = ownFormulaFiles.flatMap((f) => JSON.parse(read(`normen/${f}`)).formulas);
 
 const KINDS = { keuze: 'choice', getal: 'number', tekst: 'text', langetekst: 'longtext', datum: 'date' };
 const LINES = { Omschrijving: 'description', Materialen: 'materials', Uitvoering: 'execution', Oplevering: 'delivery' };
@@ -111,6 +115,13 @@ export function buildTechniques() {
 /** The formulas of standards and mechanics, each a calculation fragment that names its clause. */
 export function buildFormulas() {
   const library = JSON.parse(formulaText);
+  const known = new Set(library.formulas.map((f) => f.id));
+  for (const formula of ownFormulas) {
+    if (known.has(formula.id)) throw new Error(`formula ${formula.id} is there twice`);
+    if (!library.groups.some((g) => g.id === formula.groep)) throw new Error(`formula ${formula.id} has an unknown group`);
+    known.add(formula.id);
+  }
+  library.formulas.push(...ownFormulas);
   const base = '/library/shared/normen';
   const groupPath = (id) => `${base}/${id}`;
   return serialize({
@@ -127,7 +138,8 @@ export function buildFormulas() {
             source: library.source,
             sourceSha256: sha256(formulaText),
             rights: 'own',
-            sources: [{ name: 'Open CalcSheet Studio, packages/desktop/src/components/ribbon/formules.ts', url: library.url, consulted: library.consulted, use: 'De formules' }],
+            sources: [{ name: 'Open CalcSheet Studio, packages/desktop/src/components/ribbon/formules.ts', url: library.url, consulted: library.consulted, use: 'De eerste 137 formules' },
+              ...(ownFormulas.length ? [{ name: 'De normen zelf, in eigen bezit (NEN-EN 1992-1-1 en NEN-EN 1993-1-1)', consulted: '2026-12-21', use: 'De overige formules, opnieuw opgeschreven als rekenfragment' }] : [])],
             note: 'Eigen rekenfragmenten in de rekentaal van Open CalcSheet Studio. Elk fragment noemt het artikel en het formulenummer van de norm die het volgt; de tekst en de tabellen van de norm zelf staan er niet in.',
           },
         },
@@ -140,7 +152,7 @@ export function buildFormulas() {
             path: `${groupPath(g.id)}/${f.id}`,
             attributes: {
               'openaec::label': f.naam.nl,
-              'openaec::library::formula': { id: f.id, group: g.id, names: f.naam, ...(f.bron ? { reference: f.bron } : {}), ...(f.uitleg ? { explanation: f.uitleg } : {}), code: f.code, ...(f.codeEn ? { codeEn: f.codeEn } : {}) },
+              'openaec::library::formula': { id: f.id, group: g.id, names: f.naam, ...(f.bron ? { reference: f.bron } : {}), ...(f.uitleg ? { explanation: f.uitleg } : {}), code: f.code, ...(f.codeEn ? { codeEn: f.codeEn } : {}), ...(typeset[f.id]?.length ? { lines: typeset[f.id] } : {}) },
             },
           })),
         ];

@@ -1,0 +1,5860 @@
+{
+ "ligger-twee-steunpunten-q": [
+  {
+   "kind": "input",
+   "name": "q",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{A}}}",
+   "expression": "\\frac{q \\cdot L}{2}",
+   "result": "15 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{B}}}",
+   "expression": "\\frac{q \\cdot L}{2}",
+   "result": "15 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{V_{\\text{max}}}",
+   "expression": "\\frac{q \\cdot L}{2}",
+   "result": "15 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{max}}}",
+   "expression": "\\frac{q \\cdot {L}^{2}}{8}",
+   "result": "22.5 kN m"
+  }
+ ],
+ "ligger-twee-steunpunten-f-midden": [
+  {
+   "kind": "input",
+   "name": "F",
+   "result": "20 kN"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{A}}}",
+   "expression": "\\frac{F}{2}",
+   "result": "10 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{B}}}",
+   "expression": "\\frac{F}{2}",
+   "result": "10 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{max}}}",
+   "expression": "\\frac{F \\cdot L}{4}",
+   "result": "30 kN m"
+  }
+ ],
+ "ligger-twee-steunpunten-f-willekeurig": [
+  {
+   "kind": "input",
+   "name": "F",
+   "result": "20 kN"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "a",
+   "result": "2 m"
+  },
+  {
+   "kind": "formula",
+   "name": "b",
+   "expression": "L - a",
+   "result": "4 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  }
+ ],
+ "ligger-twee-steunpunten-twee-f": [
+  {
+   "kind": "input",
+   "name": "F",
+   "result": "10 kN"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "a",
+   "result": "2 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{A}}}",
+   "expression": "F",
+   "result": "10 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{B}}}",
+   "expression": "F",
+   "result": "10 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{max}}}",
+   "expression": "F \\cdot a",
+   "result": "20 kN m"
+  }
+ ],
+ "ligger-twee-steunpunten-driehoekslast": [
+  {
+   "kind": "input",
+   "name": "q",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{A}}}",
+   "expression": "\\frac{q \\cdot L}{6}",
+   "result": "5 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{B}}}",
+   "expression": "\\frac{q \\cdot L}{3}",
+   "result": "10 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{x_{\\text{M}}}",
+   "expression": "\\frac{L}{\\sqrt{3}}",
+   "result": "3.464 m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{max}}}",
+   "expression": "\\frac{q \\cdot {L}^{2}}{\\left(9 \\cdot \\sqrt{3}\\right)}",
+   "result": "11.55 kN m"
+  }
+ ],
+ "ligger-ingeklemd-q": [
+  {
+   "kind": "input",
+   "name": "q",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{A}}}",
+   "expression": "\\frac{q \\cdot L}{2}",
+   "result": "15 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{B}}}",
+   "expression": "\\frac{q \\cdot L}{2}",
+   "result": "15 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{steun}}}",
+   "expression": "\\frac{q \\cdot {L}^{2}}{12}",
+   "result": "15 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{veld}}}",
+   "expression": "\\frac{q \\cdot {L}^{2}}{24}",
+   "result": "7.5 kN m"
+  }
+ ],
+ "ligger-ingeklemd-f-midden": [
+  {
+   "kind": "input",
+   "name": "F",
+   "result": "20 kN"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{A}}}",
+   "expression": "\\frac{F}{2}",
+   "result": "10 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{B}}}",
+   "expression": "\\frac{F}{2}",
+   "result": "10 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{steun}}}",
+   "expression": "\\frac{F \\cdot L}{8}",
+   "result": "15 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{veld}}}",
+   "expression": "\\frac{F \\cdot L}{8}",
+   "result": "15 kN m"
+  }
+ ],
+ "ligger-eenzijdig-ingeklemd-q": [
+  {
+   "kind": "input",
+   "name": "q",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{A}}}",
+   "expression": "\\frac{5 \\cdot q \\cdot L}{8}",
+   "result": "18.75 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{B}}}",
+   "expression": "\\frac{3 \\cdot q \\cdot L}{8}",
+   "result": "11.25 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{A}}}",
+   "expression": "\\frac{q \\cdot {L}^{2}}{8}",
+   "result": "22.5 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{veld}}}",
+   "expression": "\\frac{9 \\cdot q \\cdot {L}^{2}}{128}",
+   "result": "12.66 kN m"
+  }
+ ],
+ "ligger-eenzijdig-ingeklemd-f-midden": [
+  {
+   "kind": "input",
+   "name": "F",
+   "result": "20 kN"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{A}}}",
+   "expression": "\\frac{11 \\cdot F}{16}",
+   "result": "13.75 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{B}}}",
+   "expression": "\\frac{5 \\cdot F}{16}",
+   "result": "6.25 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{A}}}",
+   "expression": "\\frac{3 \\cdot F \\cdot L}{16}",
+   "result": "22.5 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{F}}}",
+   "expression": "\\frac{5 \\cdot F \\cdot L}{32}",
+   "result": "18.75 kN m"
+  }
+ ],
+ "uitkraging-q": [
+  {
+   "kind": "input",
+   "name": "q",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "2 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{A}}}",
+   "expression": "q \\cdot L",
+   "result": "10 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{A}}}",
+   "expression": "\\frac{q \\cdot {L}^{2}}{2}",
+   "result": "10 kN m"
+  }
+ ],
+ "uitkraging-f": [
+  {
+   "kind": "input",
+   "name": "F",
+   "result": "10 kN"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "2 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{A}}}",
+   "expression": "F",
+   "result": "10 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{A}}}",
+   "expression": "F \\cdot L",
+   "result": "20 kN m"
+  }
+ ],
+ "ligger-overstek-q": [
+  {
+   "kind": "input",
+   "name": "q",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "a",
+   "result": "1.5 m"
+  }
+ ],
+ "ligger-twee-velden-q": [
+  {
+   "kind": "input",
+   "name": "q",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{A}}}",
+   "expression": "\\frac{3 \\cdot q \\cdot L}{8}",
+   "result": "11.25 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{B}}}",
+   "expression": "\\frac{5 \\cdot q \\cdot L}{4}",
+   "result": "37.5 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{C}}}",
+   "expression": "\\frac{3 \\cdot q \\cdot L}{8}",
+   "result": "11.25 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{V_{\\text{B}}}",
+   "expression": "\\frac{5 \\cdot q \\cdot L}{8}",
+   "result": "18.75 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{B}}}",
+   "expression": "\\frac{q \\cdot {L}^{2}}{8}",
+   "result": "22.5 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{veld}}}",
+   "expression": "\\frac{9 \\cdot q \\cdot {L}^{2}}{128}",
+   "result": "12.66 kN m"
+  }
+ ],
+ "ligger-twee-velden-f-midden": [
+  {
+   "kind": "input",
+   "name": "F",
+   "result": "20 kN"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{A}}}",
+   "expression": "\\frac{5 \\cdot F}{16}",
+   "result": "6.25 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{B}}}",
+   "expression": "\\frac{11 \\cdot F}{8}",
+   "result": "27.5 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{C}}}",
+   "expression": "\\frac{5 \\cdot F}{16}",
+   "result": "6.25 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{B}}}",
+   "expression": "\\frac{3 \\cdot F \\cdot L}{16}",
+   "result": "22.5 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{F}}}",
+   "expression": "\\frac{5 \\cdot F \\cdot L}{32}",
+   "result": "18.75 kN m"
+  }
+ ],
+ "ligger-drie-velden-q": [
+  {
+   "kind": "input",
+   "name": "q",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{A}}}",
+   "expression": "0.4 \\cdot q \\cdot L",
+   "result": "12 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{B}}}",
+   "expression": "1.1 \\cdot q \\cdot L",
+   "result": "33 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{B}}}",
+   "expression": "0.1 \\cdot q \\cdot {L}^{2}",
+   "result": "18 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{veld,1}}}",
+   "expression": "0.08 \\cdot q \\cdot {L}^{2}",
+   "result": "14.4 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{veld,2}}}",
+   "expression": "0.025 \\cdot q \\cdot {L}^{2}",
+   "result": "4.5 kN m"
+  }
+ ],
+ "ligger-twee-steunpunten-q-op-x": [
+  {
+   "kind": "input",
+   "name": "q",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "x",
+   "result": "1.5 m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{x}}}",
+   "expression": "\\frac{q \\cdot x \\cdot \\left(L - x\\right)}{2}",
+   "result": "16.88 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{V_{\\text{x}}}",
+   "expression": "q \\cdot \\left(\\frac{L}{2} - x\\right)",
+   "result": "7.5 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{max}}}",
+   "expression": "\\frac{q \\cdot {L}^{2}}{8}",
+   "result": "22.5 kN m"
+  }
+ ],
+ "doorsnede-rechthoek": [
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "100 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "200 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "A",
+   "expression": "b \\cdot h",
+   "result": "20000 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{I_{\\text{y}}}",
+   "expression": "\\frac{b \\cdot {h}^{3}}{12}",
+   "result": "66670000 mm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{I_{\\text{z}}}",
+   "expression": "\\frac{h \\cdot {b}^{3}}{12}",
+   "result": "16670000 mm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{W_{\\text{y}}}",
+   "expression": "\\frac{b \\cdot {h}^{2}}{6}",
+   "result": "666700 mm³"
+  },
+  {
+   "kind": "formula",
+   "name": "{W_{\\text{z}}}",
+   "expression": "\\frac{h \\cdot {b}^{2}}{6}",
+   "result": "333300 mm³"
+  },
+  {
+   "kind": "formula",
+   "name": "{W_{\\text{pl,y}}}",
+   "expression": "\\frac{b \\cdot {h}^{2}}{4}",
+   "result": "1000000 mm³"
+  },
+  {
+   "kind": "formula",
+   "name": "{i_{\\text{y}}}",
+   "expression": "\\frac{h}{\\sqrt{12}}",
+   "result": "57.74 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{i_{\\text{z}}}",
+   "expression": "\\frac{b}{\\sqrt{12}}",
+   "result": "28.87 mm"
+  }
+ ],
+ "doorsnede-cirkel": [
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "100 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "A",
+   "expression": "\\frac{\\pi \\cdot {d}^{2}}{4}",
+   "result": "7854 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{I_{\\text{y}}}",
+   "expression": "\\frac{\\pi \\cdot {d}^{4}}{64}",
+   "result": "4909000 mm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{W_{\\text{el,y}}}",
+   "expression": "\\frac{\\pi \\cdot {d}^{3}}{32}",
+   "result": "98170 mm³"
+  },
+  {
+   "kind": "formula",
+   "name": "{W_{\\text{pl,y}}}",
+   "expression": "\\frac{{d}^{3}}{6}",
+   "result": "166700 mm³"
+  },
+  {
+   "kind": "formula",
+   "name": "{i_{\\text{y}}}",
+   "expression": "\\frac{d}{4}",
+   "result": "25 mm"
+  }
+ ],
+ "doorsnede-buis": [
+  {
+   "kind": "input",
+   "name": "D",
+   "result": "168.3 mm"
+  },
+  {
+   "kind": "input",
+   "name": "t",
+   "result": "8 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{d_{\\text{i}}}",
+   "expression": "D - 2 \\cdot \\text{t}",
+   "result": "152.3 mm"
+  }
+ ],
+ "doorsnede-koker": [
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "100 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "200 mm"
+  },
+  {
+   "kind": "input",
+   "name": "t",
+   "result": "8 mm"
+  }
+ ],
+ "doorsnede-i-profiel": [
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "300 mm"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "150 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{t_{\\text{w}}}",
+   "result": "7.1 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{t_{\\text{f}}}",
+   "result": "10.7 mm"
+  },
+  {
+   "kind": "input",
+   "name": "r",
+   "result": "15 mm",
+   "note": "alleen voor de tekening"
+  }
+ ],
+ "doorsnede-driehoek": [
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "300 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "200 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "A",
+   "expression": "\\frac{b \\cdot h}{2}",
+   "result": "30000 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{z_{\\text{c}}}",
+   "expression": "\\frac{h}{3}",
+   "result": "66.67 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{I_{\\text{y}}}",
+   "expression": "\\frac{b \\cdot {h}^{3}}{36}",
+   "result": "66670000 mm⁴"
+  }
+ ],
+ "doorsnede-steiner": [
+  {
+   "kind": "input",
+   "name": "{I_{\\text{0}}}",
+   "result": "1000 cm⁴"
+  },
+  {
+   "kind": "input",
+   "name": "A",
+   "result": "50 cm²"
+  },
+  {
+   "kind": "input",
+   "name": "a",
+   "result": "100 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{I_{\\text{y}}}",
+   "expression": "{I_{\\text{0}}} + A \\cdot {a}^{2}",
+   "result": "6000 cm⁴"
+  }
+ ],
+ "doorsnede-samengesteld": [
+  {
+   "kind": "input",
+   "name": "{A_{\\text{1}}}",
+   "result": "4000 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{z_{\\text{1}}}",
+   "result": "10 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{1}}}",
+   "result": "133333 mm⁴"
+  },
+  {
+   "kind": "input",
+   "name": "{A_{\\text{2}}}",
+   "result": "1800 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{z_{\\text{2}}}",
+   "result": "110 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{2}}}",
+   "result": "4860000 mm⁴"
+  }
+ ],
+ "doorsnede-traagheidsstraal": [
+  {
+   "kind": "input",
+   "name": "{I_{\\text{z}}}",
+   "result": "2003 cm⁴"
+  },
+  {
+   "kind": "input",
+   "name": "A",
+   "result": "78.1 cm²"
+  }
+ ],
+ "spanning-normaalkracht": [
+  {
+   "kind": "input",
+   "name": "{N_{\\text{Ed}}}",
+   "result": "100 kN"
+  },
+  {
+   "kind": "input",
+   "name": "A",
+   "result": "2000 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{N}}}",
+   "expression": "\\frac{{N_{\\text{Ed}}}}{A}",
+   "result": "50 N/mm²"
+  }
+ ],
+ "spanning-buiging": [
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{Ed}}}",
+   "expression": "20 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "20 kN m"
+  },
+  {
+   "kind": "input",
+   "name": "{W_{\\text{y}}}",
+   "result": "557.1 cm³"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{m}}}",
+   "expression": "\\frac{{M_{\\text{Ed}}}}{{W_{\\text{y}}}}",
+   "result": "35.9 N/mm²"
+  }
+ ],
+ "spanning-normaalkracht-en-buiging": [
+  {
+   "kind": "input",
+   "name": "{N_{\\text{Ed}}}",
+   "result": "100 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{Ed}}}",
+   "expression": "20 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "20 kN m"
+  },
+  {
+   "kind": "input",
+   "name": "A",
+   "result": "5381 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{W_{\\text{y}}}",
+   "result": "557.1 cm³"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{max}}}",
+   "expression": "\\frac{{N_{\\text{Ed}}}}{A} + \\frac{{M_{\\text{Ed}}}}{{W_{\\text{y}}}}",
+   "result": "54.48 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{min}}}",
+   "expression": "\\frac{{N_{\\text{Ed}}}}{A} - \\frac{{M_{\\text{Ed}}}}{{W_{\\text{y}}}}",
+   "result": "-17.32 N/mm²"
+  }
+ ],
+ "schuifspanning-rechthoek": [
+  {
+   "kind": "input",
+   "name": "{V_{\\text{Ed}}}",
+   "result": "10 kN"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "100 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "200 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "A",
+   "expression": "b \\cdot h",
+   "result": "20000 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{τ_{\\text{max}}}",
+   "expression": "\\frac{1.5 \\cdot {V_{\\text{Ed}}}}{A}",
+   "result": "0.75 N/mm²"
+  }
+ ],
+ "schuifspanning-cirkel": [
+  {
+   "kind": "input",
+   "name": "{V_{\\text{Ed}}}",
+   "result": "10 kN"
+  },
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "60 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "A",
+   "expression": "\\frac{\\pi \\cdot {d}^{2}}{4}",
+   "result": "2827 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{τ_{\\text{max}}}",
+   "expression": "\\frac{4 \\cdot {V_{\\text{Ed}}}}{\\left(3 \\cdot A\\right)}",
+   "result": "4.716 N/mm²"
+  }
+ ],
+ "schuifspanning-algemeen": [
+  {
+   "kind": "input",
+   "name": "{V_{\\text{Ed}}}",
+   "result": "100 kN"
+  },
+  {
+   "kind": "input",
+   "name": "{S_{\\text{y}}}",
+   "result": "314.2 cm³"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "7.1 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "τ",
+   "expression": "\\frac{{V_{\\text{Ed}}} \\cdot {S_{\\text{y}}}}{\\left({I_{\\text{y}}} \\cdot b\\right)}",
+   "result": "52.96 N/mm²"
+  }
+ ],
+ "hooke-lengteverandering": [
+  {
+   "kind": "input",
+   "name": "{N_{\\text{Ed}}}",
+   "result": "100 kN"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "3 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "A",
+   "result": "2000 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "σ",
+   "expression": "\\frac{{N_{\\text{Ed}}}}{A}",
+   "result": "50 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "ε",
+   "expression": "\\frac{σ}{E}",
+   "result": "2.381e-4"
+  },
+  {
+   "kind": "formula",
+   "name": "\\text{ΔL}",
+   "expression": "\\frac{{N_{\\text{Ed}}} \\cdot L}{\\left(E \\cdot A\\right)}",
+   "result": "0.7143 mm"
+  }
+ ],
+ "thermische-uitzetting": [
+  {
+   "kind": "formula",
+   "name": "{α_{\\text{T}}}",
+   "expression": "\\frac{1.2 \\times 10^{-5}}{\\text{K}}",
+   "result": "1.200e-5 1/K"
+  },
+  {
+   "kind": "input",
+   "name": "\\text{ΔT}",
+   "result": "20 K"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "5 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "\\text{ΔL}",
+   "expression": "{α_{\\text{T}}} \\cdot \\text{ΔT} \\cdot L",
+   "result": "1.2 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{T}}}",
+   "expression": "E \\cdot {α_{\\text{T}}} \\cdot \\text{ΔT}",
+   "result": "50.4 N/mm²"
+  }
+ ],
+ "torsie-cirkel": [
+  {
+   "kind": "formula",
+   "name": "{T_{\\text{Ed}}}",
+   "expression": "2 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "2 kN m"
+  },
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "60 mm"
+  },
+  {
+   "kind": "input",
+   "name": "G",
+   "result": "81000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "1 m"
+  },
+  {
+   "kind": "formula",
+   "name": "{I_{\\text{p}}}",
+   "expression": "\\frac{\\pi \\cdot {d}^{4}}{32}",
+   "result": "1272000 mm⁴"
+  },
+  {
+   "kind": "formula",
+   "name": "{W_{\\text{t}}}",
+   "expression": "\\frac{\\pi \\cdot {d}^{3}}{16}",
+   "result": "42410 mm³"
+  },
+  {
+   "kind": "formula",
+   "name": "{τ_{\\text{max}}}",
+   "expression": "\\frac{{T_{\\text{Ed}}}}{{W_{\\text{t}}}}",
+   "result": "47.16 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{φ_{\\text{t}}}",
+   "expression": "\\frac{{T_{\\text{Ed}}} \\cdot L}{\\left(G \\cdot {I_{\\text{p}}}\\right)}",
+   "result": "0.01941"
+  }
+ ],
+ "torsie-dunwandig-gesloten": [
+  {
+   "kind": "formula",
+   "name": "{T_{\\text{Ed}}}",
+   "expression": "5 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "5 kN m"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "100 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "200 mm"
+  },
+  {
+   "kind": "input",
+   "name": "t",
+   "result": "8 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{A_{\\text{m}}}",
+   "expression": "\\left(b - \\text{t}\\right) \\cdot \\left(h - \\text{t}\\right)",
+   "result": "17664 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{τ_{\\text{t}}}",
+   "expression": "\\frac{{T_{\\text{Ed}}}}{\\left(2 \\cdot {A_{\\text{m}}} \\cdot \\text{t}\\right)}",
+   "result": "17.69 N/mm²"
+  }
+ ],
+ "vergelijkingsspanning-von-mises": [
+  {
+   "kind": "input",
+   "name": "{σ_{\\text{Ed}}}",
+   "result": "150 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{τ_{\\text{Ed}}}",
+   "result": "60 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{vm}}}",
+   "expression": "\\sqrt{{{σ_{\\text{Ed}}}}^{2} + 3 \\cdot {{τ_{\\text{Ed}}}}^{2}}",
+   "result": "182.5 N/mm²"
+  }
+ ],
+ "hoofdspanningen": [
+  {
+   "kind": "input",
+   "name": "{σ_{\\text{x}}}",
+   "result": "80 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{σ_{\\text{z}}}",
+   "result": "20 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{τ_{\\text{xz}}}",
+   "result": "30 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{1}}}",
+   "expression": "\\frac{\\left({σ_{\\text{x}}} + {σ_{\\text{z}}}\\right)}{2} + \\sqrt{{\\left(\\frac{\\left({σ_{\\text{x}}} - {σ_{\\text{z}}}\\right)}{2}\\right)}^{2} + {{τ_{\\text{xz}}}}^{2}}",
+   "result": "92.43 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{2}}}",
+   "expression": "\\frac{\\left({σ_{\\text{x}}} + {σ_{\\text{z}}}\\right)}{2} - \\sqrt{{\\left(\\frac{\\left({σ_{\\text{x}}} - {σ_{\\text{z}}}\\right)}{2}\\right)}^{2} + {{τ_{\\text{xz}}}}^{2}}",
+   "result": "7.574 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{τ_{\\text{max}}}",
+   "expression": "\\sqrt{{\\left(\\frac{\\left({σ_{\\text{x}}} - {σ_{\\text{z}}}\\right)}{2}\\right)}^{2} + {{τ_{\\text{xz}}}}^{2}}",
+   "result": "42.43 N/mm²"
+  }
+ ],
+ "euler-knikkracht": [
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{z}}}",
+   "result": "2003 cm⁴"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "4 m"
+  },
+  {
+   "kind": "input",
+   "name": "β",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{L_{\\text{cr}}}",
+   "expression": "β \\cdot L",
+   "result": "4 m"
+  },
+  {
+   "kind": "formula",
+   "name": "{N_{\\text{cr}}}",
+   "expression": "\\frac{{\\pi}^{2} \\cdot E \\cdot {I_{\\text{z}}}}{{{L_{\\text{cr}}}}^{2}}",
+   "result": "2595 kN"
+  }
+ ],
+ "slankheid-euler-spanning": [
+  {
+   "kind": "input",
+   "name": "{L_{\\text{cr}}}",
+   "result": "4 m"
+  },
+  {
+   "kind": "input",
+   "name": "{i_{\\text{z}}}",
+   "result": "50.7 mm"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "λ",
+   "expression": "\\frac{{L_{\\text{cr}}}}{{i_{\\text{z}}}}",
+   "result": "78.9"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{cr}}}",
+   "expression": "\\frac{{\\pi}^{2} \\cdot E}{{λ}^{2}}",
+   "result": "333 N/mm²"
+  }
+ ],
+ "kritiek-kipmoment": [
+  {
+   "kind": "input",
+   "name": "{C_{\\text{1}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "G",
+   "result": "81000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{z}}}",
+   "result": "603.8 cm⁴"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{t}}}",
+   "result": "20.12 cm⁴"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{w}}}",
+   "result": "125900 cm⁶"
+  },
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "5 m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{cr}}}",
+   "expression": "\\frac{{C_{\\text{1}}} \\cdot {\\pi}^{2} \\cdot E \\cdot {I_{\\text{z}}}}{{L}^{2}} \\cdot \\sqrt{\\frac{{I_{\\text{w}}}}{{I_{\\text{z}}}} + \\frac{{L}^{2} \\cdot G \\cdot {I_{\\text{t}}}}{\\left({\\pi}^{2} \\cdot E \\cdot {I_{\\text{z}}}\\right)}}",
+   "result": "115.7 kN m"
+  }
+ ],
+ "eigenfrequentie-ligger-twee-steunpunten": [
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "input",
+   "name": "{m_{\\text{l}}}",
+   "result": "300 kg/m"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{1}}}",
+   "expression": "\\frac{\\pi}{\\left(2 \\cdot {L}^{2}\\right)} \\cdot \\sqrt{\\frac{E \\cdot {I_{\\text{y}}}}{{m_{\\text{l}}}}}",
+   "result": "10.55 Hz"
+  }
+ ],
+ "eigenfrequentie-uitkraging": [
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "2 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "input",
+   "name": "{m_{\\text{l}}}",
+   "result": "300 kg/m"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{1}}}",
+   "expression": "\\frac{{1.875}^{2}}{\\left(2 \\cdot \\pi \\cdot {L}^{2}\\right)} \\cdot \\sqrt{\\frac{E \\cdot {I_{\\text{y}}}}{{m_{\\text{l}}}}}",
+   "result": "33.83 Hz"
+  }
+ ],
+ "eigenfrequentie-ligger-ingeklemd": [
+  {
+   "kind": "input",
+   "name": "L",
+   "result": "6 m"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{I_{\\text{y}}}",
+   "result": "8356 cm⁴"
+  },
+  {
+   "kind": "input",
+   "name": "{m_{\\text{l}}}",
+   "result": "300 kg/m"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{1}}}",
+   "expression": "\\frac{{4.73}^{2}}{\\left(2 \\cdot \\pi \\cdot {L}^{2}\\right)} \\cdot \\sqrt{\\frac{E \\cdot {I_{\\text{y}}}}{{m_{\\text{l}}}}}",
+   "result": "23.92 Hz"
+  }
+ ],
+ "en1990-combinatie-6-10": [
+  {
+   "kind": "input",
+   "name": "{G_{\\text{k}}}",
+   "result": "10 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,1}}}",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,2}}}",
+   "result": "2 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{G}}}",
+   "result": "1.35"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{Q}}}",
+   "result": "1.5"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{0,2}}}",
+   "result": "0.6"
+  },
+  {
+   "kind": "formula",
+   "name": "{E_{\\text{d}}}",
+   "expression": "{γ_{\\text{G}}} \\cdot {G_{\\text{k}}} + {γ_{\\text{Q}}} \\cdot {Q_{\\text{k,1}}} + {γ_{\\text{Q}}} \\cdot {ψ_{\\text{0,2}}} \\cdot {Q_{\\text{k,2}}}",
+   "result": "22.8 kN/m",
+   "note": "(6.10)"
+  }
+ ],
+ "en1990-combinatie-6-10a-nb": [
+  {
+   "kind": "input",
+   "name": "{G_{\\text{k}}}",
+   "result": "10 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,1}}}",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,2}}}",
+   "result": "2 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{0,1}}}",
+   "result": "0.4"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{0,2}}}",
+   "result": "0.5"
+  },
+  {
+   "kind": "formula",
+   "name": "{γ_{\\text{G}}}",
+   "expression": "\\text{if}\\left(\\text{CC} \\; == \\; 1, 1.2, \\text{if}\\left(\\text{CC} \\; == \\; 3, 1.5, 1.35\\right)\\right)"
+  },
+  {
+   "kind": "formula",
+   "name": "{γ_{\\text{Q}}}",
+   "expression": "\\text{if}\\left(\\text{CC} \\; == \\; 1, 1.35, \\text{if}\\left(\\text{CC} \\; == \\; 3, 1.65, 1.5\\right)\\right)"
+  },
+  {
+   "kind": "formula",
+   "name": "{E_{\\text{d}}}",
+   "expression": "{γ_{\\text{G}}} \\cdot {G_{\\text{k}}} + {γ_{\\text{Q}}} \\cdot {ψ_{\\text{0,1}}} \\cdot {Q_{\\text{k,1}}} + {γ_{\\text{Q}}} \\cdot {ψ_{\\text{0,2}}} \\cdot {Q_{\\text{k,2}}}",
+   "result": "NaN kN/m",
+   "note": "(6.10a)"
+  }
+ ],
+ "en1990-combinatie-6-10b-nb": [
+  {
+   "kind": "input",
+   "name": "{G_{\\text{k}}}",
+   "result": "10 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,1}}}",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,2}}}",
+   "result": "2 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{0,2}}}",
+   "result": "0.5"
+  },
+  {
+   "kind": "formula",
+   "name": "{γ_{\\text{G}}}",
+   "expression": "\\text{if}\\left(\\text{CC} \\; == \\; 1, 1.1, \\text{if}\\left(\\text{CC} \\; == \\; 3, 1.3, 1.2\\right)\\right)"
+  },
+  {
+   "kind": "formula",
+   "name": "{γ_{\\text{Q}}}",
+   "expression": "\\text{if}\\left(\\text{CC} \\; == \\; 1, 1.35, \\text{if}\\left(\\text{CC} \\; == \\; 3, 1.65, 1.5\\right)\\right)"
+  },
+  {
+   "kind": "formula",
+   "name": "{E_{\\text{d}}}",
+   "expression": "{γ_{\\text{G}}} \\cdot {G_{\\text{k}}} + {γ_{\\text{Q}}} \\cdot {Q_{\\text{k,1}}} + {γ_{\\text{Q}}} \\cdot {ψ_{\\text{0,2}}} \\cdot {Q_{\\text{k,2}}}",
+   "result": "NaN kN/m",
+   "note": "(6.10b)"
+  }
+ ],
+ "en1990-kfi": [
+  {
+   "kind": "input",
+   "name": "{G_{\\text{k}}}",
+   "result": "10 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k}}}",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{G}}}",
+   "result": "1.35"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{Q}}}",
+   "result": "1.5"
+  },
+  {
+   "kind": "formula",
+   "name": "{E_{\\text{d}}}",
+   "expression": "{K_{\\text{FI}}} \\cdot {γ_{\\text{G}}} \\cdot {G_{\\text{k}}} + {K_{\\text{FI}}} \\cdot {γ_{\\text{Q}}} \\cdot {Q_{\\text{k}}}"
+  }
+ ],
+ "en1990-karakteristieke-combinatie": [
+  {
+   "kind": "input",
+   "name": "{G_{\\text{k}}}",
+   "result": "10 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,1}}}",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,2}}}",
+   "result": "2 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{0,2}}}",
+   "result": "0.5"
+  },
+  {
+   "kind": "formula",
+   "name": "{E_{\\text{d}}}",
+   "expression": "{G_{\\text{k}}} + {Q_{\\text{k,1}}} + {ψ_{\\text{0,2}}} \\cdot {Q_{\\text{k,2}}}",
+   "result": "16 kN/m",
+   "note": "(6.14b)"
+  }
+ ],
+ "en1990-frequente-combinatie": [
+  {
+   "kind": "input",
+   "name": "{G_{\\text{k}}}",
+   "result": "10 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,1}}}",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,2}}}",
+   "result": "2 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{1,1}}}",
+   "result": "0.5"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{2,2}}}",
+   "result": "0.3"
+  },
+  {
+   "kind": "formula",
+   "name": "{E_{\\text{d}}}",
+   "expression": "{G_{\\text{k}}} + {ψ_{\\text{1,1}}} \\cdot {Q_{\\text{k,1}}} + {ψ_{\\text{2,2}}} \\cdot {Q_{\\text{k,2}}}",
+   "result": "13.1 kN/m",
+   "note": "(6.15b)"
+  }
+ ],
+ "en1990-quasi-blijvende-combinatie": [
+  {
+   "kind": "input",
+   "name": "{G_{\\text{k}}}",
+   "result": "10 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,1}}}",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,2}}}",
+   "result": "2 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{2,1}}}",
+   "result": "0.3"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{2,2}}}",
+   "result": "0.3"
+  },
+  {
+   "kind": "formula",
+   "name": "{E_{\\text{d}}}",
+   "expression": "{G_{\\text{k}}} + {ψ_{\\text{2,1}}} \\cdot {Q_{\\text{k,1}}} + {ψ_{\\text{2,2}}} \\cdot {Q_{\\text{k,2}}}",
+   "result": "12.1 kN/m",
+   "note": "(6.16b)"
+  }
+ ],
+ "en1990-buitengewone-combinatie": [
+  {
+   "kind": "input",
+   "name": "{G_{\\text{k}}}",
+   "result": "10 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{A_{\\text{d}}}",
+   "result": "8 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,1}}}",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,2}}}",
+   "result": "2 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{1,1}}}",
+   "result": "0.5"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{2,2}}}",
+   "result": "0.3"
+  },
+  {
+   "kind": "formula",
+   "name": "{E_{\\text{d}}}",
+   "expression": "{G_{\\text{k}}} + {A_{\\text{d}}} + {ψ_{\\text{1,1}}} \\cdot {Q_{\\text{k,1}}} + {ψ_{\\text{2,2}}} \\cdot {Q_{\\text{k,2}}}",
+   "result": "21.1 kN/m",
+   "note": "(6.11b)"
+  }
+ ],
+ "en1990-seismische-combinatie": [
+  {
+   "kind": "input",
+   "name": "{G_{\\text{k}}}",
+   "result": "10 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{A_{\\text{Ed}}}",
+   "result": "4 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,1}}}",
+   "result": "5 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{Q_{\\text{k,2}}}",
+   "result": "2 kN/m"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{2,1}}}",
+   "result": "0.3"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{2,2}}}",
+   "result": "0.3"
+  },
+  {
+   "kind": "formula",
+   "name": "{E_{\\text{d}}}",
+   "expression": "{G_{\\text{k}}} + {A_{\\text{Ed}}} + {ψ_{\\text{2,1}}} \\cdot {Q_{\\text{k,1}}} + {ψ_{\\text{2,2}}} \\cdot {Q_{\\text{k,2}}}",
+   "result": "16.1 kN/m",
+   "note": "(6.12b)"
+  }
+ ],
+ "en1990-evenwicht-equ": [
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{G,dst}}}",
+   "expression": "10 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "10 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{Q,dst}}}",
+   "expression": "15 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "15 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{G,stb}}}",
+   "expression": "60 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "60 kN m"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{G,sup}}}",
+   "result": "1.1"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{G,inf}}}",
+   "result": "0.9"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{Q}}}",
+   "result": "1.5"
+  },
+  {
+   "kind": "formula",
+   "name": "{E_{\\text{d,dst}}}",
+   "expression": "{γ_{\\text{G,sup}}} \\cdot {M_{\\text{G,dst}}} + {γ_{\\text{Q}}} \\cdot {M_{\\text{Q,dst}}}",
+   "result": "33.5 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{E_{\\text{d,stb}}}",
+   "expression": "{γ_{\\text{G,inf}}} \\cdot {M_{\\text{G,stb}}}",
+   "result": "54 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{EQU}}}",
+   "expression": "\\frac{{E_{\\text{d,dst}}}}{{E_{\\text{d,stb}}}}",
+   "result": "0.6204",
+   "note": "(6.7)"
+  }
+ ],
+ "en1990-rekenwaarde-belasting": [
+  {
+   "kind": "input",
+   "name": "{F_{\\text{k}}}",
+   "result": "10 kN"
+  },
+  {
+   "kind": "input",
+   "name": "ψ",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{f}}}",
+   "result": "1.5"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{rep}}}",
+   "expression": "ψ \\cdot {F_{\\text{k}}}",
+   "result": "10 kN",
+   "note": "(6.1b)"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{d}}}",
+   "expression": "{γ_{\\text{f}}} \\cdot {F_{\\text{rep}}}",
+   "result": "15 kN",
+   "note": "(6.1a)"
+  }
+ ],
+ "en1990-rekenwaarde-materiaal": [
+  {
+   "kind": "input",
+   "name": "{X_{\\text{k}}}",
+   "result": "30 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "η",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{m}}}",
+   "result": "1.5"
+  },
+  {
+   "kind": "formula",
+   "name": "{X_{\\text{d}}}",
+   "expression": "\\frac{η \\cdot {X_{\\text{k}}}}{{γ_{\\text{m}}}}",
+   "result": "20 N/mm²",
+   "note": "(6.3)"
+  }
+ ],
+ "en1990-toets-ed-rd": [
+  {
+   "kind": "formula",
+   "name": "{E_{\\text{d}}}",
+   "expression": "85 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "85 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{R_{\\text{d}}}",
+   "expression": "120 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "120 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "\\text{UC}",
+   "expression": "\\frac{{E_{\\text{d}}}}{{R_{\\text{d}}}}",
+   "result": "0.7083",
+   "note": "(6.8)"
+  }
+ ],
+ "en1991-basiswindsnelheid": [
+  {
+   "kind": "input",
+   "name": "{v_{\\text{b,0}}}",
+   "result": "27 m/s"
+  },
+  {
+   "kind": "input",
+   "name": "{c_{\\text{dir}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{c_{\\text{season}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{v_{\\text{b}}}",
+   "expression": "{c_{\\text{dir}}} \\cdot {c_{\\text{season}}} \\cdot {v_{\\text{b,0}}}",
+   "result": "27 m/s",
+   "note": "(4.1)"
+  }
+ ],
+ "en1991-ruwheidsfactor": [
+  {
+   "kind": "input",
+   "name": "z",
+   "result": "10 m"
+  },
+  {
+   "kind": "input",
+   "name": "{z_{\\text{0}}}",
+   "result": "0.05 m"
+  },
+  {
+   "kind": "input",
+   "name": "{z_{\\text{min}}}",
+   "result": "2 m"
+  },
+  {
+   "kind": "input",
+   "name": "{z_{\\text{0,II}}}",
+   "result": "0.05 m"
+  },
+  {
+   "kind": "formula",
+   "name": "{k_{\\text{r}}}",
+   "expression": "0.19 \\cdot {\\left(\\frac{{z_{\\text{0}}}}{{z_{\\text{0,II}}}}\\right)}^{0.07}",
+   "result": "0.19",
+   "note": "(4.5)"
+  },
+  {
+   "kind": "formula",
+   "name": "{c_{\\text{r}}}",
+   "expression": "{k_{\\text{r}}} \\cdot \\ln\\left(\\frac{\\max\\left(z, {z_{\\text{min}}}\\right)}{{z_{\\text{0}}}}\\right)",
+   "result": "1.007",
+   "note": "(4.4)"
+  }
+ ],
+ "en1991-gemiddelde-windsnelheid": [
+  {
+   "kind": "input",
+   "name": "{c_{\\text{r}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{c_{\\text{o}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{v_{\\text{b}}}",
+   "result": "27 m/s"
+  },
+  {
+   "kind": "formula",
+   "name": "{v_{\\text{m}}}",
+   "expression": "{c_{\\text{r}}} \\cdot {c_{\\text{o}}} \\cdot {v_{\\text{b}}}",
+   "result": "27 m/s",
+   "note": "(4.3)"
+  }
+ ],
+ "en1991-turbulentie-intensiteit": [
+  {
+   "kind": "input",
+   "name": "z",
+   "result": "10 m"
+  },
+  {
+   "kind": "input",
+   "name": "{z_{\\text{0}}}",
+   "result": "0.05 m"
+  },
+  {
+   "kind": "input",
+   "name": "{z_{\\text{min}}}",
+   "result": "2 m"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{I}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{c_{\\text{o}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{I_{\\text{v}}}",
+   "expression": "\\frac{{k_{\\text{I}}}}{\\left({c_{\\text{o}}} \\cdot \\ln\\left(\\frac{\\max\\left(z, {z_{\\text{min}}}\\right)}{{z_{\\text{0}}}}\\right)\\right)}",
+   "result": "0.1887",
+   "note": "(4.7)"
+  }
+ ],
+ "en1991-piekstuwdruk": [
+  {
+   "kind": "input",
+   "name": "{v_{\\text{b,0}}}",
+   "result": "27 m/s"
+  },
+  {
+   "kind": "input",
+   "name": "{c_{\\text{dir}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{c_{\\text{season}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "z",
+   "result": "10 m"
+  },
+  {
+   "kind": "input",
+   "name": "{z_{\\text{0}}}",
+   "result": "0.05 m"
+  },
+  {
+   "kind": "input",
+   "name": "{z_{\\text{min}}}",
+   "result": "2 m"
+  },
+  {
+   "kind": "input",
+   "name": "{c_{\\text{o}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{I}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "ρ",
+   "result": "1.25 kg/m³"
+  },
+  {
+   "kind": "formula",
+   "name": "{v_{\\text{b}}}",
+   "expression": "{c_{\\text{dir}}} \\cdot {c_{\\text{season}}} \\cdot {v_{\\text{b,0}}}",
+   "result": "27 m/s",
+   "note": "(4.1)"
+  },
+  {
+   "kind": "formula",
+   "name": "{k_{\\text{r}}}",
+   "expression": "0.19 \\cdot {\\left(\\frac{{z_{\\text{0}}}}{\\left(0.05 \\; \\text{m}\\right)}\\right)}^{0.07}",
+   "result": "0.19",
+   "note": "(4.5)"
+  },
+  {
+   "kind": "formula",
+   "name": "{c_{\\text{r}}}",
+   "expression": "{k_{\\text{r}}} \\cdot \\ln\\left(\\frac{\\max\\left(z, {z_{\\text{min}}}\\right)}{{z_{\\text{0}}}}\\right)",
+   "result": "1.007",
+   "note": "(4.4)"
+  },
+  {
+   "kind": "formula",
+   "name": "{v_{\\text{m}}}",
+   "expression": "{c_{\\text{r}}} \\cdot {c_{\\text{o}}} \\cdot {v_{\\text{b}}}",
+   "result": "27.18 m/s",
+   "note": "(4.3)"
+  },
+  {
+   "kind": "formula",
+   "name": "{I_{\\text{v}}}",
+   "expression": "\\frac{{k_{\\text{I}}}}{\\left({c_{\\text{o}}} \\cdot \\ln\\left(\\frac{\\max\\left(z, {z_{\\text{min}}}\\right)}{{z_{\\text{0}}}}\\right)\\right)}",
+   "result": "0.1887",
+   "note": "(4.7)"
+  },
+  {
+   "kind": "formula",
+   "name": "{q_{\\text{p}}}",
+   "expression": "\\left(1 + 7 \\cdot {I_{\\text{v}}}\\right) \\cdot 0.5 \\cdot ρ \\cdot {{v_{\\text{m}}}}^{2}",
+   "result": "1.072 kN/m²",
+   "note": "(4.8)"
+  }
+ ],
+ "en1991-basisstuwdruk": [
+  {
+   "kind": "input",
+   "name": "ρ",
+   "result": "1.25 kg/m³"
+  },
+  {
+   "kind": "input",
+   "name": "{v_{\\text{b}}}",
+   "result": "27 m/s"
+  },
+  {
+   "kind": "input",
+   "name": "{q_{\\text{p}}}",
+   "result": "1.07 kN/m²"
+  },
+  {
+   "kind": "formula",
+   "name": "{q_{\\text{b}}}",
+   "expression": "0.5 \\cdot ρ \\cdot {{v_{\\text{b}}}}^{2}",
+   "result": "0.4556 kN/m²",
+   "note": "(4.10)"
+  },
+  {
+   "kind": "formula",
+   "name": "{c_{\\text{e}}}",
+   "expression": "\\frac{{q_{\\text{p}}}}{{q_{\\text{b}}}}",
+   "result": "2.348",
+   "note": "(4.9)"
+  }
+ ],
+ "en1991-winddruk-op-vlakken": [
+  {
+   "kind": "input",
+   "name": "{q_{\\text{p}}}",
+   "result": "1.07 kN/m²"
+  },
+  {
+   "kind": "input",
+   "name": "{c_{\\text{pe}}}",
+   "result": "0.8"
+  },
+  {
+   "kind": "input",
+   "name": "{c_{\\text{pi}}}",
+   "result": "-0.3"
+  },
+  {
+   "kind": "formula",
+   "name": "{w_{\\text{e}}}",
+   "expression": "{q_{\\text{p}}} \\cdot {c_{\\text{pe}}}",
+   "result": "0.856 kN/m²",
+   "note": "(5.1)"
+  },
+  {
+   "kind": "formula",
+   "name": "{w_{\\text{i}}}",
+   "expression": "{q_{\\text{p}}} \\cdot {c_{\\text{pi}}}",
+   "result": "-0.321 kN/m²",
+   "note": "(5.2)"
+  },
+  {
+   "kind": "formula",
+   "name": "{w_{\\text{net}}}",
+   "expression": "{w_{\\text{e}}} - {w_{\\text{i}}}",
+   "result": "1.177 kN/m²"
+  }
+ ],
+ "en1991-windkracht": [
+  {
+   "kind": "input",
+   "name": "{c_{\\text{s}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{c_{\\text{d}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{c_{\\text{f}}}",
+   "result": "1.3"
+  },
+  {
+   "kind": "input",
+   "name": "{q_{\\text{p}}}",
+   "result": "1.07 kN/m²"
+  },
+  {
+   "kind": "input",
+   "name": "{A_{\\text{ref}}}",
+   "result": "20 m²"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{w}}}",
+   "expression": "{c_{\\text{s}}} \\cdot {c_{\\text{d}}} \\cdot {c_{\\text{f}}} \\cdot {q_{\\text{p}}} \\cdot {A_{\\text{ref}}}",
+   "result": "27.82 kN",
+   "note": "(5.3)"
+  }
+ ],
+ "en1991-wrijvingskracht": [
+  {
+   "kind": "input",
+   "name": "{c_{\\text{fr}}}",
+   "result": "0.01"
+  },
+  {
+   "kind": "input",
+   "name": "{q_{\\text{p}}}",
+   "result": "1.07 kN/m²"
+  },
+  {
+   "kind": "input",
+   "name": "{A_{\\text{fr}}}",
+   "result": "200 m²"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{fr}}}",
+   "expression": "{c_{\\text{fr}}} \\cdot {q_{\\text{p}}} \\cdot {A_{\\text{fr}}}",
+   "result": "2.14 kN",
+   "note": "(5.7)"
+  }
+ ],
+ "en1991-cpe-belast-oppervlak": [
+  {
+   "kind": "input",
+   "name": "{c_{\\text{pe,1}}}",
+   "result": "-1.4"
+  },
+  {
+   "kind": "input",
+   "name": "{c_{\\text{pe,10}}}",
+   "result": "-1.2"
+  },
+  {
+   "kind": "input",
+   "name": "A",
+   "result": "4 m²"
+  },
+  {
+   "kind": "formula",
+   "name": "{c_{\\text{pe}}}",
+   "expression": "{c_{\\text{pe,1}}} - \\left({c_{\\text{pe,1}}} - {c_{\\text{pe,10}}}\\right) \\cdot \\text{log10}\\left(\\min\\left(\\max\\left(\\frac{A}{\\left(1 \\, {\\text{m}}^{2}\\right)}, 1\\right), 10\\right)\\right)",
+   "result": "-1.28"
+  }
+ ],
+ "en1991-sneeuwbelasting-dak": [
+  {
+   "kind": "input",
+   "name": "{s_{\\text{k}}}",
+   "result": "0.7 kN/m²"
+  },
+  {
+   "kind": "input",
+   "name": "α",
+   "result": "25 deg"
+  },
+  {
+   "kind": "input",
+   "name": "{C_{\\text{e}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{C_{\\text{t}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{μ_{\\text{1}}}",
+   "expression": "\\text{if}\\left(α \\; <= \\; 30 \\; \\text{deg}, 0.8, \\text{if}\\left(α \\; < \\; 60 \\; \\text{deg}, \\frac{0.8 \\cdot \\left(60 \\; \\text{deg} - α\\right)}{\\left(30 \\; \\text{deg}\\right)}, 0\\right)\\right)",
+   "result": "0.8"
+  },
+  {
+   "kind": "formula",
+   "name": "{s_{\\text{1}}}",
+   "expression": "{μ_{\\text{1}}} \\cdot {C_{\\text{e}}} \\cdot {C_{\\text{t}}} \\cdot {s_{\\text{k}}}",
+   "result": "0.56 kN/m²",
+   "note": "(5.1)"
+  }
+ ],
+ "en1991-sneeuw-buitengewoon": [
+  {
+   "kind": "input",
+   "name": "{s_{\\text{k}}}",
+   "result": "0.7 kN/m²"
+  },
+  {
+   "kind": "input",
+   "name": "{C_{\\text{esl}}}",
+   "result": "2"
+  },
+  {
+   "kind": "input",
+   "name": "{μ_{\\text{1}}}",
+   "result": "0.8"
+  },
+  {
+   "kind": "input",
+   "name": "{C_{\\text{e}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{C_{\\text{t}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{s_{\\text{Ad}}}",
+   "expression": "{C_{\\text{esl}}} \\cdot {s_{\\text{k}}}",
+   "result": "1.4 kN/m²",
+   "note": "(4.1)"
+  },
+  {
+   "kind": "formula",
+   "name": "{s_{\\text{1,A}}}",
+   "expression": "{μ_{\\text{1}}} \\cdot {C_{\\text{e}}} \\cdot {C_{\\text{t}}} \\cdot {s_{\\text{Ad}}}",
+   "result": "1.12 kN/m²",
+   "note": "(5.2)"
+  }
+ ],
+ "en1991-reductie-oppervlak": [
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{0}}}",
+   "result": "0.7"
+  },
+  {
+   "kind": "input",
+   "name": "{A_{\\text{0}}}",
+   "result": "10 m²"
+  },
+  {
+   "kind": "input",
+   "name": "A",
+   "result": "40 m²"
+  },
+  {
+   "kind": "formula",
+   "name": "{α_{\\text{A}}}",
+   "expression": "\\min\\left(\\frac{5}{7} \\cdot {ψ_{\\text{0}}} + \\frac{{A_{\\text{0}}}}{A}, 1\\right)",
+   "result": "0.75",
+   "note": "(6.1)"
+  }
+ ],
+ "en1991-reductie-verdiepingen": [
+  {
+   "kind": "input",
+   "name": "n",
+   "result": "4"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{0}}}",
+   "result": "0.7"
+  },
+  {
+   "kind": "formula",
+   "name": "{α_{\\text{n}}}",
+   "expression": "\\frac{\\left(2 + \\left(n - 2\\right) \\cdot {ψ_{\\text{0}}}\\right)}{n}",
+   "result": "0.85",
+   "note": "(6.2)"
+  }
+ ],
+ "en1992-fcd": [
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ck}}}",
+   "result": "30 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{α_{\\text{cc}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{C}}}",
+   "result": "1.5"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{cd}}}",
+   "expression": "\\frac{{α_{\\text{cc}}} \\cdot {f_{\\text{ck}}}}{{γ_{\\text{C}}}}",
+   "result": "20 N/mm²",
+   "note": "(3.15)"
+  }
+ ],
+ "en1992-fctd": [
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ctk,0,05}}}",
+   "result": "2 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{α_{\\text{ct}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{C}}}",
+   "result": "1.5"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{ctd}}}",
+   "expression": "\\frac{{α_{\\text{ct}}} \\cdot {f_{\\text{ctk,0,05}}}}{{γ_{\\text{C}}}}",
+   "result": "1.333 N/mm²",
+   "note": "(3.16)"
+  }
+ ],
+ "en1992-fyd": [
+  {
+   "kind": "input",
+   "name": "{f_{\\text{yk}}}",
+   "result": "500 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{S}}}",
+   "result": "1.15"
+  },
+  {
+   "kind": "input",
+   "name": "{E_{\\text{s}}}",
+   "result": "200000 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{yd}}}",
+   "expression": "\\frac{{f_{\\text{yk}}}}{{γ_{\\text{S}}}}",
+   "result": "434.8 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{ε_{\\text{yd}}}",
+   "expression": "\\frac{{f_{\\text{yd}}}}{{E_{\\text{s}}}}",
+   "result": "0.002174"
+  }
+ ],
+ "en1992-betoneigenschappen": [
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ck}}}",
+   "result": "30 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{cm}}}",
+   "expression": "{f_{\\text{ck}}} + \\frac{8 \\; \\text{N}}{{\\text{mm}}^{2}}",
+   "result": "38 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{ctm}}}",
+   "expression": "\\text{if}\\left({f_{\\text{ck}}} \\; <= \\; \\frac{50 \\; \\text{N}}{{\\text{mm}}^{2}}, 0.3 \\cdot {\\left(\\frac{{f_{\\text{ck}}}}{\\text{MPa}}\\right)}^{\\left(\\frac{2}{3}\\right)}, 2.12 \\cdot \\ln\\left(1 + \\frac{{f_{\\text{cm}}}}{\\left(10 \\; \\text{MPa}\\right)}\\right)\\right) \\cdot \\text{MPa}",
+   "result": "2.896 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{ctk,0,05}}}",
+   "expression": "0.7 \\cdot {f_{\\text{ctm}}}",
+   "result": "2.028 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{ctk,0,95}}}",
+   "expression": "1.3 \\cdot {f_{\\text{ctm}}}",
+   "result": "3.765 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{E_{\\text{cm}}}",
+   "expression": "22 \\cdot {\\left(\\frac{{f_{\\text{cm}}}}{\\left(10 \\; \\text{MPa}\\right)}\\right)}^{0.3} \\cdot \\text{GPa}",
+   "result": "32840 N/mm²"
+  }
+ ],
+ "en1992-buigwapening-rechthoek": [
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{Ed}}}",
+   "expression": "150 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "150 kN m"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "300 mm"
+  },
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "450 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{cd}}}",
+   "result": "20 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{yd}}}",
+   "result": "435 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "λ",
+   "result": "0.8"
+  },
+  {
+   "kind": "input",
+   "name": "η",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "x",
+   "expression": "\\frac{\\left(d - \\sqrt{{d}^{2} - \\frac{2 \\cdot {M_{\\text{Ed}}}}{\\left(b \\cdot η \\cdot {f_{\\text{cd}}}\\right)}}\\right)}{λ}",
+   "result": "74.36 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "z",
+   "expression": "d - \\frac{λ \\cdot x}{2}",
+   "result": "420.3 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{A_{\\text{s,req}}}",
+   "expression": "\\frac{{M_{\\text{Ed}}}}{\\left(z \\cdot {f_{\\text{yd}}}\\right)}",
+   "result": "820.5 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "ξ",
+   "expression": "\\frac{x}{d}",
+   "result": "0.1652"
+  }
+ ],
+ "en1992-momentcapaciteit-rechthoek": [
+  {
+   "kind": "input",
+   "name": "{A_{\\text{s}}}",
+   "result": "942 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "300 mm"
+  },
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "450 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{cd}}}",
+   "result": "20 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{yd}}}",
+   "result": "435 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "λ",
+   "result": "0.8"
+  },
+  {
+   "kind": "input",
+   "name": "η",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "x",
+   "expression": "\\frac{{A_{\\text{s}}} \\cdot {f_{\\text{yd}}}}{\\left(λ \\cdot η \\cdot {f_{\\text{cd}}} \\cdot b\\right)}",
+   "result": "85.37 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "z",
+   "expression": "d - \\frac{λ \\cdot x}{2}",
+   "result": "415.9 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{Rd}}}",
+   "expression": "{A_{\\text{s}}} \\cdot {f_{\\text{yd}}} \\cdot z",
+   "result": "170.4 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "ξ",
+   "expression": "\\frac{x}{d}",
+   "result": "0.1897"
+  }
+ ],
+ "en1992-minimale-langswapening": [
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ctm}}}",
+   "result": "2.9 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{yk}}}",
+   "result": "500 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{b_{\\text{t}}}",
+   "result": "300 mm"
+  },
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "450 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "500 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{A_{\\text{c}}}",
+   "expression": "{b_{\\text{t}}} \\cdot h",
+   "result": "150000 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{A_{\\text{s,min}}}",
+   "expression": "\\max\\left(\\frac{0.26 \\cdot {f_{\\text{ctm}}}}{{f_{\\text{yk}}}} \\cdot {b_{\\text{t}}} \\cdot d, 0.0013 \\cdot {b_{\\text{t}}} \\cdot d\\right)",
+   "result": "203.6 mm²",
+   "note": "(9.1N)"
+  },
+  {
+   "kind": "formula",
+   "name": "{A_{\\text{s,max}}}",
+   "expression": "0.04 \\cdot {A_{\\text{c}}}",
+   "result": "6000 mm²"
+  }
+ ],
+ "en1992-dwarskracht-zonder-wapening": [
+  {
+   "kind": "input",
+   "name": "{b_{\\text{w}}}",
+   "result": "300 mm"
+  },
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "450 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{A_{\\text{sl}}}",
+   "result": "942 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ck}}}",
+   "result": "30 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{C}}}",
+   "result": "1.5"
+  },
+  {
+   "kind": "input",
+   "name": "{σ_{\\text{cp}}}",
+   "result": "0 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{C_{\\text{Rd,c}}}",
+   "expression": "\\frac{0.18}{{γ_{\\text{C}}}}",
+   "result": "0.12"
+  },
+  {
+   "kind": "formula",
+   "name": "k",
+   "expression": "\\min\\left(1 + \\sqrt{\\frac{200 \\; \\text{mm}}{d}}, 2\\right)",
+   "result": "1.667"
+  },
+  {
+   "kind": "formula",
+   "name": "{ρ_{\\text{l}}}",
+   "expression": "\\min\\left(\\frac{{A_{\\text{sl}}}}{\\left({b_{\\text{w}}} \\cdot d\\right)}, 0.02\\right)",
+   "result": "0.006978"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{1}}}",
+   "result": "0.15"
+  },
+  {
+   "kind": "formula",
+   "name": "{v_{\\text{min}}}",
+   "expression": "0.035 \\cdot {k}^{\\left(\\frac{3}{2}\\right)} \\cdot \\sqrt{\\frac{{f_{\\text{ck}}}}{\\text{MPa}}} \\cdot \\text{MPa}",
+   "result": "0.4125 N/mm²",
+   "note": "(6.3N)"
+  },
+  {
+   "kind": "formula",
+   "name": "{V_{\\text{Rd,c}}}",
+   "expression": "\\max\\left({C_{\\text{Rd,c}}} \\cdot k \\cdot {\\left(\\frac{100 \\cdot {ρ_{\\text{l}}} \\cdot {f_{\\text{ck}}}}{\\text{MPa}}\\right)}^{\\left(\\frac{1}{3}\\right)} \\cdot \\text{MPa} + {k_{\\text{1}}} \\cdot {σ_{\\text{cp}}}, {v_{\\text{min}}} + {k_{\\text{1}}} \\cdot {σ_{\\text{cp}}}\\right) \\cdot {b_{\\text{w}}} \\cdot d",
+   "result": "74.41 kN",
+   "note": "(6.2a), (6.2b)"
+  }
+ ],
+ "en1992-dwarskrachtwapening": [
+  {
+   "kind": "input",
+   "name": "{b_{\\text{w}}}",
+   "result": "300 mm"
+  },
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "450 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{A_{\\text{sw}}}",
+   "result": "100.5 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{s_{\\text{l}}}",
+   "result": "200 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ywd}}}",
+   "result": "435 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ck}}}",
+   "result": "30 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{cd}}}",
+   "result": "20 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "θ",
+   "result": "21.8 deg"
+  },
+  {
+   "kind": "input",
+   "name": "{α_{\\text{cw}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "z",
+   "expression": "0.9 \\cdot d",
+   "result": "405 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{V_{\\text{Rd,s}}}",
+   "expression": "\\frac{{A_{\\text{sw}}}}{{s_{\\text{l}}}} \\cdot z \\cdot {f_{\\text{ywd}}} \\cdot \\text{cot}\\left(θ\\right)",
+   "result": "221.3 kN",
+   "note": "(6.8)"
+  },
+  {
+   "kind": "formula",
+   "name": "{ν_{\\text{1}}}",
+   "expression": "0.6 \\cdot \\left(1 - \\frac{{f_{\\text{ck}}}}{\\left(250 \\; \\text{MPa}\\right)}\\right)",
+   "result": "0.528",
+   "note": "(6.6N)"
+  },
+  {
+   "kind": "formula",
+   "name": "{V_{\\text{Rd,max}}}",
+   "expression": "\\frac{{α_{\\text{cw}}} \\cdot {b_{\\text{w}}} \\cdot z \\cdot {ν_{\\text{1}}} \\cdot {f_{\\text{cd}}}}{\\left(\\text{cot}\\left(θ\\right) + \\tan\\left(θ\\right)\\right)}",
+   "result": "442.4 kN",
+   "note": "(6.9)"
+  }
+ ],
+ "en1992-minimale-dwarskrachtwapening": [
+  {
+   "kind": "input",
+   "name": "{A_{\\text{sw}}}",
+   "result": "100.5 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{s_{\\text{l}}}",
+   "result": "200 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{b_{\\text{w}}}",
+   "result": "300 mm"
+  },
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "450 mm"
+  },
+  {
+   "kind": "input",
+   "name": "α",
+   "result": "90 deg"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ck}}}",
+   "result": "30 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{yk}}}",
+   "result": "500 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{ρ_{\\text{w}}}",
+   "expression": "\\frac{{A_{\\text{sw}}}}{\\left({s_{\\text{l}}} \\cdot {b_{\\text{w}}} \\cdot \\sin\\left(α\\right)\\right)}",
+   "result": "0.001675",
+   "note": "(9.4)"
+  },
+  {
+   "kind": "formula",
+   "name": "{ρ_{\\text{w,min}}}",
+   "expression": "\\frac{0.08 \\cdot \\sqrt{\\frac{{f_{\\text{ck}}}}{\\text{MPa}}}}{\\left(\\frac{{f_{\\text{yk}}}}{\\text{MPa}}\\right)}",
+   "result": "8.764e-4",
+   "note": "(9.5N)"
+  },
+  {
+   "kind": "formula",
+   "name": "{s_{\\text{l,max}}}",
+   "expression": "0.75 \\cdot d \\cdot \\left(1 + \\text{cot}\\left(α\\right)\\right)",
+   "result": "337.5 mm",
+   "note": "(9.6N)"
+  }
+ ],
+ "en1992-verankeringslengte": [
+  {
+   "kind": "input",
+   "name": "φ",
+   "result": "12 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{σ_{\\text{sd}}}",
+   "result": "435 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ctd}}}",
+   "result": "1.35 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{η_{\\text{1}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{η_{\\text{2}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{α_{\\text{1}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{α_{\\text{2}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{α_{\\text{3}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{α_{\\text{4}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{α_{\\text{5}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{bd}}}",
+   "expression": "2.25 \\cdot {η_{\\text{1}}} \\cdot {η_{\\text{2}}} \\cdot {f_{\\text{ctd}}}",
+   "result": "3.038 N/mm²",
+   "note": "(8.2)"
+  },
+  {
+   "kind": "formula",
+   "name": "{l_{\\text{b,rqd}}}",
+   "expression": "\\frac{\\frac{φ}{4} \\cdot {σ_{\\text{sd}}}}{{f_{\\text{bd}}}}",
+   "result": "429.6 mm",
+   "note": "(8.3)"
+  },
+  {
+   "kind": "formula",
+   "name": "{l_{\\text{b,min}}}",
+   "expression": "\\max\\left(0.3 \\cdot {l_{\\text{b,rqd}}}, 10 \\cdot φ, 100 \\; \\text{mm}\\right)",
+   "result": "128.9 mm",
+   "note": "(8.6)"
+  },
+  {
+   "kind": "formula",
+   "name": "{l_{\\text{bd}}}",
+   "expression": "\\max\\left({α_{\\text{1}}} \\cdot {α_{\\text{2}}} \\cdot {α_{\\text{3}}} \\cdot {α_{\\text{4}}} \\cdot {α_{\\text{5}}} \\cdot {l_{\\text{b,rqd}}}, {l_{\\text{b,min}}}\\right)",
+   "result": "429.6 mm",
+   "note": "(8.4)"
+  }
+ ],
+ "en1992-overlappingslengte": [
+  {
+   "kind": "input",
+   "name": "{l_{\\text{b,rqd}}}",
+   "result": "430 mm"
+  },
+  {
+   "kind": "input",
+   "name": "φ",
+   "result": "12 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{ρ_{\\text{1}}}",
+   "result": "50"
+  },
+  {
+   "kind": "input",
+   "name": "{α_{\\text{1}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{α_{\\text{2}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{α_{\\text{3}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{α_{\\text{5}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{α_{\\text{6}}}",
+   "expression": "\\min\\left(\\max\\left(\\sqrt{\\frac{{ρ_{\\text{1}}}}{25}}, 1\\right), 1.5\\right)",
+   "result": "1.414"
+  },
+  {
+   "kind": "formula",
+   "name": "{l_{\\text{0,min}}}",
+   "expression": "\\max\\left(0.3 \\cdot {α_{\\text{6}}} \\cdot {l_{\\text{b,rqd}}}, 15 \\cdot φ, 200 \\; \\text{mm}\\right)",
+   "result": "200 mm",
+   "note": "(8.11)"
+  },
+  {
+   "kind": "formula",
+   "name": "{l_{\\text{0}}}",
+   "expression": "\\max\\left({α_{\\text{1}}} \\cdot {α_{\\text{2}}} \\cdot {α_{\\text{3}}} \\cdot {α_{\\text{5}}} \\cdot {α_{\\text{6}}} \\cdot {l_{\\text{b,rqd}}}, {l_{\\text{0,min}}}\\right)",
+   "result": "608.1 mm",
+   "note": "(8.10)"
+  }
+ ],
+ "en1992-effectieve-overspanning": [
+  {
+   "kind": "input",
+   "name": "{l_{\\text{n}}}",
+   "result": "5.6 m"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "500 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{t_{\\text{1}}}",
+   "result": "300 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{t_{\\text{2}}}",
+   "result": "300 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{a_{\\text{1}}}",
+   "expression": "\\min\\left(\\frac{h}{2}, \\frac{{t_{\\text{1}}}}{2}\\right)",
+   "result": "150 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{a_{\\text{2}}}",
+   "expression": "\\min\\left(\\frac{h}{2}, \\frac{{t_{\\text{2}}}}{2}\\right)",
+   "result": "150 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{l_{\\text{eff}}}",
+   "expression": "{l_{\\text{n}}} + {a_{\\text{1}}} + {a_{\\text{2}}}",
+   "result": "5.9 m",
+   "note": "(5.8)"
+  }
+ ],
+ "en1992-meewerkende-flensbreedte": [
+  {
+   "kind": "input",
+   "name": "{b_{\\text{w}}}",
+   "result": "300 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{b_{\\text{1}}}",
+   "result": "1200 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{b_{\\text{2}}}",
+   "result": "1200 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{l_{\\text{0}}}",
+   "result": "6000 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "b",
+   "expression": "{b_{\\text{1}}} + {b_{\\text{2}}} + {b_{\\text{w}}}",
+   "result": "2700 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{b_{\\text{eff,1}}}",
+   "expression": "\\min\\left(0.2 \\cdot {b_{\\text{1}}} + 0.1 \\cdot {l_{\\text{0}}}, 0.2 \\cdot {l_{\\text{0}}}, {b_{\\text{1}}}\\right)",
+   "result": "840 mm",
+   "note": "(5.7a), (5.7b)"
+  },
+  {
+   "kind": "formula",
+   "name": "{b_{\\text{eff,2}}}",
+   "expression": "\\min\\left(0.2 \\cdot {b_{\\text{2}}} + 0.1 \\cdot {l_{\\text{0}}}, 0.2 \\cdot {l_{\\text{0}}}, {b_{\\text{2}}}\\right)",
+   "result": "840 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{b_{\\text{eff}}}",
+   "expression": "\\min\\left({b_{\\text{eff,1}}} + {b_{\\text{eff,2}}} + {b_{\\text{w}}}, b\\right)",
+   "result": "1980 mm",
+   "note": "(5.7)"
+  }
+ ],
+ "en1992-slankheid-kolom": [
+  {
+   "kind": "input",
+   "name": "{N_{\\text{Ed}}}",
+   "result": "1000 kN"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "300 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "300 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{l_{\\text{0}}}",
+   "result": "4 m"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{cd}}}",
+   "result": "20 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "A",
+   "result": "0.7"
+  },
+  {
+   "kind": "input",
+   "name": "B",
+   "result": "1.1"
+  },
+  {
+   "kind": "input",
+   "name": "C",
+   "result": "0.7"
+  },
+  {
+   "kind": "formula",
+   "name": "{A_{\\text{c}}}",
+   "expression": "b \\cdot h",
+   "result": "90000 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{i_{\\text{y}}}",
+   "expression": "\\frac{h}{\\sqrt{12}}",
+   "result": "86.6 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "λ",
+   "expression": "\\frac{{l_{\\text{0}}}}{{i_{\\text{y}}}}",
+   "result": "46.19",
+   "note": "(5.14)"
+  },
+  {
+   "kind": "formula",
+   "name": "n",
+   "expression": "\\frac{{N_{\\text{Ed}}}}{\\left({A_{\\text{c}}} \\cdot {f_{\\text{cd}}}\\right)}",
+   "result": "0.5556"
+  },
+  {
+   "kind": "formula",
+   "name": "{λ_{\\text{lim}}}",
+   "expression": "\\frac{20 \\cdot A \\cdot B \\cdot \\text{C}}{\\sqrt{n}}",
+   "result": "14.46",
+   "note": "(5.13N)"
+  }
+ ],
+ "en1992-betondekking": [
+  {
+   "kind": "input",
+   "name": "{c_{\\text{min,b}}}",
+   "result": "12 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{c_{\\text{min,dur}}}",
+   "result": "25 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{Δc_{\\text{dur,}γ}}",
+   "result": "0 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{Δc_{\\text{dur,st}}}",
+   "result": "0 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{Δc_{\\text{dur,add}}}",
+   "result": "0 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{Δc_{\\text{dev}}}",
+   "result": "10 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{c_{\\text{min}}}",
+   "expression": "\\max\\left({c_{\\text{min,b}}}, {c_{\\text{min,dur}}} + {Δc_{\\text{dur,}γ}} - {Δc_{\\text{dur,st}}} - {Δc_{\\text{dur,add}}}, 10 \\; \\text{mm}\\right)",
+   "result": "25 mm",
+   "note": "(4.2)"
+  },
+  {
+   "kind": "formula",
+   "name": "{c_{\\text{nom}}}",
+   "expression": "{c_{\\text{min}}} + {Δc_{\\text{dev}}}",
+   "result": "35 mm",
+   "note": "(4.1)"
+  }
+ ],
+ "en1992-scheurwijdte": [
+  {
+   "kind": "input",
+   "name": "{σ_{\\text{s}}}",
+   "result": "250 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{E_{\\text{s}}}",
+   "result": "200000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{E_{\\text{cm}}}",
+   "result": "33000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ct,eff}}}",
+   "result": "2.9 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{A_{\\text{s}}}",
+   "result": "942 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "300 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "500 mm"
+  },
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "450 mm"
+  },
+  {
+   "kind": "input",
+   "name": "x",
+   "result": "120 mm"
+  },
+  {
+   "kind": "input",
+   "name": "c",
+   "result": "35 mm"
+  },
+  {
+   "kind": "input",
+   "name": "φ",
+   "result": "20 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{t}}}",
+   "result": "0.4"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{1}}}",
+   "result": "0.8"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{2}}}",
+   "result": "0.5"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{3}}}",
+   "result": "3.4"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{4}}}",
+   "result": "0.425"
+  },
+  {
+   "kind": "formula",
+   "name": "{h_{\\text{c,ef}}}",
+   "expression": "\\min\\left(2.5 \\cdot \\left(h - d\\right), \\frac{\\left(h - x\\right)}{3}, \\frac{h}{2}\\right)",
+   "result": "125 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{A_{\\text{c,eff}}}",
+   "expression": "b \\cdot {h_{\\text{c,ef}}}",
+   "result": "37500 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{ρ_{\\text{p,eff}}}",
+   "expression": "\\frac{{A_{\\text{s}}}}{{A_{\\text{c,eff}}}}",
+   "result": "0.02512",
+   "note": "(7.10)"
+  },
+  {
+   "kind": "formula",
+   "name": "{α_{\\text{e}}}",
+   "expression": "\\frac{{E_{\\text{s}}}}{{E_{\\text{cm}}}}",
+   "result": "6.061"
+  },
+  {
+   "kind": "formula",
+   "name": "\\text{Δε}",
+   "expression": "\\max\\left(\\frac{\\left({σ_{\\text{s}}} - \\frac{{k_{\\text{t}}} \\cdot {f_{\\text{ct,eff}}}}{{ρ_{\\text{p,eff}}}} \\cdot \\left(1 + {α_{\\text{e}}} \\cdot {ρ_{\\text{p,eff}}}\\right)\\right)}{{E_{\\text{s}}}}, \\frac{0.6 \\cdot {σ_{\\text{s}}}}{{E_{\\text{s}}}}\\right)",
+   "result": "9.840e-4",
+   "note": "(7.9)"
+  },
+  {
+   "kind": "formula",
+   "name": "{s_{\\text{r,max}}}",
+   "expression": "{k_{\\text{3}}} \\cdot c + \\frac{{k_{\\text{1}}} \\cdot {k_{\\text{2}}} \\cdot {k_{\\text{4}}} \\cdot φ}{{ρ_{\\text{p,eff}}}}",
+   "result": "254.4 mm",
+   "note": "(7.11)"
+  },
+  {
+   "kind": "formula",
+   "name": "{w_{\\text{k}}}",
+   "expression": "{s_{\\text{r,max}}} \\cdot \\text{Δε}",
+   "result": "0.2503 mm",
+   "note": "(7.8)"
+  }
+ ],
+ "en1992-minimale-scheurwapening": [
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "1000 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "250 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ct,eff}}}",
+   "result": "2.9 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{σ_{\\text{s}}}",
+   "result": "500 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{c}}}",
+   "result": "0.4"
+  },
+  {
+   "kind": "formula",
+   "name": "k",
+   "expression": "\\text{if}\\left(h \\; <= \\; 300 \\; \\text{mm}, 1, \\text{if}\\left(h \\; >= \\; 800 \\; \\text{mm}, 0.65, 1 - \\frac{0.35 \\cdot \\left(h - 300 \\; \\text{mm}\\right)}{\\left(500 \\; \\text{mm}\\right)}\\right)\\right)",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{A_{\\text{ct}}}",
+   "expression": "\\frac{b \\cdot h}{2}",
+   "result": "125000 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{A_{\\text{s,min}}}",
+   "expression": "\\frac{{k_{\\text{c}}} \\cdot k \\cdot {f_{\\text{ct,eff}}} \\cdot {A_{\\text{ct}}}}{{σ_{\\text{s}}}}",
+   "result": "290 mm²",
+   "note": "(7.1)"
+  }
+ ],
+ "en1992-pons": [
+  {
+   "kind": "input",
+   "name": "{V_{\\text{Ed}}}",
+   "result": "500 kN"
+  },
+  {
+   "kind": "input",
+   "name": "{c_{\\text{1}}}",
+   "result": "400 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{c_{\\text{2}}}",
+   "result": "400 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{d_{\\text{y}}}",
+   "result": "230 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{d_{\\text{z}}}",
+   "result": "210 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{ρ_{\\text{ly}}}",
+   "result": "0.008"
+  },
+  {
+   "kind": "input",
+   "name": "{ρ_{\\text{lz}}}",
+   "result": "0.008"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ck}}}",
+   "result": "30 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{C}}}",
+   "result": "1.5"
+  },
+  {
+   "kind": "input",
+   "name": "β",
+   "result": "1.15"
+  },
+  {
+   "kind": "formula",
+   "name": "d",
+   "expression": "\\frac{\\left({d_{\\text{y}}} + {d_{\\text{z}}}\\right)}{2}",
+   "result": "220 mm",
+   "note": "(6.32)"
+  },
+  {
+   "kind": "formula",
+   "name": "{u_{\\text{1}}}",
+   "expression": "2 \\cdot \\left({c_{\\text{1}}} + {c_{\\text{2}}}\\right) + 4 \\cdot \\pi \\cdot d",
+   "result": "4365 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{v_{\\text{Ed}}}",
+   "expression": "\\frac{β \\cdot {V_{\\text{Ed}}}}{\\left({u_{\\text{1}}} \\cdot d\\right)}",
+   "result": "0.5988 N/mm²",
+   "note": "(6.38)"
+  },
+  {
+   "kind": "formula",
+   "name": "k",
+   "expression": "\\min\\left(1 + \\sqrt{\\frac{200 \\; \\text{mm}}{d}}, 2\\right)",
+   "result": "1.953"
+  },
+  {
+   "kind": "formula",
+   "name": "{ρ_{\\text{l}}}",
+   "expression": "\\min\\left(\\sqrt{{ρ_{\\text{ly}}} \\cdot {ρ_{\\text{lz}}}}, 0.02\\right)",
+   "result": "0.008"
+  },
+  {
+   "kind": "formula",
+   "name": "{C_{\\text{Rd,c}}}",
+   "expression": "\\frac{0.18}{{γ_{\\text{C}}}}",
+   "result": "0.12"
+  },
+  {
+   "kind": "formula",
+   "name": "{v_{\\text{min}}}",
+   "expression": "0.035 \\cdot {k}^{\\left(\\frac{3}{2}\\right)} \\cdot \\sqrt{\\frac{{f_{\\text{ck}}}}{\\text{MPa}}} \\cdot \\text{MPa}",
+   "result": "0.5234 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{v_{\\text{Rd,c}}}",
+   "expression": "\\max\\left({C_{\\text{Rd,c}}} \\cdot k \\cdot {\\left(\\frac{100 \\cdot {ρ_{\\text{l}}} \\cdot {f_{\\text{ck}}}}{\\text{MPa}}\\right)}^{\\left(\\frac{1}{3}\\right)} \\cdot \\text{MPa}, {v_{\\text{min}}}\\right)",
+   "result": "0.6762 N/mm²",
+   "note": "(6.47)"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{pons}}}",
+   "expression": "\\frac{{v_{\\text{Ed}}}}{{v_{\\text{Rd,c}}}}",
+   "result": "0.8856"
+  }
+ ],
+ "en1992-geconcentreerde-last": [
+  {
+   "kind": "input",
+   "name": "{A_{\\text{c0}}}",
+   "result": "40000 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{A_{\\text{c1}}}",
+   "result": "160000 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{cd}}}",
+   "result": "20 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{Rdu}}}",
+   "expression": "\\min\\left({A_{\\text{c0}}} \\cdot {f_{\\text{cd}}} \\cdot \\sqrt{\\frac{{A_{\\text{c1}}}}{{A_{\\text{c0}}}}}, 3 \\cdot {f_{\\text{cd}}} \\cdot {A_{\\text{c0}}}\\right)",
+   "result": "1600 kN",
+   "note": "(6.63)"
+  }
+ ],
+ "en1992-slankheid-doorbuiging": [
+  {
+   "kind": "input",
+   "name": "{K_{\\text{ld}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ck}}}",
+   "result": "30 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "ρ",
+   "result": "0.005"
+  },
+  {
+   "kind": "input",
+   "name": "l",
+   "result": "5 m"
+  },
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "250 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{ρ_{\\text{0}}}",
+   "expression": "0.001 \\cdot \\sqrt{\\frac{{f_{\\text{ck}}}}{\\text{MPa}}}",
+   "result": "0.005477"
+  },
+  {
+   "kind": "formula",
+   "name": "{ld_{\\text{lim}}}",
+   "expression": "{K_{\\text{ld}}} \\cdot \\text{if}\\left(ρ \\; <= \\; {ρ_{\\text{0}}}, 11 + \\frac{1.5 \\cdot \\sqrt{\\frac{{f_{\\text{ck}}}}{\\text{MPa}}} \\cdot {ρ_{\\text{0}}}}{ρ} + 3.2 \\cdot \\sqrt{\\frac{{f_{\\text{ck}}}}{\\text{MPa}}} \\cdot {\\left(\\max\\left(\\frac{{ρ_{\\text{0}}}}{ρ} - 1, 0\\right)\\right)}^{\\left(\\frac{3}{2}\\right)}, 11 + \\frac{1.5 \\cdot \\sqrt{\\frac{{f_{\\text{ck}}}}{\\text{MPa}}} \\cdot {ρ_{\\text{0}}}}{ρ}\\right)",
+   "result": "20.52",
+   "note": "(7.16a), (7.16b)"
+  },
+  {
+   "kind": "formula",
+   "name": "\\text{ld}",
+   "expression": "\\frac{l}{d}",
+   "result": "20"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{ld}}}",
+   "expression": "\\frac{\\text{ld}}{{ld_{\\text{lim}}}}",
+   "result": "0.9748"
+  }
+ ],
+ "en1992-kolomwapening": [
+  {
+   "kind": "input",
+   "name": "{N_{\\text{Ed}}}",
+   "result": "1500 kN"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{yd}}}",
+   "result": "435 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "300 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "300 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{A_{\\text{c}}}",
+   "expression": "b \\cdot h",
+   "result": "90000 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{A_{\\text{s,min}}}",
+   "expression": "\\max\\left(\\frac{0.1 \\cdot {N_{\\text{Ed}}}}{{f_{\\text{yd}}}}, 0.002 \\cdot {A_{\\text{c}}}\\right)",
+   "result": "344.8 mm²",
+   "note": "(9.12N)"
+  },
+  {
+   "kind": "formula",
+   "name": "{A_{\\text{s,max}}}",
+   "expression": "0.04 \\cdot {A_{\\text{c}}}",
+   "result": "3600 mm²"
+  }
+ ],
+ "en1993-doorsnedeklasse": [
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "300 mm"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "150 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{t_{\\text{w}}}",
+   "result": "7.1 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{t_{\\text{f}}}",
+   "result": "10.7 mm"
+  },
+  {
+   "kind": "input",
+   "name": "r",
+   "result": "15 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{y}}}",
+   "result": "235 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "ε",
+   "expression": "\\sqrt{\\frac{\\frac{235 \\; \\text{N}}{{\\text{mm}}^{2}}}{{f_{\\text{y}}}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{c_{\\text{w}}}",
+   "expression": "h - 2 \\cdot {t_{\\text{f}}} - 2 \\cdot r",
+   "result": "248.6 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{c_{\\text{f}}}",
+   "expression": "\\frac{\\left(b - {t_{\\text{w}}} - 2 \\cdot r\\right)}{2}",
+   "result": "56.45 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{klasse_{\\text{w}}}",
+   "expression": "\\text{if}\\left(\\frac{{c_{\\text{w}}}}{{t_{\\text{w}}}} \\; <= \\; 72 \\cdot ε, 1, \\text{if}\\left(\\frac{{c_{\\text{w}}}}{{t_{\\text{w}}}} \\; <= \\; 83 \\cdot ε, 2, \\text{if}\\left(\\frac{{c_{\\text{w}}}}{{t_{\\text{w}}}} \\; <= \\; 124 \\cdot ε, 3, 4\\right)\\right)\\right)",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{klasse_{\\text{f}}}",
+   "expression": "\\text{if}\\left(\\frac{{c_{\\text{f}}}}{{t_{\\text{f}}}} \\; <= \\; 9 \\cdot ε, 1, \\text{if}\\left(\\frac{{c_{\\text{f}}}}{{t_{\\text{f}}}} \\; <= \\; 10 \\cdot ε, 2, \\text{if}\\left(\\frac{{c_{\\text{f}}}}{{t_{\\text{f}}}} \\; <= \\; 14 \\cdot ε, 3, 4\\right)\\right)\\right)",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "\\text{klasse}",
+   "expression": "\\max\\left({klasse_{\\text{w}}}, {klasse_{\\text{f}}}\\right)",
+   "result": "1"
+  }
+ ],
+ "en1993-trek": [
+  {
+   "kind": "input",
+   "name": "{N_{\\text{Ed}}}",
+   "result": "350 kN"
+  },
+  {
+   "kind": "input",
+   "name": "A",
+   "result": "2000 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{A_{\\text{net}}}",
+   "result": "1780 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{y}}}",
+   "result": "235 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{u}}}",
+   "result": "360 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M0}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M2}}}",
+   "result": "1.25"
+  },
+  {
+   "kind": "formula",
+   "name": "{N_{\\text{pl,Rd}}}",
+   "expression": "\\frac{A \\cdot {f_{\\text{y}}}}{{γ_{\\text{M0}}}}",
+   "result": "470 kN",
+   "note": "(6.6)"
+  },
+  {
+   "kind": "formula",
+   "name": "{N_{\\text{u,Rd}}}",
+   "expression": "\\frac{0.9 \\cdot {A_{\\text{net}}} \\cdot {f_{\\text{u}}}}{{γ_{\\text{M2}}}}",
+   "result": "461.4 kN",
+   "note": "(6.7)"
+  },
+  {
+   "kind": "formula",
+   "name": "{N_{\\text{t,Rd}}}",
+   "expression": "\\min\\left({N_{\\text{pl,Rd}}}, {N_{\\text{u,Rd}}}\\right)",
+   "result": "461.4 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{t}}}",
+   "expression": "\\frac{{N_{\\text{Ed}}}}{{N_{\\text{t,Rd}}}}",
+   "result": "0.7586",
+   "note": "(6.5)"
+  }
+ ],
+ "en1993-druk": [
+  {
+   "kind": "input",
+   "name": "{N_{\\text{Ed}}}",
+   "result": "800 kN"
+  },
+  {
+   "kind": "input",
+   "name": "A",
+   "result": "5381 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{y}}}",
+   "result": "235 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M0}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{N_{\\text{c,Rd}}}",
+   "expression": "\\frac{A \\cdot {f_{\\text{y}}}}{{γ_{\\text{M0}}}}",
+   "result": "1265 kN",
+   "note": "(6.10)"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{c}}}",
+   "expression": "\\frac{{N_{\\text{Ed}}}}{{N_{\\text{c,Rd}}}}",
+   "result": "0.6326",
+   "note": "(6.9)"
+  }
+ ],
+ "en1993-buiging": [
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{Ed}}}",
+   "expression": "100 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "100 kN m"
+  },
+  {
+   "kind": "input",
+   "name": "{W_{\\text{pl,y}}}",
+   "result": "628.4 cm³"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{y}}}",
+   "result": "235 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M0}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{c,Rd}}}",
+   "expression": "\\frac{{W_{\\text{pl,y}}} \\cdot {f_{\\text{y}}}}{{γ_{\\text{M0}}}}",
+   "result": "147.7 kN m",
+   "note": "(6.13)"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{m}}}",
+   "expression": "\\frac{{M_{\\text{Ed}}}}{{M_{\\text{c,Rd}}}}",
+   "result": "0.6772",
+   "note": "(6.12)"
+  }
+ ],
+ "en1993-dwarskracht": [
+  {
+   "kind": "input",
+   "name": "{V_{\\text{Ed}}}",
+   "result": "150 kN"
+  },
+  {
+   "kind": "input",
+   "name": "A",
+   "result": "5381 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "150 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{t_{\\text{f}}}",
+   "result": "10.7 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{t_{\\text{w}}}",
+   "result": "7.1 mm"
+  },
+  {
+   "kind": "input",
+   "name": "r",
+   "result": "15 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{h_{\\text{w}}}",
+   "result": "278.6 mm"
+  },
+  {
+   "kind": "input",
+   "name": "η",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{y}}}",
+   "result": "235 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M0}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{A_{\\text{v}}}",
+   "expression": "\\max\\left(A - 2 \\cdot b \\cdot {t_{\\text{f}}} + \\left({t_{\\text{w}}} + 2 \\cdot r\\right) \\cdot {t_{\\text{f}}}, η \\cdot {h_{\\text{w}}} \\cdot {t_{\\text{w}}}\\right)",
+   "result": "2568 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{V_{\\text{pl,Rd}}}",
+   "expression": "\\frac{{A_{\\text{v}}} \\cdot \\left(\\frac{{f_{\\text{y}}}}{\\sqrt{3}}\\right)}{{γ_{\\text{M0}}}}",
+   "result": "348.4 kN",
+   "note": "(6.18)"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{v}}}",
+   "expression": "\\frac{{V_{\\text{Ed}}}}{{V_{\\text{pl,Rd}}}}",
+   "result": "0.4305",
+   "note": "(6.17)"
+  }
+ ],
+ "en1993-buiging-en-dwarskracht": [
+  {
+   "kind": "input",
+   "name": "{V_{\\text{Ed}}}",
+   "result": "250 kN"
+  },
+  {
+   "kind": "input",
+   "name": "{V_{\\text{pl,Rd}}}",
+   "result": "348 kN"
+  },
+  {
+   "kind": "input",
+   "name": "{W_{\\text{pl,y}}}",
+   "result": "628.4 cm³"
+  },
+  {
+   "kind": "input",
+   "name": "{h_{\\text{w}}}",
+   "result": "278.6 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{t_{\\text{w}}}",
+   "result": "7.1 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{y}}}",
+   "result": "235 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M0}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "ρ",
+   "expression": "\\text{if}\\left({V_{\\text{Ed}}} \\; > \\; 0.5 \\cdot {V_{\\text{pl,Rd}}}, {\\left(\\frac{2 \\cdot {V_{\\text{Ed}}}}{{V_{\\text{pl,Rd}}}} - 1\\right)}^{2}, 0\\right)",
+   "result": "0.1908",
+   "note": "(6.29)"
+  },
+  {
+   "kind": "formula",
+   "name": "{A_{\\text{w}}}",
+   "expression": "{h_{\\text{w}}} \\cdot {t_{\\text{w}}}",
+   "result": "1978 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{y,V,Rd}}}",
+   "expression": "\\frac{\\left({W_{\\text{pl,y}}} - \\frac{ρ \\cdot {{A_{\\text{w}}}}^{2}}{\\left(4 \\cdot {t_{\\text{w}}}\\right)}\\right) \\cdot {f_{\\text{y}}}}{{γ_{\\text{M0}}}}",
+   "result": "141.5 kN m",
+   "note": "(6.30)"
+  }
+ ],
+ "en1993-afschuifplooi": [
+  {
+   "kind": "input",
+   "name": "{h_{\\text{w}}}",
+   "result": "278.6 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{t_{\\text{w}}}",
+   "result": "7.1 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{y}}}",
+   "result": "235 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "η",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "ε",
+   "expression": "\\sqrt{\\frac{\\frac{235 \\; \\text{N}}{{\\text{mm}}^{2}}}{{f_{\\text{y}}}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{plooi}}}",
+   "expression": "\\frac{\\left(\\frac{{h_{\\text{w}}}}{{t_{\\text{w}}}}\\right)}{\\left(\\frac{72 \\cdot ε}{η}\\right)}",
+   "result": "0.545",
+   "note": "(6.22)"
+  }
+ ],
+ "en1993-buiging-en-normaalkracht": [
+  {
+   "kind": "input",
+   "name": "{N_{\\text{Ed}}}",
+   "result": "300 kN"
+  },
+  {
+   "kind": "input",
+   "name": "A",
+   "result": "5381 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "150 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{t_{\\text{f}}}",
+   "result": "10.7 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{W_{\\text{pl,y}}}",
+   "result": "628.4 cm³"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{y}}}",
+   "result": "235 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M0}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{N_{\\text{pl,Rd}}}",
+   "expression": "\\frac{A \\cdot {f_{\\text{y}}}}{{γ_{\\text{M0}}}}",
+   "result": "1265 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{pl,y,Rd}}}",
+   "expression": "\\frac{{W_{\\text{pl,y}}} \\cdot {f_{\\text{y}}}}{{γ_{\\text{M0}}}}",
+   "result": "147.7 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "n",
+   "expression": "\\frac{{N_{\\text{Ed}}}}{{N_{\\text{pl,Rd}}}}",
+   "result": "0.2372"
+  },
+  {
+   "kind": "formula",
+   "name": "a",
+   "expression": "\\min\\left(\\frac{\\left(A - 2 \\cdot b \\cdot {t_{\\text{f}}}\\right)}{A}, 0.5\\right)",
+   "result": "0.4035"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{N,y,Rd}}}",
+   "expression": "\\min\\left(\\frac{{M_{\\text{pl,y,Rd}}} \\cdot \\left(1 - n\\right)}{\\left(1 - 0.5 \\cdot a\\right)}, {M_{\\text{pl,y,Rd}}}\\right)",
+   "result": "141.1 kN m",
+   "note": "(6.36)"
+  }
+ ],
+ "en1993-lineaire-interactie": [
+  {
+   "kind": "input",
+   "name": "{N_{\\text{Ed}}}",
+   "result": "200 kN"
+  },
+  {
+   "kind": "input",
+   "name": "{N_{\\text{Rd}}}",
+   "result": "1264 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{y,Ed}}}",
+   "expression": "60 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "60 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{y,Rd}}}",
+   "expression": "130.9 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "130.9 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{z,Ed}}}",
+   "expression": "5 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "5 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{z,Rd}}}",
+   "expression": "18.9 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "18.9 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "\\text{UC}",
+   "expression": "\\frac{{N_{\\text{Ed}}}}{{N_{\\text{Rd}}}} + \\frac{{M_{\\text{y,Ed}}}}{{M_{\\text{y,Rd}}}} + \\frac{{M_{\\text{z,Ed}}}}{{M_{\\text{z,Rd}}}}",
+   "result": "0.8811",
+   "note": "(6.2)"
+  }
+ ],
+ "en1993-biaxiale-buiging": [
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{y,Ed}}}",
+   "expression": "100 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "100 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{N,y,Rd}}}",
+   "expression": "141 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "141 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{z,Ed}}}",
+   "expression": "10 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "10 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{N,z,Rd}}}",
+   "expression": "30 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "30 kN m"
+  },
+  {
+   "kind": "input",
+   "name": "n",
+   "result": "0.24"
+  },
+  {
+   "kind": "input",
+   "name": "α",
+   "result": "2"
+  },
+  {
+   "kind": "formula",
+   "name": "β",
+   "expression": "\\max\\left(5 \\cdot n, 1\\right)",
+   "result": "1.2"
+  },
+  {
+   "kind": "formula",
+   "name": "\\text{UC}",
+   "expression": "{\\left(\\frac{{M_{\\text{y,Ed}}}}{{M_{\\text{N,y,Rd}}}}\\right)}^{α} + {\\left(\\frac{{M_{\\text{z,Ed}}}}{{M_{\\text{N,z,Rd}}}}\\right)}^{β}",
+   "result": "0.7706",
+   "note": "(6.41)"
+  }
+ ],
+ "en1993-knik": [
+  {
+   "kind": "input",
+   "name": "{N_{\\text{Ed}}}",
+   "result": "800 kN"
+  },
+  {
+   "kind": "input",
+   "name": "A",
+   "result": "7810 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{i_{\\text{z}}}",
+   "result": "50.7 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{L_{\\text{cr}}}",
+   "result": "4 m"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{y}}}",
+   "result": "235 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "E",
+   "result": "210000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M1}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "α",
+   "result": "0.49"
+  },
+  {
+   "kind": "formula",
+   "name": "{λ_{\\text{1}}}",
+   "expression": "\\pi \\cdot \\sqrt{\\frac{E}{{f_{\\text{y}}}}}",
+   "result": "93.91"
+  },
+  {
+   "kind": "formula",
+   "name": "{λ_{\\text{rel}}}",
+   "expression": "\\frac{{L_{\\text{cr}}}}{\\left({i_{\\text{z}}} \\cdot {λ_{\\text{1}}}\\right)}",
+   "result": "0.8401",
+   "note": "(6.50)"
+  },
+  {
+   "kind": "formula",
+   "name": "Φ",
+   "expression": "0.5 \\cdot \\left(1 + α \\cdot \\left({λ_{\\text{rel}}} - 0.2\\right) + {{λ_{\\text{rel}}}}^{2}\\right)",
+   "result": "1.01"
+  },
+  {
+   "kind": "formula",
+   "name": "χ",
+   "expression": "\\min\\left(\\frac{1}{\\left(Φ + \\sqrt{{Φ}^{2} - {{λ_{\\text{rel}}}}^{2}}\\right)}, 1\\right)",
+   "result": "0.637",
+   "note": "(6.49)"
+  },
+  {
+   "kind": "formula",
+   "name": "{N_{\\text{b,Rd}}}",
+   "expression": "\\frac{χ \\cdot A \\cdot {f_{\\text{y}}}}{{γ_{\\text{M1}}}}",
+   "result": "1169 kN",
+   "note": "(6.47)"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{b}}}",
+   "expression": "\\frac{{N_{\\text{Ed}}}}{{N_{\\text{b,Rd}}}}",
+   "result": "0.6843",
+   "note": "(6.46)"
+  }
+ ],
+ "en1993-relatieve-slankheid-ncr": [
+  {
+   "kind": "input",
+   "name": "A",
+   "result": "7810 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{y}}}",
+   "result": "235 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{N_{\\text{cr}}}",
+   "result": "2595 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{λ_{\\text{rel}}}",
+   "expression": "\\sqrt{\\frac{A \\cdot {f_{\\text{y}}}}{{N_{\\text{cr}}}}}",
+   "result": "0.841",
+   "note": "(6.50)"
+  }
+ ],
+ "en1993-kip-algemeen": [
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{Ed}}}",
+   "expression": "80 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "80 kN m"
+  },
+  {
+   "kind": "input",
+   "name": "{W_{\\text{y}}}",
+   "result": "628.4 cm³"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{y}}}",
+   "result": "235 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{cr}}}",
+   "expression": "115.7 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "115.7 kN m"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M1}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{α_{\\text{LT}}}",
+   "result": "0.21"
+  },
+  {
+   "kind": "formula",
+   "name": "{λ_{\\text{LT}}}",
+   "expression": "\\sqrt{\\frac{{W_{\\text{y}}} \\cdot {f_{\\text{y}}}}{{M_{\\text{cr}}}}}",
+   "result": "1.13"
+  },
+  {
+   "kind": "formula",
+   "name": "{Φ_{\\text{LT}}}",
+   "expression": "0.5 \\cdot \\left(1 + {α_{\\text{LT}}} \\cdot \\left({λ_{\\text{LT}}} - 0.2\\right) + {{λ_{\\text{LT}}}}^{2}\\right)",
+   "result": "1.236"
+  },
+  {
+   "kind": "formula",
+   "name": "{χ_{\\text{LT}}}",
+   "expression": "\\min\\left(\\frac{1}{\\left({Φ_{\\text{LT}}} + \\sqrt{{{Φ_{\\text{LT}}}}^{2} - {{λ_{\\text{LT}}}}^{2}}\\right)}, 1\\right)",
+   "result": "0.5758",
+   "note": "(6.56)"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{b,Rd}}}",
+   "expression": "\\frac{{χ_{\\text{LT}}} \\cdot {W_{\\text{y}}} \\cdot {f_{\\text{y}}}}{{γ_{\\text{M1}}}}",
+   "result": "85.03 kN m",
+   "note": "(6.55)"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{LT}}}",
+   "expression": "\\frac{{M_{\\text{Ed}}}}{{M_{\\text{b,Rd}}}}",
+   "result": "0.9408",
+   "note": "(6.54)"
+  }
+ ],
+ "en1993-kip-gewalst": [
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{Ed}}}",
+   "expression": "80 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "80 kN m"
+  },
+  {
+   "kind": "input",
+   "name": "{W_{\\text{y}}}",
+   "result": "628.4 cm³"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{y}}}",
+   "result": "235 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{cr}}}",
+   "expression": "115.7 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "115.7 kN m"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M1}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "{α_{\\text{LT}}}",
+   "result": "0.34"
+  },
+  {
+   "kind": "input",
+   "name": "{λ_{\\text{LT,0}}}",
+   "result": "0.4"
+  },
+  {
+   "kind": "input",
+   "name": "β",
+   "result": "0.75"
+  },
+  {
+   "kind": "formula",
+   "name": "{λ_{\\text{LT}}}",
+   "expression": "\\sqrt{\\frac{{W_{\\text{y}}} \\cdot {f_{\\text{y}}}}{{M_{\\text{cr}}}}}",
+   "result": "1.13"
+  },
+  {
+   "kind": "formula",
+   "name": "{Φ_{\\text{LT}}}",
+   "expression": "0.5 \\cdot \\left(1 + {α_{\\text{LT}}} \\cdot \\left({λ_{\\text{LT}}} - {λ_{\\text{LT,0}}}\\right) + β \\cdot {{λ_{\\text{LT}}}}^{2}\\right)",
+   "result": "1.103"
+  },
+  {
+   "kind": "formula",
+   "name": "{χ_{\\text{LT}}}",
+   "expression": "\\min\\left(\\frac{1}{\\left({Φ_{\\text{LT}}} + \\sqrt{{{Φ_{\\text{LT}}}}^{2} - β \\cdot {{λ_{\\text{LT}}}}^{2}}\\right)}, 1, \\frac{1}{{{λ_{\\text{LT}}}}^{2}}\\right)",
+   "result": "0.6206",
+   "note": "(6.57)"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{b,Rd}}}",
+   "expression": "\\frac{{χ_{\\text{LT}}} \\cdot {W_{\\text{y}}} \\cdot {f_{\\text{y}}}}{{γ_{\\text{M1}}}}",
+   "result": "91.65 kN m",
+   "note": "(6.55)"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{LT}}}",
+   "expression": "\\frac{{M_{\\text{Ed}}}}{{M_{\\text{b,Rd}}}}",
+   "result": "0.8729",
+   "note": "(6.54)"
+  }
+ ],
+ "en1993-bout-afschuiving": [
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ub}}}",
+   "result": "800 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{A_{\\text{s}}}",
+   "result": "245 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{α_{\\text{v}}}",
+   "result": "0.6"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M2}}}",
+   "result": "1.25"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{v,Rd}}}",
+   "expression": "\\frac{{α_{\\text{v}}} \\cdot {f_{\\text{ub}}} \\cdot {A_{\\text{s}}}}{{γ_{\\text{M2}}}}",
+   "result": "94.08 kN"
+  }
+ ],
+ "en1993-bout-trek": [
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ub}}}",
+   "result": "800 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{A_{\\text{s}}}",
+   "result": "245 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{2}}}",
+   "result": "0.9"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M2}}}",
+   "result": "1.25"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{t,Rd}}}",
+   "expression": "\\frac{{k_{\\text{2}}} \\cdot {f_{\\text{ub}}} \\cdot {A_{\\text{s}}}}{{γ_{\\text{M2}}}}",
+   "result": "141.1 kN"
+  }
+ ],
+ "en1993-bout-afschuiving-en-trek": [
+  {
+   "kind": "input",
+   "name": "{F_{\\text{v,Ed}}}",
+   "result": "40 kN"
+  },
+  {
+   "kind": "input",
+   "name": "{F_{\\text{v,Rd}}}",
+   "result": "94.1 kN"
+  },
+  {
+   "kind": "input",
+   "name": "{F_{\\text{t,Ed}}}",
+   "result": "50 kN"
+  },
+  {
+   "kind": "input",
+   "name": "{F_{\\text{t,Rd}}}",
+   "result": "141.1 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "\\text{UC}",
+   "expression": "\\frac{{F_{\\text{v,Ed}}}}{{F_{\\text{v,Rd}}}} + \\frac{{F_{\\text{t,Ed}}}}{\\left(1.4 \\cdot {F_{\\text{t,Rd}}}\\right)}",
+   "result": "0.6782"
+  }
+ ],
+ "en1993-bout-stuik": [
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "20 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{d_{\\text{0}}}",
+   "result": "22 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{e_{\\text{1}}}",
+   "result": "50 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{e_{\\text{2}}}",
+   "result": "40 mm"
+  },
+  {
+   "kind": "input",
+   "name": "t",
+   "result": "10 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{u}}}",
+   "result": "360 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ub}}}",
+   "result": "800 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M2}}}",
+   "result": "1.25"
+  },
+  {
+   "kind": "formula",
+   "name": "{α_{\\text{d}}}",
+   "expression": "\\frac{{e_{\\text{1}}}}{\\left(3 \\cdot {d_{\\text{0}}}\\right)}",
+   "result": "0.7576"
+  },
+  {
+   "kind": "formula",
+   "name": "{α_{\\text{b}}}",
+   "expression": "\\min\\left({α_{\\text{d}}}, \\frac{{f_{\\text{ub}}}}{{f_{\\text{u}}}}, 1\\right)",
+   "result": "0.7576"
+  },
+  {
+   "kind": "formula",
+   "name": "{k_{\\text{1}}}",
+   "expression": "\\min\\left(\\frac{2.8 \\cdot {e_{\\text{2}}}}{{d_{\\text{0}}}} - 1.7, 2.5\\right)",
+   "result": "2.5"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{b,Rd}}}",
+   "expression": "\\frac{{k_{\\text{1}}} \\cdot {α_{\\text{b}}} \\cdot {f_{\\text{u}}} \\cdot d \\cdot \\text{t}}{{γ_{\\text{M2}}}}",
+   "result": "109.1 kN"
+  }
+ ],
+ "en1993-voorgespannen-bout": [
+  {
+   "kind": "input",
+   "name": "{f_{\\text{ub}}}",
+   "result": "1000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{A_{\\text{s}}}",
+   "result": "245 mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{s}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "n",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "μ",
+   "result": "0.5"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M3}}}",
+   "result": "1.25"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{p,C}}}",
+   "expression": "0.7 \\cdot {f_{\\text{ub}}} \\cdot {A_{\\text{s}}}",
+   "result": "171.5 kN",
+   "note": "(3.7)"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{s,Rd}}}",
+   "expression": "\\frac{{k_{\\text{s}}} \\cdot n \\cdot μ \\cdot {F_{\\text{p,C}}}}{{γ_{\\text{M3}}}}",
+   "result": "68.6 kN",
+   "note": "(3.6)"
+  }
+ ],
+ "en1993-hoeklas-vereenvoudigd": [
+  {
+   "kind": "input",
+   "name": "a",
+   "result": "4 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{l_{\\text{w}}}",
+   "result": "200 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{u}}}",
+   "result": "360 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{β_{\\text{w}}}",
+   "result": "0.8"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M2}}}",
+   "result": "1.25"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{vw,d}}}",
+   "expression": "\\frac{{f_{\\text{u}}}}{\\left(\\sqrt{3} \\cdot {β_{\\text{w}}} \\cdot {γ_{\\text{M2}}}\\right)}",
+   "result": "207.8 N/mm²",
+   "note": "(4.4)"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{w,Rd}}}",
+   "expression": "{f_{\\text{vw,d}}} \\cdot a",
+   "result": "831.4 N/mm",
+   "note": "(4.3)"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{Rd}}}",
+   "expression": "{F_{\\text{w,Rd}}} \\cdot {l_{\\text{w}}}",
+   "result": "166.3 kN"
+  }
+ ],
+ "en1993-hoeklas-richtingsmethode": [
+  {
+   "kind": "input",
+   "name": "{σ_{\\text{perp}}}",
+   "result": "100 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{τ_{\\text{perp}}}",
+   "result": "100 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{τ_{\\text{par}}}",
+   "result": "50 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{u}}}",
+   "result": "360 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{β_{\\text{w}}}",
+   "result": "0.8"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M2}}}",
+   "result": "1.25"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{1}}}",
+   "expression": "\\frac{\\sqrt{{{σ_{\\text{perp}}}}^{2} + 3 \\cdot \\left({{τ_{\\text{perp}}}}^{2} + {{τ_{\\text{par}}}}^{2}\\right)}}{\\left(\\frac{{f_{\\text{u}}}}{\\left({β_{\\text{w}}} \\cdot {γ_{\\text{M2}}}\\right)}\\right)}",
+   "result": "0.6054",
+   "note": "(4.1)"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{2}}}",
+   "expression": "\\frac{{σ_{\\text{perp}}}}{\\left(\\frac{0.9 \\cdot {f_{\\text{u}}}}{{γ_{\\text{M2}}}}\\right)}",
+   "result": "0.3858",
+   "note": "(4.1)"
+  }
+ ],
+ "en1995-rekenwaarde-sterkte": [
+  {
+   "kind": "input",
+   "name": "{f_{\\text{m,k}}}",
+   "result": "24 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{mod}}}",
+   "result": "0.8"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M}}}",
+   "result": "1.3"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{m,d}}}",
+   "expression": "\\frac{{k_{\\text{mod}}} \\cdot {f_{\\text{m,k}}}}{{γ_{\\text{M}}}}",
+   "result": "14.77 N/mm²",
+   "note": "(2.14)"
+  }
+ ],
+ "en1995-kmod-kdef": [
+  {
+   "kind": "input",
+   "name": "\\text{klimaatklasse}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "\\text{duurklasse}",
+   "result": "3"
+  },
+  {
+   "kind": "formula",
+   "name": "{k_{\\text{mod}}}",
+   "expression": "\\text{if}\\left(\\text{klimaatklasse} \\; <= \\; 2, \\text{if}\\left(\\text{duurklasse} \\; == \\; 1, 0.6, \\text{if}\\left(\\text{duurklasse} \\; == \\; 2, 0.7, \\text{if}\\left(\\text{duurklasse} \\; == \\; 3, 0.8, \\text{if}\\left(\\text{duurklasse} \\; == \\; 4, 0.9, 1.1\\right)\\right)\\right)\\right), \\text{if}\\left(\\text{duurklasse} \\; == \\; 1, 0.5, \\text{if}\\left(\\text{duurklasse} \\; == \\; 2, 0.55, \\text{if}\\left(\\text{duurklasse} \\; == \\; 3, 0.65, \\text{if}\\left(\\text{duurklasse} \\; == \\; 4, 0.7, 0.9\\right)\\right)\\right)\\right)\\right)",
+   "result": "0.8"
+  },
+  {
+   "kind": "formula",
+   "name": "{k_{\\text{def}}}",
+   "expression": "\\text{if}\\left(\\text{klimaatklasse} \\; == \\; 1, 0.6, \\text{if}\\left(\\text{klimaatklasse} \\; == \\; 2, 0.8, 2\\right)\\right)",
+   "result": "0.6"
+  }
+ ],
+ "en1995-kh-massief": [
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "120 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{k_{\\text{h}}}",
+   "expression": "\\text{if}\\left(h \\; < \\; 150 \\; \\text{mm}, \\min\\left({\\left(\\frac{150 \\; \\text{mm}}{h}\\right)}^{0.2}, 1.3\\right), 1\\right)",
+   "result": "1.046",
+   "note": "(3.1)"
+  }
+ ],
+ "en1995-kh-gelamineerd": [
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "400 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{k_{\\text{h}}}",
+   "expression": "\\text{if}\\left(h \\; < \\; 600 \\; \\text{mm}, \\min\\left({\\left(\\frac{600 \\; \\text{mm}}{h}\\right)}^{0.1}, 1.1\\right), 1\\right)",
+   "result": "1.041",
+   "note": "(3.2)"
+  }
+ ],
+ "en1995-buiging": [
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{y,Ed}}}",
+   "expression": "6 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "6 kN m"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{z,Ed}}}",
+   "expression": "0.5 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "0.5 kN m"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "75 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "225 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{m,y,d}}}",
+   "result": "14.77 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{m,z,d}}}",
+   "result": "14.77 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{m}}}",
+   "result": "0.7"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{m,y,d}}}",
+   "expression": "\\frac{{M_{\\text{y,Ed}}}}{\\left(\\frac{b \\cdot {h}^{2}}{6}\\right)}",
+   "result": "9.481 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{m,z,d}}}",
+   "expression": "\\frac{{M_{\\text{z,Ed}}}}{\\left(\\frac{h \\cdot {b}^{2}}{6}\\right)}",
+   "result": "2.37 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{y}}}",
+   "expression": "\\frac{{σ_{\\text{m,y,d}}}}{{f_{\\text{m,y,d}}}} + \\frac{{k_{\\text{m}}} \\cdot {σ_{\\text{m,z,d}}}}{{f_{\\text{m,z,d}}}}",
+   "result": "0.7543",
+   "note": "(6.11)"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{z}}}",
+   "expression": "\\frac{{k_{\\text{m}}} \\cdot {σ_{\\text{m,y,d}}}}{{f_{\\text{m,y,d}}}} + \\frac{{σ_{\\text{m,z,d}}}}{{f_{\\text{m,z,d}}}}",
+   "result": "0.6098",
+   "note": "(6.12)"
+  }
+ ],
+ "en1995-afschuiving": [
+  {
+   "kind": "input",
+   "name": "{V_{\\text{Ed}}}",
+   "result": "10 kN"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "75 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "225 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{cr}}}",
+   "result": "0.67"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{v,k}}}",
+   "result": "4 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{mod}}}",
+   "result": "0.8"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M}}}",
+   "result": "1.3"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{v,d}}}",
+   "expression": "\\frac{{k_{\\text{mod}}} \\cdot {f_{\\text{v,k}}}}{{γ_{\\text{M}}}}",
+   "result": "2.462 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{b_{\\text{ef}}}",
+   "expression": "{k_{\\text{cr}}} \\cdot b",
+   "result": "50.25 mm",
+   "note": "(6.13a)"
+  },
+  {
+   "kind": "formula",
+   "name": "{τ_{\\text{d}}}",
+   "expression": "\\frac{1.5 \\cdot {V_{\\text{Ed}}}}{\\left({b_{\\text{ef}}} \\cdot h\\right)}",
+   "result": "1.327 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{v}}}",
+   "expression": "\\frac{{τ_{\\text{d}}}}{{f_{\\text{v,d}}}}",
+   "result": "0.539",
+   "note": "(6.13)"
+  }
+ ],
+ "en1995-oplegdruk": [
+  {
+   "kind": "input",
+   "name": "{F_{\\text{c,90,d}}}",
+   "result": "12 kN"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "75 mm"
+  },
+  {
+   "kind": "input",
+   "name": "l",
+   "result": "100 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{c,90,k}}}",
+   "result": "2.5 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{mod}}}",
+   "result": "0.8"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M}}}",
+   "result": "1.3"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{c,90}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{l_{\\text{ef}}}",
+   "expression": "l + \\min\\left(30 \\; \\text{mm}, l\\right)",
+   "result": "130 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{A_{\\text{ef}}}",
+   "expression": "b \\cdot {l_{\\text{ef}}}",
+   "result": "9750 mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{c,90,d}}}",
+   "expression": "\\frac{{F_{\\text{c,90,d}}}}{{A_{\\text{ef}}}}",
+   "result": "1.231 N/mm²",
+   "note": "(6.4)"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{c,90,d}}}",
+   "expression": "\\frac{{k_{\\text{mod}}} \\cdot {f_{\\text{c,90,k}}}}{{γ_{\\text{M}}}}",
+   "result": "1.538 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{c90}}}",
+   "expression": "\\frac{{σ_{\\text{c,90,d}}}}{\\left({k_{\\text{c,90}}} \\cdot {f_{\\text{c,90,d}}}\\right)}",
+   "result": "0.8",
+   "note": "(6.3)"
+  }
+ ],
+ "en1995-trek-evenwijdig": [
+  {
+   "kind": "input",
+   "name": "{N_{\\text{t,Ed}}}",
+   "result": "30 kN"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "75 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "150 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{t,0,k}}}",
+   "result": "14.5 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{mod}}}",
+   "result": "0.8"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M}}}",
+   "result": "1.3"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{t,0,d}}}",
+   "expression": "\\frac{{N_{\\text{t,Ed}}}}{\\left(b \\cdot h\\right)}",
+   "result": "2.667 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{t,0,d}}}",
+   "expression": "\\frac{{k_{\\text{mod}}} \\cdot {f_{\\text{t,0,k}}}}{{γ_{\\text{M}}}}",
+   "result": "8.923 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{t}}}",
+   "expression": "\\frac{{σ_{\\text{t,0,d}}}}{{f_{\\text{t,0,d}}}}",
+   "result": "0.2989",
+   "note": "(6.1)"
+  }
+ ],
+ "en1995-druk-evenwijdig": [
+  {
+   "kind": "input",
+   "name": "{N_{\\text{c,Ed}}}",
+   "result": "60 kN"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "100 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "100 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{c,0,k}}}",
+   "result": "21 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{mod}}}",
+   "result": "0.8"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M}}}",
+   "result": "1.3"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{c,0,d}}}",
+   "expression": "\\frac{{N_{\\text{c,Ed}}}}{\\left(b \\cdot h\\right)}",
+   "result": "6 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{c,0,d}}}",
+   "expression": "\\frac{{k_{\\text{mod}}} \\cdot {f_{\\text{c,0,k}}}}{{γ_{\\text{M}}}}",
+   "result": "12.92 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{c}}}",
+   "expression": "\\frac{{σ_{\\text{c,0,d}}}}{{f_{\\text{c,0,d}}}}",
+   "result": "0.4643",
+   "note": "(6.2)"
+  }
+ ],
+ "en1995-druk-onder-hoek": [
+  {
+   "kind": "input",
+   "name": "{σ_{\\text{c,}α\\text{,d}}}",
+   "result": "3 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{c,0,d}}}",
+   "result": "12.92 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{c,90,d}}}",
+   "result": "1.54 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{c,90}}}",
+   "result": "1"
+  },
+  {
+   "kind": "input",
+   "name": "α",
+   "result": "30 deg"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{c,}α\\text{,d}}}",
+   "expression": "\\frac{{f_{\\text{c,0,d}}}}{\\left(\\frac{{f_{\\text{c,0,d}}}}{\\left({k_{\\text{c,90}}} \\cdot {f_{\\text{c,90,d}}}\\right)} \\cdot {\\left(\\sin\\left(α\\right)\\right)}^{2} + {\\left(\\cos\\left(α\\right)\\right)}^{2}\\right)}",
+   "result": "4.537 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{c}α}}",
+   "expression": "\\frac{{σ_{\\text{c,}α\\text{,d}}}}{{f_{\\text{c,}α\\text{,d}}}}",
+   "result": "0.6612",
+   "note": "(6.16)"
+  }
+ ],
+ "en1995-buiging-en-trek": [
+  {
+   "kind": "input",
+   "name": "{σ_{\\text{t,0,d}}}",
+   "result": "3 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{t,0,d}}}",
+   "result": "8.92 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{σ_{\\text{m,y,d}}}",
+   "result": "6 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{m,y,d}}}",
+   "result": "14.77 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{σ_{\\text{m,z,d}}}",
+   "result": "1 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{m,z,d}}}",
+   "result": "14.77 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{m}}}",
+   "result": "0.7"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{y}}}",
+   "expression": "\\frac{{σ_{\\text{t,0,d}}}}{{f_{\\text{t,0,d}}}} + \\frac{{σ_{\\text{m,y,d}}}}{{f_{\\text{m,y,d}}}} + \\frac{{k_{\\text{m}}} \\cdot {σ_{\\text{m,z,d}}}}{{f_{\\text{m,z,d}}}}",
+   "result": "0.7899",
+   "note": "(6.17)"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{z}}}",
+   "expression": "\\frac{{σ_{\\text{t,0,d}}}}{{f_{\\text{t,0,d}}}} + \\frac{{k_{\\text{m}}} \\cdot {σ_{\\text{m,y,d}}}}{{f_{\\text{m,y,d}}}} + \\frac{{σ_{\\text{m,z,d}}}}{{f_{\\text{m,z,d}}}}",
+   "result": "0.6884",
+   "note": "(6.18)"
+  }
+ ],
+ "en1995-buiging-en-druk": [
+  {
+   "kind": "input",
+   "name": "{σ_{\\text{c,0,d}}}",
+   "result": "6 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{c,0,d}}}",
+   "result": "12.92 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{σ_{\\text{m,y,d}}}",
+   "result": "6 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{m,y,d}}}",
+   "result": "14.77 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{σ_{\\text{m,z,d}}}",
+   "result": "1 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{m,z,d}}}",
+   "result": "14.77 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{m}}}",
+   "result": "0.7"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{y}}}",
+   "expression": "{\\left(\\frac{{σ_{\\text{c,0,d}}}}{{f_{\\text{c,0,d}}}}\\right)}^{2} + \\frac{{σ_{\\text{m,y,d}}}}{{f_{\\text{m,y,d}}}} + \\frac{{k_{\\text{m}}} \\cdot {σ_{\\text{m,z,d}}}}{{f_{\\text{m,z,d}}}}",
+   "result": "0.6693",
+   "note": "(6.19)"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{z}}}",
+   "expression": "{\\left(\\frac{{σ_{\\text{c,0,d}}}}{{f_{\\text{c,0,d}}}}\\right)}^{2} + \\frac{{k_{\\text{m}}} \\cdot {σ_{\\text{m,y,d}}}}{{f_{\\text{m,y,d}}}} + \\frac{{σ_{\\text{m,z,d}}}}{{f_{\\text{m,z,d}}}}",
+   "result": "0.5677",
+   "note": "(6.20)"
+  }
+ ],
+ "en1995-knik-kolom": [
+  {
+   "kind": "input",
+   "name": "{N_{\\text{Ed}}}",
+   "result": "40 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{y,Ed}}}",
+   "expression": "0.5 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "0.5 kN m"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "120 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "120 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{L_{\\text{cr}}}",
+   "result": "3 m"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{c,0,k}}}",
+   "result": "21 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{m,k}}}",
+   "result": "24 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{E_{\\text{0,05}}}",
+   "result": "7400 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{mod}}}",
+   "result": "0.8"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M}}}",
+   "result": "1.3"
+  },
+  {
+   "kind": "input",
+   "name": "{β_{\\text{c}}}",
+   "result": "0.2"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{c,0,d}}}",
+   "expression": "\\frac{{k_{\\text{mod}}} \\cdot {f_{\\text{c,0,k}}}}{{γ_{\\text{M}}}}",
+   "result": "12.92 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{m,y,d}}}",
+   "expression": "\\frac{{k_{\\text{mod}}} \\cdot {f_{\\text{m,k}}}}{{γ_{\\text{M}}}}",
+   "result": "14.77 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{i_{\\text{y}}}",
+   "expression": "\\frac{h}{\\sqrt{12}}",
+   "result": "34.64 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{λ_{\\text{y}}}",
+   "expression": "\\frac{{L_{\\text{cr}}}}{{i_{\\text{y}}}}",
+   "result": "86.6"
+  },
+  {
+   "kind": "formula",
+   "name": "{λ_{\\text{rel,y}}}",
+   "expression": "\\frac{{λ_{\\text{y}}}}{\\pi} \\cdot \\sqrt{\\frac{{f_{\\text{c,0,k}}}}{{E_{\\text{0,05}}}}}",
+   "result": "1.469",
+   "note": "(6.21)"
+  },
+  {
+   "kind": "formula",
+   "name": "{k_{\\text{y}}}",
+   "expression": "0.5 \\cdot \\left(1 + {β_{\\text{c}}} \\cdot \\left({λ_{\\text{rel,y}}} - 0.3\\right) + {{λ_{\\text{rel,y}}}}^{2}\\right)",
+   "result": "1.695",
+   "note": "(6.27)"
+  },
+  {
+   "kind": "formula",
+   "name": "{k_{\\text{c,y}}}",
+   "expression": "\\min\\left(\\frac{1}{\\left({k_{\\text{y}}} + \\sqrt{{{k_{\\text{y}}}}^{2} - {{λ_{\\text{rel,y}}}}^{2}}\\right)}, 1\\right)",
+   "result": "0.3934",
+   "note": "(6.25)"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{c,0,d}}}",
+   "expression": "\\frac{{N_{\\text{Ed}}}}{\\left(b \\cdot h\\right)}",
+   "result": "2.778 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{m,y,d}}}",
+   "expression": "\\frac{{M_{\\text{y,Ed}}}}{\\left(\\frac{b \\cdot {h}^{2}}{6}\\right)}",
+   "result": "1.736 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{knik}}}",
+   "expression": "\\frac{{σ_{\\text{c,0,d}}}}{\\left({k_{\\text{c,y}}} \\cdot {f_{\\text{c,0,d}}}\\right)} + \\frac{{σ_{\\text{m,y,d}}}}{{f_{\\text{m,y,d}}}}",
+   "result": "0.6639",
+   "note": "(6.23)"
+  }
+ ],
+ "en1995-kip": [
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{y,Ed}}}",
+   "expression": "6 \\; \\text{kN} \\cdot \\text{m}",
+   "result": "6 kN m"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "75 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "225 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{l_{\\text{ef}}}",
+   "result": "4 m"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{m,k}}}",
+   "result": "24 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{m,d}}}",
+   "result": "14.77 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{E_{\\text{0,05}}}",
+   "result": "7400 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{m,crit}}}",
+   "expression": "\\frac{0.78 \\cdot {b}^{2} \\cdot {E_{\\text{0,05}}}}{\\left(h \\cdot {l_{\\text{ef}}}\\right)}",
+   "result": "36.08 N/mm²",
+   "note": "(6.32)"
+  },
+  {
+   "kind": "formula",
+   "name": "{λ_{\\text{rel,m}}}",
+   "expression": "\\sqrt{\\frac{{f_{\\text{m,k}}}}{{σ_{\\text{m,crit}}}}}",
+   "result": "0.8156",
+   "note": "(6.30)"
+  },
+  {
+   "kind": "formula",
+   "name": "{k_{\\text{crit}}}",
+   "expression": "\\text{if}\\left({λ_{\\text{rel,m}}} \\; <= \\; 0.75, 1, \\text{if}\\left({λ_{\\text{rel,m}}} \\; <= \\; 1.4, 1.56 - 0.75 \\cdot {λ_{\\text{rel,m}}}, \\frac{1}{{{λ_{\\text{rel,m}}}}^{2}}\\right)\\right)",
+   "result": "0.9483",
+   "note": "(6.34)"
+  },
+  {
+   "kind": "formula",
+   "name": "{σ_{\\text{m,d}}}",
+   "expression": "\\frac{{M_{\\text{y,Ed}}}}{\\left(\\frac{b \\cdot {h}^{2}}{6}\\right)}",
+   "result": "9.481 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{kip}}}",
+   "expression": "\\frac{{σ_{\\text{m,d}}}}{\\left({k_{\\text{crit}}} \\cdot {f_{\\text{m,d}}}\\right)}",
+   "result": "0.677",
+   "note": "(6.33)"
+  }
+ ],
+ "en1995-torsie": [
+  {
+   "kind": "input",
+   "name": "{τ_{\\text{tor,d}}}",
+   "result": "1.2 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{v,d}}}",
+   "result": "2.46 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "75 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "225 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{k_{\\text{shape}}}",
+   "expression": "\\min\\left(1 + \\frac{0.15 \\cdot h}{b}, 2\\right)",
+   "result": "1.45",
+   "note": "(6.15)"
+  },
+  {
+   "kind": "formula",
+   "name": "{UC_{\\text{tor}}}",
+   "expression": "\\frac{{τ_{\\text{tor,d}}}}{\\left({k_{\\text{shape}}} \\cdot {f_{\\text{v,d}}}\\right)}",
+   "result": "0.3364",
+   "note": "(6.14)"
+  }
+ ],
+ "en1995-doorbuiging-eindwaarde": [
+  {
+   "kind": "input",
+   "name": "{w_{\\text{inst,G}}}",
+   "result": "5 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{w_{\\text{inst,Q,1}}}",
+   "result": "8 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{w_{\\text{inst,Q,2}}}",
+   "result": "2 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{def}}}",
+   "result": "0.6"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{2,1}}}",
+   "result": "0.3"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{0,2}}}",
+   "result": "0.5"
+  },
+  {
+   "kind": "input",
+   "name": "{ψ_{\\text{2,2}}}",
+   "result": "0.3"
+  },
+  {
+   "kind": "formula",
+   "name": "{w_{\\text{fin,G}}}",
+   "expression": "{w_{\\text{inst,G}}} \\cdot \\left(1 + {k_{\\text{def}}}\\right)",
+   "result": "8 mm",
+   "note": "(2.3)"
+  },
+  {
+   "kind": "formula",
+   "name": "{w_{\\text{fin,Q,1}}}",
+   "expression": "{w_{\\text{inst,Q,1}}} \\cdot \\left(1 + {ψ_{\\text{2,1}}} \\cdot {k_{\\text{def}}}\\right)",
+   "result": "9.44 mm",
+   "note": "(2.4)"
+  },
+  {
+   "kind": "formula",
+   "name": "{w_{\\text{fin,Q,2}}}",
+   "expression": "{w_{\\text{inst,Q,2}}} \\cdot \\left({ψ_{\\text{0,2}}} + {ψ_{\\text{2,2}}} \\cdot {k_{\\text{def}}}\\right)",
+   "result": "1.36 mm",
+   "note": "(2.5)"
+  },
+  {
+   "kind": "formula",
+   "name": "{w_{\\text{fin}}}",
+   "expression": "{w_{\\text{fin,G}}} + {w_{\\text{fin,Q,1}}} + {w_{\\text{fin,Q,2}}}",
+   "result": "18.8 mm",
+   "note": "(2.2)"
+  }
+ ],
+ "en1995-vloertrilling-eigenfrequentie": [
+  {
+   "kind": "input",
+   "name": "l",
+   "result": "5 m"
+  },
+  {
+   "kind": "input",
+   "name": "{E_{\\text{mean}}}",
+   "result": "11000 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "b",
+   "result": "75 mm"
+  },
+  {
+   "kind": "input",
+   "name": "h",
+   "result": "225 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{a_{\\text{b}}}",
+   "result": "600 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{m_{\\text{A}}}",
+   "result": "50 kg/m²"
+  },
+  {
+   "kind": "formula",
+   "name": "{EI_{\\text{l}}}",
+   "expression": "\\frac{\\frac{{E_{\\text{mean}}} \\cdot b \\cdot {h}^{3}}{12}}{{a_{\\text{b}}}}",
+   "result": "1.305e+9 N mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{1}}}",
+   "expression": "\\frac{\\pi}{\\left(2 \\cdot {l}^{2}\\right)} \\cdot \\sqrt{\\frac{{EI_{\\text{l}}}}{{m_{\\text{A}}}}}",
+   "result": "10.15 Hz",
+   "note": "(7.5)"
+  }
+ ],
+ "en1995-stuiksterkte-bout": [
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "12 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{ρ_{\\text{k}}}",
+   "result": "350 kg/m³"
+  },
+  {
+   "kind": "input",
+   "name": "α",
+   "result": "30 deg"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{h,0,k}}}",
+   "expression": "\\frac{\\frac{0.082 \\cdot \\left(1 - \\frac{0.01 \\cdot d}{\\text{mm}}\\right) \\cdot {ρ_{\\text{k}}}}{\\left(\\frac{\\text{kg}}{{\\text{m}}^{3}}\\right)} \\cdot \\text{N}}{{\\text{mm}}^{2}}",
+   "result": "25.26 N/mm²",
+   "note": "(8.32)"
+  },
+  {
+   "kind": "formula",
+   "name": "{k_{\\text{90}}}",
+   "expression": "1.35 + \\frac{0.015 \\cdot d}{\\text{mm}}",
+   "result": "1.53",
+   "note": "(8.33)"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{h,}α\\text{,k}}}",
+   "expression": "\\frac{{f_{\\text{h,0,k}}}}{\\left({k_{\\text{90}}} \\cdot {\\left(\\sin\\left(α\\right)\\right)}^{2} + {\\left(\\cos\\left(α\\right)\\right)}^{2}\\right)}",
+   "result": "22.3 N/mm²",
+   "note": "(8.31)"
+  }
+ ],
+ "en1995-vloeimoment-bout": [
+  {
+   "kind": "input",
+   "name": "{f_{\\text{u,k}}}",
+   "result": "400 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "12 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{y,Rk}}}",
+   "expression": "0.3 \\cdot \\left(\\frac{{f_{\\text{u,k}}}}{\\text{MPa}}\\right) \\cdot {\\left(\\frac{d}{\\text{mm}}\\right)}^{2.6} \\cdot \\text{N} \\cdot \\text{mm}",
+   "result": "76750 N mm",
+   "note": "(8.30)"
+  }
+ ],
+ "en1995-spijker": [
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "3.4 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{ρ_{\\text{k}}}",
+   "result": "350 kg/m³"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{u}}}",
+   "result": "600 N/mm²"
+  },
+  {
+   "kind": "formula",
+   "name": "{f_{\\text{h,k}}}",
+   "expression": "\\frac{\\frac{0.082 \\cdot {ρ_{\\text{k}}}}{\\left(\\frac{\\text{kg}}{{\\text{m}}^{3}}\\right)} \\cdot {\\left(\\frac{d}{\\text{mm}}\\right)}^{\\left(-0.3\\right)} \\cdot \\text{N}}{{\\text{mm}}^{2}}",
+   "result": "19.88 N/mm²",
+   "note": "(8.15)"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{y,Rk}}}",
+   "expression": "0.3 \\cdot \\left(\\frac{{f_{\\text{u}}}}{\\text{MPa}}\\right) \\cdot {\\left(\\frac{d}{\\text{mm}}\\right)}^{2.6} \\cdot \\text{N} \\cdot \\text{mm}",
+   "result": "4336 N mm",
+   "note": "(8.14)"
+  }
+ ],
+ "en1995-johansen-enkelsnedig": [
+  {
+   "kind": "input",
+   "name": "{f_{\\text{h,1,k}}}",
+   "result": "25.26 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{h,2,k}}}",
+   "result": "25.26 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{t_{\\text{1}}}",
+   "result": "38 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{t_{\\text{2}}}",
+   "result": "75 mm"
+  },
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "12 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{y,Rk}}}",
+   "expression": "76745 \\; \\text{N} \\cdot \\text{mm}",
+   "result": "76745 N mm"
+  },
+  {
+   "kind": "formula",
+   "name": "β",
+   "expression": "\\frac{{f_{\\text{h,2,k}}}}{{f_{\\text{h,1,k}}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{v,Rk,a}}}",
+   "expression": "{f_{\\text{h,1,k}}} \\cdot {t_{\\text{1}}} \\cdot d",
+   "result": "11.52 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{v,Rk,b}}}",
+   "expression": "{f_{\\text{h,2,k}}} \\cdot {t_{\\text{2}}} \\cdot d",
+   "result": "22.73 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{v,Rk,c}}}",
+   "expression": "\\frac{{f_{\\text{h,1,k}}} \\cdot {t_{\\text{1}}} \\cdot d}{\\left(1 + β\\right)} \\cdot \\left(\\sqrt{β + 2 \\cdot {β}^{2} \\cdot \\left(1 + \\frac{{t_{\\text{2}}}}{{t_{\\text{1}}}} + {\\left(\\frac{{t_{\\text{2}}}}{{t_{\\text{1}}}}\\right)}^{2}\\right) + {β}^{3} \\cdot {\\left(\\frac{{t_{\\text{2}}}}{{t_{\\text{1}}}}\\right)}^{2}} - β \\cdot \\left(1 + \\frac{{t_{\\text{2}}}}{{t_{\\text{1}}}}\\right)\\right)",
+   "result": "7.735 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{v,Rk,d}}}",
+   "expression": "\\frac{1.05 \\cdot {f_{\\text{h,1,k}}} \\cdot {t_{\\text{1}}} \\cdot d}{\\left(2 + β\\right)} \\cdot \\left(\\sqrt{2 \\cdot β \\cdot \\left(1 + β\\right) + \\frac{4 \\cdot β \\cdot \\left(2 + β\\right) \\cdot {M_{\\text{y,Rk}}}}{\\left({f_{\\text{h,1,k}}} \\cdot d \\cdot {{t_{\\text{1}}}}^{2}\\right)}} - β\\right)",
+   "result": "5.929 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{v,Rk,e}}}",
+   "expression": "\\frac{1.05 \\cdot {f_{\\text{h,1,k}}} \\cdot {t_{\\text{2}}} \\cdot d}{\\left(1 + 2 \\cdot β\\right)} \\cdot \\left(\\sqrt{2 \\cdot {β}^{2} \\cdot \\left(1 + β\\right) + \\frac{4 \\cdot β \\cdot \\left(1 + 2 \\cdot β\\right) \\cdot {M_{\\text{y,Rk}}}}{\\left({f_{\\text{h,1,k}}} \\cdot d \\cdot {{t_{\\text{2}}}}^{2}\\right)}} - β\\right)",
+   "result": "8.997 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{v,Rk,f}}}",
+   "expression": "1.15 \\cdot \\sqrt{\\frac{2 \\cdot β}{\\left(1 + β\\right)}} \\cdot \\sqrt{2 \\cdot {M_{\\text{y,Rk}}} \\cdot {f_{\\text{h,1,k}}} \\cdot d}",
+   "result": "7.844 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{v,Rk}}}",
+   "expression": "\\min\\left({F_{\\text{v,Rk,a}}}, {F_{\\text{v,Rk,b}}}, {F_{\\text{v,Rk,c}}}, {F_{\\text{v,Rk,d}}}, {F_{\\text{v,Rk,e}}}, {F_{\\text{v,Rk,f}}}\\right)",
+   "result": "5.929 kN",
+   "note": "(8.6)"
+  }
+ ],
+ "en1995-johansen-dubbelsnedig": [
+  {
+   "kind": "input",
+   "name": "{f_{\\text{h,1,k}}}",
+   "result": "25.26 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{f_{\\text{h,2,k}}}",
+   "result": "25.26 N/mm²"
+  },
+  {
+   "kind": "input",
+   "name": "{t_{\\text{1}}}",
+   "result": "38 mm"
+  },
+  {
+   "kind": "input",
+   "name": "{t_{\\text{2}}}",
+   "result": "75 mm"
+  },
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "12 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{M_{\\text{y,Rk}}}",
+   "expression": "76745 \\; \\text{N} \\cdot \\text{mm}",
+   "result": "76745 N mm"
+  },
+  {
+   "kind": "formula",
+   "name": "β",
+   "expression": "\\frac{{f_{\\text{h,2,k}}}}{{f_{\\text{h,1,k}}}}",
+   "result": "1"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{v,Rk,g}}}",
+   "expression": "{f_{\\text{h,1,k}}} \\cdot {t_{\\text{1}}} \\cdot d",
+   "result": "11.52 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{v,Rk,h}}}",
+   "expression": "0.5 \\cdot {f_{\\text{h,2,k}}} \\cdot {t_{\\text{2}}} \\cdot d",
+   "result": "11.37 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{v,Rk,j}}}",
+   "expression": "\\frac{1.05 \\cdot {f_{\\text{h,1,k}}} \\cdot {t_{\\text{1}}} \\cdot d}{\\left(2 + β\\right)} \\cdot \\left(\\sqrt{2 \\cdot β \\cdot \\left(1 + β\\right) + \\frac{4 \\cdot β \\cdot \\left(2 + β\\right) \\cdot {M_{\\text{y,Rk}}}}{\\left({f_{\\text{h,1,k}}} \\cdot d \\cdot {{t_{\\text{1}}}}^{2}\\right)}} - β\\right)",
+   "result": "5.929 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{v,Rk,k}}}",
+   "expression": "1.15 \\cdot \\sqrt{\\frac{2 \\cdot β}{\\left(1 + β\\right)}} \\cdot \\sqrt{2 \\cdot {M_{\\text{y,Rk}}} \\cdot {f_{\\text{h,1,k}}} \\cdot d}",
+   "result": "7.844 kN"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{v,Rk}}}",
+   "expression": "\\min\\left({F_{\\text{v,Rk,g}}}, {F_{\\text{v,Rk,h}}}, {F_{\\text{v,Rk,j}}}, {F_{\\text{v,Rk,k}}}\\right)",
+   "result": "5.929 kN",
+   "note": "(8.7)"
+  }
+ ],
+ "en1995-effectief-aantal-bouten": [
+  {
+   "kind": "input",
+   "name": "n",
+   "result": "4"
+  },
+  {
+   "kind": "input",
+   "name": "{a_{\\text{1}}}",
+   "result": "84 mm"
+  },
+  {
+   "kind": "input",
+   "name": "d",
+   "result": "12 mm"
+  },
+  {
+   "kind": "formula",
+   "name": "{n_{\\text{ef}}}",
+   "expression": "\\min\\left(n, {n}^{0.9} \\cdot {\\left(\\frac{{a_{\\text{1}}}}{\\left(13 \\cdot d\\right)}\\right)}^{0.25}\\right)",
+   "result": "2.983",
+   "note": "(8.34)"
+  }
+ ],
+ "en1995-rekenwaarde-verbinding": [
+  {
+   "kind": "input",
+   "name": "{F_{\\text{v,Rk}}}",
+   "result": "5.93 kN"
+  },
+  {
+   "kind": "input",
+   "name": "{k_{\\text{mod}}}",
+   "result": "0.8"
+  },
+  {
+   "kind": "input",
+   "name": "{γ_{\\text{M}}}",
+   "result": "1.3"
+  },
+  {
+   "kind": "formula",
+   "name": "{F_{\\text{v,Rd}}}",
+   "expression": "\\frac{{k_{\\text{mod}}} \\cdot {F_{\\text{v,Rk}}}}{{γ_{\\text{M}}}}",
+   "result": "3.649 kN",
+   "note": "(2.17)"
+  }
+ ]
+}
