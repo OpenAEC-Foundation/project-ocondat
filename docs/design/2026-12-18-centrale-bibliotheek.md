@@ -605,6 +605,12 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   59 eigen, generieke paragrafen in 15 hoofdstukken, elk met omschrijving,
   materialen, uitvoering en oplevering en hun invulvelden, plus 21 aanvullende
   bepalingen. Het zijn geen teksten uit een bestekssystematiek van een ander.
+- Normen en formules (`shared/normen/formules.ifcx`) zijn de 137 formules van Open
+  CalcSheet Studio: 94 bij EN 1990, 1991, 1992, 1993 en 1995, elk met artikel en
+  formulenummer, en 43 uit de mechanica. Het zijn eigen rekenfragmenten. De tekst en
+  de tabellen van de Eurocodes zelf staan er niet in: daarop rust auteursrecht van
+  de normalisatie-instituten, en alle formules en tabellen overnemen kan pas met
+  hun toestemming. EN 1994, 1996, 1997, 1998 en 1999 ontbreken nog.
 - Uitvoeringstechnieken (`nl/uitvoering/technieken.ifcx`) zijn in eigen woorden
   beschreven, met methoden, werkwijze in stappen, aandachtspunten en bronnen met
   raadpleegdatum. De eerste twee, als referentie: een kanaalplaatvloer leggen

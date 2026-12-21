@@ -11,6 +11,7 @@ const read = (path) => readFileSync(new URL(`tools/library/sources/${path}`, roo
 const specText = read('open-requirements-studio/bestek.json');
 const spec = JSON.parse(specText);
 const techniqueText = read('techniques/technieken.json');
+const formulaText = read('open-calcsheet-studio/formulas.json');
 
 const KINDS = { keuze: 'choice', getal: 'number', tekst: 'text', langetekst: 'longtext', datum: 'date' };
 const LINES = { Omschrijving: 'description', Materialen: 'materials', Uitvoering: 'execution', Oplevering: 'delivery' };
@@ -107,11 +108,52 @@ export function buildTechniques() {
   });
 }
 
+/** The formulas of standards and mechanics, each a calculation fragment that names its clause. */
+export function buildFormulas() {
+  const library = JSON.parse(formulaText);
+  const base = '/library/shared/normen';
+  const groupPath = (id) => `${base}/${id}`;
+  return serialize({
+    header: header(`urn:openaec${base.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
+    imports: [{ uri: SCHEMA_ID }],
+    schemas: {},
+    data: [
+      {
+        path: base,
+        children: Object.fromEntries(library.groups.map((g) => [g.id, groupPath(g.id)])),
+        attributes: {
+          'openaec::label': 'Normen en formules',
+          'openaec::library::provenance': {
+            source: library.source,
+            sourceSha256: sha256(formulaText),
+            rights: 'own',
+            sources: [{ name: 'Open CalcSheet Studio, packages/desktop/src/components/ribbon/formules.ts', url: library.url, consulted: library.consulted, use: 'De formules' }],
+            note: 'Eigen rekenfragmenten in de rekentaal van Open CalcSheet Studio. Elk fragment noemt het artikel en het formulenummer van de norm die het volgt; de tekst en de tabellen van de norm zelf staan er niet in.',
+          },
+        },
+      },
+      ...library.groups.flatMap((g) => {
+        const mine = library.formulas.filter((f) => f.groep === g.id);
+        return [
+          { path: groupPath(g.id), children: Object.fromEntries(mine.map((f) => [f.id, `${groupPath(g.id)}/${f.id}`])), attributes: { 'openaec::label': g.naam.nl, 'openaec::library::formulaGroup': { id: g.id, names: g.naam } } },
+          ...mine.map((f) => ({
+            path: `${groupPath(g.id)}/${f.id}`,
+            attributes: {
+              'openaec::label': f.naam.nl,
+              'openaec::library::formula': { id: f.id, group: g.id, names: f.naam, ...(f.bron ? { reference: f.bron } : {}), ...(f.uitleg ? { explanation: f.uitleg } : {}), code: f.code, ...(f.codeEn ? { codeEn: f.codeEn } : {}) },
+            },
+          })),
+        ];
+      }),
+    ],
+  });
+}
+
 if (process.argv[1]?.replaceAll('\\', '/').endsWith('import-texts.mjs')) {
-  for (const [file, text] of [['nl/bestek/bestek.ifcx', buildSpecification()], ['nl/uitvoering/technieken.ifcx', buildTechniques()]]) {
+  for (const [file, text] of [['nl/bestek/bestek.ifcx', buildSpecification()], ['nl/uitvoering/technieken.ifcx', buildTechniques()], ['shared/normen/formules.ifcx', buildFormulas()]]) {
     const url = new URL(`library/${file}`, root);
     mkdirSync(new URL('.', url), { recursive: true });
     writeFileSync(url, text);
   }
-  console.log('specification paragraphs and execution techniques written');
+  console.log('specification paragraphs, execution techniques and formulas written');
 }

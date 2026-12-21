@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildSpecification, buildTechniques, linesOf } from '../import-texts.mjs';
+import { buildFormulas, buildSpecification, buildTechniques, linesOf } from '../import-texts.mjs';
 
 const library = (path) => readFileSync(new URL(`../../../library/${path}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const of = (document, attribute) => document.data.filter((n) => n.attributes[attribute]).map((n) => n.attributes[attribute]);
@@ -47,4 +47,16 @@ test('a technique only names families that the library has', () => {
   const index = JSON.parse(readFileSync(new URL('../../../library/nl/library.ifcx', import.meta.url), 'utf8')).data[0].attributes['openaec::library::collection'].families.map((f) => f.family.split('/').pop());
   const techniques = of(JSON.parse(buildTechniques()), 'openaec::library::technique');
   for (const technique of techniques) for (const id of technique.families) assert.ok(index.includes(id.replace(/^nl-/, '')) || index.includes(id), `${technique.id}: ${id}`);
+});
+
+test('the formulas file is the one in the library; a Eurocode formula names its clause', () => {
+  const text = buildFormulas();
+  assert.equal(text, library('shared/normen/formules.ifcx'));
+  const document = JSON.parse(text);
+  const formulas = of(document, 'openaec::library::formula');
+  assert.deepEqual([of(document, 'openaec::library::formulaGroup').length, formulas.length], [10, 137]);
+  for (const formula of formulas) assert.ok(formula.code.length > 10 && formula.names.nl && formula.names.en, formula.id);
+  const eurocode = formulas.filter((f) => /^en19/.test(f.group));
+  assert.equal(eurocode.length, 94);
+  assert.ok(eurocode.every((f) => /^NEN-EN 199\d/.test(f.reference)), 'every Eurocode formula names its standard');
 });

@@ -89,7 +89,7 @@ function writeDist(library, derived, target) {
   const standards = library.sources.filter((s) => s.file.startsWith('shared/standards/'))
     .map((s) => publish(`standards/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
   // Texts: specification paragraphs and execution techniques.
-  const texts = library.sources.filter((s) => /^nl\/(bestek|uitvoering)\//.test(s.file))
+  const texts = library.sources.filter((s) => /^(nl\/(bestek|uitvoering)|shared\/normen)\//.test(s.file))
     .map((s) => ({ kind: s.file.split('/')[1], ...publish(`texts/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text) }));
   const materials = library.materialSources.map((s) => publish(`materials/${dirname(s.file).replaceAll('/', '-')}/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
 
