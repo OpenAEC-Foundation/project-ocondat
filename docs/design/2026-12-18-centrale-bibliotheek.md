@@ -600,8 +600,17 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   Materialen van leveranciers staan er nog niet in: daarvoor is geen bron aangewezen.
 - De bibliotheek begint met tegels per richting: bouwonderdelen per soort,
   materialen en laagopbouw, arceringen, tekenstandaarden, de IFCCAD-viewer en de
-  API. Uitvoeringstechnieken en bestekartikelen staan er als lege tegels; daarvoor
-  is nog geen inhoud of bron.
+  API, uitvoeringstechnieken en bestekparagrafen.
+- Bestekparagrafen (`nl/bestek/bestek.ifcx`) komen uit Open Requirements Studio:
+  59 eigen, generieke paragrafen in 15 hoofdstukken, elk met omschrijving,
+  materialen, uitvoering en oplevering en hun invulvelden, plus 21 aanvullende
+  bepalingen. Het zijn geen teksten uit een bestekssystematiek van een ander.
+- Uitvoeringstechnieken (`nl/uitvoering/technieken.ifcx`) zijn in eigen woorden
+  beschreven, met methoden, werkwijze in stappen, aandachtspunten en bronnen met
+  raadpleegdatum. De eerste twee, als referentie: een kanaalplaatvloer leggen
+  (naar het verwerkingsvoorschrift van een leverancier, de getallen daarin
+  nagelezen) en een stalen damwand inbrengen (naar een productmethodeblad van
+  Rijkswaterstaat en twee aannemers; die bron is dunner).
 - Arceringen zijn ook objecten: elke arcering heeft een tegel en een eigen pagina
   met haar eigenschappen en IFCX.
 - De spouw is een materiaal (`air`) en staat in de spouwmuur van de laagopbouw.

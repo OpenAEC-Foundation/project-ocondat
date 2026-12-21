@@ -88,6 +88,9 @@ function writeDist(library, derived, target) {
   // Drawing standards, such as the hatches.
   const standards = library.sources.filter((s) => s.file.startsWith('shared/standards/'))
     .map((s) => publish(`standards/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
+  // Texts: specification paragraphs and execution techniques.
+  const texts = library.sources.filter((s) => /^nl\/(bestek|uitvoering)\//.test(s.file))
+    .map((s) => ({ kind: s.file.split('/')[1], ...publish(`texts/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text) }));
   const materials = library.materialSources.map((s) => publish(`materials/${dirname(s.file).replaceAll('/', '-')}/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
 
   const items = new Map(library.families.map(({ file, text, family }) => {
@@ -157,6 +160,7 @@ function writeDist(library, derived, target) {
       families: families.map((f) => items.get(f.family)),
       materials,
       standards,
+      texts,
     };
     put(`api/v1/${code}/${edition}/index.json`, list);
     put(`api/v1/${code}/index.json`, list);
