@@ -2,8 +2,7 @@
 // types, rectangular and round profiles and reinforcing bar diameters.
 //   python tools/library/export-inb.py <INB-Template>/02_scripts/Base_Library.ods inb.json
 //   node tools/library/import-inb.mjs inb.json
-// The INB-Template is LGPL-3.0. Its content keeps that licence here until its
-// contributors agree to CC BY 4.0.
+// The content is published here under CC BY 4.0, like the rest of the library.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { updateCollection } from './src/collection.mjs';
@@ -15,7 +14,7 @@ const root = new URL('../../', import.meta.url);
 const VERSION = '1.0.0';
 const DATE = '2026-12-21';
 const SOURCE = 'INB-Template, Base_Library.ods';
-const LICENCE = { license: 'LGPL-3.0', licenseStatus: 'awaiting-consent' };
+const LICENCE = { license: 'CC-BY-4.0', licenseStatus: 'final' };
 const IFC = (code) => `https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/${code}`;
 const IFC_DOCS = 'https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/';
 const T = (nl, en) => [{ language: 'nl', text: nl }, { language: 'en', text: en }];
@@ -64,7 +63,7 @@ write('nl/materials/materials.ifcx', serialize({
     {
       path: '/library/nl/materials',
       children: Object.fromEntries(materials.map((m) => [m.id, `/library/nl/materials/${m.id}`])),
-      attributes: { 'openaec::label': 'Materialen', 'openaec::library::provenance': provenance('Materialen met categorie, kleur en arcering; licentie LGPL-3.0 tot de bijdragers instemmen met CC BY 4.0.') },
+      attributes: { 'openaec::label': 'Materialen', 'openaec::library::provenance': provenance('Materialen met categorie, kleur en arcering.') },
     },
     ...materials.map((m) => ({
       path: `/library/nl/materials/${m.id}`,

@@ -83,6 +83,9 @@ function writeDist(library, derived, target) {
   const schemas = library.sources.filter((s) => s.file.startsWith('schemas/')).map((s) => publish(
     `schemas/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text,
   ));
+  // Drawing standards, such as the hatches.
+  const standards = library.sources.filter((s) => s.document.data.some((n) => n.attributes?.['openaec::library::hatch']))
+    .map((s) => publish(`standards/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
   const materials = library.materialSources.map((s) => publish(`materials/${dirname(s.file).replaceAll('/', '-')}/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
 
   const items = new Map(library.families.map(({ file, text, family }) => {
@@ -151,6 +154,7 @@ function writeDist(library, derived, target) {
       date: document.header.timestamp.slice(0, 10),
       families: families.map((f) => items.get(f.family)),
       materials,
+      standards,
     };
     put(`api/v1/${code}/${edition}/index.json`, list);
     put(`api/v1/${code}/index.json`, list);
@@ -168,7 +172,7 @@ function writeDist(library, derived, target) {
   put('api/v1/index.json', { api: 'v1', countries: editions, schemas });
 
   cpSync(join(here, 'site'), join(target, 'library'), { recursive: true });
-  for (const module of ['formula', 'geometry', 'profiles', 'engine']) {
+  for (const module of ['formula', 'geometry', 'profiles', 'hatch', 'engine']) {
     // As .js: not every web server knows the .mjs file type.
     put(`core/${module}.js`, readText(join(here, 'src', `${module}.mjs`)).replaceAll(".mjs'", ".js'"));
   }

@@ -25,6 +25,8 @@ const IFC_CLASS = 'https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.
 const tidy = (value, digits) => Number(value.toFixed(digits)) + 0;
 const imported = (...ids) => ids.map((uri) => ({ uri }));
 const reference = (path) => [{ relation: 'depicts', target: path }];
+// Sections are drawn for a scale of 1:10; a hatch is given in millimetres on paper.
+export const HATCH_SCALE = 10;
 
 const LAYERS = {
   section: { name: 'Doorsnede', rgb: [42, 42, 50], weight: 0.5 },
@@ -50,6 +52,30 @@ function drawingNodes(typePath, name, { solids, profiles }) {
       'openaec::links': reference(typePath),
     },
   }));
+  // A hatched region gets one hatch of its loops, in the line families of its standard.
+  const regions = new Map();
+  for (const line of lines.filter((l) => l.hatch && !l.open)) regions.set(line.group, [...(regions.get(line.group) ?? []), line]);
+  for (const group of regions.values()) {
+    const { hatch, layer } = group[0];
+    entities.push({
+      path: `${root}/e${entities.length + 1}`,
+      attributes: {
+        'ifccad::entity': { layer: layerPath(layer) },
+        'ifccad::hatch': {
+          areaRule: 'normal',
+          fill: {
+            kind: 'linePattern',
+            name: hatch.key,
+            families: hatch.families.map((f) => ({
+              angle: tidy((f.angle * Math.PI) / 180, 9), basePoint: f.base.map((v) => tidy(v * HATCH_SCALE, 4)), offset: [0, tidy(f.spacing * HATCH_SCALE, 4)], dashes: [],
+            })),
+          },
+          loops: group.map(({ outline }) => ({ boundary: { kind: 'polyline', vertices: outline.map(([x, y]) => [tidy(x, 4), tidy(y, 4)]), ...(outline.some((p) => p[2]) ? { bulges: outline.map((p) => tidy(p[2] ?? 0, 9)) } : {}) } })),
+        },
+        'openaec::links': reference(typePath),
+      },
+    });
+  }
   return [
     {
       path: root,

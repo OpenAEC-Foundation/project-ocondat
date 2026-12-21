@@ -21,7 +21,7 @@ const STYLE = `<link rel="stylesheet" href="/shared/style.css?v=${version('style
 const target = join(website, 'library');
 rmSync(target, { recursive: true, force: true });
 cpSync(source, target, { recursive: true });
-for (const page of ['index.html', join('api', 'index.html')]) {
+for (const page of ['index.html', join('api', 'index.html'), join('cad', 'index.html')]) {
   const file = join(target, page);
   const html = readFileSync(file, 'utf8');
   const patched = html

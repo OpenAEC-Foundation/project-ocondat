@@ -240,8 +240,7 @@ familie is dus een typetabel met vormen tot de lezer meer kan.
 
 Uit het INB-Template (IFC4, LGPL-3.0) zijn overgenomen: 110 materialen met
 categorie, kleur, arcering en Wikidata-link; 36 wandtypes en 35 vloertypes van
-één laag; 44 rechthoekige en 5 ronde profielen; 13 wapeningsdiameters. Deze inhoud
-houdt LGPL-3.0 tot de bijdragers instemmen met CC BY 4.0.
+één laag; 44 rechthoekige en 5 ronde profielen; 13 wapeningsdiameters.
 
 Nog niet overgenomen: de balk- en kolomtypes (die verwijzen naar een profiel en
 vragen eerst geneste families), de NEN 47-arceringen en 2D-symbolen, en de
@@ -512,10 +511,9 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
 - Inhoud van de bibliotheek valt onder CC BY 4.0: vrij te gebruiken, ook
   commercieel, met bronvermelding. Zie `library/LICENSE.md`.
 - Nieuwe inhoud krijgt meteen CC BY 4.0. Wie bijdraagt, stemt daarmee in.
-- Bestaande gegevens houden LGPL-3.0 tot iedereen die eraan heeft bijgedragen
-  toestemming geeft; de controle staat in die tijd geen andere licentie toe. Voor
-  de staalprofielen uit `steelprofile.json` is die toestemming er sinds
-  21 december 2026.
+- Alle inhoud staat onder CC BY 4.0, ook wat uit het INB-Template, Open PDF Studio
+  en tabellen van leveranciers komt; besloten 21 december 2026. De controle staat
+  geen andere licentie toe. Elke familie noemt haar bronnen.
 - Prijzen en normen van anderen houden de licentie van hun bron en worden alleen
   opgenomen als die publicatie toestaat.
 - Programmacode blijft LGPL-3.0.
@@ -542,14 +540,28 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   maten overgenomen, niet de capaciteiten: 199 THQ-maten in het hoedprofiel en de
   gelaste ligger, en de SFB- en IFB-liggers (`sfb-ligger`, `ifb-ligger`) voor zover
   het walsprofiel in de bibliotheek staat. De massa per meter uit de tabel is bij
-  elke maat de controle. De rechten op deze tabellen zijn niet vastgesteld
-  (`rights: unknown`); opname is een besluit van de gebruiker.
-- Uit Open PDF Studio (LGPL-3.0, openbaar) zijn de doorsneden van prefab vloeren
+  elke maat de controle.
+- Uit Open PDF Studio zijn de doorsneden van prefab vloeren
   overgenomen: kanaalplaatvloer (12 maten), isolatieplaatvloer (39) en
   PS-isolatievloer (8), in `nl/23-vloeren/`. Elke maat draagt haar eigen vaste vorm
   (`openaec::library::shape`: gebieden per materiaal met gaten, en losse lijnen); de
   node `typeShape` tekent die. Open PDF Studio haalde ze uit de DXF-bibliotheek van
-  een leverancier; de rechten daarop zijn niet vastgesteld.
+  een leverancier.
+- Tekenstandaarden staan als IFCX in `shared/standards/`. De eerste is
+  `hatches.ifcx`: de 23 arceringen van NEN 47 en 72 in kleur, overgenomen uit Open
+  BIM Suite (oorspronkelijk uit het INB-Template), onder `openaec::hatchstandard`
+  zoals Open BIM Suite die kent. Een arcering is een tegel met tekens; 61 van de 95
+  bestaan uit hele lijnen en hebben ook hun lijnfamilies. De API geeft het bestand
+  onder `standards/`. Lijnstijlen, tekststijlen, maatvoeringsstijlen en lagen
+  staan er nog niet in.
+- Een gebied van een vaste doorsnede noemt zijn arcering: prefab beton krijgt
+  NEN 47 teken 6, isolatie teken 17. De pagina en de IFCCAD-tekening (als
+  `ifccad::hatch` met lijnfamilies) tekenen die voor schaal 1:10.
+- De IFCCAD-viewer (`site/cad/`) tekent een IFCCAD-tekening uit een IFCX-bestand in
+  de browser: lijnen, polylijnen met bogen, cirkels, ellipsen, vlakken, arceringen
+  als vlak, tekst, blokken en maatvoering, per laag aan en uit te zetten. Een
+  arcering van doorgetrokken lijnen wordt getekend; een arcering met streepjes wordt
+  nog een lichte tint, en lijnpatronen een doorgetrokken lijn. Elke 2D-tekening van de bibliotheek opent er met één klik in.
 - Herkomst noemt per bron de naam, het adres en de dag van raadplegen
   (`provenance.sources`); de pagina toont die.
 

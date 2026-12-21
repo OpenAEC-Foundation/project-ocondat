@@ -5,6 +5,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { updateCollection } from './src/collection.mjs';
+import { familiesOf } from './src/hatch.mjs';
+import { hatches } from './import-standards.mjs';
 
 const root = new URL('../../', import.meta.url);
 const VERSION = '1.0.0';
@@ -20,6 +22,9 @@ const FAMILIES = {
   'ps-isolatievloer': { prefix: 'PS-isolatie', name: ['PS-isolatievloer', 'EPS insulated rib floor'], text: ['Ribbenvloer met isolatie van geëxpandeerd polystyreen, voor de begane grond.', 'Rib floor with expanded polystyrene insulation, for ground floors.'] },
 };
 const MATERIAL = { c: 'concrete', i: 'insulation' };
+// The hatch of a cut through each material: precast concrete and insulation of NEN 47.
+const HATCH = Object.fromEntries(Object.entries({ concrete: 'nen47-6', insulation: 'nen47-17' })
+  .map(([material, key]) => [material, { key, families: familiesOf(hatches().find((h) => h.key === key)) }]));
 
 const signed = (loop) => loop.reduce((sum, [x, y], i) => {
   const [nx, ny] = loop[(i + 1) % loop.length];
@@ -72,7 +77,7 @@ export function shapeOf({ w, h, paths }) {
       const host = made.find((r) => inside(points[0], r.loops[0]) && !r.loops.slice(1).some((hole) => inside(points[0], hole)));
       const outer = !host;
       const turned = (signed(points) > 0) === outer ? points : [...points].reverse();
-      if (host) host.loops.push(turned); else made.push({ material, loops: [turned] });
+      if (host) host.loops.push(turned); else made.push({ material, hatch: HATCH[material], loops: [turned] });
     }
     regions.push(...made);
   }
@@ -97,7 +102,7 @@ export function build() {
         children: Object.fromEntries(types.map((t) => [t.id, `${path}/types/${t.id}`])),
         attributes: {
           'openaec::label': name[0],
-          'openaec::library::family': { id: `nl-${f.id}`, version: VERSION, status: 'proof', category: 'floors', region: 'NL', license: 'LGPL-3.0', licenseStatus: 'awaiting-consent', lod: 350 },
+          'openaec::library::family': { id: `nl-${f.id}`, version: VERSION, status: 'proof', category: 'floors', region: 'NL', license: 'CC-BY-4.0', licenseStatus: 'final', lod: 350 },
           'openaec::library::names': T(...name),
           'openaec::library::descriptions': T(...text),
           'openaec::library::classification': [
@@ -109,7 +114,7 @@ export function build() {
             sourceSha256: source.sha256,
             rights: 'unknown',
             sources: [{ name: `Open PDF Studio (uitgave ${source.commit}), js/symbols/data/vbi-vloeren.js`, url: source.url, consulted: source.consulted, use: 'De doorsneden' }],
-            note: 'Open PDF Studio heeft deze doorsneden omgezet uit de DXF-bibliotheek van een vloerenleverancier. De rechten daarop zijn niet vastgesteld. Elke maat heeft een vaste vorm; de familie is niet parametrisch. Waar de bron geen materiaal bij een omtrek geeft, staat die als losse lijn in de tekening.',
+            note: 'Open PDF Studio heeft deze doorsneden omgezet uit de DXF-bibliotheek van een vloerenleverancier. Elke maat heeft een vaste vorm; de familie is niet parametrisch. Waar de bron geen materiaal bij een omtrek geeft, staat die als losse lijn in de tekening.',
           },
           'openaec::parametric::parameters': [size('b', 'b', 'Breedte', 'Width'), size('h', 'h', 'Hoogte', 'Depth')],
           'openaec::parametric::formulas': [],

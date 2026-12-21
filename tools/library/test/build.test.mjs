@@ -41,17 +41,13 @@ test('library text can only enter the page as text', () => {
   }
 });
 
-test('all content is CC BY 4.0; older data may only wait for consent under LGPL-3.0', () => {
+test('all content is CC BY 4.0', () => {
   const families = loadLibrary().families.map((f) => f.family);
-  // Taken over from LGPL sources: the INB template and Open PDF Studio.
-  const inb = families.filter((f) => /^(INB-Template|Open PDF Studio)/.test(f.provenance.source));
   assert.equal(families.length, 36);
-  assert.ok(families.filter((f) => !inb.includes(f)).every((f) => f.identity.license === 'CC-BY-4.0' && f.identity.licenseStatus === 'final'));
-  assert.ok(inb.length === 8 && inb.every((f) => f.identity.license === 'LGPL-3.0' && f.identity.licenseStatus === 'awaiting-consent'));
+  assert.ok(families.every((f) => f.identity.license === 'CC-BY-4.0' && f.identity.licenseStatus === 'final'));
   const hea = (l) => l.families.find((f) => f.family.identity.id === 'hea').family.identity;
-  assert.equal(change((l) => { Object.assign(hea(l), { license: 'LGPL-3.0', licenseStatus: 'awaiting-consent' }); }), '');
-  assert.match(change((l) => { Object.assign(hea(l), { license: 'CC-BY-SA-4.0', licenseStatus: 'awaiting-consent' }); }), /licence must be CC-BY-4.0/);
-  assert.match(change((l) => { Object.assign(hea(l), { license: 'LGPL-3.0', licenseStatus: 'final' }); }), /licence must be CC-BY-4.0/);
+  assert.match(change((l) => { Object.assign(hea(l), { license: 'LGPL-3.0', licenseStatus: 'awaiting-consent' }); }), /licence must be CC-BY-4.0/);
+  assert.match(change((l) => { Object.assign(hea(l), { license: 'CC-BY-SA-4.0', licenseStatus: 'final' }); }), /licence must be CC-BY-4.0/);
 });
 
 test('the API has a search index and one endpoint per size', async () => {

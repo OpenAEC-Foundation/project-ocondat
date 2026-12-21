@@ -41,5 +41,5 @@ test('rectangles, circles and bar diameters come from the template', () => {
 });
 
 test('template content keeps its licence until its contributors agree', () => {
-  for (const f of [wall, floor]) assert.deepEqual([f.identity.license, f.identity.licenseStatus], ['LGPL-3.0', 'awaiting-consent']);
+  for (const f of [wall, floor]) assert.deepEqual([f.identity.license, f.identity.licenseStatus], ['CC-BY-4.0', 'final']);
 });

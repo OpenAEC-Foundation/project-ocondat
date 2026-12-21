@@ -8,16 +8,8 @@ Je mag de inhoud gebruiken, aanpassen en verspreiden, ook commercieel. Vermeld
 daarbij de bron, bijvoorbeeld: "Ocondat, OpenAEC Foundation en bijdragers,
 CC BY 4.0", met een link naar de licentie. Geef aan wat je hebt veranderd.
 
-## Eerdere gegevens
-
-Gegevens die eerder onder LGPL-3.0 in deze repository stonden, komen pas onder
-CC BY 4.0 als iedereen die eraan heeft bijgedragen toestemming geeft.
-
-| Inhoud | Bron | Toestemming |
-|---|---|---|
-| `shared/profiles/` | `steelprofile.json` | alle bijdragers, 21 december 2026 |
-
-Elke familie noemt haar eigen licentie in `openaec::library::family`.
+Alle inhoud van de bibliotheek valt onder CC BY 4.0; elke familie noemt die licentie
+in `openaec::library::family` en haar bronnen in `openaec::library::provenance`.
 
 ## Bijdragen
 

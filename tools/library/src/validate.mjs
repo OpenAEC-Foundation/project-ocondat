@@ -13,12 +13,8 @@ export function checkFamily(family, document, materials) {
   check(/^\d+\.\d+\.\d+$/.test(identity.version), 'version must look like 1.0.0');
   check(document.header.dataVersion === identity.version, 'header and family have different versions');
   check(document.header.id === `urn:openaec${family.path.replaceAll('/', ':')}:${identity.version}`, 'document ID does not follow from path and version');
-  // New content is CC BY 4.0. Older data keeps its licence until everyone who
-  // contributed to it has agreed.
-  const licensed = identity.license === 'CC-BY-4.0'
-    ? identity.licenseStatus === 'final'
-    : identity.license === 'LGPL-3.0' && identity.licenseStatus === 'awaiting-consent';
-  check(licensed, 'licence must be CC-BY-4.0, or LGPL-3.0 while awaiting consent');
+  // All content of the library is CC BY 4.0.
+  check(identity.license === 'CC-BY-4.0' && identity.licenseStatus === 'final', 'licence must be CC-BY-4.0');
   check(family.provenance?.source && family.provenance?.rights, 'source or rights are missing');
   check(family.names.some((n) => n.language === 'nl'), 'Dutch name is missing');
   check(family.names.some((n) => n.language === 'en'), 'English name is missing');
