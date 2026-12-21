@@ -132,3 +132,14 @@ test('2D shows section, front view and glass', () => {
   assert.deepEqual([...layers].sort(), ['elevation', 'glass', 'section']);
   assert.equal(lineworkOf(resolve(hea, hea200).solids).length, 1);
 });
+
+test('every HEA parameter has a symbol', () => {
+  const symbols = Object.fromEntries(hea.parameters.map((p) => [p.name, p.symbol]));
+  assert.deepEqual(symbols, { h: 'h', b: 'b', tw: 't_w', tf: 't_f', r: 'r', length: 'L', density: 'ρ', area: 'A', massPerMetre: 'G', mass: 'm' });
+});
+
+test('HEA types keep the other names from the steel table', () => {
+  const type = hea.types.find((t) => t.id === 'hea-200');
+  assert.deepEqual(type.aliases, ['HEA200', 'HE200A', 'HEA 200']);
+  for (const t of hea.types) assert.equal(new Set(t.aliases.map((a) => a.toLowerCase())).size, t.aliases.length, t.id);
+});

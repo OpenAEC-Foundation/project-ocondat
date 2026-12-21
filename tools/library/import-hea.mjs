@@ -12,17 +12,19 @@ const rows = Object.assign({}, ...JSON.parse(sourceText));
 const COLUMNS = ['h', 'b', 'tw', 'tf', 'r'];
 
 const names = (nl, en) => [{ language: 'nl', text: nl }, { language: 'en', text: en }];
-const size = (name, nl, en) => ({ name, kind: 'length', unit: 'mm', role: 'fixed', minimum: name === 'r' ? 0 : 0.1, names: names(nl, en) });
-const computed = (name, unit, nl, en) => ({ name, kind: 'number', unit, role: 'computed', names: names(nl, en) });
+const size = (name, symbol, nl, en) => ({ name, symbol, kind: 'length', unit: 'mm', role: 'fixed', minimum: name === 'r' ? 0 : 0.1, names: names(nl, en) });
+const computed = (name, symbol, unit, nl, en) => ({ name, symbol, kind: 'number', unit, role: 'computed', names: names(nl, en) });
+/** Other names of a size, without empty ones or ones that differ only in case. */
+const aliasesOf = (synonyms) => synonyms.filter((s, i) => s && synonyms.findIndex((t) => t.toLowerCase() === s.toLowerCase()) === i);
 
-const types = Object.entries(rows).filter(([name]) => /^HEA\d+$/.test(name)).map(([name, [{ shape_coords: values }]]) => {
+const types = Object.entries(rows).filter(([name]) => /^HEA\d+$/.test(name)).map(([name, [{ shape_coords: values, synonyms = [] }]]) => {
   const id = name.replace('HEA', 'hea-');
   return {
     path: `${path}/types/${id}`,
     attributes: {
       'openaec::label': name.replace('HEA', 'HEA '),
       'openaec::library::type': {
-        id, family: path, status: 'active', values: COLUMNS.map((parameter, i) => ({ parameter, number: values[i] })),
+        id, family: path, status: 'active', aliases: aliasesOf(synonyms), values: COLUMNS.map((parameter, i) => ({ parameter, number: values[i] })),
       },
     },
   };
@@ -48,16 +50,16 @@ const family = {
     },
     'bsi::ifc::class': { code: 'IfcBeam', uri: 'https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBeam' },
     'openaec::parametric::parameters': [
-      size('h', 'Hoogte', 'Height'),
-      size('b', 'Breedte', 'Width'),
-      size('tw', 'Lijfdikte', 'Web thickness'),
-      size('tf', 'Flensdikte', 'Flange thickness'),
-      size('r', 'Afrondingsstraal', 'Root radius'),
-      { name: 'length', kind: 'length', unit: 'mm', role: 'instance', default: { number: 1000 }, minimum: 1, maximum: 30000, names: names('Lengte', 'Length') },
-      { name: 'density', kind: 'number', unit: 'kg/m3', role: 'computed', names: names('Volumieke massa', 'Density') },
-      computed('area', 'mm2', 'Oppervlakte doorsnede', 'Cross-section area'),
-      computed('massPerMetre', 'kg/m', 'Massa per meter', 'Mass per metre'),
-      computed('mass', 'kg', 'Massa', 'Mass'),
+      size('h', 'h', 'Hoogte', 'Height'),
+      size('b', 'b', 'Breedte', 'Width'),
+      size('tw', 't_w', 'Lijfdikte', 'Web thickness'),
+      size('tf', 't_f', 'Flensdikte', 'Flange thickness'),
+      size('r', 'r', 'Afrondingsstraal', 'Root radius'),
+      { name: 'length', symbol: 'L', kind: 'length', unit: 'mm', role: 'instance', default: { number: 1000 }, minimum: 1, maximum: 30000, names: names('Lengte', 'Length') },
+      { name: 'density', symbol: 'ρ', kind: 'number', unit: 'kg/m3', role: 'computed', names: names('Volumieke massa', 'Density') },
+      computed('area', 'A', 'mm2', 'Oppervlakte doorsnede', 'Cross-section area'),
+      computed('massPerMetre', 'G', 'kg/m', 'Massa per meter', 'Mass per metre'),
+      computed('mass', 'm', 'kg', 'Massa', 'Mass'),
     ],
     'openaec::parametric::formulas': [
       { parameter: 'density', expression: '7850' },

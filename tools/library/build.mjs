@@ -99,7 +99,7 @@ function writeDist(library, derived, target) {
       names: Object.fromEntries(family.names.map((n) => [n.language, n.text])),
       descriptions: Object.fromEntries(family.descriptions.map((n) => [n.language, n.text])),
       classification: family.classification,
-      types: family.types.map(({ id: typeId, name, status: typeStatus }) => ({ id: typeId, name, status: typeStatus })),
+      types: family.types.map(({ id: typeId, name, aliases, status: typeStatus }) => ({ id: typeId, name, aliases, status: typeStatus })),
       files: {
         family: publish(`${base}/family.ifcx`, text),
         '2d': publish(`${base}/2d.ifcx`, derivedText('2d.ifcx')),

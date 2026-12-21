@@ -160,6 +160,15 @@
          }
         }
        }
+      },
+      "aliases": {
+       "dataType": "Array",
+       "optional": true,
+       "arrayRestrictions": {
+        "value": {
+         "dataType": "String"
+        }
+       }
       }
      }
     }
@@ -380,6 +389,10 @@
            }
           }
          }
+        },
+        "symbol": {
+         "dataType": "String",
+         "optional": true
         }
        }
       }

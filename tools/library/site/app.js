@@ -27,6 +27,15 @@ function el(tag, attributes = {}, ...children) {
   element.append(...children.filter((child) => child !== null && child !== undefined));
   return element;
 }
+/** Symbol such as t_w: the part after the underscore is a subscript. */
+const symbolOf = (symbol) => {
+  const [base, sub] = symbol.split('_');
+  return el('var', {}, base, sub ? el('sub', {}, sub) : null);
+};
+/** "Hoogte (h)": the name, followed by the symbol when there is one. */
+const labelOf = (parameter) => [dutch(parameter.names), ...(parameter.symbol ? [' (', symbolOf(parameter.symbol), ')'] : [])];
+const plainLabel = (parameter) => `${dutch(parameter.names)}${parameter.symbol ? ` (${parameter.symbol.replace('_', '')})` : ''}`;
+const squash = (text) => text.toLowerCase().replace(/\s+/g, '');
 const link = (uri, text) => (/^https:\/\//.test(uri ?? '') ? el('a', { href: uri }, text) : text);
 
 const cache = new Map();
@@ -57,7 +66,7 @@ async function overview(list) {
     const first = family.types[Math.min(1, family.types.length - 1)];
     const words = [
       dutch(item.names), item.names.en, dutch(item.descriptions), CATEGORIES[item.category],
-      ...item.classification.map((c) => c.code), ...item.types.map((t) => t.name),
+      ...item.classification.map((c) => c.code), ...item.types.flatMap((t) => [t.name, ...(t.aliases ?? [])]),
     ].join(' ').toLowerCase();
     const row = el('li', {}, el('a', { href: `#/${item.id}` },
       el('div', { class: 'thumb' }, drawing(resolve(family, first.path).solids, { dimensions: false })),
@@ -68,6 +77,12 @@ async function overview(list) {
   const filter = () => {
     const wanted = search.value.toLowerCase().split(/\s+/).filter(Boolean);
     const hits = rows.filter((r) => (!kind.value || r.item.category === kind.value) && wanted.every((w) => r.words.includes(w)));
+    // A search for one exact size, such as "he200a", opens that size.
+    const exact = squash(search.value);
+    for (const r of hits) {
+      const type = r.item.types.find((t) => [t.name, ...(t.aliases ?? [])].some((n) => squash(n) === exact));
+      r.row.firstChild.href = type ? `#/${r.item.id}/${type.id}` : `#/${r.item.id}`;
+    }
     items.replaceChildren(...hits.map((r) => r.row));
     found.textContent = hits.length ? `${hits.length} van ${rows.length} onderdelen` : 'Niets gevonden. Zoek op een andere naam, maat of NL-SfB-code.';
   };
@@ -88,7 +103,7 @@ async function overview(list) {
 function explain(error, family) {
   const parameter = family.parameters.find((p) => p.name === error.parameter);
   if (!parameter) return 'Deze combinatie van maten kan niet.';
-  const name = dutch(parameter.names);
+  const name = plainLabel(parameter);
   const unit = unitOf(parameter);
   const computed = parameter.role === 'computed';
   const now = computed && Number.isFinite(error.value) ? `${name} wordt ${number(error.value, 1)} ${unit}. ` : `${name}: `;
@@ -172,7 +187,7 @@ async function component(list, id, typeId, current) {
     sheet.replaceChildren(drawing(result.solids, { label: `2D-tekening van ${name}` }));
     space?.show(result.solids, materials);
     computed.replaceChildren(...family.parameters.filter((p) => ['computed', 'fixed'].includes(p.role))
-      .flatMap((p) => [el('dt', {}, dutch(p.names)), el('dd', {}, `${number(result.values[p.name])} ${unitOf(p)}`)]));
+      .flatMap((p) => [el('dt', {}, ...labelOf(p)), el('dd', {}, `${number(result.values[p.name])} ${unitOf(p)}`)]));
     const linked = costs.assemblies.filter((a) => a.links.includes(type.path));
     const chosen = linked.length ? linked : costs.assemblies.filter((a) => a.links.includes(family.path));
     prices.replaceChildren(...(chosen.length
@@ -184,9 +199,10 @@ async function component(list, id, typeId, current) {
     ...family.types.map((t) => el('option', { value: t.id, selected: t === type }, t.name)));
   const form = el('form', { class: 'controls', oninput: (event) => { if (event.target !== choose) update(); }, onsubmit: (event) => event.preventDefault() },
     el('label', {}, el('span', {}, 'Standaardmaat'), choose),
+    type.aliases.some((a) => a !== type.name) ? el('p', { class: 'small' }, `Ook bekend als ${type.aliases.filter((a) => a !== type.name).join(', ')}`) : null,
     el('div', { class: 'pair' }, ...editable.map((p) => (p.kind === 'boolean'
-      ? el('label', { class: 'check' }, inputs.get(p.name), el('span', {}, dutch(p.names)))
-      : el('label', {}, el('span', {}, `${dutch(p.names)}${unitOf(p) ? ` (${unitOf(p)})` : ''}`), inputs.get(p.name))))),
+      ? el('label', { class: 'check' }, inputs.get(p.name), el('span', {}, ...labelOf(p)))
+      : el('label', {}, el('span', {}, ...labelOf(p), unitOf(p) ? ` [${unitOf(p)}]` : ''), inputs.get(p.name))))),
     message,
     el('button', {
       type: 'button',

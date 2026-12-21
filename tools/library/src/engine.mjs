@@ -73,6 +73,7 @@ export function readFamily(document) {
         id: type.id,
         status: type.status,
         name: n.attributes['openaec::label'],
+        aliases: type.aliases ?? [],
         values: Object.fromEntries(type.values.map((v) => [v.parameter, plain(v)])),
       };
     }),
