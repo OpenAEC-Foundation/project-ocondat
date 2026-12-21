@@ -1,0 +1,146 @@
+// Takes over the cross-sections of precast floors from Open PDF Studio: hollow
+// core slabs and insulated floor slabs. Each size keeps its own fixed shape;
+// these are not parametric.
+//   node tools/library/import-floors.mjs
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
+import { updateCollection } from './src/collection.mjs';
+
+const root = new URL('../../', import.meta.url);
+const VERSION = '1.0.0';
+const DATE = '2026-12-21';
+const T = (nl, en) => [{ language: 'nl', text: nl }, { language: 'en', text: en }];
+const source = JSON.parse(readFileSync(new URL('tools/library/sources/open-pdf-studio/floors.json', root), 'utf8'));
+const round = (v) => Number(v.toFixed(3)) + 0;
+const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+const FAMILIES = {
+  kanaalplaatvloer: { prefix: 'Kanaalplaat', name: ['Kanaalplaatvloer', 'Hollow core slab'], text: ['Voorgespannen betonplaat met holle kanalen; standaardplaat en pasplaat per dikte.', 'Prestressed concrete slab with hollow cores; standard and make-up slab per depth.'] },
+  isolatieplaatvloer: { prefix: 'Isolatieplaat', name: ['Isolatieplaatvloer', 'Insulated hollow core slab'], text: ['Kanaalplaat met isolatie aan de onderzijde, voor de begane grond.', 'Hollow core slab with insulation underneath, for ground floors.'] },
+  'ps-isolatievloer': { prefix: 'PS-isolatie', name: ['PS-isolatievloer', 'EPS insulated rib floor'], text: ['Ribbenvloer met isolatie van geëxpandeerd polystyreen, voor de begane grond.', 'Rib floor with expanded polystyrene insulation, for ground floors.'] },
+};
+const MATERIAL = { c: 'concrete', i: 'insulation' };
+
+const signed = (loop) => loop.reduce((sum, [x, y], i) => {
+  const [nx, ny] = loop[(i + 1) % loop.length];
+  return sum + (x * ny - nx * y) / 2;
+}, 0);
+function inside([px, py], loop) {
+  let hit = false;
+  for (let i = 0, j = loop.length - 1; i < loop.length; j = i, i += 1) {
+    const [[xi, yi], [xj, yj]] = [loop[i], loop[j]];
+    if ((yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) hit = !hit;
+  }
+  return hit;
+}
+
+/** One size: regions of concrete and insulation with their holes, and loose lines; centred, y up. */
+export function shapeOf({ w, h, paths }) {
+  const point = (p, i) => [round(p[i] - w / 2), round(h / 2 - p[i + 1])];
+  const read = paths.map(({ c, m, p }) => ({ closed: Boolean(c), material: MATERIAL[m], points: Array.from({ length: p.length / 2 }, (_, i) => point(p, 2 * i)) }));
+  // Some sizes are stored as loose pieces. Pieces that meet end to end are
+  // joined; a chain that closes is an outline of the material of its pieces.
+  const near = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.6;
+  const pieces = read.filter((l) => !l.closed);
+  const chains = [];
+  while (pieces.length) {
+    const chain = pieces.shift();
+    for (let grown = true; grown;) {
+      grown = false;
+      const at = pieces.findIndex((l) => near(l.points[0], chain.points.at(-1)) || near(l.points.at(-1), chain.points.at(-1)));
+      if (at >= 0) {
+        const [next] = pieces.splice(at, 1);
+        const points = near(next.points[0], chain.points.at(-1)) ? next.points : [...next.points].reverse();
+        chain.points.push(...points.slice(1));
+        chain.material ??= next.material;
+        grown = true;
+      }
+    }
+    chains.push(chain);
+  }
+  const loops = [...read.filter((l) => l.closed), ...chains].map((l) => {
+    const closing = l.points.length > 3 && near(l.points[0], l.points.at(-1));
+    return { closed: l.closed || closing, material: l.material, points: closing ? l.points.slice(0, -1) : l.points };
+  });
+  const regions = [];
+  for (const material of Object.values(MATERIAL)) {
+    const mine = loops.filter((l) => l.closed && l.material === material && l.points.length > 2 && Math.abs(signed(l.points)) > 1e-6)
+      .sort((a, b) => Math.abs(signed(b.points)) - Math.abs(signed(a.points)));
+    const made = [];
+    for (const { points } of mine) {
+      // A loop inside the outline of a region, and outside its holes, is a hole of it.
+      const host = made.find((r) => inside(points[0], r.loops[0]) && !r.loops.slice(1).some((hole) => inside(points[0], hole)));
+      const outer = !host;
+      const turned = (signed(points) > 0) === outer ? points : [...points].reverse();
+      if (host) host.loops.push(turned); else made.push({ material, loops: [turned] });
+    }
+    regions.push(...made);
+  }
+  const lines = loops.filter((l) => !l.material || !l.closed || l.points.length < 3)
+    .map((l) => (l.closed ? [...l.points, l.points[0]] : l.points));
+  return { regions, ...(lines.length ? { lines } : {}) };
+}
+
+const size = (name, symbol, nl, en) => ({ name, symbol, kind: 'length', unit: 'mm', role: 'fixed', minimum: 0.1, names: T(nl, en) });
+
+export function build() {
+  return source.families.map((f) => {
+    const { prefix, name, text } = FAMILIES[f.id];
+    const path = `/library/nl/23-vloeren/${f.id}`;
+    const types = f.variants.map((v) => ({ id: slug(v.label), name: `${prefix} ${v.label}`, aliases: [v.label], values: { b: v.w, h: v.h }, shape: shapeOf(v) }));
+    const document = serialize({
+      header: header(`urn:openaec${path.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
+      imports: [{ uri: SCHEMA_ID }],
+      schemas: {},
+      data: [{
+        path,
+        children: Object.fromEntries(types.map((t) => [t.id, `${path}/types/${t.id}`])),
+        attributes: {
+          'openaec::label': name[0],
+          'openaec::library::family': { id: `nl-${f.id}`, version: VERSION, status: 'proof', category: 'floors', region: 'NL', license: 'LGPL-3.0', licenseStatus: 'awaiting-consent', lod: 350 },
+          'openaec::library::names': T(...name),
+          'openaec::library::descriptions': T(...text),
+          'openaec::library::classification': [
+            { system: 'IFC 4.3', code: 'IfcSlab', uri: 'https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlab' },
+            { system: 'NL-SfB 2005', reason: 'Hangt af van de plaats van de vloer in het gebouw.' },
+          ],
+          'openaec::library::provenance': {
+            source: 'Open PDF Studio, doorsneden van vloeren',
+            sourceSha256: source.sha256,
+            rights: 'unknown',
+            sources: [{ name: `Open PDF Studio (uitgave ${source.commit}), js/symbols/data/vbi-vloeren.js`, url: source.url, consulted: source.consulted, use: 'De doorsneden' }],
+            note: 'Open PDF Studio heeft deze doorsneden omgezet uit de DXF-bibliotheek van een vloerenleverancier. De rechten daarop zijn niet vastgesteld. Elke maat heeft een vaste vorm; de familie is niet parametrisch. Waar de bron geen materiaal bij een omtrek geeft, staat die als losse lijn in de tekening.',
+          },
+          'openaec::parametric::parameters': [size('b', 'b', 'Breedte', 'Width'), size('h', 'h', 'Hoogte', 'Depth')],
+          'openaec::parametric::formulas': [],
+          'openaec::parametric::constraints': [],
+          'openaec::nodes': { version: '0.1', nodes: [{ id: 'doorsnede', type: 'typeShape@1', inputs: [] }] },
+        },
+      }, ...types.map((t) => ({
+        path: `${path}/types/${t.id}`,
+        attributes: {
+          'openaec::label': t.name,
+          'openaec::library::type': { id: t.id, family: path, status: 'active', aliases: t.aliases, values: Object.entries(t.values).map(([parameter, number]) => ({ parameter, number })) },
+          'openaec::library::shape': t.shape,
+        },
+      }))],
+    });
+    return { path, document };
+  });
+}
+
+if (process.argv[1]?.replaceAll('\\', '/').endsWith('import-floors.mjs')) {
+  const made = build();
+  for (const { path, document } of made) {
+    const url = new URL(`library/${path.replace('/library/', '')}/family.ifcx`, root);
+    mkdirSync(new URL('.', url), { recursive: true });
+    writeFileSync(url, document);
+  }
+  updateCollection(new URL('library/nl/library.ifcx', root), {
+    owned: (path) => made.some((f) => f.path === path),
+    families: made.map((f) => ({ family: f.path, version: VERSION })),
+    edition: '2026.52',
+    date: DATE,
+  });
+  console.log(made.map((f) => f.path).join('\n'));
+}

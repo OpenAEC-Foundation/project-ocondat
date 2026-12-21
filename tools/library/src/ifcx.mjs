@@ -30,6 +30,7 @@ const LAYERS = {
   section: { name: 'Doorsnede', rgb: [42, 42, 50], weight: 0.5 },
   elevation: { name: 'Aanzicht', rgb: [90, 90, 100], weight: 0.25 },
   glass: { name: 'Glas', rgb: [37, 99, 235], weight: 0.18 },
+  insulation: { name: 'Isolatie', rgb: [176, 124, 20], weight: 0.25 },
 };
 
 function drawingNodes(typePath, name, { solids, profiles }) {
@@ -37,13 +38,13 @@ function drawingNodes(typePath, name, { solids, profiles }) {
   const lines = lineworkOf(solids, profiles);
   const used = Object.keys(LAYERS).filter((key) => lines.some((l) => l.layer === key));
   const layerPath = (key) => `${root}/layer/${used.indexOf(key)}`;
-  const entities = lines.map(({ layer, outline }, index) => ({
+  const entities = lines.map(({ layer, outline, open }, index) => ({
     path: `${root}/e${index + 1}`,
     attributes: {
       'ifccad::entity': { layer: layerPath(layer) },
       'ifccad::geom::planarPolyline': {
         vertices: outline.map(([x, y]) => [tidy(x, 4), tidy(y, 4)]),
-        closed: true,
+        closed: !open,
         ...(outline.some((p) => p[2]) ? { bulges: outline.map((p) => tidy(p[2] ?? 0, 9)) } : {}),
       },
       'openaec::links': reference(typePath),

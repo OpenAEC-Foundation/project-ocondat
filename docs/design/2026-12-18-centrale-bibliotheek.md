@@ -544,6 +544,12 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   het walsprofiel in de bibliotheek staat. De massa per meter uit de tabel is bij
   elke maat de controle. De rechten op deze tabellen zijn niet vastgesteld
   (`rights: unknown`); opname is een besluit van de gebruiker.
+- Uit Open PDF Studio (LGPL-3.0, openbaar) zijn de doorsneden van prefab vloeren
+  overgenomen: kanaalplaatvloer (12 maten), isolatieplaatvloer (39) en
+  PS-isolatievloer (8), in `nl/23-vloeren/`. Elke maat draagt haar eigen vaste vorm
+  (`openaec::library::shape`: gebieden per materiaal met gaten, en losse lijnen); de
+  node `typeShape` tekent die. Open PDF Studio haalde ze uit de DXF-bibliotheek van
+  een leverancier; de rechten daarop zijn niet vastgesteld.
 - Herkomst noemt per bron de naam, het adres en de dag van raadplegen
   (`provenance.sources`); de pagina toont die.
 
