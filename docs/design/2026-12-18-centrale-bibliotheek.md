@@ -558,12 +558,12 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   lijnpatronen (ISO 128-2), 9 pendiktes, 11 lijnstijlen, 5 teksthoogten, de schalen
   en 20 soorten tekeningen. De pagina `standards/` toont alles met voorbeelden.
   Maatvoeringsstijlen en lagen heeft geen van de bronnen; die staan er niet in.
-- De kanaalplaatvloer is generiek en parametrisch (`hollowCore`): breedte, dikte,
-  aantal kanalen, hun breedte, hoogte, plaats en afstand. De maten per dikte zijn
-  gemeten aan de doorsneden van een leverancier en afgerond; de randprofilering
-  ontbreekt, waardoor de doorsnede 2 tot 8 procent meer beton heeft dan de gemeten
-  vorm. Van andere leveranciers zijn online alleen gewichten en breedten gevonden,
-  geen doorsneden; die zijn niet opgenomen.
+- De kanaalplaatvloer houdt haar echte doorsneden, met randprofiel en de juiste
+  vorm van de kanalen, en heet naar haar dikte: Kanaalplaat 200 en Kanaalplaat 200
+  pasplaat. Een vereenvoudigde, parametrische vorm (rechthoek met ronde kanalen)
+  is geprobeerd en weer verwijderd: die klopte niet met de werkelijke doorsnede.
+  Van andere leveranciers zijn online alleen gewichten en breedten gevonden, geen
+  doorsneden; die zijn niet opgenomen.
 - Een gebied van een vaste doorsnede noemt zijn arcering: prefab beton krijgt
   NEN 47 teken 6, isolatie teken 17. De pagina en de IFCCAD-tekening (als
   `ifccad::hatch` met lijnfamilies) tekenen die voor schaal 1:10.

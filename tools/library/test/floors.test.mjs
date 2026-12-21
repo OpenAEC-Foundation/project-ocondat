@@ -42,7 +42,7 @@ test('every floor size has a shape that fits its width and depth', () => {
       assert.ok(area > 0 && area <= values.b * values.h, type.name);
     }
   }
-  assert.equal(sizes, 6 + 39 + 8);
+  assert.equal(sizes, 59);
 });
 
 test('loose pieces that meet end to end become one outline', () => {
@@ -54,20 +54,15 @@ test('loose pieces that meet end to end become one outline', () => {
   assert.equal(shape.lines, undefined);
 });
 
-test('the generic hollow core slab follows its parameters', () => {
+test('a hollow core slab keeps its real section, named by its depth', () => {
   const family = readFamily(JSON.parse(library('nl/23-vloeren/kanaalplaatvloer/family.ifcx')));
-  assert.deepEqual(family.types.map((t) => t.name), [150, 200, 260, 320, 400, 500].map((h) => `Kanaalplaat ${h}`));
-  const type = family.types.find((t) => t.id === 'kp-200');
-  const { profiles, values } = resolve(family, type.path);
-  assert.equal(profiles[0].loops.length, 8, 'the outline and seven cores');
-  assert.equal(values.eb, 200 - 36 - 129);
-  // A core is a rectangle with round ends: 117 wide and 129 high.
-  const core = 117 * (129 - 117) + Math.PI * (117 / 2) ** 2;
-  assert.ok(Math.abs(profiles[0].area - (1196 * 200 - 7 * core)) < 1e-6);
+  assert.deepEqual(family.types.map((t) => t.name).slice(0, 4), ['Kanaalplaat 150 pasplaat', 'Kanaalplaat 150', 'Kanaalplaat 200 pasplaat', 'Kanaalplaat 200']);
+  const { profiles, values } = resolve(family, family.types.find((t) => t.id === 'kp-200').path);
+  assert.equal(values.b, 1196);
+  assert.equal(profiles.length, 1);
+  assert.equal(profiles[0].material, 'concrete');
+  assert.equal(profiles[0].loops.length, 8, 'the outline with its edge profile, and seven cores');
+  assert.ok(profiles[0].loops[0].length > 10, 'the edges are profiled, not straight');
+  assert.ok(Math.abs(profiles[0].area - 144514) < 1);
   assert.equal(profiles[0].hatch.key, 'nen47-6');
-  // A make-up slab: narrower, with fewer cores.
-  const narrow = resolve(family, type.path, { b: 600, n: 3 });
-  assert.ok(Math.abs(narrow.profiles[0].area - (600 * 200 - 3 * core)) < 1e-6);
-  assert.throws(() => resolve(family, type.path, { n: 8 }), /do not fit in the width/);
-  assert.throws(() => resolve(family, type.path, { hk: 170 }), /do not fit in the depth/);
 });
