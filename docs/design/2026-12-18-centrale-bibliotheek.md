@@ -611,6 +611,13 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   formules zijn uit kennis van de norm geschreven en nagelopen, niet tegen de pagina
   gecontroleerd. Elke formule heeft gezette regels (TeX) met de uitkomst van het
   voorbeeld, gemaakt met `typeset-formulas.mjs`.
+- De formules vormen een net van nodes: elke norm (`openaec::library::standard`, met
+  jaar van uitgave en de wijzigingen, correcties en nationale bijlage met hun jaar)
+  heeft artikelen (`standardClause`) en elk artikel de formules die eruit komen. Een
+  formule wijst met `source` naar haar norm en artikel, en met `uses` naar de
+  formules die een grootheid leveren die zij vraagt. De uitgave staat alleen bij
+  formules die uit de norm zelf zijn overgeschreven; bij de 137 uit de app is niet
+  vastgelegd welke uitgave gevolgd is.
 - Normen en formules (`shared/normen/formules.ifcx`) zijn de 137 formules van Open
   CalcSheet Studio: 94 bij EN 1990, 1991, 1992, 1993 en 1995, elk met artikel en
   formulenummer, en 43 uit de mechanica. Het zijn eigen rekenfragmenten. De tekst en

@@ -35,6 +35,7 @@ for (const formula of formulas) {
       names.add(line.name);
       lines.push({
         kind: input ? 'input' : 'formula',
+        symbol: line.name,
         name: tex(() => nameToLatex(line.name), line.name),
         ...(input ? {} : { expression: tex(() => exprToLatex(String(line.expression)), String(line.expression)) }),
         ...(failed ? {} : { result: String(line.result).replace(/ \/ /g, '/').replace(/\^(\d)/g, (_, d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]) }),

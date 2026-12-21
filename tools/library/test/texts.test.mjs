@@ -62,4 +62,13 @@ test('the formulas file is the one in the library; a Eurocode formula names its 
   assert.ok(eurocode.length >= 176);
   assert.ok(formulas.every((f) => f.lines?.length), 'every formula is typeset');
   assert.ok(eurocode.every((f) => /^NEN-EN 199\d/.test(f.reference)), 'every Eurocode formula names its standard');
+  // Standards and clauses are nodes; a formula points to the ones it comes from.
+  const paths = new Set(document.data.map((n) => n.path));
+  const standards = of(document, 'openaec::library::standard');
+  assert.ok(standards.length >= 8 && standards.some((s) => s.id === 'NEN-EN 1993-1-1' && s.edition.year === 2006));
+  for (const formula of eurocode) assert.ok(paths.has(formula.source.standard) && paths.has(formula.source.clause), formula.id);
+  for (const formula of formulas) for (const use of formula.uses ?? []) assert.ok(paths.has(use.formula), formula.id);
+  // Only a formula written from the standard itself says which edition it follows.
+  assert.ok(formulas.find((f) => f.id === 'en1993-1-1-6-3-3-druk-en-buiging').source.edition);
+  assert.equal(formulas.find((f) => f.id === 'en1993-knik').source.edition, undefined);
 });
