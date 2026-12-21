@@ -605,6 +605,12 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   59 eigen, generieke paragrafen in 15 hoofdstukken, elk met omschrijving,
   materialen, uitvoering en oplevering en hun invulvelden, plus 21 aanvullende
   bepalingen. Het zijn geen teksten uit een bestekssystematiek van een ander.
+- Daarbij komen 254 formules die uit de normen zelf zijn overgeschreven als eigen
+  rekenfragment (`tools/library/sources/normen/`): NEN-EN 1993-1-1 (82) en NEN-EN
+  1992-1-1 (172). De pdf's zijn webafdrukken waarin formulebeelden ontbreken; die
+  formules zijn uit kennis van de norm geschreven en nagelopen, niet tegen de pagina
+  gecontroleerd. Elke formule heeft gezette regels (TeX) met de uitkomst van het
+  voorbeeld, gemaakt met `typeset-formulas.mjs`.
 - Normen en formules (`shared/normen/formules.ifcx`) zijn de 137 formules van Open
   CalcSheet Studio: 94 bij EN 1990, 1991, 1992, 1993 en 1995, elk met artikel en
   formulenummer, en 43 uit de mechanica. Het zijn eigen rekenfragmenten. De tekst en

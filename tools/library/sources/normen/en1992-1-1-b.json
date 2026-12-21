@@ -1,0 +1,1362 @@
+{
+ "formulas": [
+  {
+   "id": "en1992-1-1-7-2-spanningsbeperking-beton",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Begrenzing betondrukspanning in de BGT",
+    "en": "Limit on concrete compressive stress at SLS"
+   },
+   "bron": "NEN-EN 1992-1-1 7.2(2), 7.2(3)",
+   "uitleg": {
+    "nl": "Drukspanning onder de karakteristieke combinatie hoogstens k_1·f_ck (milieuklassen XD, XF, XS); onder de quasi-blijvende combinatie geldt lineaire kruip tot k_2·f_ck. Nationale bijlage: k_1 = 0,6 en k_2 = 0,45.",
+    "en": "Compressive stress under the characteristic combination at most k_1·f_ck (exposure classes XD, XF, XS); under the quasi-permanent combination creep is linear up to k_2·f_ck. Dutch national annex: k_1 = 0.6 and k_2 = 0.45."
+   },
+   "code": "σ_c,kar = 16 N/mm^2\nσ_c,qp = 11 N/mm^2\nf_ck = 30 N/mm^2\nk_1 = 0.6\nk_2 = 0.45\nσ_c,max = k_1*f_ck', 7.2(2)'\nUC_c = σ_c,kar/σ_c,max\nσ_c,lin = k_2*f_ck', 7.2(3)'\nUC_kruip = σ_c,qp/σ_c,lin"
+  },
+  {
+   "id": "en1992-1-1-7-2-spanningsbeperking-staal",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Begrenzing staalspanning in de BGT",
+    "en": "Limit on steel stress at SLS"
+   },
+   "bron": "NEN-EN 1992-1-1 7.2(5)",
+   "uitleg": {
+    "nl": "Trekspanning in betonstaal onder de karakteristieke combinatie hoogstens k_3·f_yk, bij opgelegde vervorming k_4·f_yk, en in voorspanstaal gemiddeld k_5·f_pk. Ingevuld zijn de aanbevolen waarden 0,8, 1,0 en 0,75; de geraadpleegde tekst van de nationale bijlage noemt voor k_3, k_4 en k_5 de waarde 0,0, wat geen bruikbare grens geeft, dus ga na welke waarde voor het project geldt.",
+    "en": "Tensile stress in reinforcement under the characteristic combination at most k_3·f_yk, for imposed deformation k_4·f_yk, and in prestressing steel on average k_5·f_pk. The recommended values 0.8, 1.0 and 0.75 are filled in; the consulted text of the Dutch national annex states 0.0 for k_3, k_4 and k_5, which gives no usable limit, so check which value applies to the project."
+   },
+   "code": "σ_s = 300 N/mm^2\nσ_p = 1250 N/mm^2\nf_yk = 500 N/mm^2\nf_pk = 1860 N/mm^2\nk_3 = 0.8\nk_4 = 1.0\nk_5 = 0.75\nσ_s,max = k_3*f_yk\nσ_s,max,verv = k_4*f_yk\nσ_p,max = k_5*f_pk\nUC_s = σ_s/σ_s,max\nUC_p = σ_p/σ_p,max"
+  },
+  {
+   "id": "en1992-1-1-7-3-1-scheurwijdte-grens-dekking",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Grenswaarde scheurwijdte met dekkingsfactor k_x",
+    "en": "Crack width limit with cover factor k_x"
+   },
+   "bron": "NEN-EN 1992-1-1 7.3.1(5), nationale bijlage",
+   "uitleg": {
+    "nl": "De grenswaarde w_max uit tabel 7.1N van de nationale bijlage mag worden vermenigvuldigd met k_x = c_toegepast/c_nom, hoogstens 2.",
+    "en": "The limit w_max from table 7.1N of the Dutch national annex may be multiplied by k_x = c_applied/c_nom, at most 2."
+   },
+   "code": "c_toegepast = 45 mm\nc_nom = 35 mm\nw_max = 0.3 mm\nk_x = min(c_toegepast/c_nom; 2)\nw_max,k = k_x*w_max"
+  },
+  {
+   "id": "en1992-1-1-7-3-2-kc-lijf",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Coëfficiënt k_c voor rechthoekige doorsneden en lijven",
+    "en": "Coefficient k_c for rectangular sections and webs"
+   },
+   "bron": "NEN-EN 1992-1-1 7.3.2(2) (7.2), (7.4)",
+   "uitleg": {
+    "nl": "k_c voor de minimumwapening bij buiging met normaalkracht; N_Ed is positief bij druk, h* is h met een maximum van 1,0 m en k_1 is 1,5 bij druk en 2h*/(3h) bij trek.",
+    "en": "k_c for the minimum reinforcement in bending with axial force; N_Ed is positive in compression, h* is h with a maximum of 1.0 m and k_1 is 1.5 in compression and 2h*/(3h) in tension."
+   },
+   "code": "N_Ed = 200 kN\nb = 300 mm\nh = 500 mm\nf_ct,eff = 2.9 N/mm^2\nσ_c = N_Ed/(b*h) to N/mm^2', (7.4)'\nh_ster = min(h; 1.0 m)\nk_1 = if(N_Ed ≥ 0 kN; 1.5; 2*h_ster/(3*h))\nk_c = min(0.4*(1 - σ_c/(k_1*(h/h_ster)*f_ct,eff)); 1)', (7.2)'"
+  },
+  {
+   "id": "en1992-1-1-7-3-2-kc-flens",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Coëfficiënt k_c voor flenzen",
+    "en": "Coefficient k_c for flanges"
+   },
+   "bron": "NEN-EN 1992-1-1 7.3.2(2) (7.3)",
+   "uitleg": {
+    "nl": "k_c voor flenzen van koker- en T-doorsneden uit de trekkracht F_cr in de flens vlak voor het scheuren, met een ondergrens van 0,5.",
+    "en": "k_c for flanges of box and T-sections from the tensile force F_cr in the flange just before cracking, with a lower limit of 0.5."
+   },
+   "code": "F_cr = 250 kN\nA_ct = 150000 mm^2\nf_ct,eff = 2.9 N/mm^2\nk_c = max(0.9*F_cr/(A_ct*f_ct,eff); 0.5)', (7.3)'"
+  },
+  {
+   "id": "en1992-1-1-7-3-2-minimumwapening-met-voorspanstaal",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Minimumwapening scheurbeheersing met bijdrage van voorspanstaal",
+    "en": "Minimum crack reinforcement with contribution of prestressing steel"
+   },
+   "bron": "NEN-EN 1992-1-1 7.3.2(3) (7.1), (7.5)",
+   "uitleg": {
+    "nl": "Voorspanstaal met aanhechting binnen 150 mm telt mee met ξ_1·A_p·Δσ_p; ξ volgt uit tabel 6.2 en bij alleen voorspanstaal geldt ξ_1 = √ξ.",
+    "en": "Bonded tendons within 150 mm contribute ξ_1·A_p·Δσ_p; ξ follows from table 6.2 and with prestressing steel only ξ_1 = √ξ."
+   },
+   "code": "k_c = 0.4\nk = 1.0\nf_ct,eff = 2.9 N/mm^2\nA_ct = 75000 mm^2\nσ_s = 280 N/mm^2\nξ = 0.5\nφ_s = 16 mm\nφ_p = 12.9 mm\nA_p = 200 mm^2\nΔσ_p = 200 N/mm^2\nξ_1 = sqrt(ξ*φ_s/φ_p)', (7.5)'\nA_s,min = max((k_c*k*f_ct,eff*A_ct - ξ_1*A_p*Δσ_p)/σ_s; 0 mm^2) to mm^2', (7.1)'"
+  },
+  {
+   "id": "en1992-1-1-7-3-3-maximale-staafdiameter",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Aangepaste maximale staafdiameter voor scheurbeheersing",
+    "en": "Modified maximum bar diameter for crack control"
+   },
+   "bron": "NEN-EN 1992-1-1 7.3.3(2) (7.6N), (7.7N)",
+   "uitleg": {
+    "nl": "De staafdiameter φ_s,tab uit tabel 7.2N (in Nederland normatief) wordt omgerekend naar de werkelijke betontreksterkte en doorsnede; h_cr is de hoogte van de trekzone vlak voor het scheuren.",
+    "en": "The bar diameter φ_s,tab from table 7.2N (normative in the Netherlands) is converted to the actual concrete tensile strength and section; h_cr is the depth of the tension zone just before cracking."
+   },
+   "code": "φ_s,tab = 16 mm\nf_ct,eff = 2.9 N/mm^2\nk_c = 0.4\nh = 500 mm\nd = 450 mm\nh_cr = 250 mm\nφ_s,buiging = φ_s,tab*(f_ct,eff/(2.9 N/mm^2))*k_c*h_cr/(2*(h - d)) to mm', (7.6N)'\nφ_s,trek = φ_s,tab*(f_ct,eff/(2.9 N/mm^2))*h_cr/(8*(h - d)) to mm', (7.7N)'"
+  },
+  {
+   "id": "en1992-1-1-7-3-4-effectieve-wapeningsverhouding-voorspanning",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Effectieve wapeningsverhouding met voorspanstaal",
+    "en": "Effective reinforcement ratio with prestressing steel"
+   },
+   "bron": "NEN-EN 1992-1-1 7.3.4(2) (7.10)",
+   "uitleg": {
+    "nl": "ρ_p,eff voor de scheurwijdteberekening als ook voorspanstaal met aanhechting in het effectieve trekgebied ligt; ξ_1 volgens (7.5).",
+    "en": "ρ_p,eff for the crack width calculation when bonded tendons also lie in the effective tension area; ξ_1 according to (7.5)."
+   },
+   "code": "A_s = 942 mm^2\nA_p = 200 mm^2\nξ_1 = 0.79\nA_c,eff = 37500 mm^2\nρ_p,eff = (A_s + ξ_1^2*A_p)/A_c,eff', (7.10)'"
+  },
+  {
+   "id": "en1992-1-1-7-3-4-gelijkwaardige-diameter",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Gelijkwaardige staafdiameter bij twee diameters",
+    "en": "Equivalent bar diameter for two diameters"
+   },
+   "bron": "NEN-EN 1992-1-1 7.3.4(3) (7.12)",
+   "uitleg": {
+    "nl": "Gelijkwaardige diameter voor de scheurafstand bij n_1 staven φ_1 en n_2 staven φ_2 in één doorsnede.",
+    "en": "Equivalent diameter for the crack spacing with n_1 bars φ_1 and n_2 bars φ_2 in one section."
+   },
+   "code": "n_1 = 2\nφ_1 = 20 mm\nn_2 = 2\nφ_2 = 16 mm\nφ_eq = (n_1*φ_1^2 + n_2*φ_2^2)/(n_1*φ_1 + n_2*φ_2)', (7.12)'"
+  },
+  {
+   "id": "en1992-1-1-7-3-4-k2-excentrische-trek",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Coëfficiënt k_2 bij excentrische trek",
+    "en": "Coefficient k_2 for eccentric tension"
+   },
+   "bron": "NEN-EN 1992-1-1 7.3.4(3) (7.13)",
+   "uitleg": {
+    "nl": "Tussenwaarde van k_2 tussen buiging (0,5) en zuivere trek (1,0) uit de grootste en kleinste randrek van de gescheurde doorsnede.",
+    "en": "Intermediate value of k_2 between bending (0.5) and pure tension (1.0) from the largest and smallest edge strain of the cracked section."
+   },
+   "code": "ε_1 = 0.0012\nε_2 = 0.0004\nk_2 = (ε_1 + ε_2)/(2*ε_1)', (7.13)'"
+  },
+  {
+   "id": "en1992-1-1-7-3-4-scheurafstand-grote-staafafstand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Maximale scheurafstand bij grote staafafstand",
+    "en": "Maximum crack spacing for wide bar spacing"
+   },
+   "bron": "NEN-EN 1992-1-1 7.3.4(3) (7.14)",
+   "uitleg": {
+    "nl": "Is de staafafstand groter dan 5(c + φ/2), of ligt er geen hechtende wapening in de trekzone, dan geldt s_r,max = 1,3(h − x) als bovengrens.",
+    "en": "If the bar spacing exceeds 5(c + φ/2), or there is no bonded reinforcement in the tension zone, s_r,max = 1.3(h − x) applies as an upper bound."
+   },
+   "code": "c = 35 mm\nφ = 12 mm\ns = 250 mm\nh = 300 mm\nx = 60 mm\ns_grens = 5*(c + φ/2)\ns_r,max = 1.3*(h - x)', (7.14)'"
+  },
+  {
+   "id": "en1992-1-1-7-3-4-scheurafstand-scheve-wapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Scheurafstand bij wapening scheef op de hoofdspanning",
+    "en": "Crack spacing for reinforcement at an angle to the principal stress"
+   },
+   "bron": "NEN-EN 1992-1-1 7.3.4(4) (7.15)",
+   "uitleg": {
+    "nl": "Bij orthogonale wapening die meer dan 15° afwijkt van de hoofdtrekspanning volgt s_r,max uit de scheurafstanden in y- en z-richting; θ is de hoek tussen de y-wapening en de hoofdtrekspanning.",
+    "en": "For orthogonal reinforcement deviating more than 15° from the principal tensile stress, s_r,max follows from the crack spacings in the y and z directions; θ is the angle between the y reinforcement and the principal tensile stress."
+   },
+   "code": "θ = 30 deg\ns_r,max,y = 200 mm\ns_r,max,z = 250 mm\ns_r,max = 1/(cos(θ)/s_r,max,y + sin(θ)/s_r,max,z) to mm', (7.15)'"
+  },
+  {
+   "id": "en1992-1-1-7-4-2-grensslankheid-met-drukwapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Grenswaarde slankheid l/d met drukwapening en correcties",
+    "en": "Limiting span/depth ratio with compression reinforcement and corrections"
+   },
+   "bron": "NEN-EN 1992-1-1 7.4.2(2) (7.16a), (7.16b), (7.17)",
+   "uitleg": {
+    "nl": "Grensslankheid met drukwapening ρ_druk, de factor 310/σ_s uit (7.17), de factor f_flens (0,8 als de flensbreedte meer dan 3 maal de ribbreedte is) en de factor voor overspanningen boven 7 m onder scheidingswanden (8,5 m bij vlakke plaatvloeren). K volgt uit tabel 7.4N.",
+    "en": "Limiting slenderness with compression reinforcement ρ_druk, the factor 310/σ_s from (7.17), the factor f_flens (0.8 when the flange is wider than 3 times the web) and the factor for spans over 7 m carrying partitions (8.5 m for flat slabs). K follows from table 7.4N."
+   },
+   "code": "K = 1.0\nf_ck = 30 N/mm^2\nf_yk = 500 N/mm^2\nρ = 0.008\nρ_druk = 0.002\nA_s,req = 1080 mm^2\nA_s,prov = 1257 mm^2\nf_flens = 1.0\nl_eff = 8 m\nl_grens = 7 m\nd = 450 mm\nρ_0 = 0.001*sqrt(f_ck/MPa)\nld_basis = if(ρ ≤ ρ_0; 11 + 1.5*sqrt(f_ck/MPa)*ρ_0/ρ + 3.2*sqrt(f_ck/MPa)*max(ρ_0/ρ - 1; 0)^(3/2); 11 + 1.5*sqrt(f_ck/MPa)*ρ_0/(ρ - ρ_druk) + sqrt(f_ck/MPa)*sqrt(ρ_druk/ρ_0)/12)', (7.16a), (7.16b)'\nf_σ = 500 MPa/(f_yk*A_s,req/A_s,prov)', (7.17)'\nf_l = min(l_grens/l_eff; 1)\nld_lim = K*ld_basis*f_σ*f_flens*f_l\nld = l_eff/d\nUC_ld = ld/ld_lim"
+  },
+  {
+   "id": "en1992-1-1-7-4-3-interpolatie-gescheurd-ongescheurd",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Vervorming tussen ongescheurd en volledig gescheurd",
+    "en": "Deformation between uncracked and fully cracked"
+   },
+   "bron": "NEN-EN 1992-1-1 7.4.3(3) (7.18), (7.19)",
+   "uitleg": {
+    "nl": "De vervorming (kromming, rek of doorbuiging) ligt tussen de ongescheurde waarde w_I en de volledig gescheurde waarde w_II; β is 1,0 bij een enkele korte belasting en 0,5 bij langdurige of herhaalde belasting, en σ_sr/σ_s is hier vervangen door M_cr/M.",
+    "en": "The deformation (curvature, strain or deflection) lies between the uncracked value w_I and the fully cracked value w_II; β is 1.0 for a single short-term load and 0.5 for sustained or repeated loading, and σ_sr/σ_s is replaced here by M_cr/M."
+   },
+   "code": "M_cr = 40 kN*m\nM = 70 kN*m\nβ = 0.5\nw_I = 8 mm\nw_II = 25 mm\nζ = if(M > M_cr; 1 - β*(M_cr/M)^2; 0)', (7.19)'\nw = ζ*w_II + (1 - ζ)*w_I', (7.18)'"
+  },
+  {
+   "id": "en1992-1-1-7-4-3-effectieve-elasticiteitsmodulus",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Effectieve elasticiteitsmodulus met kruip",
+    "en": "Effective modulus of elasticity with creep"
+   },
+   "bron": "NEN-EN 1992-1-1 7.4.3(5) (7.20)",
+   "uitleg": {
+    "nl": "Voor belasting die kruip veroorzaakt wordt de totale vervorming berekend met E_c,eff; φ_kruip is de kruipcoëfficiënt φ(∞,t_0) volgens 3.1.4.",
+    "en": "For loads that cause creep the total deformation is calculated with E_c,eff; φ_kruip is the creep coefficient φ(∞,t_0) according to 3.1.4."
+   },
+   "code": "E_cm = 33000 N/mm^2\nφ_kruip = 2.5\nE_c,eff = E_cm/(1 + φ_kruip)', (7.20)'"
+  },
+  {
+   "id": "en1992-1-1-7-4-3-kromming-door-krimp",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Kromming door krimp",
+    "en": "Curvature due to shrinkage"
+   },
+   "bron": "NEN-EN 1992-1-1 7.4.3(6) (7.21)",
+   "uitleg": {
+    "nl": "Kromming door krimp uit het statisch moment S van de wapening en het traagheidsmoment I van de doorsnede (ongescheurd en gescheurd, daarna interpoleren met (7.18)). Volgens de nationale bijlage mag de invloed van krimp op de doorbuiging van vloeren en balken worden verwaarloosd.",
+    "en": "Curvature due to shrinkage from the first moment of area S of the reinforcement and the second moment of area I of the section (uncracked and cracked, then interpolate with (7.18)). According to the Dutch national annex the influence of shrinkage on the deflection of floors and beams may be neglected."
+   },
+   "code": "ε_cs = 0.0004\nE_s = 200000 N/mm^2\nE_c,eff = 9400 N/mm^2\nS = 188400 mm^3\nI = 3.125e9 mm^4\nα_e = E_s/E_c,eff\nκ_cs = ε_cs*α_e*S/I to 1/m', (7.21)'"
+  },
+  {
+   "id": "en1992-1-1-8-2-staafafstand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Minimale vrije ruimte tussen staven",
+    "en": "Minimum clear distance between bars"
+   },
+   "bron": "NEN-EN 1992-1-1 8.2(2)",
+   "uitleg": {
+    "nl": "De vrije ruimte tussen evenwijdige staven is ten minste k_1·φ, d_g + k_2 en 20 mm; nationale bijlage: k_1 = 1 en k_2 = 5 mm.",
+    "en": "The clear distance between parallel bars is at least k_1·φ, d_g + k_2 and 20 mm; Dutch national annex: k_1 = 1 and k_2 = 5 mm."
+   },
+   "code": "φ = 20 mm\nd_g = 32 mm\nk_1 = 1\nk_2 = 5 mm\na_min = max(k_1*φ; d_g + k_2; 20 mm)"
+  },
+  {
+   "id": "en1992-1-1-8-3-doorndiameter-wapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Minimale doorndiameter tegen schade aan de staaf",
+    "en": "Minimum mandrel diameter to avoid damage to the bar"
+   },
+   "bron": "NEN-EN 1992-1-1 8.3(2), tabel 8.1Na",
+   "uitleg": {
+    "nl": "De minimale doorndiameter is een veelvoud n_φ van de staafdiameter; n_φ volgt uit tabel 8.1Na van de nationale bijlage en hangt af van de staafdiameter.",
+    "en": "The minimum mandrel diameter is a multiple n_φ of the bar diameter; n_φ follows from table 8.1Na of the Dutch national annex and depends on the bar diameter."
+   },
+   "code": "φ = 16 mm\nn_φ = 4\nφ_m,min = n_φ*φ"
+  },
+  {
+   "id": "en1992-1-1-8-3-doorndiameter-beton",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Minimale doorndiameter tegen bezwijken van het beton",
+    "en": "Minimum mandrel diameter to avoid concrete failure"
+   },
+   "bron": "NEN-EN 1992-1-1 8.3(3) (8.1)",
+   "uitleg": {
+    "nl": "Doorndiameter uit de trekkracht F_bt aan het begin van de ombuiging; a_b is de halve hart-op-hartafstand loodrecht op het buigvlak (bij een rand: dekking + φ/2) en f_cd is ten hoogste de waarde voor C55/67.",
+    "en": "Mandrel diameter from the tensile force F_bt at the start of the bend; a_b is half the centre-to-centre distance perpendicular to the plane of the bend (near an edge: cover + φ/2) and f_cd is at most the value for C55/67."
+   },
+   "code": "F_bt = 137 kN\na_b = 50 mm\nφ = 20 mm\nf_cd = 20 N/mm^2\nφ_m,min = F_bt*(1/a_b + 1/(2*φ))/f_cd to mm', (8.1)'"
+  },
+  {
+   "id": "en1992-1-1-8-4-2-aanhechtspanning-grote-diameter",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Aanhechtspanning met η_2 voor staven boven 32 mm",
+    "en": "Bond stress with η_2 for bars over 32 mm"
+   },
+   "bron": "NEN-EN 1992-1-1 8.4.2(2) (8.2)",
+   "uitleg": {
+    "nl": "η_2 is 1,0 tot en met φ 32 mm en (132 − φ)/100 daarboven; η_1 is 1,0 bij goede en 0,7 bij andere aanhechtingsomstandigheden.",
+    "en": "η_2 is 1.0 up to φ 32 mm and (132 − φ)/100 above; η_1 is 1.0 for good and 0.7 for other bond conditions."
+   },
+   "code": "φ = 40 mm\nf_ctd = 1.35 N/mm^2\nη_1 = 1.0\nη_2 = if(φ ≤ 32 mm; 1.0; (132 - φ/mm)/100)\nf_bd = 2.25*η_1*η_2*f_ctd', (8.2)'"
+  },
+  {
+   "id": "en1992-1-1-8-4-3-dubbele-staven-net",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Gelijkwaardige diameter dubbele staven in een net",
+    "en": "Equivalent diameter of twin bars in a mesh"
+   },
+   "bron": "NEN-EN 1992-1-1 8.4.3(4)",
+   "uitleg": {
+    "nl": "Bij gepuntlaste netten met dubbele staven wordt in (8.3) gerekend met φ_n = φ·√2.",
+    "en": "For welded mesh with twin bars, (8.3) is applied with φ_n = φ·√2."
+   },
+   "code": "φ = 8 mm\nφ_n = φ*sqrt(2)"
+  },
+  {
+   "id": "en1992-1-1-8-4-4-alfa-coefficienten-trek",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Coëfficiënten α_2, α_3 en α_5 voor trekverankering",
+    "en": "Coefficients α_2, α_3 and α_5 for anchorage in tension"
+   },
+   "bron": "NEN-EN 1992-1-1 8.4.4(1) (8.5), tabel 8.2",
+   "uitleg": {
+    "nl": "Invloed van dekking (c_d volgens figuur 8.3), niet-gelaste dwarswapening (K volgens figuur 8.4; ΣA_st,min = 0,25·A_s bij balken en 0 bij platen) en dwarsdruk p; elke coëfficiënt ligt tussen 0,7 en 1,0 en het product is ten minste 0,7.",
+    "en": "Effect of cover (c_d according to figure 8.3), non-welded transverse reinforcement (K according to figure 8.4; ΣA_st,min = 0.25·A_s for beams and 0 for slabs) and transverse pressure p; each coefficient lies between 0.7 and 1.0 and the product is at least 0.7."
+   },
+   "code": "φ = 20 mm\nc_d = 35 mm\nK = 0.1\nA_s = 314 mm^2\nΣA_st = 157 mm^2\nΣA_st,min = 0.25*A_s\np = 2 N/mm^2\nα_2,recht = min(max(1 - 0.15*(c_d - φ)/φ; 0.7); 1.0)\nα_2,haak = min(max(1 - 0.15*(c_d - 3*φ)/φ; 0.7); 1.0)\nλ = (ΣA_st - ΣA_st,min)/A_s\nα_3 = min(max(1 - K*λ; 0.7); 1.0)\nα_5 = min(max(1 - 0.04*p/MPa; 0.7); 1.0)\nα_235 = max(α_2,recht*α_3*α_5; 0.7)', (8.5)'"
+  },
+  {
+   "id": "en1992-1-1-8-4-4-verankeringslengte-druk-en-gelijkwaardig",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Minimale verankeringslengte druk en gelijkwaardige verankeringslengte",
+    "en": "Minimum anchorage length in compression and equivalent anchorage length"
+   },
+   "bron": "NEN-EN 1992-1-1 8.4.4(1) (8.7), 8.4.4(2)",
+   "uitleg": {
+    "nl": "Minimale lengte voor drukverankering, en de vereenvoudigde gelijkwaardige lengte l_b,eq = α_1·l_b,rqd voor haken en lussen (α_4·l_b,rqd bij een aangelaste dwarsstaaf); α_1 en α_4 uit tabel 8.2.",
+    "en": "Minimum length for anchorage in compression, and the simplified equivalent length l_b,eq = α_1·l_b,rqd for hooks and loops (α_4·l_b,rqd with a welded transverse bar); α_1 and α_4 from table 8.2."
+   },
+   "code": "l_b,rqd = 700 mm\nφ = 20 mm\nα_1 = 0.7\nα_4 = 0.7\nl_b,min,druk = max(0.6*l_b,rqd; 10*φ; 100 mm)', (8.7)'\nl_b,eq = α_1*l_b,rqd\nl_b,eq,gelast = α_4*l_b,rqd"
+  },
+  {
+   "id": "en1992-1-1-8-6-aangelaste-dwarsstaaf",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Verankeringscapaciteit van een aangelaste dwarsstaaf",
+    "en": "Anchorage capacity of a welded transverse bar"
+   },
+   "bron": "NEN-EN 1992-1-1 8.6(2) (8.8N)",
+   "uitleg": {
+    "nl": "Capaciteit F_btd van één dwarsstaaf (φ 14 tot 32 mm) aan de binnenzijde van de hoofdstaaf; c is de dekking loodrecht op beide staven, σ_cm de dwarsdruk en F_wd de afschuifsterkte van de las (hier 0,5·A_s·f_yd). De staalspanning in (8.3) mag met F_btd/A_s worden verlaagd.",
+    "en": "Capacity F_btd of one transverse bar (φ 14 to 32 mm) on the inside of the main bar; c is the cover perpendicular to both bars, σ_cm the transverse pressure and F_wd the shear strength of the weld (here 0.5·A_s·f_yd). The steel stress in (8.3) may be reduced by F_btd/A_s."
+   },
+   "code": "φ_t = 16 mm\nl_t = 150 mm\nc = 30 mm\nA_s = 314 mm^2\nf_ctd = 1.35 N/mm^2\nf_cd = 20 N/mm^2\nf_yd = 435 N/mm^2\nσ_cm = 0 N/mm^2\nF_wd = 0.5*A_s*f_yd to kN\nx = 2*c/φ_t + 1\ny = 0.015 + 0.14*exp(-0.18*x)\nσ_td = min((f_ctd + σ_cm)/y; 3*f_cd)\nl_td = min(1.16*φ_t*sqrt(f_yd/σ_td); l_t)\nF_btd = min(l_td*φ_t*σ_td; F_wd) to kN', (8.8N)'\nΔσ_sd = F_btd/A_s to N/mm^2"
+  },
+  {
+   "id": "en1992-1-1-8-6-aangelaste-dwarsstaaf-dun",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Verankeringscapaciteit dwarsstaaf bij diameters tot 12 mm",
+    "en": "Anchorage capacity of a transverse bar for diameters up to 12 mm"
+   },
+   "bron": "NEN-EN 1992-1-1 8.6(5) (8.9)",
+   "uitleg": {
+    "nl": "Bij staven van 12 mm en dunner bepaalt de las de capaciteit; F_wd is de afschuifsterkte van de las.",
+    "en": "For bars of 12 mm and smaller the weld governs the capacity; F_wd is the shear strength of the weld."
+   },
+   "code": "A_s = 113 mm^2\nf_cd = 20 N/mm^2\nf_yd = 435 N/mm^2\nφ_t = 10 mm\nφ_l = 12 mm\nF_wd = 0.5*A_s*f_yd to kN\nF_btd = min(F_wd; 16*A_s*f_cd*φ_t/φ_l) to kN', (8.9)'"
+  },
+  {
+   "id": "en1992-1-1-8-7-dwarswapening-overlapping",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Dwarswapening in het overlappingsgebied",
+    "en": "Transverse reinforcement in the lap zone"
+   },
+   "bron": "NEN-EN 1992-1-1 8.7.3(1), 8.7.4.1(3)",
+   "uitleg": {
+    "nl": "Bij overlappende staven vanaf φ 20 mm is de dwarswapening ten minste gelijk aan de doorsnede van één overlappende staaf; voor α_3 in (8.10) geldt ΣA_st,min = A_s·σ_sd/f_yd.",
+    "en": "For lapped bars from φ 20 mm the transverse reinforcement is at least the area of one lapped bar; for α_3 in (8.10) ΣA_st,min = A_s·σ_sd/f_yd applies."
+   },
+   "code": "A_s = 314 mm^2\nσ_sd = 350 N/mm^2\nf_yd = 435 N/mm^2\nΣA_st,vereist = 1.0*A_s\nΣA_st,min = 1.0*A_s*σ_sd/f_yd"
+  },
+  {
+   "id": "en1992-1-1-8-8-grote-diameter-dwarswapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Aanvullende dwarswapening bij staven met grote diameter",
+    "en": "Additional transverse reinforcement for large diameter bars"
+   },
+   "bron": "NEN-EN 1992-1-1 8.8(6) (8.12), (8.13)",
+   "uitleg": {
+    "nl": "Voor rechte verankeringen van staven boven 32 mm zonder dwarsdruk: wapening evenwijdig aan en loodrecht op de trekzijde; n_1 is het aantal lagen en n_2 het aantal verankerde staven per laag.",
+    "en": "For straight anchorages of bars over 32 mm without transverse compression: reinforcement parallel and perpendicular to the tension face; n_1 is the number of layers and n_2 the number of anchored bars per layer."
+   },
+   "code": "A_s = 1257 mm^2\nn_1 = 1\nn_2 = 2\nA_sh = 0.25*A_s*n_1', (8.12)'\nA_sv = 0.25*A_s*n_2', (8.13)'"
+  },
+  {
+   "id": "en1992-1-1-8-8-grote-diameter-huidwapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Huidwapening bij staven met grote diameter",
+    "en": "Surface reinforcement for large diameter bars"
+   },
+   "bron": "NEN-EN 1992-1-1 8.8(8)",
+   "uitleg": {
+    "nl": "Huidwapening van ten minste 0,01·A_ct,ext loodrecht op en 0,02·A_ct,ext evenwijdig aan de staven met grote diameter.",
+    "en": "Surface reinforcement of at least 0.01·A_ct,ext perpendicular and 0.02·A_ct,ext parallel to the large diameter bars."
+   },
+   "code": "A_ct,ext = 30000 mm^2\nA_s,surf,loodrecht = 0.01*A_ct,ext\nA_s,surf,evenwijdig = 0.02*A_ct,ext"
+  },
+  {
+   "id": "en1992-1-1-8-9-1-gebundelde-staven",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Gelijkwaardige diameter van een staafbundel",
+    "en": "Equivalent diameter of a bar bundle"
+   },
+   "bron": "NEN-EN 1992-1-1 8.9.1(2) (8.14)",
+   "uitleg": {
+    "nl": "Een bundel van n_b gelijke staven wordt vervangen door één staaf met φ_n = φ·√n_b, hoogstens 55 mm; n_b is hoogstens 4 voor verticale drukstaven en staven in een overlappingslas en anders 3.",
+    "en": "A bundle of n_b equal bars is replaced by one bar with φ_n = φ·√n_b, at most 55 mm; n_b is at most 4 for vertical compression bars and bars in a lap and otherwise 3."
+   },
+   "code": "φ = 25 mm\nn_b = 3\nφ_n = min(φ*sqrt(n_b); 55 mm)', (8.14)'"
+  },
+  {
+   "id": "en1992-1-1-8-10-1-afstand-voorgerekt-staal",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Minimale vrije afstand tussen voorgerekte spanelementen",
+    "en": "Minimum clear spacing between pre-tensioned tendons"
+   },
+   "bron": "NEN-EN 1992-1-1 8.10.1.2(1), figuur 8.14",
+   "uitleg": {
+    "nl": "Vrije afstand horizontaal en verticaal tussen spanelementen met voorgerekt staal; φ is de diameter van het spanelement en d_g de grootste korrel.",
+    "en": "Clear spacing horizontally and vertically between pre-tensioned tendons; φ is the tendon diameter and d_g the maximum aggregate size."
+   },
+   "code": "φ = 12.9 mm\nd_g = 16 mm\na_h = max(d_g + 5 mm; 2*φ; 20 mm)\na_v = max(d_g; 2*φ)"
+  },
+  {
+   "id": "en1992-1-1-8-10-1-afstand-voorspankanalen",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Minimale vrije afstand tussen voorspankanalen",
+    "en": "Minimum clear spacing between ducts"
+   },
+   "bron": "NEN-EN 1992-1-1 8.10.1.3(3), figuur 8.15",
+   "uitleg": {
+    "nl": "Vrije afstand horizontaal en verticaal tussen kanalen voor nagerekt staal; φ is de kanaaldiameter en d_g de grootste korrel.",
+    "en": "Clear spacing horizontally and vertically between post-tensioning ducts; φ is the duct diameter and d_g the maximum aggregate size."
+   },
+   "code": "φ = 80 mm\nd_g = 32 mm\na_h = max(d_g + 5 mm; φ; 50 mm)\na_v = max(d_g; φ; 40 mm)"
+  },
+  {
+   "id": "en1992-1-1-8-10-2-overdrachtslengte",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Overdrachtslengte en spreidingslengte van voorgerekt staal",
+    "en": "Transmission length and dispersion length of pre-tensioned tendons"
+   },
+   "bron": "NEN-EN 1992-1-1 8.10.2.2 (8.15), (8.16), (8.17), (8.18), (8.19)",
+   "uitleg": {
+    "nl": "Aanhechtspanning bij aflaten, basiswaarde en rekenwaarden van de overdrachtslengte, en de spreidingslengte. η_p1 is 2,7 voor gedeukte draad en 3,2 voor strengen; α_1 is 1,0 bij geleidelijk en 1,25 bij plotseling aflaten; α_2 is 0,25 voor ronde draad en 0,19 voor strengen.",
+    "en": "Bond stress at release, basic and design values of the transmission length, and the dispersion length. η_p1 is 2.7 for indented wire and 3.2 for strands; α_1 is 1.0 for gradual and 1.25 for sudden release; α_2 is 0.25 for round wire and 0.19 for strands."
+   },
+   "code": "f_ctm,t = 2.5 N/mm^2\nα_ct = 1.0\nγ_C = 1.5\nη_p1 = 3.2\nη_1 = 1.0\nα_1 = 1.0\nα_2 = 0.19\nφ = 12.9 mm\nσ_pm0 = 1350 N/mm^2\nd = 400 mm\nf_ctd,t = α_ct*0.7*f_ctm,t/γ_C\nf_bpt = η_p1*η_1*f_ctd,t', (8.15)'\nl_pt = α_1*α_2*φ*σ_pm0/f_bpt to mm', (8.16)'\nl_pt1 = 0.8*l_pt', (8.17)'\nl_pt2 = 1.2*l_pt', (8.18)'\nl_disp = sqrt(l_pt^2 + d^2) to mm', (8.19)'"
+  },
+  {
+   "id": "en1992-1-1-8-10-2-verankeringslengte-voorspanstaal",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Verankeringslengte van voorgerekt staal in de UGT",
+    "en": "Anchorage length of pre-tensioned tendons at ULS"
+   },
+   "bron": "NEN-EN 1992-1-1 8.10.2.3 (8.20), (8.21)",
+   "uitleg": {
+    "nl": "Aanhechtsterkte en totale verankeringslengte voor de spanning σ_pd; η_p2 is 1,4 voor gedeukte draad en 1,2 voor 7-draads strengen, σ_pm,eind is de voorspanning na alle verliezen en f_ctd is begrensd op de waarde voor C60/75.",
+    "en": "Bond strength and total anchorage length for the stress σ_pd; η_p2 is 1.4 for indented wire and 1.2 for 7-wire strands, σ_pm,eind is the prestress after all losses and f_ctd is limited to the value for C60/75."
+   },
+   "code": "η_p2 = 1.2\nη_1 = 1.0\nf_ctd = 1.35 N/mm^2\nl_pt2 = 1063 mm\nα_2 = 0.19\nφ = 12.9 mm\nσ_pd = 1500 N/mm^2\nσ_pm,eind = 1100 N/mm^2\nf_bpd = η_p2*η_1*f_ctd', (8.20)'\nl_bpd = l_pt2 + α_2*φ*(σ_pd - σ_pm,eind)/f_bpd to mm', (8.21)'"
+  },
+  {
+   "id": "en1992-1-1-9-2-1-1-minimumwapening-balk-nb",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Minimale langswapening balk volgens de nationale bijlage (zuivere buiging)",
+    "en": "Minimum longitudinal reinforcement of a beam to the Dutch national annex (pure bending)"
+   },
+   "bron": "NEN-EN 1992-1-1 9.2.1.1(1), nationale bijlage",
+   "uitleg": {
+    "nl": "De nationale bijlage vervangt (9.1N): A_s,min is de kleinste van de wapening voor het scheurmoment M_E,min = f_ctm·W en 1,25 maal de in de UGT benodigde wapening. De wapening voor M_E,min is hier bepaald met het rechthoekige spanningsblok van 3.1.7(3) voor een rechthoekige doorsnede.",
+    "en": "The Dutch national annex replaces (9.1N): A_s,min is the smaller of the reinforcement for the cracking moment M_E,min = f_ctm·W and 1.25 times the reinforcement required at ULS. The reinforcement for M_E,min is determined here with the rectangular stress block of 3.1.7(3) for a rectangular section."
+   },
+   "code": "f_ctm = 2.9 N/mm^2\nf_cd = 20 N/mm^2\nf_yd = 435 N/mm^2\nb = 300 mm\nh = 500 mm\nd = 450 mm\nA_s,req = 600 mm^2\nW = b*h^2/6\nM_E,min = f_ctm*W to kN*m\nK = M_E,min/(b*d^2*f_cd)\nz = d*(1 + sqrt(1 - 2*K))/2\nA_s,min1 = M_E,min/(z*f_yd) to mm^2\nA_s,min2 = 1.25*A_s,req\nA_s,min = min(A_s,min1; A_s,min2)"
+  },
+  {
+   "id": "en1992-1-1-9-2-1-1-scheurmoment-met-normaalkracht-nb",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Moment en normaalkracht voor de minimumwapening volgens de nationale bijlage",
+    "en": "Moment and axial force for the minimum reinforcement to the Dutch national annex"
+   },
+   "bron": "NEN-EN 1992-1-1 9.2.1.1(1), nationale bijlage",
+   "uitleg": {
+    "nl": "M_E,min en N_E,min waarvoor de minimumwapening A_s,min1 volgens 6.1 wordt bepaald; η = e·A_c/W met e de excentriciteit M_Ed/N_Ed. De uitkomsten staan voor een drukkracht en voor een trekkracht.",
+    "en": "M_E,min and N_E,min for which the minimum reinforcement A_s,min1 is determined according to 6.1; η = e·A_c/W with e the eccentricity M_Ed/N_Ed. The results are given for a compressive and for a tensile force."
+   },
+   "code": "f_ctm = 2.9 N/mm^2\nM_Ed = 100 kN*m\nN_Ed = 200 kN\nA_c = 150000 mm^2\nW = 12500000 mm^3\ne = M_Ed/N_Ed to mm\nη = e*A_c/W\nM_E,min,druk = f_ctm*W*η/(η - 1) to kN*m\nN_E,min,druk = f_ctm*A_c/(η - 1) to kN\nM_E,min,trek = f_ctm*W*η/(η + 1) to kN*m\nN_E,min,trek = f_ctm*A_c/(η + 1) to kN"
+  },
+  {
+   "id": "en1992-1-1-9-2-1-inklemming-en-oplegwapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Inklemmingsmoment en onderwapening bij de oplegging van een balk",
+    "en": "Fixity moment and bottom reinforcement at a beam support"
+   },
+   "bron": "NEN-EN 1992-1-1 9.2.1.2(1), 9.2.1.4(1)",
+   "uitleg": {
+    "nl": "Ook bij een als vrij aangenomen oplegging wordt gerekend op β_1 maal het veldmoment, en ten minste β_2 maal de veldwapening loopt door tot de eindoplegging; nationale bijlage: β_1 = 0,15 en β_2 = 0,25.",
+    "en": "Even at a support assumed to be simple, β_1 times the span moment is designed for, and at least β_2 times the span reinforcement continues to the end support; Dutch national annex: β_1 = 0.15 and β_2 = 0.25."
+   },
+   "code": "M_veld = 80 kN*m\nA_s,veld = 600 mm^2\nβ_1 = 0.15\nβ_2 = 0.25\nM_oplegging,min = β_1*M_veld\nA_s,oplegging,min = β_2*A_s,veld"
+  },
+  {
+   "id": "en1992-1-1-9-2-1-3-verschuivingsregel",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Verschuiving van de momentenlijn a_l en te verankeren kracht",
+    "en": "Shift of the moment curve a_l and force to be anchored"
+   },
+   "bron": "NEN-EN 1992-1-1 9.2.1.3(2) (9.2), 9.2.1.4(2) (9.3)",
+   "uitleg": {
+    "nl": "Verschuiving a_l bij dwarskrachtwapening en de trekkracht die bij een eindoplegging moet worden verankerd; zonder dwarskrachtwapening en in platen geldt a_l = d. N_Ed is een bijkomende normaalkracht (trek positief).",
+    "en": "Shift a_l with shear reinforcement and the tensile force to be anchored at an end support; without shear reinforcement and in slabs a_l = d. N_Ed is an additional axial force (tension positive)."
+   },
+   "code": "d = 450 mm\nz = 0.9*d\nθ = 45 deg\nα = 90 deg\nV_Ed = 150 kN\nN_Ed = 0 kN\na_l = z*(cot(θ) - cot(α))/2', (9.2)'\nF_Ed = abs(V_Ed)*a_l/z + N_Ed to kN', (9.3)'"
+  },
+  {
+   "id": "en1992-1-1-9-2-2-beugelafstanden-nb",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Maximale afstanden van dwarskrachtwapening in balken",
+    "en": "Maximum spacings of shear reinforcement in beams"
+   },
+   "bron": "NEN-EN 1992-1-1 9.2.2(6) (9.6N), 9.2.2(7) (9.7N), 9.2.2(8) (9.8N), nationale bijlage",
+   "uitleg": {
+    "nl": "Nationale bijlage: s_l,max is de kleinste van 0,75d(1 + cot α) en 300 mm (300 mm als geen dwarskrachtwapening nodig is); opgebogen staven 0,6d(1 + cot α); beugelbenen in dwarsrichting 500 mm bij V_Ed ≤ 0,5·V_Rd,max en anders 0,75d met een maximum van 500 mm.",
+    "en": "Dutch national annex: s_l,max is the smaller of 0.75d(1 + cot α) and 300 mm (300 mm when no shear reinforcement is required); bent-up bars 0.6d(1 + cot α); stirrup legs transversely 500 mm for V_Ed ≤ 0.5·V_Rd,max and otherwise 0.75d with a maximum of 500 mm."
+   },
+   "code": "d = 450 mm\nα = 90 deg\nα_b = 45 deg\nV_Ed = 300 kN\nV_Rd,max = 500 kN\ns_l,max = min(0.75*d*(1 + cot(α)); 300 mm)', (9.6N)'\ns_b,max = 0.6*d*(1 + cot(α_b)) to mm', (9.7N)'\ns_t,max = if(V_Ed ≤ 0.5*V_Rd,max; 500 mm; min(0.75*d; 500 mm))', (9.8N)'"
+  },
+  {
+   "id": "en1992-1-1-9-2-3-wringbeugels",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Maximale afstand van wringbeugels en langsstaven",
+    "en": "Maximum spacing of torsion links and longitudinal bars"
+   },
+   "bron": "NEN-EN 1992-1-1 9.2.3(3), 9.2.3(4)",
+   "uitleg": {
+    "nl": "Wringbeugels hart op hart hoogstens u/8, de eis van 9.2.2(6) en de kleinste afmeting van de doorsnede; langsstaven hoogstens 350 mm uit elkaar met een staaf in elke hoek. u is de omtrek volgens 6.3.2.",
+    "en": "Torsion links at centres of at most u/8, the requirement of 9.2.2(6) and the smallest dimension of the section; longitudinal bars at most 350 mm apart with a bar in each corner. u is the perimeter according to 6.3.2."
+   },
+   "code": "u = 1600 mm\ns_l,max = 300 mm\nb_min = 300 mm\ns_w,max = min(u/8; s_l,max; b_min)\ns_langs,max = 350 mm"
+  },
+  {
+   "id": "en1992-1-1-9-3-1-1-staafafstand-plaat",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Maximale staafafstand en verdeelwapening in platen",
+    "en": "Maximum bar spacing and secondary reinforcement in slabs"
+   },
+   "bron": "NEN-EN 1992-1-1 9.3.1.1(2), 9.3.1.1(3)",
+   "uitleg": {
+    "nl": "Hoofdwapening hoogstens 3h en 400 mm, verdeelwapening 3,5h en 450 mm; bij geconcentreerde lasten of het grootste moment 2h en 250 mm, respectievelijk 3h en 400 mm. De verdeelwapening is ten minste 20 % van de hoofdwapening.",
+    "en": "Main reinforcement at most 3h and 400 mm, secondary reinforcement 3.5h and 450 mm; at concentrated loads or maximum moment 2h and 250 mm, and 3h and 400 mm respectively. The secondary reinforcement is at least 20 % of the main reinforcement."
+   },
+   "code": "h = 200 mm\nA_s,hoofd = 524 mm^2\ns_max,hoofd = min(3*h; 400 mm)\ns_max,verdeel = min(3.5*h; 450 mm)\ns_max,hoofd,geconc = min(2*h; 250 mm)\ns_max,verdeel,geconc = min(3*h; 400 mm)\nA_s,verdeel,min = 0.20*A_s,hoofd"
+  },
+  {
+   "id": "en1992-1-1-9-3-1-2-wapening-bij-opleggingen-plaat",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Wapening bij opleggingen van platen",
+    "en": "Reinforcement at slab supports"
+   },
+   "bron": "NEN-EN 1992-1-1 9.3.1.2(1), 9.3.1.2(2)",
+   "uitleg": {
+    "nl": "De helft van de veldwapening loopt door tot de oplegging; bij niet meegerekende inklemming neemt de bovenwapening 25 % van het veldmoment op (15 % bij een eindoplegging) over 0,2 maal de overspanning.",
+    "en": "Half of the span reinforcement continues to the support; with fixity that is not accounted for, the top reinforcement resists 25 % of the span moment (15 % at an end support) over 0.2 times the span."
+   },
+   "code": "M_veld = 30 kN*m\nA_s,veld = 524 mm^2\nl = 5 m\nA_s,oplegging = 0.5*A_s,veld\nM_boven,tussen = 0.25*M_veld\nM_boven,eind = 0.15*M_veld\nl_boven = 0.2*l"
+  },
+  {
+   "id": "en1992-1-1-9-3-2-dwarskrachtwapening-plaat",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Maximale afstanden van dwarskrachtwapening in platen",
+    "en": "Maximum spacings of shear reinforcement in slabs"
+   },
+   "bron": "NEN-EN 1992-1-1 9.3.2(4) (9.9), (9.10), 9.3.2(5)",
+   "uitleg": {
+    "nl": "Beugels in langsrichting hoogstens 0,75d(1 + cot α), opgebogen staven hoogstens d en in dwarsrichting hoogstens 1,5d; een plaat met dwarskrachtwapening is ten minste 200 mm dik.",
+    "en": "Links longitudinally at most 0.75d(1 + cot α), bent-up bars at most d and transversely at most 1.5d; a slab with shear reinforcement is at least 200 mm thick."
+   },
+   "code": "d = 250 mm\nα = 90 deg\ns_max = 0.75*d*(1 + cot(α))', (9.9)'\ns_max,opgebogen = d', (9.10)'\ns_max,dwars = 1.5*d"
+  },
+  {
+   "id": "en1992-1-1-9-4-1-bovenwapening-middenkolom",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Bovenwapening boven een middenkolom van een vlakke plaatvloer",
+    "en": "Top reinforcement over an internal column of a flat slab"
+   },
+   "bron": "NEN-EN 1992-1-1 9.4.1(2)",
+   "uitleg": {
+    "nl": "De helft van de wapening A_t voor het volledige steunpuntsmoment ligt binnen een breedte van 0,125 maal de veldbreedte aan elke zijde van de kolom.",
+    "en": "Half of the reinforcement A_t for the full support moment lies within a width of 0.125 times the panel width on each side of the column."
+   },
+   "code": "A_t = 2400 mm^2\nl_1 = 6 m\nl_2 = 6 m\nA_s,kolomzone = 0.5*A_t\nb_kolomzone = 0.125*l_1 + 0.125*l_2"
+  },
+  {
+   "id": "en1992-1-1-9-4-3-ponswapening-minimum",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Minimale ponswapening en afstanden",
+    "en": "Minimum punching shear reinforcement and spacings"
+   },
+   "bron": "NEN-EN 1992-1-1 9.4.3(1), 9.4.3(2) (9.11)",
+   "uitleg": {
+    "nl": "Minimale doorsnede van één beugelbeen uit de radiale en tangentiële afstand; radiaal hoogstens 0,75d, tangentieel hoogstens 1,5d binnen de eerste controle-omtrek en 2d daarbuiten.",
+    "en": "Minimum area of one link leg from the radial and tangential spacing; radially at most 0.75d, tangentially at most 1.5d within the first control perimeter and 2d outside it."
+   },
+   "code": "f_ck = 30 N/mm^2\nf_yk = 500 N/mm^2\nd = 200 mm\ns_r = 150 mm\ns_t = 300 mm\nα = 90 deg\nA_sw,min = 0.08*sqrt(f_ck/MPa)/(f_yk/MPa)*s_r*s_t/(1.5*sin(α) + cos(α)) to mm^2', (9.11)'\ns_r,max = 0.75*d\ns_t,max,binnen = 1.5*d\ns_t,max,buiten = 2*d"
+  },
+  {
+   "id": "en1992-1-1-9-5-2-maximumwapening-kolom-nb",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Maximale langswapening kolom volgens de nationale bijlage",
+    "en": "Maximum longitudinal reinforcement of a column to the Dutch national annex"
+   },
+   "bron": "NEN-EN 1992-1-1 9.5.2(3), nationale bijlage",
+   "uitleg": {
+    "nl": "Nationale bijlage: 0,04·A_c voor kolommen met overlappingslassen (0,08·A_c in de doorsnede met de las) en 0,08·A_c voor kolommen zonder overlappingslassen.",
+    "en": "Dutch national annex: 0.04·A_c for columns with laps (0.08·A_c in the section with the lap) and 0.08·A_c for columns without laps."
+   },
+   "code": "b = 300 mm\nh = 300 mm\nA_c = b*h\nA_s,max,met_las = 0.04*A_c\nA_s,max,in_las = 0.08*A_c\nA_s,max,zonder_las = 0.08*A_c"
+  },
+  {
+   "id": "en1992-1-1-9-5-3-dwarswapening-kolom",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Dwarswapening in kolommen: diameter en afstand",
+    "en": "Transverse reinforcement in columns: diameter and spacing"
+   },
+   "bron": "NEN-EN 1992-1-1 9.5.3(1), 9.5.3(3), 9.5.3(4)",
+   "uitleg": {
+    "nl": "Beugeldiameter ten minste 6 mm en een kwart van de grootste langsstaaf; afstand hoogstens 20 maal de kleinste langsstaaf, de kleinste kolomafmeting en 400 mm, met factor 0,6 nabij balken en platen en bij overlappingen van staven boven 14 mm.",
+    "en": "Link diameter at least 6 mm and a quarter of the largest longitudinal bar; spacing at most 20 times the smallest longitudinal bar, the smallest column dimension and 400 mm, with a factor 0.6 near beams and slabs and at laps of bars over 14 mm."
+   },
+   "code": "φ_l,max = 20 mm\nφ_l,min = 16 mm\nb_min = 300 mm\nφ_t,min = max(6 mm; φ_l,max/4)\ns_cl,tmax = min(20*φ_l,min; b_min; 400 mm)\ns_cl,red = 0.6*s_cl,tmax"
+  },
+  {
+   "id": "en1992-1-1-9-6-wandwapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Wapening in wanden: grenzen en afstanden",
+    "en": "Reinforcement in walls: limits and spacings"
+   },
+   "bron": "NEN-EN 1992-1-1 9.6.2, 9.6.3, 9.6.4(1), nationale bijlage",
+   "uitleg": {
+    "nl": "Nationale bijlage: A_s,vmin = 0 en A_s,hmin = 0 (aanbevolen 0,002·A_c, en 25 % van de verticale wapening of 0,001·A_c), A_s,vmax = 0,04·A_c. Verticale staven hoogstens 3h en 400 mm uit elkaar, horizontale 400 mm; boven 0,02·A_c verticale wapening zijn beugels nodig.",
+    "en": "Dutch national annex: A_s,vmin = 0 and A_s,hmin = 0 (recommended 0.002·A_c, and 25 % of the vertical reinforcement or 0.001·A_c), A_s,vmax = 0.04·A_c. Vertical bars at most 3h and 400 mm apart, horizontal 400 mm; above 0.02·A_c vertical reinforcement links are required."
+   },
+   "code": "h = 200 mm\nb = 1000 mm\nA_s,v = 786 mm^2\nρ_v,min = 0\nA_c = b*h\nA_s,vmin = ρ_v,min*A_c\nA_s,vmax = 0.04*A_c\nA_s,hmin,aanbevolen = max(0.25*A_s,v; 0.001*A_c)\ns_v,max = min(3*h; 400 mm)\ns_h,max = 400 mm\nA_s,v,beugelgrens = 0.02*A_c"
+  },
+  {
+   "id": "en1992-1-1-9-7-gedrongen-ligger",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Minimumnet in gedrongen liggers",
+    "en": "Minimum mesh in deep beams"
+   },
+   "bron": "NEN-EN 1992-1-1 9.7(1), 9.7(2)",
+   "uitleg": {
+    "nl": "Aan elke zijde en in elke richting ten minste 0,001·A_c en 150 mm² per meter; maasafstand hoogstens tweemaal de dikte en 300 mm. Hier per strook van breedte b_strook.",
+    "en": "On each face and in each direction at least 0.001·A_c and 150 mm² per metre; bar spacing at most twice the thickness and 300 mm. Here per strip of width b_strook."
+   },
+   "code": "t = 300 mm\nb_strook = 1 m\nA_s,dbmin = max(0.001*t*b_strook; 150 mm^2*b_strook/(1 m)) to mm^2\ns_max = min(2*t; 300 mm)"
+  },
+  {
+   "id": "en1992-1-1-9-8-2-2-verankering-funderingsvoet",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Te verankeren trekkracht in een funderingsvoet",
+    "en": "Tensile force to be anchored in a footing"
+   },
+   "bron": "NEN-EN 1992-1-1 9.8.2.2 (9.13)",
+   "uitleg": {
+    "nl": "Trekkracht F_s op afstand x van de rand uit de resultante R van de gronddruk; vereenvoudigd met e = 0,15·b, z_i = 0,9·d en x = h/2 voor rechte staven, bij gelijkmatige gronddruk σ_gd. B is de voetbreedte in de beschouwde richting, L de breedte loodrecht daarop en b de kolombreedte.",
+    "en": "Tensile force F_s at distance x from the edge from the resultant R of the ground pressure; simplified with e = 0.15·b, z_i = 0.9·d and x = h/2 for straight bars, with uniform ground pressure σ_gd. B is the footing width in the direction considered, L the width perpendicular to it and b the column width."
+   },
+   "code": "σ_gd = 200 kN/m^2\nB = 2.0 m\nL = 2.0 m\nb = 400 mm\nh = 500 mm\nd = 440 mm\nx = h/2\nR = σ_gd*x*L to kN\nz_e = (B - b)/2 + 0.15*b - x/2 to mm\nz_i = 0.9*d\nF_s = R*z_e/z_i to kN', (9.13)'"
+  },
+  {
+   "id": "en1992-1-1-9-8-4-splijtkracht-voet-op-rots",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Splijtkracht in een kolomvoet op rots",
+    "en": "Splitting force in a column footing on rock"
+   },
+   "bron": "NEN-EN 1992-1-1 9.8.4(2) (9.14)",
+   "uitleg": {
+    "nl": "Splijtkracht als de gronddruk in de UGT groter is dan 5 MPa; c is de kolombreedte en h de kleinste van de voetbreedte en de voethoogte.",
+    "en": "Splitting force when the ground pressure at ULS exceeds 5 MPa; c is the column width and h the smaller of the footing width and the footing height."
+   },
+   "code": "N_Ed = 2000 kN\nc = 400 mm\nh = 1000 mm\nf_yd = 435 N/mm^2\nF_s = 0.25*(1 - c/h)*N_Ed', (9.14)'\nA_s = F_s/f_yd to mm^2"
+  },
+  {
+   "id": "en1992-1-1-9-8-5-boorpaal-minimumwapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Minimale langswapening van een boorpaal",
+    "en": "Minimum longitudinal reinforcement of a bored pile"
+   },
+   "bron": "NEN-EN 1992-1-1 9.8.5(3), tabel 9.6N",
+   "uitleg": {
+    "nl": "A_s,bpmin als deel ρ_bp van de paaldoorsnede; ρ_bp (of een vaste oppervlakte) volgt uit tabel 9.6N en hangt af van A_c. Nationale bijlage: staven ten minste 12 mm en ten minste vier staven.",
+    "en": "A_s,bpmin as a fraction ρ_bp of the pile cross-section; ρ_bp (or a fixed area) follows from table 9.6N and depends on A_c. Dutch national annex: bars at least 12 mm and at least four bars."
+   },
+   "code": "D = 600 mm\nρ_bp = 0.005\nA_c = pi*D^2/4\nA_s,bpmin = ρ_bp*A_c to mm^2"
+  },
+  {
+   "id": "en1992-1-1-9-10-2-2-trekband-omtrek",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Trekband langs de omtrek",
+    "en": "Peripheral tie"
+   },
+   "bron": "NEN-EN 1992-1-1 9.10.2.2(2) (9.15)",
+   "uitleg": {
+    "nl": "Trekkracht in de omtrektrekband uit de lengte van de eindoverspanning. Nationale bijlage: q_1 = 10 kN/m en Q_2 = 70 kN voor gevolgklassen 2b en 3, en nul voor 1 en 2a; de wapening mag op de karakteristieke sterkte worden berekend.",
+    "en": "Tensile force in the peripheral tie from the length of the end span. Dutch national annex: q_1 = 10 kN/m and Q_2 = 70 kN for consequence classes 2b and 3, and zero for 1 and 2a; the reinforcement may be designed at its characteristic strength."
+   },
+   "code": "l_i = 6 m\nq_1 = 10 kN/m\nQ_2 = 70 kN\nf_yk = 500 N/mm^2\nF_tie,per = max(l_i*q_1; Q_2)', (9.15)'\nA_s = F_tie,per/f_yk to mm^2"
+  },
+  {
+   "id": "en1992-1-1-9-10-2-3-inwendige-trekbanden",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Inwendige trekbanden",
+    "en": "Internal ties"
+   },
+   "bron": "NEN-EN 1992-1-1 9.10.2.3(3), 9.10.2.3(4) (9.16)",
+   "uitleg": {
+    "nl": "Verdeelde inwendige trekband per meter breedte, en de kracht als de trekbanden langs een balk zijn gegroepeerd. Nationale bijlage: F_tie,int = 20 kN/m, q_3 = 20 kN/m en Q_4 = 70 kN voor gevolgklassen 2b en 3, en nul voor 1 en 2a.",
+    "en": "Distributed internal tie per metre width, and the force when the ties are grouped along a beam. Dutch national annex: F_tie,int = 20 kN/m, q_3 = 20 kN/m and Q_4 = 70 kN for consequence classes 2b and 3, and zero for 1 and 2a."
+   },
+   "code": "f_tie,int = 20 kN/m\nb_strook = 1 m\nq_3 = 20 kN/m\nQ_4 = 70 kN\nl_1 = 6 m\nl_2 = 7.2 m\nf_yk = 500 N/mm^2\nA_s,int = f_tie,int*b_strook/f_yk to mm^2\nF_tie = max(q_3*(l_1 + l_2)/2; Q_4)', (9.16)'\nA_s,balk = F_tie/f_yk to mm^2"
+  },
+  {
+   "id": "en1992-1-1-9-10-2-4-trekband-kolom-en-wand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Horizontale trekband aan randkolommen en wanden",
+    "en": "Horizontal ties to edge columns and walls"
+   },
+   "bron": "NEN-EN 1992-1-1 9.10.2.4(2)",
+   "uitleg": {
+    "nl": "Kracht per meter gevel, voor een kolom begrensd op F_tie,col. Nationale bijlage: f_tie,fac = 20 kN/m en F_tie,col = 150 kN voor gevolgklassen 2b en 3, en nul voor 1 en 2a.",
+    "en": "Force per metre of facade, for a column limited to F_tie,col. Dutch national annex: f_tie,fac = 20 kN/m and F_tie,col = 150 kN for consequence classes 2b and 3, and zero for 1 and 2a."
+   },
+   "code": "f_tie,fac = 20 kN/m\nF_tie,col = 150 kN\na_kolom = 5.4 m\nf_yk = 500 N/mm^2\nF_kolom = min(f_tie,fac*a_kolom; F_tie,col)\nA_s = F_kolom/f_yk to mm^2"
+  },
+  {
+   "id": "en1992-1-1-10-3-1-1-sterkte-na-warmtebehandeling",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Druksterkte na versnelde verharding",
+    "en": "Compressive strength after heat curing"
+   },
+   "bron": "NEN-EN 1992-1-1 10.3.1.1(3) (10.1)",
+   "uitleg": {
+    "nl": "Gemiddelde druksterkte op t dagen uit de sterkte f_cmp die op t_p dagen na de warmtebehandeling is gemeten (t_p < t).",
+    "en": "Mean compressive strength at t days from the strength f_cmp measured at t_p days after heat curing (t_p < t)."
+   },
+   "code": "f_cm = 48 N/mm^2\nf_cmp = 30 N/mm^2\nt_p = 1\nt = 7\nf_cm,t = f_cmp + (f_cm - f_cmp)/log10(28 - t_p + 1)*log10(t - t_p + 1)', (10.1)'"
+  },
+  {
+   "id": "en1992-1-1-10-3-2-gelijkwaardige-tijd-relaxatie",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Gelijkwaardige tijd voor relaxatie bij warmtebehandeling",
+    "en": "Equivalent time for relaxation with heat curing"
+   },
+   "bron": "NEN-EN 1992-1-1 10.3.2.1(2) (10.2)",
+   "uitleg": {
+    "nl": "Uren die bij de tijd na het spannen worden opgeteld in de relaxatiefuncties van 3.3.2(7); hier voor drie tijdsintervallen met temperatuur T_i (°C) en duur Δt_i (uren).",
+    "en": "Hours added to the time after tensioning in the relaxation functions of 3.3.2(7); here for three intervals with temperature T_i (°C) and duration Δt_i (hours)."
+   },
+   "code": "T_max = 60\nT_1 = 40\nΔt_1 = 3\nT_2 = 60\nΔt_2 = 8\nT_3 = 40\nΔt_3 = 3\nt_eq = 1.14^(T_max - 20)/(T_max - 20)*((T_1 - 20)*Δt_1 + (T_2 - 20)*Δt_2 + (T_3 - 20)*Δt_3)', (10.2)'"
+  },
+  {
+   "id": "en1992-1-1-10-5-2-thermisch-voorspanverlies",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Thermisch voorspanverlies bij warmtebehandeling",
+    "en": "Thermal prestress loss with heat curing"
+   },
+   "bron": "NEN-EN 1992-1-1 10.5.2(1) (10.3)",
+   "uitleg": {
+    "nl": "Verlies van voorspankracht door het temperatuurverschil ΔT tussen de hoogste en de begintemperatuur van het beton bij de spanelementen; vervalt bij voorverwarmde spanelementen.",
+    "en": "Loss of prestressing force from the temperature difference ΔT between the maximum and initial temperature of the concrete near the tendons; not applicable when the tendons are preheated."
+   },
+   "code": "A_p = 930 mm^2\nE_p = 195000 N/mm^2\nα_c = 1.0e-5/K\nΔT = 40 K\nΔP_θ = 0.5*A_p*E_p*α_c*ΔT to kN', (10.3)'"
+  },
+  {
+   "id": "en1992-1-1-10-9-2-wand-vloerverbinding",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Verticale belasting op een wand-vloerverbinding zonder en met wapening",
+    "en": "Vertical load on a wall-to-floor connection without and with reinforcement"
+   },
+   "bron": "NEN-EN 1992-1-1 10.9.2(2)",
+   "uitleg": {
+    "nl": "Zonder bijzondere wapening tot 0,5·h·f_cd per lengte; met wapening volgens figuur 10.1 (φ ≥ 6 mm, afstand hoogstens h en 200 mm) tot 0,6·h·f_cd.",
+    "en": "Without special reinforcement up to 0.5·h·f_cd per unit length; with reinforcement according to figure 10.1 (φ ≥ 6 mm, spacing at most h and 200 mm) up to 0.6·h·f_cd."
+   },
+   "code": "h = 200 mm\nf_cd = 20 N/mm^2\nn_Ed = 1500 kN/m\nn_Rd,zonder = 0.5*h*f_cd to kN/m\nn_Rd,met = 0.6*h*f_cd to kN/m\nUC = n_Ed/n_Rd,zonder"
+  },
+  {
+   "id": "en1992-1-1-10-9-3-dwarskracht-in-langsvoeg",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Dwarskracht in de langsvoeg tussen vloerelementen",
+    "en": "Shear force in the longitudinal joint between floor units"
+   },
+   "bron": "NEN-EN 1992-1-1 10.9.3(5) (10.4)",
+   "uitleg": {
+    "nl": "Dwarskracht per lengte in de voeg bij gelijkmatig verdeelde veranderlijke belasting, als geen nauwkeuriger berekening is gemaakt; b_e is de elementbreedte.",
+    "en": "Shear force per unit length in the joint for uniformly distributed variable load, when no more accurate analysis is made; b_e is the unit width."
+   },
+   "code": "q_Ed = 5 kN/m^2\nb_e = 1.2 m\nv_Ed = q_Ed*b_e/3 to kN/m', (10.4)'"
+  },
+  {
+   "id": "en1992-1-1-10-9-4-3-drukverbinding",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Dwarswapening bij zacht oplegmateriaal en droge verbinding",
+    "en": "Transverse reinforcement at soft bearings and dry connection"
+   },
+   "bron": "NEN-EN 1992-1-1 10.9.4.3(3), 10.9.4.3(5) (10.5)",
+   "uitleg": {
+    "nl": "Wapening in elk oppervlak tegen de uitzetting van zacht oplegmateriaal; t is de dikte en h de afmeting van het oplegmateriaal in de richting van de wapening. Bij een droge verbinding is de gemiddelde oplegspanning hoogstens 0,3·f_cd.",
+    "en": "Reinforcement in each surface against the expansion of soft bearing material; t is the thickness and h the dimension of the bearing in the direction of the reinforcement. In a dry connection the average bearing stress is at most 0.3·f_cd."
+   },
+   "code": "F_Ed = 500 kN\nt = 10 mm\nh = 150 mm\nf_yd = 435 N/mm^2\nf_cd = 20 N/mm^2\nA_s = 0.25*(t/h)*F_Ed/f_yd to mm^2', (10.5)'\nσ_droog,max = 0.3*f_cd"
+  },
+  {
+   "id": "en1992-1-1-10-9-4-3-mortelvoeg-nb",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Sterkte van een mortelvoeg volgens de nationale bijlage",
+    "en": "Strength of a mortar joint to the Dutch national annex"
+   },
+   "bron": "NEN-EN 1992-1-1 10.9.4.3(8), nationale bijlage",
+   "uitleg": {
+    "nl": "Rekenwaarde f_vd = k_1·k_2·f_cd. k_1 hangt af van de uitvoering (0,9 aangieten of injecteren, 0,7 ondersabelen, 0,3 of 0,7 speciebed of onderpompen); f_md is 0,6 maal de karakteristieke kubusdruksterkte van de mortel; v is de voegdikte, bij een niet-opgesloten voeg de nominale dikte plus 20 mm; b en x_u zijn breedte en lengte van het gedrukte voegvlak.",
+    "en": "Design value f_vd = k_1·k_2·f_cd. k_1 depends on the execution (0.9 pouring or injecting, 0.7 dry packing, 0.3 or 0.7 mortar bed or pumping); f_md is 0.6 times the characteristic cube strength of the mortar; v is the joint thickness, for an unconfined joint the nominal thickness plus 20 mm; b and x_u are width and length of the compressed joint area."
+   },
+   "code": "f_cd = 20 N/mm^2\nf_ck,mortel = 45 N/mm^2\nk_1 = 0.7\nk_5 = 0.5\nb = 300 mm\nx_u = 300 mm\nv_0 = 20 mm\nv = v_0 + 20 mm\nf_md = 0.6*f_ck,mortel\nk_3 = min(k_5*f_md/f_cd; 1)\nk_4 = min(b/v; x_u/v)\nk_2 = k_3*(5*(1 - k_3) + k_4^2)/(5*(1 - k_3) + k_3*k_4^2)\nf_vd = k_1*k_2*f_cd"
+  },
+  {
+   "id": "en1992-1-1-10-9-4-5-lusverbinding-nb",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Dwarswapening en aantal lussen in een lusverbinding",
+    "en": "Transverse reinforcement and number of loops in a loop connection"
+   },
+   "bron": "NEN-EN 1992-1-1 10.9.4.5(3), nationale bijlage",
+   "uitleg": {
+    "nl": "Totale dwarswapening A_sd binnen de lussen; A_s en φ horen bij één lusstaaf, s_r is de afstand van de buitenste lus tot de plaatrand en l_1 de rechte overlapping plus de binnenmiddellijn van de lus min 20 mm. n is het aantal lussenparen voor de dwarskracht.",
+    "en": "Total transverse reinforcement A_sd within the loops; A_s and φ belong to one loop bar, s_r is the distance from the outer loop to the slab edge and l_1 the straight overlap plus the inner diameter of the loop minus 20 mm. n is the number of loop pairs for the shear force."
+   },
+   "code": "f_yk = 500 N/mm^2\nf_ctk,0,05 = 2.0 N/mm^2\nγ_C = 1.5\nγ_S = 1.15\nφ = 10 mm\nA_s = 78.5 mm^2\ns_r = 60 mm\nl_1 = 200 mm\nV_Ed = 100 kN\nf_yd = f_yk/γ_S\na = min(0.5 + 0.05*s_r/φ; 1)\nA_sd = max(A_s*(f_yk/f_ctk,0,05*γ_C/γ_S/(a*(40 + 1.6*l_1/φ)) - 4); 0 mm^2)\nn = V_Ed/(f_yd*A_s)"
+  },
+  {
+   "id": "en1992-1-1-10-9-4-7-verankering-bij-steunpunt",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Niet-dragende randafstand bij een steunpunt",
+    "en": "Ineffective edge distance at a support"
+   },
+   "bron": "NEN-EN 1992-1-1 10.9.4.7(1)",
+   "uitleg": {
+    "nl": "Afstand d_i vanaf de rand waarbinnen de oplegging niet draagt: dekking plus maatafwijking, bij verticaal gebogen staven vermeerderd met de buigstraal.",
+    "en": "Distance d_i from the edge within which the bearing is not effective: cover plus deviation, increased by the bend radius for vertically bent bars."
+   },
+   "code": "c_i = 30 mm\nΔa_i = 10 mm\nr_i = 40 mm\nd_i,haarspeld = c_i + Δa_i\nd_i,gebogen = c_i + Δa_i + r_i"
+  },
+  {
+   "id": "en1992-1-1-10-9-5-2-opleglengte",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Nominale opleglengte van een vrije oplegging",
+    "en": "Nominal bearing length of a simple support"
+   },
+   "bron": "NEN-EN 1992-1-1 10.9.5.2 (10.6)",
+   "uitleg": {
+    "nl": "Opleglengte uit de netto-opleglengte a_1 (ten minste de waarde uit tabel 10.2), de niet-dragende randafstanden a_2 en a_3 (tabellen 10.3 en 10.4) en de toleranties Δa_2 (tabel 10.5) en Δa_3 = l_n/2500. f_Rd is 0,4·f_cd bij een droge verbinding en anders de sterkte van het oplegmateriaal met een maximum van 0,85·f_cd.",
+    "en": "Bearing length from the net bearing length a_1 (at least the value from table 10.2), the ineffective edge distances a_2 and a_3 (tables 10.3 and 10.4) and the tolerances Δa_2 (table 10.5) and Δa_3 = l_n/2500. f_Rd is 0.4·f_cd for a dry connection and otherwise the strength of the bearing material with a maximum of 0.85·f_cd."
+   },
+   "code": "F_Ed = 300 kN\nb_1 = 300 mm\nf_cd = 20 N/mm^2\na_1,min = 90 mm\na_2 = 15 mm\na_3 = 15 mm\nΔa_2 = 10 mm\nl_n = 8 m\nf_Rd = 0.4*f_cd\na_1 = max(F_Ed/(b_1*f_Rd); a_1,min) to mm\nΔa_3 = l_n/2500 to mm\na = a_1 + a_2 + a_3 + sqrt(Δa_2^2 + Δa_3^2) to mm', (10.6)'"
+  },
+  {
+   "id": "en1992-1-1-10-9-8-plaatdikte-prefab-nb",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Minimale plaatdikte van een geprefabriceerde plaat met kleine overspanning",
+    "en": "Minimum thickness of a precast slab with a small span"
+   },
+   "bron": "NEN-EN 1992-1-1 10.9.8(2), nationale bijlage",
+   "uitleg": {
+    "nl": "Bij een overspanning tot 1,2 m mag de plaatdikte worden verminderd tot 20 mm + 0,05·l, met een minimum van 50 mm.",
+    "en": "For a span up to 1.2 m the slab thickness may be reduced to 20 mm + 0.05·l, with a minimum of 50 mm."
+   },
+   "code": "l = 900 mm\nh_min = max(20 mm + 0.05*l; 50 mm)"
+  },
+  {
+   "id": "en1992-1-1-11-3-1-lichtbeton-treksterkte-en-elasticiteit",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Lichtbeton: treksterkte en elasticiteitsmodulus",
+    "en": "Lightweight concrete: tensile strength and modulus of elasticity"
+   },
+   "bron": "NEN-EN 1992-1-1 11.3.1(3) (11.1), 11.3.2(1) (11.2)",
+   "uitleg": {
+    "nl": "De treksterkte en de elasticiteitsmodulus van normaalbeton worden vermenigvuldigd met η_1 en η_E; ρ is de ovendroge volumieke massa (voor η_1 de bovengrens van de klasse uit tabel 11.1).",
+    "en": "The tensile strength and modulus of elasticity of normal concrete are multiplied by η_1 and η_E; ρ is the oven-dry density (for η_1 the upper limit of the class from table 11.1)."
+   },
+   "code": "ρ = 1800 kg/m^3\nf_ctm = 2.9 N/mm^2\nE_cm = 33000 N/mm^2\nη_1 = 0.40 + 0.60*ρ/(2200 kg/m^3)', (11.1)'\nη_E = (ρ/(2200 kg/m^3))^2', (11.2)'\nf_lctm = η_1*f_ctm\nE_lcm = η_E*E_cm"
+  },
+  {
+   "id": "en1992-1-1-11-3-3-lichtbeton-kruip-en-krimp",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Lichtbeton: kruip en uitdrogingskrimp",
+    "en": "Lightweight concrete: creep and drying shrinkage"
+   },
+   "bron": "NEN-EN 1992-1-1 11.3.3(1), 11.3.3(2)",
+   "uitleg": {
+    "nl": "De kruipcoëfficiënt van normaalbeton maal (ρ/2200)², de kruiprek daarna maal η_2 (1,3 tot en met LC16/18, anders 1,0); de uitdrogingskrimp maal η_3 (1,5 tot en met LC16/18, anders 1,2).",
+    "en": "The creep coefficient of normal concrete times (ρ/2200)², the creep strain then times η_2 (1.3 up to LC16/18, otherwise 1.0); the drying shrinkage times η_3 (1.5 up to LC16/18, otherwise 1.2)."
+   },
+   "code": "ρ = 1800 kg/m^3\nφ_kruip = 2.5\nε_cd = 0.00040\nη_2 = 1.0\nη_3 = 1.2\nφ_l = φ_kruip*(ρ/(2200 kg/m^3))^2\nφ_l,rek = η_2*φ_l\nε_lcd = η_3*ε_cd"
+  },
+  {
+   "id": "en1992-1-1-11-3-5-lichtbeton-rekenwaarden-sterkte",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Lichtbeton: rekenwaarde druk- en treksterkte",
+    "en": "Lightweight concrete: design compressive and tensile strength"
+   },
+   "bron": "NEN-EN 1992-1-1 11.3.5 (11.3.15), (11.3.16)",
+   "uitleg": {
+    "nl": "Rekenwaarden met α_lcc en α_lct; nationale bijlage: beide 0,85. f_lctk is de karakteristieke treksterkte van het lichtbeton (η_1 maal de waarde van normaalbeton).",
+    "en": "Design values with α_lcc and α_lct; Dutch national annex: both 0.85. f_lctk is the characteristic tensile strength of the lightweight concrete (η_1 times the value for normal concrete)."
+   },
+   "code": "f_lck = 30 N/mm^2\nf_ctk,0,05 = 2.0 N/mm^2\nη_1 = 0.891\nα_lcc = 0.85\nα_lct = 0.85\nγ_C = 1.5\nf_lcd = α_lcc*f_lck/γ_C', (11.3.15)'\nf_lctk = η_1*f_ctk,0,05\nf_lctd = α_lct*f_lctk/γ_C', (11.3.16)'"
+  },
+  {
+   "id": "en1992-1-1-11-3-7-lichtbeton-opgesloten",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Lichtbeton: sterkte en rekken van opgesloten beton",
+    "en": "Lightweight concrete: strength and strains of confined concrete"
+   },
+   "bron": "NEN-EN 1992-1-1 11.3.7(1) (11.3.24), (11.3.26), (11.3.27)",
+   "uitleg": {
+    "nl": "Verhoogde sterkte en rekken bij een zijdelingse drukspanning σ_2; k is 1,1 bij zand als fijn toeslagmateriaal en 1,0 bij alleen lichte toeslagmaterialen; ε_lc2 en ε_lcu2 volgen uit tabel 11.3.1.",
+    "en": "Increased strength and strains with a lateral compressive stress σ_2; k is 1.1 with sand as fine aggregate and 1.0 with lightweight aggregates only; ε_lc2 and ε_lcu2 follow from table 11.3.1."
+   },
+   "code": "f_lck = 30 N/mm^2\nσ_2 = 3 N/mm^2\nk = 1.1\nε_lc2 = 0.0020\nε_lcu2 = 0.0031\nf_lck,c = f_lck*(1.0 + k*σ_2/f_lck)', (11.3.24)'\nε_lc2,c = ε_lc2*(f_lck,c/f_lck)^2', (11.3.26)'\nε_lcu2,c = ε_lcu2 + 0.2*σ_2/f_lck', (11.3.27)'"
+  },
+  {
+   "id": "en1992-1-1-11-6-1-lichtbeton-dwarskracht-zonder-wapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Lichtbeton: dwarskrachtweerstand zonder dwarskrachtwapening",
+    "en": "Lightweight concrete: shear resistance without shear reinforcement"
+   },
+   "bron": "NEN-EN 1992-1-1 11.6.1(1) (11.6.2)",
+   "uitleg": {
+    "nl": "Als (6.2) maar met η_1, C_lRd,c = 0,15/γ_C, v_l,min = 0,028·k^(3/2)·√f_lck en k_1 = 0,15 (nationale bijlage).",
+    "en": "As (6.2) but with η_1, C_lRd,c = 0.15/γ_C, v_l,min = 0.028·k^(3/2)·√f_lck and k_1 = 0.15 (Dutch national annex)."
+   },
+   "code": "b_w = 300 mm\nd = 450 mm\nf_lck = 30 N/mm^2\nγ_C = 1.5\nρ_l = 0.01\nσ_cp = 0 N/mm^2\nη_1 = 0.891\nk_1 = 0.15\nk = min(1 + sqrt(200 mm/d); 2.0)\nC_lRd,c = 0.15/γ_C\nv_l,min = 0.028*k^(3/2)*sqrt(f_lck/MPa)*MPa to N/mm^2\nV_lRd,c = max(C_lRd,c*η_1*k*(100*ρ_l*f_lck/MPa)^(1/3)*MPa + k_1*σ_cp; η_1*v_l,min + k_1*σ_cp)*b_w*d to kN', (11.6.2)'"
+  },
+  {
+   "id": "en1992-1-1-11-6-2-lichtbeton-bovengrens-dwarskracht",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Lichtbeton: bovengrens van de dwarskracht",
+    "en": "Lightweight concrete: upper limit of the shear force"
+   },
+   "bron": "NEN-EN 1992-1-1 11.6.2 (11.6.5), (11.6.6N)",
+   "uitleg": {
+    "nl": "De dwarskracht zonder reductie β is hoogstens 0,5·b_w·d·ν_l·f_lcd, met ν_l = 0,5(1 − f_lck/250).",
+    "en": "The shear force without reduction β is at most 0.5·b_w·d·ν_l·f_lcd, with ν_l = 0.5(1 − f_lck/250)."
+   },
+   "code": "b_w = 300 mm\nd = 450 mm\nf_lck = 30 N/mm^2\nf_lcd = 17 N/mm^2\nV_Ed = 200 kN\nν_l = 0.5*(1 - f_lck/(250 MPa))', (11.6.6N)'\nV_Ed,max = 0.5*b_w*d*ν_l*f_lcd to kN', (11.6.5)'\nUC = V_Ed/V_Ed,max"
+  },
+  {
+   "id": "en1992-1-1-11-6-4-lichtbeton-pons-zonder-wapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Lichtbeton: ponsweerstand zonder ponswapening",
+    "en": "Lightweight concrete: punching resistance without shear reinforcement"
+   },
+   "bron": "NEN-EN 1992-1-1 11.6.4.1 (11.6.47), (11.6.50)",
+   "uitleg": {
+    "nl": "Ponsweerstand van een plaat, en van een kolomvoet op afstand a van de kolomrand; C_lRd,c en v_l,min als in 11.6.1 en k_2 = 0,08 (nationale bijlage). Voor de kolomvoet geldt ρ_l ≥ 0,005.",
+    "en": "Punching resistance of a slab, and of a column base at distance a from the column face; C_lRd,c and v_l,min as in 11.6.1 and k_2 = 0.08 (Dutch national annex). For the column base ρ_l ≥ 0.005 applies."
+   },
+   "code": "d = 250 mm\na = 400 mm\nf_lck = 30 N/mm^2\nγ_C = 1.5\nρ_l = 0.008\nσ_cp = 0 N/mm^2\nη_1 = 0.891\nk_2 = 0.08\nk = min(1 + sqrt(200 mm/d); 2.0)\nC_lRd,c = 0.15/γ_C\nv_l,min = 0.028*k^(3/2)*sqrt(f_lck/MPa)*MPa to N/mm^2\nv_lRd,c = max(C_lRd,c*k*η_1*(100*ρ_l*f_lck/MPa)^(1/3)*MPa + k_2*σ_cp; η_1*v_l,min + k_2*σ_cp) to N/mm^2', (11.6.47)'\nv_lRd,c,voet = max(C_lRd,c*η_1*k*(100*ρ_l*f_lck/MPa)^(1/3)*MPa*2*d/a; η_1*v_l,min*2*d/a) to N/mm^2', (11.6.50)'"
+  },
+  {
+   "id": "en1992-1-1-11-6-4-lichtbeton-pons-met-wapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Lichtbeton: ponsweerstand met ponswapening",
+    "en": "Lightweight concrete: punching resistance with shear reinforcement"
+   },
+   "bron": "NEN-EN 1992-1-1 11.6.4.2 (11.6.52), (11.6.53)",
+   "uitleg": {
+    "nl": "Ponsweerstand met wapening, begrensd op k_max·v_lRd,c (k_max volgens 6.4.5(1)), en de grens aan de kolomomtrek u_0 met v_lRd,max = 0,4·ν·f_lcd.",
+    "en": "Punching resistance with reinforcement, limited to k_max·v_lRd,c (k_max according to 6.4.5(1)), and the limit at the column perimeter u_0 with v_lRd,max = 0.4·ν·f_lcd."
+   },
+   "code": "v_lRd,c = 0.46 N/mm^2\nd = 200 mm\ns_r = 150 mm\nA_sw = 800 mm^2\nf_ywd,ef = 300 N/mm^2\nu_1 = 3000 mm\nu_0 = 1600 mm\nα = 90 deg\nk_max = 1.5\nV_Ed = 500 kN\nf_lck = 30 N/mm^2\nf_lcd = 17 N/mm^2\nv_lRd,cs = min(0.75*v_lRd,c + 1.5*(d/s_r)*A_sw*f_ywd,ef/(u_1*d)*sin(α); k_max*v_lRd,c) to N/mm^2', (11.6.52)'\nν = 0.5*(1 - f_lck/(250 MPa))\nv_lRd,max = 0.4*ν*f_lcd\nv_Ed,0 = V_Ed/(u_0*d) to N/mm^2', (11.6.53)'\nUC = v_Ed,0/v_lRd,max"
+  },
+  {
+   "id": "en1992-1-1-11-6-5-lichtbeton-geconcentreerde-last",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Lichtbeton: opneembare geconcentreerde last",
+    "en": "Lightweight concrete: resistance to a concentrated load"
+   },
+   "bron": "NEN-EN 1992-1-1 11.6.5(1) (11.6.63)",
+   "uitleg": {
+    "nl": "Als (6.63), met de volumieke massa in de exponent en in de bovengrens.",
+    "en": "As (6.63), with the density in the exponent and in the upper limit."
+   },
+   "code": "A_c0 = 40000 mm^2\nA_c1 = 160000 mm^2\nf_lcd = 17 N/mm^2\nρ = 1800 kg/m^3\nF_Rdu = min(A_c0*f_lcd*(A_c1/A_c0)^(ρ/(4400 kg/m^3)); 3.0*f_lcd*A_c0*ρ/(2200 kg/m^3)) to kN', (11.6.63)'"
+  },
+  {
+   "id": "en1992-1-1-11-7-lichtbeton-slankheid-en-detaillering",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Lichtbeton: correcties op slankheid, doorndiameter, dekking en aanhechting",
+    "en": "Lightweight concrete: corrections to slenderness, mandrel diameter, cover and bond"
+   },
+   "bron": "NEN-EN 1992-1-1 11.4.2(1), 11.7(1), 11.8.1(1), 11.8.2(1)",
+   "uitleg": {
+    "nl": "De grensslankheid van 7.4.2 maal η_E^0,15, de doorndiameter van 8.3 maal 1,5, de minimale dekking plus 5 mm, en de aanhechtspanning met f_lctd = f_lctk,0,05/γ_C.",
+    "en": "The limiting slenderness of 7.4.2 times η_E^0.15, the mandrel diameter of 8.3 times 1.5, the minimum cover plus 5 mm, and the bond stress with f_lctd = f_lctk,0.05/γ_C."
+   },
+   "code": "η_E = 0.669\nld_lim = 20\nφ_m,min = 64 mm\nc_min = 25 mm\nf_lctk,0,05 = 1.78 N/mm^2\nγ_C = 1.5\nη_1,aanh = 1.0\nη_2,aanh = 1.0\nld_lim,l = ld_lim*η_E^0.15\nφ_m,min,l = 1.5*φ_m,min\nc_min,l = c_min + 5 mm\nf_lctd = f_lctk,0,05/γ_C\nf_lbd = 2.25*η_1,aanh*η_2,aanh*f_lctd"
+  },
+  {
+   "id": "en1992-1-1-12-3-1-ongewapend-rekenwaarden-sterkte",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Ongewapend beton: rekenwaarde druk- en treksterkte",
+    "en": "Plain concrete: design compressive and tensile strength"
+   },
+   "bron": "NEN-EN 1992-1-1 12.3.1 (12.1)",
+   "uitleg": {
+    "nl": "Rekenwaarden met α_cc,pl en α_ct,pl; nationale bijlage: beide 0,8.",
+    "en": "Design values with α_cc,pl and α_ct,pl; Dutch national annex: both 0.8."
+   },
+   "code": "f_ck = 25 N/mm^2\nf_ctk,0,05 = 1.8 N/mm^2\nα_cc,pl = 0.8\nα_ct,pl = 0.8\nγ_C = 1.5\nf_cd,pl = α_cc,pl*f_ck/γ_C\nf_ctd,pl = α_ct,pl*f_ctk,0,05/γ_C', (12.1)'"
+  },
+  {
+   "id": "en1992-1-1-12-6-1-ongewapend-normaalkracht",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Ongewapend beton: opneembare normaalkracht met excentriciteit",
+    "en": "Plain concrete: axial resistance with eccentricity"
+   },
+   "bron": "NEN-EN 1992-1-1 12.6.1(3) (12.2)",
+   "uitleg": {
+    "nl": "Normaalkrachtweerstand van een rechthoekige doorsnede met excentriciteit e in de richting van h_w; η volgens 3.1.7(3).",
+    "en": "Axial resistance of a rectangular section with eccentricity e in the direction of h_w; η according to 3.1.7(3)."
+   },
+   "code": "N_Ed = 900 kN\nη = 1.0\nf_cd,pl = 13.3 N/mm^2\nb = 1000 mm\nh_w = 200 mm\ne = 30 mm\nN_Rd = η*f_cd,pl*b*h_w*(1 - 2*e/h_w) to kN', (12.2)'\nUC = N_Ed/N_Rd"
+  },
+  {
+   "id": "en1992-1-1-12-6-3-ongewapend-dwarskracht",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Ongewapend beton: dwarskracht met normaalkracht",
+    "en": "Plain concrete: shear with axial force"
+   },
+   "bron": "NEN-EN 1992-1-1 12.6.3(2) (12.3), (12.4), (12.5), (12.6), (12.7)",
+   "uitleg": {
+    "nl": "Schuifspanning τ_cp getoetst aan f_cvd, dat afhangt van de drukspanning σ_cp ten opzichte van σ_c,lim; A_cc is het gedrukte oppervlak en k = 1,5 (nationale bijlage).",
+    "en": "Shear stress τ_cp checked against f_cvd, which depends on the compressive stress σ_cp relative to σ_c,lim; A_cc is the compressed area and k = 1.5 (Dutch national annex)."
+   },
+   "code": "N_Ed = 300 kN\nV_Ed = 60 kN\nA_cc = 140000 mm^2\nf_cd,pl = 13.3 N/mm^2\nf_ctd,pl = 0.96 N/mm^2\nk = 1.5\nσ_cp = N_Ed/A_cc to N/mm^2', (12.3)'\nτ_cp = k*V_Ed/A_cc to N/mm^2', (12.4)'\nσ_c,lim = f_cd,pl - 2*sqrt(f_ctd,pl*(f_ctd,pl + f_cd,pl))', (12.7)'\nf_cvd = if(σ_cp ≤ σ_c,lim; sqrt(f_ctd,pl^2 + σ_cp*f_ctd,pl); sqrt(f_ctd,pl^2 + σ_cp*f_ctd,pl - ((σ_cp - σ_c,lim)/2)^2))', (12.5), (12.6)'\nUC = τ_cp/f_cvd"
+  },
+  {
+   "id": "en1992-1-1-12-6-5-1-ongewapend-slankheid",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Ongewapend beton: slankheid van wanden en kolommen",
+    "en": "Plain concrete: slenderness of walls and columns"
+   },
+   "bron": "NEN-EN 1992-1-1 12.6.5.1 (12.8), (12.9), tabel 12.1",
+   "uitleg": {
+    "nl": "Effectieve lengte l_0 = β·l_w en slankheid λ = l_0/i. β is 1,0 bij steun langs twee zijden (2 bij een uitkraging); de formules voor steun langs drie en vier zijden staan erbij, kies de β die past. Voor in het werk gestorte wanden is λ hoogstens 86.",
+    "en": "Effective length l_0 = β·l_w and slenderness λ = l_0/i. β is 1.0 with support along two edges (2 for a cantilever); the expressions for support along three and four edges are included, choose the β that applies. For cast in-situ walls λ is at most 86."
+   },
+   "code": "l_w = 2.8 m\nb = 4.0 m\nh_w = 200 mm\nβ_2 = 1.0\nβ_3 = 1/(1 + (l_w/(3*b))^2)\nβ_4 = if(b ≥ l_w; 1/(1 + (l_w/b)^2); b/(2*l_w))\nβ = β_3\nl_0 = β*l_w', (12.9)'\ni = h_w/sqrt(12)\nλ = l_0/i', (12.8)'\nUC_λ = λ/86"
+  },
+  {
+   "id": "en1992-1-1-12-6-5-2-ongewapend-slanke-wand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Ongewapend beton: normaalkrachtweerstand van een slanke wand of kolom",
+    "en": "Plain concrete: axial resistance of a slender wall or column"
+   },
+   "bron": "NEN-EN 1992-1-1 12.6.5.2(1) (12.10), (12.11), (12.12)",
+   "uitleg": {
+    "nl": "Vereenvoudigde methode voor geschoorde elementen; e_0 is de eerste-orde-excentriciteit, e_i de imperfectie volgens 5.2 en e_φ de excentriciteit door kruip, waarvoor 0,001·l_0 is aangehouden.",
+    "en": "Simplified method for braced members; e_0 is the first order eccentricity, e_i the imperfection according to 5.2 and e_φ the eccentricity due to creep, for which 0.001·l_0 is taken."
+   },
+   "code": "N_Ed = 600 kN\nb = 1000 mm\nh_w = 200 mm\nf_cd,pl = 13.3 N/mm^2\nl_0 = 2.8 m\ne_0 = 20 mm\ne_i = 7 mm\ne_φ = 0.001*l_0 to mm\ne_tot = e_0 + e_i + e_φ', (12.12)'\nΦ = min(1.14*(1 - 2*e_tot/h_w) - 0.02*l_0/h_w; 1 - 2*e_tot/h_w)', (12.11)'\nN_Rd = b*h_w*f_cd,pl*Φ to kN', (12.10)'\nUC = N_Ed/N_Rd"
+  },
+  {
+   "id": "en1992-1-1-12-9-3-ongewapende-funderingsvoet",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Ongewapende funderingsstrook of -voet: minimale hoogte",
+    "en": "Plain strip or pad footing: minimum depth"
+   },
+   "bron": "NEN-EN 1992-1-1 12.9.3(1) (12.13)",
+   "uitleg": {
+    "nl": "Minimale hoogte h_F uit de uitkraging a, de gronddruk σ_gd en de betontreksterkte; als vereenvoudiging geldt h_F ≥ 2a.",
+    "en": "Minimum depth h_F from the projection a, the ground pressure σ_gd and the concrete tensile strength; as a simplification h_F ≥ 2a applies."
+   },
+   "code": "a = 300 mm\nσ_gd = 200 kN/m^2\nf_ctd,pl = 0.96 N/mm^2\nh_F,min = a*sqrt(3*σ_gd/f_ctd,pl)/0.85 to mm', (12.13)'\nh_F,eenvoudig = 2*a"
+  },
+  {
+   "id": "en1992-1-1-b-1-kruipcoefficient",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Kruipcoëfficiënt φ(t,t_0)",
+    "en": "Creep coefficient φ(t,t_0)"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage B.1 (B.1), (B.2), (B.3a), (B.3b), (B.4), (B.5), (B.6), (B.7), (B.8a), (B.8b), (B.8c)",
+   "uitleg": {
+    "nl": "Kruipcoëfficiënt uit de relatieve vochtigheid RH (%), de fictieve dikte h_0 = 2A_c/u, de gemiddelde druksterkte en de ouderdom bij belasten t_0 en op het beschouwde tijdstip t (dagen).",
+    "en": "Creep coefficient from the relative humidity RH (%), the notional size h_0 = 2A_c/u, the mean compressive strength and the age at loading t_0 and at the time considered t (days)."
+   },
+   "code": "f_cm = 38 N/mm^2\nRH = 50\nA_c = 150000 mm^2\nu = 1600 mm\nt_0 = 28\nt = 18250\nh_0 = 2*A_c/u to mm', (B.6)'\nα_1 = (35 MPa/f_cm)^0.7', (B.8c)'\nα_2 = (35 MPa/f_cm)^0.2\nα_3 = (35 MPa/f_cm)^0.5\nφ_RH = if(f_cm ≤ 35 MPa; 1 + (1 - RH/100)/(0.1*(h_0/mm)^(1/3)); (1 + (1 - RH/100)/(0.1*(h_0/mm)^(1/3))*α_1)*α_2)', (B.3a), (B.3b)'\nβ_fcm = 16.8/sqrt(f_cm/MPa)', (B.4)'\nβ_t0 = 1/(0.1 + t_0^0.20)', (B.5)'\nφ_0 = φ_RH*β_fcm*β_t0', (B.2)'\nβ_H = if(f_cm ≤ 35 MPa; min(1.5*(1 + (0.012*RH)^18)*h_0/mm + 250; 1500); min(1.5*(1 + (0.012*RH)^18)*h_0/mm + 250*α_3; 1500*α_3))', (B.8a), (B.8b)'\nβ_c = ((t - t_0)/(β_H + t - t_0))^0.3', (B.7)'\nφ_t = φ_0*β_c', (B.1)'"
+  },
+  {
+   "id": "en1992-1-1-b-1-ouderdom-cementsoort",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Aangepaste ouderdom bij belasten voor de cementsoort",
+    "en": "Adjusted age at loading for the cement type"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage B.1(2) (B.9)",
+   "uitleg": {
+    "nl": "Ouderdom t_0 voor (B.5) uit de voor temperatuur gecorrigeerde ouderdom t_0,T; α is −1 voor cementklasse S, 0 voor N en 1 voor R.",
+    "en": "Age t_0 for (B.5) from the temperature-adjusted age t_0,T; α is −1 for cement class S, 0 for N and 1 for R."
+   },
+   "code": "t_0,T = 7\nα = 1\nt_0 = max(t_0,T*(9/(2 + t_0,T^1.2) + 1)^α; 0.5)', (B.9)'"
+  },
+  {
+   "id": "en1992-1-1-b-1-ouderdom-temperatuur",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Voor temperatuur gecorrigeerde ouderdom van beton",
+    "en": "Temperature-adjusted age of concrete"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage B.1(3) (B.10)",
+   "uitleg": {
+    "nl": "Gecorrigeerde ouderdom als som over perioden met temperatuur T_i (°C, tussen 0 en 80) en duur Δt_i (dagen); hier voor twee perioden.",
+    "en": "Adjusted age as a sum over periods with temperature T_i (°C, between 0 and 80) and duration Δt_i (days); here for two periods."
+   },
+   "code": "T_1 = 40\nΔt_1 = 1\nT_2 = 20\nΔt_2 = 6\nt_T = exp(-(4000/(273 + T_1) - 13.65))*Δt_1 + exp(-(4000/(273 + T_2) - 13.65))*Δt_2', (B.10)'"
+  },
+  {
+   "id": "en1992-1-1-b-2-uitdrogingskrimp",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Basiswaarde van de uitdrogingskrimp",
+    "en": "Basic drying shrinkage strain"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage B.2 (B.11), (B.12)",
+   "uitleg": {
+    "nl": "Basisverkorting door uitdrogingskrimp; α_ds1 is 3, 4 of 6 en α_ds2 is 0,13, 0,12 of 0,11 voor cementklasse S, N of R, RH in %.",
+    "en": "Basic drying shrinkage strain; α_ds1 is 3, 4 or 6 and α_ds2 is 0.13, 0.12 or 0.11 for cement class S, N or R, RH in %."
+   },
+   "code": "f_cm = 38 N/mm^2\nf_cmo = 10 N/mm^2\nα_ds1 = 4\nα_ds2 = 0.12\nRH = 50\nRH_0 = 100\nβ_RH = 1.55*(1 - (RH/RH_0)^3)', (B.12)'\nε_cd,0 = 0.85*((220 + 110*α_ds1)*exp(-α_ds2*f_cm/f_cmo))*1e-6*β_RH', (B.11)'"
+  },
+  {
+   "id": "en1992-1-1-c-1-aanhechting-en-proefresultaten",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Betonstaal: eis aan aanhechtspanning in de balkproef en aan het gemiddelde van proeven",
+    "en": "Reinforcement: required bond stress in the beam test and mean of test results"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage C.1 (C.1N), (C.2N), (C.3)",
+   "uitleg": {
+    "nl": "Aanbevolen ondergrenzen voor de gemiddelde aanhechtspanning en de aanhechtspanning bij slip als de relatieve riboppervlakte lager is dan vereist, en de eis M ≥ C_v + a aan het gemiddelde van een beproevingseenheid (a = 10 MPa voor de vloeigrens).",
+    "en": "Recommended lower limits for the mean bond stress and the bond stress at slip failure when the relative rib area is lower than required, and the requirement M ≥ C_v + a for the mean of a test unit (a = 10 MPa for the yield strength)."
+   },
+   "code": "φ = 16 mm\nC_v = 500 N/mm^2\na = 10 N/mm^2\nτ_m,min = 0.098*(80 - 1.2*φ/mm)*MPa to N/mm^2', (C.1N)'\nτ_r,min = 0.098*(130 - 1.9*φ/mm)*MPa to N/mm^2', (C.2N)'\nM_min = C_v + a', (C.3)'"
+  },
+  {
+   "id": "en1992-1-1-d-1-relaxatie-gelijkwaardige-tijd",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Relaxatieverlies per stadium met de gelijkwaardige tijd (klasse 2)",
+    "en": "Relaxation loss per stage with the equivalent time (class 2)"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage D.1 (D.1), (D.2)",
+   "uitleg": {
+    "nl": "Uit de som van de eerdere relaxatieverliezen Δσ_pr,som volgt de gelijkwaardige tijd t_e (uren) door (D.1) op te lossen; daarmee volgt het verlies in het stadium met duur Δt_i. σ_p,i is de spanning direct na het begin van het stadium en ρ_1000 het relaxatieverlies bij 1000 uur in %.",
+    "en": "From the sum of the earlier relaxation losses Δσ_pr,som the equivalent time t_e (hours) follows by solving (D.1); with it the loss in the stage of duration Δt_i follows. σ_p,i is the stress just after the start of the stage and ρ_1000 the relaxation loss at 1000 hours in %."
+   },
+   "code": "σ_p,i = 1300 N/mm^2\nΔσ_pr,som = 20 N/mm^2\nf_pk = 1860 N/mm^2\nρ_1000 = 2.5\nΔt_i = 1000\nσ_tot = σ_p,i + Δσ_pr,som\nμ = σ_tot/f_pk\nC = 0.66*ρ_1000*exp(9.09*μ)*1e-5\nt_e = 1000*(Δσ_pr,som/(C*σ_tot))^(1/(0.75*(1 - μ)))', (D.1)'\nΔσ_pr,i = C*((t_e + Δt_i)/1000)^(0.75*(1 - μ))*σ_tot - Δσ_pr,som', (D.2)'"
+  },
+  {
+   "id": "en1992-1-1-f-1-wapening-vlakspanning-optimaal",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Trekwapening bij een vlakspanningstoestand: optimale wapening",
+    "en": "Tension reinforcement for in-plane stress: optimum reinforcement"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage F.1 (F.1), (F.2), (F.3), (F.4), (F.5), (F.6), (F.7)",
+   "uitleg": {
+    "nl": "Benodigde treksterkten in x- en y-richting en de betondrukspanning; drukspanningen zijn positief en σ_Edx > σ_Edy. Wapening is nodig als σ_Edy trek is of σ_Edx·σ_Edy ≤ τ_Edxy².",
+    "en": "Required tensile strengths in the x and y directions and the concrete compressive stress; compressive stresses are positive and σ_Edx > σ_Edy. Reinforcement is needed when σ_Edy is tensile or σ_Edx·σ_Edy ≤ τ_Edxy²."
+   },
+   "code": "σ_Edx = 1.0 N/mm^2\nσ_Edy = -2.0 N/mm^2\nτ_Edxy = 3.0 N/mm^2\nf_yd = 435 N/mm^2\nf_tdx = if(σ_Edx ≤ abs(τ_Edxy); abs(τ_Edxy) - σ_Edx; 0 N/mm^2)', (F.2), (F.5)'\nf_tdy = if(σ_Edx ≤ abs(τ_Edxy); abs(τ_Edxy) - σ_Edy; τ_Edxy^2/σ_Edx - σ_Edy)', (F.3), (F.6)'\nσ_cd = if(σ_Edx ≤ abs(τ_Edxy); 2*abs(τ_Edxy); σ_Edx*(1 + (τ_Edxy/σ_Edx)^2))', (F.4), (F.7)'\nρ_x = f_tdx/f_yd', (F.1)'\nρ_y = f_tdy/f_yd"
+  },
+  {
+   "id": "en1992-1-1-f-1-wapening-vlakspanning-algemeen",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Trekwapening bij een vlakspanningstoestand: gekozen drukdiagonaal",
+    "en": "Tension reinforcement for in-plane stress: chosen compression angle"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage F.1 (F.8), (F.9), (F.10)",
+   "uitleg": {
+    "nl": "Algemeen geval met een gekozen hoek θ van de hoofddrukspanning ten opzichte van de x-as; de uitkomst ligt per richting tussen de helft en het dubbele van de optimale wapening.",
+    "en": "General case with a chosen angle θ of the principal compressive stress to the x axis; the result lies per direction between half and twice the optimum reinforcement."
+   },
+   "code": "σ_Edx = 1.0 N/mm^2\nσ_Edy = -2.0 N/mm^2\nτ_Edxy = 3.0 N/mm^2\ncotθ = 1.2\nf_tdx = abs(τ_Edxy)*cotθ - σ_Edx', (F.8)'\nf_tdy = abs(τ_Edxy)/cotθ - σ_Edy', (F.9)'\nσ_cd = abs(τ_Edxy)*(cotθ + 1/cotθ)', (F.10)'"
+  },
+  {
+   "id": "en1992-1-1-g-1-relatieve-stijfheid-fundering",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Relatieve stijfheid van constructie en grond",
+    "en": "Relative stiffness of structure and soil"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage G.1.1(7) (G.1)",
+   "uitleg": {
+    "nl": "K_R uit de buigstijfheid per breedte van gebouw en fundering, de vervormingsmodulus van de grond en de lengte van de fundering; boven 0,5 gedraagt het systeem zich stijf.",
+    "en": "K_R from the bending stiffness per unit width of building and foundation, the deformation modulus of the soil and the length of the foundation; above 0.5 the system behaves as rigid."
+   },
+   "code": "EJ_S = 2.0e6 kN*m\nE_grond = 50000 kN/m^2\nl = 20 m\nK_R = EJ_S/(E_grond*l^3)', (G.1)'"
+  },
+  {
+   "id": "en1992-1-1-h-1-2-tweede-orde-buiging",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Verwaarlozen van algemene tweede-orde-effecten: buiging",
+    "en": "Neglecting global second order effects: bending"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage H.1.2 (H.1), (H.2), (H.3), (H.4), (H.5)",
+   "uitleg": {
+    "nl": "Tweede-orde-effecten mogen vervallen als de totale verticale belasting hoogstens 10 % van de knikbelasting voor buiging is. n_s is het aantal bouwlagen, k de relatieve rotatiestijfheid van de inklemming (0 bij volledige inklemming) en EI is 0,4·E_cd·I_c bij gescheurde doorsnede (0,8 ongescheurd).",
+    "en": "Second order effects may be ignored when the total vertical load is at most 10 % of the buckling load for bending. n_s is the number of storeys, k the relative rotational flexibility of the base restraint (0 for full fixity) and EI is 0.4·E_cd·I_c for a cracked section (0.8 uncracked)."
+   },
+   "code": "F_V,Ed = 40000 kN\nn_s = 8\nL = 28 m\nE_cm = 33000 N/mm^2\nγ_cE = 1.2\nI_c = 20 m^4\nθ_M = 0/(kN*m)\nE_cd = E_cm/γ_cE\nEI = 0.4*E_cd*I_c to kN*m^2', (H.3)'\nk = θ_M*EI/L', (H.5)'\nξ = 7.8*n_s/(n_s + 1.6)/(1 + 3.9*k)', (H.4)'\nF_V,BB = ξ*EI/L^2 to kN', (H.2)'\nUC = F_V,Ed/(0.1*F_V,BB)', (H.1)'"
+  },
+  {
+   "id": "en1992-1-1-h-1-3-tweede-orde-buiging-en-dwarskracht",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Verwaarlozen van algemene tweede-orde-effecten: buiging en dwarskracht",
+    "en": "Neglecting global second order effects: bending and shear"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage H.1.3 (H.6)",
+   "uitleg": {
+    "nl": "Knikbelasting met buig- en dwarskrachtvervorming; F_V,BS is de som van de dwarskrachtstijfheden van de schorende constructie.",
+    "en": "Buckling load with bending and shear deformation; F_V,BS is the sum of the shear stiffnesses of the bracing structure."
+   },
+   "code": "F_V,Ed = 40000 kN\nF_V,BB = 1820000 kN\nF_V,BS = 900000 kN\nF_V,B = F_V,BB/(1 + F_V,BB/F_V,BS)\nUC = F_V,Ed/(0.1*F_V,B)', (H.6)'"
+  },
+  {
+   "id": "en1992-1-1-h-2-vergrote-horizontale-kracht",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Vergrote horizontale kracht voor tweede-orde-effecten",
+    "en": "Magnified horizontal force for second order effects"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage H.2 (H.7), (H.8)",
+   "uitleg": {
+    "nl": "Fictieve vergrote horizontale kracht uit de eerste-orde-kracht en de knikbelasting; zonder bekende knikbelasting uit de kracht F_H,1Ed die het effect van de verticale belasting op de eerste-orde-vervorming weergeeft.",
+    "en": "Fictitious magnified horizontal force from the first order force and the buckling load; without a known buckling load from the force F_H,1Ed that represents the effect of the vertical load on the first order deformation."
+   },
+   "code": "F_H,0Ed = 500 kN\nF_V,Ed = 40000 kN\nF_V,B = 600000 kN\nF_H,1Ed = 35 kN\nF_H,Ed = F_H,0Ed/(1 - F_V,Ed/F_V,B)', (H.7)'\nF_H,Ed,alt = F_H,0Ed/(1 - F_H,1Ed/F_H,0Ed)', (H.8)'"
+  },
+  {
+   "id": "en1992-1-1-i-1-2-momentoverdracht-randkolom",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Grootste moment naar een rand- of hoekkolom van een vlakke plaatvloer",
+    "en": "Maximum moment transferred to an edge or corner column of a flat slab"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage I.1.2(5)",
+   "uitleg": {
+    "nl": "Zonder randbalk die op wringing is berekend is het overgedragen moment hoogstens 0,17·b_e·d²·f_ck; b_e volgens figuur 9.9.",
+    "en": "Without an edge beam designed for torsion the transferred moment is at most 0.17·b_e·d²·f_ck; b_e according to figure 9.9."
+   },
+   "code": "b_e = 600 mm\nd = 200 mm\nf_ck = 30 N/mm^2\nM_max = 0.17*b_e*d^2*f_ck to kN*m"
+  },
+  {
+   "id": "en1992-1-1-i-2-belasting-verstijvingswand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Zijdelingse belasting op een verstijvingswand",
+    "en": "Lateral load on a shear wall"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage I.2(6) (I.1)",
+   "uitleg": {
+    "nl": "Aandeel van wand n in de zijdelingse belasting P met excentriciteit e ten opzichte van het zwaartepunt van de stijfheden; ΣEI en ΣEIy² zijn sommen over alle wanden, en het teken van de tweede term volgt uit de zijde van de wand.",
+    "en": "Share of wall n in the lateral load P with eccentricity e relative to the centroid of the stiffnesses; ΣEI and ΣEIy² are sums over all walls, and the sign of the second term follows from the side of the wall."
+   },
+   "code": "P = 500 kN\ne = 2 m\nEI_n = 1.0e7 kN*m^2\ny_n = 10 m\nΣEI = 4.0e7 kN*m^2\nΣEIy2 = 2.5e9 kN*m^4\nP_n = P*EI_n/ΣEI + P*e*y_n*EI_n/ΣEIy2 to kN', (I.1)'"
+  },
+  {
+   "id": "en1992-1-1-j-1-huidwapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Huidwapening tegen afspatten",
+    "en": "Surface reinforcement against spalling"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage J.1(2), J.1(3)",
+   "uitleg": {
+    "nl": "Bij staven of bundels boven 32 mm ten minste 0,01·A_ct,ext in beide richtingen (nationale bijlage); bij een dekking boven 70 mm 0,005·A_ct,ext. A_ct,ext is het beton in de trekzone buiten de beugels.",
+    "en": "For bars or bundles over 32 mm at least 0.01·A_ct,ext in both directions (Dutch national annex); for cover over 70 mm 0.005·A_ct,ext. A_ct,ext is the concrete in the tension zone outside the links."
+   },
+   "code": "A_ct,ext = 30000 mm^2\nA_s,surfmin = 0.01*A_ct,ext\nA_s,surf,dekking = 0.005*A_ct,ext"
+  },
+  {
+   "id": "en1992-1-1-j-3-console-beugels",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Console: aanvullende beugels",
+    "en": "Corbel: additional links"
+   },
+   "bron": "NEN-EN 1992-1-1 bijlage J.3(2), J.3(3)",
+   "uitleg": {
+    "nl": "Bij a_c < 0,5·h_c gesloten horizontale of schuine beugels van k_1 maal de hoofdtrekwapening; bij a_c > 0,5·h_c en F_Ed > V_Rd,c gesloten verticale beugels van k_2·F_Ed/f_yd. Nationale bijlage: k_1 = 0,25 en k_2 = 0,5; de drukdiagonaal ligt tussen tan θ = 1,0 en 2,5.",
+    "en": "For a_c < 0.5·h_c closed horizontal or inclined links of k_1 times the main tension reinforcement; for a_c > 0.5·h_c and F_Ed > V_Rd,c closed vertical links of k_2·F_Ed/f_yd. Dutch national annex: k_1 = 0.25 and k_2 = 0.5; the strut lies between tan θ = 1.0 and 2.5."
+   },
+   "code": "a_c = 150 mm\nh_c = 400 mm\nA_s,main = 800 mm^2\nF_Ed = 300 kN\nf_yd = 435 N/mm^2\nk_1 = 0.25\nk_2 = 0.5\nA_s,lnk,horizontaal = k_1*A_s,main\nA_s,lnk,verticaal = k_2*F_Ed/f_yd to mm^2\nverhouding = a_c/h_c"
+  }
+ ]
+}

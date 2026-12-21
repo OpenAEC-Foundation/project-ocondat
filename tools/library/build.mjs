@@ -90,7 +90,7 @@ function writeDist(library, derived, target) {
     .map((s) => publish(`standards/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
   // Texts: specification paragraphs and execution techniques.
   const texts = library.sources.filter((s) => /^(nl\/(bestek|uitvoering)|shared\/normen)\//.test(s.file))
-    .map((s) => ({ kind: s.file.split('/')[1], ...publish(`texts/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text) }));
+    .map((s) => ({ kind: s.file.split('/')[1], count: s.document.data.filter((n) => n.attributes?.['openaec::library::formula'] || n.attributes?.['openaec::library::clause'] || n.attributes?.['openaec::library::technique']).length, ...publish(`texts/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text) }));
   const materials = library.materialSources.map((s) => publish(`materials/${dirname(s.file).replaceAll('/', '-')}/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
 
   const items = new Map(library.families.map(({ file, text, family }) => {

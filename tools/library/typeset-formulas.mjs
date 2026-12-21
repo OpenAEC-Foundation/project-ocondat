@@ -17,9 +17,11 @@ const tex = (make, fallback) => { try { return make(); } catch { return `\\text{
 const typeset = {};
 for (const formula of formulas) {
   const lines = [];
+  const names = new Set();
   let outcomes;
   try { outcomes = Array.from(evaluate(parse(formula.code), { CC: 2, K_FI: 1 })); } catch { outcomes = []; }
-  for (const line of outcomes) {
+  const flat = (list) => list.flatMap((line) => (Array.isArray(line.children) ? flat(line.children) : [line]));
+  for (const line of flat(outcomes)) {
     if (line.type === 'text') {
       const text = String(line.text ?? '').replace(/<[^>]*>/g, '').trim();
       const last = lines.at(-1);
@@ -27,7 +29,10 @@ for (const formula of formulas) {
       else if (text) lines.push({ kind: 'text', text });
     } else if (line.type === 'assignment' && line.name) {
       const failed = /^Error/.test(String(line.result ?? ''));
-      const input = !line.substitution && !failed && !/[a-zA-Zα-ωΑ-Ω_]\s*\(|[*/+^]/.test(String(line.expression).replace(/[a-zA-Z]+\s*\/\s*[a-zA-Z]+(\^\d)?/g, '').replace(/\^\d/g, ''));
+      // An input is a plain value: it uses no name set earlier and calls no function.
+      const words = String(line.expression).match(/[A-Za-zα-ωΑ-Ω_][\wα-ωΑ-Ω,]*/g) ?? [];
+      const input = !line.substitution && !failed && !words.some((w) => names.has(w)) && !/[A-Za-z]\s*\(/.test(String(line.expression));
+      names.add(line.name);
       lines.push({
         kind: input ? 'input' : 'formula',
         name: tex(() => nameToLatex(line.name), line.name),

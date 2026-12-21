@@ -54,9 +54,12 @@ test('the formulas file is the one in the library; a Eurocode formula names its 
   assert.equal(text, library('shared/normen/formules.ifcx'));
   const document = JSON.parse(text);
   const formulas = of(document, 'openaec::library::formula');
-  assert.deepEqual([of(document, 'openaec::library::formulaGroup').length, formulas.length], [10, 137]);
+  assert.equal(of(document, 'openaec::library::formulaGroup').length, 10);
+  assert.ok(formulas.length >= 219, 'the formulas of Open CalcSheet Studio and those of the steel standard');
+  assert.equal(new Set(formulas.map((f) => f.id)).size, formulas.length);
   for (const formula of formulas) assert.ok(formula.code.length > 10 && formula.names.nl && formula.names.en, formula.id);
   const eurocode = formulas.filter((f) => /^en19/.test(f.group));
-  assert.equal(eurocode.length, 94);
+  assert.ok(eurocode.length >= 176);
+  assert.ok(formulas.every((f) => f.lines?.length), 'every formula is typeset');
   assert.ok(eurocode.every((f) => /^NEN-EN 199\d/.test(f.reference)), 'every Eurocode formula names its standard');
 });
