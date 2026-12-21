@@ -427,8 +427,9 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   commercieel, met bronvermelding. Zie `library/LICENSE.md`.
 - Nieuwe inhoud krijgt meteen CC BY 4.0. Wie bijdraagt, stemt daarmee in.
 - Bestaande gegevens houden LGPL-3.0 tot iedereen die eraan heeft bijgedragen
-  toestemming geeft. Dat geldt nu voor de HEA-profielen uit `steelprofile.json`.
-  De controle staat geen andere licentie toe.
+  toestemming geeft; de controle staat in die tijd geen andere licentie toe. Voor
+  de HEA-profielen uit `steelprofile.json` is die toestemming er sinds
+  21 december 2026.
 - Prijzen en normen van anderen houden de licentie van hun bron en worden alleen
   opgenomen als die publicatie toestaat.
 - Programmacode blijft LGPL-3.0.

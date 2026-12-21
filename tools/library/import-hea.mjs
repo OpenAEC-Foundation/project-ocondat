@@ -33,7 +33,7 @@ const family = {
   children: Object.fromEntries(types.map((t) => [t.attributes['openaec::library::type'].id, t.path])),
   attributes: {
     'openaec::label': 'HEA-profiel',
-    'openaec::library::family': { id: 'hea', version, status: 'proof', category: 'profiles', region: 'shared', license: 'LGPL-3.0', licenseStatus: 'awaiting-consent' },
+    'openaec::library::family': { id: 'hea', version, status: 'proof', category: 'profiles', region: 'shared', license: 'CC-BY-4.0', licenseStatus: 'final' },
     'openaec::library::names': names('HEA-profiel', 'HEA beam section'),
     'openaec::library::descriptions': names(
       'Breedflensprofiel van staal, licht. Maten volgens EN 10365; oppervlakte en massa volgen uit de maten.',
