@@ -61,3 +61,13 @@ test('sizes that do not match published tables are marked for review', () => {
   assert.deepEqual(review, ['UPE 80', 'UPE 100', 'UPE 120', 'UPE 140', 'UPE 160', 'UPE 180', 'UPE 200', 'UPE 220', 'UPE 240', 'UPE 270']);
   assert.match(byId.upe.provenance.note, /Te controleren/);
 });
+
+test('angle radii follow EN 10056-1 for known sizes', () => {
+  // Root and toe radius as published for EN 10056-1 angles.
+  const cases = [['l', 'l-50-50-5', 7, 3.5], ['l', 'l-80-80-8', 10, 5], ['l', 'l-100-100-10', 12, 6], ['l', 'l-200-200-20', 18, 9], ['l', 'l-70-70-7', 9, 4.5], ['l-ongelijk', 'l-60-40-6', 6, 3]];
+  for (const [family, id, r, r2] of cases) {
+    const type = byId[family].types.find((t) => t.id === id);
+    assert.ok(type, id);
+    assert.deepEqual([type.values.r, type.values.r2], [r, r2], id);
+  }
+});

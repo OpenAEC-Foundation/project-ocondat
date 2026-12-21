@@ -15,8 +15,6 @@ const rows = Object.assign({}, ...JSON.parse(sourceText));
 // fixed. Each one is named in the provenance of its family.
 const CORRECTIONS = [
   { key: 'CFRHS120X120X0', to: 'CFRHS120X120X10', coords: [120, 120, 10, 15, 25], why: 'CFRHS120X120X0 heeft wanddikte 0; moet 10 zijn (zie pull request 5)' },
-  { key: 'L90/60/6', index: 5, value: 4.75, why: 'L90/60/6: randafronding 47,5 moet 4,75 zijn (zie pull request 5)' },
-  { key: 'L70/70/7', index: 5, value: 5.75, why: 'L70/70/7: randafronding 57,5 moet 5,75 zijn, de helft van r zoals bij de andere maten' },
 ];
 // Sizes whose values do not match published tables; shown as 'te controleren'
 // until someone checks them against the standard.
@@ -63,13 +61,19 @@ const SHAPES = {
   uParallel: { ifc: 'IfcUShapeProfileDef', node: 'uShape@1', parameters: ['h', 'b', 'tw', 'tf', 'r'], fixed: { r2: '0', slope: '0' }, read: ([h, b, tw, tf, r]) => ({ h, b, tw, tf, r }) },
   uSloped: { ifc: 'IfcUShapeProfileDef', node: 'uShape@1', parameters: ['h', 'b', 'tw', 'tf', 'r', 'r2'], slope: 8, read: ([h, b, tw, tf, r, r2]) => ({ h, b, tw, tf, r, r2 }) },
   t: { ifc: 'IfcTShapeProfileDef', node: 'tShape@1', parameters: ['h', 'b', 'tw', 'tf', 'r', 'r2', 'r3'], read: ([h, b, tw, tf, r, r2, r3]) => ({ h, b, tw, tf, r, r2, r3 }) },
-  l: { ifc: 'IfcLShapeProfileDef', node: 'lShape@1', parameters: ['h', 'b', 't', 'r', 'r2'], read: ([h, b, t, , r, r2]) => ({ h, b, t, r, r2 }) },
+  // In the source the angle radius holds t plus the toe radius; the toe radius
+  // is that minus t, and the root radius twice the toe radius, as in EN 10056-1.
+  l: {
+    ifc: 'IfcLShapeProfileDef', node: 'lShape@1', parameters: ['h', 'b', 't', 'r', 'r2'],
+    read: ([h, b, t, , stored]) => ({ h, b, t, r: Math.round(2 * (stored - t) * 100) / 100, r2: Math.round((stored - t) * 100) / 100 }),
+  },
   hollow: { ifc: 'IfcRectangleHollowProfileDef', node: 'rectangleHollow@1', parameters: ['h', 'b', 't', 'ro', 'ri'], read: ([h, b, t, x, y]) => ({ h, b, t, ro: Math.max(x, y), ri: Math.min(x, y) }) },
   tube: { ifc: 'IfcCircleHollowProfileDef', node: 'circleHollow@1', parameters: ['d', 't'], read: ([d, t]) => ({ d, t }) },
   strip: { ifc: 'IfcRectangleProfileDef', node: 'rectangle@1', parameters: ['b', 't'], inputs: { b: 'b', h: 't' }, read: ([b, t]) => ({ b, t }) },
   bar: { ifc: 'IfcCircleProfileDef', node: 'circle@1', parameters: ['d'], read: ([d]) => ({ d }) },
 };
 
+const ANGLE_NOTE = 'De bron geeft als afronding de dikte plus de randafronding; randafronding en afronding zijn daaruit afgeleid (afronding = 2 × randafronding).';
 const spaced = (key) => key.replace(/^([A-Z]+)(\d)/, '$1 $2');
 // Series in the order of the overview. `match` picks rows from the table; `name` gives the size its name.
 const SERIES = [
@@ -83,8 +87,8 @@ const SERIES = [
   { id: 'unp', shape: 'uSloped', name: ['UNP', 'UNP'], text: ['U-profiel, hellende flenzen. EN 10365.', 'Channel, sloped flanges. EN 10365.'], match: /^UNP\d+$/ },
   { id: 'upe', shape: 'uParallel', name: ['UPE', 'UPE'], text: ['U-profiel, evenwijdige flenzen. EN 10365.', 'Channel, parallel flanges. EN 10365.'], match: /^UPE\d+$/ },
   { id: 'uap', shape: 'uParallel', name: ['UAP', 'UAP'], text: ['U-profiel, evenwijdige flenzen, Franse reeks.', 'Channel, parallel flanges, French series.'], match: /^UAP\d+$/ },
-  { id: 'l', shape: 'l', name: ['L gelijkzijdig', 'Equal angle'], text: ['Hoekprofiel, gelijke benen. EN 10056.', 'Angle, equal legs. EN 10056.'], match: /^L\d/, when: ([h, b]) => h === b },
-  { id: 'l-ongelijk', shape: 'l', name: ['L ongelijkzijdig', 'Unequal angle'], text: ['Hoekprofiel, ongelijke benen. EN 10056.', 'Angle, unequal legs. EN 10056.'], match: /^L\d/, when: ([h, b]) => h !== b },
+  { id: 'l', shape: 'l', name: ['L gelijkzijdig', 'Equal angle'], text: ['Hoekprofiel, gelijke benen. EN 10056.', 'Angle, equal legs. EN 10056.'], match: /^L\d/, when: ([h, b]) => h === b, note: ANGLE_NOTE },
+  { id: 'l-ongelijk', shape: 'l', name: ['L ongelijkzijdig', 'Unequal angle'], text: ['Hoekprofiel, ongelijke benen. EN 10056.', 'Angle, unequal legs. EN 10056.'], match: /^L\d/, when: ([h, b]) => h !== b, note: ANGLE_NOTE },
   { id: 't', shape: 't', name: ['T', 'T'], text: ['T-profiel. EN 10055.', 'T-section. EN 10055.'], match: /^T\d/, note: 'Vereenvoudigd: lijf en flens zonder helling.' },
   { id: 'koker-warm', shape: 'hollow', name: ['Koker warmgevormd', 'Hollow section, hot-finished'], text: ['Rechthoekige of vierkante koker, warmgevormd. EN 10210.', 'Rectangular or square hollow section, hot-finished. EN 10210.'], match: /^K\d/ },
   { id: 'koker-koud', shape: 'hollow', name: ['Koker koudgevormd', 'Hollow section, cold-formed'], text: ['Rechthoekige of vierkante koker, koudgevormd. EN 10219.', 'Rectangular or square hollow section, cold-formed. EN 10219.'], match: /^CFRHS\d/ },
