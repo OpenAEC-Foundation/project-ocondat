@@ -567,6 +567,18 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
 - Een gebied van een vaste doorsnede noemt zijn arcering: prefab beton krijgt
   NEN 47 teken 6, isolatie teken 17. De pagina en de IFCCAD-tekening (als
   `ifccad::hatch` met lijnfamilies) tekenen die voor schaal 1:10.
+- Een doorsnede door staal is massief zwart; een familie zegt met `material` dat zij
+  van staal is. Een ander materiaal krijgt de arcering die zijn patroon noemt
+  (`NEN47_17_isolatie` is teken 17), als die uit hele lijnen bestaat. Isolatie is
+  onder 60 graden gearceerd; de bron tekent haar onder 45.
+- Stalen liggers en kolommen (`nl/28-draagconstructie/ligger-*` en `kolom-*`) zijn
+  de staalprofielen met een lengte: IfcBeam en IfcColumn, NL-SfB 28.11 (uit bSDD) en
+  STABU 25.31. De STABU-code komt uit openbare bestekken en is niet nagekeken in de
+  catalogus van STABU. Liggers: HEA, HEB, HEM, IPE, INP, UNP, UPE en kokers;
+  kolommen: HEA, HEB, HEM, IPE, kokers en buizen. Een koker of buis blijft in 3D hol.
+- Het overzicht is een raster van tegels per soort, elk met haar tekening op
+  millimeterpapier. Een familie kan met `preview` de maat noemen waarmee zij wordt
+  getoond.
 - De IFCCAD-viewer (`site/cad/`) tekent een IFCCAD-tekening uit een IFCX-bestand in
   de browser: lijnen, polylijnen met bogen, cirkels, ellipsen, vlakken, arceringen
   als vlak, tekst, blokken en maatvoering, per laag aan en uit te zetten. Een

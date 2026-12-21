@@ -19,6 +19,13 @@ export const STANDARDS = [
   { key: 'nen47', names: { nl: 'NEN 47', en: 'NEN 47', de: 'NEN 47', fr: 'NEN 47' }, set: 'nen47' },
   { key: 'openaec', names: { nl: 'NEN 47 in kleur', en: 'NEN 47 in colour', de: 'NEN 47 in Farbe', fr: 'NEN 47 en couleur' }, set: 'openaec' },
 ];
+// Insulation is hatched with crossing lines under 60 degrees. The source draws
+// them under 45: here the tile is made as much higher as that takes.
+const INSULATION = 1.5 * Math.tan(Math.PI / 3);
+for (const hatch of source.hatches.filter((h) => h.sign === 17)) {
+  hatch.tile = [1.5, Number(INSULATION.toFixed(6))];
+  hatch.marks = hatch.marks.map((mark) => ({ ...mark, points: mark.points.map(([x, y]) => [x, y === 0 ? 0 : hatch.tile[1]]) }));
+}
 export const hatches = () => source.hatches;
 
 export function build() {
@@ -42,7 +49,7 @@ export function build() {
               { name: 'Open BIM Suite, crates/bim-library/data/hatches-nl.json', url: 'https://github.com/OpenAEC-Foundation/open-bim-suite', consulted: DATE, use: 'De arceringen' },
               { name: 'INB-Template, arceerpatronen voor tekeningen op schaal 1:50', consulted: DATE, use: 'De oorspronkelijke patronen' },
             ],
-            note: 'Een arcering is een tegel met tekens, in millimeters op papier met y naar beneden; de tegel wordt naast elkaar gelegd, geschaald en daarna met de klok mee gedraaid. Arceringen die uit hele lijnen bestaan, hebben ook hun lijnfamilies: evenwijdige lijnen op vaste afstand, met y naar boven.',
+            note: 'Een arcering is een tegel met tekens, in millimeters op papier met y naar beneden; de tegel wordt naast elkaar gelegd, geschaald en daarna met de klok mee gedraaid. Arceringen die uit hele lijnen bestaan, hebben ook hun lijnfamilies: evenwijdige lijnen op vaste afstand, met y naar boven. Isolatie (teken 17) is hier onder 60 graden gearceerd; de bron tekent haar onder 45.',
           },
         },
       },

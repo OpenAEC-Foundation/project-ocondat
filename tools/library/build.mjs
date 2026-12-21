@@ -33,6 +33,8 @@ export function loadLibrary(root = join(repository, 'library')) {
     materialSources,
     materials: new Map(materialMaps.flatMap((m) => [...m])),
     materialCount: materialMaps.reduce((n, m) => n + m.size, 0),
+    // The hatches of the drawing standards, by key.
+    hatches: new Map(sources.flatMap((s) => s.document.data).filter((n) => n.attributes?.['openaec::library::hatch']).map((n) => [n.attributes['openaec::library::hatch'].key, n.attributes['openaec::library::hatch']])),
     families: holding('openaec::library::family').map((s) => ({ ...s, family: readFamily(s.document) })),
     collections: holding('openaec::library::collection').map((s) => ({
       ...s, node: s.document.data.find((n) => n.attributes['openaec::library::collection']),
@@ -43,7 +45,7 @@ export function loadLibrary(root = join(repository, 'library')) {
 /** Derived 2D and 3D documents, by path below library/. */
 export function derivedFiles(library) {
   return library.families.flatMap(({ file, text, document, family }) => {
-    const made = representations(family, document, text, library.materials, library.materialSource.document.header.id);
+    const made = representations(family, document, text, library.materials, library.materialSource.document.header.id, library.hatches);
     return Object.entries(made).map(([name, content]) => ({ file: `${dirname(file)}/${name}`, content }));
   });
 }

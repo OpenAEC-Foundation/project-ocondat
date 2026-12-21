@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { lineworkOf, meshOf } from './geometry.mjs';
 import { resolve } from './engine.mjs';
+import { sectionStyle } from './hatch.mjs';
 
 export const SCHEMA_ID = 'urn:openaec:library:schema:0.1.0';
 export const IFCCAD_ID = 'urn:example:ifccad:0.1.0';
@@ -35,7 +36,7 @@ const LAYERS = {
   insulation: { name: 'Isolatie', rgb: [176, 124, 20], weight: 0.25 },
 };
 
-function drawingNodes(typePath, name, { solids, profiles }) {
+function drawingNodes(typePath, name, { solids, profiles }, style = {}) {
   const root = `${typePath}/2d`;
   const lines = lineworkOf(solids, profiles);
   const used = Object.keys(LAYERS).filter((key) => lines.some((l) => l.layer === key));
@@ -54,7 +55,28 @@ function drawingNodes(typePath, name, { solids, profiles }) {
   }));
   // A hatched region gets one hatch of its loops, in the line families of its standard.
   const regions = new Map();
-  for (const line of lines.filter((l) => l.hatch && !l.open)) regions.set(line.group, [...(regions.get(line.group) ?? []), line]);
+  // A cut region: closed, in the section layer. Loops of one profile form one region.
+  const cut = lines.filter((l) => !l.open && (l.layer === 'section' || l.layer === 'insulation')).map((l, i) => ({ ...l, group: l.group ?? `line-${i}`, hatch: l.hatch ?? style.hatch }));
+  if (style.solid) {
+    // Steel: the region filled, in black.
+    const solids = new Map();
+    for (const line of cut) solids.set(line.group, [...(solids.get(line.group) ?? []), line]);
+    for (const group of solids.values()) {
+      entities.push({
+        path: `${root}/e${entities.length + 1}`,
+        attributes: {
+          'ifccad::entity': { layer: layerPath(group[0].layer), appearance: { color: { mode: 'Explicit', value: { rgb: style.solid } } } },
+          'ifccad::hatch': {
+            areaRule: 'normal',
+            fill: { kind: 'solid' },
+            loops: group.map(({ outline }) => ({ boundary: { kind: 'polyline', vertices: outline.map(([x, y]) => [tidy(x, 4), tidy(y, 4)]), ...(outline.some((p) => p[2]) ? { bulges: outline.map((p) => tidy(p[2] ?? 0, 9)) } : {}) } })),
+          },
+          'openaec::links': reference(typePath),
+        },
+      });
+    }
+  }
+  for (const line of cut.filter((l) => l.hatch && !style.solid)) regions.set(line.group, [...(regions.get(line.group) ?? []), line]);
   for (const group of regions.values()) {
     const { hatch, layer } = group[0];
     entities.push({
@@ -139,20 +161,20 @@ function modelNodes(typePath, name, { solids }, materials, ifc) {
  * family without solids, such as a profile, has no 3D: its shape only gets a
  * length in the element that uses it.
  */
-export function representations(family, familyDocument, familyText, materials, materialsId) {
+export function representations(family, familyDocument, familyText, materials, materialsId, hatches) {
   const { id, dataVersion, timestamp } = familyDocument.header;
   const results = family.types.map((type) => ({ type, result: resolve(family, type.path) }));
   const derived = (kind, imports, nodesOf) => serialize({
     header: header(`${id}:${kind}`, dataVersion, timestamp.slice(0, 10), { openaecDerivedFrom: { id, sha256: sha256(familyText) } }),
     imports,
     schemas: {},
-    data: results.flatMap(({ type, result }) => nodesOf(type.path, type.name, result)),
+    data: results.flatMap(({ type, result }) => nodesOf(type.path, type.name, result, sectionStyle(family, result.values, materials, hatches))),
   });
   // The whole is an element of the family's IFC class, where bSDD has that class.
   const ifc = family.classification.find((c) => c.system === 'IFC 4.3' && c.uri?.startsWith(IFC_CLASS));
   const made = { '2d.ifcx': derived('2d', imported(IFCCAD_ID, SCHEMA_ID, id), drawingNodes) };
   if (results.some(({ result }) => result.solids.length)) {
-    made['3d.ifcx'] = derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, materialsId), (...args) => modelNodes(...args, materials, ifc));
+    made['3d.ifcx'] = derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, materialsId), (path, name, result) => modelNodes(path, name, result, materials, ifc));
   }
   return made;
 }

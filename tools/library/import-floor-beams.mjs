@@ -41,7 +41,7 @@ function family({ id, name, text, parameters, formulas, nodes, types, left, diff
       children: Object.fromEntries(types.map((t) => [t.id, `${path}/types/${t.id}`])),
       attributes: {
         'openaec::label': name[0],
-        'openaec::library::family': { id, version: VERSION, status: 'proof', category: 'profiles', region: 'shared', license: 'CC-BY-4.0', licenseStatus: 'final', lod: 300 },
+        'openaec::library::family': { id, version: VERSION, status: 'proof', category: 'profiles', region: 'shared', license: 'CC-BY-4.0', licenseStatus: 'final', lod: 300, material: 'steel' },
         'openaec::library::names': T(...name),
         'openaec::library::descriptions': T(...text),
         'openaec::library::classification': [

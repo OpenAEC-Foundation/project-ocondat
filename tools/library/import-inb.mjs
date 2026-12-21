@@ -76,7 +76,7 @@ write('nl/materials/materials.ifcx', serialize({
 const size = (name, symbol, nl, en, ifc, minimum = 0.1) => ({ name, symbol, kind: 'length', unit: 'mm', role: 'fixed', minimum, ifc, names: T(nl, en) });
 const materialParameter = { name: 'material', kind: 'choice', unit: '1', role: 'fixed', choices: materials.map((m) => m.id), ifc: 'Material', names: T('Materiaal', 'Material') };
 
-function family({ path, id, name, text, category, region, ifc, nlsfb, parameters, node, inputs, types, note }) {
+function family({ path, id, name, text, category, region, ifc, nlsfb, parameters, node, inputs, types, note, material }) {
   const docId = `urn:openaec${path.replaceAll('/', ':')}:${VERSION}`;
   const ids = new Set();
   const typeNodes = types.map((t) => {
@@ -102,7 +102,7 @@ function family({ path, id, name, text, category, region, ifc, nlsfb, parameters
       children: Object.fromEntries(typeNodes.map((t) => [t.attributes['openaec::library::type'].id, t.path])),
       attributes: {
         'openaec::label': name[0],
-        'openaec::library::family': { id, version: VERSION, status: 'proof', category, region, ...LICENCE },
+        'openaec::library::family': { id, version: VERSION, status: 'proof', category, region, ...LICENCE, ...(material ? { material } : {}) },
         'openaec::library::names': T(...name),
         'openaec::library::descriptions': T(...text),
         'openaec::library::classification': [ifc, nlsfb],
@@ -160,7 +160,7 @@ const listed = [
     types: sheets.profiles_round.map((r) => ({ id: slug(r.Name), name: r.Name, values: { d: 2 * r.Radius } })),
   }),
   family({
-    path: '/library/nl/24-wapening/wapeningsstaaf', id: 'wapeningsstaaf', category: 'reinforcement', region: 'NL',
+    path: '/library/nl/24-wapening/wapeningsstaaf', id: 'wapeningsstaaf', category: 'reinforcement', region: 'NL', material: 'steel',
     name: ['Wapeningsstaaf', 'Reinforcing bar'], text: ['Betonstaal, rond; diameter per type.', 'Reinforcing steel bar; diameter per type.'],
     ifc: { system: 'IFC 4.3', code: 'IfcReinforcingBar', uri: IFC('IfcReinforcingBar') },
     nlsfb: { system: 'NL-SfB 2005', reason: 'Wapening hoort bij het betonelement waarin zij ligt.' },

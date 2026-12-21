@@ -67,6 +67,6 @@ test('every 2D file of the library opens and every size has a drawing', () => {
   assert.equal(drawing.count, 9, 'eight outlines and the hatch');
   close(drawing.bounds.x1 - drawing.bounds.x0, 1196);
   const beam = read2d('nl/28-draagconstructie/hoedligger-gelast');
-  assert.equal(flatten(beam, beam.layouts[0].path).count, 8);
+  assert.equal(flatten(beam, beam.layouts[0].path).count, 16, 'eight outlines, each filled in black');
   assert.throws(() => read({}), /geen IFCX-document/);
 });

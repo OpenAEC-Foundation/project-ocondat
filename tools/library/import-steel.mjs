@@ -88,7 +88,7 @@ const SERIES = [
   { id: 'unp', shape: 'uSloped', name: ['UNP', 'UNP'], text: ['U-profiel, hellende flenzen. EN 10365.', 'Channel, sloped flanges. EN 10365.'], match: /^UNP\d+$/ },
   { id: 'upe', shape: 'uParallel', name: ['UPE', 'UPE'], text: ['U-profiel, evenwijdige flenzen. EN 10365.', 'Channel, parallel flanges. EN 10365.'], match: /^UPE\d+$/ },
   { id: 'uap', shape: 'uParallel', name: ['UAP', 'UAP'], text: ['U-profiel, evenwijdige flenzen, Franse reeks.', 'Channel, parallel flanges, French series.'], match: /^UAP\d+$/ },
-  { id: 'l', shape: 'l', name: ['L gelijkzijdig', 'Equal angle'], text: ['Hoekprofiel, gelijke benen. EN 10056.', 'Angle, equal legs. EN 10056.'], match: /^L\d/, when: ([h, b]) => h === b, note: ANGLE_NOTE },
+  { id: 'l', shape: 'l', preview: 'l-50-50-5', name: ['L gelijkzijdig', 'Equal angle'], text: ['Hoekprofiel, gelijke benen. EN 10056.', 'Angle, equal legs. EN 10056.'], match: /^L\d/, when: ([h, b]) => h === b, note: ANGLE_NOTE },
   { id: 'l-ongelijk', shape: 'l', name: ['L ongelijkzijdig', 'Unequal angle'], text: ['Hoekprofiel, ongelijke benen. EN 10056.', 'Angle, unequal legs. EN 10056.'], match: /^L\d/, when: ([h, b]) => h !== b, note: ANGLE_NOTE },
   { id: 't', shape: 't', name: ['T', 'T'], text: ['T-profiel. EN 10055.', 'T-section. EN 10055.'], match: /^T\d/, note: 'Vereenvoudigd: lijf en flens zonder helling.' },
   { id: 'koker-warm', shape: 'hollow', name: ['Koker warmgevormd', 'Hollow section, hot-finished'], text: ['Rechthoekige of vierkante koker, warmgevormd. EN 10210.', 'Rectangular or square hollow section, hot-finished. EN 10210.'], match: /^K\d/ },
@@ -170,7 +170,7 @@ function familyDocument({ series, shape, path, types }) {
     attributes: {
       'openaec::label': series.name[0],
       'openaec::library::family': {
-        id: series.id, version: VERSION, status: 'proof', category: 'profiles', region: 'shared', license: 'CC-BY-4.0', licenseStatus: 'final', ...(series.historic ? { historic: true } : {}),
+        id: series.id, version: VERSION, status: 'proof', category: 'profiles', region: 'shared', license: 'CC-BY-4.0', licenseStatus: 'final', material: 'steel', ...(series.preview ? { preview: series.preview } : {}), ...(series.historic ? { historic: true } : {}),
       },
       'openaec::library::names': T(...series.name),
       'openaec::library::descriptions': T(...series.text),

@@ -31,6 +31,7 @@ ifcx-reference validate <nieuwe-map>
 | `shared/profiles/sfb-ligger`, `ifb-ligger` | gemaakt met `import-floor-beams.mjs` uit `sources/stm/hat-beams.json` (door `export-stm.py` uit de tabellen van de leverancier gehaald) en de walsprofielen van de bibliotheek |
 | `nl/23-vloeren/kanaalplaatvloer`, `isolatieplaatvloer`, `ps-isolatievloer` | gemaakt met `import-floors.mjs` uit `sources/open-pdf-studio/floors.json` |
 | `shared/standards/hatches.ifcx` | gemaakt met `import-standards.mjs` uit `sources/open-bim-suite/hatches-nl.json` |
+| `nl/28-draagconstructie/ligger-*`, `kolom-*` | gemaakt met `import-members.mjs` uit de staalprofielen van de bibliotheek |
 | `2d.ifcx`, `3d.ifcx` | gemaakt door de build; bewaart de hash van de bron; profielen hebben geen 3D |
 | `dist/` | gemaakt door de build; staat niet in git |
 
