@@ -37,14 +37,14 @@ test('a column stands up, and a hollow section stays hollow', () => {
   assert.equal(column.classification[0].code, 'IfcColumn');
   const type = column.types[10];
   const { solids, values } = resolve(column, type.path);
-  assert.equal(values.L, 3000);
+  assert.equal(values.L, 1000);
   assert.equal(solids[0].holes.length, 1);
   const mesh = meshOf(solids[0]);
   const zs = mesh.points.map((p) => p[2]);
-  assert.deepEqual([Math.min(...zs), Math.max(...zs)], [0, 3000]);
+  assert.deepEqual([Math.min(...zs), Math.max(...zs)], [0, 1000]);
   const section = family('shared/profiles/koker-warm');
   const area = resolve(section, section.types[10].path).profiles[0].area;
-  close(volumeOf(mesh) / (area * 3000), 1, 0.004);
+  close(volumeOf(mesh) / (area * 1000), 1, 0.004);
 });
 
 test('steel is cut in solid black; other materials get the hatch of their pattern', () => {

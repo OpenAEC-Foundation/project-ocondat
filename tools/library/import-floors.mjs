@@ -24,7 +24,10 @@ const FAMILIES = {
 const MATERIAL = { c: 'concrete', i: 'insulation' };
 // The hatch of a cut through each material: precast concrete and insulation of NEN 47.
 const HATCH = Object.fromEntries(Object.entries({ concrete: 'nen47-6', insulation: 'nen47-17' })
-  .map(([material, key]) => [material, { key, families: familiesOf(hatches().find((h) => h.key === key)) }]));
+  .map(([material, key]) => {
+    const hatch = hatches().find((h) => h.key === key);
+    return [material, { key, families: familiesOf(hatch), ...(hatch.fit ? { fit: hatch.fit } : {}) }];
+  }));
 
 const signed = (loop) => loop.reduce((sum, [x, y], i) => {
   const [nx, ny] = loop[(i + 1) % loop.length];

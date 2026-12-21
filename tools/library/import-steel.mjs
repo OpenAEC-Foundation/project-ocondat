@@ -91,8 +91,8 @@ const SERIES = [
   { id: 'l', shape: 'l', preview: 'l-50-50-5', name: ['L gelijkzijdig', 'Equal angle'], text: ['Hoekprofiel, gelijke benen. EN 10056.', 'Angle, equal legs. EN 10056.'], match: /^L\d/, when: ([h, b]) => h === b, note: ANGLE_NOTE },
   { id: 'l-ongelijk', shape: 'l', name: ['L ongelijkzijdig', 'Unequal angle'], text: ['Hoekprofiel, ongelijke benen. EN 10056.', 'Angle, unequal legs. EN 10056.'], match: /^L\d/, when: ([h, b]) => h !== b, note: ANGLE_NOTE },
   { id: 't', shape: 't', name: ['T', 'T'], text: ['T-profiel. EN 10055.', 'T-section. EN 10055.'], match: /^T\d/, note: 'Vereenvoudigd: lijf en flens zonder helling.' },
-  { id: 'koker-warm', shape: 'hollow', name: ['Koker warmgevormd', 'Hollow section, hot-finished'], text: ['Rechthoekige of vierkante koker, warmgevormd. EN 10210.', 'Rectangular or square hollow section, hot-finished. EN 10210.'], match: /^K\d/ },
-  { id: 'koker-koud', shape: 'hollow', name: ['Koker koudgevormd', 'Hollow section, cold-formed'], text: ['Rechthoekige of vierkante koker, koudgevormd. EN 10219.', 'Rectangular or square hollow section, cold-formed. EN 10219.'], match: /^CFRHS\d/ },
+  { id: 'koker-warm', shape: 'hollow', name: ['Koker warmgevormd', 'Hollow section, hot-finished'], text: ['Rechthoekige of vierkante koker, warmgevormd. EN 10210.', 'Rectangular or square hollow section, hot-finished. EN 10210.'], match: /^K\d/, more: hollowNames },
+  { id: 'koker-koud', shape: 'hollow', name: ['Koker koudgevormd', 'Hollow section, cold-formed'], text: ['Rechthoekige of vierkante koker, koudgevormd. EN 10219.', 'Rectangular or square hollow section, cold-formed. EN 10219.'], match: /^CFRHS\d/, more: hollowNames },
   { id: 'buis', shape: 'tube', name: ['Buis', 'Tube'], text: ['Ronde buis.', 'Circular hollow section.'], match: /^B\d/ },
   { id: 'strip', shape: 'strip', name: ['Strip', 'Flat bar'], text: ['Platstaal. EN 10058.', 'Flat bar. EN 10058.'], match: /^S\d/ },
   { id: 'rond', shape: 'bar', name: ['Rond', 'Round bar'], text: ['Rond staafstaal. EN 10060.', 'Round bar. EN 10060.'], match: /^R\d/ },
@@ -109,6 +109,13 @@ const slug = (name) => name.toLowerCase().replace(/[.,]/g, 'p').replace(/[^a-z0-
 const aliasesOf = (synonyms, name) => synonyms.filter((s, i) => s && s !== name
   && synonyms.findIndex((x) => x.toLowerCase() === s.toLowerCase()) === i);
 
+/** Other names of a hollow section: as a koker, and as RHS (rectangular) or SHS (square). */
+function hollowNames({ h, b, t }) {
+  return [
+  `Koker ${h}x${b}x${t}`, `Koker ${h}/${b}/${t}`, `Kokerprofiel ${h}x${b}x${t}`, `${h}x${b}x${t}`,
+  ...(h === b ? [`SHS ${h}x${h}x${t}`, `SHS ${h}x${t}`, `Vierkante koker ${h}x${t}`] : [`RHS ${h}x${b}x${t}`, `Rechthoekige koker ${h}x${b}x${t}`]),
+  ];
+}
 const placed = new Map();
 const families = SERIES.map((series) => {
   const shape = SHAPES[series.shape];
@@ -118,7 +125,11 @@ const families = SERIES.map((series) => {
       if (placed.has(key)) throw new Error(`${key} fits ${placed.get(key)} and ${series.id}`);
       placed.set(key, series.id);
       const name = (series.label ?? spaced)(key);
-      return { key, name, values: shape.read(row.shape_coords), aliases: aliasesOf([key, ...row.synonyms], name), correction: corrected.get(key), review: REVIEW.keys.includes(key) };
+      const values = shape.read(row.shape_coords);
+      const aliases = aliasesOf([key, ...row.synonyms], name);
+      // Names that the source does not list but that are in use.
+      for (const extra of series.more?.(values) ?? []) if (extra !== name && !aliases.includes(extra)) aliases.push(extra);
+      return { key, name, values, aliases, correction: corrected.get(key), review: REVIEW.keys.includes(key) };
     });
   return { series, shape, path, types };
 });

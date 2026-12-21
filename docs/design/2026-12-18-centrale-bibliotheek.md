@@ -579,6 +579,16 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
 - Het overzicht is een raster van tegels per soort, elk met haar tekening op
   millimeterpapier. Een familie kan met `preview` de maat noemen waarmee zij wordt
   getoond.
+- Isolatie in een laag wordt van vlak tot vlak gearceerd (`fit: thickness`): de
+  kruisende lijnen beginnen in een hoek en raken beide vlakken, zodat er hele
+  kruisen in de dikte passen.
+- Damwandprofielen (`shared/profiles/damwand-*`, 12 reeksen, 184 maten) komen uit
+  Open Geotechniek Studio, dat de waarden per meter wand uit de catalogi van de
+  fabrikanten heeft. De doorsnede is een schets op LOD 200: de catalogi geven geen
+  flensbreedte, dus die is aangenomen (0,45 van de plankbreedte bij U en hoed, 0,35
+  bij Z), en de sloten ontbreken. Rekenen gaat met de catalogus, niet met de schets.
+- Kokers hebben extra namen (Koker, Kokerprofiel, RHS of SHS). Liggers en kolommen
+  worden met een lengte van 1000 mm getoond.
 - De IFCCAD-viewer (`site/cad/`) tekent een IFCCAD-tekening uit een IFCX-bestand in
   de browser: lijnen, polylijnen met bogen, cirkels, ellipsen, vlakken, arceringen
   als vlak, tekst, blokken en maatvoering, per laag aan en uit te zetten. Een

@@ -24,6 +24,8 @@ export const STANDARDS = [
 const INSULATION = 1.5 * Math.tan(Math.PI / 3);
 for (const hatch of source.hatches.filter((h) => h.sign === 17)) {
   hatch.tile = [1.5, Number(INSULATION.toFixed(6))];
+  // In a layer the crossing lines run from face to face.
+  hatch.fit = 'thickness';
   hatch.marks = hatch.marks.map((mark) => ({ ...mark, points: mark.points.map(([x, y]) => [x, y === 0 ? 0 : hatch.tile[1]]) }));
 }
 export const hatches = () => source.hatches;
@@ -69,6 +71,7 @@ export function build() {
               ...(h.fill ? { fill: h.fill } : {}),
               marks: h.marks.map((m) => ({ kind: m.kind, points: m.points, ...(m.width !== undefined ? { width: m.width } : {}), colour: m.colour })),
               ...(families ? { families } : {}),
+              ...(h.fit ? { fit: h.fit } : {}),
             },
           },
         };

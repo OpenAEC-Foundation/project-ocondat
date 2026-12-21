@@ -3,7 +3,7 @@
 import { references } from './formula.mjs';
 import { NODE_TYPES, resolve } from './engine.mjs';
 
-const UNITS = new Set(['mm', 'deg', '%', 'kg', 'm', 'mm2', 'm2', 'kg/m', 'kg/m3', '1']);
+const UNITS = new Set(['mm', 'deg', '%', 'kg', 'm', 'mm2', 'm2', 'kg/m', 'kg/m2', 'kg/m3', 'cm2/m', 'cm3/m', 'cm4/m', 'kN/m', '1']);
 
 export function checkFamily(family, document, materials) {
   const problems = [];

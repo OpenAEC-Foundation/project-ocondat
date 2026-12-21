@@ -32,6 +32,7 @@ ifcx-reference validate <nieuwe-map>
 | `nl/23-vloeren/kanaalplaatvloer`, `isolatieplaatvloer`, `ps-isolatievloer` | gemaakt met `import-floors.mjs` uit `sources/open-pdf-studio/floors.json` |
 | `shared/standards/hatches.ifcx` | gemaakt met `import-standards.mjs` uit `sources/open-bim-suite/hatches-nl.json` |
 | `nl/28-draagconstructie/ligger-*`, `kolom-*` | gemaakt met `import-members.mjs` uit de staalprofielen van de bibliotheek |
+| `shared/profiles/damwand-*` | gemaakt met `import-sheet-piles.mjs` uit `sources/open-geotechniek-studio/sheet-piles.json` |
 | `2d.ifcx`, `3d.ifcx` | gemaakt door de build; bewaart de hash van de bron; profielen hebben geen 3D |
 | `dist/` | gemaakt door de build; staat niet in git |
 

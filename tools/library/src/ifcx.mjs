@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { lineworkOf, meshOf } from './geometry.mjs';
 import { resolve } from './engine.mjs';
-import { sectionStyle } from './hatch.mjs';
+import { familiesFor, sectionStyle } from './hatch.mjs';
 
 export const SCHEMA_ID = 'urn:openaec:library:schema:0.1.0';
 export const IFCCAD_ID = 'urn:example:ifccad:0.1.0';
@@ -35,6 +35,13 @@ const LAYERS = {
   glass: { name: 'Glas', rgb: [37, 99, 235], weight: 0.18 },
   insulation: { name: 'Isolatie', rgb: [176, 124, 20], weight: 0.25 },
 };
+
+/** The box around the outlines of a region; arcs are close enough by their end points. */
+function boundsOf(group) {
+  const points = group.flatMap(({ outline }) => outline);
+  const [xs, ys] = [points.map((p) => p[0]), points.map((p) => p[1])];
+  return { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
+}
 
 function drawingNodes(typePath, name, { solids, profiles }, style = {}) {
   const root = `${typePath}/2d`;
@@ -88,8 +95,8 @@ function drawingNodes(typePath, name, { solids, profiles }, style = {}) {
           fill: {
             kind: 'linePattern',
             name: hatch.key,
-            families: hatch.families.map((f) => ({
-              angle: tidy((f.angle * Math.PI) / 180, 9), basePoint: f.base.map((v) => tidy(v * HATCH_SCALE, 4)), offset: [0, tidy(f.spacing * HATCH_SCALE, 4)], dashes: [],
+            families: familiesFor(hatch, boundsOf(group), HATCH_SCALE).map((f) => ({
+              angle: tidy((f.angle * Math.PI) / 180, 9), basePoint: f.base.map((v) => tidy(v, 4)), offset: [0, tidy(f.spacing, 4)], dashes: [],
             })),
           },
           loops: group.map(({ outline }) => ({ boundary: { kind: 'polyline', vertices: outline.map(([x, y]) => [tidy(x, 4), tidy(y, 4)]), ...(outline.some((p) => p[2]) ? { bulges: outline.map((p) => tidy(p[2] ?? 0, 9)) } : {}) } })),
