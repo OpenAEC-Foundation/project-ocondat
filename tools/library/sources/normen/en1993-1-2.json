@@ -1,0 +1,830 @@
+{
+ "formulas": [
+  {
+   "id": "en1993-1-2-2-3-rekenwaarde-materiaal",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Rekenwaarde van een materiaaleigenschap bij brand (2.1, 2.2)",
+    "en": "Design value of a material property in fire (2.1, 2.2)"
+   },
+   "bron": "NEN-EN 1993-1-2 2.3(1), (2) (2.1), (2.2a), (2.2b)",
+   "uitleg": {
+    "nl": "De sterkte bij brand is de waarde bij 20 °C maal de reductiefactor k_θ van de staaltemperatuur (tabel 3.1), gedeeld door γ_M,fi; bij een thermische eigenschap hangt het van de gunstige of ongunstige werking af of er gedeeld of vermenigvuldigd wordt. De nationale bijlage houdt γ_M,fi = 1,0 aan.",
+    "en": "The strength in fire is the value at 20 °C times the reduction factor k_θ for the steel temperature (table 3.1), divided by γ_M,fi; for a thermal property it depends on whether an increase is favourable if it is divided or multiplied. The national annex keeps γ_M,fi = 1.0."
+   },
+   "code": "X_k = 235 N/mm^2\nk_θ = 0.625\nγ_M,fi = 1.0\nX_d,fi = k_θ*X_k/γ_M,fi', (2.1)'\nX_k,θ = 40 W/(m*K)\nX_d,fi,gunstig = X_k,θ/γ_M,fi', (2.2a)'\nX_d,fi,ongunstig = γ_M,fi*X_k,θ', (2.2b)'"
+  },
+  {
+   "id": "en1993-1-2-2-4-2-reductiefactor-belasting",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Reductiefactor η_fi voor de belasting bij brand (2.4, 2.5)",
+    "en": "Reduction factor η_fi for the load in fire (2.4, 2.5)"
+   },
+   "bron": "NEN-EN 1993-1-2 2.4.2(2), (3) (2.4), (2.5), (2.5a), (2.5b)",
+   "uitleg": {
+    "nl": "Het belastingseffect bij brand mag uit de berekening bij kamertemperatuur komen, verkleind met η_fi: volgens (2.5) bij combinatie (6.10), of de kleinste van (2.5a) en (2.5b) bij (6.10a) en (6.10b). De Nederlandse combinaties zijn (6.10a) en (6.10b), hier met de factoren van gevolgklasse 2; ψ_fi is ψ_1,1 of ψ_2,1 volgens EN 1991-1-2.",
+    "en": "The effect of actions in fire may be taken from the design at room temperature, reduced by η_fi: by (2.5) for combination (6.10), or the smaller of (2.5a) and (2.5b) for (6.10a) and (6.10b). The Dutch combinations are (6.10a) and (6.10b), here with the factors of consequence class 2; ψ_fi is ψ_1,1 or ψ_2,1 according to EN 1991-1-2."
+   },
+   "code": "G_k = 20 kN/m\nQ_k,1 = 15 kN/m\nγ_G = 1.35\nγ_Q,1 = 1.5\nξ = 0.89\nψ_0,1 = 0.5\nψ_fi = 0.3\nE_d = 120 kN*m\nη_fi,610 = (G_k + ψ_fi*Q_k,1)/(γ_G*G_k + γ_Q,1*Q_k,1)', (2.5)'\nη_fi,610a = (G_k + ψ_fi*Q_k,1)/(γ_G*G_k + γ_Q,1*ψ_0,1*Q_k,1)', (2.5a)'\nη_fi,610b = (G_k + ψ_fi*Q_k,1)/(ξ*γ_G*G_k + γ_Q,1*Q_k,1)', (2.5b)'\nη_fi = min(η_fi,610a; η_fi,610b)\nE_d,fi = η_fi*E_d', (2.4)'"
+  },
+  {
+   "id": "en1993-1-2-4-2-1-toets-weerstand",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Toets van de weerstand bij brand (2.3, 4.1)",
+    "en": "Check of the resistance in fire (2.3, 4.1)"
+   },
+   "bron": "NEN-EN 1993-1-2 2.4.1(2) (2.3) en 4.2.1(1) (4.1)",
+   "uitleg": {
+    "nl": "Een element behoudt zijn dragende functie tot het tijdstip t zolang het belastingseffect bij brand niet groter is dan de weerstand bij de staaltemperatuur van dat tijdstip.",
+    "en": "A member keeps its loadbearing function up to time t as long as the effect of actions in fire does not exceed the resistance at the steel temperature of that time."
+   },
+   "code": "E_fi,d = 62 kN*m\nR_fi,d,t = 78 kN*m\nUC = E_fi,d/R_fi,d,t', (4.1)'"
+  },
+  {
+   "id": "en1993-1-2-3-2-1-spanning-rek-koolstofstaal",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Spanning-rekkromme van koolstofstaal bij verhoogde temperatuur (figuur 3.1)",
+    "en": "Stress-strain curve of carbon steel at elevated temperature (figure 3.1)"
+   },
+   "bron": "NEN-EN 1993-1-2 3.2.1(1) figuur 3.1",
+   "uitleg": {
+    "nl": "De kromme is lineair tot de proportionaliteitsgrens, loopt dan als deel van een ellips naar de effectieve vloeigrens bij 2 % rek, blijft vlak tot 15 % en daalt naar nul bij 20 %. De reductiefactoren k_y,θ, k_p,θ en k_E,θ komen uit tabel 3.1, hier bij 500 °C.",
+    "en": "The curve is linear up to the proportional limit, then follows part of an ellipse to the effective yield strength at 2 % strain, stays flat up to 15 % and drops to zero at 20 %. The reduction factors k_y,θ, k_p,θ and k_E,θ come from table 3.1, here at 500 °C."
+   },
+   "code": "f_y = 355 N/mm^2\nE_a = 210000 N/mm^2\nk_y,θ = 0.780\nk_p,θ = 0.360\nk_E,θ = 0.600\nε = 0.010\nf_y,θ = k_y,θ*f_y\nf_p,θ = k_p,θ*f_y\nE_a,θ = k_E,θ*E_a\nε_p,θ = f_p,θ/E_a,θ\nε_y,θ = 0.02\nε_t,θ = 0.15\nε_u,θ = 0.20\nc_e = (f_y,θ - f_p,θ)^2/((ε_y,θ - ε_p,θ)*E_a,θ - 2*(f_y,θ - f_p,θ))\na_e = sqrt((ε_y,θ - ε_p,θ)*(ε_y,θ - ε_p,θ + c_e/E_a,θ))\nb_e = sqrt(c_e*(ε_y,θ - ε_p,θ)*E_a,θ + c_e^2)\nε_e = min(max(ε; ε_p,θ); ε_y,θ)\nσ_ellips = f_p,θ - c_e + b_e/a_e*sqrt(a_e^2 - (ε_y,θ - ε_e)^2)\nσ_daling = f_y,θ*max(1 - (max(ε; ε_t,θ) - ε_t,θ)/(ε_u,θ - ε_t,θ); 0)\nσ_a = if(ε ≤ ε_p,θ; E_a,θ*ε; if(ε < ε_y,θ; σ_ellips; if(ε ≤ ε_t,θ; f_y,θ; σ_daling)))"
+  },
+  {
+   "id": "en1993-1-2-3-4-1-1-thermische-verlenging",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Thermische verlenging van koolstofstaal (3.1)",
+    "en": "Thermal elongation of carbon steel (3.1)"
+   },
+   "bron": "NEN-EN 1993-1-2 3.4.1.1(1) (3.1a), (3.1b), (3.1c)",
+   "uitleg": {
+    "nl": "De relatieve verlenging ten opzichte van 20 °C volgt uit de staaltemperatuur in °C; tussen 750 en 860 °C blijft zij gelijk door de verandering van de kristalstructuur.",
+    "en": "The relative elongation with respect to 20 °C follows from the steel temperature in °C; between 750 and 860 °C it stays constant because of the change in crystal structure."
+   },
+   "code": "θ_a = 550', in °C'\nL_0 = 6000 mm\nε_th = if(θ_a < 750; 1.2e-5*θ_a + 0.4e-8*θ_a^2 - 2.416e-4; if(θ_a ≤ 860; 1.1e-2; 2e-5*θ_a - 6.2e-3))', (3.1)'\nΔL = ε_th*L_0"
+  },
+  {
+   "id": "en1993-1-2-3-4-1-2-soortelijke-warmte",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Soortelijke warmte van koolstofstaal (3.2)",
+    "en": "Specific heat of carbon steel (3.2)"
+   },
+   "bron": "NEN-EN 1993-1-2 3.4.1.2(1) (3.2a), (3.2b), (3.2c), (3.2d)",
+   "uitleg": {
+    "nl": "De soortelijke warmte hangt af van de staaltemperatuur in °C en heeft een scherpe piek rond 735 °C.",
+    "en": "The specific heat depends on the steel temperature in °C and has a sharp peak around 735 °C."
+   },
+   "code": "θ_a = 550', in °C'\nc_1 = 425 + 7.73e-1*θ_a - 1.69e-3*θ_a^2 + 2.22e-6*θ_a^3', (3.2a), 20 tot 600 °C'\nc_2 = 666 + 13002/(738 - θ_a)', (3.2b), 600 tot 735 °C'\nc_3 = 545 + 17820/(θ_a - 731)', (3.2c), 735 tot 900 °C'\nc_4 = 650', (3.2d), 900 tot 1200 °C'\nc_a = if(θ_a < 600; c_1; if(θ_a < 735; c_2; if(θ_a < 900; c_3; c_4)))*1 J/(kg*K)"
+  },
+  {
+   "id": "en1993-1-2-3-4-1-3-warmtegeleiding",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Warmtegeleidingscoëfficiënt van koolstofstaal (3.3)",
+    "en": "Thermal conductivity of carbon steel (3.3)"
+   },
+   "bron": "NEN-EN 1993-1-2 3.4.1.3(1) (3.3a), (3.3b)",
+   "uitleg": {
+    "nl": "De warmtegeleiding daalt lineair met de staaltemperatuur in °C en is vanaf 800 °C constant.",
+    "en": "The thermal conductivity drops linearly with the steel temperature in °C and is constant from 800 °C."
+   },
+   "code": "θ_a = 550', in °C'\nλ_a = if(θ_a < 800; 54 - 3.33e-2*θ_a; 27.3)*1 W/(m*K)', (3.3)'"
+  },
+  {
+   "id": "en1993-1-2-4-2-1-verbinding-bekleding",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Brandwerendheid van een verbinding zonder aparte berekening",
+    "en": "Fire resistance of a connection without separate calculation"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.1(6)",
+   "uitleg": {
+    "nl": "Een verbinding is voldoende brandwerend als de thermische weerstand van haar bekleding niet kleiner is dan de kleinste van de aangesloten elementen en haar benuttingsgraad niet groter dan de grootste daarvan; de verbinding moet ook bij kamertemperatuur voldoen aan EN 1993-1-8.",
+    "en": "A connection has sufficient fire resistance if the thermal resistance of its protection is not less than the smallest of the connected members and its utilisation not higher than the highest of them; the connection must also comply with EN 1993-1-8 at room temperature."
+   },
+   "code": "d_f,c = 25 mm\nλ_f,c = 0.20 W/(m*K)\nd_f,m = 20 mm\nλ_f,m = 0.20 W/(m*K)\nμ_c = 0.55\nμ_m = 0.62\nR_c = d_f,c/λ_f,c to m^2*K/W\nR_m = d_f,m/λ_f,m to m^2*K/W\nUC_bekleding = R_m/R_c\nUC_benutting = μ_c/μ_m\nUC = max(UC_bekleding; UC_benutting)"
+  },
+  {
+   "id": "en1993-1-2-4-2-2-epsilon",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Factor ε voor de doorsnedeklasse bij brand (4.2)",
+    "en": "Factor ε for the cross-section class in fire (4.2)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.2(1) (4.2)",
+   "uitleg": {
+    "nl": "De doorsnedeklasse bij brand volgt uit dezelfde grenzen als bij kamertemperatuur, met een ε die 15 % kleiner is.",
+    "en": "The cross-section class in fire follows from the same limits as at room temperature, with an ε that is 15 % smaller."
+   },
+   "code": "f_y = 355 N/mm^2\nε = 0.85*sqrt(235 N/mm^2/f_y)', (4.2)'"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-1-trek-gelijkmatig",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Trekweerstand bij een gelijkmatige temperatuur (4.3)",
+    "en": "Tension resistance at a uniform temperature (4.3)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.1(1) (4.3)",
+   "uitleg": {
+    "nl": "De trekweerstand bij brand is de weerstand bij kamertemperatuur maal k_y,θ uit tabel 3.1 bij de staaltemperatuur, omgerekend naar γ_M,fi.",
+    "en": "The tension resistance in fire is the resistance at room temperature times k_y,θ from table 3.1 at the steel temperature, converted to γ_M,fi."
+   },
+   "code": "A = 2850 mm^2\nf_y = 235 N/mm^2\nγ_M0 = 1.0\nγ_M,fi = 1.0\nk_y,θ = 0.47\nN_fi,Ed = 180 kN\nN_Rd = A*f_y/γ_M0 to kN\nN_fi,θ,Rd = k_y,θ*N_Rd*γ_M0/γ_M,fi', (4.3)'\nUC = N_fi,Ed/N_fi,θ,Rd"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-1-trek-ongelijkmatig",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Trekweerstand bij een niet-gelijkmatige temperatuur (4.4)",
+    "en": "Tension resistance at a non-uniform temperature (4.4)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.1(2) (4.4)",
+   "uitleg": {
+    "nl": "De doorsnede wordt verdeeld in delen met elk een eigen temperatuur; elk deel telt mee met zijn eigen k_y,θ uit tabel 3.1. Hier een I-profiel met een koelere bovenflens.",
+    "en": "The cross-section is divided into parts that each have their own temperature; every part counts with its own k_y,θ from table 3.1. Here an I-section with a cooler top flange."
+   },
+   "code": "f_y = 235 N/mm^2\nγ_M,fi = 1.0\nA_1 = 1605 mm^2\nk_y,θ,1 = 0.78\nA_2 = 1700 mm^2\nk_y,θ,2 = 0.47\nA_3 = 1605 mm^2\nk_y,θ,3 = 0.47\nN_fi,t,Rd = (A_1*k_y,θ,1 + A_2*k_y,θ,2 + A_3*k_y,θ,3)*f_y/γ_M,fi to kN', (4.4)'"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-2-kniklengte-geschoord",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Kniklengte van een kolom bij brand in een geschoord raamwerk",
+    "en": "Buckling length of a column in fire in a braced frame"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.2(5)",
+   "uitleg": {
+    "nl": "Is elke verdieping een eigen brandcompartiment met voldoende brandwerendheid, dan geldt voor een doorgaande kolom een kleinere kniklengte, op de bovenste verdieping een grotere dan op een tussenverdieping.",
+    "en": "If every storey is a separate fire compartment with sufficient fire resistance, a continuous column has a smaller buckling length, larger on the top storey than on an intermediate storey."
+   },
+   "code": "L = 3600 mm\nbovenste_verdieping = 0\nl_fi = if(bovenste_verdieping ≡ 1; 0.7*L; 0.5*L)"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-2-knik",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Knikweerstand bij brand, klasse 1, 2 of 3 (4.5 tot 4.7)",
+    "en": "Buckling resistance in fire, class 1, 2 or 3 (4.5 to 4.7)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.2(1), (2) (4.5), (4.6), (4.7)",
+   "uitleg": {
+    "nl": "De knikweerstand gebruikt één imperfectiefactor voor alle profielen, die van de vloeigrens afhangt, en een slankheid die met k_y,θ en k_E,θ uit tabel 3.1 is omgerekend naar de staaltemperatuur. Voer de slankheid van de maatgevende as in, met de kniklengte bij brand.",
+    "en": "The buckling resistance uses one imperfection factor for all sections, which depends on the yield strength, and a slenderness converted to the steel temperature with k_y,θ and k_E,θ from table 3.1. Enter the slenderness of the governing axis, with the buckling length in fire."
+   },
+   "code": "A = 7810 mm^2\nf_y = 235 N/mm^2\nE = 210000 N/mm^2\ni_z = 50.7 mm\nl_fi = 1800 mm\nk_y,θ = 0.47\nk_E,θ = 0.31\nγ_M,fi = 1.0\nN_fi,Ed = 520 kN\nλ_rel = l_fi/i_z/(pi*sqrt(E/f_y))\nλ_θ = λ_rel*sqrt(k_y,θ/k_E,θ)', (4.7)'\nα = 0.65*sqrt(235 N/mm^2/f_y)\nφ_θ = 0.5*(1 + α*λ_θ + λ_θ^2)\nχ_fi = 1/(φ_θ + sqrt(φ_θ^2 - λ_θ^2))', (4.6)'\nN_b,fi,t,Rd = χ_fi*A*k_y,θ*f_y/γ_M,fi to kN', (4.5)'\nUC = N_fi,Ed/N_b,fi,t,Rd"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-3-moment-gelijkmatig",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Momentweerstand bij een gelijkmatige temperatuur, klasse 1 of 2 (4.8)",
+    "en": "Moment resistance at a uniform temperature, class 1 or 2 (4.8)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.3(1) (4.8)",
+   "uitleg": {
+    "nl": "De plastische momentweerstand bij kamertemperatuur, zo nodig verkleind door dwarskracht, wordt vermenigvuldigd met k_y,θ uit tabel 3.1 en omgerekend naar γ_M,fi.",
+    "en": "The plastic moment resistance at room temperature, reduced for shear where needed, is multiplied by k_y,θ from table 3.1 and converted to γ_M,fi."
+   },
+   "code": "W_pl,y = 628000 mm^3\nf_y = 235 N/mm^2\nγ_M0 = 1.0\nγ_M,fi = 1.0\nk_y,θ = 0.47\nM_fi,Ed = 55 kN*m\nM_Rd = W_pl,y*f_y/γ_M0 to kN*m\nM_fi,θ,Rd = k_y,θ*(γ_M0/γ_M,fi)*M_Rd', (4.8)'\nUC = M_fi,Ed/M_fi,θ,Rd"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-3-moment-ongelijkmatig",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Momentweerstand uit delen met een eigen temperatuur, klasse 1 of 2 (4.9)",
+    "en": "Moment resistance from parts with their own temperature, class 1 or 2 (4.9)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.3(2) (4.9)",
+   "uitleg": {
+    "nl": "Elk deel van de doorsnede draagt bij met zijn vloeikracht bij de eigen temperatuur maal de afstand tot de plastische neutrale lijn; die lijn ligt daar waar de getrokken en gedrukte vloeikrachten gelijk zijn. Hier een I-profiel met een koelere bovenflens en een in het lijf gelegen neutrale lijn.",
+    "en": "Every part of the cross-section contributes its yield force at its own temperature times the distance to the plastic neutral axis; that axis lies where the yield forces in tension and compression are equal. Here an I-section with a cooler top flange and a neutral axis within the web."
+   },
+   "code": "h = 300 mm\nb = 150 mm\nt_f = 10.7 mm\nt_w = 7.1 mm\nf_y = 235 N/mm^2\nγ_M,fi = 1.0\nk_y,θ,1 = 0.70\nk_y,θ,2 = 0.47\nk_y,θ,3 = 0.47\nh_w = h - 2*t_f\nA_f = b*t_f\nx_c = (k_y,θ,2*h_w*t_w + (k_y,θ,3 - k_y,θ,1)*A_f)/(2*k_y,θ,2*t_w)\nM_1 = A_f*(x_c + t_f/2)*k_y,θ,1*f_y to kN*m\nM_2 = t_w*(x_c^2 + (h_w - x_c)^2)/2*k_y,θ,2*f_y to kN*m\nM_3 = A_f*(h_w - x_c + t_f/2)*k_y,θ,3*f_y to kN*m\nM_fi,t,Rd = (M_1 + M_2 + M_3)/γ_M,fi', (4.9)'"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-3-moment-kappa",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Momentweerstand met de correctiefactoren κ_1 en κ_2, klasse 1 of 2 (4.10)",
+    "en": "Moment resistance with the adaptation factors κ_1 and κ_2, class 1 or 2 (4.10)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.3(3), (7), (8) (4.10)",
+   "uitleg": {
+    "nl": "Als alternatief voor de som over de doorsnede wordt de weerstand bij gelijkmatige temperatuur gedeeld door κ_1 (1,0 rondom verhit; 0,70 onbekleed of 0,85 bekleed bij drie zijden onder een betonvloer) en κ_2 (0,85 bij de steunpunten van een statisch onbepaalde ligger, anders 1,0), tot hooguit de weerstand bij kamertemperatuur.",
+    "en": "As an alternative to the sum over the cross-section, the resistance at a uniform temperature is divided by κ_1 (1.0 heated all round; 0.70 unprotected or 0.85 protected on three sides below a concrete slab) and κ_2 (0.85 at the supports of a statically indeterminate beam, otherwise 1.0), up to the resistance at room temperature."
+   },
+   "code": "M_Rd = 147.6 kN*m\nk_y,θ = 0.35\nγ_M0 = 1.0\nγ_M,fi = 1.0\nκ_1 = 0.70\nκ_2 = 1.0\nM_fi,Ed = 65 kN*m\nM_fi,θ,Rd = k_y,θ*(γ_M0/γ_M,fi)*M_Rd', (4.8)'\nM_fi,t,Rd = min(M_fi,θ,Rd/(κ_1*κ_2); M_Rd)', (4.10)'\nUC = M_fi,Ed/M_fi,t,Rd"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-3-kip",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Kipweerstand bij brand, klasse 1 of 2 (4.11 tot 4.15)",
+    "en": "Lateral torsional buckling resistance in fire, class 1 or 2 (4.11 to 4.15)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.3(4), (5) (4.11), (4.12), (4.13), (4.14), (4.15)",
+   "uitleg": {
+    "nl": "De kipweerstand gebruikt de reductiefactoren uit tabel 3.1 bij de hoogste temperatuur van de gedrukte flens en dezelfde imperfectiefactor als bij knik; λ_LT is de relatieve kipslankheid bij kamertemperatuur.",
+    "en": "The lateral torsional buckling resistance uses the reduction factors of table 3.1 at the highest temperature of the compression flange and the same imperfection factor as for flexural buckling; λ_LT is the relative slenderness at room temperature."
+   },
+   "code": "W_pl,y = 628000 mm^3\nf_y = 235 N/mm^2\nλ_LT = 0.90\nk_y,θ,com = 0.47\nk_E,θ,com = 0.31\nγ_M,fi = 1.0\nM_fi,Ed = 28 kN*m\nλ_LT,θ,com = λ_LT*sqrt(k_y,θ,com/k_E,θ,com)', (4.15)'\nα = 0.65*sqrt(235 N/mm^2/f_y)', (4.14)'\nφ_LT,θ,com = 0.5*(1 + α*λ_LT,θ,com + λ_LT,θ,com^2)', (4.13)'\nχ_LT,fi = 1/(φ_LT,θ,com + sqrt(φ_LT,θ,com^2 - λ_LT,θ,com^2))', (4.12)'\nM_b,fi,t,Rd = χ_LT,fi*W_pl,y*k_y,θ,com*f_y/γ_M,fi to kN*m', (4.11)'\nUC = M_fi,Ed/M_b,fi,t,Rd"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-3-dwarskracht",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Afschuifweerstand bij brand (4.16, 4.20)",
+    "en": "Shear resistance in fire (4.16, 4.20)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.3(6) (4.16) en 4.2.3.4(4) (4.20)",
+   "uitleg": {
+    "nl": "De afschuifweerstand bij kamertemperatuur wordt vermenigvuldigd met k_y,θ uit tabel 3.1 bij de gemiddelde temperatuur van het lijf; de formule is gelijk voor klasse 1, 2 en 3.",
+    "en": "The shear resistance at room temperature is multiplied by k_y,θ from table 3.1 at the mean temperature of the web; the formula is the same for class 1, 2 and 3."
+   },
+   "code": "A_v = 2568 mm^2\nf_y = 235 N/mm^2\nγ_M0 = 1.0\nγ_M,fi = 1.0\nk_y,θ,web = 0.40\nV_fi,Ed = 70 kN\nV_Rd = A_v*f_y/(sqrt(3)*γ_M0) to kN\nV_fi,t,Rd = k_y,θ,web*V_Rd*γ_M0/γ_M,fi', (4.16), (4.20)'\nUC = V_fi,Ed/V_fi,t,Rd"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-4-moment-klasse-3",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Momentweerstand bij brand, klasse 3 (4.17, 4.18)",
+    "en": "Moment resistance in fire, class 3 (4.17, 4.18)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.4(1), (2) (4.17), (4.18)",
+   "uitleg": {
+    "nl": "Bij klasse 3 geldt de elastische momentweerstand maal k_y,θ uit tabel 3.1; bij een niet-gelijkmatige temperatuur telt de hoogste staaltemperatuur en wordt gedeeld door κ_1 en κ_2 uit 4.2.3.3, tot hooguit de weerstand bij kamertemperatuur.",
+    "en": "For class 3 the elastic moment resistance times k_y,θ from table 3.1 applies; at a non-uniform temperature the highest steel temperature counts and the result is divided by κ_1 and κ_2 of 4.2.3.3, up to the resistance at room temperature."
+   },
+   "code": "W_el,y = 557000 mm^3\nf_y = 235 N/mm^2\nγ_M0 = 1.0\nγ_M,fi = 1.0\nk_y,θ = 0.47\nk_y,θ,max = 0.40\nκ_1 = 0.70\nκ_2 = 1.0\nM_Rd = W_el,y*f_y/γ_M0 to kN*m\nM_fi,t,Rd,gelijkmatig = k_y,θ*M_Rd*γ_M0/γ_M,fi', (4.17)'\nM_fi,t,Rd,ongelijkmatig = min(k_y,θ,max*M_Rd*(γ_M0/γ_M,fi)/(κ_1*κ_2); M_Rd)', (4.18)'"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-4-kip-klasse-3",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Kipweerstand bij brand, klasse 3 (4.19)",
+    "en": "Lateral torsional buckling resistance in fire, class 3 (4.19)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.4(3) (4.19)",
+   "uitleg": {
+    "nl": "Gelijk aan de kipweerstand van klasse 1 en 2, maar met het elastische weerstandsmoment; χ_LT,fi volgt uit (4.12) en k_y,θ,com uit tabel 3.1 bij de temperatuur van de gedrukte flens.",
+    "en": "The same as the lateral torsional buckling resistance of class 1 and 2, but with the elastic section modulus; χ_LT,fi follows from (4.12) and k_y,θ,com from table 3.1 at the temperature of the compression flange."
+   },
+   "code": "W_el,y = 557000 mm^3\nf_y = 235 N/mm^2\nχ_LT,fi = 0.443\nk_y,θ,com = 0.47\nγ_M,fi = 1.0\nM_b,fi,t,Rd = χ_LT,fi*W_el,y*k_y,θ,com*f_y/γ_M,fi to kN*m', (4.19)'"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-5-factoren-k",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Interactiefactoren k_LT, k_y en k_z bij brand",
+    "en": "Interaction factors k_LT, k_y and k_z in fire"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.5(1)",
+   "uitleg": {
+    "nl": "De factoren voor buiging met druk volgen uit de normaalkracht, de slankheden bij de staaltemperatuur en de momentfactoren β_M uit figuur 4.2; de uitdrukking voor de sterke as is gegeven voor een slankheid bij kamertemperatuur van ten hoogste 1,1, wat de laatste regel nagaat.",
+    "en": "The factors for bending with compression follow from the axial force, the slendernesses at the steel temperature and the moment factors β_M of figure 4.2; the expression for the strong axis is given for a slenderness at room temperature of at most 1.1, which the last line checks."
+   },
+   "code": "A = 7810 mm^2\nf_y = 235 N/mm^2\nk_y,θ = 0.47\nk_E,θ = 0.31\nγ_M,fi = 1.0\nN_fi,Ed = 250 kN\nχ_y,fi = 0.764\nχ_z,fi = 0.692\nλ_y,20 = 0.30\nλ_z,20 = 0.38\nβ_M,y = 1.3\nβ_M,z = 1.8\nβ_M,LT = 1.3\nλ_y,θ = λ_y,20*sqrt(k_y,θ/k_E,θ)\nλ_z,θ = λ_z,20*sqrt(k_y,θ/k_E,θ)\nN_fi,θ,Rd = A*k_y,θ*f_y/γ_M,fi to kN\nμ_LT = min(0.15*λ_z,θ*β_M,LT - 0.15; 0.9)\nμ_y = min((2*β_M,y - 5)*λ_y,θ + 0.44*β_M,y + 0.29; 0.8)\nμ_z = min((1.2*β_M,z - 3)*λ_z,θ + 0.71*β_M,z - 0.29; 0.8)\nk_LT = min(1 - μ_LT*N_fi,Ed/(χ_z,fi*N_fi,θ,Rd); 1)\nk_y = min(1 - μ_y*N_fi,Ed/(χ_y,fi*N_fi,θ,Rd); 3)\nk_z = min(1 - μ_z*N_fi,Ed/(χ_z,fi*N_fi,θ,Rd); 3)\nslankheid_voldoet = if(λ_y,20 ≤ 1.1; 1; 0)"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-5-interactie-klasse-1-2",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Buiging met druk bij brand, klasse 1 of 2 (4.21a, 4.21b)",
+    "en": "Bending with compression in fire, class 1 or 2 (4.21a, 4.21b)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.5(1) (4.21a), (4.21b)",
+   "uitleg": {
+    "nl": "De eerste toets geldt voor knik zonder kip, de tweede voor knik om de zwakke as samen met kip; de χ-factoren komen uit 4.2.3.2 en 4.2.3.3, de k-factoren uit dezelfde bepaling en k_y,θ uit tabel 3.1.",
+    "en": "The first check covers flexural buckling without lateral torsional buckling, the second buckling about the weak axis together with lateral torsional buckling; the χ factors come from 4.2.3.2 and 4.2.3.3, the k factors from the same clause and k_y,θ from table 3.1."
+   },
+   "code": "A = 7810 mm^2\nW_pl,y = 643000 mm^3\nW_pl,z = 306000 mm^3\nf_y = 235 N/mm^2\nk_y,θ = 0.47\nγ_M,fi = 1.0\nN_fi,Ed = 250 kN\nM_y,fi,Ed = 20 kN*m\nM_z,fi,Ed = 4 kN*m\nχ_min,fi = 0.692\nχ_z,fi = 0.692\nχ_LT,fi = 0.80\nk_LT = 1.0\nk_y = 0.85\nk_z = 0.75\nf_fi = k_y,θ*f_y/γ_M,fi\nUC_a = N_fi,Ed/(χ_min,fi*A*f_fi) + k_y*M_y,fi,Ed/(W_pl,y*f_fi) + k_z*M_z,fi,Ed/(W_pl,z*f_fi)', (4.21a)'\nUC_b = N_fi,Ed/(χ_z,fi*A*f_fi) + k_LT*M_y,fi,Ed/(χ_LT,fi*W_pl,y*f_fi) + k_z*M_z,fi,Ed/(W_pl,z*f_fi)', (4.21b)'\nUC = max(UC_a; UC_b)"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-5-interactie-klasse-3",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Buiging met druk bij brand, klasse 3 (4.21c, 4.21d)",
+    "en": "Bending with compression in fire, class 3 (4.21c, 4.21d)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.5(1) (4.21c), (4.21d)",
+   "uitleg": {
+    "nl": "Dezelfde toetsen als voor klasse 1 en 2, maar met de elastische weerstandsmomenten.",
+    "en": "The same checks as for class 1 and 2, but with the elastic section moduli."
+   },
+   "code": "A = 7810 mm^2\nW_el,y = 570000 mm^3\nW_el,z = 200000 mm^3\nf_y = 235 N/mm^2\nk_y,θ = 0.47\nγ_M,fi = 1.0\nN_fi,Ed = 250 kN\nM_y,fi,Ed = 20 kN*m\nM_z,fi,Ed = 4 kN*m\nχ_min,fi = 0.692\nχ_z,fi = 0.692\nχ_LT,fi = 0.80\nk_LT = 1.0\nk_y = 0.85\nk_z = 0.75\nf_fi = k_y,θ*f_y/γ_M,fi\nUC_c = N_fi,Ed/(χ_min,fi*A*f_fi) + k_y*M_y,fi,Ed/(W_el,y*f_fi) + k_z*M_z,fi,Ed/(W_el,z*f_fi)', (4.21c)'\nUC_d = N_fi,Ed/(χ_z,fi*A*f_fi) + k_LT*M_y,fi,Ed/(χ_LT,fi*W_el,y*f_fi) + k_z*M_z,fi,Ed/(W_el,z*f_fi)', (4.21d)'\nUC = max(UC_c; UC_d)"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-5-momentfactor-beta-m",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Equivalente uniforme momentfactor β_M (figuur 4.2)",
+    "en": "Equivalent uniform moment factor β_M (figure 4.2)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.5(1) figuur 4.2",
+   "uitleg": {
+    "nl": "Bij alleen eindmomenten volgt β_M uit hun verhouding ψ; bij een belasting tussen de einden wordt gemengd met β_M,Q, 1,3 voor een gelijkmatige last of 1,4 voor een puntlast. ΔM is het grootste moment, bij een tekenwisseling opgeteld bij het grootste moment met het andere teken.",
+    "en": "With end moments only, β_M follows from their ratio ψ; with a load between the ends it is mixed with β_M,Q, 1.3 for a uniform load or 1.4 for a point load. ΔM is the largest moment, added to the largest moment of opposite sign when the sign changes."
+   },
+   "code": "ψ = 0.5\nM_Q = 30 kN*m\nβ_M,Q = 1.3\nM_max = 45 kN*m\nM_min = 0 kN*m\nβ_M,ψ = 1.8 - 0.7*ψ\nΔM = abs(M_max) + abs(M_min)\nβ_M = β_M,ψ + M_Q/ΔM*(β_M,Q - β_M,ψ)"
+  },
+  {
+   "id": "en1993-1-2-4-2-3-6-klasse-4-temperatuur",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Grenstemperatuur van een doorsnede in klasse 4",
+    "en": "Limiting temperature of a class 4 cross-section"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.3.6(1)",
+   "uitleg": {
+    "nl": "Een element in klasse 4 dat niet op trek wordt belast, voldoet zonder verdere berekening zolang de staaltemperatuur nergens boven θ_crit komt; de nationale bijlage houdt 350 °C aan.",
+    "en": "A class 4 member that is not in tension complies without further calculation as long as the steel temperature stays below θ_crit everywhere; the national annex keeps 350 °C."
+   },
+   "code": "θ_a = 320', in °C'\nθ_crit = 350', in °C'\nUC = θ_a/θ_crit"
+  },
+  {
+   "id": "en1993-1-2-4-2-4-kritieke-temperatuur",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Kritieke staaltemperatuur (4.22)",
+    "en": "Critical steel temperature (4.22)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.4(2) (4.22)",
+   "uitleg": {
+    "nl": "Zonder instabiliteit en zonder eis aan de vervorming volgt de temperatuur waarbij koolstofstaal bezwijkt uit de benuttingsgraad μ_0 op tijdstip nul, die ten minste 0,013 is.",
+    "en": "Without instability and without a deformation criterion, the temperature at which carbon steel fails follows from the degree of utilisation μ_0 at time zero, which is at least 0.013."
+   },
+   "code": "μ_0 = 0.60\nθ_a,max = 540', in °C'\nμ = max(μ_0; 0.013)\nθ_a,cr = 39.19*ln(1/(0.9674*μ^3.833) - 1) + 482', (4.22), in °C'\nUC = θ_a,max/θ_a,cr"
+  },
+  {
+   "id": "en1993-1-2-4-2-4-benuttingsgraad",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Benuttingsgraad op tijdstip nul (4.23, 4.24)",
+    "en": "Degree of utilisation at time zero (4.23, 4.24)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.4(3), (4) (4.23), (4.24)",
+   "uitleg": {
+    "nl": "De benuttingsgraad is het belastingseffect bij brand gedeeld door de weerstand volgens 4.2.3 op tijdstip nul; bij trek en bij liggers zonder kip mag hij veilig uit η_fi volgen.",
+    "en": "The degree of utilisation is the effect of actions in fire divided by the resistance according to 4.2.3 at time zero; for tension and for beams without lateral torsional buckling it may safely follow from η_fi."
+   },
+   "code": "E_fi,d = 80 kN*m\nR_fi,d,0 = 147.6 kN*m\nη_fi = 0.58\nγ_M0 = 1.0\nγ_M,fi = 1.0\nμ_0 = E_fi,d/R_fi,d,0', (4.23)'\nμ_0,veilig = η_fi*γ_M,fi/γ_M0', (4.24)'"
+  },
+  {
+   "id": "en1993-1-2-4-2-5-1-opwarming-onbekleed",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Opwarming van onbekleed staal in een tijdstap (4.25, 4.26)",
+    "en": "Heating of unprotected steel in one time step (4.25, 4.26)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.5.1(1), (2), (5) (4.25), (4.26a), (4.26b)",
+   "uitleg": {
+    "nl": "De temperatuurstijging in een tijdstap van ten hoogste 5 s volgt uit de profielfactor A_m/V, ten minste 10 1/m, en de nettowarmtestroomdichtheid uit EN 1991-1-2. De schaduwfactor k_sh is de verhouding met de profielfactor van de omhullende rechthoek, maal 0,9 voor een I-profiel bij een nominale brand.",
+    "en": "The temperature rise in a time step of at most 5 s follows from the section factor A_m/V, at least 10 1/m, and the net heat flux of EN 1991-1-2. The shadow factor k_sh is the ratio with the section factor of the box around the section, times 0.9 for an I-section in a nominal fire."
+   },
+   "code": "AV_m = 200 m^-1\nAV_m,b = 140 m^-1\nI_profiel = 1\nh_net,d = 25000 W/m^2\nc_a = 600 J/(kg*K)\nρ_a = 7850 kg/m^3\nΔt = 5 s\nk_sh = min(if(I_profiel ≡ 1; 0.9; 1.0)*AV_m,b/AV_m; 1)', (4.26a), (4.26b)'\nΔθ_a,t = k_sh*max(AV_m; 10 m^-1)*h_net,d*Δt/(c_a*ρ_a) to K', (4.25)'"
+  },
+  {
+   "id": "en1993-1-2-tabel-4-2-profielfactor-open",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Profielfactor A_m/V van een onbekleed open profiel",
+    "en": "Section factor A_m/V of an unprotected open section"
+   },
+   "bron": "NEN-EN 1993-1-2 tabel 4.2",
+   "uitleg": {
+    "nl": "De profielfactor is de verhitte omtrek gedeeld door de oppervlakte van de doorsnede; ligt de bovenflens tegen een vloer, dan telt de breedte van die flens niet mee. De profielfactor van de omhullende rechthoek dient voor de schaduwfactor.",
+    "en": "The section factor is the heated perimeter divided by the cross-sectional area; if the top flange is against a slab, the width of that flange does not count. The section factor of the box around the section is needed for the shadow factor."
+   },
+   "code": "A = 5381 mm^2\nU = 1160 mm\nb = 150 mm\nh = 300 mm\nAV_m,4 = U/A to 1/m\nAV_m,3 = (U - b)/A to 1/m\nAV_m,b,4 = 2*(b + h)/A to 1/m\nAV_m,b,3 = (b + 2*h)/A to 1/m"
+  },
+  {
+   "id": "en1993-1-2-tabel-4-2-profielfactor-overig",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Profielfactor A_m/V van buis, koker, flens, strip en hoekprofiel",
+    "en": "Section factor A_m/V of tube, box, flange, flat and angle"
+   },
+   "bron": "NEN-EN 1993-1-2 tabel 4.2",
+   "uitleg": {
+    "nl": "Eenvoudige uitdrukkingen voor onbekleed staal: buizen en kokers met een dunne wand, een flens die aan drie zijden wordt verhit, een strip rondom of aan drie zijden, een hoekprofiel rondom en een I-profiel met aangelaste zijplaten.",
+    "en": "Simple expressions for unprotected steel: thin-walled tubes and boxes, a flange heated on three sides, a flat heated all round or on three sides, an angle heated all round and an I-section with welded side plates."
+   },
+   "code": "t = 10 mm\nt_f = 20 mm\nb = 200 mm\nh = 200 mm\nA = 12000 mm^2\nAV_buis = 1/t to 1/m\nAV_flens = (b + 2*t_f)/(b*t_f) to 1/m\nAV_strip,4 = 2*(b + t)/(b*t) to 1/m\nAV_strip,3 = (b + 2*t)/(b*t) to 1/m\nAV_hoek = 2/t to 1/m\nAV_zijplaten = 2*(b + h)/A to 1/m"
+  },
+  {
+   "id": "en1993-1-2-tabel-4-3-profielfactor-bekleed",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Profielfactor A_p/V van een bekleed profiel",
+    "en": "Section factor A_p/V of a protected section"
+   },
+   "bron": "NEN-EN 1993-1-2 tabel 4.3",
+   "uitleg": {
+    "nl": "Een bekleding die het profiel volgt telt met de omtrek van het staal, een kokervormige omkleding met de omhullende rechthoek; bij verhitting aan drie zijden vervalt de breedte aan de vloerzijde.",
+    "en": "Protection that follows the profile counts with the perimeter of the steel, a hollow encasement with the box around the section; when heated on three sides the width at the slab side drops out."
+   },
+   "code": "A = 5381 mm^2\nU = 1160 mm\nb = 150 mm\nh = 300 mm\nAV_p,contour,4 = U/A to 1/m\nAV_p,koker,4 = 2*(b + h)/A to 1/m\nAV_p,contour,3 = (U - b)/A to 1/m\nAV_p,koker,3 = (2*h + b)/A to 1/m"
+  },
+  {
+   "id": "en1993-1-2-4-2-5-2-opwarming-bekleed",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Opwarming van bekleed staal in een tijdstap (4.27)",
+    "en": "Heating of protected steel in one time step (4.27)"
+   },
+   "bron": "NEN-EN 1993-1-2 4.2.5.2(1), (3) (4.27)",
+   "uitleg": {
+    "nl": "De temperatuurstijging in een tijdstap van ten hoogste 30 s volgt uit de profielfactor A_p/V, de dikte en de thermische eigenschappen van de bekleding en het verschil tussen gas- en staaltemperatuur; de aftrek is de warmte die de bekleding zelf opneemt. Zolang het gas opwarmt, is de stijging niet kleiner dan nul.",
+    "en": "The temperature rise in a time step of at most 30 s follows from the section factor A_p/V, the thickness and thermal properties of the protection and the difference between gas and steel temperature; the deduction is the heat absorbed by the protection itself. As long as the gas heats up, the rise is not less than zero."
+   },
+   "code": "AV_p = 167 m^-1\nd_p = 20 mm\nλ_p = 0.20 W/(m*K)\nc_p = 1000 J/(kg*K)\nρ_p = 600 kg/m^3\nc_a = 600 J/(kg*K)\nρ_a = 7850 kg/m^3\nθ_g,t = 842', in °C'\nθ_a,t = 300', in °C'\nΔθ_g,t = 2.5 K\nΔt = 30 s\nφ = c_p*ρ_p/(c_a*ρ_a)*d_p*AV_p\nΔθ_1 = λ_p*AV_p/(d_p*c_a*ρ_a)*(θ_g,t - θ_a,t)*1 K/(1 + φ/3)*Δt to K\nΔθ_2 = (exp(φ/10) - 1)*Δθ_g,t\nΔθ_a,t = if(Δθ_g,t > 0 K; max(Δθ_1 - Δθ_2; 0 K); Δθ_1 - Δθ_2)', (4.27)'"
+  },
+  {
+   "id": "en1993-1-2-4-3-3-imperfectie",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Initiële kromming van een kolom in een geavanceerd model",
+    "en": "Initial bow of a column in an advanced model"
+   },
+   "bron": "NEN-EN 1993-1-2 4.3.3(7)",
+   "uitleg": {
+    "nl": "Bij de berekening van een losstaande verticale staaf krijgt de as een sinusvormige kromming met een uitwijking in het midden van een duizendste van de lengte, als de productnorm niets anders zegt.",
+    "en": "When an isolated vertical member is analysed, its axis gets a sinusoidal bow with a mid-height amplitude of one thousandth of the length, unless the product standard says otherwise."
+   },
+   "code": "h = 3600 mm\ne_0 = h/1000"
+  },
+  {
+   "id": "en1993-1-2-a-versteviging",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Versteviging van koolstofstaal onder 400 °C (A.1, A.2)",
+    "en": "Strain hardening of carbon steel below 400 °C (A.1, A.2)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage A, A(1), (2) (A.1a) tot (A.1d), (A.2a) tot (A.2c)",
+   "uitleg": {
+    "nl": "Onder 400 °C mag de spanning na 2 % rek oplopen tot de treksterkte bij verhoogde temperatuur, die tussen 300 en 400 °C terugloopt naar de vloeigrens; de formules gelden vanaf 2 % rek en alleen als plooien of knik niet eerder optreedt. De nationale bijlage maakt bijlage A normatief.",
+    "en": "Below 400 °C the stress may rise after 2 % strain to the tensile strength at elevated temperature, which falls back to the yield strength between 300 and 400 °C; the formulas apply from 2 % strain and only if local or member buckling does not occur first. The national annex makes annex A normative."
+   },
+   "code": "f_y = 355 N/mm^2\nk_y,θ = 1.0\nθ_a = 350', in °C'\nε = 0.03\nf_y,θ = k_y,θ*f_y\nf_u,θ = if(θ_a < 300; 1.25*f_y,θ; if(θ_a < 400; f_y,θ*(2 - 0.0025*θ_a); f_y,θ))', (A.2)'\nσ_1 = 50*(f_u,θ - f_y,θ)*ε + 2*f_y,θ - f_u,θ', (A.1a)'\nσ_3 = f_u,θ*(1 - 20*(max(ε; 0.15) - 0.15))', (A.1c)'\nσ_a = if(ε < 0.04; σ_1; if(ε ≤ 0.15; f_u,θ; if(ε < 0.20; σ_3; 0 N/mm^2)))', (A.1)'"
+  },
+  {
+   "id": "en1993-1-2-b-1-3-warmtebalans-buiten-vlammen",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Staaltemperatuur van een element buiten de vlammen (B.1)",
+    "en": "Steel temperature of a member outside the flames (B.1)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage B, B.1.3(1), (2) (B.1)",
+   "uitleg": {
+    "nl": "De gemiddelde staaltemperatuur is de oplossing van de warmtebalans: straling van alle vlammen en openingen tegenover het verlies door straling en convectie naar de omgeving van 293 K. De tussenstappen T_1 tot T_5 lossen de vergelijking op volgens Newton; α komt uit bijlage B van EN 1991-1-2 met d als maat van de doorsnede.",
+    "en": "The mean steel temperature is the solution of the heat balance: radiation from all flames and openings against the loss by radiation and convection to the surroundings at 293 K. The steps T_1 to T_5 solve the equation by Newton iteration; α comes from annex B of EN 1991-1-2 with d as the size of the cross-section."
+   },
+   "code": "σ = 56.7e-12 kW/(m^2*K^4)\nd_1 = 300 mm\nd_2 = 150 mm\nα = 0.025 kW/(m^2*K)\nΣI_z = 8 kW/m^2\nΣI_f = 12 kW/m^2\nd = (d_1 + d_2)/2\nQ = ΣI_z + ΣI_f + 293 K*α to kW/m^2\nT_0 = (Q/kW*m^2/56.7e-12)^0.25*1 K\nT_1 = T_0 - (σ*T_0^4 + α*T_0 - Q)/(4*σ*T_0^3 + α)\nT_2 = T_1 - (σ*T_1^4 + α*T_1 - Q)/(4*σ*T_1^3 + α)\nT_3 = T_2 - (σ*T_2^4 + α*T_2 - Q)/(4*σ*T_2^3 + α)\nT_4 = T_3 - (σ*T_3^4 + α*T_3 - Q)/(4*σ*T_3^3 + α)\nT_5 = T_4 - (σ*T_4^4 + α*T_4 - Q)/(4*σ*T_4^3 + α)\nT_m = T_5', (B.1)'\nrest = σ*T_m^4 + α*T_m - Q to kW/m^2\nθ_m = T_m/K - 273', in °C'"
+  },
+  {
+   "id": "en1993-1-2-b-1-3-warmtebalans-in-vlammen",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Staaltemperatuur van een element in de vlammen (B.2)",
+    "en": "Steel temperature of a member engulfed in flames (B.2)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage B, B.1.3(3) (B.2)",
+   "uitleg": {
+    "nl": "De gemiddelde staaltemperatuur is de oplossing van de warmtebalans met straling van de omhullende vlam en van de bijbehorende opening en convectie bij de vlamtemperatuur T_z; de tussenstappen T_1 tot T_5 lossen de vergelijking op volgens Newton.",
+    "en": "The mean steel temperature is the solution of the heat balance with radiation from the engulfing flame and from the corresponding opening, and convection at the flame temperature T_z; the steps T_1 to T_5 solve the equation by Newton iteration."
+   },
+   "code": "σ = 56.7e-12 kW/(m^2*K^4)\nα = 0.025 kW/(m^2*K)\nI_z = 15 kW/m^2\nI_f = 20 kW/m^2\nT_z = 950 K\nQ = I_z + I_f + α*T_z to kW/m^2\nT_0 = (Q/kW*m^2/56.7e-12)^0.25*1 K\nT_1 = T_0 - (σ*T_0^4 + α*T_0 - Q)/(4*σ*T_0^3 + α)\nT_2 = T_1 - (σ*T_1^4 + α*T_1 - Q)/(4*σ*T_1^3 + α)\nT_3 = T_2 - (σ*T_2^4 + α*T_2 - Q)/(4*σ*T_2^3 + α)\nT_4 = T_3 - (σ*T_3^4 + α*T_3 - Q)/(4*σ*T_3^3 + α)\nT_5 = T_4 - (σ*T_4^4 + α*T_4 - Q)/(4*σ*T_4^3 + α)\nT_m = T_5', (B.2)'\nrest = σ*T_m^4 + α*T_m - Q to kW/m^2\nθ_m = T_m/K - 273', in °C'"
+  },
+  {
+   "id": "en1993-1-2-b-1-3-straling-opening",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Straling vanuit een opening (B.3)",
+    "en": "Radiation from an opening (B.3)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage B, B.1.3(5), (6) (B.3)",
+   "uitleg": {
+    "nl": "De warmtestroom vanuit een raam of andere opening volgt uit de brandtemperatuur T_f (bijlage B van EN 1991-1-2), de totale zichtfactor en het deel dat de vlammen onderweg opnemen; de emissiefactor van een opening is 1.",
+    "en": "The heat flux from a window or other opening follows from the fire temperature T_f (annex B of EN 1991-1-2), the overall configuration factor and the part absorbed by the flames on the way; the emissivity of an opening is 1."
+   },
+   "code": "σ = 56.7e-12 kW/(m^2*K^4)\nφ_f = 0.20\nε_f = 1.0\na_z = 0.30\nT_f = 1200 K\nI_f = φ_f*ε_f*(1 - a_z)*σ*T_f^4 to kW/m^2', (B.3)'"
+  },
+  {
+   "id": "en1993-1-2-b-1-4-totale-zichtfactor",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Totale zichtfactor van een element (B.4, B.5)",
+    "en": "Overall configuration factor of a member (B.4, B.5)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage B, B.1.4(1), (3) (B.4), (B.5)",
+   "uitleg": {
+    "nl": "De totale zichtfactor is het gemiddelde van de zichtfactoren van de vier zijden (bijlage G van EN 1991-1-2), gewogen naar hun breedte; een zijde achter een hittescherm telt niet mee (C_i = 0). De formule is gelijk voor een opening (φ_f) en voor een vlam (φ_z).",
+    "en": "The overall configuration factor is the mean of the configuration factors of the four faces (annex G of EN 1991-1-2), weighted by their width; a face behind a heat screen does not count (C_i = 0). The formula is the same for an opening (φ_f) and for a flame (φ_z)."
+   },
+   "code": "d_1 = 300 mm\nd_2 = 150 mm\nC_1 = 1\nC_2 = 1\nC_3 = 1\nC_4 = 1\nφ_1 = 0.40\nφ_2 = 0\nφ_3 = 0.15\nφ_4 = 0.15\nφ_tot = ((C_1*φ_1 + C_2*φ_2)*d_1 + (C_3*φ_3 + C_4*φ_4)*d_2)/((C_1 + C_2)*d_1 + (C_3 + C_4)*d_2)', (B.4), (B.5)'"
+  },
+  {
+   "id": "en1993-1-2-b-2-1-straling-tegenover-opening",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Vlamstraling op een kolom tegenover of ligger boven een opening (B.6, B.12)",
+    "en": "Flame radiation on a column opposite or beam above an opening (B.6, B.12)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage B, B.2.1(2) (B.6) en B.3.1(3) (B.12)",
+   "uitleg": {
+    "nl": "Staat het element buiten de vlam, tegenover één opening, dan volgt de straling uit de zichtfactor, de emissiefactor en de temperatuur van die ene vlam. Hetzelfde geldt voor een ligger evenwijdig aan de gevel.",
+    "en": "If the member is outside the flame, opposite one opening, the radiation follows from the configuration factor, the emissivity and the temperature of that one flame. The same holds for a beam parallel to the facade."
+   },
+   "code": "σ = 56.7e-12 kW/(m^2*K^4)\nφ_z = 0.25\nε_z = 0.45\nT_z = 950 K\nI_z = φ_z*ε_z*σ*T_z^4 to kW/m^2', (B.6), (B.12)'"
+  },
+  {
+   "id": "en1993-1-2-b-2-1-straling-tussen-openingen",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Vlamstraling op een kolom of ligger tussen openingen (B.7, B.13)",
+    "en": "Flame radiation on a column or beam between openings (B.7, B.13)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage B, B.2.1(3) (B.7) en B.3.1(4) (B.13)",
+   "uitleg": {
+    "nl": "Tussen twee openingen telt de straling van de vlammen aan zijde m en aan zijde n op, elk met een eigen zichtfactor en emissiefactor. Hetzelfde geldt voor een ligger loodrecht op de gevel.",
+    "en": "Between two openings the radiation of the flames on side m and on side n adds up, each with its own configuration factor and emissivity. The same holds for a beam perpendicular to the facade."
+   },
+   "code": "σ = 56.7e-12 kW/(m^2*K^4)\nφ_z,m = 0.12\nε_z,m = 0.40\nφ_z,n = 0.10\nε_z,n = 0.35\nT_z = 950 K\nI_z = (φ_z,m*ε_z,m + φ_z,n*ε_z,n)*σ*T_z^4 to kW/m^2', (B.7), (B.13)'"
+  },
+  {
+   "id": "en1993-1-2-b-2-2-vlamdikte-tegenover-opening",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Vlamdikte tegenover of boven een opening (B.8, B.14)",
+    "en": "Flame thickness opposite or above an opening (B.8, B.14)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage B, B.2.2(1) (B.8a), (B.8b) en B.3.2(1) (B.14a), (B.14b)",
+   "uitleg": {
+    "nl": "De vlamdikte λ bij de bovenkant van de opening, nodig voor de emissiefactor, is bij natuurlijke ventilatie twee derde van de openinghoogte en volgt bij gedwongen ventilatie uit de vlamafmetingen x en z van bijlage B van EN 1991-1-2; er mag geen luifel of balkon boven de opening zitten.",
+    "en": "The flame thickness λ at the top of the opening, needed for the emissivity, is two thirds of the opening height for natural draught and follows from the flame dimensions x and z of annex B of EN 1991-1-2 for forced draught; there may be no awning or balcony above the opening."
+   },
+   "code": "h = 1.8 m\nx = 1.2 m\nz = 2.4 m\ngedwongen_ventilatie = 0\nλ_natuurlijk = 2*h/3', (B.8a), (B.14a)'\nλ_gedwongen = min(x; h*x/z)', (B.8b), (B.14b)'\nλ = if(gedwongen_ventilatie ≡ 1; λ_gedwongen; λ_natuurlijk)"
+  },
+  {
+   "id": "en1993-1-2-b-2-2-vlamdikte-tussen-openingen",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Totale vlamdikte tussen openingen (B.9, B.10, B.15, B.16)",
+    "en": "Total flame thickness between openings (B.9, B.10, B.15, B.16)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage B, B.2.2(2), (3) (B.9a), (B.9b), (B.10a), (B.10b) en B.3.2(2), (3) (B.15a), (B.15b), (B.16a), (B.16b)",
+   "uitleg": {
+    "nl": "Tussen openingen is de vlamdikte aan elke zijde de som over de openingen aan die zijde: hun breedte, bij gedwongen ventilatie vergroot met 0,4 maal de afstand van het element tot de gevel. Hier twee openingen aan zijde m en één aan zijde n.",
+    "en": "Between openings the flame thickness on each side is the sum over the openings on that side: their width, increased by 0.4 times the distance of the member to the facade for forced draught. Here two openings on side m and one on side n."
+   },
+   "code": "w_1,m = 1.2 m\nw_2,m = 1.5 m\nw_1,n = 1.2 m\ns_gevel = 0.8 m\ngedwongen_ventilatie = 1\nΔw = if(gedwongen_ventilatie ≡ 1; 0.4*s_gevel; 0 m)', (B.10), (B.16)'\nλ_m = (w_1,m + Δw) + (w_2,m + Δw)', (B.9a), (B.15a)'\nλ_n = w_1,n + Δw', (B.9b), (B.15b)'"
+  },
+  {
+   "id": "en1993-1-2-b-2-3-afstand-langs-vlam",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Plaats op de vlamas voor de vlamtemperatuur (B.11, B.17)",
+    "en": "Position on the flame axis for the flame temperature (B.11, B.17)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage B, B.2.3(1) (B.11a), (B.11b), (B.11c) en B.3.3(1) (B.17a), (B.17b), (B.17c)",
+   "uitleg": {
+    "nl": "De vlamtemperatuur T_z van bijlage B van EN 1991-1-2 wordt genomen op afstand l langs de vlamas: de halve openinghoogte bij natuurlijke ventilatie, nul bij gedwongen ventilatie tegenover of boven een opening, en naar verhouding van de afstand tot de gevel tussen openingen.",
+    "en": "The flame temperature T_z of annex B of EN 1991-1-2 is taken at distance l along the flame axis: half the opening height for natural draught, zero for forced draught opposite or above an opening, and in proportion to the distance to the facade between openings."
+   },
+   "code": "h = 1.8 m\ns_gevel = 0.8 m\nX = 3.0 m\nx = 1.2 m\ngedwongen_ventilatie = 1\ntussen_openingen = 1\nl_vlam = if(gedwongen_ventilatie ≡ 0; h/2; if(tussen_openingen ≡ 1; s_gevel*X/x; 0 m))', (B.11), (B.17)'"
+  },
+  {
+   "id": "en1993-1-2-b-4-kolom-in-vlammen",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Vlamstraling op een kolom in de vlammen (B.18)",
+    "en": "Flame radiation on a column engulfed in flame (B.18)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage B, B.4(1) (B.18)",
+   "uitleg": {
+    "nl": "De straling is het naar breedte gewogen gemiddelde over de vier zijden; de zijde naar de opening (3) rekent met de vlamtemperatuur bij de opening T_o, de andere met T_z. De emissiefactoren volgen uit de vlamdikten van figuur B.6.",
+    "en": "The radiation is the mean over the four faces weighted by width; the face towards the opening (3) uses the flame temperature at the opening T_o, the others T_z. The emissivities follow from the flame thicknesses of figure B.6."
+   },
+   "code": "σ = 56.7e-12 kW/(m^2*K^4)\nd_1 = 300 mm\nd_2 = 300 mm\nC_1 = 1\nC_2 = 1\nC_3 = 1\nC_4 = 1\nε_z,1 = 0.20\nε_z,2 = 0.20\nε_z,3 = 0.10\nε_z,4 = 0.15\nT_z = 950 K\nT_o = 1150 K\nI_z,1 = C_1*ε_z,1*σ*T_z^4 to kW/m^2\nI_z,2 = C_2*ε_z,2*σ*T_z^4 to kW/m^2\nI_z,3 = C_3*ε_z,3*σ*T_o^4 to kW/m^2\nI_z,4 = C_4*ε_z,4*σ*T_z^4 to kW/m^2\nI_z = ((I_z,1 + I_z,2)*d_1 + (I_z,3 + I_z,4)*d_2)/((C_1 + C_2)*d_1 + (C_3 + C_4)*d_2)', (B.18)'"
+  },
+  {
+   "id": "en1993-1-2-b-4-vlamas-en-absorptie",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Plaats op de vlamas en absorptiefactor bij een kolom in de vlammen (B.19, B.20)",
+    "en": "Position on the flame axis and absorptivity for an engulfed column (B.19, B.20)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage B, B.4(5), (6) (B.19a), (B.19b), (B.20)",
+   "uitleg": {
+    "nl": "Voor de vlamtemperatuur geldt bij natuurlijke ventilatie de halve openinghoogte als afstand langs de vlamas, bij gedwongen ventilatie de afstand tot het hart van de kolom met een bovengrens; de absorptiefactor is het gemiddelde van de emissiefactoren van de zijden 1, 2 en 3.",
+    "en": "For the flame temperature the distance along the flame axis is half the opening height for natural draught, and the distance to the centre of the column with an upper limit for forced draught; the absorptivity is the mean of the emissivities of faces 1, 2 and 3."
+   },
+   "code": "h = 1.8 m\nX = 3.0 m\nx = 1.2 m\nz = 2.4 m\nλ_3 = 0.4 m\nd_1 = 0.3 m\nε_z,1 = 0.20\nε_z,2 = 0.20\nε_z,3 = 0.10\nl_natuurlijk = h/2', (B.19a)'\nl_gedwongen = min((λ_3 + 0.5*d_1)*X/x; 0.5*h*X/z)', (B.19b)'\na_z = (ε_z,1 + ε_z,2 + ε_z,3)/3', (B.20)'"
+  },
+  {
+   "id": "en1993-1-2-b-5-1-2-ligger-vlam-boven",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Vlamstraling op een ligger in de vlammen, vlam boven de ligger (B.21, B.22, B.24)",
+    "en": "Flame radiation on an engulfed beam, flame above the beam (B.21, B.22, B.24)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage B, B.5.1.1(5) (B.21), B.5.1.2(2) (B.22a) tot (B.22d) en B.5.1.3(2) (B.24a) tot (B.24d)",
+   "uitleg": {
+    "nl": "Reikt de vlam boven de ligger uit, dan ziet de onderzijde de temperatuur bij de opening, de bovenzijde die aan de bovenkant van de ligger en rekenen de zijkanten met het gemiddelde van onder- en bovenkant. De formules zijn gelijk voor natuurlijke ventilatie en voor gedwongen ventilatie bij een ligger die niet tegen de gevel ligt.",
+    "en": "If the flame rises above the beam, the bottom face sees the temperature at the opening, the top face that at the top of the beam, and the side faces use the mean of bottom and top. The formulas are the same for natural draught and for forced draught with a beam that is not against the facade."
+   },
+   "code": "σ = 56.7e-12 kW/(m^2*K^4)\nd_1 = 150 mm\nd_2 = 300 mm\nC_1 = 1\nC_2 = 1\nC_3 = 1\nC_4 = 1\nε_z,1 = 0.30\nε_z,2 = 0.20\nε_z,3 = 0.25\nε_z,4 = 0.25\nT_o = 1150 K\nT_z,1 = 1000 K\nT_z,2 = 930 K\nI_z,1 = C_1*ε_z,1*σ*T_o^4 to kW/m^2', (B.22a), (B.24a)'\nI_z,2 = C_2*ε_z,2*σ*T_z,2^4 to kW/m^2', (B.22b), (B.24b)'\nI_z,3 = C_3*ε_z,3*σ*(T_z,1^4 + T_z,2^4)/2 to kW/m^2', (B.22c), (B.24c)'\nI_z,4 = C_4*ε_z,4*σ*(T_z,1^4 + T_z,2^4)/2 to kW/m^2', (B.22d), (B.24d)'\nI_z = ((I_z,1 + I_z,2)*d_1 + (I_z,3 + I_z,4)*d_2)/((C_1 + C_2)*d_1 + (C_3 + C_4)*d_2)', (B.21)'"
+  },
+  {
+   "id": "en1993-1-2-b-5-1-2-ligger-vlam-lager",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Vlamstraling op een ligger, vlam onder de bovenkant (B.23)",
+    "en": "Flame radiation on a beam, flame below the top (B.23)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage B, B.5.1.1(5) (B.21) en B.5.1.2(4) (B.23a) tot (B.23d)",
+   "uitleg": {
+    "nl": "Komt de vlamtop bij natuurlijke ventilatie niet boven de ligger uit, dan krijgt de bovenzijde geen straling en tellen de zijkanten mee over de hoogte h_z van de vlam, met 813 K aan de top.",
+    "en": "If the flame tip does not rise above the beam in natural draught, the top face receives no radiation and the side faces count over the height h_z of the flame, with 813 K at the tip."
+   },
+   "code": "σ = 56.7e-12 kW/(m^2*K^4)\nd_1 = 150 mm\nd_2 = 300 mm\nC_1 = 1\nC_2 = 1\nC_3 = 1\nC_4 = 1\nε_z,1 = 0.30\nε_z,2 = 0.20\nε_z,3 = 0.25\nε_z,4 = 0.25\nh_z = 180 mm\nT_o = 1150 K\nT_z,1 = 900 K\nT_x = 813 K\nI_z,1 = C_1*ε_z,1*σ*T_o^4 to kW/m^2', (B.23a)'\nI_z,2 = 0 kW/m^2', (B.23b)'\nI_z,3 = h_z/d_2*C_3*ε_z,3*σ*(T_z,1^4 + T_x^4)/2 to kW/m^2', (B.23c)'\nI_z,4 = h_z/d_2*C_4*ε_z,4*σ*(T_z,1^4 + T_x^4)/2 to kW/m^2', (B.23d)'\nI_z = ((I_z,1 + I_z,2)*d_1 + (I_z,3 + I_z,4)*d_2)/((C_1 + C_2)*d_1 + (C_3 + C_4)*d_2)', (B.21)'"
+  },
+  {
+   "id": "en1993-1-2-b-5-1-3-ligger-tegen-gevel",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Vlamstraling op een ligger tegen de gevel, gedwongen ventilatie (B.25)",
+    "en": "Flame radiation on a beam against the facade, forced draught (B.25)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage B, B.5.1.1(5) (B.21) en B.5.1.3(3) (B.25a) tot (B.25d)",
+   "uitleg": {
+    "nl": "Ligt de ligger direct tegen de gevel, dan raakt de vlam alleen de onderzijde; de bovenzijde en één zijkant krijgen straling van het bovenvlak van de vlam met een zichtfactor uit bijlage G van EN 1991-1-2, en de zijkant tegen de gevel krijgt niets.",
+    "en": "If the beam lies directly against the facade, the flame only touches the bottom face; the top face and one side face receive radiation from the upper surface of the flame with a configuration factor from annex G of EN 1991-1-2, and the side against the facade receives nothing."
+   },
+   "code": "σ = 56.7e-12 kW/(m^2*K^4)\nd_1 = 150 mm\nd_2 = 300 mm\nC_1 = 1\nC_2 = 1\nC_3 = 1\nC_4 = 1\nε_z,1 = 0.30\nε_z,2 = 0.20\nε_z,3 = 0.25\nφ_z,2 = 0.30\nφ_z,3 = 0.40\nT_o = 1150 K\nT_z,1 = 1000 K\nT_z,2 = 930 K\nI_z,1 = C_1*ε_z,1*σ*T_o^4 to kW/m^2', (B.25a)'\nI_z,2 = φ_z,2*C_2*ε_z,2*σ*T_z,2^4 to kW/m^2', (B.25b)'\nI_z,3 = φ_z,3*C_3*ε_z,3*σ*(T_z,1^4 + T_z,2^4)/2 to kW/m^2', (B.25c)'\nI_z,4 = 0 kW/m^2', (B.25d)'\nI_z = ((I_z,1 + I_z,2)*d_1 + (I_z,3 + I_z,4)*d_2)/((C_1 + C_2)*d_1 + (C_3 + C_4)*d_2)', (B.21)'"
+  },
+  {
+   "id": "en1993-1-2-b-5-3-absorptiefactor",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Absorptiefactor van de vlam bij een ligger in de vlammen (B.26)",
+    "en": "Absorptivity of the flame for an engulfed beam (B.26)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage B, B.5.3(1) (B.26)",
+   "uitleg": {
+    "nl": "Het deel van de straling dat de vlam opneemt, groeit met de hoogte van de opening in meters.",
+    "en": "The part of the radiation absorbed by the flame grows with the height of the opening in metres."
+   },
+   "code": "h = 1800 mm\na_z = 1 - exp(-0.3*h/(1000 mm))', (B.26)'"
+  },
+  {
+   "id": "en1993-1-2-c-2-1-vloeigrens-roestvast",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Vloeigrens van roestvast staal bij brand (C.1)",
+    "en": "Yield strength of stainless steel in fire (C.1)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage C, C.2.1(3), (4) (C.1)",
+   "uitleg": {
+    "nl": "Voor de eenvoudige berekening ligt de vloeigrens tussen de 0,2%-rekgrens en de treksterkte bij de staaltemperatuur; de vier factoren per staalsoort staan in tabel C.1, hier 1.4301 bij 600 °C.",
+    "en": "For simple calculation the yield strength lies between the 0.2 % proof strength and the tensile strength at the steel temperature; the four factors for each grade are in table C.1, here 1.4301 at 600 °C."
+   },
+   "code": "f_y = 210 N/mm^2\nf_u = 520 N/mm^2\nk_02p,θ = 0.49\nk_u,θ = 0.58\nk_2,θ = 0.22\nf_02p,θ = k_02p,θ*f_y\nf_u,θ = k_u,θ*f_u\nf_y,θ = f_02p,θ + k_2,θ*(f_u,θ - f_02p,θ)', (C.1)'"
+  },
+  {
+   "id": "en1993-1-2-c-2-spanning-rek-roestvast",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Spanning-rekkromme van roestvast staal bij brand (figuur C.1)",
+    "en": "Stress-strain curve of stainless steel in fire (figure C.1)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage C, C.2.1(1) figuur C.1",
+   "uitleg": {
+    "nl": "De kromme stijgt gekromd tot de 0,2%-rekgrens en loopt dan als deel van een ellips naar de treksterkte bij de uiterste rek; de factoren komen uit de tabellen C.1 en C.2, hier 1.4301 bij 600 °C.",
+    "en": "The curve rises with curvature to the 0.2 % proof strength and then follows part of an ellipse to the tensile strength at the ultimate strain; the factors come from tables C.1 and C.2, here 1.4301 at 600 °C."
+   },
+   "code": "f_02p,θ = 102.9 N/mm^2\nf_u,θ = 301.6 N/mm^2\nE_a = 200000 N/mm^2\nk_E,θ = 0.76\nk_Ect,θ = 0.02\nε_u,θ = 0.35\nε = 0.02\nE_a,θ = k_E,θ*E_a\nE_ct,θ = k_Ect,θ*E_a\nε_c,θ = f_02p,θ/E_a,θ + 0.002\nb_c = (1 - ε_c,θ*E_ct,θ/f_02p,θ)*E_a,θ*ε_c,θ/((E_a,θ*ε_c,θ/f_02p,θ - 1)*f_02p,θ)\na_c = (E_a,θ*ε_c,θ - f_02p,θ)/(f_02p,θ*ε_c,θ^b_c)\ne_e = (f_u,θ - f_02p,θ)^2/((ε_u,θ - ε_c,θ)*E_ct,θ - 2*(f_u,θ - f_02p,θ))\nc_e = sqrt((ε_u,θ - ε_c,θ)*(ε_u,θ - ε_c,θ + e_e/E_ct,θ))\nd_e = sqrt(e_e*(ε_u,θ - ε_c,θ)*E_ct,θ + e_e^2)\nσ_1 = E_a,θ*ε/(1 + a_c*ε^b_c)\nσ_2 = f_02p,θ - e_e + d_e/c_e*sqrt(c_e^2 - (ε_u,θ - max(ε; ε_c,θ))^2)\nσ_a = if(ε ≤ ε_c,θ; σ_1; σ_2)"
+  },
+  {
+   "id": "en1993-1-2-c-3-1-verlenging-roestvast",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Thermische verlenging van austenitisch roestvast staal (C.2)",
+    "en": "Thermal elongation of austenitic stainless steel (C.2)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage C, C.3.1(1) (C.2)",
+   "uitleg": {
+    "nl": "De relatieve verlenging ten opzichte van 20 °C volgt uit de staaltemperatuur in °C en is groter dan die van koolstofstaal.",
+    "en": "The relative elongation with respect to 20 °C follows from the steel temperature in °C and is larger than that of carbon steel."
+   },
+   "code": "θ_a = 550', in °C'\nL_0 = 6000 mm\nε_th = (16 + 4.79e-3*θ_a - 1.243e-6*θ_a^2)*(θ_a - 20)*1e-6', (C.2)'\nΔL = ε_th*L_0"
+  },
+  {
+   "id": "en1993-1-2-c-3-2-soortelijke-warmte-roestvast",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Soortelijke warmte van roestvast staal (C.3)",
+    "en": "Specific heat of stainless steel (C.3)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage C, C.3.2(1) (C.3)",
+   "uitleg": {
+    "nl": "De soortelijke warmte loopt vloeiend op met de staaltemperatuur in °C, zonder de piek van koolstofstaal.",
+    "en": "The specific heat rises smoothly with the steel temperature in °C, without the peak of carbon steel."
+   },
+   "code": "θ_a = 550', in °C'\nc_a = (450 + 0.280*θ_a - 2.91e-4*θ_a^2 + 1.34e-7*θ_a^3)*1 J/(kg*K)', (C.3)'"
+  },
+  {
+   "id": "en1993-1-2-c-3-3-warmtegeleiding-roestvast",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Warmtegeleidingscoëfficiënt van roestvast staal (C.4)",
+    "en": "Thermal conductivity of stainless steel (C.4)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage C, C.3.3(1) (C.4)",
+   "uitleg": {
+    "nl": "De warmtegeleiding stijgt lineair met de staaltemperatuur in °C.",
+    "en": "The thermal conductivity rises linearly with the steel temperature in °C."
+   },
+   "code": "θ_a = 550', in °C'\nλ_a = (14.6 + 1.27e-2*θ_a)*1 W/(m*K)', (C.4)'"
+  },
+  {
+   "id": "en1993-1-2-d-1-1-bout-afschuiving-stuik",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Bout op afschuiving en stuik bij brand (D.1, D.2)",
+    "en": "Bolt in shear and bearing in fire (D.1, D.2)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage D, D.1.1.1(1), (2) (D.1), (D.2) en D.1.1.2(1)",
+   "uitleg": {
+    "nl": "De weerstanden uit EN 1993-1-8, met het afschuifvlak door de draad, worden vermenigvuldigd met k_b,θ uit tabel D.1 bij de bouttemperatuur en omgerekend naar γ_M,fi; een glijdvaste verbinding rekent bij brand ook zo. De nationale bijlage maakt bijlage D normatief.",
+    "en": "The resistances of EN 1993-1-8, with the shear plane through the thread, are multiplied by k_b,θ from table D.1 at the bolt temperature and converted to γ_M,fi; a slip-resistant connection is treated the same way in fire. The national annex makes annex D normative."
+   },
+   "code": "F_v,Rd = 94.1 kN\nF_b,Rd = 120 kN\nk_b,θ = 0.55\nγ_M2 = 1.25\nγ_M,fi = 1.0\nF_fi,Ed = 45 kN\nF_v,t,Rd = F_v,Rd*k_b,θ*γ_M2/γ_M,fi', (D.1)'\nF_b,t,Rd = F_b,Rd*k_b,θ*γ_M2/γ_M,fi', (D.2)'\nUC = F_fi,Ed/min(F_v,t,Rd; F_b,t,Rd)"
+  },
+  {
+   "id": "en1993-1-2-d-1-2-bout-trek",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Bout op trek bij brand (D.3)",
+    "en": "Bolt in tension in fire (D.3)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage D, D.1.2.1(1) (D.3)",
+   "uitleg": {
+    "nl": "De trekweerstand uit EN 1993-1-8 wordt vermenigvuldigd met k_b,θ uit tabel D.1 en omgerekend naar γ_M,fi, voor voorgespannen en niet-voorgespannen bouten.",
+    "en": "The tension resistance of EN 1993-1-8 is multiplied by k_b,θ from table D.1 and converted to γ_M,fi, for preloaded and non-preloaded bolts."
+   },
+   "code": "F_t,Rd = 141 kN\nk_b,θ = 0.55\nγ_M2 = 1.25\nγ_M,fi = 1.0\nF_t,fi,Ed = 60 kN\nF_ten,t,Rd = F_t,Rd*k_b,θ*γ_M2/γ_M,fi', (D.3)'\nUC = F_t,fi,Ed/F_ten,t,Rd"
+  },
+  {
+   "id": "en1993-1-2-d-2-2-hoeklas",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Hoeklas bij brand (D.4)",
+    "en": "Fillet weld in fire (D.4)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage D, D.2.2(1) (D.4)",
+   "uitleg": {
+    "nl": "De weerstand per lengte van een hoeklas uit EN 1993-1-8, 4.5.3, wordt vermenigvuldigd met k_w,θ uit tabel D.1 bij de lastemperatuur en omgerekend naar γ_M,fi.",
+    "en": "The resistance per length of a fillet weld from EN 1993-1-8, 4.5.3, is multiplied by k_w,θ from table D.1 at the weld temperature and converted to γ_M,fi."
+   },
+   "code": "F_w,Rd = 1039 N/mm\nk_w,θ = 0.627\nγ_M2 = 1.25\nγ_M,fi = 1.0\nF_w,fi,Ed = 500 N/mm\nF_w,t,Rd = F_w,Rd*k_w,θ*γ_M2/γ_M,fi', (D.4)'\nUC = F_w,fi,Ed/F_w,t,Rd"
+  },
+  {
+   "id": "en1993-1-2-d-3-1-temperatuur-verbinding",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Temperatuur over de hoogte van een verbinding (D.5 tot D.7)",
+    "en": "Temperature over the depth of a connection (D.5 to D.7)"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage D, D.3.1(4) (D.5), (D.6), (D.7)",
+   "uitleg": {
+    "nl": "De temperatuur van een onderdeel op hoogte h boven de onderkant van de ligger volgt uit de temperatuur θ_o van de onderflens op afstand van de verbinding; bij liggers tot 400 mm neemt zij over de hele hoogte af, bij hogere liggers pas boven het midden.",
+    "en": "The temperature of a component at height h above the bottom of the beam follows from the temperature θ_o of the bottom flange away from the connection; for beams up to 400 mm deep it drops over the full depth, for deeper beams only above mid-depth."
+   },
+   "code": "θ_o = 600', in °C'\nh = 200 mm\nD = 300 mm\nθ_laag = 0.88*θ_o*(1 - 0.3*h/D)', (D.5), D ten hoogste 400 mm'\nθ_hoog = if(h ≤ D/2; 0.88*θ_o; 0.88*θ_o*(1 + 0.2*(1 - 2*h/D)))', (D.6), (D.7), D groter dan 400 mm'\nθ_h = if(D ≤ 400 mm; θ_laag; θ_hoog)', in °C'"
+  },
+  {
+   "id": "en1993-1-2-e-2-klasse-4-weerstand",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Druk- en momentweerstand bij brand, klasse 4",
+    "en": "Compression and moment resistance in fire, class 4"
+   },
+   "bron": "NEN-EN 1993-1-2 bijlage E, E.2(1) tot (4)",
+   "uitleg": {
+    "nl": "De formules (4.5) en (4.19) gelden met de effectieve doorsnede bij 20 °C en met de 0,2%-rekgrens als vloeigrens; k_p0,2,θ en k_E,θ komen uit tabel E.1 en tabel 3.1. De nationale bijlage maakt bijlage E normatief; de slankheid is hier met k_p0,2,θ in plaats van k_y,θ omgerekend.",
+    "en": "Formulas (4.5) and (4.19) apply with the effective cross-section at 20 °C and with the 0.2 % proof strength as yield strength; k_p0,2,θ and k_E,θ come from table E.1 and table 3.1. The national annex makes annex E normative; the slenderness is converted here with k_p0,2,θ instead of k_y,θ."
+   },
+   "code": "A_eff = 4200 mm^2\nW_eff,y = 480000 mm^3\nf_y = 355 N/mm^2\nk_p02,θ = 0.53\nk_E,θ = 0.60\nγ_M,fi = 1.0\nλ_rel = 0.70\nχ_LT,fi = 0.65\nf_p02,θ = k_p02,θ*f_y\nλ_θ = λ_rel*sqrt(k_p02,θ/k_E,θ)\nα = 0.65*sqrt(235 N/mm^2/f_y)\nφ_θ = 0.5*(1 + α*λ_θ + λ_θ^2)\nχ_fi = 1/(φ_θ + sqrt(φ_θ^2 - λ_θ^2))\nN_b,fi,t,Rd = χ_fi*A_eff*f_p02,θ/γ_M,fi to kN\nM_b,fi,t,Rd = χ_LT,fi*W_eff,y*f_p02,θ/γ_M,fi to kN*m"
+  }
+ ]
+}
