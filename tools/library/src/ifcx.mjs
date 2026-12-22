@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { lineworkOf, meshOf } from './geometry.mjs';
 import { resolve } from './engine.mjs';
+import { quantitiesOf } from './quantities.mjs';
 import { familiesFor, sectionStyle } from './hatch.mjs';
 
 export const SCHEMA_ID = 'urn:openaec:library:schema:0.1.0';
@@ -43,9 +44,9 @@ function boundsOf(group) {
   return { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
 }
 
-function drawingNodes(typePath, name, { solids, profiles }, style = {}) {
+function drawingNodes(typePath, name, { solids, profiles, drawn = true }, style = {}) {
   const root = `${typePath}/2d`;
-  const lines = lineworkOf(solids, profiles);
+  const lines = drawn ? lineworkOf(solids, profiles) : [];
   const used = Object.keys(LAYERS).filter((key) => lines.some((l) => l.layer === key));
   const layerPath = (key) => `${root}/layer/${used.indexOf(key)}`;
   const entities = lines.map(({ layer, outline, open }, index) => ({
@@ -133,7 +134,8 @@ function drawingNodes(typePath, name, { solids, profiles }, style = {}) {
   ];
 }
 
-function modelNodes(typePath, name, { solids }, materials, ifc) {
+function modelNodes(typePath, name, result, materials, ifc, weighed) {
+  const { solids } = result;
   const root = `${typePath}/3d`;
   const parts = solids.map((solid) => {
     const material = materials.get(solid.material);
@@ -158,7 +160,7 @@ function modelNodes(typePath, name, { solids }, materials, ifc) {
     };
   });
   return [
-    { path: root, children: Object.fromEntries(solids.map((s, i) => [s.id, parts[i].path])), attributes: { 'openaec::label': `${name} 3D`, ...(ifc ? { 'bsi::ifc::class': { code: ifc.code, uri: ifc.uri } } : {}) } },
+    { path: root, children: Object.fromEntries(solids.map((s, i) => [s.id, parts[i].path])), attributes: { 'openaec::label': `${name} 3D`, ...(weighed ? { 'openaec::library::quantity': { mass: tidy(quantitiesOf(weighed, result, materials).mass, 3), unit: 'kg' } } : {}), ...(ifc ? { 'bsi::ifc::class': { code: ifc.code, uri: ifc.uri } } : {}) } },
     ...parts,
   ];
 }
@@ -181,7 +183,7 @@ export function representations(family, familyDocument, familyText, materials, m
   const ifc = family.classification.find((c) => c.system === 'IFC 4.3' && c.uri?.startsWith(IFC_CLASS));
   const made = { '2d.ifcx': derived('2d', imported(IFCCAD_ID, SCHEMA_ID, id), drawingNodes) };
   if (results.some(({ result }) => result.solids.length)) {
-    made['3d.ifcx'] = derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, materialsId), (path, name, result) => modelNodes(path, name, result, materials, ifc));
+    made['3d.ifcx'] = derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, materialsId), (path, name, result) => modelNodes(path, name, result, materials, ifc, family.identity.category === 'connections' && family));
   }
   return made;
 }

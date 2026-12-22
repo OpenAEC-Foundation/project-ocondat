@@ -624,6 +624,12 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   de tabellen van de Eurocodes zelf staan er niet in: daarop rust auteursrecht van
   de normalisatie-instituten, en alle formules en tabellen overnemen kan pas met
   hun toestemming. EN 1994, 1996, 1997, 1998 en 1999 ontbreken nog.
+- Prefab-verbindingen (`nl/28-prefab-verbindingen`): 16 generieke families en 9 van
+  leveranciers, met een koppeling in beide richtingen. Per onderdeel is in te stellen
+  of het op de tekening komt; het gewicht telt altijd mee. Prijzen staan er niet in:
+  een kostenbibliotheek verwijst naar het pad van het leveranciersobject.
+- Van brand (EN 1991-1-2, 1992-1-2, 1993-1-2, 1995-1-2) en van bevestigingen in beton
+  (EN 1992-4) staan de formules erin; tabelwaarden zijn invoer.
 - Uitvoeringstechnieken (`nl/uitvoering/technieken.ifcx`) zijn in eigen woorden
   beschreven, met methoden, werkwijze in stappen, aandachtspunten en bronnen met
   raadpleegdatum. De eerste twee, als referentie: een kanaalplaatvloer leggen

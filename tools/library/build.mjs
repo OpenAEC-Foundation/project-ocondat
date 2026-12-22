@@ -5,7 +5,8 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readFamily, resolve } from './src/engine.mjs';
 import { readMaterials, representations, sha256 } from './src/ifcx.mjs';
-import { checkFamily, checkPaths } from './src/validate.mjs';
+import { quantitiesOf } from './src/quantities.mjs';
+import { checkFamily, checkPaths, checkProducts } from './src/validate.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const repository = join(here, '..', '..');
@@ -54,6 +55,7 @@ export function problemsOf(library) {
   const families = library.families.map((f) => f.family);
   return [
     ...checkPaths(library.sources),
+    ...checkProducts(families),
     ...(library.materialCount === library.materials.size ? [] : ['Two material files use the same material ID']),
     ...library.families.flatMap(({ family, document }) => checkFamily(family, document, library.materials)),
     ...library.collections.flatMap(({ node }) => node.attributes['openaec::library::collection'].families
@@ -93,6 +95,7 @@ function writeDist(library, derived, target) {
     .map((s) => ({ kind: s.file.split('/')[1], count: s.document.data.filter((n) => n.attributes?.['openaec::library::formula'] || n.attributes?.['openaec::library::clause'] || n.attributes?.['openaec::library::technique']).length, ...publish(`texts/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text) }));
   const materials = library.materialSources.map((s) => publish(`materials/${dirname(s.file).replaceAll('/', '-')}/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
 
+  const schedule = [];
   const items = new Map(library.families.map(({ file, text, family }) => {
     const { id, version, category, status, license, licenseStatus, historic = false, lod } = family.identity;
     const base = `families/${id}/${version}`;
@@ -128,7 +131,12 @@ function writeDist(library, derived, target) {
     // One small endpoint per size, so a tool can fetch exactly what it needs.
     const ifc = family.classification.find((c) => c.system === 'IFC 4.3')?.code;
     for (const type of family.types) {
-      const { values, profiles } = resolve(family, type.path);
+      const result = resolve(family, type.path);
+      const { values, profiles } = result;
+      const pointsAt = (relation) => type.links.filter((l) => l.relation === relation).map((l) => l.target);
+      const quantities = category === 'connections' ? quantitiesOf(family, result, library.materials) : null;
+      const rounded = quantities && { mass: round(quantities.mass, 3), massUnit: 'kg', parts: quantities.parts.map((p) => ({ ...p, mass: round(p.mass, 3) })), ...(quantities.stated ? { stated: true } : {}) };
+      if (rounded) schedule.push({ family: id, type: type.id, path: type.path, name: type.name, ...(type.product ? { product: type.product } : {}), generic: pointsAt('generic')[0] ?? null, products: pointsAt('product'), mass: rounded.mass, massUnit: 'kg', url: `${base}/types/${type.id}.json` });
       const area = profiles.reduce((sum, p) => sum + p.area, 0);
       put(`api/v1/${base}/types/${type.id}.json`, {
         family: id,
@@ -142,6 +150,7 @@ function writeDist(library, derived, target) {
           name: p.name, symbol: p.symbol, ifc: p.ifc, unit: p.unit, value: values[p.name],
         })),
         ...(category === 'profiles' ? { section: { area: round(area, 1), areaUnit: 'mm2', massPerMetre: round((area * DENSITY) / 1e6, 2), massUnit: 'kg/m', density: DENSITY } } : {}),
+        ...(rounded ? { path: type.path, quantities: rounded, ...(type.product ? { product: type.product, generic: pointsAt('generic')[0] } : { products: pointsAt('product') }) } : {}),
         license,
         files: item.files,
       });
@@ -164,6 +173,8 @@ function writeDist(library, derived, target) {
     };
     put(`api/v1/${code}/${edition}/index.json`, list);
     put(`api/v1/${code}/index.json`, list);
+    // One row per connection, with its weight and the objects of suppliers.
+    put(`api/v1/${code}/connections.json`, schedule);
     // Search index: every name and other name of every size.
     put(`api/v1/${code}/search.json`, list.families.flatMap((f) => f.types.map((t) => ({
       name: t.name,
@@ -178,7 +189,7 @@ function writeDist(library, derived, target) {
   put('api/v1/index.json', { api: 'v1', countries: editions, schemas });
 
   cpSync(join(here, 'site'), join(target, 'library'), { recursive: true });
-  for (const module of ['formula', 'geometry', 'profiles', 'hatch', 'engine']) {
+  for (const module of ['formula', 'geometry', 'profiles', 'hatch', 'engine', 'quantities']) {
     // As .js: not every web server knows the .mjs file type.
     put(`core/${module}.js`, readText(join(here, 'src', `${module}.mjs`)).replaceAll(".mjs'", ".js'"));
   }

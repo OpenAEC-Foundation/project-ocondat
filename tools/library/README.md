@@ -34,16 +34,29 @@ ifcx-reference validate <nieuwe-map>
 | `nl/28-draagconstructie/ligger-*`, `kolom-*` | gemaakt met `import-members.mjs` uit de staalprofielen van de bibliotheek |
 | `shared/profiles/damwand-*` | gemaakt met `import-sheet-piles.mjs` uit `sources/open-geotechniek-studio/sheet-piles.json` en de omtrekken in `sources/arcelormittal/` (met `export-sheet-piles.py` uit de catalogus gehaald) |
 | `shared/profiles/damwand-larssen`, `damwand-hoesch` | gemaakt met `import-sheet-piles.mjs` uit `sources/terra-infrastructure/sheet-piles.json`: de tabellen en de hartlijn van de doorsnedetekeningen uit het handboek van de fabrikant (met `export-terra-sheet-piles.py` uit de pdf gehaald) |
+| `nl/28-prefab-verbindingen/*` | gemaakt met `import-prefab.mjs` uit `sources/prefab/connections.json`: maten uit leveranciersdocumentatie en uit de 3BM-bibliotheek |
 | `sources/normen/*.json` | formules per norm, met de hand en door lezen van de norm geschreven; controleer met `check-formulas.mjs` en zet ze met `typeset-formulas.mjs` (beide vragen het pad naar de rekenkern van Open CalcSheet Studio) |
 | `shared/normen/formules.ifcx` | gemaakt met `import-texts.mjs` uit `sources/open-calcsheet-studio/formulas.json` (met `export-formulas.mjs` uit Open CalcSheet Studio gehaald) |
 | `nl/bestek/bestek.ifcx`, `nl/uitvoering/technieken.ifcx` | gemaakt met `import-texts.mjs` uit `sources/open-requirements-studio/bestek.json` (met `export-specifications.py` uit de TOML-bestanden gehaald) en `sources/techniques/technieken.json` (met de hand geschreven) |
 | `2d.ifcx`, `3d.ifcx` | gemaakt door de build; bewaart de hash van de bron; profielen hebben geen 3D |
 | `dist/` | gemaakt door de build; staat niet in git |
 
+## Prefab-verbindingen
+
+- Een generieke maat en de producten van leveranciers wijzen naar elkaar met
+  `openaec::links` (`product` en `generic`). De validatie keurt een koppeling af die
+  maar één kant op gaat.
+- Met de parameter `tekening` op uit blijft een onderdeel van de 2D-tekening weg. Het
+  model en het gewicht veranderen niet.
+- Het gewicht volgt uit de vorm en de dichtheid van het materiaal (`src/quantities.mjs`),
+  tenzij de familie zelf een `GrossWeight` berekent, zoals bij gaines.
+- `api/v1/nl/connections.json` is de hoeveelhedenstaat. Het veld `path` is de vaste
+  sleutel van een object; een kostenbibliotheek kan daarnaar verwijzen.
+
 ## Grenzen
 
-- Constraints: afstand, uitlijnen en zichtbaarheid. Nodes: acht profielvormen, een
-  vrij profiel (`outline`), een vaste vorm per maat (`typeShape`), `extrude`, `box`, `plate`, `weld`, `divide` en `boxes`. Geneste families
+- Constraints: afstand, uitlijnen, zichtbaarheid en wel of niet op tekening (`drawn`). Nodes: acht profielvormen, een
+  vrij profiel (`outline`), een vaste vorm per maat (`typeShape`), `extrude`, `prism`, `turn`, `bar`, `horn`, `box`, `plate`, `weld`, `divide` en `boxes`. Geneste families
   zijn er nog niet.
 - Uit Revit-families komen formules, referentievlakken, gelabelde maten, gelijke
   verdelingen en rechte schetslijnen mee. Gelabelde hoekmaten en bogen nog niet.

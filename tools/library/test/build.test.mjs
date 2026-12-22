@@ -43,7 +43,8 @@ test('library text can only enter the page as text', () => {
 
 test('all content is CC BY 4.0', () => {
   const families = loadLibrary().families.map((f) => f.family);
-  assert.equal(families.length, 58);
+  assert.equal(families.length, 83);
+  assert.equal(new Set(families.map((f) => f.identity.id)).size, families.length, 'an id is used twice');
   assert.ok(families.every((f) => f.identity.license === 'CC-BY-4.0' && f.identity.licenseStatus === 'final'));
   const hea = (l) => l.families.find((f) => f.family.identity.id === 'hea').family.identity;
   assert.match(change((l) => { Object.assign(hea(l), { license: 'LGPL-3.0', licenseStatus: 'awaiting-consent' }); }), /licence must be CC-BY-4.0/);

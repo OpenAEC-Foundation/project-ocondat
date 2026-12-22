@@ -38,9 +38,9 @@ export function checkFamily(family, document, materials) {
   }
   for (const node of family.graph.nodes) {
     check(NODE_TYPES[node.type], `unknown node type ${node.type}`);
-    for (const input of node.inputs) if (input.name === 'material') check(materials.has(input.text), `unknown material ${input.text}`);
+    for (const input of node.inputs) if (input.name === 'material' && input.expression === undefined) check(materials.has(input.text), `unknown material ${input.text}`);
   }
-  for (const p of family.parameters.filter((x) => x.name === 'material' && x.kind === 'choice')) {
+  for (const p of family.parameters.filter((x) => /^material/.test(x.name) && x.kind === 'choice')) {
     for (const choice of p.choices ?? []) check(materials.has(choice), `material choice ${choice} is not in the library`);
   }
   check(family.types.length > 0, 'has no types');
@@ -52,6 +52,17 @@ export function checkFamily(family, document, materials) {
     try { resolve(family, type.path); } catch (error) { check(false, `${type.id}: ${error.message}`); }
   }
   return problems;
+}
+
+/** A generic part and the products of suppliers must point at each other. */
+export function checkProducts(families) {
+  const types = new Map(families.flatMap((f) => f.types.map((t) => [t.path, t])));
+  const back = { product: 'generic', generic: 'product' };
+  return [...types.values()].flatMap((type) => type.links.filter((l) => back[l.relation]).flatMap(({ relation, target }) => {
+    const other = types.get(target);
+    if (!other) return [`${type.path}: ${relation} ${target} does not exist`];
+    return other.links.some((l) => l.relation === back[relation] && l.target === type.path) ? [] : [`${target}: does not point back at ${type.path}`];
+  }));
 }
 
 /** Paths must be unique over all source documents. */
