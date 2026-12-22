@@ -1,10 +1,10 @@
 // IFCX documents: header, hashes and the derived 2D and 3D representation.
 import { createHash } from 'node:crypto';
-import { lineworkOf, meshOf } from './geometry.mjs';
+import { meshOf } from './geometry.mjs';
 import { resolve } from './engine.mjs';
 import { quantitiesOf } from './quantities.mjs';
 import { familiesFor, sectionStyle } from './hatch.mjs';
-import { bodyOf } from './views.mjs';
+import { bodyOf, drawingOf } from './views.mjs';
 
 export const SCHEMA_ID = 'urn:openaec:library:schema:0.1.0';
 export const IFCCAD_ID = 'urn:example:ifccad:0.1.0';
@@ -57,7 +57,7 @@ function boundsOf(group) {
 /** `extra` holds what a sheet adds: lines and texts on a layer of their own, with the node each belongs to. */
 export function drawingNodes(typePath, name, { solids, profiles, drawn = true, extra = [] }, style = {}) {
   const root = `${typePath}/2d`;
-  const lines = drawn ? lineworkOf(solids, profiles) : [];
+  const lines = drawn ? drawingOf(solids, profiles) : [];
   const used = Object.keys(LAYERS).filter((key) => [...lines, ...extra].some((l) => l.layer === key));
   const layerPath = (key) => `${root}/layer/${used.indexOf(key)}`;
   const patterns = PATTERNS.slice(0, used.some((key) => LAYERS[key].pattern) ? 2 : 1);
@@ -76,8 +76,8 @@ export function drawingNodes(typePath, name, { solids, profiles, drawn = true, e
   // A hatched region gets one hatch of its loops, in the line families of its standard.
   const regions = new Map();
   // A cut region: closed, in the section layer. Loops of one profile form one region.
-  const cut = lines.filter((l) => !l.open && (l.layer === 'section' || l.layer === 'insulation')).map((l, i) => ({ ...l, group: l.group ?? `line-${i}`, hatch: l.hatch ?? style.hatch }));
-  const filled = cut.filter((l) => style.solid || l.solid);
+  const cut = lines.filter((l) => !l.open && (l.layer === 'section' || l.layer === 'insulation')).map((l, i) => ({ ...l, group: l.group ?? `line-${i}`, hatch: l.hatch === undefined ? style.hatch : l.hatch }));
+  const filled = cut.filter((l) => (style.solid && l.hatch !== null) || l.solid);
   if (filled.length) {
     // Steel: the region filled, in black.
     const solids = new Map();
