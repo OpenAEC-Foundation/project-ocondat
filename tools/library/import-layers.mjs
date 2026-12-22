@@ -89,6 +89,9 @@ const FAMILIES = [
   layered('betonlaag', 'Betonlaag', 'Concrete layer', ['Vloer, druklaag of wand van beton; de lengte is vrij.', 'Concrete slab, topping or wall; its length is free.'], 'IfcSlab', [
     ['druklaag-100', 'Druklaag', 'Concrete topping', 100, 'beton-tpg'], ['druklaag-180', 'Druklaag', 'Concrete topping', 180, 'beton-tpg'], ['vloer-200', 'Betonvloer', 'Concrete slab', 200, 'beton-tpg'], ['wand-200', 'Prefab betonwand', 'Precast concrete wall', 200, 'beton-prefab'],
   ]),
+  layered('ballastlaag', 'Ballastlaag', 'Ballast layer', ['Losse laag die massa geeft aan een lichte vloer; de lengte is vrij.', 'Loose layer that gives mass to a light floor; its length is free.'], 'IfcCovering', [
+    ['split-100', 'Split, los gestort', 'Loose grit', 100, 'grondstof-split'],
+  ]),
   layered('strook', 'Folie, band en voeg', 'Membrane, strip and joint', ['Dunne laag die afdicht, scheidt of vult; de lengte is vrij.', 'Thin layer that seals, separates or fills; its length is free.'], 'IfcCovering', [
     ['epdm-2', 'EPDM-folie', 'EPDM membrane', 2, 'epdm'], ['bitumen-5', 'Bitumen dakbedekking', 'Bitumen roofing', 5, 'bitumen'],
     ['geluidsband-5', 'Geluidsband', 'Acoustic strip', 5, 'epdm'], ['mortel-20', 'Krimpvrije mortel', 'Non-shrink mortar', 20, 'mortel-cement'],
@@ -140,7 +143,7 @@ const PANEL = ['D-s2,d0', 'Beschikking 2003/43/EG, houtachtige platen vanaf 9 mm
 const EN5 = 'NEN-EN 1995-1-2, tabel 3.1';
 const GLASS = { d: 0.024, u: 1.1, rs: 0.17 };
 const PROPERTIES = {
-  'beton-tpg': [2.0, ISO, A1], 'beton-prefab': [2.0, ISO, A1], 'grondstof-zand': [2.0, ISO, null], 'grondstof-klei': [1.5, ISO, null], zandcement: [1.0, ISO, A1], anhydriet: [1.2, 'Aanname, dichtheid 2000 kg/m3', A1], 'mortel-cement': [1.0, ISO, A1],
+  'beton-tpg': [2.0, ISO, A1], 'beton-prefab': [2.0, ISO, A1], 'grondstof-zand': [2.0, ISO, null], 'grondstof-klei': [1.5, ISO, null], 'grondstof-split': [0.7, 'Aanname voor droog, los gestort split', null], zandcement: [1.0, ISO, A1], anhydriet: [1.2, 'Aanname, dichtheid 2000 kg/m3', A1], 'mortel-cement': [1.0, ISO, A1],
   gips: [0.25, ISO, ['A2-s1,d0', 'Beschikking 2006/673/EG']], vezelcement: [0.35, 'Aanname, dichtheid 1500 kg/m3', null],
   'hout-vuren-clt': [0.13, ISO, CLT_PANEL, [0.65, EN5]], 'hout-vuren-c18': [0.13, ISO, WOOD, [0.65, EN5]], 'hout-vuren-gewolmaniseerd': [0.13, ISO, WOOD, [0.65, EN5]], 'hout-naald': [0.13, ISO, null, [0.9, EN5]], 'hout-meranti': [0.13, ISO, null, null],
   'hout-plaatmateriaal-multiplex': [0.17, ISO, PANEL, [1.0, EN5]], 'hout-plaatmateriaal-osb': [0.13, ISO, PANEL, [0.9, EN5]],
@@ -150,6 +153,7 @@ const PROPERTIES = {
 };
 /** Materials the other file does not have. */
 const EXTRA = [
+  { id: 'grondstof-split', names: ['grondstof split', 'grit'], category: 'earth', base: 'grondstof', type: 'split', pattern: 'NEN47_27_grind', colour: [0.8, 0.77, 0.71] },
   { id: 'isolatie-xps', names: ['isolatie XPS', 'XPS insulation'], category: 'insulation', base: 'isolatie', type: 'XPS', pattern: 'NEN47_17_isolatie', colour: [0.78, 0.86, 0.93] },
   { id: 'vezelcement', names: ['vezelcement', 'fibre cement'], category: 'board', base: 'vezelcement', pattern: 'NEN47_16_bekledingsplaat', colour: [0.72, 0.73, 0.74] },
   { id: 'isolatieglas-hr-plus-plus', names: ['isolatieglas HR++', 'insulating glass HR++'], category: 'glass', base: 'glas', type: 'HR++', pattern: 'NEN47_29_glas', colour: [0.75, 0.88, 0.95], opacity: 0.4 },
@@ -225,7 +229,8 @@ if (process.argv[1]?.replaceAll('\\', '/').endsWith('import-layers.mjs')) {
   for (const { path, document } of made) write(`${path.replace('/library/', '')}/family.ifcx`, document);
   write('nl/materials/properties.ifcx', properties());
   updateCollection(new URL('library/nl/library.ifcx', root), {
-    owned: (path) => path.startsWith('/library/nl/detailonderdelen/'),
+    // import-elements.mjs keeps a family of its own in the same folder.
+    owned: (path) => made.some((f) => f.path === path),
     families: made.map((f) => ({ family: f.path, version: VERSION })),
     edition: '2026.52',
     date: DATE,
