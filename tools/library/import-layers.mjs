@@ -74,29 +74,29 @@ const FAMILIES = [
     ['gips-12-5', 'Gipsplaat', 'Gypsum board', 12.5, 'gips'], ['gips-15', 'Gipsplaat', 'Gypsum board', 15, 'gips'],
     ['multiplex-9', 'Multiplex', 'Plywood', 9, 'hout-plaatmateriaal-multiplex'], ['multiplex-18', 'Multiplex', 'Plywood', 18, 'hout-plaatmateriaal-multiplex'],
     ['osb-12', 'OSB', 'OSB', 12, 'hout-plaatmateriaal-osb'], ['gevelhout-18', 'Houten gevelbekleding', 'Timber cladding', 18, 'hout-naald'],
-    ['plint-15', 'Vezelcementplaat', 'Fibre cement board', 15, 'vezelcement'], ['gevelplaat-8', 'Vezelcement gevelplaat', 'Fibre cement cladding board', 8, 'vezelcement'],
+    ['plint-15', 'Vezelcementplaat', 'Fibre cement board', 15, 'vezelcement'], ['gevelplaat-6', 'Vezelcement gevelplaat', 'Fibre cement cladding board', 6, 'vezelcement'], ['gevelplaat-8', 'Vezelcement gevelplaat', 'Fibre cement cladding board', 8, 'vezelcement'],
     ['betontegel-50', 'Betontegel', 'Concrete paver', 50, 'beton-tpg'],
   ]),
   layered('isolatielaag', 'Isolatielaag', 'Insulation layer', ['Isolatie van één dikte; de lengte is vrij.', 'Insulation of one thickness; its length is free.'], 'IfcCovering', [
-    ...[89, 135, 170, 235].map((d) => [`glaswol-${d}`, 'Glaswol', 'Glass wool', d, 'isolatie-glaswol']),
-    ...[7, 20, 240].map((d) => [`steenwol-${d}`, 'Steenwol', 'Stone wool', d, 'isolatie-steenwol']),
+    ...[89, 110, 135, 170, 235].map((d) => [`glaswol-${d}`, 'Glaswol', 'Glass wool', d, 'isolatie-glaswol']),
+    ...[7, 20, 36, 240, 250].map((d) => [`steenwol-${d}`, 'Steenwol', 'Stone wool', d, 'isolatie-steenwol']),
     ...[70, 120, 150].map((d) => [`eps-${d}`, 'EPS', 'EPS', d, 'isolatie-eps']),
-    ['xps-70', 'XPS', 'XPS', 70, 'isolatie-xps'], ['xps-150', 'XPS', 'XPS', 150, 'isolatie-xps'], ['pir-60', 'PIR', 'PIR', 60, 'isolatie-pir'], ['pir-100', 'PIR', 'PIR', 100, 'isolatie-pir'],
+    ['xps-70', 'XPS', 'XPS', 70, 'isolatie-xps'], ['xps-150', 'XPS', 'XPS', 150, 'isolatie-xps'], ...[20, 35, 60].map((d) => [`pir-${d}`, 'PIR', 'PIR', d, 'isolatie-pir']), ['pir-100', 'PIR', 'PIR', 100, 'isolatie-pir'],
   ]),
   layered('dekvloer', 'Dekvloer', 'Screed', ['Dekvloer van één dikte; de lengte is vrij.', 'Screed of one thickness; its length is free.'], 'IfcCovering', [
     ...[50, 60, 70].map((d) => [`zandcement-${d}`, 'Zandcementdekvloer', 'Sand-cement screed', d, 'zandcement']), ['anhydriet-50', 'Anhydrietvloer', 'Anhydrite screed', 50, 'anhydriet'],
   ]),
-  layered('betonlaag', 'Betonlaag', 'Concrete layer', ['Vloer of druklaag van beton; de lengte is vrij.', 'Concrete slab or topping; its length is free.'], 'IfcSlab', [
-    ['druklaag-100', 'Druklaag', 'Concrete topping', 100, 'beton-tpg'], ['druklaag-180', 'Druklaag', 'Concrete topping', 180, 'beton-tpg'], ['vloer-200', 'Betonvloer', 'Concrete slab', 200, 'beton-tpg'],
+  layered('betonlaag', 'Betonlaag', 'Concrete layer', ['Vloer, druklaag of wand van beton; de lengte is vrij.', 'Concrete slab, topping or wall; its length is free.'], 'IfcSlab', [
+    ['druklaag-100', 'Druklaag', 'Concrete topping', 100, 'beton-tpg'], ['druklaag-180', 'Druklaag', 'Concrete topping', 180, 'beton-tpg'], ['vloer-200', 'Betonvloer', 'Concrete slab', 200, 'beton-tpg'], ['wand-200', 'Prefab betonwand', 'Precast concrete wall', 200, 'beton-prefab'],
   ]),
   layered('strook', 'Folie, band en voeg', 'Membrane, strip and joint', ['Dunne laag die afdicht, scheidt of vult; de lengte is vrij.', 'Thin layer that seals, separates or fills; its length is free.'], 'IfcCovering', [
     ['epdm-2', 'EPDM-folie', 'EPDM membrane', 2, 'epdm'], ['bitumen-5', 'Bitumen dakbedekking', 'Bitumen roofing', 5, 'bitumen'],
     ['geluidsband-5', 'Geluidsband', 'Acoustic strip', 5, 'epdm'], ['mortel-20', 'Krimpvrije mortel', 'Non-shrink mortar', 20, 'mortel-cement'],
   ]),
   fill('aanvulling', [['zand', 'Zand', 'Sand', 'grondstof-zand'], ['grond', 'Grond', 'Soil', 'grondstof-klei']]),
-  clt([[30, 30, 30], [30, 40, 30], [20, 20, 20, 20, 20], [30, 20, 20, 20, 30], [30, 20, 40, 20, 30], [20, 40, 20, 40, 20, 40, 20]]),
+  clt([[20, 20, 20], [30, 30, 30], [30, 40, 30], [20, 20, 20, 20, 20], [30, 20, 20, 20, 30], [30, 20, 40, 20, 30], [20, 40, 20, 40, 20, 40, 20]]),
   sections('houten-deel', 'Houten stijl of regel', 'Timber stud or rail', ['Vuren', 'Spruce'], ['Rechthoekig vurenhout in doorsnede.', 'Rectangular spruce section.'], 'IfcMember', [
-    ...[[38, 89], [38, 135], [38, 140], [38, 170], [38, 235], [18, 46], [17, 21]].map(([b, h]) => [b, h, 'hout-vuren-c18']),
+    ...[[28, 35], [28, 49], [38, 89], [38, 110], [38, 135], [38, 140], [38, 170], [38, 235], [18, 46], [17, 21]].map(([b, h]) => [b, h, 'hout-vuren-c18']),
   ]),
   sections('funderingsbalk', 'Funderingsbalk', 'Foundation beam', ['Funderingsbalk', 'Foundation beam'], ['Rechthoekige betonbalk in doorsnede.', 'Rectangular concrete beam section.'], 'IfcFooting', [
     [400, 400, 'beton-tpg'], [500, 400, 'beton-tpg'], [500, 600, 'beton-tpg'],
@@ -106,6 +106,11 @@ const FAMILIES = [
   ]),
   shaped('kozijnhout', 'Kozijnhout', 'Window frame timber', ['Doorsnede van een houten kozijn of stelkozijn, met sponningen.', 'Section of a timber window frame or subframe, with rebates.'], 'IfcMember', [
     ['stijl-67x114', 'Kozijnstijl 67 x 114', 'Frame jamb 67 x 114', 'hout-meranti', [[0, 0], [67, 0], [67, 51], [54.5, 51], [54.5, 81], [67, 81], [67, 114], [17, 114], [17, 67], [0, 67]]],
+    ['onderdorpel-67x114', 'Onderdorpel 67 x 114', 'Frame sill 67 x 114', 'hout-meranti', [[0, 0], [44, 0], [44, 14], [98.5, 14], [102, 0], [114, 0], [114, 45], [57, 54.5], [57, 67], [0, 67]]],
+    ['bovendorpel-67x114', 'Bovendorpel 67 x 114', 'Frame head 67 x 114', 'hout-meranti', [[0, 17], [53, 17], [53, 7], [67, 7], [67, 0], [95, 0], [95, 5], [101, 5], [102, 0], [114, 0], [114, 43], [44, 55], [44, 67], [0, 67]]],
+    ['kozijnverhoging-117x114', 'Kozijnverhoging 117 x 114', 'Frame extension 117 x 114', 'hout-meranti', [[0, 24], [44, 24], [44, 12], [114, 0], [114, 107], [104, 110], [104, 117], [66, 117], [66, 112], [36, 112], [36, 117], [0, 117]]],
+    ['stelregel-40x45', 'Stelregel 40 x 45', 'Mounting rail 40 x 45', 'hout-vuren-c18', [[0, 0], [40, 0], [40, 45], [21, 45], [21, 31], [0, 31]]],
+    ['stelregel-35x49', 'Stelregel 35 x 49', 'Mounting rail 35 x 49', 'hout-vuren-c18', [[0, 0], [35, 0], [35, 49], [16, 49], [16, 35], [0, 35]]],
     ['stelkozijn-61x60', 'Stelkozijn 61,5 x 60', 'Subframe 61.5 x 60', 'hout-vuren-c18', [[0, 0], [61.5, 0], [61.5, 60], [12.5, 60], [12.5, 30], [0, 30]]],
   ]),
   layered('isolatieglas', 'Isolatieglas', 'Insulating glass', ['Dubbel glas als één laag; de geleiding volgt uit de U-waarde van het midden van het glas.', 'Double glazing as one layer; its conductivity follows from the U value at the middle of the pane.'], 'IfcPlate', [
@@ -114,9 +119,13 @@ const FAMILIES = [
   shaped('hoekanker', 'Hoekanker', 'Angle bracket', ['Stalen hoekanker in doorsnede, zonder schroeven.', 'Steel angle bracket in section, without its screws.'], 'IfcDiscreteAccessory', [
     ...[[70, 70], [100, 70], [100, 100]].map(([a, b]) => [`${a}x${b}x3`, `Hoekanker ${a} x ${b} x 3`, `Angle bracket ${a} x ${b} x 3`, 'staal-thermisch-verzinkt', [[0, 0], [a, 0], [a, b], [a - 3, b], [a - 3, 3], [0, 3]]]),
   ]),
-  shaped('zetwerk', 'Zetwerk', 'Folded sheet metal', ['Gezet aluminium in doorsnede.', 'Folded aluminium in section.'], 'IfcCovering', [
+  shaped('zetwerk', 'Zetwerk', 'Folded sheet metal', ['Gezet aluminium of staal in doorsnede.', 'Folded aluminium or steel in section.'], 'IfcCovering', [
     ['druiplijst-20x45', 'Druiplijst 20 x 45', 'Drip edge 20 x 45', 'metaal-aluminium', [[18, 0], [20, 0], [20, 21], [2, 26], [2, 45], [0, 45], [0, 24], [18, 19]]],
     ['gevelband-150x398', 'Gevelband 150 x 398', 'Facade band 150 x 398', 'metaal-aluminium', [[0, 0], [2, 0], [2, 23], [150, 20], [150, 22], [2, 25], [2, 351], [150, 354], [150, 356], [2, 353], [2, 398], [0, 398]]],
+    ['waterslag-99x71', 'Waterslag 99 x 71', 'Sill flashing 99 x 71', 'metaal-aluminium', [[0, 47], [97, 32], [97, 0], [99, 0], [99, 34], [2, 49], [2, 71], [0, 71]]],
+    ['afdekprofiel-28x45', 'Afdekprofiel 28 x 45', 'Cover flashing 28 x 45', 'metaal-aluminium', [[0, 43], [26, 43], [26, 0], [28, 0], [28, 45], [0, 45]]],
+    ['randprofiel-78x24', 'Randprofiel 78 x 24', 'Edge profile 78 x 24', 'staal-thermisch-verzinkt', [[0, 0], [78, 0], [78, 24], [77, 24], [77, 1], [0, 1]]],
+    ['afvoerrooster-100x50', 'Afvoerrooster 100 x 50', 'Drainage grating 100 x 50', 'staal-thermisch-verzinkt', [[0, 0], [3, 0], [3, 42], [97, 42], [97, 0], [100, 0], [100, 50], [0, 50]]],
     ['dakrandkap-190x60', 'Dakrandkap 190 x 60', 'Parapet capping 190 x 60', 'metaal-aluminium', [[0, 0], [2, 0], [2, 58], [188, 58], [188, 0], [190, 0], [190, 60], [0, 60]]],
   ]),
 ];
@@ -131,7 +140,7 @@ const PANEL = ['D-s2,d0', 'Beschikking 2003/43/EG, houtachtige platen vanaf 9 mm
 const EN5 = 'NEN-EN 1995-1-2, tabel 3.1';
 const GLASS = { d: 0.024, u: 1.1, rs: 0.17 };
 const PROPERTIES = {
-  'beton-tpg': [2.0, ISO, A1], 'grondstof-zand': [2.0, ISO, null], 'grondstof-klei': [1.5, ISO, null], zandcement: [1.0, ISO, A1], anhydriet: [1.2, 'Aanname, dichtheid 2000 kg/m3', A1], 'mortel-cement': [1.0, ISO, A1],
+  'beton-tpg': [2.0, ISO, A1], 'beton-prefab': [2.0, ISO, A1], 'grondstof-zand': [2.0, ISO, null], 'grondstof-klei': [1.5, ISO, null], zandcement: [1.0, ISO, A1], anhydriet: [1.2, 'Aanname, dichtheid 2000 kg/m3', A1], 'mortel-cement': [1.0, ISO, A1],
   gips: [0.25, ISO, ['A2-s1,d0', 'Beschikking 2006/673/EG']], vezelcement: [0.35, 'Aanname, dichtheid 1500 kg/m3', null],
   'hout-vuren-clt': [0.13, ISO, CLT_PANEL, [0.65, EN5]], 'hout-vuren-c18': [0.13, ISO, WOOD, [0.65, EN5]], 'hout-vuren-gewolmaniseerd': [0.13, ISO, WOOD, [0.65, EN5]], 'hout-naald': [0.13, ISO, null, [0.9, EN5]], 'hout-meranti': [0.13, ISO, null, null],
   'hout-plaatmateriaal-multiplex': [0.17, ISO, PANEL, [1.0, EN5]], 'hout-plaatmateriaal-osb': [0.13, ISO, PANEL, [0.9, EN5]],
