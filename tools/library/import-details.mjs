@@ -36,7 +36,7 @@ const STUDS = ['De stijlen van de HSB-wand staan niet in deze doorsnede; de U-wa
 
 const DETAILS = [
   {
-    id: 'fundering-hsb-gevel', subject: 'foundation', names: ['Fundering met HSB-gevel', 'Foundation with timber-frame facade'],
+    id: 'fundering-hsb-gevel', number: 'D-101', breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', names: ['Fundering met HSB-gevel', 'Foundation with timber-frame facade'],
     text: ['Aansluiting van de begane grondvloer en de HSB-gevel op een funderingsbalk, met een opstand van CLT.', 'Ground floor and timber-frame facade on a foundation beam, with an upstand of CLT.'],
     frame: [0, -130, 1241, 1583],
     parts: [
@@ -67,7 +67,7 @@ const DETAILS = [
     notes: [['Vloer op zand, 8 m breed (B = 8 m), met 20 m grond eromheen. De U-waarde van de vloer volgt NEN-EN-ISO 13370.', 'Floor on sand, 8 m wide (B = 8 m), with 20 m of soil around it. The U value of the floor follows ISO 13370.'], VENTILATED, STUDS],
   },
   {
-    id: 'verdiepingsvloer-hsb-gevel', subject: 'floor', names: ['Verdiepingsvloer met HSB-gevel', 'Storey floor with timber-frame facade'],
+    id: 'verdiepingsvloer-hsb-gevel', number: 'D-201', breaks: ['left', 'bottom', 'top'], subject: 'floor', names: ['Verdiepingsvloer met HSB-gevel', 'Storey floor with timber-frame facade'],
     text: ['CLT-vloer met druklaag en zwevende dekvloer tussen twee HSB-gevelelementen.', 'CLT floor with concrete topping and floating screed between two timber-frame facade elements.'],
     frame: [0, 0, 997, 1671],
     parts: [
@@ -94,7 +94,7 @@ const DETAILS = [
     notes: [VENTILATED, STUDS],
   },
   {
-    id: 'dakrand-clt', subject: 'roof', names: ['Dakrand op CLT-dak', 'Roof edge on CLT roof'],
+    id: 'dakrand-clt', number: 'D-501', breaks: ['left', 'bottom'], subject: 'roof', names: ['Dakrand op CLT-dak', 'Roof edge on CLT roof'],
     text: ['Plat dak van CLT met een opstand van CLT boven een HSB-gevel.', 'Flat CLT roof with a CLT parapet above a timber-frame facade.'],
     frame: [0, 0, 1180, 1720],
     parts: [
@@ -118,7 +118,7 @@ const DETAILS = [
     notes: [['Het afschot is niet getekend; de druklaag heeft de gemiddelde dikte.', 'The fall is not drawn; the topping has its mean thickness.'], ['Het materiaal van de dakisolatie is een aanname: steenwol.', 'The material of the roof insulation is an assumption: stone wool.'], VENTILATED, STUDS],
   },
   {
-    id: 'woningscheiding-hsb', subject: 'separation', names: ['Woningscheidende HSB-wand', 'Timber-frame wall between dwellings'],
+    id: 'woningscheiding-hsb', number: 'D-401', breaks: ['left', 'right', 'bottom', 'top'], subject: 'separation', names: ['Woningscheidende HSB-wand', 'Timber-frame wall between dwellings'],
     text: ['Dubbele HSB-wand tussen twee woningen, met onderbroken CLT-vloeren.', 'Double timber-frame wall between two dwellings, with interrupted CLT floors.'],
     frame: [0, -683, 1970, 1126],
     parts: [false, true].flatMap((mirror) => {
@@ -137,7 +137,7 @@ const DETAILS = [
     notes: [['Aan beide kanten is het warm, dus hier hoort geen psi-waarde bij.', 'Both sides are heated, so there is no psi value here.']],
   },
   {
-    id: 'kozijn-hsb-gevel', subject: 'opening', names: ['Kozijnstijl in HSB-gevel', 'Window jamb in timber-frame facade'],
+    id: 'kozijn-hsb-gevel', number: 'D-301', breaks: ['left', 'right'], scale: 5, subject: 'opening', names: ['Kozijnstijl in HSB-gevel', 'Window jamb in timber-frame facade'],
     text: ['Horizontale doorsnede over een kozijnstijl met stelkozijn, tegen een CLT-wand met HSB ervoor.', 'Horizontal section through a window jamb with subframe, against a CLT wall with timber frame in front.'],
     frame: [0, 0, 766, 400],
     parts: [
@@ -169,7 +169,7 @@ const VIEWS = [
   { id: 'brand', names: ['Brand', 'Fire'], text: ['Kleur per brandklasse van het materiaal.', 'Coloured by the reaction to fire of the material.'], paint: 'fire', ...state(['structure', 'timber', 'board', 'insulation', 'finish', 'cladding', 'membrane', 'connector', 'frame', 'glass'], ['ground']) },
 ];
 
-function detail({ id, subject, names, text, frame, parts, buildUps, heat, notes }) {
+function detail({ id, number, breaks, scale = 10, subject, names, text, frame, parts, buildUps, heat, notes }) {
   const path = `${HOME}/${id}`;
   const counts = {};
   const rows = parts.map((p) => {
@@ -192,7 +192,7 @@ function detail({ id, subject, names, text, frame, parts, buildUps, heat, notes 
         'openaec::library::names': T(...names),
         'openaec::library::descriptions': T(...text),
         'openaec::library::provenance': { source: 'Principedetails van 3BM voor appartementen in CLT en HSB', rights: 'own', note: 'Opnieuw opgezet uit onderdelen van de bibliotheek; maten afgerond op hele millimeters.' },
-        'openaec::detail': { id, version: VERSION, status: 'proof', subject, license: 'CC-BY-4.0', scale: 10, frame, buildUps, ...(heat ? { heat: { ...heat, ...alone } } : {}), notes: notes.map((n) => T(...n)) },
+        'openaec::detail': { id, version: VERSION, status: 'proof', subject, license: 'CC-BY-4.0', number, scale, frame, breaks, buildUps, ...(heat ? { heat: { ...heat, ...alone } } : {}), notes: notes.map((n) => T(...n)) },
       },
     }, ...rows.map((r) => ({
       path: `${path}/${r.id}`,

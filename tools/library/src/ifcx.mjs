@@ -37,6 +37,9 @@ const LAYERS = {
   glass: { name: 'Glas', rgb: [37, 99, 235], weight: 0.18 },
   insulation: { name: 'Isolatie', rgb: [176, 124, 20], weight: 0.25 },
   axis: { name: 'Hartlijn', rgb: [107, 107, 117], weight: 0.18, pattern: 1 },
+  break: { name: 'Afbreeklijn', rgb: [42, 42, 50], weight: 0.25 },
+  note: { name: 'Tekst', rgb: [42, 42, 50], weight: 0.18 },
+  sheet: { name: 'Kader', rgb: [42, 42, 50], weight: 0.5 },
 };
 // Line patterns in drawing units: a dash is positive, a gap negative.
 const PATTERNS = [
@@ -51,10 +54,11 @@ function boundsOf(group) {
   return { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
 }
 
-export function drawingNodes(typePath, name, { solids, profiles, drawn = true }, style = {}) {
+/** `extra` holds what a sheet adds: lines and texts on a layer of their own, with the node each belongs to. */
+export function drawingNodes(typePath, name, { solids, profiles, drawn = true, extra = [] }, style = {}) {
   const root = `${typePath}/2d`;
   const lines = drawn ? lineworkOf(solids, profiles) : [];
-  const used = Object.keys(LAYERS).filter((key) => lines.some((l) => l.layer === key));
+  const used = Object.keys(LAYERS).filter((key) => [...lines, ...extra].some((l) => l.layer === key));
   const layerPath = (key) => `${root}/layer/${used.indexOf(key)}`;
   const patterns = PATTERNS.slice(0, used.some((key) => LAYERS[key].pattern) ? 2 : 1);
   const entities = lines.map(({ layer, outline, open, depicts }, index) => ({
@@ -105,13 +109,26 @@ export function drawingNodes(typePath, name, { solids, profiles, drawn = true },
           fill: {
             kind: 'linePattern',
             name: hatch.key,
-            families: familiesFor(hatch, boundsOf(group), HATCH_SCALE).map((f) => ({
+            families: familiesFor(hatch, boundsOf(group), style.scale ?? HATCH_SCALE).map((f) => ({
               angle: tidy((f.angle * Math.PI) / 180, 9), basePoint: f.base.map((v) => tidy(v, 4)), offset: [0, tidy(f.spacing, 4)], dashes: [],
             })),
           },
           loops: group.map(({ outline }) => ({ boundary: { kind: 'polyline', vertices: outline.map(([x, y]) => [tidy(x, 4), tidy(y, 4)]), ...(outline.some((p) => p[2]) ? { bulges: outline.map((p) => tidy(p[2] ?? 0, 9)) } : {}) } })),
         },
         'openaec::links': reference(group[0].depicts ?? typePath),
+      },
+    });
+  }
+  for (const { layer, points, closed, text, at, height, attachment = 'bottomLeft', link } of extra) {
+    entities.push({
+      path: `${root}/e${entities.length + 1}`,
+      attributes: {
+        'ifccad::entity': { layer: layerPath(layer) },
+        ...(points ? { 'ifccad::geom::planarPolyline': { vertices: points.map(([x, y]) => [tidy(x, 4), tidy(y, 4)]), closed: !!closed } } : {
+          'ifccad::geom::placement': { origin: [tidy(at[0], 4), tidy(at[1], 4), 0], xAxis: [1, 0, 0], yAxis: [0, 1, 0] },
+          'ifccad::mText': { height: tidy(height, 4), attachment, content: text.map((line) => ({ inlines: [{ kind: 'run', text: line }] })) },
+        }),
+        ...(link ? { 'openaec::links': reference(link) } : {}),
       },
     });
   }
@@ -144,12 +161,12 @@ export function drawingNodes(typePath, name, { solids, profiles, drawn = true },
 }
 
 /** The drawing of a detail: its parts at their places, each line pointing at the library type it shows. */
-export function detailDrawing(detail, profiles, text) {
+export function detailDrawing(detail, profiles, text, extra = []) {
   return serialize({
     header: header(`${detail.documentId}:2d`, detail.version, detail.date, { openaecDerivedFrom: { id: detail.documentId, sha256: sha256(text) } }),
     imports: imported(IFCCAD_ID, SCHEMA_ID, detail.documentId),
     schemas: {},
-    data: drawingNodes(detail.path, detail.label, { solids: [], profiles }),
+    data: drawingNodes(detail.path, detail.label, { solids: [], profiles, extra }, { scale: detail.scale }),
   });
 }
 

@@ -4,7 +4,8 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readFamily, resolve } from './src/engine.mjs';
-import { checkDetail, compose, familyPath, readDetail } from './src/detail.mjs';
+import { checkDetail, compose, familyPath, readDetail, noteText } from './src/detail.mjs';
+import { breakLines, cutOff, frameOf, notesOf, wordsOf } from './src/sheet.mjs';
 import { sectionStyle } from './src/hatch.mjs';
 import { detailDrawing, readMaterials, representations, sha256 } from './src/ifcx.mjs';
 import { quantitiesOf } from './src/quantities.mjs';
@@ -48,15 +49,33 @@ export function loadLibrary(root = join(repository, 'library')) {
   };
 }
 
+/** What the sheet adds to the drawing of a detail; a note names its component. */
+function sheetLines(detail, parts, breaks) {
+  const sheet = frameOf(detail, wordsOf(detail, 'Bouwkundig'));
+  const [x0, y0, x1, y1] = sheet.frame;
+  return [
+    ...breaks.map(({ points }) => ({ layer: 'break', points })),
+    ...notesOf(detail, parts, () => true, (part, count) => [noteText(part.type.name, count)]).flatMap((n) => {
+      const link = `${detail.path}/${n.component}`;
+      return [{ layer: 'note', points: n.leader, link }, { layer: 'note', text: n.lines, at: n.at, height: n.height, attachment: n.side === 'left' ? 'middleRight' : 'middleLeft', link }];
+    }),
+    { layer: 'sheet', points: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], closed: true },
+    ...sheet.lines.map((points) => ({ layer: 'sheet', points })),
+    ...sheet.texts.map((t) => ({ layer: 'sheet', text: [t.text], at: t.at, height: t.height, attachment: t.align === 'end' ? 'bottomRight' : 'bottomLeft' })),
+  ];
+}
+
 /** Derived 2D and 3D documents, by path below library/. */
 export function derivedFiles(library) {
   const families = new Map(library.families.map((f) => [f.family.path, f.family]));
   const details = library.details.map(({ file, text, detail }) => {
-    const profiles = compose(detail, families).flatMap((part) => part.profiles.map((p) => {
+    const parts = compose(detail, families);
+    const breaks = breakLines(detail, parts);
+    const profiles = parts.flatMap((part) => part.profiles.map((p) => {
       const { hatch } = sectionStyle(part.family, { material: p.material }, library.materials, library.hatches);
-      return { ...p, layer: library.materials.get(p.material)?.category === 'insulation' ? 'insulation' : 'section', ...(hatch ? { hatch } : {}), depicts: part.component.type };
+      return { ...p, loops: p.open ? p.loops : p.loops.map((loop) => cutOff(loop, breaks)).filter((loop) => loop.length > 2), layer: library.materials.get(p.material)?.category === 'insulation' ? 'insulation' : 'section', ...(hatch ? { hatch } : {}), depicts: part.component.type };
     }));
-    return { file: `${dirname(file)}/2d.ifcx`, content: detailDrawing(detail, profiles, text) };
+    return { file: `${dirname(file)}/2d.ifcx`, content: detailDrawing(detail, profiles.filter((p) => p.loops.length), text, sheetLines(detail, parts, breaks)) };
   });
   return details.concat(library.families.flatMap(({ file, text, document, family }) => {
     const made = representations(family, document, text, library.materials, library.materialSource.document.header.id, library.hatches);
@@ -223,7 +242,7 @@ function writeDist(library, derived, target) {
   put('api/v1/index.json', { api: 'v1', countries: editions, schemas });
 
   cpSync(join(here, 'site'), join(target, 'library'), { recursive: true });
-  for (const module of ['formula', 'geometry', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'detail']) {
+  for (const module of ['formula', 'geometry', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail']) {
     // As .js: not every web server knows the .mjs file type.
     put(`core/${module}.js`, readText(join(here, 'src', `${module}.mjs`)).replaceAll(".mjs'", ".js'"));
   }
