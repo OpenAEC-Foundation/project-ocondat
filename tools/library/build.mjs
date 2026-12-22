@@ -7,8 +7,9 @@ import { readFamily, resolve } from './src/engine.mjs';
 import { behindOf, checkDetail, compose, familyPath, readDetail } from './src/detail.mjs';
 import { breakLines, cutLine, cutOff, frameOf, measuresOf, textsOf, textWords, wordsOf } from './src/sheet.mjs';
 import { sectionStyle } from './src/hatch.mjs';
-import { detailDrawing, readMaterials, representations, sha256 } from './src/ifcx.mjs';
+import { IFCCAD_ID, SCHEMA_ID, detailDrawing, header, readMaterials, representations, serialize, sha256 } from './src/ifcx.mjs';
 import { quantitiesOf } from './src/quantities.mjs';
+import { cadNodes, svgOf } from './src/symbols.mjs';
 import { checkFamily, checkPaths, checkProducts, checkValues } from './src/validate.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -44,10 +45,21 @@ export function loadLibrary(root = join(repository, 'library')) {
     valueSources: ['quantity', 'grade', 'physical', 'product'].flatMap((k) => holding(`openaec::material::${k}`)).concat(holding('openaec::window::value')),
     details: holding('openaec::detail').map((s) => ({ ...s, detail: readDetail(s.document) })),
     viewSource: holding('openaec::detail::view')[0],
+    symbolSets: holding('openaec::library::symbolset').map(readSymbols),
     families: holding('openaec::library::family').map((s) => ({ ...s, family: readFamily(s.document) })),
     collections: holding('openaec::library::collection').map((s) => ({
       ...s, node: s.document.data.find((n) => n.attributes['openaec::library::collection']),
     })),
+  };
+}
+
+/** A set of drawing symbols, with the symbols in their order. */
+function readSymbols(source) {
+  const [node, ...rest] = source.document.data;
+  const names = (n) => Object.fromEntries(n.attributes['openaec::library::names'].map((x) => [x.language, x.text]));
+  return {
+    ...source, path: node.path, names: names(node), ...node.attributes['openaec::library::symbolset'], source: node.attributes['openaec::library::provenance'].sources[0],
+    symbols: rest.map((n) => ({ path: n.path, names: names(n), ...n.attributes['openaec::library::symbol'], ...(n.attributes['openaec::library::template'] ? { template: n.attributes['openaec::library::template'].id } : {}) })),
   };
 }
 
@@ -92,7 +104,16 @@ export function derivedFiles(library) {
     }));
     return { file: `${dirname(file)}/2d.ifcx`, content: detailDrawing(detail, profiles.filter((p) => p.loops.length), text, sheetLines(detail, parts, behind, breaks)) };
   });
-  return details.concat(library.families.flatMap(({ file, text, document, family }) => {
+  const symbols = library.symbolSets.map(({ file, text, document, path, names, symbols: own }) => ({
+    file: `${dirname(file)}/2d.ifcx`,
+    content: serialize({
+      header: header(`${document.header.id}:2d`, document.header.dataVersion, document.header.timestamp.slice(0, 10), { openaecDerivedFrom: { id: document.header.id, sha256: sha256(text) } }),
+      imports: [IFCCAD_ID, SCHEMA_ID, document.header.id].map((uri) => ({ uri })),
+      schemas: {},
+      data: cadNodes(`${path}/2d`, names.nl, own.map((s) => ({ ...s, name: s.names.nl }))),
+    }),
+  }));
+  return details.concat(symbols, library.families.flatMap(({ file, text, document, family }) => {
     const made = representations(family, document, text, library.materials, library.materialSource.document.header.id, library.hatches);
     return Object.entries(made).map(([name, content]) => ({ file: `${dirname(file)}/${name}`, content }));
   }));
@@ -140,6 +161,18 @@ function writeDist(library, derived, target) {
   // Drawing standards, such as the hatches.
   const standards = library.sources.filter((s) => s.file.startsWith('shared/standards/'))
     .map((s) => publish(`standards/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
+  // Drawing symbols: one list with the names to search, and per set its documents.
+  const symbolSets = library.symbolSets.map(({ file, text, document, key, group, rank, standard, country, groups, license, names, source, symbols }) => {
+    const base = `symbols/${key}/${document.header.dataVersion}`;
+    return {
+      id: key, names, group, rank, ...(standard ? { standard } : {}), ...(country ? { country } : {}), ...(groups ? { groups: groups.map((g) => ({ ...g, samples: symbols.filter((s) => s.group === g.key).slice(0, 4).map((s) => svgOf(s)) })) } : {}), license, source,
+      files: { symbols: publish(`${base}/symbols.ifcx`, text), '2d': publish(`${base}/2d.ifcx`, derived.find((d) => d.file === `${dirname(file)}/2d.ifcx`).content) },
+      samples: symbols.slice(0, 4).map((s) => svgOf(s)),
+      symbols: symbols.map((s) => ({ id: s.key, names: s.names, ...(s.group ? { group: s.group } : {}), ...(s.template ? { template: s.template } : {}) })),
+    };
+  }).sort((a, b) => a.rank - b.rank || a.names.nl.localeCompare(b.names.nl, 'nl'));
+  put('api/v1/symbols/index.json', { sets: symbolSets });
+  const symbols = { url: 'symbols/index.json', sets: symbolSets.length, count: symbolSets.reduce((n, s) => n + (s.group === 'components' ? 0 : s.symbols.length), 0), components: symbolSets.reduce((n, s) => n + (s.group === 'components' ? s.symbols.length : 0), 0) };
   // Texts: specification paragraphs and execution techniques.
   const texts = library.sources.filter((s) => /^(nl\/(bestek|uitvoering)|shared\/normen)\//.test(s.file))
     .map((s) => ({ kind: s.file.split('/')[1], count: s.document.data.filter((n) => n.attributes?.['openaec::library::formula'] || n.attributes?.['openaec::library::clause'] || n.attributes?.['openaec::library::technique']).length, ...publish(`texts/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text) }));
@@ -207,7 +240,7 @@ function writeDist(library, derived, target) {
         values: family.parameters.map((p) => ({
           name: p.name, symbol: p.symbol, ifc: p.ifc, unit: p.unit, value: values[p.name],
         })),
-        ...(category === 'profiles' ? { section: { area: round(area, 1), areaUnit: 'mm2', massPerMetre: round((area * DENSITY) / 1e6, 2), massUnit: 'kg/m', density: DENSITY } } : {}),
+        ...(category.endsWith('profiles') ? { section: { area: round(area, 1), areaUnit: 'mm2', massPerMetre: round((area * DENSITY) / 1e6, 2), massUnit: 'kg/m', density: DENSITY } } : {}),
         ...(rounded ? { path: type.path, quantities: rounded, ...(type.product ? { product: type.product, generic: pointsAt('generic')[0] } : { products: pointsAt('product') }) } : {}),
         license,
         files: item.files,
@@ -243,6 +276,7 @@ function writeDist(library, derived, target) {
       materialValues,
       ...(details.length ? { details, detailViews: views } : {}),
       standards,
+      symbols,
       texts,
       suppliers: known.map(({ id, name, url, logo, descriptions }) => ({ id, name, url, logo: `logos/${logo}`, descriptions })),
     };
@@ -264,10 +298,14 @@ function writeDist(library, derived, target) {
   put('api/v1/index.json', { api: 'v1', countries: editions, schemas });
 
   cpSync(join(here, 'site'), join(target, 'library'), { recursive: true });
-  for (const module of ['formula', 'geometry', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail', 'thermal']) {
+  for (const module of ['formula', 'geometry', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail', 'symbols', 'thermal']) {
     // As .js: not every web server knows the .mjs file type.
     put(`core/${module}.js`, readText(join(here, 'src', `${module}.mjs`)).replaceAll(".mjs'", ".js'"));
   }
+  // The code that draws the components, with its own licence next to it.
+  const vendor = join(here, 'vendor', 'open-pdf-studio');
+  put('core/open-pdf-studio/templates.js', readText(join(vendor, 'templates.mjs')));
+  put('core/open-pdf-studio/LICENSE.txt', readText(join(vendor, 'LICENSE.md')));
 }
 
 export function build({ check = false } = {}) {
