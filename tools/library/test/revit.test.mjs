@@ -73,9 +73,10 @@ test('the welded beam is four plates and four welds, each an object of its own',
   const volume = solids.slice(0, 4).reduce((sum, s) => sum + volumeOf(meshOf(s)), 0);
   close(volume, (200 * 10 + 2 * 10 * 90 + (100 - 2 * leg) * 10) * 1000);
   const model = JSON.parse(library('nl/28-draagconstructie/hoedligger-gelast/3d.ifcx'));
-  const classes = model.data.slice(0, 9).map((n) => n.attributes['bsi::ifc::class']?.code);
-  assert.deepEqual(classes, ['IfcBeam', ...Array(4).fill('IfcPlate'), ...Array(4).fill('IfcFastener')]);
-  assert.equal(model.data[5].attributes['openaec::library::part'].weld.kind, 'fillet');
+  // The type object, its body, and then the parts.
+  const classes = model.data.slice(0, 10).map((n) => n.attributes['bsi::ifc::class']?.code);
+  assert.deepEqual(classes, ['IfcBeam', undefined, ...Array(4).fill('IfcPlate'), ...Array(4).fill('IfcFastener')]);
+  assert.equal(model.data[6].attributes['openaec::library::part'].weld.kind, 'fillet');
 });
 
 test('every listed THQ size gives the mass per metre of its table', () => {

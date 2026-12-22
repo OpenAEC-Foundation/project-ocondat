@@ -187,7 +187,7 @@ const FAMILIES = [
   },
 ].map((f) => ({ note: `${SIMPLE} Het glas vult de sponning van 40 mm en is als één plaat getekend. ${sizesNote}`, material: ALU, lod: 300, formulas: [], constraints: [], ...f }));
 
-function documentOf({ id, name, text, material, lod, preview, classification, parameters, formulas, constraints, nodes, types, sources, note }) {
+export function documentOf({ id, name, text, material, lod, preview, classification, parameters, formulas, constraints, nodes, types, sources, note }) {
   const path = `/library/nl/31-kozijnen/${id}`;
   return { path, document: serialize({
     header: header(`urn:openaec${path.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
@@ -212,7 +212,7 @@ function documentOf({ id, name, text, material, lod, preview, classification, pa
       path: `${path}/types/${t.id}`,
       attributes: {
         'openaec::label': t.name,
-        'openaec::library::type': { id: t.id, family: path, status: 'active', aliases: [], values: Object.entries(t.values).map(([parameter, value]) => ({ parameter, ...flag(value) })) },
+        'openaec::library::type': { id: t.id, family: path, status: t.status ?? 'active', aliases: [], values: Object.entries(t.values).map(([parameter, value]) => ({ parameter, ...flag(value) })) },
         ...(t.shape ? { 'openaec::library::shape': t.shape } : {}),
         ...(t.product ? { 'openaec::library::product': t.product } : {}),
       },
