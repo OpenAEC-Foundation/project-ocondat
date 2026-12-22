@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { meshOf } from './geometry.mjs';
 import { resolve } from './engine.mjs';
 import { quantitiesOf } from './quantities.mjs';
-import { familiesFor, sectionStyle } from './hatch.mjs';
+import { familiesFor, hatchParts, sectionStyle } from './hatch.mjs';
 import { bodyOf, drawingOf } from './views.mjs';
 
 export const SCHEMA_ID = 'urn:openaec:library:schema:0.1.0';
@@ -196,7 +196,9 @@ function modelNodes(typePath, name, result, materials, ifc, weighed) {
     };
   });
   return [
-    { path: root, children: Object.fromEntries(solids.map((s, i) => [s.id, parts[i].path])), attributes: { 'openaec::label': `${name} 3D`, ...(weighed ? { 'openaec::library::quantity': { mass: tidy(quantitiesOf(weighed, result, materials).mass, 3), unit: 'kg' } } : {}), ...(ifc ? { 'bsi::ifc::class': { code: ifc.code, uri: ifc.uri } } : {}) } },
+    // The type object: an element placed in a model inherits this node, and with it the class and the body.
+    { path: typePath, children: { body: root }, attributes: ifc ? { 'bsi::ifc::class': { code: ifc.code, uri: ifc.uri } } : {} },
+    { path: root, children: Object.fromEntries(solids.map((s, i) => [s.id, parts[i].path])), attributes: { 'openaec::label': `${name} 3D`, ...(weighed ? { 'openaec::library::quantity': { mass: tidy(quantitiesOf(weighed, result, materials).mass, 3), unit: 'kg' } } : {}) } },
     ...parts,
   ];
 }
@@ -215,12 +217,13 @@ export function representations(family, familyDocument, familyText, materials, m
     header: header(`${id}:${kind}`, dataVersion, timestamp.slice(0, 10), { openaecDerivedFrom: { id, sha256: sha256(familyText) } }),
     imports,
     schemas: {},
-    data: results.flatMap(({ type, result }) => nodesOf(type.path, type.name, result, sectionStyle(family, result.values, materials, hatches))),
+    data: results.flatMap(({ type, result }) => nodesOf(type.path, type.name, hatchParts(result, family, materials, hatches), sectionStyle(family, result.values, materials, hatches))),
   });
   // The whole is an element of the family's IFC class, where bSDD has that class.
   const ifc = family.classification.find((c) => c.system === 'IFC 4.3' && c.uri?.startsWith(IFC_CLASS));
   const made = { '2d.ifcx': derived('2d', imported(IFCCAD_ID, SCHEMA_ID, id), drawingNodes) };
-  if (BODIES.has(family.identity.category) || results.some(({ result }) => result.profiles.some((p) => p.across))) for (const { result } of results) result.body = bodyOf(result, family);
+  const bar = family.identity.category === 'windows' && ifc?.code === 'IfcMember';
+  if (bar || BODIES.has(family.identity.category) || results.some(({ result }) => result.profiles.some((p) => p.across))) for (const { result } of results) result.body = bodyOf(result, family);
   if (results.some(({ result }) => result.solids.length || result.body)) {
     made['3d.ifcx'] = derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, materialsId), (path, name, result) => modelNodes(path, name, result, materials, ifc, family.identity.category === 'connections' && family));
   }
