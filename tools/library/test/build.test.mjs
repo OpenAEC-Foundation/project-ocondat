@@ -19,7 +19,7 @@ test('the library follows its own rules and is up to date', () => {
 test('derived files name the hash of their source and go stale with it', () => {
   const library = loadLibrary();
   for (const { file, content } of derivedFiles(library)) {
-    const source = [...library.families, ...library.details].find((f) => file.startsWith(f.file.replace(/(family|detail)\.ifcx$/, '')));
+    const source = [...library.families, ...library.details, ...library.symbolSets].find((f) => file.startsWith(f.file.replace(/(family|detail|symbols)\.ifcx$/, '')));
     assert.equal(JSON.parse(content).header.openaecDerivedFrom.sha256, sha256(source.text));
   }
   library.families.find((f) => f.family.identity.id === 'nl-vast-kozijn').text += ' ';
@@ -43,7 +43,7 @@ test('library text can only enter the page as text', () => {
 
 test('all content is CC BY 4.0', () => {
   const families = loadLibrary().families.map((f) => f.family);
-  assert.equal(families.length, 150);
+  assert.equal(families.length, 181);
   assert.equal(new Set(families.map((f) => f.identity.id)).size, families.length, 'an id is used twice');
   assert.ok(families.every((f) => f.identity.license === 'CC-BY-4.0' && f.identity.licenseStatus === 'final'));
   const hea = (l) => l.families.find((f) => f.family.identity.id === 'hea').family.identity;

@@ -210,7 +210,7 @@ function modelNodes(typePath, name, result, materials, ifc, weighed) {
 }
 
 // Building elements that the library holds as a cross-section; their model is a metre of it.
-const BODIES = new Set(['walls', 'floors', 'sheetpiles', 'precast']);
+const BODIES = new Set(['walls', 'floors', 'sheetpiles', 'precast', 'roofs']);
 
 /**
  * The derived documents of one family; each names the hash of its source. A

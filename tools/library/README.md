@@ -30,6 +30,9 @@ ifcx-reference validate <nieuwe-map>
 | `shared/profiles/hoedligger/family.ifcx` | gemaakt uit `sources/revit/*.json` met `import-revit.mjs`; die JSON schrijft de Revit-lezer (`rvt family <bestand> [familie-id]`) |
 | `shared/profiles/sfb-ligger`, `ifb-ligger` | gemaakt met `import-floor-beams.mjs` uit `sources/stm/hat-beams.json` (door `export-stm.py` uit de tabellen van de leverancier gehaald) en de walsprofielen van de bibliotheek |
 | `nl/23-vloeren/kanaalplaatvloer`, `isolatieplaatvloer`, `ps-isolatievloer` | gemaakt met `import-floors.mjs` uit `sources/open-pdf-studio/floors.json` |
+| `shared/symbols/*/symbols.ifcx` | gemaakt met `import-symbols.mjs` uit `sources/open-pdf-studio/library.json` (met `export-symbols.mjs` uit de Open PDF Studio library gehaald), de eigen symbolen in `sources/symbols/fire-plan.mjs` en de componenten in `vendor/open-pdf-studio/`; namen staan in `sources/symbols/names.txt` |
+| `shared/profiles-world/*/family.ifcx` | gemaakt met `import-world-steel.mjs` uit hetzelfde `library.json` |
+| `nl/27-daken/dakplaat-staal` | gemaakt met `import-roofs.mjs` uit `sources/sab/roof-decks.json`: hartlijn, werkende breedte en massa uit de documentatie van de fabrikant |
 | `shared/standards/hatches.ifcx` | gemaakt met `import-standards.mjs` uit `sources/open-bim-suite/hatches-nl.json` |
 | `nl/28-draagconstructie/ligger-*`, `kolom-*` | gemaakt met `import-members.mjs` uit de staalprofielen van de bibliotheek |
 | `shared/profiles/damwand-*` | gemaakt met `import-sheet-piles.mjs` uit `sources/open-geotechniek-studio/sheet-piles.json` en de omtrekken in `sources/arcelormittal/` (met `export-sheet-piles.py` uit de catalogus gehaald) |
