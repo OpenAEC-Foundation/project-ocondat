@@ -2,51 +2,86 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { readFamily } from '../src/engine.mjs';
-import { compose, noteText, readDetail, solidsOf } from '../src/detail.mjs';
-import { breakLines, cutOff, frameOf, levelsOf, measuresOf, notesOf, paperOf, textWidth, wordsOf } from '../src/sheet.mjs';
+import { behindOf, compose, layersAlong, readDetail, solidsOf } from '../src/detail.mjs';
+import { breakLines, cutOff, frameOf, levelsOf, measuresOf, paperOf, textsOf, textWidth, textWords, wordsOf } from '../src/sheet.mjs';
 import { meshOf, volumeOf } from '../src/geometry.mjs';
 
 const library = new URL('../../../library/', import.meta.url);
 const json = (path) => JSON.parse(readFileSync(new URL(path, library), 'utf8'));
 const parts = 'nl/detailonderdelen/';
 const families = new Map(readdirSync(new URL(parts, library)).map((id) => { const f = readFamily(json(`${parts}${id}/family.ifcx`)); return [f.path, f]; }));
-const details = readdirSync(new URL('nl/details/', library), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => { const detail = readDetail(json(`nl/details/${e.name}/detail.ifcx`)); return { detail, all: compose(detail, families) }; });
+const details = readdirSync(new URL('nl/details/', library), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => { const detail = readDetail(json(`nl/details/${e.name}/detail.ifcx`)); const all = compose(detail, families); return { detail, all, behind: behindOf(detail, families, all) }; });
 const VIEWS = [() => true, (p) => ['structure', 'timber', 'connector'].includes(p.component.group), (p) => ['finish', 'cladding', 'frame', 'glass'].includes(p.component.group)];
-const notes = ({ detail, all }, shown = VIEWS[0], marked = shown) => notesOf(detail, all, shown, (part, count) => [noteText(part.type.name, count)], marked);
+const cache = new Map();
+const texts = (d, shown = VIEWS[0], marked = shown, extra = []) => {
+  const key = [d.detail.id, VIEWS.indexOf(shown), VIEWS.indexOf(marked), extra.length].join();
+  if (!cache.has(key) || cache.get(key).d !== d) cache.set(key, { d, made: textsOf(d.detail, d.all, { behind: d.behind, shown, marked, words: textWords('nl', undefined, () => extra) }) });
+  return cache.get(key).made;
+};
+const boxOfNote = (n) => { const w = Math.max(...n.lines.map((l) => textWidth(l, n.height))); const x = n.side === 'left' ? n.at[0] - w : n.at[0]; return [x, n.at[1] - n.high / 2, x + w, n.at[1] + n.high / 2]; };
+const apart = (a, b) => a[2] <= b[0] || b[2] <= a[0] || a[3] <= b[1] || b[3] <= a[1];
 
-test('every type that shows has one note, whose leader ends in that component', () => {
+test('every type that shows is named once: in a build-up or in a note', () => {
   for (const d of details) for (const shown of VIEWS) {
-    const made = notes(d, shown);
+    const { lists, notes } = texts(d, shown);
+    const listed = new Set(lists.flatMap((l) => l.rows.map((r) => r.type).filter(Boolean)));
     const types = new Set(d.all.filter(shown).map((p) => p.component.type));
+    const own = notes.filter((n) => !n.behind);
     // A foil under another layer has no spot of its own to point at.
-    assert.ok(made.length >= types.size - 1, `${d.detail.id}: ${made.length} notes for ${types.size} types`);
-    assert.equal(new Set(made.map((n) => n.type)).size, made.length);
-    for (const n of made) assert.ok(d.all.some((p) => p.component.id === n.component && p.component.type === n.type));
-  }
-});
-
-test('notes stay inside the frame, off the title block and off each other', () => {
-  for (const d of details) for (const shown of VIEWS) for (const marked of [shown, VIEWS[0]]) {
-    const { frame, block } = paperOf(d.detail, d.all);
-    const { marks } = measuresOf(d.detail, d.all, marked);
-    const made = notes(d, shown, marked);
-    for (const n of made) {
-      const width = Math.max(...n.lines.map((l) => textWidth(l, n.height)));
-      const [a, b] = n.side === 'left' ? [n.at[0] - width, n.at[0]] : [n.at[0], n.at[0] + width];
-      assert.ok(a > frame[0] && b < frame[2], `${d.detail.id}: ${n.lines} runs off the sheet`);
-      const [low, high] = [n.at[1] - n.high / 2, n.at[1] + n.high / 2];
-      assert.ok(low > (b > block[0] ? block[3] : frame[1]) && high < frame[3], `${d.detail.id}: ${n.lines} lies on the title block`);
-      for (const m of marks) assert.ok(a > m.box[2] || b < m.box[0] || low > m.box[3] || high < m.box[1], `${d.detail.id}: ${n.lines} lies on a level mark`);
-      for (const o of made) if (o !== n && o.side === n.side) assert.ok(Math.abs(o.at[1] - n.at[1]) >= (o.high + n.high) / 2);
+    assert.ok(listed.size + own.length >= types.size - 1, `${d.detail.id}: ${listed.size} + ${own.length} for ${types.size} types`);
+    assert.equal(new Set(own.map((n) => n.type)).size, own.length);
+    for (const n of own) {
+      assert.ok(!listed.has(n.type), `${d.detail.id}: ${n.lines} is named twice`);
+      assert.ok(d.all.some((p) => p.component.id === n.component && p.component.type === n.type));
     }
   }
 });
 
-test('a changed component changes its note', () => {
-  const { detail } = details.find((d) => d.detail.id === 'kozijn-hsb-gevel');
-  const changed = { ...detail, components: detail.components.map((c) => ({ ...c, type: c.type.replace('glaswol-170', 'steenwol-240'), values: c.values })) };
-  const lines = notes({ detail: changed, all: compose(changed, families) }).flatMap((n) => n.lines);
-  assert.ok(lines.includes('Steenwol, 240 mm') && !lines.includes('Glaswol, 170 mm'));
+test('a build-up lists its layers with a total that adds up', () => {
+  const value = (t) => Number(t.replace(',', '.'));
+  for (const d of details) {
+    const { lists } = texts(d);
+    assert.equal(lists.length, d.detail.buildUps.length, d.detail.id);
+    for (const l of lists) {
+      const { from, to } = d.detail.buildUps.find((b) => b.id === l.buildUp);
+      const total = layersAlong(d.all, from, to).reduce((sum, x) => sum + x.thickness, 0);
+      assert.ok(Math.abs(value(l.total.size) - total) < 0.06, d.detail.id);
+      assert.ok(Math.abs(l.rows.reduce((sum, x) => sum + value(x.size), 0) - total) < 0.3, d.detail.id);
+    }
+  }
+});
+
+test('texts stay inside the frame, off the title block, off the marks and off each other', () => {
+  for (const d of details) for (const shown of VIEWS) for (const marked of [shown, VIEWS[0]]) for (const extra of [[], ['second line']]) {
+    const { frame, block } = paperOf(d.detail, d.all);
+    const { marks } = measuresOf(d.detail, d.all, marked);
+    const { lists, notes } = texts(d, shown, marked, extra);
+    const boxes = [...lists.map((l) => [l.title.text, l.box]), ...notes.map((n) => [n.lines.join(' '), boxOfNote(n)])];
+    for (const [name, box] of boxes) {
+      assert.ok(box[0] > frame[0] && box[2] < frame[2] && box[1] > frame[1] && box[3] < frame[3], `${d.detail.id}: ${name} runs off the sheet`);
+      assert.ok(apart(box, block), `${d.detail.id}: ${name} lies on the title block`);
+      for (const m of marks) assert.ok(apart(box, m.box), `${d.detail.id}: ${name} lies on a level mark`);
+      for (const [other, o] of boxes) if (o !== box) assert.ok(apart(box, o), `${d.detail.id}: ${name} lies on ${other}`);
+    }
+  }
+});
+
+test('a changed component changes its text', () => {
+  const d = details.find((x) => x.detail.id === 'kozijn-hsb-gevel');
+  const changed = { ...d.detail, components: d.detail.components.map((c) => ({ ...c, type: c.type.replace('glaswol-170', 'steenwol-240'), values: c.values })) };
+  const all = compose(changed, families);
+  const names = texts({ detail: changed, all, behind: behindOf(changed, families, all) }).lists.flatMap((l) => l.rows.map((r) => r.name));
+  assert.ok(names.includes('Steenwol') && !names.includes('Glaswol'));
+});
+
+test('lines behind the section follow from the type, and stop at the parts that are cut', () => {
+  const seen = Object.fromEntries(details.map((d) => [d.detail.id, d.behind]));
+  for (const id of ['vloer-tussen-kozijnen', 'galerij-kozijn', 'dakrand-kozijn', 'dakrand-clt', 'kozijn-hsb-gevel']) assert.ok(seen[id].length && seen[id].every((b) => b.lines.length), id);
+  const jamb = seen['vloer-tussen-kozijnen'].find((b) => b.type.name.startsWith('Kozijnstijl'));
+  const at = [...new Set(jamb.lines.map((l) => l[0][0]))];
+  // The faces of a jamb 114 deep lie 114 apart.
+  assert.equal(Math.max(...at) - Math.min(...at), 114);
+  for (const b of seen['vloer-tussen-kozijnen']) for (const [p, q] of b.lines) assert.ok(p[0] === q[0] && Math.abs(q[1] - p[1]) >= 4);
 });
 
 test('break lines lie along the cut edges and nothing is left beyond them', () => {
@@ -123,12 +158,13 @@ test('the model has a closed body for every section of the detail', () => {
   }
 });
 
-test('leaders on one side do not cross, also with a second line in the notes', () => {
+test('leaders do not cross, also with a second line in the notes', () => {
   const side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-  for (const { detail, all } of details) for (const shown of VIEWS) for (const extra of [[], ['second line']]) {
-    const made = notesOf(detail, all, shown, (part, count) => [noteText(part.type.name, count), ...extra]);
+  for (const d of details) for (const shown of VIEWS) for (const extra of [[], ['second line']]) {
+    const { detail } = d;
+    const made = texts(d, shown, shown, extra).notes;
     for (const n of made) for (const o of made) {
-      if (n === o || n.side !== o.side) continue;
+      if (n === o) continue;
       const [[, a, b], [, c, d]] = [n.leader, o.leader];
       assert.ok(!(side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0), `${detail.id}: ${n.lines} crosses ${o.lines}`);
     }
@@ -136,12 +172,13 @@ test('leaders on one side do not cross, also with a second line in the notes', (
 });
 
 test('the drawing file holds the notes, each linked to its component', () => {
-  for (const { detail, all } of details) {
+  for (const d of details) {
+    const { detail } = d;
     const drawn = json(`nl/details/${detail.id}/2d.ifcx`).data;
     const noteLayer = drawn.find((n) => n.attributes?.['ifccad::layer']?.name === 'Tekst').path;
     const linked = drawn.filter((n) => n.attributes?.['ifccad::mText'] && n.attributes['openaec::links'] && n.attributes['ifccad::entity'].layer === noteLayer).map((n) => n.attributes['openaec::links'][0].target);
-    assert.equal(linked.length, notes({ detail, all }).length);
-    const paths = new Set(detail.components.map((c) => `${detail.path}/${c.id}`));
+    assert.equal(linked.length, texts(d).notes.length + texts(d).lists.flatMap((l) => l.rows).filter((r) => r.component).length);
+    const paths = new Set([...detail.components, ...detail.behind].map((c) => `${detail.path}/${c.id}`));
     for (const target of linked) assert.ok(paths.has(target), target);
   }
 });

@@ -4,8 +4,8 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readFamily, resolve } from './src/engine.mjs';
-import { checkDetail, compose, familyPath, readDetail, noteText } from './src/detail.mjs';
-import { breakLines, cutOff, frameOf, measuresOf, notesOf, wordsOf } from './src/sheet.mjs';
+import { behindOf, checkDetail, compose, familyPath, readDetail } from './src/detail.mjs';
+import { breakLines, cutLine, cutOff, frameOf, measuresOf, textsOf, textWords, wordsOf } from './src/sheet.mjs';
 import { sectionStyle } from './src/hatch.mjs';
 import { detailDrawing, readMaterials, representations, sha256 } from './src/ifcx.mjs';
 import { quantitiesOf } from './src/quantities.mjs';
@@ -50,15 +50,24 @@ export function loadLibrary(root = join(repository, 'library')) {
 }
 
 /** What the sheet adds to the drawing of a detail; a note names its component. */
-function sheetLines(detail, parts, breaks) {
+function sheetLines(detail, parts, behind, breaks) {
   const sheet = frameOf(detail, parts, wordsOf(detail, 'Bouwkundig'));
   const [x0, y0, x1, y1] = sheet.frame;
   const measures = measuresOf(detail, parts);
+  const { lists, notes } = textsOf(detail, parts, { behind, words: textWords('nl') });
+  const write = (text, at, height, attachment = 'bottomLeft', link = null) => ({ layer: 'note', text: [text], at, height, attachment, ...(link ? { link: `${detail.path}/${link}` } : {}) });
   return [
+    ...behind.flatMap((b) => b.lines.map((l) => cutLine(l, detail)).filter(Boolean).map((points) => ({ layer: 'elevation', points, link: b.component.path }))),
     ...breaks.map(({ points }) => ({ layer: 'break', points })),
     ...measures.lines.map(({ kind, points, closed, link }) => ({ layer: kind, points, closed, ...(link ? { link: `${detail.path}/${link}` } : {}) })),
     ...measures.texts.map(({ kind, text, at, height, align, turned, link }) => ({ layer: kind, text: [text], at, height, attachment: align === 'middle' ? 'bottomCenter' : 'bottomLeft', turned, ...(link ? { link: `${detail.path}/${link}` } : {}) })),
-    ...notesOf(detail, parts, () => true, (part, count) => [noteText(part.type.name, count)]).flatMap((n) => {
+    ...lists.flatMap((l) => [
+      ...l.lines.map((points) => ({ layer: 'note', points })),
+      write(l.title.text, l.title.at, l.height),
+      ...l.rows.flatMap((r) => [write(r.name, r.at, l.height, 'bottomLeft', r.component), write(r.size, r.end, l.height, 'bottomRight')]),
+      ...(l.total ? [{ layer: 'note', points: l.total.rule }, write(l.total.name, l.total.at, l.height), write(l.total.size, l.total.end, l.height, 'bottomRight')] : []),
+    ]),
+    ...notes.flatMap((n) => {
       const link = `${detail.path}/${n.component}`;
       return [{ layer: 'note', points: n.leader, link }, { layer: 'note', text: n.lines, at: n.at, height: n.height, attachment: n.side === 'left' ? 'middleRight' : 'middleLeft', link }];
     }),
@@ -73,12 +82,13 @@ export function derivedFiles(library) {
   const families = new Map(library.families.map((f) => [f.family.path, f.family]));
   const details = library.details.map(({ file, text, detail }) => {
     const parts = compose(detail, families);
-    const breaks = breakLines(detail, parts);
+    const behind = behindOf(detail, families, parts);
+    const breaks = breakLines(detail, parts, behind);
     const profiles = parts.flatMap((part) => part.profiles.map((p) => {
       const { hatch } = sectionStyle(part.family, { material: p.material }, library.materials, library.hatches);
       return { ...p, loops: p.open ? p.loops : p.loops.map((loop) => cutOff(loop, breaks)).filter((loop) => loop.length > 2), layer: library.materials.get(p.material)?.category === 'insulation' ? 'insulation' : 'section', ...(hatch ? { hatch } : {}), depicts: part.component.type };
     }));
-    return { file: `${dirname(file)}/2d.ifcx`, content: detailDrawing(detail, profiles.filter((p) => p.loops.length), text, sheetLines(detail, parts, breaks)) };
+    return { file: `${dirname(file)}/2d.ifcx`, content: detailDrawing(detail, profiles.filter((p) => p.loops.length), text, sheetLines(detail, parts, behind, breaks)) };
   });
   return details.concat(library.families.flatMap(({ file, text, document, family }) => {
     const made = representations(family, document, text, library.materials, library.materialSource.document.header.id, library.hatches);
@@ -205,8 +215,8 @@ function writeDist(library, derived, target) {
       id: detail.id, path: detail.path, version: detail.version, subject: detail.subject, status: detail.status, license: detail.license,
       names: Object.fromEntries(detail.names.map((n) => [n.language, n.text])),
       descriptions: Object.fromEntries(detail.descriptions.map((n) => [n.language, n.text])),
-      families: [...new Set(detail.components.map((c) => familyPath(c.type)))],
-      uses: [...new Set(detail.components.map((c) => c.type))],
+      families: [...new Set([...detail.components, ...detail.behind].map((c) => familyPath(c.type)))],
+      uses: [...new Set([...detail.components, ...detail.behind].map((c) => c.type))],
       files: { detail: publish(`${base}/detail.ifcx`, text), '2d': publish(`${base}/2d.ifcx`, derived.find((d) => d.file === `${dirname(file)}/2d.ifcx`).content) },
     };
   });
