@@ -7,7 +7,7 @@ import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { DETAIL_SCHEMA_ID, build as buildLayers } from './import-layers.mjs';
 
 const root = new URL('../../', import.meta.url);
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const DATE = '2026-12-22';
 const HOME = '/library/nl/details';
 const T = (nl, en) => [{ language: 'nl', text: nl }, { language: 'en', text: en }];
@@ -41,7 +41,9 @@ const rails = (x, ...ys) => ys.map((y) => flat('cladding', 'gevelregel/28x59', x
 /** Surface resistance: one for all directions, or by the direction of the heat flow. */
 const zone = (side, x0, y0, x1, y1, r) => ({ side, x0, y0, x1, y1, resistance: typeof r === 'number' ? { side: r, up: r, down: r } : r });
 const AIR = { side: 0.13, up: 0.1, down: 0.17 };
-const line = (id, names, from, to) => ({ id, names: T(...names), from, to });
+/** What a build-up is for: the side heat goes, and whether an Rc is asked of it. */
+const USE = { dak: 'roof', galerijvloer: 'outside', vloerrand: 'band', 'begane-grondvloer': 'ground', verdiepingsvloer: 'inner-floor', 'woningscheidende-wand': 'inner-wall', trappenhuiswand: 'inner-wall', voorzetwand: 'inner-wall' };
+const line = (id, names, from, to) => ({ id, names: T(...names), use: USE[id] ?? 'facade', from, to });
 const WALL = ['Gevel', 'Facade'];
 const VENTILATED = ['De gevelbekleding met geventileerde spouw telt niet mee in de warmteberekening.', 'The cladding with its ventilated cavity is left out of the heat calculation.'];
 const GROUND = ['Vloer op zand, 8 m breed (B = 8 m), met 20 m grond eromheen. De U-waarde van de vloer volgt NEN-EN-ISO 13370.', 'Floor on sand, 8 m wide (B = 8 m), with 20 m of soil around it. The U value of the floor follows ISO 13370.'];
@@ -453,6 +455,8 @@ function detail({ id, number, breaks, plane = 'vertical', scale = 5, subject, na
   const used = [...new Set([...rows, ...beyondRows].map((r) => typeOf(r.ref).family))];
   // The window is solved apart: its glass, bead and frame.
   const alone = heat?.alone ? { alone: { components: rows.filter((r) => ['glass', 'frame'].includes(r.group) && r.ref !== 'kozijnhout/stelkozijn-61x60').map((r) => r.id) } } : {};
+  // The size is that of the reference window in EN 14351-1.
+  const window = rows.some((r) => r.group === 'glass') ? { window: { width: 1230, height: 1480, glazing: 'hr-plusplus-glas', spacer: 'kunststof', joints: ['beglazing', 'aansluiting'] } } : {};
   return { path, document: serialize({
     header: header(`urn:openaec${path.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
     imports: [SCHEMA_ID, DETAIL_SCHEMA_ID, ...used.map((f) => `urn:openaec${f.path.replaceAll('/', ':')}:${f.identity.version}`)].map((uri) => ({ uri })),
@@ -465,7 +469,7 @@ function detail({ id, number, breaks, plane = 'vertical', scale = 5, subject, na
         'openaec::library::names': T(...names),
         'openaec::library::descriptions': T(...text),
         'openaec::library::provenance': { source: 'Principedetails van 3BM voor appartementen in CLT en HSB', rights: 'own', note: 'Opnieuw opgezet uit onderdelen van de bibliotheek; maten afgerond op hele millimeters.' },
-        'openaec::detail': { id, version: VERSION, status: 'proof', subject, plane, license: 'CC-BY-4.0', number, scale, frame, breaks, buildUps, ...(levels ? { levels } : {}), ...(heat ? { heat: { ...heat, ...alone } } : {}), notes: notes.map((n) => T(...n)) },
+        'openaec::detail': { id, version: VERSION, status: 'proof', subject, plane, license: 'CC-BY-4.0', number, scale, frame, breaks, buildUps, ...window, ...(levels ? { levels } : {}), ...(heat ? { heat: { ...heat, ...alone } } : {}), notes: notes.map((n) => T(...n)) },
       },
     }, ...rows.map((r) => ({
       path: `${path}/${r.id}`,

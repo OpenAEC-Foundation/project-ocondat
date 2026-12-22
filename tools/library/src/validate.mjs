@@ -77,3 +77,27 @@ export function checkPaths(documents) {
   }
   return problems;
 }
+
+/** Rules for the tables of values: every row has a source, and what it points at exists. */
+export function checkValues(documents, materials, details = []) {
+  const problems = [];
+  const rows = (attribute) => documents.flatMap((d) => d.data).map((n) => ({ path: n.path, row: n.attributes?.[attribute] })).filter((r) => r.row);
+  const quantities = new Map(rows('openaec::material::quantity').map(({ row }) => [row.id, row.unit]));
+  for (const { path, row } of [...rows('openaec::material::grade'), ...rows('openaec::material::physical'), ...rows('openaec::window::value')]) if (!row.source) problems.push(`${path}: has no source`);
+  for (const { path, row } of rows('openaec::material::grade')) {
+    if (row.material && !materials.has(row.material)) problems.push(`${path}: unknown material ${row.material}`);
+    if (!row.standard || !['current', 'historic'].includes(row.period)) problems.push(`${path}: standard or period is missing`);
+    if (!row.values.length) problems.push(`${path}: has no values`);
+    for (const v of row.values) if (quantities.get(v.quantity) !== v.unit || !(v.value > 0)) problems.push(`${path}: ${v.quantity} is not a known value`);
+  }
+  for (const { path, row } of rows('openaec::material::product')) {
+    if (!/^https:/.test(row.url ?? '') || !row.read) problems.push(`${path}: page or date is missing`);
+    if (!materials.has(row.material)) problems.push(`${path}: unknown material ${row.material}`);
+    // The declared value of a board is rounded down, so it may lie a little off.
+    const range = row.range ?? [row.conductivity, row.conductivity];
+    for (const { thickness, resistance } of row.boards) if (resistance > thickness / 1000 / range[0] + 0.05 || resistance < thickness / 1000 / range[1] - 0.06) problems.push(`${path}: ${resistance} does not go with ${thickness} mm`);
+  }
+  const window = new Set(rows('openaec::window::value').map(({ row }) => `${row.kind}/${row.id}`));
+  for (const { path, window: w } of details) if (w) for (const key of [`glazing/${w.glazing}`, `spacer/${w.spacer}`, ...w.joints.map((j) => `joint/${j}`)]) if (!window.has(key)) problems.push(`${path}: ${key} is not in the library`);
+  return problems;
+}

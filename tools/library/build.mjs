@@ -9,7 +9,7 @@ import { breakLines, cutLine, cutOff, frameOf, measuresOf, textsOf, textWords, w
 import { sectionStyle } from './src/hatch.mjs';
 import { detailDrawing, readMaterials, representations, sha256 } from './src/ifcx.mjs';
 import { quantitiesOf } from './src/quantities.mjs';
-import { checkFamily, checkPaths, checkProducts } from './src/validate.mjs';
+import { checkFamily, checkPaths, checkProducts, checkValues } from './src/validate.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const repository = join(here, '..', '..');
@@ -40,6 +40,8 @@ export function loadLibrary(root = join(repository, 'library')) {
     // The hatches of the drawing standards, by key.
     hatches: new Map(sources.flatMap((s) => s.document.data).filter((n) => n.attributes?.['openaec::library::hatch']).map((n) => [n.attributes['openaec::library::hatch'].key, n.attributes['openaec::library::hatch']])),
     properties: new Map(sources.flatMap((s) => s.document.data).map((n) => n.attributes?.['openaec::library::properties']).filter(Boolean).map((p) => [p.material, p])),
+    // Tables of values: strength, heat, products of makers and windows.
+    valueSources: ['quantity', 'grade', 'physical', 'product'].flatMap((k) => holding(`openaec::material::${k}`)).concat(holding('openaec::window::value')),
     details: holding('openaec::detail').map((s) => ({ ...s, detail: readDetail(s.document) })),
     viewSource: holding('openaec::detail::view')[0],
     families: holding('openaec::library::family').map((s) => ({ ...s, family: readFamily(s.document) })),
@@ -104,6 +106,7 @@ export function problemsOf(library) {
     ...(library.materialCount === library.materials.size ? [] : ['Two material files use the same material ID']),
     ...library.families.flatMap(({ family, document }) => checkFamily(family, document, library.materials)),
     ...[...library.properties.keys()].filter((id) => !library.materials.has(id)).map((id) => `Properties of an unknown material ${id}`),
+    ...checkValues(library.valueSources.map((s) => s.document), library.materials, library.details.map((d) => d.detail)),
     ...library.details.flatMap(({ detail }) => checkDetail(detail, new Map(families.map((f) => [f.path, f])), library.properties)),
     ...library.collections.flatMap(({ node }) => node.attributes['openaec::library::collection'].families
       .filter((l) => !families.some((f) => f.path === l.family && f.identity.version === l.version))
@@ -141,6 +144,11 @@ function writeDist(library, derived, target) {
   const texts = library.sources.filter((s) => /^(nl\/(bestek|uitvoering)|shared\/normen)\//.test(s.file))
     .map((s) => ({ kind: s.file.split('/')[1], count: s.document.data.filter((n) => n.attributes?.['openaec::library::formula'] || n.attributes?.['openaec::library::clause'] || n.attributes?.['openaec::library::technique']).length, ...publish(`texts/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text) }));
   const materials = library.materialSources.map((s) => publish(`materials/${dirname(s.file).replaceAll('/', '-')}/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
+
+  const materialValues = library.valueSources.map((s) => {
+    const kind = s.file.split('/').pop().replace('.ifcx', '');
+    return { kind, count: s.document.data.length, ...publish(`material-values/${s.document.header.dataVersion}/${kind}.ifcx`, s.text) };
+  });
 
   const schedule = [];
   const known = JSON.parse(readText(join(here, 'sources', 'suppliers.json'))).suppliers;
@@ -232,6 +240,7 @@ function writeDist(library, derived, target) {
       date: document.header.timestamp.slice(0, 10),
       families: families.map((f) => items.get(f.family)),
       materials,
+      materialValues,
       ...(details.length ? { details, detailViews: views } : {}),
       standards,
       texts,
@@ -255,7 +264,7 @@ function writeDist(library, derived, target) {
   put('api/v1/index.json', { api: 'v1', countries: editions, schemas });
 
   cpSync(join(here, 'site'), join(target, 'library'), { recursive: true });
-  for (const module of ['formula', 'geometry', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail']) {
+  for (const module of ['formula', 'geometry', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail', 'thermal']) {
     // As .js: not every web server knows the .mjs file type.
     put(`core/${module}.js`, readText(join(here, 'src', `${module}.mjs`)).replaceAll(".mjs'", ".js'"));
   }
