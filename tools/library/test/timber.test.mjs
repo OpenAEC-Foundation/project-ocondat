@@ -28,13 +28,15 @@ test('a glued laminated beam is built from lamellas of 40 mm', () => {
 });
 
 test('the layers of a CLT panel cross each other and fill the panel', () => {
-  for (const [name, count] of [['clt-vloer-klh', 31], ['clt-wand-klh', 14]]) {
+  for (const [name, count] of [['clt-vloer-klh', 58], ['clt-wand-klh', 37]]) {
     const clt = family(name);
     assert.equal(clt.types.length, count);
     if (name === 'clt-vloer-klh') for (const mark of ['5s 160 TL', '5ss 160 TL', '7ss 280 TL', '8ss 320 TL']) assert.ok(clt.types.some((t) => t.name === `KLH ${mark}`), mark);
     for (const type of clt.types) {
       const { layers } = type.shape;
-      assert.ok(layers[0].along && layers.at(-1).along && layers.some((l) => !l.along), type.name);
+      // The usual mark of the family has its outer layers along; the other mark turns them.
+      const usual = / (TL|TT)/.exec(type.name)[1] === (name === 'clt-vloer-klh' ? 'TL' : 'TT');
+      assert.ok(layers[0].along === usual && layers.at(-1).along === usual && layers.some((l) => l.along !== usual), type.name);
       assert.deepEqual(layers.map((l) => l.thickness), layers.map((l) => l.thickness).reverse(), type.name);
       assert.equal(layers.reduce((sum, l) => sum + l.thickness, 0), type.values.h);
       near(volume(bodyOf(resolve(clt, type.path), clt, 1500)), 1000 * 1500 * type.values.h);

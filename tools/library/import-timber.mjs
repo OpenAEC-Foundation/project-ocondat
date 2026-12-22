@@ -1,7 +1,7 @@
 // Makes the timber components: sawn and planed spruce beams, glued laminated
 // beams with their lamellas, and cross-laminated panels with crossed boards.
 //   node tools/library/import-timber.mjs
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { updateCollection } from './src/collection.mjs';
 import { familiesOf } from './src/hatch.mjs';
@@ -21,6 +21,10 @@ const [ACROSS_GRAIN, ALONG_GRAIN] = ['nen47-12', 'nen47-14'].map(hatchOf);
 const GUIDE = { name: 'Centrum Hout, Houtwijzer Naaldhout in de bouw (2005)', url: 'https://www.houthandelonline.nl/media/upload/houtwijzer_naaldhout-in-de-bouw.pdf', consulted: DATE, use: 'De gangbare handelsmaten van Europees vuren en grenen' };
 const GLULAM = { name: 'Pfeifer, productblad gelamineerd hout 2026', url: 'https://www.pfeifergroup.com/wp-content/uploads/Pfeifer_Produktflyer2026_Holzbau_Brettschichtholz_210x297mm_EN_V02.pdf', consulted: DATE, use: 'De stappen in breedte en hoogte en de dikte van de lamellen' };
 const PANELS = { name: 'KLH, panel types, surfaces and technical details', url: 'https://www.klh.at/en/panel-types-surfaces-technical-details/', consulted: DATE, use: 'De plaattypen met de dikte van elke laag en de grootste maten' };
+// The library KLH publishes for its designers has more build-ups, also with layers of 25 and 35 mm.
+const { panels: OLDER } = JSON.parse(readFileSync(new URL('./sources/klh/panels.json', import.meta.url), 'utf8'));
+const DESIGN = { name: 'KLH, Revit-bibliotheek met plaattypen, uitgave 31-01-2019', url: 'https://www.klh.at/en/', consulted: DATE, use: 'De opbouwen waarvan de lagen in de naam staan' };
+const APPROVAL = { name: 'ETA-06/0138, KLH CLT, 18 januari 2021', url: 'https://www.klh.at/en/', consulted: DATE, use: 'De grootste plaat, de dikte van de lagen en de breedte van de planken' };
 
 // Trade sizes [thickness, widths] of sawn spruce for beams, and what planing leaves of them.
 const LOW = [100, 125, 150, 175, 200, 225];
@@ -58,9 +62,9 @@ const timberBeam = { ...BEAM, material: 'hout-vuren', lod: 300, nodes: [
   { id: 'balk', type: 'extrude@1', inputs: [{ name: 'profile', from: 'section.profile' }, expression('length', 'L'), material('hout-vuren')] },
 ] };
 
-/** The layers of a panel; the first and the last layer run along. */
-export function layersOf(code) {
-  const layers = code.split('/').flatMap((part, i) => part.split('+').map((t) => ({ thickness: Number(t), along: i % 2 === 0 })));
+/** The layers of a panel; the first and the last layer run along, or across when `turned`. */
+export function layersOf(code, turned = false) {
+  const layers = code.split('/').flatMap((part, i) => part.split('+').map((t) => ({ thickness: Number(t), along: (i % 2 === 0) !== turned })));
   let at = -layers.reduce((sum, l) => sum + l.thickness, 0) / 2;
   return layers.map((layer) => {
     const middle = at + layer.thickness / 2;
@@ -79,12 +83,17 @@ const panels = (codes, kind) => codes.map((code) => {
   const mark = `${count}${code.includes('+') ? 'ss' : 's'} ${h} ${kind}`;
   return { id: mark.toLowerCase().replaceAll(' ', '-'), name: `KLH ${mark}`, aliases: [`CLT ${h}`, `KLH ${h}`, code], values: { h }, shape: { layers }, product: { manufacturer: 'KLH', article: mark } };
 });
+/** The build-ups that only the design library has; their names give the layers, as a mark can stand for two of them. */
+const others = (kind, mark, known, turned) => OLDER[`${kind} ${mark}`].filter((code) => !known.includes(code)).map((code) => {
+  const [made] = panels([code], mark);
+  return { ...made, id: `${made.id}-${code.replace(/\D/g, '-')}`, name: `${made.name} (${code})`, shape: { layers: layersOf(code, turned) } };
+});
 const panel = (thickness) => ({
-  material: 'hout-vuren-clt', lod: 350, sources: [PANELS],
-  parameters: [{ ...DEPTH, names: thickness }, size('b', 'b', 'Breedte', 'Width', 'instance', { default: { number: 1000 }, minimum: 100, maximum: 3500 }), size('plank', 'b_plank', 'Breedte plank', 'Board width', 'instance', { default: { number: 200 }, minimum: 80, maximum: 300 })],
+  material: 'hout-vuren-clt', lod: 350, sources: [PANELS, DESIGN, APPROVAL],
+  parameters: [{ ...DEPTH, names: thickness }, size('b', 'b', 'Breedte', 'Width', 'instance', { default: { number: 1000 }, minimum: 100, maximum: 3500 }), size('plank', 'b_plank', 'Breedte plank', 'Board width', 'instance', { default: { number: 200 }, minimum: 44, maximum: 298 })],
   nodes: [{ id: 'lagen', type: 'crossLayers@1', inputs: [expression('b'), expression('board', 'plank'), material('hout-vuren-clt')] }],
 });
-const panelNote = 'De dikte en de richting van elke laag komen van de fabrikant. De breedte van de planken noemt de bron niet: 200 mm is een voorbeeld. De grootste plaat is 16,5 x 3,5 m. Hout van klasse C24, met ten hoogste 10% C16.';
+const panelNote = 'De dikte en de richting van elke laag komen van de fabrikant. Opbouwen met de lagen in de naam komen uit een uitgave van 2019; vraag na of ze nog leverbaar zijn. De planken zijn 44 tot 298 mm breed; 200 mm is een voorbeeld. De grootste plaat is 16,5 x 3,5 m. Hout van klasse C24, met ten hoogste 10% C16.';
 
 const FAMILIES = [
   { id: 'balk-vuren-gezaagd', name: ['Vuren balk, gezaagd', 'Spruce beam, sawn'], text: ['Balk van gezaagd vuren in de gangbare handelsmaten.', 'Beam of sawn spruce in the usual trade sizes.'], ...timberBeam, preview: '75x225', types: beams(false), sources: [GUIDE], note: sawnNote },
@@ -100,13 +109,13 @@ const FAMILIES = [
     note: 'De fabrikant levert breedten van 60 tot 280 mm per 20 mm en hoogten tot 1280 mm per 40 mm; hier staat daar een keuze uit. Sterkteklasse GL24c of GL24h, hoger op aanvraag; 60 en 80 mm breed alleen in GL24c. De lamellen zijn 38 tot 40 mm dik.',
   },
   {
-    id: 'clt-vloer-klh', name: ['CLT-vloer KLH', 'CLT floor KLH'], text: ['Kruislaaghout voor vloer en dak; de buitenste lagen lopen in de lengte van de plaat.', 'Cross-laminated timber for floors and roofs; the outer layers run along the panel.'],
-    ...panel(T('Dikte', 'Thickness')), preview: '5s-160-tl', types: panels(FLOORS, 'TL'), note: panelNote,
+    id: 'clt-vloer-klh', name: ['CLT-vloer KLH', 'CLT floor KLH'], text: ['Kruislaaghout voor vloer en dak; de buitenste lagen lopen meestal in de lengte van de plaat.', 'Cross-laminated timber for floors and roofs; the outer layers usually run along the panel.'],
+    ...panel(T('Dikte', 'Thickness')), preview: '5s-160-tl', types: [...panels(FLOORS, 'TL'), ...others('floor', 'TL', FLOORS), ...others('floor', 'TT', [], true)], note: `Bij TL lopen de buitenste lagen in de lengte van de plaat, bij TT dwars. ${panelNote}`,
     classification: [IFC('IfcSlab'), { system: 'NL-SfB 2005', reason: 'Hangt af van de plaats van de vloer in het gebouw.' }],
   },
   {
-    id: 'clt-wand-klh', name: ['CLT-wand KLH', 'CLT wall KLH'], text: ['Kruislaaghout voor wanden; de buitenste lagen staan verticaal.', 'Cross-laminated timber for walls; the outer layers stand upright.'],
-    ...panel(T('Dikte', 'Thickness')), preview: '5s-120-tt', types: panels(WALLS, 'TT'), note: panelNote,
+    id: 'clt-wand-klh', name: ['CLT-wand KLH', 'CLT wall KLH'], text: ['Kruislaaghout voor wanden; de buitenste lagen staan meestal verticaal.', 'Cross-laminated timber for walls; the outer layers usually stand upright.'],
+    ...panel(T('Dikte', 'Thickness')), preview: '5s-120-tt', types: [...panels(WALLS, 'TT'), ...others('wall', 'TT', WALLS), ...others('wall', 'TL', [], true)], note: `Bij TT staan de buitenste lagen verticaal, bij TL liggen ze; de fabrikant gebruikt TL bij wanden hoger dan 2,95 m. ${panelNote}`,
     classification: [IFC('IfcWall'), { system: 'NL-SfB 2005', reason: 'Hangt af van de plaats van de wand in het gebouw.' }],
   },
 ];
