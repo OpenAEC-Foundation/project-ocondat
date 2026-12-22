@@ -222,7 +222,7 @@ function writeDist(library, derived, target) {
       ...(details.length ? { details, detailViews: views } : {}),
       standards,
       texts,
-      suppliers: known.map(({ id, name, url, descriptions }) => ({ id, name, url, descriptions })),
+      suppliers: known.map(({ id, name, url, logo, descriptions }) => ({ id, name, url, logo: `logos/${logo}`, descriptions })),
     };
     put(`api/v1/${code}/${edition}/index.json`, list);
     put(`api/v1/${code}/index.json`, list);
