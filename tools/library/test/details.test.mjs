@@ -19,7 +19,7 @@ test('details, parts and properties are the ones their scripts write', () => {
 });
 
 test('a detail holds references only, no shapes', () => {
-  assert.equal(library.details.length, 10);
+  assert.equal(library.details.length, 15);
   for (const { document, detail } of library.details) {
     for (const node of document.data.slice(1)) assert.deepEqual(Object.keys(node.attributes), ['openaec::detail::component'], node.path);
     assert.doesNotMatch(JSON.stringify(document.data), /ifccad::|"loops"|"vertices"|"outline"/);

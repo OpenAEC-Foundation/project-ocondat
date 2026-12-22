@@ -152,6 +152,9 @@
       "subject": {
        "dataType": "String"
       },
+      "plane": {
+       "dataType": "String"
+      },
       "license": {
        "dataType": "String"
       },
@@ -248,6 +251,51 @@
          }
         }
        }
+      },
+      "levels": {
+       "dataType": "Array",
+       "arrayRestrictions": {
+        "value": {
+         "dataType": "Object",
+         "objectRestrictions": {
+          "values": {
+           "component": {
+            "dataType": "String"
+           },
+           "edge": {
+            "dataType": "String"
+           },
+           "names": {
+            "dataType": "Array",
+            "arrayRestrictions": {
+             "value": {
+              "dataType": "Object",
+              "objectRestrictions": {
+               "values": {
+                "language": {
+                 "dataType": "String"
+                },
+                "text": {
+                 "dataType": "String"
+                }
+               }
+              }
+             }
+            }
+           },
+           "datum": {
+            "dataType": "Boolean",
+            "optional": true
+           },
+           "side": {
+            "dataType": "String",
+            "optional": true
+           }
+          }
+         }
+        }
+       },
+       "optional": true
       },
       "heat": {
        "dataType": "Object",
