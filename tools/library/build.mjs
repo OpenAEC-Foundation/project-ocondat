@@ -296,7 +296,7 @@ function writeDist(library, derived, target) {
   // The code that draws the components, with its own licence next to it.
   const vendor = join(here, 'vendor', 'open-pdf-studio');
   put('core/open-pdf-studio/templates.js', readText(join(vendor, 'templates.mjs')));
-  put('core/open-pdf-studio/LICENSE.md', readText(join(vendor, 'LICENSE.md')));
+  put('core/open-pdf-studio/LICENSE.txt', readText(join(vendor, 'LICENSE.md')));
 }
 
 export function build({ check = false } = {}) {
