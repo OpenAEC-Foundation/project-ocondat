@@ -51,8 +51,8 @@
    },
    "bron": "NEN-EN 1995-1-2 2.4.2(2), (3) (2.8), (2.9), (2.9a), (2.9b)",
    "uitleg": {
-    "nl": "Het belastingseffect bij brand mag uit de berekening bij kamertemperatuur komen, verkleind met η_fi. De nationale bijlage geeft voor de vereenvoudiging η_fi = 0,45, en 0,7 voor opslagruimten (klasse E1); de berekende waarde uit (2.9), of de kleinste van (2.9a) en (2.9b), staat ernaast met de factoren van gevolgklasse 2. Bij (2.9a) is de ψ_0,1 van combinatie (6.10a) meegenomen.",
-    "en": "The effect of actions in fire may be taken from the design at room temperature, reduced by η_fi. For the simplification the national annex gives η_fi = 0.45, and 0.7 for storage areas (category E1); the calculated value from (2.9), or the smaller of (2.9a) and (2.9b), is shown next to it with the factors of consequence class 2. In (2.9a) the ψ_0,1 of combination (6.10a) is included."
+    "nl": "Het belastingseffect bij brand mag uit de berekening bij kamertemperatuur komen, verkleind met η_fi. De nationale bijlage geeft voor de vereenvoudiging η_fi = 0,45, en 0,7 voor opslagruimten (klasse E1); de berekende waarde uit (2.9), of de kleinste van (2.9a) en (2.9b), staat ernaast met de factoren van gevolgklasse 2. Bij (2.9a) is de ψ_0,1 van combinatie (6.10a) meegenomen; de uitgaven van deze norm drukken die niet, die van NEN-EN 1992-1-2 en NEN-EN 1993-1-2 wel.",
+    "en": "The effect of actions in fire may be taken from the design at room temperature, reduced by η_fi. For the simplification the national annex gives η_fi = 0.45, and 0.7 for storage areas (category E1); the calculated value from (2.9), or the smaller of (2.9a) and (2.9b), is shown next to it with the factors of consequence class 2. In (2.9a) the ψ_0,1 of combination (6.10a) is included; the editions of this standard do not print it, those of NEN-EN 1992-1-2 and NEN-EN 1993-1-2 do."
    },
    "code": "E_d = 10 kN*m\nklasse_E1 = 0\nG_k = 1.0 kN/m\nQ_k,1 = 1.75 kN/m\nγ_G = 1.35\nγ_Q,1 = 1.5\nξ = 0.89\nψ_0,1 = 0.4\nψ_fi = 0.3\nη_fi,610 = (G_k + ψ_fi*Q_k,1)/(γ_G*G_k + γ_Q,1*Q_k,1)', (2.9)'\nη_fi,610a = (G_k + ψ_fi*Q_k,1)/(γ_G*G_k + γ_Q,1*ψ_0,1*Q_k,1)', (2.9a)'\nη_fi,610b = (G_k + ψ_fi*Q_k,1)/(ξ*γ_G*G_k + γ_Q,1*Q_k,1)', (2.9b)'\nη_fi,berekend = min(η_fi,610a; η_fi,610b)\nη_fi = if(klasse_E1 ≡ 1; 0.7; 0.45)\nE_d,fi = η_fi*E_d', (2.8)'"
   },
@@ -317,8 +317,8 @@
    },
    "bron": "NEN-EN 1995-1-2 6.2.2.1(3) (6.7)",
    "uitleg": {
-    "nl": "De tijd tot bezwijken volgt uit de benutting η_0 van de verbinding bij kamertemperatuur (belasting gedeeld door sterkte), de reductiefactor η_fi voor de belasting en k uit tabel 6.3, die ook de langste geldige tijd geeft.",
-    "en": "The time to failure follows from the utilisation η_0 of the connection at room temperature (load divided by strength), the reduction factor η_fi for the load and k from table 6.3, which also gives the longest valid time."
+    "nl": "De tijd tot bezwijken volgt uit de benutting η_0 van de verbinding bij kamertemperatuur (hier belasting gedeeld door sterkte; de Nederlandse uitgave omschrijft het omgekeerd), de reductiefactor η_fi voor de belasting en k uit tabel 6.3, die ook de langste geldige tijd geeft.",
+    "en": "The time to failure follows from the utilisation η_0 of the connection at room temperature (here load divided by strength; the Dutch edition describes the inverse), the reduction factor η_fi for the load and k from table 6.3, which also gives the longest valid time."
    },
    "code": "η_fi = 0.45\nη_0 = 0.80\nk_mod = 0.8\nγ_M = 1.3\nk_fi = 1.15\nγ_M,fi = 1.0\nk = 0.065\nt_max = 30 minute\nt_berekend = -1/k*ln(η_fi*η_0*k_mod*γ_M,fi/(γ_M*k_fi))*1 minute', (6.7)'\nt_d,fi = min(t_berekend; t_max)"
   },
@@ -401,8 +401,8 @@
    },
    "bron": "NEN-EN 1995-1-2 bijlage A, A.2(2) (A.6), (A.7)",
    "uitleg": {
-    "nl": "De inbrandsnelheid blijft constant tot t_0, dat uit de vuurbelasting en de openingfactor volgt, en daalt daarna in 2·t_0 lineair naar nul; de regels gelden tot t_0 = 40 minuten en tot een inbranding van een kwart van de breedte en de hoogte.",
-    "en": "The charring rate stays constant until t_0, which follows from the fire load and the opening factor, and then drops linearly to zero in 2·t_0; the rules apply up to t_0 = 40 minutes and up to charring of a quarter of the width and depth."
+    "nl": "De inbrandsnelheid blijft constant tot t_0, dat uit de vuurbelasting en de openingfactor volgt, en daalt daarna in 2·t_0 lineair naar nul; de regels gelden tot t_0 = 40 minuten en tot een inbranding van een kwart van de breedte en de hoogte. In (A.6b) drukt de Nederlandse uitgave een extra factor t; die is hier als drukfout weggelaten, zodat (A.6a), (A.6b) en (A.6c) op elkaar aansluiten.",
+    "en": "The charring rate stays constant until t_0, which follows from the fire load and the opening factor, and then drops linearly to zero in 2·t_0; the rules apply up to t_0 = 40 minutes and up to charring of a quarter of the width and depth. The Dutch edition prints an extra factor t in (A.6b); it is left out here as a misprint, so that (A.6a), (A.6b) and (A.6c) join up."
    },
    "code": "β_par = 1.10 mm/minute\nq_t,d = 120 MJ/m^2\nO = 0.052\nb = 200 mm\nh = 400 mm\nt = 45 minute\nt_0 = 0.009*q_t,d/(1 MJ/m^2)/O*1 minute', (A.7)'\nd_char,a = β_par*t', (A.6a)'\nd_char,b = β_par*(1.5*t - t^2/(4*t_0) - t_0/4)', (A.6b)'\nd_char,c = 2*β_par*t_0', (A.6c)'\nd_char = if(t ≤ t_0; d_char,a; if(t ≤ 3*t_0; d_char,b; d_char,c))\nregels_gelden = if(and(t_0 ≤ 40 minute; d_char ≤ b/4; d_char ≤ h/4); 1; 0)"
   },

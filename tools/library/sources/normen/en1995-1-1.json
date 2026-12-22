@@ -793,8 +793,8 @@
    },
    "bron": "NEN-EN 1995-1-1 8.8.5.2 (8.53) tot (8.60)",
    "uitleg": {
-    "nl": "Krachten in de twee hoofdrichtingen van de plaat langs de verbindingslijn (lengte l_pl, hoek γ met de hoofdrichting), met het ongunstige teken voor het moment, getoetst aan de plaatsterkten per breedte uit proeven. γ_0 en k_v zijn plaatconstanten; voor de plaat is k_mod = 1,0. Hier is f_n,90,k gekozen naar het teken van F_y,Ed.",
-    "en": "Forces in the two main directions of the plate along the joint line (length l_pl, angle γ with the main direction), with the unfavourable sign for the moment, checked against the plate strengths per width from tests. γ_0 and k_v are plate constants; for the plate k_mod = 1.0. Here f_n,90,k is chosen by the sign of F_y,Ed."
+    "nl": "Krachten in de twee hoofdrichtingen van de plaat langs de verbindingslijn (lengte l_pl, hoek γ met de hoofdrichting), met het ongunstige teken voor het moment, getoetst aan de plaatsterkten per breedte uit proeven. γ_0 en k_v zijn plaatconstanten; voor de plaat is k_mod = 1,0. Hier is f_n,90,k gekozen naar het teken van F_y,Ed; de Nederlandse uitgave drukt bij (8.59) F_x,Ed.",
+    "en": "Forces in the two main directions of the plate along the joint line (length l_pl, angle γ with the main direction), with the unfavourable sign for the moment, checked against the plate strengths per width from tests. γ_0 and k_v are plate constants; for the plate k_mod = 1.0. Here f_n,90,k is chosen by the sign of F_y,Ed; the Dutch edition prints F_x,Ed at (8.59)."
    },
    "code": "F_Ed = 6 kN\nM_Ed = 0.1 kN*m\nl_pl = 150 mm\nα = 30 deg\nγ = 20 deg\nγ_0 = 10 deg\nk_v = 0.5\nf_t,0,k = 200 N/mm\nf_c,0,k = 120 N/mm\nf_v,0,k = 90 N/mm\nf_t,90,k = 110 N/mm\nf_c,90,k = 70 N/mm\nf_v,90,k = 60 N/mm\nγ_M = 1.25\nF_M,Ed = 2*M_Ed/l_pl to kN\nF_x,Ed = F_Ed*cos(α) + 2*F_M,Ed*sin(γ)', (8.53)'\nF_y,Ed = F_Ed*sin(α) + 2*F_M,Ed*cos(γ)', (8.54)'\nf_n,0,k = if(F_x,Ed > 0 kN; f_t,0,k; f_c,0,k)', (8.58)'\nf_n,90,k = if(F_y,Ed > 0 kN; f_t,90,k; f_c,90,k)', (8.59)'\nk_pl = if(F_x,Ed > 0 kN; 1 + k_v*sin(2*γ); 1)', (8.60)'\nF_x,Rk = max(abs(f_n,0,k*l_pl*sin(γ - γ_0*sin(2*γ))); abs(f_v,0,k*l_pl*cos(γ))) to kN', (8.56)'\nF_y,Rk = max(abs(f_n,90,k*l_pl*cos(γ)); k_pl*f_v,90,k*l_pl*sin(γ)) to kN', (8.57)'\nF_x,Rd = F_x,Rk/γ_M\nF_y,Rd = F_y,Rk/γ_M\nUC = (F_x,Ed/F_x,Rd)^2 + (F_y,Ed/F_y,Rd)^2', (8.55)'"
   },
@@ -933,8 +933,8 @@
    },
    "bron": "NEN-EN 1995-1-1 9.1.2(6), (7) (9.14), (9.15), (9.16)",
    "uitleg": {
-    "nl": "De gemiddelde schuifspanning in de lijmvoeg wordt getoetst aan de rolschuifsterkte van de flensplaat; is het lijf breder dan 8·h_f (4·h_f bij een U-vormig deel), dan daalt de sterkte met (8·h_f/b_w)^0,8. De flensspanningen op de meewerkende breedte worden getoetst aan de druk- en treksterkte van de flens.",
-    "en": "The mean shear stress in the glue line is checked against the rolling shear strength of the flange panel; when the web is wider than 8·h_f (4·h_f for a U-shaped part) the strength drops with (8·h_f/b_w)^0.8. The flange stresses on the effective width are checked against the compressive and tensile strength of the flange."
+    "nl": "De gemiddelde schuifspanning in de lijmvoeg wordt getoetst aan de rolschuifsterkte van de flensplaat; is het lijf breder dan 8·h_f (4·h_f bij een U-vormig deel), dan daalt de sterkte met (8·h_f/b_w)^0,8 (de Nederlandse uitgave drukt h_f in de noemer, wat de grens niet laat aansluiten). De flensspanningen op de meewerkende breedte worden getoetst aan de druk- en treksterkte van de flens.",
+    "en": "The mean shear stress in the glue line is checked against the rolling shear strength of the flange panel; when the web is wider than 8·h_f (4·h_f for a U-shaped part) the strength drops with (8·h_f/b_w)^0.8 (the Dutch edition prints h_f in the denominator, which does not match the limit). The flange stresses on the effective width are checked against the compressive and tensile strength of the flange."
    },
    "code": "τ_mean,d = 0.3 N/mm^2\nf_v,90,d = 0.8 N/mm^2\nh_f = 18 mm\nb_w = 160 mm\nc_vorm = 8\nσ_f,c,d = 5 N/mm^2\nσ_f,t,d = 5 N/mm^2\nf_f,c,d = 9.2 N/mm^2\nf_f,t,d = 8.3 N/mm^2\nτ_Rd = if(b_w ≤ c_vorm*h_f; f_v,90,d; f_v,90,d*(c_vorm*h_f/b_w)^0.8)', (9.14)'\nUC_lijm = τ_mean,d/τ_Rd\nUC_c = σ_f,c,d/f_f,c,d', (9.15)'\nUC_t = σ_f,t,d/f_f,t,d', (9.16)'"
   },

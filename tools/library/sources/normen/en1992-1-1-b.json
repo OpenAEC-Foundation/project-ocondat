@@ -23,8 +23,8 @@
    },
    "bron": "NEN-EN 1992-1-1 7.2(5)",
    "uitleg": {
-    "nl": "Trekspanning in betonstaal onder de karakteristieke combinatie hoogstens k_3·f_yk, bij opgelegde vervorming k_4·f_yk, en in voorspanstaal gemiddeld k_5·f_pk. Ingevuld zijn de aanbevolen waarden 0,8, 1,0 en 0,75; de geraadpleegde tekst van de nationale bijlage noemt voor k_3, k_4 en k_5 de waarde 0,0, wat geen bruikbare grens geeft, dus ga na welke waarde voor het project geldt.",
-    "en": "Tensile stress in reinforcement under the characteristic combination at most k_3·f_yk, for imposed deformation k_4·f_yk, and in prestressing steel on average k_5·f_pk. The recommended values 0.8, 1.0 and 0.75 are filled in; the consulted text of the Dutch national annex states 0.0 for k_3, k_4 and k_5, which gives no usable limit, so check which value applies to the project."
+    "nl": "Trekspanning in betonstaal onder de karakteristieke combinatie hoogstens k_3·f_yk, bij opgelegde vervorming k_4·f_yk, en in voorspanstaal gemiddeld k_5·f_pk. Ingevuld zijn de aanbevolen waarden 0,8, 1,0 en 0,75; alle geraadpleegde uitgaven van de nationale bijlage noemen voor k_3, k_4 en k_5 de waarde 0,0, wat geen bruikbare grens geeft, dus ga na welke waarde voor het project geldt.",
+    "en": "Tensile stress in reinforcement under the characteristic combination at most k_3·f_yk, for imposed deformation k_4·f_yk, and in prestressing steel on average k_5·f_pk. The recommended values 0.8, 1.0 and 0.75 are filled in; all consulted editions of the Dutch national annex state 0.0 for k_3, k_4 and k_5, which gives no usable limit, so check which value applies to the project."
    },
    "code": "σ_s = 300 N/mm^2\nσ_p = 1250 N/mm^2\nf_yk = 500 N/mm^2\nf_pk = 1860 N/mm^2\nk_3 = 0.8\nk_4 = 1.0\nk_5 = 0.75\nσ_s,max = k_3*f_yk\nσ_s,max,verv = k_4*f_yk\nσ_p,max = k_5*f_pk\nUC_s = σ_s/σ_s,max\nUC_p = σ_p/σ_p,max"
   },

@@ -72,3 +72,15 @@ test('the formulas file is the one in the library; a Eurocode formula names its 
   assert.ok(formulas.find((f) => f.id === 'en1993-1-1-6-3-3-druk-en-buiging').source.edition);
   assert.equal(formulas.find((f) => f.id === 'en1993-knik').source.edition, undefined);
 });
+
+test('the check of the formulas against the standards names known formulas and says what is not confirmed', () => {
+  const source = (path) => JSON.parse(readFileSync(new URL(`../sources/${path}`, import.meta.url), 'utf8'));
+  const known = new Set(source('normen-ready.json').flatMap((f) => source(`normen/${f}`).formulas.map((x) => x.id)));
+  const checks = Object.entries(source('normen-controle.json').formules);
+  assert.ok(checks.length >= 180);
+  for (const [id, check] of checks) {
+    assert.ok(known.has(id), id);
+    assert.ok(['gecontroleerd', 'deels', 'niet'].includes(check.status), id);
+    assert.equal(check.status === 'gecontroleerd', !check.opmerking, `${id}: a remark if and only if something is open`);
+  }
+});
