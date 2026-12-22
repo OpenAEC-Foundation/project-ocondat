@@ -28,6 +28,36 @@ for (const hatch of source.hatches.filter((h) => h.sign === 17)) {
   hatch.fit = 'thickness';
   hatch.marks = hatch.marks.map((mark) => ({ ...mark, points: mark.points.map(([x, y]) => [x, y === 0 ? 0 : hatch.tile[1]]) }));
 }
+// The source draws its line hatches so close together that they turn grey in print.
+// Those with a small tile are drawn wider apart here, with lines as thin as they were.
+const WIDER = 1.75;
+for (const hatch of source.hatches.filter((h) => h.sign <= 22 && ![10, 11, 17, 20].includes(h.sign) && !(h.set === 'openaec' && [6].includes(h.sign)) && Math.max(...h.tile) < 6 || h.sign === 4)) {
+  hatch.scale = hatch.scale.map((v) => Number((v * WIDER).toFixed(6)));
+  hatch.marks = hatch.marks.map((m) => (m.width ? { ...m, width: Number((m.width / WIDER).toFixed(4)) } : m));
+}
+// A finish fills its own thickness, just like insulation.
+for (const hatch of source.hatches.filter((h) => [10, 11].includes(h.sign))) hatch.fit = 'thickness';
+// Gravel, water and glass are drawn anew: the source has one black disc for
+// gravel, and lines that do not look like water or glass.
+const line = (points, width = 0.18, colour = [0, 0, 0]) => ({ kind: 'line', points, width, colour });
+const tidy = (v) => Number(v.toFixed(3));
+/** A pebble: a closed line round a centre, a little uneven. */
+const pebble = ([x, y, a, b, turn, uneven]) => line(Array.from({ length: 21 }, (_, i) => {
+  const t = (i % 20) * (Math.PI / 10);
+  const r = 1 + uneven * Math.cos(3 * t + x) + (uneven / 2) * Math.sin(2 * t + y);
+  const [u, v] = [a * r * Math.cos(t), b * r * Math.sin(t)];
+  return [tidy(x + u * Math.cos(turn) - v * Math.sin(turn)), tidy(y + u * Math.sin(turn) + v * Math.cos(turn))];
+}));
+const PEBBLES = [[2.3, 2, 1.7, 1.2, 0.3, 0.07], [6.3, 1.9, 1.5, 1.1, -0.5, 0.08], [9.9, 2.4, 1.3, 1.6, 0.2, 0.06], [4.2, 4.9, 1.6, 1.1, 0.1, 0.08], [7.9, 5.3, 1.6, 1.3, 0.7, 0.07], [1.5, 6.1, 0.95, 1.3, 0.1, 0.07], [10.7, 6.6, 0.95, 1.3, -0.3, 0.07], [4.3, 8.1, 1.7, 1.3, -0.4, 0.07], [8, 9, 1.5, 1.2, 0.3, 0.08], [1.7, 10, 1.2, 1.1, 0.5, 0.06], [5.2, 10.9, 1.2, 0.75, 0.2, 0.05], [10.7, 10.2, 0.95, 1.2, 0, 0.07], [4.3, 2.9, 0.45, 0.4, 0, 0.05], [6.1, 6.6, 0.45, 0.4, 0, 0.05], [2.6, 7.7, 0.4, 0.4, 0, 0.05], [9.5, 7.3, 0.4, 0.35, 0, 0.05]];
+const BLUE = [45, 110, 150];
+/** A run of waves on one height; full waves, so that it closes with the next tile. */
+const wave = (y, from, to, width, shift = 0) => line(Array.from({ length: Math.round((to - from) * 4) + 1 }, (_, i) => { const x = from + i / 4; return [x, tidy(y - 0.42 * Math.sin((x + shift) * (Math.PI / 2)))]; }), width, BLUE);
+const DRAWN = {
+  27: { tile: [12, 12], marks: PEBBLES.map(pebble) },
+  28: { tile: [16, 9], marks: [wave(1.5, 0, 16, 0.28), wave(3.8, 1, 9, 0.2, 1), wave(3.8, 11, 14, 0.2, 1), wave(6, 4, 7, 0.2), wave(6, 9, 16, 0.2), wave(7.9, 0, 5, 0.14, 2), wave(7.9, 8, 11, 0.14, 2)] },
+  29: { tile: [12, 12], marks: [[[1, 5], [5, 1]], [[1.8, 6.2], [6.2, 1.8]], [[3.4, 6.6], [5.4, 4.6]], [[7, 11], [11, 7]], [[7.8, 12.2 - 0.4], [11.8, 7.8]], [[8.9, 7.1], [10.1, 5.9]]].map((points) => line(points, 0.18, [70, 95, 105])) },
+};
+for (const hatch of source.hatches.filter((h) => DRAWN[h.sign])) Object.assign(hatch, DRAWN[hatch.sign], { scale: [1, 1], angle: 0 });
 export const hatches = () => source.hatches;
 
 export function build() {
@@ -51,7 +81,7 @@ export function build() {
               { name: 'Open BIM Suite, crates/bim-library/data/hatches-nl.json', url: 'https://github.com/OpenAEC-Foundation/open-bim-suite', consulted: DATE, use: 'De arceringen' },
               { name: 'INB-Template, arceerpatronen voor tekeningen op schaal 1:50', consulted: DATE, use: 'De oorspronkelijke patronen' },
             ],
-            note: 'Een arcering is een tegel met tekens, in millimeters op papier met y naar beneden; de tegel wordt naast elkaar gelegd, geschaald en daarna met de klok mee gedraaid. Arceringen die uit hele lijnen bestaan, hebben ook hun lijnfamilies: evenwijdige lijnen op vaste afstand, met y naar boven. Isolatie (teken 17) is hier onder 60 graden gearceerd; de bron tekent haar onder 45.',
+            note: 'Een arcering is een tegel met tekens, in millimeters op papier met y naar beneden; de tegel wordt naast elkaar gelegd, geschaald en daarna met de klok mee gedraaid. Arceringen die uit hele lijnen bestaan, hebben ook hun lijnfamilies: evenwijdige lijnen op vaste afstand, met y naar boven. Isolatie (teken 17) is hier onder 60 graden gearceerd; de bron tekent haar onder 45. De lijnen staan hier verder uit elkaar dan in de bron. Grind, water en glas (tekens 27, 28 en 29) zijn opnieuw getekend.',
           },
         },
       },
