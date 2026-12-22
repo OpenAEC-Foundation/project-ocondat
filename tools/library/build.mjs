@@ -96,6 +96,7 @@ function writeDist(library, derived, target) {
   const materials = library.materialSources.map((s) => publish(`materials/${dirname(s.file).replaceAll('/', '-')}/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
 
   const schedule = [];
+  const known = JSON.parse(readText(join(here, 'sources', 'suppliers.json'))).suppliers;
   const items = new Map(library.families.map(({ file, text, family }) => {
     const { id, version, category, status, license, licenseStatus, historic = false, lod } = family.identity;
     const base = `families/${id}/${version}`;
@@ -106,6 +107,7 @@ function writeDist(library, derived, target) {
       family.classification.find((c) => c.system === 'IFC 4.3')?.code,
       ...resolve(family, family.types[0].path).solids.map((s) => s.part?.ifc),
     ].filter(Boolean))];
+    const suppliers = [...new Set([...family.types.map((t) => t.product?.manufacturer).filter(Boolean), ...known.filter((s) => s.families.includes(id)).map((s) => s.name)])];
     const item = {
       id,
       path: family.path,
@@ -120,6 +122,7 @@ function writeDist(library, derived, target) {
       descriptions: Object.fromEntries(family.descriptions.map((n) => [n.language, n.text])),
       classification: family.classification,
       ifcTypes,
+      ...(suppliers.length ? { suppliers } : {}),
       types: family.types.map(({ id: typeId, name, aliases, status: typeStatus }) => ({ id: typeId, name, aliases, status: typeStatus })),
       files: {
         family: publish(`${base}/family.ifcx`, text),
@@ -170,6 +173,7 @@ function writeDist(library, derived, target) {
       materials,
       standards,
       texts,
+      suppliers: known.map(({ id, name, url, descriptions }) => ({ id, name, url, descriptions })),
     };
     put(`api/v1/${code}/${edition}/index.json`, list);
     put(`api/v1/${code}/index.json`, list);
@@ -189,7 +193,7 @@ function writeDist(library, derived, target) {
   put('api/v1/index.json', { api: 'v1', countries: editions, schemas });
 
   cpSync(join(here, 'site'), join(target, 'library'), { recursive: true });
-  for (const module of ['formula', 'geometry', 'profiles', 'hatch', 'engine', 'quantities']) {
+  for (const module of ['formula', 'geometry', 'profiles', 'hatch', 'engine', 'quantities', 'views']) {
     // As .js: not every web server knows the .mjs file type.
     put(`core/${module}.js`, readText(join(here, 'src', `${module}.mjs`)).replaceAll(".mjs'", ".js'"));
   }

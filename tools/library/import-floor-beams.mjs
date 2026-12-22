@@ -14,6 +14,7 @@ const DATE = '2026-12-21';
 const IFC_DOCS = 'https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/';
 const T = (nl, en) => [{ language: 'nl', text: nl }, { language: 'en', text: en }];
 const tables = JSON.parse(readFileSync(new URL('tools/library/sources/stm/hat-beams.json', root), 'utf8'));
+const flats = JSON.parse(readFileSync(new URL('tools/library/sources/mcb/flats.json', root), 'utf8'));
 const series = (id) => readFamily(JSON.parse(readFileSync(new URL(`library/shared/profiles/${id}/family.ifcx`, root), 'utf8')));
 const SERIES = { A: series('hea'), B: series('heb'), M: series('hem'), IPE: series('ipe') };
 
@@ -29,6 +30,16 @@ export function rolled(name) {
 const length = (name, symbol, nl, en, role = 'type') => ({ name, symbol, kind: 'length', unit: 'mm', role, ...(role === 'computed' ? {} : { minimum: role === 'type' && name === 'r' ? 0 : 0.1 }), names: T(nl, en) });
 const inputs = (object) => Object.entries(object).map(([name, value]) => (name === 'profile' ? { name, from: value } : { name, expression: value }));
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** What a beam can be put together from: the rolled series here, and the plates of a stock list and of the supplier's own tables. */
+function compositionOf(kind) {
+  const plates = new Map(flats.plates.map((p) => [p.width, new Set(p.thicknesses)]));
+  for (const { bu, tu } of [...tables.files.sfb.rows, ...tables.files.ifb.rows]) plates.set(bu, (plates.get(bu) ?? new Set()).add(tu));
+  return {
+    name: kind.toUpperCase(), half: kind === 'ifb', sections: ['hea', 'heb', 'hem', 'ipe'],
+    plates: [...plates].sort((a, b) => a[0] - b[0]).map(([width, thicknesses]) => ({ width, thicknesses: [...thicknesses].sort((a, b) => a - b) })),
+  };
+}
 
 function family({ id, name, text, parameters, formulas, nodes, types, left, differ, kind }) {
   const path = `/library/shared/profiles/${id}`;
@@ -55,9 +66,11 @@ function family({ id, name, text, parameters, formulas, nodes, types, left, diff
           sources: [
             { name: `STM Steel, ${kind.toUpperCase()}-tabel`, url: tables.url, consulted: tables.consulted, use: 'Welke combinaties van profiel en onderplaat' },
             { name: 'OpenAEC Library, walsprofielen HEA, HEB, HEM en IPE', consulted: DATE, use: 'De maten van het walsprofiel' },
+            { name: flats.name, url: flats.url, consulted: flats.consulted, use: 'De plaatmaten om zelf een ligger samen te stellen' },
           ],
           note: `De tabel noemt het walsprofiel en de onderplaat; de maten van het walsprofiel komen uit deze bibliotheek.${left.length ? ` Niet opgenomen, omdat het walsprofiel hier ontbreekt: ${[...new Set(left)].join(', ')}.` : ''}${differ.length ? ` De tabel wijkt af van het walsprofiel bij ${[...new Set(differ)].join('; ')}; de maat van het walsprofiel is aangehouden.` : ''}`,
         },
+        'openaec::library::composition': compositionOf(kind),
         'openaec::parametric::parameters': parameters,
         'openaec::parametric::formulas': formulas,
         'openaec::parametric::constraints': [],

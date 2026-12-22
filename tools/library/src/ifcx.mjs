@@ -4,6 +4,7 @@ import { lineworkOf, meshOf } from './geometry.mjs';
 import { resolve } from './engine.mjs';
 import { quantitiesOf } from './quantities.mjs';
 import { familiesFor, sectionStyle } from './hatch.mjs';
+import { bodyOf } from './views.mjs';
 
 export const SCHEMA_ID = 'urn:openaec:library:schema:0.1.0';
 export const IFCCAD_ID = 'urn:example:ifccad:0.1.0';
@@ -35,7 +36,13 @@ const LAYERS = {
   elevation: { name: 'Aanzicht', rgb: [90, 90, 100], weight: 0.25 },
   glass: { name: 'Glas', rgb: [37, 99, 235], weight: 0.18 },
   insulation: { name: 'Isolatie', rgb: [176, 124, 20], weight: 0.25 },
+  axis: { name: 'Hartlijn', rgb: [107, 107, 117], weight: 0.18, pattern: 1 },
 };
+// Line patterns in drawing units: a dash is positive, a gap negative.
+const PATTERNS = [
+  { name: 'Continuous', pattern: [] },
+  { name: 'Hartlijn', pattern: [12, -3, 2, -3].map((length) => ({ length })) },
+];
 
 /** The box around the outlines of a region; arcs are close enough by their end points. */
 function boundsOf(group) {
@@ -49,6 +56,7 @@ function drawingNodes(typePath, name, { solids, profiles, drawn = true }, style 
   const lines = drawn ? lineworkOf(solids, profiles) : [];
   const used = Object.keys(LAYERS).filter((key) => lines.some((l) => l.layer === key));
   const layerPath = (key) => `${root}/layer/${used.indexOf(key)}`;
+  const patterns = PATTERNS.slice(0, used.some((key) => LAYERS[key].pattern) ? 2 : 1);
   const entities = lines.map(({ layer, outline, open }, index) => ({
     path: `${root}/e${index + 1}`,
     attributes: {
@@ -110,23 +118,23 @@ function drawingNodes(typePath, name, { solids, profiles, drawn = true }, style 
     {
       path: root,
       children: {
-        model: `${root}/layout/1`, linePattern0: `${root}/linePattern/0`, ...Object.fromEntries(used.map((key, i) => [`layer${i}`, layerPath(key)])),
+        model: `${root}/layout/1`, ...Object.fromEntries(patterns.map((_, i) => [`linePattern${i}`, `${root}/linePattern/${i}`])), ...Object.fromEntries(used.map((key, i) => [`layer${i}`, layerPath(key)])),
       },
       attributes: {
         'openaec::label': `${name} 2D`,
         'ifccad::drawing': {
-          lengthUnit: 'mm', profileVersion: '0.1.0', nextBlockId: 1, nextEntityId: entities.length + 1, nextLayerId: used.length, nextLayoutId: 2, nextLinePatternId: 1, nextModelWindowId: 1, nextSymbolSourceId: 1, nextUcsId: 1,
+          lengthUnit: 'mm', profileVersion: '0.1.0', nextBlockId: 1, nextEntityId: entities.length + 1, nextLayerId: used.length, nextLayoutId: 2, nextLinePatternId: patterns.length, nextModelWindowId: 1, nextSymbolSourceId: 1, nextUcsId: 1,
         },
       },
     },
     { path: `${root}/layout/1`, children: Object.fromEntries(entities.map((e, i) => [String(i), e.path])), attributes: { 'ifccad::layout': { kind: 'Model', tabIndex: 0 } } },
-    { path: `${root}/linePattern/0`, attributes: { 'ifccad::linePattern': { name: 'Continuous', pattern: [] } } },
+    ...patterns.map((pattern, i) => ({ path: `${root}/linePattern/${i}`, attributes: { 'ifccad::linePattern': pattern } })),
     ...used.map((key) => ({
       path: layerPath(key),
       attributes: {
         'ifccad::layer': {
           name: LAYERS[key].name,
-          appearance: { color: { rgb: LAYERS[key].rgb }, linePattern: `${root}/linePattern/0`, lineWeight: LAYERS[key].weight, opacity: 1 },
+          appearance: { color: { rgb: LAYERS[key].rgb }, linePattern: `${root}/linePattern/${LAYERS[key].pattern ?? 0}`, lineWeight: LAYERS[key].weight, opacity: 1 },
         },
       },
     })),
@@ -135,7 +143,7 @@ function drawingNodes(typePath, name, { solids, profiles, drawn = true }, style 
 }
 
 function modelNodes(typePath, name, result, materials, ifc, weighed) {
-  const { solids } = result;
+  const solids = result.body ?? result.solids;
   const root = `${typePath}/3d`;
   const parts = solids.map((solid) => {
     const material = materials.get(solid.material);
@@ -165,10 +173,12 @@ function modelNodes(typePath, name, result, materials, ifc, weighed) {
   ];
 }
 
+// Building elements that the library holds as a cross-section; their model is a metre of it.
+const BODIES = new Set(['walls', 'floors', 'sheetpiles']);
+
 /**
  * The derived documents of one family; each names the hash of its source. A
- * family without solids, such as a profile, has no 3D: its shape only gets a
- * length in the element that uses it.
+ * profile has no 3D: its shape only gets a length in the element that uses it.
  */
 export function representations(family, familyDocument, familyText, materials, materialsId, hatches) {
   const { id, dataVersion, timestamp } = familyDocument.header;
@@ -182,7 +192,8 @@ export function representations(family, familyDocument, familyText, materials, m
   // The whole is an element of the family's IFC class, where bSDD has that class.
   const ifc = family.classification.find((c) => c.system === 'IFC 4.3' && c.uri?.startsWith(IFC_CLASS));
   const made = { '2d.ifcx': derived('2d', imported(IFCCAD_ID, SCHEMA_ID, id), drawingNodes) };
-  if (results.some(({ result }) => result.solids.length)) {
+  if (BODIES.has(family.identity.category)) for (const { result } of results) result.body = bodyOf(result, family);
+  if (results.some(({ result }) => result.solids.length || result.body)) {
     made['3d.ifcx'] = derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, materialsId), (path, name, result) => modelNodes(path, name, result, materials, ifc, family.identity.category === 'connections' && family));
   }
   return made;

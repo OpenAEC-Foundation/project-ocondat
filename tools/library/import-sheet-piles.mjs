@@ -24,6 +24,8 @@ const drawn = JSON.parse(readFileSync(new URL('tools/library/sources/arcelormitt
 const handbook = JSON.parse(readFileSync(new URL('tools/library/sources/terra-infrastructure/sheet-piles.json', root), 'utf8'));
 const slug = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+// The size a series is shown with: a common one whose steel is thick enough to see.
+const PREVIEW = { 'damwand-az': 'az-48-700', 'damwand-au': 'au-25', 'damwand-pu': 'pu-32-plus-1', 'damwand-gu': 'gu-30n', 'damwand-larssen': 'tkl-607-k', 'damwand-hoesch': 'hoesch-4007' };
 const SHAPES = { U: ['U-vormig', 'U-shaped'], Z: ['Z-vormig', 'Z-shaped'] };
 const signed = (loop) => loop.reduce((sum, [x, y], i) => sum + (x * loop[(i + 1) % loop.length][1] - loop[(i + 1) % loop.length][0] * y) / 2, 0);
 
@@ -114,6 +116,7 @@ export function build() {
       return [{ id: slug(p.id.replaceAll('+', ' plus ')), name: p.id, aliases: [p.id.replaceAll(' ', ''), `${manufacturer} ${p.id}`, `damwand ${p.id}`], values, shape: { regions: [{ material: 'steel', loops: [outline] }] } }];
     });
     if (!types.length) return null;
+    if (!types.some((t) => t.id === PREVIEW[id])) throw new Error(`${id} has no size ${PREVIEW[id]} to show`);
     const parameters = PARAMETERS.filter((q) => types.some((t) => t.values[q.name] !== undefined))
       .map((q) => (types.every((t) => t.values[q.name] !== undefined) ? q : { ...q, default: { number: 0 } }));
     const document = serialize({
@@ -125,7 +128,7 @@ export function build() {
         children: Object.fromEntries(types.map((t) => [t.id, `${path}/types/${t.id}`])),
         attributes: {
           'openaec::label': `Damwand ${series}`,
-          'openaec::library::family': { id, version: VERSION, status: 'proof', category: 'sheetpiles', region: 'shared', license: 'CC-BY-4.0', licenseStatus: 'final', lod: 300, material: 'steel' },
+          'openaec::library::family': { id, version: VERSION, status: 'proof', category: 'sheetpiles', region: 'shared', license: 'CC-BY-4.0', licenseStatus: 'final', lod: 300, material: 'steel', preview: PREVIEW[id] },
           'openaec::library::names': T(`Damwand ${series}`, `Sheet pile ${series}`),
           'openaec::library::descriptions': T(`Warmgewalste stalen damwandplank, ${SHAPES[shape][0]}, van ${manufacturer}. Waarden per meter wand.`, `Hot-rolled steel sheet pile, ${SHAPES[shape][1]}, by ${manufacturer}. Values per metre of wall.`),
           'openaec::library::classification': [

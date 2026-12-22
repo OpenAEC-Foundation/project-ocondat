@@ -45,17 +45,15 @@ const bar = (id, path, d, r, more = {}) => node(id, 'bar@1', { path: [path], d, 
 /** A threaded socket: thread M over depth `i`, then bore `core`, outside a list of [x, radius]. */
 const socket = (outside, core) => node('huls', 'turn@1', {
   section: [[['0', 'M / 2'], ['i', 'M / 2'], ['i', core], ['L1', core], ...outside.reverse()]],
-  material: 'materialHuls', ifc: 'IfcMechanicalFastener',
+  material: 'materialHuls', ifc: 'IfcMechanicalFastener', thread: 'M',
 });
 const straight = () => [['0', 'D / 2'], ['L1', 'D / 2']];
 const taper = () => [['0', 'D / 2'], ['i - 1.5', 'D / 2'], ['i', 'D2 / 2'], ['L1', 'D2 / 2']];
 const collar = () => [['0', 'D2 / 2'], ['5', 'D2 / 2'], ['5', 'D / 2'], ['L1', 'D / 2']];
 
-const HEXAGON = [['sw / 2', 'sw / sqrt(12)'], ['0', 'sw / sqrt(3)'], ['-sw / 2', 'sw / sqrt(12)'], ['-sw / 2', '-sw / sqrt(12)'], ['0', '-sw / sqrt(3)'], ['sw / 2', '-sw / sqrt(12)']];
 const boltNodes = () => [
-  node('schacht', 'turn@1', { section: [[['i', 0], ['i', 'M / 2'], ['L - k', 'M / 2'], ['L - k', 0]]], material: 'materialHuls', ifc: 'IfcMechanicalFastener' }),
-  node('kopvorm', 'outline@1', { loops: [HEXAGON] }),
-  node('kop', 'prism@1', { profile: 'kopvorm.profile', x0: 'L - k', length: 'k', material: 'materialHuls', ifc: 'IfcMechanicalFastener' }),
+  node('schacht', 'turn@1', { section: [[['i', 0], ['i', 'M / 2'], ['L - k', 'M / 2'], ['L - k', 0]]], material: 'materialHuls', ifc: 'IfcMechanicalFastener', thread: 'M' }),
+  node('kop', 'hexHead@1', { x0: 'L - k', k: 'k', sw: 'sw', material: 'materialHuls', ifc: 'IfcMechanicalFastener' }),
 ];
 const plateNodes = (x0, b, h) => [
   node('plaatvorm', 'rectangle@1', { b, h }),
@@ -280,7 +278,7 @@ function collect() {
   });
   family({
     id: 'ankerrail', name: ['Ankerrail', 'Anchor channel'], ifc: 'IfcDiscreteAccessory', sources: ['3bm'], parameters: [LENGTH()],
-    nodes: [node('vorm', 'outline@1', { loops: [rail.outline.map(([y, z]) => [y, -z])] }), node('rail', 'extrude@1', { profile: 'vorm.profile', length: 'L', material: 'steel' })],
+    nodes: [node('vorm', 'outline@1', { loops: [rail.outline.map(([y, z]) => [y, -z])] }), node('rail', 'prism@1', { profile: 'vorm.profile', x0: 0, length: 'L', material: 'steel', ifc: 'IfcDiscreteAccessory' })],
     note: 'Alleen de rail; de ankers aan de achterkant staan niet in de bron en tellen niet mee in het gewicht.',
     text: ['Ingestorte stalen rail voor hamerkopbouten.', 'Cast-in steel channel for T-head bolts.'],
     types: [type(`Ankerrail 39,5x23 L ${rail.L}`, { L: rail.L }, { aliases: [rail.mark] })],

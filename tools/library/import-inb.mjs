@@ -17,6 +17,7 @@ const SOURCE = 'INB-Template, Base_Library.ods';
 const LICENCE = { license: 'CC-BY-4.0', licenseStatus: 'final' };
 const IFC = (code) => `https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/${code}`;
 const IFC_DOCS = 'https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/';
+const english = JSON.parse(readFileSync(new URL('./sources/material-names-en.json', import.meta.url), 'utf8'));
 const T = (nl, en) => [{ language: 'nl', text: nl }, { language: 'en', text: en }];
 const slug = (text) => String(text).toLowerCase().replace(/[.,]/g, 'p').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const write = (file, text) => {
@@ -67,7 +68,7 @@ write('nl/materials/materials.ifcx', serialize({
     },
     ...materials.map((m) => ({
       path: `/library/nl/materials/${m.id}`,
-      attributes: { 'openaec::label': m.name, 'openaec::library::names': [{ language: 'nl', text: m.name }], 'openaec::library::material': m.material },
+      attributes: { 'openaec::label': m.name, 'openaec::library::names': [{ language: 'nl', text: m.name }, ...(english[m.name] ? [{ language: 'en', text: english[m.name] }] : [])], 'openaec::library::material': m.material },
     })),
   ],
 }));
@@ -76,7 +77,7 @@ write('nl/materials/materials.ifcx', serialize({
 const size = (name, symbol, nl, en, ifc, minimum = 0.1) => ({ name, symbol, kind: 'length', unit: 'mm', role: 'fixed', minimum, ifc, names: T(nl, en) });
 const materialParameter = { name: 'material', kind: 'choice', unit: '1', role: 'fixed', choices: materials.map((m) => m.id), ifc: 'Material', names: T('Materiaal', 'Material') };
 
-function family({ path, id, name, text, category, region, ifc, nlsfb, parameters, node, inputs, types, note, material }) {
+function family({ preview, path, id, name, text, category, region, ifc, nlsfb, parameters, node, inputs, types, note, material }) {
   const docId = `urn:openaec${path.replaceAll('/', ':')}:${VERSION}`;
   const ids = new Set();
   const typeNodes = types.map((t) => {
@@ -102,7 +103,7 @@ function family({ path, id, name, text, category, region, ifc, nlsfb, parameters
       children: Object.fromEntries(typeNodes.map((t) => [t.attributes['openaec::library::type'].id, t.path])),
       attributes: {
         'openaec::label': name[0],
-        'openaec::library::family': { id, version: VERSION, status: 'proof', category, region, ...LICENCE, ...(material ? { material } : {}) },
+        'openaec::library::family': { id, version: VERSION, status: 'proof', category, region, ...LICENCE, ...(material ? { material } : {}), ...(preview ? { preview } : {}) },
         'openaec::library::names': T(...name),
         'openaec::library::descriptions': T(...text),
         'openaec::library::classification': [ifc, nlsfb],
@@ -129,7 +130,7 @@ const ruleNlsfb = { system: 'NL-SfB 2005', reason: 'Hangt af van de toepassing: 
 
 const listed = [
   family({
-    path: '/library/nl/21-wanden/wand', id: 'nl-wand', category: 'walls', region: 'NL',
+    path: '/library/nl/21-wanden/wand', id: 'nl-wand', preview: 'isolatie-pir-110', category: 'walls', region: 'NL',
     name: ['Wand', 'Wall'], text: ['Wand van één laag; dikte en materiaal per type.', 'Single-layer wall; thickness and material per type.'],
     ifc: { system: 'IFC 4.3', code: 'IfcWall', uri: IFC('IfcWall') }, nlsfb: ruleNlsfb,
     parameters: [thickness, materialParameter], node: 'rectangle@1', inputs: { b: '1000', h: 'd' },

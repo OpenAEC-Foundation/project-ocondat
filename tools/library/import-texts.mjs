@@ -19,6 +19,21 @@ const standards = JSON.parse(read('standards/standards.json')).standards;
 const ownFormulaFiles = JSON.parse(read('normen-ready.json')).filter((f) => readdirSync(new URL('tools/library/sources/normen/', root)).includes(f));
 const ownFormulas = ownFormulaFiles.flatMap((f) => JSON.parse(read(`normen/${f}`)).formulas);
 
+// The English of the paragraphs and techniques, by their Dutch text.
+const english = JSON.parse(read('texts-en.json'));
+const NOT_TEXT = new Set(['id', 'ifc', 'for', 'section', 'kind', 'url', 'consulted', 'sourceSha256', 'source', 'rights', 'line', 'families', 'unit']);
+/** Every node with the English of its own texts beside them. */
+export const translated = (nodes) => nodes.map((node) => {
+  const found = new Map();
+  const walk = (value) => {
+    if (typeof value === 'string') { if (english[value]) found.set(value, english[value]); }
+    else if (Array.isArray(value)) value.forEach(walk);
+    else if (value && typeof value === 'object') for (const [key, inner] of Object.entries(value)) if (!NOT_TEXT.has(key)) walk(inner);
+  };
+  walk(node.attributes);
+  return found.size ? { ...node, attributes: { ...node.attributes, 'openaec::library::translation': { language: 'en', texts: [...found].map(([from, to]) => ({ from, to })) } } } : node;
+});
+
 const KINDS = { keuze: 'choice', getal: 'number', tekst: 'text', langetekst: 'longtext', datum: 'date' };
 const LINES = { Omschrijving: 'description', Materialen: 'materials', Uitvoering: 'execution', Oplevering: 'delivery' };
 const field = (f) => ({
@@ -45,7 +60,7 @@ export function buildSpecification() {
     header: header(`urn:openaec${base.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
     imports: [{ uri: SCHEMA_ID }],
     schemas: {},
-    data: [
+    data: translated([
       {
         path: base,
         children: { ...Object.fromEntries(content.secties.map((s) => [s.id, sectionPath(s.id)])), bepalingen: `${base}/bepalingen` },
@@ -84,7 +99,7 @@ export function buildSpecification() {
           'openaec::library::provision': { id: b.id, title: b.titel, line: { omschrijving: 'description', materialen: 'materials', uitvoering: 'execution', oplevering: 'delivery' }[b.regel], text: b.tekst, for: b.voor, fields: (b.velden ?? []).map(field) },
         },
       })),
-    ],
+    ]),
   });
 }
 
@@ -95,7 +110,7 @@ export function buildTechniques() {
     header: header(`urn:openaec${base.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
     imports: [{ uri: SCHEMA_ID }],
     schemas: {},
-    data: [
+    data: translated([
       {
         path: base,
         children: Object.fromEntries(techniques.map((t) => [t.id, `${base}/${t.id}`])),
@@ -110,7 +125,7 @@ export function buildTechniques() {
         },
       },
       ...techniques.map((t) => ({ path: `${base}/${t.id}`, attributes: { 'openaec::label': t.title, 'openaec::library::technique': t } })),
-    ],
+    ]),
   });
 }
 
