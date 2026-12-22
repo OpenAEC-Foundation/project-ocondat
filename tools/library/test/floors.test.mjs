@@ -2,9 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readFamily, resolve } from '../src/engine.mjs';
+import { meshOf, solidVolume } from '../src/geometry.mjs';
+import { bodyOf } from '../src/views.mjs';
 import { build, shapeOf } from '../import-floors.mjs';
 
 const library = (path) => readFileSync(new URL(`../../../library/${path}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+
+const ALL = ['kanaalplaatvloer', 'isolatieplaatvloer', 'ps-isolatievloer', 'breedplaatvloer', 'bollenplaatvloer', 'tt-plaatvloer', 'staalplaatbetonvloer', 'ribbenvloer', 'combinatievloer', 'appartementenvloer', 'massieve-plaatvloer', 'siegwartvloer'];
 
 test('a size becomes regions with holes and loose lines, centred with y up', () => {
   const square = (x, y, s) => [x, y, x + s, y, x + s, y + s, x, y + s];
@@ -23,13 +27,13 @@ test('a size becomes regions with holes and loose lines, centred with y up', () 
 
 test('the floor families are the ones in the library', () => {
   const made = build();
-  assert.deepEqual(made.map((f) => f.path.split('/').pop()), ['kanaalplaatvloer', 'isolatieplaatvloer', 'ps-isolatievloer']);
+  assert.deepEqual(made.map((f) => f.path.split('/').pop()), ALL);
   for (const { path, document } of made) assert.equal(document, library(`${path.replace('/library/', '')}/family.ifcx`));
 });
 
 test('every floor size has a shape that fits its width and depth', () => {
   let sizes = 0;
-  for (const id of ['kanaalplaatvloer', 'isolatieplaatvloer', 'ps-isolatievloer']) {
+  for (const id of ALL) {
     const family = readFamily(JSON.parse(library(`nl/23-vloeren/${id}/family.ifcx`)));
     for (const type of family.types) {
       sizes += 1;
@@ -42,7 +46,7 @@ test('every floor size has a shape that fits its width and depth', () => {
       assert.ok(area > 0 && area <= values.b * values.h, type.name);
     }
   }
-  assert.equal(sizes, 59);
+  assert.equal(sizes, 110);
 });
 
 test('loose pieces that meet end to end become one outline', () => {
@@ -65,4 +69,33 @@ test('a hollow core slab keeps its real section, named by its depth', () => {
   assert.ok(profiles[0].loops[0].length > 10, 'the edges are profiled, not straight');
   assert.ok(Math.abs(profiles[0].area - 144514) < 1);
   assert.equal(profiles[0].hatch.key, 'nen47-6');
+});
+
+test('the materials of a floor do not overlap: their areas add up to no more than the block', () => {
+  const family = readFamily(JSON.parse(library('nl/23-vloeren/staalplaatbetonvloer/family.ifcx')));
+  for (const type of family.types) {
+    const { profiles } = resolve(family, type.path);
+    const steel = profiles.filter((p) => p.material === 'staal');
+    assert.ok(steel.length && steel.every((p) => p.solid), type.name);
+    // The sheet is thin: about a millimetre over its unrolled width.
+    assert.ok(steel.reduce((sum, p) => sum + p.area, 0) < 6000, type.name);
+  }
+});
+
+test('the balls of a bubble deck fill the openings of the concrete, and stand on the plate in 3D', () => {
+  const family = readFamily(JSON.parse(library('nl/23-vloeren/bollenplaatvloer/family.ifcx')));
+  for (const type of family.types) {
+    const result = resolve(family, type.path);
+    const balls = result.profiles.filter((p) => p.ball);
+    const { d } = balls[0].ball;
+    const concrete = result.profiles.filter((p) => !p.open).reduce((sum, p) => sum + p.area, 0);
+    const open = result.values.b * result.values.h - concrete;
+    assert.ok(Math.abs(open / (balls.length * Math.PI * (d / 2) ** 2) - 1) < 0.02, type.name);
+    const solids = bodyOf(result, family);
+    const round = solids.filter((s) => s.kind === 'turn');
+    assert.ok(round.length >= balls.length * 2, type.name);
+    assert.ok(Math.abs(solidVolume(round[0]) / ((Math.PI * d ** 3) / 6) - 1) < 0.03, type.name);
+    const ys = meshOf(round[0]).points.map((p) => p[1]);
+    assert.ok(Math.abs((Math.max(...ys) + Math.min(...ys)) / 2 - round[0].at[0]) < 1e-6, type.name);
+  }
 });

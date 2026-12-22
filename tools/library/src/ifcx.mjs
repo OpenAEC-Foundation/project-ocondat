@@ -73,15 +73,16 @@ export function drawingNodes(typePath, name, { solids, profiles, drawn = true },
   const regions = new Map();
   // A cut region: closed, in the section layer. Loops of one profile form one region.
   const cut = lines.filter((l) => !l.open && (l.layer === 'section' || l.layer === 'insulation')).map((l, i) => ({ ...l, group: l.group ?? `line-${i}`, hatch: l.hatch ?? style.hatch }));
-  if (style.solid) {
+  const filled = cut.filter((l) => style.solid || l.solid);
+  if (filled.length) {
     // Steel: the region filled, in black.
     const solids = new Map();
-    for (const line of cut) solids.set(line.group, [...(solids.get(line.group) ?? []), line]);
+    for (const line of filled) solids.set(line.group, [...(solids.get(line.group) ?? []), line]);
     for (const group of solids.values()) {
       entities.push({
         path: `${root}/e${entities.length + 1}`,
         attributes: {
-          'ifccad::entity': { layer: layerPath(group[0].layer), appearance: { color: { mode: 'Explicit', value: { rgb: style.solid } } } },
+          'ifccad::entity': { layer: layerPath(group[0].layer), appearance: { color: { mode: 'Explicit', value: { rgb: style.solid ?? [0, 0, 0] } } } },
           'ifccad::hatch': {
             areaRule: 'normal',
             fill: { kind: 'solid' },
@@ -92,7 +93,7 @@ export function drawingNodes(typePath, name, { solids, profiles, drawn = true },
       });
     }
   }
-  for (const line of cut.filter((l) => l.hatch && !style.solid)) regions.set(line.group, [...(regions.get(line.group) ?? []), line]);
+  for (const line of cut.filter((l) => l.hatch && !style.solid && !l.solid)) regions.set(line.group, [...(regions.get(line.group) ?? []), line]);
   for (const group of regions.values()) {
     const { hatch, layer } = group[0];
     entities.push({
