@@ -95,7 +95,7 @@ const SERIES = [
   { id: 'koker-koud', shape: 'hollow', name: ['Koker koudgevormd', 'Hollow section, cold-formed'], text: ['Rechthoekige of vierkante koker, koudgevormd. EN 10219.', 'Rectangular or square hollow section, cold-formed. EN 10219.'], match: /^CFRHS\d/, more: hollowNames },
   { id: 'buis', shape: 'tube', name: ['Buis', 'Tube'], text: ['Ronde buis.', 'Circular hollow section.'], match: /^B\d/ },
   { id: 'strip', shape: 'strip', name: ['Strip', 'Flat bar'], text: ['Platstaal. EN 10058.', 'Flat bar. EN 10058.'], match: /^S\d/ },
-  { id: 'rond', shape: 'bar', name: ['Rond', 'Round bar'], text: ['Rond staafstaal. EN 10060.', 'Round bar. EN 10060.'], match: /^R\d/ },
+  { id: 'rond', shape: 'bar', name: ['Rondstaal', 'Round bar'], text: ['Rond staafstaal. EN 10060.', 'Round bar. EN 10060.'], match: /^R\d/ },
   { id: 'din', shape: 'iParallel', historic: true, name: ['DIN', 'DIN'], text: ['Oude Differdinger reeks, normaal.', 'Historic Differdange series, normal.'], match: /^DIN[\d.]+$/ },
   { id: 'die', shape: 'iParallel', historic: true, name: ['DIE', 'DIE'], text: ['Oude Differdinger reeks, extra licht.', 'Historic Differdange series, extra light.'], match: /^DIE[\d.]+$/ },
   { id: 'dil', shape: 'iParallel', historic: true, name: ['DIL', 'DIL'], text: ['Oude Differdinger reeks, licht.', 'Historic Differdange series, light.'], match: /^DIL[\d.]+$/ },
