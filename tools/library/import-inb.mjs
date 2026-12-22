@@ -154,7 +154,7 @@ const listed = [
   }),
   family({
     path: '/library/shared/profiles/cirkel', id: 'cirkel', category: 'profiles', region: 'shared',
-    name: ['Cirkel', 'Circle'], text: ['Ronde doorsnede, zoals een betonkolom.', 'Circular section, such as a concrete column.'],
+    name: ['Rond', 'Round'], text: ['Massieve ronde doorsnede (cirkel), zoals een betonkolom.', 'Solid circular section, such as a concrete column.'],
     ifc: { system: 'IFC 4.3', code: 'IfcCircleProfileDef', uri: `${IFC_DOCS}IfcCircleProfileDef.htm`, reason: 'bSDD bevat geen profieldefinities.' },
     nlsfb: { system: 'NL-SfB 2005', reason: 'Een profiel is geen bouwdeel; de code hoort bij het element dat het gebruikt.' },
     parameters: [size('d', 'd', 'Diameter', 'Diameter', 'Radius × 2')], node: 'circle@1', inputs: { d: 'd' },

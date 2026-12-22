@@ -92,7 +92,7 @@ export function shapeOf({ w, h, paths }) {
 }
 
 const cut = (regions) => regions.map(({ material, loops }) => ({ material, ...(HATCH[material] ? { hatch: HATCH[material] } : {}), loops }));
-const from3bm = (id, prefix) => own3bm.families[id].map((v) => ({ id: v.id, name: prefix && !v.name.startsWith(prefix) ? `${prefix} ${v.name}` : v.name, aliases: prefix ? [v.name] : [], values: { b: v.b, h: v.h }, shape: { regions: cut(v.regions) } }));
+const from3bm = (id, prefix) => own3bm.families[id].map((v) => ({ id: v.id, name: prefix && !v.name.startsWith(prefix) ? `${prefix} ${v.name}` : v.name, aliases: prefix ? [v.name] : [], values: { b: v.b, h: v.h }, shape: { ...(v.lugs ? { lugs: v.lugs, cuts: v.cuts } : {}), regions: cut(v.regions) } }));
 const area = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
 /** A plank of precast concrete with lattice girders, and the concrete cast on it. */
@@ -137,6 +137,19 @@ function ballFloor(h, d, step, plate = 60, b = 2400) {
   };
 }
 
+const HERITAGE = { name: 'Rijksdienst voor het Cultureel Erfgoed, Betonvloeren', url: 'https://kennis.cultureelerfgoed.nl/index.php/Betonvloeren', consulted: own3bm.consulted, use: 'De toepassingsperiode' };
+/** From when a floor was used in the Netherlands, as far as the source says; it names no last years. */
+const PERIODS = {
+  kanaalplaatvloer: { from: 1965 },
+  isolatieplaatvloer: { from: 1982 },
+  'ps-isolatievloer': { from: 1979 },
+  breedplaatvloer: { from: 1968, about: true },
+  'tt-plaatvloer': { from: 1963 },
+  staalplaatbetonvloer: { from: 1975 },
+  ribbenvloer: { from: 1970, about: true, note: ['Voorgespannen en zelfdragend; ribbenvloeren op prefab elementen zijn er al sinds de jaren dertig.', 'Prestressed and self-supporting; ribbed floors on precast elements date back to the 1930s.'] },
+  combinatievloer: { from: 1950, about: true },
+  siegwartvloer: { from: 1900, about: true, historic: true, note: ['Alleen in bestaande gebouwen. Het laatste jaar van toepassing staat niet in de bron.', 'Only in existing buildings. The source does not give the last year of use.'] },
+};
 const DRAWN = 'OpenAEC Library, eigen tekening';
 /** The floors that do not come from Open PDF Studio. */
 const MORE = [
@@ -155,7 +168,9 @@ const MORE = [
   { id: 'staalplaatbetonvloer', name: ['Staalplaatbetonvloer', 'Composite steel deck floor'], text: ['Geprofileerde staalplaat met beton erop; de plaat is bekisting en wapening tegelijk.', 'Profiled steel sheet with concrete on it; the sheet is formwork and reinforcement in one.'],
     types: from3bm('staalplaatbetonvloer', 'Staalplaatbetonvloer'), preview: 'comflor-75', lod: 350, note: 'De vorm van de staalplaat komt uit de bron. De totale dikte is een voorbeeld; zij hangt af van overspanning, belasting en brandwerendheid.' },
   { id: 'ribbenvloer', name: ['Ribbenvloer', 'Ribbed floor'], text: ['Betonplaat op ribben met isolatie eronder, voor de begane grond; ook ribcassettevloer.', 'Concrete slab on ribs with insulation below, for ground floors; also rib cassette floor.'],
-    types: from3bm('ribbenvloer'), lod: 350, note: 'De bron noemt de warmteweerstanden, maar niet welke vorm erbij hoort; de vorm met meer isolatie heeft hier de hogere waarde gekregen.' },
+    types: from3bm('ribbenvloer'), lod: 350,
+    sources: [LIBRARY, { name: 'Spaansen, standaarddetails', url: 'https://www.spaansen.nl//media/standaard-details-spaansen-11-2021.pdf', consulted: own3bm.consulted, use: 'De nokken' }],
+    note: 'De bron noemt de warmteweerstanden, maar niet welke vorm erbij hoort; de vorm met meer isolatie heeft hier de hogere waarde gekregen. De nokken zitten onder de rib, door de isolatie heen, hart op hart hooguit 1000 mm. Hun lengte van 200 mm is een voorbeeld.' },
   { id: 'combinatievloer', name: ['Combinatievloer', 'Beam and block floor'], text: ['Betonnen liggers met vulelementen van isolatie ertussen; daarop komt een druklaag.', 'Concrete beams with insulation blocks between them; a topping is cast on them.'],
     types: from3bm('combinatievloer'), lod: 350, note: 'Twee liggers met één vulelement, zonder de druklaag. De bron noemt de warmteweerstanden, maar niet welke vorm erbij hoort; de vorm met meer isolatie heeft hier de hogere waarde gekregen.' },
   { id: 'appartementenvloer', name: ['Appartementenvloer', 'Apartment hollow core slab'], text: ['Kanaalplaat met kleine, hoog liggende kanalen, zodat er leidingen in de onderzijde passen.', 'Hollow core slab with small cores placed high, so that services fit in the underside.'],
@@ -166,8 +181,17 @@ const MORE = [
 
 const size = (name, symbol, nl, en) => ({ name, symbol, kind: 'length', unit: 'mm', role: 'fixed', minimum: 0.1, names: T(nl, en) });
 
+// Lugs carry the ribs on the foundation, through the insulation below them.
+const side = (name, nl, en) => ({ name, kind: 'boolean', unit: '1', role: 'instance', default: { boolean: false }, names: T(nl, en) });
+const LUGS = [
+  side('nokLinks', 'Nokken links', 'Lugs on the left'), side('nokRechts', 'Nokken rechts', 'Lugs on the right'),
+  { name: 'lNok', symbol: 'l_nok', kind: 'length', unit: 'mm', role: 'instance', default: { number: 200 }, minimum: 50, maximum: 1000, names: T('Lengte nok', 'Lug length') },
+  { name: 'aNok', symbol: 'a_nok', kind: 'length', unit: 'mm', role: 'instance', default: { number: 1000 }, minimum: 250, maximum: 1000, names: T('Grootste afstand nokken', 'Largest lug spacing') },
+];
+
 /** The document of one floor family. */
-function documentOf({ id, name, text, lod, types, preview, provenance }) {
+function documentOf({ id, name, text, lod, types, preview, period, provenance }) {
+  const lugs = types.some((t) => t.shape.lugs);
   const path = `/library/nl/23-vloeren/${id}`;
   const document = serialize({
     header: header(`urn:openaec${path.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
@@ -178,18 +202,19 @@ function documentOf({ id, name, text, lod, types, preview, provenance }) {
       children: Object.fromEntries(types.map((t) => [t.id, `${path}/types/${t.id}`])),
       attributes: {
         'openaec::label': name[0],
-        'openaec::library::family': { id: `nl-${id}`, version: VERSION, status: 'proof', category: 'floors', region: 'NL', license: 'CC-BY-4.0', licenseStatus: 'final', lod, ...(preview ? { preview } : {}) },
+        'openaec::library::family': { id: `nl-${id}`, version: VERSION, status: 'proof', category: 'floors', region: 'NL', license: 'CC-BY-4.0', licenseStatus: 'final', lod, ...(preview ? { preview } : {}), ...(period?.historic ? { historic: true } : {}) },
         'openaec::library::names': T(...name),
         'openaec::library::descriptions': T(...text),
         'openaec::library::classification': [
           { system: 'IFC 4.3', code: 'IfcSlab', uri: 'https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlab' },
           { system: 'NL-SfB 2005', reason: 'Hangt af van de plaats van de vloer in het gebouw.' },
         ],
-        'openaec::library::provenance': provenance,
-        'openaec::parametric::parameters': [size('b', 'b', 'Breedte', 'Width'), size('h', 'h', 'Hoogte', 'Depth')],
+        ...(period ? { 'openaec::library::period': { from: period.from, about: Boolean(period.about), ...(period.note ? { notes: T(...period.note) } : {}) } } : {}),
+        'openaec::library::provenance': period ? { ...provenance, sources: [...provenance.sources, HERITAGE] } : provenance,
+        'openaec::parametric::parameters': [size('b', 'b', 'Breedte', 'Width'), size('h', 'h', 'Hoogte', 'Depth'), ...(lugs ? LUGS : [])],
         'openaec::parametric::formulas': [],
         'openaec::parametric::constraints': [],
-        'openaec::nodes': { version: '0.1', nodes: [{ id: 'doorsnede', type: 'typeShape@1', inputs: [] }] },
+        'openaec::nodes': { version: '0.1', nodes: [{ id: 'doorsnede', type: 'typeShape@1', inputs: lugs ? [['lugsLeft', 'nokLinks'], ['lugsRight', 'nokRechts'], ['lug', 'lNok'], ['pitch', 'aNok']].map(([name, expression]) => ({ name, expression })) : [] }] },
       },
     }, ...types.map((t) => ({
       path: `${path}/types/${t.id}`,
@@ -215,7 +240,7 @@ export function build() {
     });
     // Two depths that only the other source has.
     if (hollow) types.push(...from3bm('kanaalplaatvloer').map((t) => ({ ...t, aliases: [`KPV ${t.values.h}`, `kanaalplaatvloer ${t.values.h}`] })));
-    return documentOf({ id: f.id, name, text, lod: 350, types, provenance: {
+    return documentOf({ id: f.id, name, text, lod: 350, types, period: PERIODS[f.id], provenance: {
       source: 'Open PDF Studio, doorsneden van vloeren',
       sourceSha256: source.sha256,
       rights: 'unknown',
@@ -227,7 +252,7 @@ export function build() {
     } });
   });
   return [...slabs, ...MORE.map(({ id, name, text, lod, types, preview, source: from = 'Revit-bibliotheek van 3BM', rights = 'unknown', sources = [LIBRARY], note }) => documentOf({
-    id, name, text, lod, types, preview, provenance: { source: from, rights, sources, note: [note, 'Elke maat heeft een vaste vorm; de familie is niet parametrisch.'].filter(Boolean).join(' ') },
+    id, name, text, lod, types, preview, period: PERIODS[id], provenance: { source: from, rights, sources, note: [note, 'Elke maat heeft een vaste vorm; de familie is niet parametrisch.'].filter(Boolean).join(' ') },
   }))];
 }
 

@@ -99,3 +99,33 @@ test('the balls of a bubble deck fill the openings of the concrete, and stand on
     assert.ok(Math.abs((Math.max(...ys) + Math.min(...ys)) / 2 - round[0].at[0]) < 1e-6, type.name);
   }
 });
+
+test('lugs under a ribbed floor: left and right apart, at each end, in place of the insulation', () => {
+  const family = readFamily(JSON.parse(library('nl/23-vloeren/ribbenvloer/family.ifcx')));
+  const volume = (solids, material) => solids.filter((s) => s.material === material).reduce((sum, s) => sum + solidVolume(s), 0);
+  for (const type of family.types) {
+    const bodies = (values, length = 4000) => bodyOf(resolve(family, type.path, values), family, length);
+    const plain = bodies({});
+    assert.equal(plain.filter((s) => s.id.includes('lug')).length, 0, type.name);
+    const left = bodies({ nokLinks: true });
+    const lugs = left.filter((s) => s.id.includes('lug'));
+    assert.equal(lugs.length, 5, type.name);
+    assert.ok(lugs.every((s) => s.outline.every(([y]) => y < 0)), type.name);
+    assert.equal(lugs[0].x0, 0);
+    assert.equal(lugs.at(-1).x0 + lugs.at(-1).length, 4000);
+    assert.ok(lugs.every((s, i) => !i || s.x0 - lugs[i - 1].x0 <= 1000), type.name);
+    const both = bodies({ nokLinks: true, nokRechts: true });
+    assert.equal(both.filter((s) => s.id.includes('lug')).length, 10, type.name);
+    // What the concrete gains the insulation loses.
+    const gain = volume(both, 'beton-prefab') - volume(plain, 'beton-prefab');
+    const loss = volume(plain, 'isolatie-eps') - volume(both, 'isolatie-eps');
+    assert.ok(gain > 0 && Math.abs(loss / gain - 1) < 0.02, `${type.name}: ${gain} and ${loss}`);
+  }
+});
+
+test('floors say from when they were used, with the source', () => {
+  const family = readFamily(JSON.parse(library('nl/23-vloeren/siegwartvloer/family.ifcx')));
+  assert.equal(family.period.from, 1900);
+  assert.equal(family.identity.historic, true);
+  assert.ok(family.provenance.sources.some((s) => s.use === 'De toepassingsperiode' && s.url.startsWith('https://')));
+});

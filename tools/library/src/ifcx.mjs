@@ -220,7 +220,7 @@ export function representations(family, familyDocument, familyText, materials, m
   // The whole is an element of the family's IFC class, where bSDD has that class.
   const ifc = family.classification.find((c) => c.system === 'IFC 4.3' && c.uri?.startsWith(IFC_CLASS));
   const made = { '2d.ifcx': derived('2d', imported(IFCCAD_ID, SCHEMA_ID, id), drawingNodes) };
-  if (BODIES.has(family.identity.category)) for (const { result } of results) result.body = bodyOf(result, family);
+  if (BODIES.has(family.identity.category) || results.some(({ result }) => result.profiles.some((p) => p.across))) for (const { result } of results) result.body = bodyOf(result, family);
   if (results.some(({ result }) => result.solids.length || result.body)) {
     made['3d.ifcx'] = derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, materialsId), (path, name, result) => modelNodes(path, name, result, materials, ifc, family.identity.category === 'connections' && family));
   }

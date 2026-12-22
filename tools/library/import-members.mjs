@@ -16,8 +16,8 @@ const NLSFB = { system: 'NL-SfB 2005', code: '28.11', uri: 'https://identifier.b
 const STABU = { system: 'STABU2', code: '25.31', reason: 'Hoofdstuk 25 metaalconstructiewerk, paragraaf skelet, zoals openbare bestekken in de STABU-systematiek die nummeren; niet nagekeken in de catalogus van STABU.' };
 
 const ROLES = {
-  beam: { folder: 'ligger', nl: 'Stalen ligger', en: 'Steel beam', type: 'Ligger', ifc: 'IfcBeam', category: 'beams', node: 'extrude@1', length: 1000, text: ['als ligger, met een lengte', 'as a beam, with a length'] },
-  column: { folder: 'kolom', nl: 'Stalen kolom', en: 'Steel column', type: 'Kolom', ifc: 'IfcColumn', category: 'columns', node: 'extrudeUp@1', length: 1000, text: ['als kolom, met een hoogte', 'as a column, with a height'] },
+  beam: { folder: 'ligger', nl: 'Stalen ligger', en: 'Steel beam', type: 'Ligger', ifc: 'IfcBeam', category: 'beams', node: 'extrude@1', length: 500, text: ['als ligger, met een lengte', 'as a beam, with a length'] },
+  column: { folder: 'kolom', nl: 'Stalen kolom', en: 'Steel column', type: 'Kolom', ifc: 'IfcColumn', category: 'columns', node: 'extrudeUp@1', length: 500, text: ['als kolom, met een hoogte', 'as a column, with a height'] },
 };
 /** Which series become which members. */
 export const MEMBERS = {

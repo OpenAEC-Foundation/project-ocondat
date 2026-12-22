@@ -31,9 +31,12 @@ for (const hatch of source.hatches.filter((h) => h.sign === 17)) {
 // The source draws its line hatches so close together that they turn grey in print.
 // Those with a small tile are drawn wider apart here, with lines as thin as they were.
 const WIDER = 1.75;
-for (const hatch of source.hatches.filter((h) => h.sign <= 22 && ![10, 11, 17, 20].includes(h.sign) && !(h.set === 'openaec' && [6].includes(h.sign)) && Math.max(...h.tile) < 6 || h.sign === 4)) {
-  hatch.scale = hatch.scale.map((v) => Number((v * WIDER).toFixed(6)));
-  hatch.marks = hatch.marks.map((m) => (m.width ? { ...m, width: Number((m.width / WIDER).toFixed(4)) } : m));
+// Brickwork is coarser still: its pairs of lines lie 6 mm apart, whatever the size of its tile.
+const BRICK = 8.4;
+for (const hatch of source.hatches.filter((h) => h.sign <= 22 && ![10, 11, 17, 20].includes(h.sign) && !(h.set === 'openaec' && [6].includes(h.sign)) && Math.max(...h.tile) < 6 || [1, 4].includes(h.sign))) {
+  const wider = hatch.sign === 1 ? BRICK / (hatch.tile[0] * hatch.scale[0]) : WIDER;
+  hatch.scale = hatch.scale.map((v) => Number((v * wider).toFixed(6)));
+  hatch.marks = hatch.marks.map((m) => (m.width ? { ...m, width: Number((m.width / wider).toFixed(4)) } : m));
 }
 // A finish fills its own thickness, just like insulation.
 for (const hatch of source.hatches.filter((h) => [10, 11].includes(h.sign))) hatch.fit = 'thickness';
