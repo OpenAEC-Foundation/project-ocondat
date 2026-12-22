@@ -37,7 +37,10 @@ const LAYERS = {
   glass: { name: 'Glas', rgb: [37, 99, 235], weight: 0.18 },
   insulation: { name: 'Isolatie', rgb: [176, 124, 20], weight: 0.25 },
   axis: { name: 'Hartlijn', rgb: [107, 107, 117], weight: 0.18, pattern: 1 },
-  break: { name: 'Afbreeklijn', rgb: [42, 42, 50], weight: 0.25 },
+  break: { name: 'Afbreeklijn', rgb: [42, 42, 50], weight: 0.25, pattern: 2 },
+  dimension: { name: 'Maatvoering', rgb: [42, 42, 50], weight: 0.18 },
+  datum: { name: 'Peillijn', rgb: [42, 42, 50], weight: 0.18, pattern: 3 },
+  level: { name: 'Peilmaat', rgb: [42, 42, 50], weight: 0.18 },
   note: { name: 'Tekst', rgb: [42, 42, 50], weight: 0.18 },
   sheet: { name: 'Kader', rgb: [42, 42, 50], weight: 0.5 },
 };
@@ -45,6 +48,9 @@ const LAYERS = {
 const PATTERNS = [
   { name: 'Continuous', pattern: [] },
   { name: 'Hartlijn', pattern: [12, -3, 2, -3].map((length) => ({ length })) },
+  // For the sheet of a detail, at 1:5.
+  { name: 'Afbreeklijn', pattern: [35, -12.5].map((length) => ({ length })) },
+  { name: 'Peillijn', pattern: [45, -8, 6, -8].map((length) => ({ length })) },
 ];
 
 /** The box around the outlines of a region; arcs are close enough by their end points. */
@@ -60,7 +66,7 @@ export function drawingNodes(typePath, name, { solids, profiles, drawn = true, e
   const lines = drawn ? drawingOf(solids, profiles) : [];
   const used = Object.keys(LAYERS).filter((key) => [...lines, ...extra].some((l) => l.layer === key));
   const layerPath = (key) => `${root}/layer/${used.indexOf(key)}`;
-  const patterns = PATTERNS.slice(0, used.some((key) => LAYERS[key].pattern) ? 2 : 1);
+  const patterns = PATTERNS.slice(0, 1 + Math.max(0, ...used.map((key) => LAYERS[key].pattern ?? 0)));
   const entities = lines.map(({ layer, outline, open, depicts }, index) => ({
     path: `${root}/e${index + 1}`,
     attributes: {
@@ -119,13 +125,13 @@ export function drawingNodes(typePath, name, { solids, profiles, drawn = true, e
       },
     });
   }
-  for (const { layer, points, closed, text, at, height, attachment = 'bottomLeft', link } of extra) {
+  for (const { layer, points, closed, text, at, height, attachment = 'bottomLeft', turned, link } of extra) {
     entities.push({
       path: `${root}/e${entities.length + 1}`,
       attributes: {
         'ifccad::entity': { layer: layerPath(layer) },
         ...(points ? { 'ifccad::geom::planarPolyline': { vertices: points.map(([x, y]) => [tidy(x, 4), tidy(y, 4)]), closed: !!closed } } : {
-          'ifccad::geom::placement': { origin: [tidy(at[0], 4), tidy(at[1], 4), 0], xAxis: [1, 0, 0], yAxis: [0, 1, 0] },
+          'ifccad::geom::placement': { origin: [tidy(at[0], 4), tidy(at[1], 4), 0], ...(turned ? { xAxis: [0, 1, 0], yAxis: [-1, 0, 0] } : { xAxis: [1, 0, 0], yAxis: [0, 1, 0] }) },
           'ifccad::mText': { height: tidy(height, 4), attachment, content: text.map((line) => ({ inlines: [{ kind: 'run', text: line }] })) },
         }),
         ...(link ? { 'openaec::links': reference(link) } : {}),

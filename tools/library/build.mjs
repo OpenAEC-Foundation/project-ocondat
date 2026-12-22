@@ -5,7 +5,7 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readFamily, resolve } from './src/engine.mjs';
 import { checkDetail, compose, familyPath, readDetail, noteText } from './src/detail.mjs';
-import { breakLines, cutOff, frameOf, notesOf, wordsOf } from './src/sheet.mjs';
+import { breakLines, cutOff, frameOf, measuresOf, notesOf, wordsOf } from './src/sheet.mjs';
 import { sectionStyle } from './src/hatch.mjs';
 import { detailDrawing, readMaterials, representations, sha256 } from './src/ifcx.mjs';
 import { quantitiesOf } from './src/quantities.mjs';
@@ -51,10 +51,13 @@ export function loadLibrary(root = join(repository, 'library')) {
 
 /** What the sheet adds to the drawing of a detail; a note names its component. */
 function sheetLines(detail, parts, breaks) {
-  const sheet = frameOf(detail, wordsOf(detail, 'Bouwkundig'));
+  const sheet = frameOf(detail, parts, wordsOf(detail, 'Bouwkundig'));
   const [x0, y0, x1, y1] = sheet.frame;
+  const measures = measuresOf(detail, parts);
   return [
     ...breaks.map(({ points }) => ({ layer: 'break', points })),
+    ...measures.lines.map(({ kind, points, closed, link }) => ({ layer: kind, points, closed, ...(link ? { link: `${detail.path}/${link}` } : {}) })),
+    ...measures.texts.map(({ kind, text, at, height, align, turned, link }) => ({ layer: kind, text: [text], at, height, attachment: align === 'middle' ? 'bottomCenter' : 'bottomLeft', turned, ...(link ? { link: `${detail.path}/${link}` } : {}) })),
     ...notesOf(detail, parts, () => true, (part, count) => [noteText(part.type.name, count)]).flatMap((n) => {
       const link = `${detail.path}/${n.component}`;
       return [{ layer: 'note', points: n.leader, link }, { layer: 'note', text: n.lines, at: n.at, height: n.height, attachment: n.side === 'left' ? 'middleRight' : 'middleLeft', link }];
