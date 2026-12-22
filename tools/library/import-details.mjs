@@ -1,4 +1,4 @@
-// Writes the details of the proof. A detail holds no shapes: every row places a
+// Writes the details of the library. A detail holds no shapes: every row places a
 // type of the library. Sizes in millimetres, x to the right (outside) and y up.
 //   node tools/library/import-details.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -32,6 +32,7 @@ const AIR = { side: 0.13, up: 0.1, down: 0.17 };
 const line = (id, names, from, to) => ({ id, names: T(...names), from, to });
 const WALL = ['Gevel', 'Facade'];
 const VENTILATED = ['De gevelbekleding met geventileerde spouw telt niet mee in de warmteberekening.', 'The cladding with its ventilated cavity is left out of the heat calculation.'];
+const GROUND = ['Vloer op zand, 8 m breed (B = 8 m), met 20 m grond eromheen. De U-waarde van de vloer volgt NEN-EN-ISO 13370.', 'Floor on sand, 8 m wide (B = 8 m), with 20 m of soil around it. The U value of the floor follows ISO 13370.'];
 const STUDS = ['De stijlen van de HSB-wand staan niet in deze doorsnede; de U-waarde is die van het geïsoleerde vlak.', 'The studs of the timber-frame wall are not in this section; the U value is that of the insulated part.'];
 
 const DETAILS = [
@@ -64,7 +65,7 @@ const DETAILS = [
         { buildUp: 'begane-grondvloer', edge: 'left', inner: 691, rsi: 0.17, rse: 0.04, ground: { wall: 274, conductivity: 2 } },
       ],
     },
-    notes: [['Vloer op zand, 8 m breed (B = 8 m), met 20 m grond eromheen. De U-waarde van de vloer volgt NEN-EN-ISO 13370.', 'Floor on sand, 8 m wide (B = 8 m), with 20 m of soil around it. The U value of the floor follows ISO 13370.'], VENTILATED, STUDS],
+    notes: [GROUND, VENTILATED, STUDS],
   },
   {
     id: 'verdiepingsvloer-hsb-gevel', number: 'D-201', breaks: ['left', 'bottom', 'top'], subject: 'floor', names: ['Verdiepingsvloer met HSB-gevel', 'Storey floor with timber-frame facade'],
@@ -156,6 +157,129 @@ const DETAILS = [
       alone: true,
     },
     notes: [['Het glas en de glaslat staan niet in de oorspronkelijke tekening en zijn toegevoegd voor de berekening. De afstandhouder in het glas telt niet mee.', 'The glass and its bead are not in the original drawing and were added for the calculation. The spacer of the glass is not included.'], ['Dit is de psi-waarde van de inbouw: kozijn en glas zijn apart berekend en eraf gehaald.', 'This is the psi value of the installation: frame and glass were solved apart and taken off.'], VENTILATED, STUDS],
+  },
+  {
+    id: 'fundering-clt-gevel', number: 'D-102', breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', names: ['Fundering met CLT-gevel', 'Foundation with CLT facade'],
+    text: ['Dragende CLT-wand op de fundering, met een geïsoleerd HSB-element ervoor en een geïsoleerde kantplank.', 'Bearing CLT wall on the foundation, with an insulated timber-frame element in front and an insulated plinth.'],
+    frame: [0, 0, 1297, 1409],
+    parts: [
+      flat('ground', 'aanvulling/zand', 0, 0, 0, { values: { L: 1297, d: 50 } }),
+      flat('ground', 'aanvulling/zand', 0, 50, 0, { values: { L: 221, d: 320 } }),
+      flat('ground', 'aanvulling/zand', 961, 50, 0, { values: { L: 336, d: 480 } }),
+      flat('ground', 'aanvulling/zand', 1008, 530, 0, { values: { L: 289, d: 248 } }),
+      flat('insulation', 'isolatielaag/eps-150', 0, 370, 341), up('insulation', 'isolatielaag/eps-120', 221, 50, 320), flat('insulation', 'isolatielaag/eps-70', 341, 50, 620), up('insulation', 'isolatielaag/eps-120', 841, 120, 410),
+      flat('structure', 'betonlaag/vloer-200', 0, 520, 841), flat('structure', 'funderingsbalk/500x400', 341, 120),
+      up('membrane', 'strook/epdm-2', 841, 520, 520), flat('membrane', 'strook/epdm-2', 843, 530, 165),
+      up('insulation', 'isolatielaag/xps-150', 843, 532, 508), up('board', 'plaat/plint-15', 993, 532, 508),
+      flat('structure', 'strook/mortel-20', 721, 720, 120), up('structure', 'clt-paneel/clt-120-5s', 721, 740, 669),
+      up('timber', 'houten-deel/38x170', 841, 1040), up('insulation', 'isolatielaag/glaswol-170', 841, 1078, 331),
+      flat('insulation', 'isolatielaag/steenwol-20', 0, 720, 691), flat('finish', 'dekvloer/zandcement-70', 0, 740, 684), up('insulation', 'isolatielaag/steenwol-7', 684, 740, 70),
+      up('finish', 'plaat/gips-15', 691, 740, 669), up('finish', 'plaat/gips-15', 706, 740, 669), flat('connector', 'hoekanker/100x70x3', 621, 720),
+      ...rails(1032, 1071), up('cladding', 'plaat/gevelplaat-8', 1060, 1031, 378),
+    ],
+    buildUps: [line('gevel', WALL, [600, 1250], [1296, 1250]), line('begane-grondvloer', ['Begane grondvloer', 'Ground floor'], [200, 950], [200, 370])],
+    heat: {
+      inside: 20, outside: 0, leaveOut: ['cladding', 'connector'],
+      cuts: [{ edge: 'left', at: 0, extend: 3309 }, { edge: 'right', at: 1297, extend: 20000 }, { edge: 'bottom', at: 0, extend: 20000 }, { edge: 'top', at: 1409, extend: 1000 }],
+      zones: [zone('inside', 0, 810, 691, 1409, AIR), zone('outside', 993, 778, 1032, 1409, 0.13), zone('outside', 1032, 778, 1297, 1409, 0.04)],
+      flanks: [
+        { buildUp: 'gevel', edge: 'top', inner: 810, rsi: 0.13, rse: 0.13 },
+        { buildUp: 'begane-grondvloer', edge: 'left', inner: 691, rsi: 0.17, rse: 0.04, ground: { wall: 320, conductivity: 2 } },
+      ],
+    },
+    notes: [GROUND, VENTILATED, STUDS],
+  },
+  {
+    id: 'fundering-woningscheiding', number: 'D-103', breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', names: ['Fundering onder woningscheidende wand', 'Foundation below wall between dwellings'],
+    text: ['Een HSB-wand en een CLT-wand naast elkaar op één funderingsbalk, met een open spouw ertussen.', 'A timber-frame wall and a CLT wall side by side on one foundation beam, with an open cavity between them.'],
+    frame: [0, -100, 1617, 1451],
+    parts: [
+      flat('ground', 'aanvulling/zand', 0, -100, 0, { values: { L: 1617, d: 100 } }), flat('ground', 'aanvulling/zand', 0, 0, 0, { values: { L: 536, d: 320 } }), flat('ground', 'aanvulling/zand', 1176, 0, 0, { values: { L: 441, d: 320 } }),
+      flat('insulation', 'isolatielaag/eps-150', 0, 320, 656), flat('insulation', 'isolatielaag/eps-150', 1056, 320, 561), up('insulation', 'isolatielaag/eps-120', 536, 0, 320), up('insulation', 'isolatielaag/eps-120', 1056, 0, 320), flat('insulation', 'isolatielaag/eps-70', 656, 0, 400),
+      flat('structure', 'betonlaag/vloer-200', 0, 470, 1617), flat('structure', 'funderingsbalk/400x400', 656, 70),
+      flat('insulation', 'isolatielaag/steenwol-20', 0, 670, 671), flat('finish', 'dekvloer/zandcement-70', 0, 690, 664), up('insulation', 'isolatielaag/steenwol-7', 664, 690, 70),
+      flat('membrane', 'strook/geluidsband-5', 710, 670, 170), up('timber', 'houten-deel/38x170', 710, 675), up('insulation', 'isolatielaag/glaswol-170', 710, 713, 738),
+      up('finish', 'plaat/gips-15', 671, 675, 776), up('finish', 'plaat/gips-15', 686, 675, 776), up('board', 'plaat/multiplex-9', 701, 675, 776),
+      flat('structure', 'strook/mortel-20', 916, 670, 100), up('structure', 'clt-paneel/clt-100-3s', 916, 690, 761),
+      up('finish', 'plaat/gips-15', 1016, 675, 776), up('finish', 'plaat/gips-15', 1031, 675, 776),
+      flat('insulation', 'isolatielaag/steenwol-20', 1046, 670, 571), up('insulation', 'isolatielaag/steenwol-7', 1046, 690, 70), flat('finish', 'dekvloer/zandcement-70', 1053, 690, 564),
+      flat('connector', 'hoekanker/100x70x3', 571, 670), { ...flat('connector', 'hoekanker/100x70x3', 1116, 670), mirror: true },
+    ],
+    buildUps: [line('woningscheidende-wand', ['Woningscheidende wand', 'Wall between dwellings'], [500, 1200], [1200, 1200]), line('begane-grondvloer', ['Begane grondvloer', 'Ground floor'], [200, 950], [200, 320])],
+    notes: [['Aan beide kanten is het warm. Het warmteverlies naar de grond is hier niet berekend.', 'Both sides are heated. The heat loss to the ground is not calculated here.'], ['Het zand onder en naast de fundering staat niet in de oorspronkelijke tekening.', 'The sand below and beside the foundation is not in the original drawing.']],
+  },
+  {
+    id: 'galerij-clt', number: 'D-202', breaks: ['left', 'right', 'bottom', 'top'], subject: 'floor', names: ['Galerij op doorlopende CLT-vloer', 'Access gallery on continuous CLT floor'],
+    text: ['De CLT-vloer loopt door de gevel heen naar buiten en draagt daar de galerij.', 'The CLT floor runs through the facade and carries the access gallery outside.'],
+    frame: [0, 0, 1872, 1550],
+    parts: [
+      flat('structure', 'clt-paneel/clt-200-7s', 0, 567, 1872), flat('structure', 'betonlaag/druklaag-100', 0, 767, 708),
+      flat('insulation', 'isolatielaag/steenwol-20', 0, 867, 708), flat('insulation', 'isolatielaag/steenwol-20', 0, 887, 708), flat('finish', 'dekvloer/zandcement-70', 0, 907, 701), up('insulation', 'isolatielaag/steenwol-7', 701, 907, 70),
+      flat('membrane', 'strook/geluidsband-5', 738, 767, 120), up('structure', 'clt-paneel/clt-120-5s', 738, 772, 778), flat('membrane', 'strook/geluidsband-5', 738, 562, 290), up('structure', 'clt-paneel/clt-120-5s', 738, 0, 562),
+      up('finish', 'plaat/gips-15', 708, 772, 778), up('finish', 'plaat/gips-15', 723, 772, 778), up('finish', 'plaat/gips-12-5', 713, 0, 562), up('finish', 'plaat/gips-12-5', 725.5, 0, 562),
+      up('insulation', 'isolatielaag/xps-150', 858, 767, 250), up('board', 'plaat/multiplex-18', 1008, 767, 250),
+      up('timber', 'houten-deel/38x170', 858, 1017), up('insulation', 'isolatielaag/glaswol-170', 858, 1055, 495), up('timber', 'houten-deel/38x170', 858, 524), up('insulation', 'isolatielaag/glaswol-170', 858, 0, 524),
+      flat('insulation', 'isolatielaag/pir-60', 1026, 767, 846), flat('membrane', 'strook/bitumen-5', 1026, 827, 846), up('membrane', 'strook/bitumen-5', 1026, 832, 175),
+      flat('finish', 'plaat/betontegel-50', 1090, 927, 782), flat('connector', 'hoekanker/100x70x3', 638, 767),
+      ...rails(1049, 1077, 1427, 127, 477), up('cladding', 'plaat/gevelplaat-8', 1077, 1007, 543), up('cladding', 'plaat/gevelplaat-8', 1077, 0, 562),
+    ],
+    buildUps: [line('gevel', ['Gevel boven', 'Facade above'], [600, 1300], [1300, 1300]), line('gevel-onder', ['Gevel onder', 'Facade below'], [600, 300], [1300, 300]), line('verdiepingsvloer', ['Verdiepingsvloer', 'Storey floor'], [300, 1200], [300, 400])],
+    heat: {
+      inside: 20, outside: 0, leaveOut: ['cladding', 'connector'],
+      cuts: ['left', 'right', 'bottom', 'top'].map((edge, i) => ({ edge, at: [0, 1872, 0, 1550][i], extend: 1000 })),
+      zones: [
+        zone('inside', 0, 977, 708, 1550, AIR), zone('inside', 0, 0, 713, 567, AIR),
+        zone('outside', 1008, 820, 1077, 1550, 0.13), zone('outside', 1077, 820, 1872, 1550, 0.04), zone('outside', 1008, 0, 1077, 567, 0.13), zone('outside', 1077, 0, 1872, 567, 0.04),
+      ],
+      flanks: [{ buildUp: 'gevel', edge: 'top', inner: 977, outer: 767, rsi: 0.13, rse: 0.13 }, { buildUp: 'gevel-onder', edge: 'bottom', inner: 567, outer: 767, rsi: 0.13, rse: 0.13 }],
+    },
+    notes: [['Het afschot en de tegeldragers zijn niet getekend; de isolatie op de galerij heeft de gemiddelde dikte.', 'The fall and the paver supports are not drawn; the insulation on the gallery has its mean thickness.'], VENTILATED, STUDS],
+  },
+  {
+    id: 'dak-woningscheiding', number: 'D-402', breaks: ['left', 'right', 'bottom'], subject: 'separation', names: ['Dak boven woningscheidende wand', 'Roof above wall between dwellings'],
+    text: ['Dubbele HSB-wand onder een CLT-dak dat boven de spouw is onderbroken.', 'Double timber-frame wall below a CLT roof that is interrupted above the cavity.'],
+    frame: [0, -600, 1694, 640],
+    parts: [
+      ...[false, true].flatMap((mirror) => {
+        const W = 1694;
+        const h = (group, ref, x, y, L) => flat(group, ref, mirror ? W - x - L : x, y, L);
+        const v = (group, ref, x, y, L) => up(group, ref, mirror ? W - x - across(ref) : x, y, L);
+        return [
+          h('structure', 'clt-paneel/clt-140-5s', 0, 43, 830), h('membrane', 'strook/geluidsband-5', 741, 38, 89), v('timber', 'houten-deel/38x89', 741, 0), v('insulation', 'isolatielaag/glaswol-89', 741, -600, 600),
+          v('finish', 'plaat/gips-15', 702, -600, 643), v('finish', 'plaat/gips-15', 717, -600, 643), v('board', 'plaat/multiplex-9', 732, -600, 643),
+        ];
+      }),
+      flat('structure', 'betonlaag/druklaag-180', 0, 183, 1694), flat('insulation', 'isolatielaag/steenwol-240', 0, 363, 1694), flat('membrane', 'strook/bitumen-5', 0, 603, 1694),
+    ],
+    buildUps: [line('dak', ['Dak', 'Roof'], [300, -100], [300, 639]), line('woningscheidende-wand', ['Woningscheidende wand', 'Wall between dwellings'], [500, -300], [1200, -300])],
+    heat: {
+      inside: 20, outside: 0, leaveOut: ['cladding', 'connector'],
+      cuts: [{ edge: 'left', at: 0, extend: 1500 }, { edge: 'right', at: 1694, extend: 1500 }, { edge: 'bottom', at: -600, extend: 1000 }],
+      zones: [zone('inside', 0, -600, 702, 43, AIR), zone('inside', 992, -600, 1694, 43, AIR), zone('outside', 0, 603, 1694, 640, 0.04)],
+      flanks: [{ buildUp: 'dak', edge: 'left', inner: 702, outer: 847, rsi: 0.1, rse: 0.04 }, { buildUp: 'dak', edge: 'right', inner: 992, outer: 847, rsi: 0.1, rse: 0.04 }],
+    },
+    notes: [['Het afschot is niet getekend; de druklaag heeft de gemiddelde dikte.', 'The fall is not drawn; the topping has its mean thickness.'], ['Het materiaal van de dakisolatie is een aanname: steenwol.', 'The material of the roof insulation is an assumption: stone wool.'], ['De druklaag loopt door over de spouw, zoals in de oorspronkelijke tekening. Laat beoordelen wat dat voor het geluid betekent.', 'The topping runs on across the cavity, as in the original drawing. Have its effect on sound assessed.']],
+  },
+  {
+    id: 'gevelhoek-clt-hsb', number: 'D-302', breaks: ['right', 'top'], scale: 5, subject: 'corner', names: ['Gevelhoek van CLT en HSB', 'Facade corner of CLT and timber frame'],
+    text: ['Horizontale doorsnede over de hoek waar een CLT-wand met HSB-element en een HSB-gevel samenkomen.', 'Horizontal section through the corner where a CLT wall with timber-frame element meets a timber-frame facade.'],
+    frame: [0, 0, 862, 720],
+    parts: [
+      up('insulation', 'isolatielaag/glaswol-170', 64, 278, 442), flat('insulation', 'isolatielaag/glaswol-170', 102, 70, 760),
+      up('timber', 'houten-deel/38x170', 64, 240), flat('timber', 'houten-deel/38x170', 64, 70), flat('timber', 'houten-deel/38x170', 272, 70),
+      flat('board', 'plaat/multiplex-9', 234, 240, 628), up('structure', 'clt-paneel/clt-120-5s', 234, 249, 471),
+      flat('finish', 'plaat/gips-15', 354, 249, 508), flat('finish', 'plaat/gips-15', 354, 264, 508), up('finish', 'plaat/gips-15', 354, 279, 441), up('finish', 'plaat/gips-15', 369, 279, 441),
+      ...[70, 189, 259].map((y) => flat('cladding', 'houten-deel/18x46', 46, y)), ...[64, 268].map((x) => up('cladding', 'houten-deel/18x46', x, 52)),
+      ...[0, 121, 242, 363, 484, 605].map((y) => up('cladding', 'plaat/gevelhout-18', 0, y, 115)), ...[24, 145, 265, 386, 506, 627, 747].map((x) => flat('cladding', 'plaat/gevelhout-18', x, 0, 115)),
+    ],
+    buildUps: [line('gevel-clt', ['Gevel met CLT', 'Facade with CLT'], [600, 660], [-1, 660]), line('gevel-hsb', ['HSB-gevel', 'Timber-frame facade'], [560, 500], [560, -1])],
+    heat: {
+      inside: 20, outside: 0, leaveOut: ['cladding', 'connector'],
+      cuts: [{ edge: 'right', at: 862, extend: 1000 }, { edge: 'top', at: 720, extend: 1000 }],
+      zones: [zone('inside', 384, 279, 862, 720, 0.13), zone('outside', 0, 0, 64, 720, 0.13), zone('outside', 64, 0, 862, 70, 0.13)],
+      flanks: [{ buildUp: 'gevel-clt', edge: 'top', inner: 279, outer: 70, rsi: 0.13, rse: 0.13 }, { buildUp: 'gevel-hsb', edge: 'right', inner: 384, outer: 64, rsi: 0.13, rse: 0.13 }],
+    },
+    notes: [['De stijlen bij de hoek tellen mee in de psi-waarde; verderop is met het geïsoleerde vlak gerekend.', 'The studs near the corner count in the psi value; further on the insulated part was used.'], VENTILATED],
   },
 ];
 
