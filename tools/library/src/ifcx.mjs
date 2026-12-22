@@ -51,13 +51,13 @@ function boundsOf(group) {
   return { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
 }
 
-function drawingNodes(typePath, name, { solids, profiles, drawn = true }, style = {}) {
+export function drawingNodes(typePath, name, { solids, profiles, drawn = true }, style = {}) {
   const root = `${typePath}/2d`;
   const lines = drawn ? lineworkOf(solids, profiles) : [];
   const used = Object.keys(LAYERS).filter((key) => lines.some((l) => l.layer === key));
   const layerPath = (key) => `${root}/layer/${used.indexOf(key)}`;
   const patterns = PATTERNS.slice(0, used.some((key) => LAYERS[key].pattern) ? 2 : 1);
-  const entities = lines.map(({ layer, outline, open }, index) => ({
+  const entities = lines.map(({ layer, outline, open, depicts }, index) => ({
     path: `${root}/e${index + 1}`,
     attributes: {
       'ifccad::entity': { layer: layerPath(layer) },
@@ -66,7 +66,7 @@ function drawingNodes(typePath, name, { solids, profiles, drawn = true }, style 
         closed: !open,
         ...(outline.some((p) => p[2]) ? { bulges: outline.map((p) => tidy(p[2] ?? 0, 9)) } : {}),
       },
-      'openaec::links': reference(typePath),
+      'openaec::links': reference(depicts ?? typePath),
     },
   }));
   // A hatched region gets one hatch of its loops, in the line families of its standard.
@@ -87,7 +87,7 @@ function drawingNodes(typePath, name, { solids, profiles, drawn = true }, style 
             fill: { kind: 'solid' },
             loops: group.map(({ outline }) => ({ boundary: { kind: 'polyline', vertices: outline.map(([x, y]) => [tidy(x, 4), tidy(y, 4)]), ...(outline.some((p) => p[2]) ? { bulges: outline.map((p) => tidy(p[2] ?? 0, 9)) } : {}) } })),
           },
-          'openaec::links': reference(typePath),
+          'openaec::links': reference(group[0].depicts ?? typePath),
         },
       });
     }
@@ -110,7 +110,7 @@ function drawingNodes(typePath, name, { solids, profiles, drawn = true }, style 
           },
           loops: group.map(({ outline }) => ({ boundary: { kind: 'polyline', vertices: outline.map(([x, y]) => [tidy(x, 4), tidy(y, 4)]), ...(outline.some((p) => p[2]) ? { bulges: outline.map((p) => tidy(p[2] ?? 0, 9)) } : {}) } })),
         },
-        'openaec::links': reference(typePath),
+        'openaec::links': reference(group[0].depicts ?? typePath),
       },
     });
   }
@@ -140,6 +140,16 @@ function drawingNodes(typePath, name, { solids, profiles, drawn = true }, style 
     })),
     ...entities,
   ];
+}
+
+/** The drawing of a detail: its parts at their places, each line pointing at the library type it shows. */
+export function detailDrawing(detail, profiles, text) {
+  return serialize({
+    header: header(`${detail.documentId}:2d`, detail.version, detail.date, { openaecDerivedFrom: { id: detail.documentId, sha256: sha256(text) } }),
+    imports: imported(IFCCAD_ID, SCHEMA_ID, detail.documentId),
+    schemas: {},
+    data: drawingNodes(detail.path, detail.label, { solids: [], profiles }),
+  });
 }
 
 function modelNodes(typePath, name, result, materials, ifc, weighed) {

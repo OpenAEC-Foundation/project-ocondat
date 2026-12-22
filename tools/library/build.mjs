@@ -4,7 +4,9 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readFamily, resolve } from './src/engine.mjs';
-import { readMaterials, representations, sha256 } from './src/ifcx.mjs';
+import { checkDetail, compose, familyPath, readDetail } from './src/detail.mjs';
+import { sectionStyle } from './src/hatch.mjs';
+import { detailDrawing, readMaterials, representations, sha256 } from './src/ifcx.mjs';
 import { quantitiesOf } from './src/quantities.mjs';
 import { checkFamily, checkPaths, checkProducts } from './src/validate.mjs';
 
@@ -36,6 +38,9 @@ export function loadLibrary(root = join(repository, 'library')) {
     materialCount: materialMaps.reduce((n, m) => n + m.size, 0),
     // The hatches of the drawing standards, by key.
     hatches: new Map(sources.flatMap((s) => s.document.data).filter((n) => n.attributes?.['openaec::library::hatch']).map((n) => [n.attributes['openaec::library::hatch'].key, n.attributes['openaec::library::hatch']])),
+    properties: new Map(sources.flatMap((s) => s.document.data).map((n) => n.attributes?.['openaec::library::properties']).filter(Boolean).map((p) => [p.material, p])),
+    details: holding('openaec::detail').map((s) => ({ ...s, detail: readDetail(s.document) })),
+    viewSource: holding('openaec::detail::view')[0],
     families: holding('openaec::library::family').map((s) => ({ ...s, family: readFamily(s.document) })),
     collections: holding('openaec::library::collection').map((s) => ({
       ...s, node: s.document.data.find((n) => n.attributes['openaec::library::collection']),
@@ -45,10 +50,18 @@ export function loadLibrary(root = join(repository, 'library')) {
 
 /** Derived 2D and 3D documents, by path below library/. */
 export function derivedFiles(library) {
-  return library.families.flatMap(({ file, text, document, family }) => {
+  const families = new Map(library.families.map((f) => [f.family.path, f.family]));
+  const details = library.details.map(({ file, text, detail }) => {
+    const profiles = compose(detail, families).flatMap((part) => part.profiles.map((p) => {
+      const { hatch } = sectionStyle(part.family, { material: p.material }, library.materials, library.hatches);
+      return { ...p, layer: library.materials.get(p.material)?.category === 'insulation' ? 'insulation' : 'section', ...(hatch ? { hatch } : {}), depicts: part.component.type };
+    }));
+    return { file: `${dirname(file)}/2d.ifcx`, content: detailDrawing(detail, profiles, text) };
+  });
+  return details.concat(library.families.flatMap(({ file, text, document, family }) => {
     const made = representations(family, document, text, library.materials, library.materialSource.document.header.id, library.hatches);
     return Object.entries(made).map(([name, content]) => ({ file: `${dirname(file)}/${name}`, content }));
-  });
+  }));
 }
 
 export function problemsOf(library) {
@@ -58,6 +71,8 @@ export function problemsOf(library) {
     ...checkProducts(families),
     ...(library.materialCount === library.materials.size ? [] : ['Two material files use the same material ID']),
     ...library.families.flatMap(({ family, document }) => checkFamily(family, document, library.materials)),
+    ...[...library.properties.keys()].filter((id) => !library.materials.has(id)).map((id) => `Properties of an unknown material ${id}`),
+    ...library.details.flatMap(({ detail }) => checkDetail(detail, new Map(families.map((f) => [f.path, f])), library.properties)),
     ...library.collections.flatMap(({ node }) => node.attributes['openaec::library::collection'].families
       .filter((l) => !families.some((f) => f.path === l.family && f.identity.version === l.version))
       .map((l) => `${node.path}: ${l.family} ${l.version} does not exist`)),
@@ -161,6 +176,20 @@ function writeDist(library, derived, target) {
     return [family.path, item];
   }));
 
+  // Details, with the types they use, so that a component can name its details.
+  const details = library.details.map(({ file, text, detail }) => {
+    const base = `details/${detail.id}/${detail.version}`;
+    return {
+      id: detail.id, path: detail.path, version: detail.version, subject: detail.subject, status: detail.status, license: detail.license,
+      names: Object.fromEntries(detail.names.map((n) => [n.language, n.text])),
+      descriptions: Object.fromEntries(detail.descriptions.map((n) => [n.language, n.text])),
+      families: [...new Set(detail.components.map((c) => familyPath(c.type)))],
+      uses: [...new Set(detail.components.map((c) => c.type))],
+      files: { detail: publish(`${base}/detail.ifcx`, text), '2d': publish(`${base}/2d.ifcx`, derived.find((d) => d.file === `${dirname(file)}/2d.ifcx`).content) },
+    };
+  });
+  const views = library.viewSource && publish(`details/views/${library.viewSource.document.header.dataVersion}/views.ifcx`, library.viewSource.text);
+
   const editions = library.collections.map(({ node, document }) => {
     const { country, edition, families } = node.attributes['openaec::library::collection'];
     const code = country.toLowerCase();
@@ -171,6 +200,7 @@ function writeDist(library, derived, target) {
       date: document.header.timestamp.slice(0, 10),
       families: families.map((f) => items.get(f.family)),
       materials,
+      ...(details.length ? { details, detailViews: views } : {}),
       standards,
       texts,
       suppliers: known.map(({ id, name, url, descriptions }) => ({ id, name, url, descriptions })),
@@ -193,7 +223,7 @@ function writeDist(library, derived, target) {
   put('api/v1/index.json', { api: 'v1', countries: editions, schemas });
 
   cpSync(join(here, 'site'), join(target, 'library'), { recursive: true });
-  for (const module of ['formula', 'geometry', 'profiles', 'hatch', 'engine', 'quantities', 'views']) {
+  for (const module of ['formula', 'geometry', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'detail']) {
     // As .js: not every web server knows the .mjs file type.
     put(`core/${module}.js`, readText(join(here, 'src', `${module}.mjs`)).replaceAll(".mjs'", ".js'"));
   }
