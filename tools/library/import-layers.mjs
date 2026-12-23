@@ -2,6 +2,8 @@
 // free length, timber sections, membranes, and small parts with a fixed section.
 // Also the properties of materials for heat and fire, each with its source.
 //   node tools/library/import-layers.mjs
+import { HEAD, acrossOf, alongOf, ridgeOf, riseOf, vergeOf } from './src/tiles.mjs';
+import { roofTiles } from './import-roof-tiles.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { updateCollection } from './src/collection.mjs';
@@ -38,7 +40,7 @@ const sections = (folder, nl, en, label, text, ifc, rows) => {
 };
 /** Parts with their own outline: [id, Dutch, English, material, loop]. */
 const shaped = (folder, nl, en, text, ifc, rows) => {
-  const types = rows.map(([id, name, english, material, loop]) => ({ id, name, english, values: { material }, shape: { regions: [{ material, loops: typeof loop[0][0] === 'number' ? [loop] : loop }] } }));
+  const types = rows.map(([id, name, english, material, loop, lines]) => ({ id, name, english, values: { material }, shape: { regions: [{ material, loops: typeof loop[0][0] === 'number' ? [loop] : loop }], ...(lines ? { lines } : {}) } }));
   return { folder, names: [nl, en], text, ifc, types, parameters: [choice(types)], nodes: [{ id: 'vorm', type: 'typeShape@1', inputs: [] }] };
 };
 
@@ -85,8 +87,14 @@ const leg = (d, h) => { const [r, R, t] = [8, 8 + d, 48]; return [[[R, h - R - t
 const stirrup = (d, b, h) => [rounded(0, 0, b, h, 3 * d), rounded(d, d, b - d, h - d, 2 * d)];
 
 /** A pan tile across the slope: one wave of 300 wide, `th` thick. */
-const wave = (to, th = 13) => { const xs = Array.from({ length: Math.round(to / 15) + 1 }, (_, i) => i * 15); const y = (x) => Number((12 * (1 - Math.cos((2 * Math.PI * x) / 300))).toFixed(1)); return [xs.map((x) => [x, y(x)]), xs.map((x) => [x, y(x) + th]).reverse()]; };
-const VERGE = (() => { const [under, over] = wave(195); return [...under, [200, under.at(-1)[1]], [200, -90], [213, -90], [213, over[0][1]], ...over]; })();
+/* The roof tile of the details: an OVH tile with play, laid at 312 mm along and 202 mm across. */
+const TILE = roofTiles().find((t) => t.id === 'ovh-vario').tile;
+const LATH = 312;
+/** Down the slope from the upper edge of its batten, with the roll that is seen beside the section. */
+const downhill = alongOf(TILE, LATH).map(([x, z]) => [Number((TILE.length - HEAD - x).toFixed(1)), z]).reverse();
+const rollLine = (() => { const at = (x) => [x, Number((TILE.height + riseOf(TILE, LATH) * x).toFixed(1))]; const foot = TILE.length - HEAD; return [[foot, downhill.at(-1)[1]], at(foot), at(-HEAD), [-HEAD, 10]]; })();
+const [across, verge] = [acrossOf(TILE), vergeOf(TILE)];
+const ridgeTile = ridgeOf(TILE.ridgeTile.width);
 
 /** Insulation of a maker, in the thicknesses the maker offers for a cavity or a flat roof. */
 const PRODUCTS = [
@@ -197,12 +205,13 @@ const FAMILIES = [
   ])),
   // A pitched roof: battens, tiles, gutter and what the roof stands on.
   layered('lat', 'Tengel en panlat', 'Counter batten and batten', ['Lat in de lengte gezien; de lengte is vrij.', 'Batten seen lengthwise; its length is free.'], 'IfcMember', [['tengel-25', 'Tengel', 'Counter batten', 25, 'hout-vuren-c18'], ['panlat-22', 'Panlat', 'Tile batten', 22, 'hout-vuren-c18']]),
-  sections('panlat', 'Panlat en tengel in doorsnede', 'Batten in section', ['Lat', 'Batten'], ['Lat van het pannendak, dwars doorgesneden.', 'Batten of the tiled roof, cut across.'], 'IfcMember', [[50, 22, 'hout-vuren-c18'], [50, 25, 'hout-vuren-c18'], [50, 37, 'hout-vuren-c18']]),
-  shaped('dakpan', 'Dakpan', 'Roof tile', ['Keramische dakpan in doorsnede; in de lengte met een latafstand van 345 mm.', 'Clay roof tile in section; lengthwise for battens 345 mm apart.'], 'IfcCovering', [
-    ['lengte-420', 'Dakpan', 'Roof tile', 'keramiek', [[-30, 0], [-20, 0], [-20, -18], [-2, -18], [-2, 0], [50, 0], [315, 15], [390, 15], [390, 29], [315, 29], [50, 14], [-30, 14]]],
-    ['dwars-300', 'Dakpan, dwars', 'Roof tile, across', 'keramiek', wave(300).flat()], ['gevelpan-213', 'Gevelpan', 'Verge tile', 'keramiek', VERGE],
-    ['nokvorst-230', 'Nokvorst', 'Ridge tile', 'keramiek', [...arc(0, 0, 115, 0, 180, 25), ...arc(0, 0, 100, 180, 0, 25)]],
+  sections('panlat', 'Panlat en tengel in doorsnede', 'Batten in section', ['Lat', 'Batten'], ['Lat van het pannendak, dwars doorgesneden.', 'Batten of the tiled roof, cut across.'], 'IfcMember', [[50, 22, 'hout-vuren-c18'], [50, 25, 'hout-vuren-c18'], [50, 30, 'hout-vuren-c18']]),
+  shaped('dakpan', 'Dakpan', 'Roof tile', ['Keramische golfpan in doorsnede met zijn neus, sluiting en wel; in de lengte met een latafstand van 312 mm en dwars met een dekkende breedte van 202 mm.', 'Clay pantile in section with its nib, lock and cover; lengthwise for battens 312 mm apart and across for a cover of 202 mm.'], 'IfcCovering', [
+    ['lengte-382', 'Dakpan', 'Roof tile', 'keramiek', downhill, [rollLine]], ['dwars-202', 'Dakpan, dwars', 'Roof tile, across', 'keramiek', across],
+    ['gevelpan-rechts', 'Gevelpan', 'Verge tile', 'keramiek', verge], ['nokvorst-225', 'Nokvorst', 'Ridge tile', 'keramiek', ridgeTile],
   ]),
+  // Along a ridge of 40 degrees: a plumb plate in each roof element, given square to the slope.
+  shaped('nokregel', 'Nokregel', 'Ridge plate', ['Regel langs de nok van een dakelement, te lood afgeschuind voor een dak van 40 graden.', 'Plate along the ridge of a roof element, cut plumb for a roof of 40 degrees.'], 'IfcMember', [['38x285-40', 'Nokregel 38 x 285', 'Ridge plate 38 x 285', 'hout-vuren-c18', [[0, 0], [49.6, 0], [-189.5, 285], [-239.1, 285]]]]),
   shaped('dakgoot', 'Dakgoot', 'Gutter', ['Bakgoot van zink in doorsnede.', 'Zinc box gutter in section.'], 'IfcPipeSegment', [['bak-165x110', 'Zinken bakgoot', 'Zinc box gutter', 'metaal-zink', [[0, 0], [150, 0], [150, 98], [163, 98], [163, 85], [165, 85], [165, 100], [148, 100], [148, 2], [2, 2], [2, 110], [0, 110]]]]),
   shaped('muurplaat', 'Muurplaat', 'Wall plate', ['Houten muurplaat met een schuine bovenkant voor een dak van 40 graden.', 'Timber wall plate, bevelled for a roof of 40 degrees.'], 'IfcMember', [['120x160', 'Muurplaat 120 x 160', 'Wall plate 120 x 160', 'hout-vuren-c18', [[0, 0], [120, 0], [120, 59.3], [0, 160]]]]),
   shaped('isolatiewig', 'Isolatiewig', 'Insulation wedge', ['Op maat gesneden isolatie waar het dak op de spouw aansluit.', 'Insulation cut to size where the roof meets the cavity.'], 'IfcCovering', [['dakvoet-170', 'Isolatie op maat, steenwol', 'Insulation cut to size, stone wool', 'isolatie-steenwol', [[0, 0], [170, 0], [170, 152.2], [63.8, 25.7], [0, 79.3]]]]),
@@ -227,7 +236,7 @@ const FAMILIES = [
   shaped('hoeklijn', 'Hoeklijn', 'Steel angle', ['Stalen hoeklijn als latei onder metselwerk.', 'Steel angle as a lintel below brickwork.'], 'IfcBeam', [['100x100x10', 'Hoeklijn 100 x 100 x 10', 'Steel angle 100 x 100 x 10', 'staal-thermisch-verzinkt', [[0, 0], [100, 0], [100, 10], [10, 10], [10, 100], [0, 100]]]]),
   layered('strook', 'Folie, band en voeg', 'Membrane, strip and joint', ['Dunne laag die afdicht, scheidt of vult; de lengte is vrij.', 'Thin layer that seals, separates or fills; its length is free.'], 'IfcCovering', [
     ['epdm-2', 'EPDM-folie', 'EPDM membrane', 2, 'epdm'], ['bitumen-5', 'Bitumen dakbedekking', 'Bitumen roofing', 5, 'bitumen'], ['lood-2', 'Loodslabbe', 'Lead flashing', 2, 'metaal-lood'],
-    ['geluidsband-5', 'Geluidsband', 'Acoustic strip', 5, 'epdm'], ['elastomeer-12', 'Elastomeer oplegband', 'Elastomer bearing strip', 12, 'elastomeer'], ['mortel-10', 'Krimpvrije mortel', 'Non-shrink mortar', 10, 'mortel-cement'], ['mortel-20', 'Krimpvrije mortel', 'Non-shrink mortar', 20, 'mortel-cement'],
+    ['geluidsband-5', 'Geluidsband', 'Acoustic strip', 5, 'epdm'], ['elastomeer-12', 'Elastomeer oplegband', 'Elastomer bearing strip', 12, 'elastomeer'], ['mortel-10', 'Krimpvrije mortel', 'Non-shrink mortar', 10, 'mortel-cement'], ['mortel-20', 'Krimpvrije mortel', 'Non-shrink mortar', 20, 'mortel-cement'], ['ondervorst-3', 'Ondervorst', 'Ridge roll', 3, 'epdm'],
   ]),
   layered('folie', 'Folie en tape', 'Foil and tape', ['Folie of tape op ware dikte; op een tekening staat zij als gekleurde lijn. De lengte is vrij.', 'Foil or tape at its real thickness; on a drawing it is a coloured line. Its length is free.'], 'IfcCovering', [
     ['dampremmend', 'Dampremmende, luchtdichte folie', 'Vapour-retarding, airtight foil', 0.2, 'folie-dampremmend'], ['dampopen', 'Waterkerende, dampopen folie', 'Water-shedding, vapour-open foil', 0.5, 'folie-dampopen'],
@@ -254,7 +263,7 @@ const FAMILIES = [
   fill('dagkant', ['Dagkant', 'Reveal'], ['Dagkant van een opening, in aanzicht achter de doorsnede; de diepte en de lengte zijn vrij.', 'Reveal of an opening, seen behind the section; its depth and length are free.'], 'IfcCovering', [['gips', 'Dagkant, afgewerkt', 'Reveal, finished', 'gips'], ['metselwerk', 'Dagkant van het metselwerk', 'Reveal of the brickwork', 'metselwerk-baksteen'], ['hout', 'Dagkant van hout', 'Timber reveal', 'hout-plaatmateriaal-multiplex'], ['gevelplaat', 'Dagkant van gevelplaat', 'Reveal of cladding board', 'vezelcement'], ['aluminium', 'Waterslag', 'Sill flashing', 'metaal-aluminium'], ['vensterbank', 'Vensterbank', 'Window board', 'hout-plaatmateriaal-multiplex']]),
   clt([[20, 20, 20], [30, 30, 30], [30, 40, 30], [20, 20, 20, 20, 20], [30, 20, 20, 20, 30], [30, 20, 40, 20, 30], [20, 40, 20, 40, 20, 40, 20]]),
   sections('houten-deel', 'Houten stijl of regel', 'Timber stud or rail', ['Vuren', 'Spruce'], ['Rechthoekig vurenhout in doorsnede.', 'Rectangular spruce section.'], 'IfcMember', [
-    ...[[28, 35], [28, 49], [38, 89], [38, 110], [38, 135], [38, 140], [38, 170], [38, 185], [38, 200], [38, 235], [38, 285], [38, 300], [18, 46], [17, 21], [17, 9], [71, 196], [90, 170]].map(([b, h]) => [b, h, 'hout-vuren-c18']),
+    ...[[28, 35], [28, 49], [38, 89], [38, 110], [38, 120], [38, 135], [38, 140], [38, 170], [38, 185], [38, 200], [38, 235], [38, 285], [38, 300], [18, 46], [17, 21], [17, 9], [71, 196], [90, 170]].map(([b, h]) => [b, h, 'hout-vuren-c18']),
   ]),
   sections('funderingsbalk', 'Funderingsbalk', 'Foundation beam', ['Funderingsbalk', 'Foundation beam'], ['Rechthoekige betonbalk in doorsnede.', 'Rectangular concrete beam section.'], 'IfcFooting', [
     [400, 400, 'beton-tpg'], [500, 400, 'beton-tpg'], [500, 600, 'beton-tpg'], ...[...new Set([600, 700, 800, 900, 460, 480, 500, 520, 530, 550, 560, 565, 580, 615, ...CAVITIES.map((d) => d + 330)])].sort((a, b) => a - b).map((b) => [b, 500, 'beton-tpg']),

@@ -127,8 +127,8 @@ export const rowHouses = (kit) => {
         put('foil', 'folie/dampremmend', start(12), 12, L, { run }), put('foil', 'folie/dampopen', start(297), 297, L, { run }),
       ];
     };
-    const batten = (u, L, run) => put('cladding', 'lat/tengel-25', u, 297, L, { run });
-    const tiles = (...us) => us.flatMap((u) => [put('cladding', 'panlat/50x22', u, 322), put('cladding', 'dakpan/lengte-420', u, 344)]);
+    const batten = (u, L, run) => put('cladding', 'lat/tengel-25', u, 297, L, { run, grain: 'along' });
+    const tiles = (...us) => us.flatMap((u) => [put('cladding', 'panlat/50x22', u, 322), put('cladding', 'dakpan/lengte-382', u, 344)]);
     const rib = (u) => put('timber', 'houten-deel/38x285', u, 12);
     const through = (u) => line('hellend-dak', ['Hellend dak', 'Pitched roof'], at(u, -60), at(u, 400));
     /** Something that stands square on the slope: its far side lies at u, its foot at v. */
@@ -139,7 +139,10 @@ export const rowHouses = (kit) => {
   const flatRoof = (x0, x1, y, ribs = []) => [
     flat('board', 'plaat/osb-12', x0, y, x1 - x0), flat('insulation', 'isolatielaag/glaswol-285', x0, y + 12, x1 - x0), ...ribs.map((x) => flat('timber', 'houten-deel/38x285', x, y + 12)), foilFlat('dampremmend', x0, y + 12, x1 - x0),
   ];
-  const tiled = (x1, y, battens, tiles) => [...battens.map((x) => flat('cladding', 'panlat/50x25', x, y + 297)), flat('cladding', 'lat/panlat-22', 0, y + 322, x1), ...tiles.map((x) => flat('cladding', 'dakpan/dwars-300', x, y + 344))];
+  /** Counter battens, a batten and the tiles across: whole tiles 202 apart, of which the last has its lock at `last`. */
+  const tiled = (x1, y, battens, last) => [...battens.map((x) => flat('cladding', 'panlat/50x25', x, y + 297)), flat('cladding', 'lat/panlat-22', 0, y + 322, x1, { grain: 'along' }), ...Array.from({ length: Math.ceil(last / 202) + 1 }, (_, i) => flat('cladding', 'dakpan/dwars-202', last - i * 202, y + 344)).reverse()];
+  /** The verge above a brick leaf with its outer face at x = 1110: the leaf is closed below the battens and the verge tile hangs in front of it. */
+  const verge = (y) => [...tiled(1099, y, [326, 920], 683), flat('cladding', 'dakpan/gevelpan-rechts', 885, y + 344), flat('membrane', 'strook/mortel-20', 1010, y + 300, 100)];
   /** Joists seen beside the section. */
   const joists = (x, y, L) => beyond('timber', 'houten-deel/38x185', 'left', 'x', x, y, L);
   const ROOFED = ['Pannendak van 40 graden op dakelementen met ribben en glaswol. De elementen, hun verankering en de latafstand volgen uit de berekening en de gekozen pan.', 'Tiled roof of 40 degrees on elements with ribs and glass wool. The elements, their fixing and the batten spacing follow from the calculation and the chosen tile.'];
@@ -175,7 +178,7 @@ export const rowHouses = (kit) => {
         parts: [
           ...twin(0, 480), plaster(650, 0, 500), plaster(950, 0, 500, 1), ...[650, 830].map((x) => flat('insulation', 'isolatielaag/steenwol-20', x, 480, 120)),
           ...flatRoof(0, 770, 500, [332, 732]), ...flatRoof(830, W, 500, [830, 1230]), up('insulation', 'isolatielaag/steenwol-60', 770, 480, 317),
-          foilFlat('dampopen', 0, 797, W), ...tiled(W, 500, [326, 726, 824, 1224], [-140, 160, 460, 760, 1060, 1360]), tape(650, 500), tape(950, 500),
+          foilFlat('dampopen', 0, 797, W), ...tiled(W, 500, [326, 726, 824, 1224], 1490), tape(650, 500), tape(950, 500),
         ],
         buildUps: [PARTY(300), line('hellend-dak', ['Hellend dak', 'Pitched roof'], [260, 400], [260, 930])],
         heat: {
@@ -193,7 +196,7 @@ export const rowHouses = (kit) => {
         parts: [
           slab(0, 300, 800), ...cores(800, 300), leaf(700, 0, 300), plaster(700, 0, 300), ...floating(0, 500, 673, 'steenwol', true), up('insulation', 'isolatielaag/steenwol-7', 673, 500, 90),
           wool(800, 0, 480), flat('insulation', 'isolatiewig/dakvoet-170', 800, 480), brick(1010, 0, 655), ...ties(150), flat('timber', 'muurplaat/120x160', 680, 500), flat('connector', 'hoekanker/70x70x3', 610, 500),
-          ...eaves.element(1240, { from: 240, run: 'up' }), eaves.rib(202), eaves.batten(322, 1340, 'up'), eaves.put('cladding', 'panlat/50x37', 270, 322), ...eaves.tiles(-19, -364, -709, -1054),
+          ...eaves.element(1240, { from: 240, run: 'up' }), eaves.rib(202), eaves.batten(322, 1340, 'up'), eaves.put('cladding', 'panlat/50x30', 270, 322), ...eaves.tiles(30, -282, -594, -906, -1218),
           up('cladding', 'plaat/multiplex-18', 1110, 560, 110), flat('cladding', 'dakgoot/bak-165x110', 1128, 560), eaves.put('membrane', 'strook/epdm-2', 200, 295, 165), tape(680, 660), tape(700, 300),
         ],
         levels: [level('top', 'dekvloer-1', 'zoldervloer', 'attic floor', { datum: true }), OVER('betonlaag-1', 'ruwe vloer', 'bare floor'), OVER('dakgoot-1', 'goot', 'gutter')],
@@ -201,23 +204,23 @@ export const rowHouses = (kit) => {
       },
       {
         id: 'nok-hellend-dak', breaks: ['left', 'right'], subject: 'roof', own: true,
-        text: ['Twee dakelementen steunen in de nok tegen elkaar; de nokvorst ligt op een ruiter.', 'Two roof elements lean against each other at the ridge; the ridge tile lies on a ridge batten.'],
-        frame: [250, 0, 1350, 1040],
+        text: ['Twee dakelementen steunen in de nok te lood tegen elkaar. De nokvorst ligt op de bovenste pannen en zit vast op een staande ruiter; de ondervorst sluit de nok af en laat lucht door.', 'Two roof elements lean plumb against each other at the ridge. The ridge tile rests on the upper tiles and is fixed to an upright ridge batten; the ridge roll closes the ridge and lets air through.'],
+        frame: [250, 0, 1350, 1160],
         parts: [
-          ...left.element(1200), ...right.element(1200), ...[left, right].flatMap((r) => [r.rib(0), r.batten(-322 * TAN + 20, 1200), ...r.tiles(-219, 126, 471, 816), r.put('membrane', 'strook/epdm-2', -270, 366, 130)]),
-          flat('cladding', 'panlat/50x37', 775, 924), flat('cladding', 'dakpan/nokvorst-230', 800, 885), tapeFlat(800, 499.8),
+          ...left.element(1200), ...right.element(1200), ...[left, right].flatMap((r) => [r.put('timber', 'nokregel/38x285-40', -12 * TAN, 12), r.batten(-322 * TAN + 20, 1300), ...r.tiles(-254, 58, 370, 682, 994), r.put('membrane', 'strook/ondervorst-3', -296, 377, 120)]),
+          flat('timber', 'houten-deel/38x120', 781, 926), flat('cladding', 'dakpan/nokvorst-225', 800, 944), tapeFlat(800, 499.8),
         ],
         buildUps: [right.through(300)], notes: [MASONRY, ROOFED, LATER],
       },
       {
         id: 'dakrand-ks-kopgevel', breaks: ['left', 'bottom'], subject: 'roof', own: true, shell: { cast: true },
-        text: ['Doorsnede evenwijdig aan de nok: het dakelement loopt over het binnenblad door tot aan de spouwisolatie; een gevelpan dekt het metselwerk af.', 'Section parallel to the ridge: the roof element runs over the inner leaf up to the cavity insulation; a verge tile covers the brickwork.'],
+        text: ['Doorsnede evenwijdig aan de nok: het dakelement loopt over het binnenblad door tot aan de spouwisolatie; het metselwerk is onder de panlatten dichtgezet en de gevelpan hangt ervoor. De doorsnede staat haaks op het dakvlak.', 'Section parallel to the ridge: the roof element runs over the inner leaf up to the cavity insulation; the brickwork is closed below the battens and the verge tile hangs in front of it. The section is square to the slope.'],
         frame: [60, 60, 1240, 960],
         parts: [
           leaf(680, 0, 480, 120), plaster(680, 0, 500), flat('insulation', 'isolatielaag/steenwol-20', 680, 480, 120), wool(800, 0, 500), brick(1010, 0, 800), ...ties(200),
-          ...flatRoof(0, 970, 500, [332, 932]), foilFlat('dampopen', 0, 797, 970), ...tiled(1080, 500, [326, 920], [-270, 30, 330, 630]), flat('cladding', 'dakpan/gevelpan-213', 930, 844), tape(680, 500),
+          ...flatRoof(0, 970, 500, [332, 932]), foilFlat('dampopen', 0, 797, 970), ...verge(500), tape(680, 500),
         ],
-        buildUps: [FACADE(320), line('hellend-dak', ['Hellend dak', 'Pitched roof'], [500, 400], [500, 930])],
+        buildUps: [FACADE(320), line('hellend-dak', ['Hellend dak', 'Pitched roof'], [425, 400], [425, 930])],
         heat: {
           inside: 20, outside: 0, nta: {}, leaveOut: ['cladding', 'connector'],
           cuts: [{ edge: 'left', at: 0, extend: 1500 }, { edge: 'bottom', at: 0, extend: 1000 }],
@@ -231,7 +234,7 @@ export const rowHouses = (kit) => {
         text: ['Borstwering van de dakkapel op de raveling, met een loodslabbe over de pannen.', 'Apron wall of the dormer on the trimmed roof, with a lead flashing over the tiles.'],
         frame: [380, 20, 1250, 1480],
         parts: [
-          ...below.element(1200), below.rib(10), below.batten(-262, 1300), ...below.tiles(-240, 105, 450, 795),
+          ...below.element(1200), below.rib(10), below.batten(-262, 1300), ...below.tiles(-240, 72, 384, 696, 1008),
           up('timber', 'houten-deel/38x185', 515, 500), up('insulation', 'isolatielaag/glaswol-185', 515, 538, 526), up('timber', 'houten-deel/38x185', 515, 1064), up('board', 'plaat/osb-12', 503, 500, 602), foil('dampremmend', 503, 500, 602), up('finish', 'plaat/gips-12-5', 490.5, 500, 602),
           up('board', 'plaat/multiplex-9', 700, 888, 214), foil('dampopen', 709, 888, 214), up('membrane', 'strook/lood-2', 709.5, 979, 120), below.put('membrane', 'strook/lood-2', -299, 374, 190),
           flat('finish', 'plaat/multiplex-18', 470, 1102, 240), flat('frame', 'kozijnhout/onderdorpel-67x114', 640, 1120), up('glass', 'isolatieglas/hr-plus-plus-24', 667, 1189, 331), up('frame', 'houten-deel/17x21', 646, 1187), flat('cladding', 'zetwerk/waterslag-99x71', 736, 1061), tapeFlat(640, 1120),
@@ -259,7 +262,7 @@ export const rowHouses = (kit) => {
         text: ['Het platte dak van de dakkapel sluit aan op het pannendak; de dakbedekking loopt onder de pannen omhoog.', 'The flat roof of the dormer meets the tiled roof; its roofing runs up below the tiles.'],
         frame: [100, 360, 1150, 1430],
         parts: [
-          ...above.element(1400, { run: 'up' }), above.rib(-300), above.batten(-345, 1200, 'up'), above.put('cladding', 'panlat/50x37', -400, 322), ...above.tiles(-710, -1055),
+          ...above.element(1400, { run: 'up' }), above.rib(-300), above.batten(-345, 1200, 'up'), above.put('cladding', 'panlat/50x30', -400, 322), ...above.tiles(-678, -990),
           flat('timber', 'houten-deel/38x185', 600, 512.5), flat('timber', 'houten-deel/38x185', 638, 512.5), flat('finish', 'plaat/gips-12-5', 600, 500, 700), flat('board', 'plaat/multiplex-18', 600, 697.5, 700), foilFlat('dampremmend', 600, 715.5, 700), flat('insulation', 'isolatielaag/pir-160', 600, 715.5, 700),
           flat('membrane', 'strook/bitumen-5', 600, 875.5, 700), above.put('membrane', 'strook/bitumen-5', -245, 297.5, 300, { run: 'up' }), tape(600, 500),
         ],
@@ -271,7 +274,7 @@ export const rowHouses = (kit) => {
         text: ['Doorsnede evenwijdig aan de nok: de geïsoleerde zijwang staat op de raveling, met een loden goot langs de pannen.', 'Section parallel to the ridge: the insulated cheek stands on the trimmed roof, with a lead gutter beside the tiles.'],
         frame: [60, 420, 900, 1200],
         parts: [
-          ...flatRoof(0, 600, 500, [524, 562]), foilFlat('dampopen', 0, 797, 591), flat('cladding', 'panlat/50x25', 250, 797), flat('cladding', 'panlat/50x25', 535, 797), flat('cladding', 'lat/panlat-22', 0, 822, 560), flat('membrane', 'strook/lood-2', 400, 844, 188), ...[-140, 160].map((x) => flat('cladding', 'dakpan/dwars-300', x, 846)),
+          ...flatRoof(0, 600, 500, [524, 562]), foilFlat('dampopen', 0, 797, 591), flat('cladding', 'panlat/50x25', 250, 797), flat('cladding', 'panlat/50x25', 535, 797), flat('cladding', 'lat/panlat-22', 0, 822, 560, { grain: 'along' }), flat('membrane', 'strook/lood-2', 400, 844, 188), ...[-178, 24, 226].map((x) => flat('cladding', 'dakpan/dwars-202', x, 846)),
           up('timber', 'houten-deel/38x185', 600, 500), up('insulation', 'isolatielaag/glaswol-185', 600, 538, 702), up('board', 'plaat/osb-12', 785, 500, 740), foil('dampremmend', 785, 500, 740), up('finish', 'plaat/gips-12-5', 797, 500, 740),
           up('board', 'plaat/multiplex-9', 591, 797, 443), foil('dampopen', 591, 797, 443), up('membrane', 'strook/lood-2', 588, 846, 174), up('cladding', 'lat/tengel-25', 563, 990, 250), up('cladding', 'plaat/gevelplaat-8', 555, 970, 270),
         ],
@@ -394,15 +397,15 @@ export const rowHouses = (kit) => {
       text: ['Doorsnede in de lengte van de helling: een VELUX GGL-dakraam tussen twee ravelingen, met gootstukken onder en over de pannen.', 'Section along the slope: a VELUX GGL roof window between two trimmers, with flashings below and over the tiles.'],
       frame: [380, 130, 1500, 1660],
       parts: [
-        ...upper.element(504.5, { from: 0 }), upper.rib(504.5), upper.batten(-200, 704), ...upper.tiles(-305, 40), upper.put('membrane', 'strook/lood-2', 440, 346, 103),
+        ...upper.element(504.5, { from: 0 }), upper.rib(504.5), upper.batten(-200, 704), ...upper.tiles(-240, 72), upper.put('membrane', 'strook/lood-2', 440, 346, 103),
         upper.put('frame', 'dakraam/velux-ggl-boven-70', 545, 255), upper.put('frame', 'dakraam/velux-ggl-onder-70', 1095, 255, null, { run: 'up' }), upper.put('glass', 'isolatieglas/velux-70', 635, 358, 408, { values: { L: 408, rand: 2 } }),
         ...[[575, 562.5], [1078.5, 1098.5]].flatMap(([board, wool]) => [upper.stand('finish', 'plaat/gips-12-5', board, 0, 268), upper.stand('insulation', 'isolatielaag/steenwol-20', wool, 12, 243)]),
-        ...upper.element(750, { from: 1136.5 }), upper.rib(1098.5), upper.batten(1098.5, 790), ...upper.tiles(1175, 1520, 1865), upper.put('membrane', 'strook/lood-2', 1108, 374, 190),
+        ...upper.element(750, { from: 1136.5 }), upper.rib(1098.5), upper.batten(1098.5, 790), ...upper.tiles(1175, 1487, 1799), upper.put('membrane', 'strook/lood-2', 1108, 374, 190),
       ],
       behind: [
         { ...revealFlat('gips', 0, 491, 0, 268), position: upper.at(575, 0), rotation: 320 }, { ...revealFlat('hout', 0, 550, 0, 43), group: 'frame', position: upper.at(545, 255), rotation: 320 }, { ...revealFlat('hout', 0, 408, 0, 60), group: 'frame', position: upper.at(635, 298), rotation: 320 },
       ],
-      buildUps: [upper.through(1470)], notes: [MASONRY, ROOFED, TRIMMED, ['Maten, glasopbouw en U-waarden komen van de productbladen van de VELUX GGL, versies van 3 en 15 december 2026. Uw is 1,3 W/m2K met beglazing 70 en 1,0 met 66SG. De kozijndoorsnede is vereenvoudigd en getekend voor de kleinste hoogte, 550 mm; het merk is een voorbeeld en geen aanbeveling.', 'Sizes, glazing and U values come from the data sheets of the VELUX GGL, versions of 3 and 15 December 2026. Uw is 1.3 W/m2K with glazing 70 and 1.0 with 66SG. The section of the frame is simplified and drawn for the smallest height, 550 mm; the brand is an example and not a recommendation.'], ['Inbouwdiepte en gootstukken staan er als principe; volg de inbouwtekening van de fabrikant.', 'Installation depth and flashings are shown in principle; follow the installation drawing of the maker.'], LATER],
+      buildUps: [upper.through(1390)], notes: [MASONRY, ROOFED, TRIMMED, ['Maten, glasopbouw en U-waarden komen van de productbladen van de VELUX GGL, versies van 3 en 15 december 2026. Uw is 1,3 W/m2K met beglazing 70 en 1,0 met 66SG. De kozijndoorsnede is vereenvoudigd en getekend voor de kleinste hoogte, 550 mm; het merk is een voorbeeld en geen aanbeveling.', 'Sizes, glazing and U values come from the data sheets of the VELUX GGL, versions of 3 and 15 December 2026. Uw is 1.3 W/m2K with glazing 70 and 1.0 with 66SG. The section of the frame is simplified and drawn for the smallest height, 550 mm; the brand is an example and not a recommendation.'], ['Inbouwdiepte en gootstukken staan er als principe; volg de inbouwtekening van de fabrikant.', 'Installation depth and flashings are shown in principle; follow the installation drawing of the maker.'], LATER],
     },
     {
       id: 'lichtkoepel-plat-dak', breaks: ['left', 'right'], subject: 'opening', own: true,
@@ -422,7 +425,7 @@ export const rowHouses = (kit) => {
 
   return [
     ...pitched(), ...completing,
-    ...timberHouses({ ...kit, house: { MASONRY, TIES, STRIP, FOOT, DRAINED, ROOFED, LATER, FLOATING, FLOAT, CHOICES, LOWER, CAVITY, brick, slab, floating, foot, slope, flatRoof, tiled, joists, HEAD } }),
+    ...timberHouses({ ...kit, house: { MASONRY, TIES, STRIP, FOOT, DRAINED, ROOFED, LATER, FLOATING, FLOAT, CHOICES, LOWER, CAVITY, brick, slab, floating, foot, slope, flatRoof, tiled, verge, joists, HEAD } }),
     foundation({ id: 'fundering-ks-langsgevel', d: 100, bearing: false, text: ['Spouwmuur op een funderingsbalk met een geïsoleerde kanaalplaatvloer op nokken. De plaat ligt hier met zijn zijkant langs de gevel; kopoplegging kan ook.', 'Cavity wall on a foundation beam with an insulated hollow-core floor on nibs. The slab lies with its side along the facade here; end bearing is a choice.'] }),
     foundation({ id: 'fundering-ks-kopgevel', d: 120, bearing: true, text: ['Dragende spouwmuur aan het einde van het blok; de geïsoleerde kanaalplaatvloer ligt met nokken op de funderingsbalk.', 'Load-bearing cavity wall at the end of the terrace; the insulated hollow-core floor bears on the foundation beam with nibs.'] }),
     {

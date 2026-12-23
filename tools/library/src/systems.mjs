@@ -1,6 +1,6 @@
 // Building systems: components that are a whole built-up wall, floor, ceiling or track.
 // Each belongs to one group, by which the library can be filtered.
-export const SYSTEMS = ['timber-frame', 'masonry', 'stud-wall', 'curtain-wall', 'cladding', 'precast', 'floor', 'ceiling', 'track', 'paving', 'retaining'];
+export const SYSTEMS = ['timber-frame', 'masonry', 'stud-wall', 'curtain-wall', 'cladding', 'precast', 'floor', 'ceiling', 'track', 'paving', 'retaining', 'roof'];
 
 const FAMILIES = [
   [/^nl-(hsb-(buiten|binnen)wand|clt-(vloer|wand)-klh)$/, 'timber-frame'],
@@ -12,6 +12,7 @@ const FAMILIES = [
   [/^nl-houten-balklaag$/, 'floor'],
   [/^nl-systeemplafond$/, 'ceiling'],
   [/^nl-ballastspoor$/, 'track'],
+  [/^nl-dakpannen$/, 'roof'],
   [/^nl-(verharding-|wegprofiel$)/, 'paving'],
   [/^nl-(damwand-(deksloof|verankerd)|combiwand)$/, 'retaining'],
 ];

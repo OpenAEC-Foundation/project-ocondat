@@ -9,7 +9,7 @@ const nth = (parts, wanted, group) => { const folder = wanted.split('/')[0]; con
 
 function houseOf(system, kit) {
   const { cores, flat, up, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, AT_NIBS, screw, fixed, bolted, DOWN, LEFT, RIGHT, INSIDE, OUTSIDE, NOTES } = kit;
-  const { MASONRY: OWN, TIES, STRIP, FOOT, DRAINED, ROOFED, LATER, FLOATING, FLOAT, CHOICES, LOWER, CAVITY, brick, slab, floating, foot, slope, flatRoof, tiled, joists, HEAD } = kit.house;
+  const { MASONRY: OWN, TIES, STRIP, FOOT, DRAINED, ROOFED, LATER, FLOATING, FLOAT, CHOICES, LOWER, CAVITY, brick, slab, floating, foot, slope, flatRoof, tiled, verge, joists, HEAD } = kit.house;
   const H = system === 'hsb';
   const pick = (hsb, clt) => (H ? hsb : clt);
   const SCREED = CHOICES.dekvloer;
@@ -169,7 +169,7 @@ function houseOf(system, kit) {
       text: ['Doorsnede evenwijdig aan de nok: de dakelementen zijn boven de spouw onderbroken en de naad is met steenwol gevuld.', 'Section parallel to the ridge: the roof elements are interrupted above the cavity and the joint is filled with stone wool.'],
       parts: [
         ...mirrored((m) => [...leafOf(m, 0, 480, { g1: 500, foot: false }), m.h('insulation', 'isolatielaag/steenwol-20', pick(630, 670), 480, pick(140, 100)), m.seal(PARTY_BARE, 500)]),
-        ...flatRoof(0, 770, 500, [332, 732]), ...flatRoof(830, W, 500, [830, 1230]), between(0, 797), foilFlat('dampopen', 0, 797, W), ...tiled(W, 500, [326, 726, 824, 1224], [-140, 160, 460, 760, 1060, 1360]),
+        ...flatRoof(0, 770, 500, [332, 732]), ...flatRoof(830, W, 500, [830, 1230]), between(0, 797), foilFlat('dampopen', 0, 797, W), ...tiled(W, 500, [326, 726, 824, 1224], 1490),
       ],
       buildUps: [PARTY(300), line('hellend-dak', ['Hellend dak', 'Pitched roof'], [260, 400], [260, 930])],
       heat: {
@@ -281,7 +281,7 @@ function houseOf(system, kit) {
         ...pick([flat('board', 'plaat/multiplex-18', 0, 482, 802), ...[426, 726, 764].map((x) => flat('timber', 'houten-deel/38x235', x, 247)), insulated(802, 247, 168), flat('insulation', 'isolatielaag/glaswol-110', 0, 247, 426), flat('insulation', 'isolatielaag/glaswol-110', 464, 247, 262), flat('timber', 'lat/tengel-25', 0, 222, 714), flat('finish', 'plaat/gips-12-5', 0, 209.5, 714), ...wall(0, 247, { g1: 209.5, foot: false }), up('board', 'plaat/multiplex-9', 961, 0, 247), foil(OUTSIDE, 970, 0, 482)],
           [flat('structure', 'clt-paneel/clt-200-7s', 0, 300, 800), ...wall(0, 300), ...skin(0, 480), screw('8x300', 750, 500, DOWN)]),
         ...floating(0, 500, 673, 'steenwol', true), strip(673, 500), flat('insulation', 'isolatiewig/dakvoet-170', 800, 480), brick(1010, 0, 655), ...ties(150), flat('timber', 'muurplaat/120x160', 680, 500), flat('connector', 'hoekanker/70x70x3', 610, 500),
-        ...eaves.element(1240, { from: 240, run: 'up' }), eaves.rib(202), eaves.batten(322, 1340, 'up'), eaves.put('cladding', 'panlat/50x37', 270, 322), ...eaves.tiles(-19, -364, -709, -1054),
+        ...eaves.element(1240, { from: 240, run: 'up' }), eaves.rib(202), eaves.batten(322, 1340, 'up'), eaves.put('cladding', 'panlat/50x30', 270, 322), ...eaves.tiles(30, -282, -594, -906, -1218),
         up('cladding', 'plaat/multiplex-18', 1110, 560, 110), flat('cladding', 'dakgoot/bak-165x110', 1128, 560), eaves.put('membrane', 'strook/epdm-2', 200, 295, 165), tape(680, 660), tape(pick(726, 700), pick(247, 300)),
       ];
       return {
@@ -293,12 +293,12 @@ function houseOf(system, kit) {
     })(),
     {
       ...common, id: `dakrand-${system}-kopgevel`, breaks: ['left', 'bottom'], subject: 'roof', frame: [60, 60, 1240, 960],
-      text: ['Doorsnede evenwijdig aan de nok: het dakelement loopt over het binnenblad door tot aan de luchtspouw; een gevelpan dekt het metselwerk af.', 'Section parallel to the ridge: the roof element runs over the inner leaf up to the air gap; a verge tile covers the brickwork.'],
+      text: ['Doorsnede evenwijdig aan de nok: het dakelement loopt over het binnenblad door tot aan de luchtspouw; het metselwerk is onder de panlatten dichtgezet en de gevelpan hangt ervoor. De doorsnede staat haaks op het dakvlak.', 'Section parallel to the ridge: the roof element runs over the inner leaf up to the air gap; the brickwork is closed below the battens and the verge tile hangs in front of it. The section is square to the slope.'],
       parts: [
         ...wall(0, 480, { d: 120, g1: 500, foot: false }), flat('insulation', 'isolatielaag/steenwol-20', pick(726, 680), 480, pick(235, 120)), ...skin(0, 500), brick(1010, 0, 800), ...ties(200),
-        ...flatRoof(0, 970, 500, [332, 932]), foilFlat('dampopen', 0, 797, 970), ...tiled(1080, 500, [326, 920], [-270, 30, 330, 630]), flat('cladding', 'dakpan/gevelpan-213', 930, 844), tape(bare(120), 500),
+        ...flatRoof(0, 970, 500, [332, 932]), foilFlat('dampopen', 0, 797, 970), ...verge(500), tape(bare(120), 500),
       ],
-      buildUps: [FACADE(320), line('hellend-dak', ['Hellend dak', 'Pitched roof'], [500, 400], [500, 930])],
+      buildUps: [FACADE(320), line('hellend-dak', ['Hellend dak', 'Pitched roof'], [425, 400], [425, 930])],
       heat: {
         inside: 20, outside: 0, nta: {}, leaveOut: ['cladding', 'connector'], cuts: [{ edge: 'left', at: 0, extend: 1500 }, { edge: 'bottom', at: 0, extend: 1000 }],
         zones: [zone('inside', 0, 0, room(120), 500, AIR), zone('outside', 970, 0, 1240, 960, 0.13), zone('outside', 0, 797, 1240, 960, 0.04)],

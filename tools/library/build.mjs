@@ -50,6 +50,7 @@ export function loadLibrary(root = join(repository, 'library')) {
     symbolSets: holding('openaec::library::symbolset').map(readSymbols),
     families: holding('openaec::library::family').map((s) => ({ ...s, family: readFamily(s.document) })),
     codeLists: holding('openaec::library::codelist').map((s) => ({ ...s, list: s.document.data[0].attributes['openaec::library::codelist'] })),
+    products: holding('openaec::library::products').map((s) => ({ ...s, list: s.document.data[0].attributes['openaec::library::products'] })),
     collections: holding('openaec::library::collection').map((s) => ({
       ...s, node: s.document.data.find((n) => n.attributes['openaec::library::collection']),
     })),
@@ -174,6 +175,8 @@ function writeDist(library, derived, target) {
     .map((s) => publish(`standards/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
   // Lists of codes, such as the objects of NLCS.
   const codeLists = library.codeLists.map(({ file, text, document, list }) => ({ system: list.system, count: list.codes.length, ...publish(`codes/${document.header.dataVersion}/${file.split('/').pop()}`, text) }));
+  // Products of makers that a system can be made of, such as facing bricks.
+  const products = library.products.map(({ file, text, document, list }) => ({ id: file.split('/').pop().replace('.ifcx', ''), maker: list.maker, kind: list.kind, names: document.data[0].attributes['openaec::library::names'], count: list.items.length, ...publish(`products/${document.header.dataVersion}/${file.split('/').pop()}`, text) }));
   // Drawing symbols: one list with the names to search, and per set its documents.
   const symbolSets = library.symbolSets.map(({ file, text, document, key, group, rank, standard, country, groups, license, names, source, symbols }) => {
     const base = `symbols/${key}/${document.header.dataVersion}`;
@@ -296,6 +299,7 @@ function writeDist(library, derived, target) {
       ...(details.length ? { details, detailViews: views } : {}),
       standards,
       codeLists,
+      products,
       symbols,
       texts,
       suppliers: known.map(({ id, name, url, logo, descriptions }) => ({ id, name, url, logo: `logos/${logo}`, descriptions })),
@@ -320,7 +324,7 @@ function writeDist(library, derived, target) {
   put('api/v1/index.json', { api: 'v1', countries: editions, schemas });
 
   cpSync(join(here, 'site'), join(target, 'library'), { recursive: true });
-  for (const module of ['formula', 'geometry', 'layers', 'facade', 'paving', 'retaining', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail', 'symbols', 'components', 'thermal']) {
+  for (const module of ['formula', 'geometry', 'layers', 'tiles', 'facade', 'paving', 'retaining', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail', 'symbols', 'components', 'thermal']) {
     // As .js: not every web server knows the .mjs file type.
     put(`core/${module}.js`, readText(join(here, 'src', `${module}.mjs`)).replaceAll(".mjs'", ".js'"));
   }
