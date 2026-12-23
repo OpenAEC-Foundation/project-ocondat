@@ -14,7 +14,7 @@ test('all rows of the steel table are in the library', () => {
   const named = new Set(families.flatMap((f) => f.types.flatMap((t) => [t.name, ...t.aliases])).map((n) => n.toLowerCase()));
   const lost = rows.map((r) => Object.keys(r)[0]).filter((key) => !named.has(key.toLowerCase()) && key !== 'CFRHS120X120X0');
   assert.deepEqual(lost, []);
-  assert.equal(families.length, 23);
+  assert.equal(families.length, 24);
 });
 
 test('every size is a profile with an area and no solid', () => {

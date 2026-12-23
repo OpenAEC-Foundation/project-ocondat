@@ -269,15 +269,31 @@ function documentOf({ id, name, standard, country, group, rank, note, sources, s
       attributes: {
         'openaec::label': names.nl,
         'openaec::library::names': T(names),
-        'openaec::library::symbol': { key, set: id, ...(part ? { group: part } : {}), size, marks },
+        'openaec::library::symbol': { key, set: id, ...(part ? { group: part } : {}), size, ...(!template && scale ? { scale } : {}), marks },
         ...(families ? { 'openaec::library::linehatch': { key, families } } : {}),
         ...(template ? { 'openaec::library::template': { id: template, ...TEMPLATE_SOURCE, ...(scale ? { scale } : {}) }, 'openaec::parametric::parameters': parameters } : {}),
       },
     }))],
   }) };
 }
+/** Drawings of the Ocondat collection, made of plain lines by convert-blocks.py. */
+export const BLOCKS = JSON.parse(read('./sources/blocks/blocks.json'));
+const LAST = '2026-12-23';
+const blocks = [
+  {
+    id: 'tekenblokken', name: { nl: 'Tekenblokken', en: 'Drawing blocks' }, group: 'blocks', rank: 0, country: null, ...BLOCKS.tekenblokken,
+    note: 'De maker heeft deze tekeningen vrijgegeven aan het publieke domein (CC0). Ze volgen Amerikaanse maten; die zijn omgerekend uit inches. Controleer de maat voor je er een ruimte op indeelt.',
+    sources: [{ name: 'dxfBlocks, in de verzameling van Project Ocondat', consulted: LAST, use: 'De tekeningen' }],
+  },
+  {
+    id: 'detailtekeningen', name: { nl: 'Detailtekeningen', en: 'Detail drawings' }, group: 'blocks', rank: 1, country: null, ...BLOCKS.detailtekeningen,
+    note: 'Algemene doorsneden om een detail mee op te bouwen. De maten in de naam komen uit de verzameling; vraag de leverancier naar de maat die je bestelt.',
+    sources: [{ name: 'Project Ocondat, tekeningenverzameling', consulted: LAST, use: 'De tekeningen' }],
+  },
+];
 export const build = async () => [
   ...SETS.map(documentOf),
+  ...blocks.map(documentOf),
   documentOf({
     id: 'tekencomponenten', name: { nl: 'Tekencomponenten', en: 'Drawing components' }, group: 'components', rank: 0, country: null,
     groups: GROUPS.map(([key, names]) => ({ key, names })),
