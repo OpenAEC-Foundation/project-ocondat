@@ -5,6 +5,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { updateCollection } from './src/collection.mjs';
+import { nlcsOf } from './src/coding.mjs';
 
 const root = new URL('../../', import.meta.url);
 export const VERSION = '1.0.0';
@@ -215,7 +216,9 @@ const MASONRY = [
   family('metselsteen', ['Metselsteen en lijmblok', 'Brick and glued block'], ['Baksteen en kalkzandsteen in handelsmaten.', 'Clay brick and calcium silicate unit in trade sizes.'], '21-wanden', 'masonry', 'IfcBuildingElementPart', PLACE, 200, 'baksteen-210x100x50',
     [L, B, H, { name: 'material', kind: 'choice', unit: '1', role: 'fixed', choices: ['metselwerk-baksteen', 'kalkzandsteen', 'kalkzandsteen-cs12'], ifc: 'Material', names: T('Materiaal', 'Material') }],
     [{ id: 'steen', type: 'box@1', inputs: [...Object.entries({ x0: '0', x1: 'l', y0: '-b/2', y1: 'b/2', z0: '0', z1: 'h' }).map(([name, expression]) => ({ name, expression })), { name: 'material', expression: 'material' }] }],
-    [brick(210, 100, 50, 'Baksteen', 'Clay brick', 'metselwerk-baksteen', ['waalformaat', 'WF']), brick(210, 100, 45, 'Baksteen', 'Clay brick', 'metselwerk-baksteen', []), brick(215, 102, 65, 'Baksteen', 'Clay brick', 'metselwerk-baksteen', []), brick(210, 100, 50, 'Kalkzandsteen', 'Calcium silicate brick', 'kalkzandsteen', ['waalformaat', 'WF']), brick(437, 100, 198, 'Kalkzandsteen lijmblok', 'Calcium silicate glued block', 'kalkzandsteen-cs12', ['CS12', 'lijmblok 100'])],
+    [brick(210, 100, 50, 'Baksteen', 'Clay brick', 'metselwerk-baksteen', ['waalformaat', 'WF']), brick(210, 100, 45, 'Baksteen', 'Clay brick', 'metselwerk-baksteen', []), brick(215, 102, 65, 'Baksteen', 'Clay brick', 'metselwerk-baksteen', []),
+      ...[[210, 100, 65, 'waaldikformaat', 'dikformaat'], [160, 78, 41, 'IJsselformaat'], [210, 100, 40, 'vechtformaat'], [180, 87, 41, 'rijnformaat'], [240, 90, 40, 'Hilversums formaat'], [240, 115, 42, 'Romeins formaat'], [240, 115, 71, 'normaalformaat', 'NF'], [190, 90, 50, 'moduul 50'], [190, 90, 65, 'moduul 65'], [190, 90, 90, 'moduul 90'], [280, 105, 80, 'kloostermop'], [500, 100, 40, 'langformaat']].map(([l, b, h, ...names]) => brick(l, b, h, 'Baksteen', 'Clay brick', 'metselwerk-baksteen', names)),
+      brick(210, 100, 50, 'Kalkzandsteen', 'Calcium silicate brick', 'kalkzandsteen', ['waalformaat', 'WF']), brick(437, 100, 198, 'Kalkzandsteen lijmblok', 'Calcium silicate glued block', 'kalkzandsteen-cs12', ['CS12', 'lijmblok 100'])],
     'De maten van de stenen', 'Zonder voeg. Vertanding, frog en perforaties zijn niet getekend.'),
   family('stalen-latei', ['Stalen latei', 'Steel lintel'], ['Hoekvormige latei die het metselwerk boven een opening draagt.', 'Angle that carries the masonry above an opening.'], '21-wanden', 'masonry', 'IfcBeam', PLACE, 200, '90x120x3', [B, H, size('t', 't', 'Dikte', 'Thickness'), LONG(300)],
     [node('doorsnede', 'outline', { loops: [['-b/2', '-h/2'], ['b/2', '-h/2'], ['b/2', 't - h/2'], ['t - b/2', 't - h/2'], ['t - b/2', 'h/2'], ['-b/2', 'h/2']] }), along('latei', 'staal-thermisch-verzinkt')],
@@ -291,7 +294,7 @@ export const FAMILIES = [...FOUNDATIONS, ...STRUCTURE, ...STAIRS, ...MASONRY, ..
 const valueOf = ([parameter, v]) => ({ parameter, ...(typeof v === 'number' ? { number: v } : { text: v }) });
 /** Colours of parts as red, green, blue and, if wanted, how much they shine; all from 0 to 1. */
 const finishes = (colours) => Object.entries(colours).map(([part, [r, g, b, shine]]) => ({ part, colour: [r, g, b], ...(shine === undefined ? {} : { shine }) }));
-export function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types, sources, note, colours }) {
+export function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types, sources, note, colours, formulas = [] }) {
   const path = `/library/nl/${folder}/${id}`;
   return { path, document: serialize({
     header: header(`urn:openaec${path.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
@@ -305,11 +308,12 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
         'openaec::library::family': { id: `nl-${id}`, version: VERSION, status: 'proof', category, region: 'NL', license: 'CC-BY-4.0', licenseStatus: 'final', lod, ...(material ? { material } : {}), preview },
         'openaec::library::names': T(...name),
         'openaec::library::descriptions': T(...text),
-        'openaec::library::classification': classification,
+        // The code of the Dutch CAD standard for civil works, where the whole family has one.
+        'openaec::library::classification': [...classification, ...(nlcsOf(`nl-${id}`) ? [nlcsOf(`nl-${id}`)] : [])],
         'openaec::library::provenance': { source: sources[0].name, rights: 'own', sources, note },
         ...(colours ? { 'openaec::library::appearance': finishes(colours) } : {}),
         'openaec::parametric::parameters': parameters,
-        'openaec::parametric::formulas': [],
+        'openaec::parametric::formulas': formulas,
         'openaec::parametric::constraints': [],
         'openaec::nodes': { version: '0.1', nodes },
       },
@@ -319,6 +323,7 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
         'openaec::label': t.name,
         'openaec::library::names': t.names,
         'openaec::library::type': { id: t.id, family: path, status: 'active', aliases: t.aliases, values: Object.entries(t.values).map(valueOf) },
+        ...(t.classification ? { 'openaec::library::classification': t.classification } : {}),
         ...(t.shape ? { 'openaec::library::shape': t.shape } : {}),
         ...(t.colours ? { 'openaec::library::appearance': finishes(t.colours) } : {}),
       },
@@ -326,6 +331,7 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
   }) };
 }
 export const build = () => FAMILIES.map(documentOf);
+export { BARS, CAGE, EXAMPLE, PILE, PLATE, STRANDS, TOE, cage, disc, family, head, prestressed, source, standing, upright };
 export { B, D, H, IFC, L, LONG, NLSFB, PLACE, RECT, ROUND, SFB, T, along, box, count, free, node, size, turnUp, type };
 
 /** Write families to their folders and list them in the collection. */

@@ -30,11 +30,12 @@ ifcx-reference validate <nieuwe-map>
 | `shared/profiles/hoedligger/family.ifcx` | gemaakt uit `sources/parametric/*.json` met `import-parametric.mjs`; die JSON bevat parameters, formules en referentievlakken |
 | `shared/profiles/sfb-ligger`, `ifb-ligger` | gemaakt met `import-floor-beams.mjs` uit `sources/stm/hat-beams.json` (door `export-stm.py` uit de tabellen van de leverancier gehaald) en de walsprofielen van de bibliotheek |
 | `nl/23-vloeren/kanaalplaatvloer`, `isolatieplaatvloer`, `ps-isolatievloer` | gemaakt met `import-floors.mjs` uit `sources/open-pdf-studio/floors.json` |
-| `shared/symbols/*/symbols.ifcx` | gemaakt met `import-symbols.mjs` uit `sources/open-pdf-studio/library.json` (met `export-symbols.mjs` uit de Open PDF Studio library gehaald), de eigen symbolen in `sources/symbols/fire-plan.mjs` en de componenten in `vendor/open-pdf-studio/`; namen staan in `sources/symbols/names.txt` |
+| `shared/symbols/*/symbols.ifcx` | gemaakt met `import-symbols.mjs` uit `sources/open-pdf-studio/library.json` (met `export-symbols.mjs` uit de Open PDF Studio library gehaald), de eigen symbolen in `sources/symbols/fire-plan.mjs` en de componenten in `vendor/open-pdf-studio/`; namen staan in `sources/symbols/names.txt`; componenten die de bibliotheek zelf op schaal tekent, staan in `src/components.mjs` |
 | `shared/profiles-world/*/family.ifcx` | gemaakt met `import-world-steel.mjs` uit hetzelfde `library.json` |
 | `nl/27-daken/dakplaat-staal` | gemaakt met `import-roofs.mjs` uit `sources/sab/roof-decks.json`: hartlijn, werkende breedte en massa uit de documentatie van de fabrikant |
 | `shared/standards/hatches.ifcx` | gemaakt met `import-standards.mjs` uit `sources/open-bim-suite/hatches-nl.json` |
 | `nl/systemen/*` | gemaakt met `import-systems.mjs`: opbouwen in lagen (stijlen, platen, isolatie, metselverbanden), uitgewerkt door `src/layers.mjs`; de groepen staan in `src/systems.mjs` |
+| `nl/21-wanden/geveldrager`, `geveldrager-anker` | gemaakt met `import-masonry.mjs`; de vorm staat in `src/facade.mjs` |
 | `nl/spoor/*` | gemaakt met `import-track.mjs` uit `sources/rails/rails.json`: maten en massa volgens de leveranciers |
 | `nl/28-draagconstructie/ligger-*`, `kolom-*` | gemaakt met `import-members.mjs` uit de staalprofielen van de bibliotheek |
 | `shared/profiles/damwand-*` | gemaakt met `import-sheet-piles.mjs` uit `sources/open-geotechniek-studio/sheet-piles.json` en de omtrekken in `sources/arcelormittal/` (met `export-sheet-piles.py` uit de catalogus gehaald) |
@@ -54,7 +55,7 @@ ifcx-reference validate <nieuwe-map>
 - Met de parameter `tekening` op uit blijft een onderdeel van de 2D-tekening weg. Het
   model en het gewicht veranderen niet.
 - Het gewicht volgt uit de vorm en de dichtheid van het materiaal (`src/quantities.mjs`),
-  tenzij de familie zelf een `GrossWeight` berekent, zoals bij gaines.
+  tenzij het component zelf een `GrossWeight` berekent, zoals bij gaines.
 - `api/v1/nl/connections.json` is de hoeveelhedenstaat. Het veld `path` is de vaste
   sleutel van een object; een kostenbibliotheek kan daarnaar verwijzen.
 

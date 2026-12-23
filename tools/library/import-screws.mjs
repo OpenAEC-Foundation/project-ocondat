@@ -1,5 +1,5 @@
-// Makes the screws: Torx wood screws, drywall screws and drywall screws on a
-// strip. A size also holds the packages it is sold in, each a node of its own,
+// Makes the screws and bolts: wood, drywall, sheet metal, frame and decking screws, and
+// bolts. A size also holds the packages it is sold in, each a node of its own,
 // so that a price in another library can point at a package.
 //   node tools/library/import-screws.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -99,6 +99,49 @@ export const FAMILIES = [
     note: `${EXAMPLE} Een band telt 50 schroeven; getekend zijn er 10. De afstand op de band en de vorm van de band zijn aangenomen: controleer of de band bij de schroefautomaat past.`,
   },
 ];
+
+// The other screws and bolts: sizes from the pages of the standards and from data sheets.
+const FASTEN = (path, use) => page('fasten.it', `https://fasten.it/norms/norm/${path}`, use);
+const SHEET = (name, path, use) => page(name, `https://www.rothoblaas.com/attachments/${path}`, use);
+const one = (d, l, [nlName, enName], values, aliases, extra = '') => ({ id: id(d, l), name: [`${nlName} ${nl(d)} x ${l}${extra}`, `${enName} ${d} x ${l}${extra}`], aliases: [...new Set([`${d}x${l}`, `${nl(d)}x${l}`, ...aliases.map((a) => `${a} ${nl(d)}x${l}`)])], values: { d, l, ...values }, packages: [] });
+const metric = (d, l, [nlName, enName], values, alias) => ({ id: `m${id(d, l)}`, name: [`${nlName} M${d} x ${l}`, `${enName} M${d} x ${l}`], aliases: [`M${d}x${l}`, `${d}x${l}`, `${alias} M${d}x${l}`], values: { d, l, ...values }, packages: [] });
+const ZINC = 'staal-thermisch-verzinkt';
+const HEXAGON = size('a', 's', 'Sleutelwijdte', 'Width across flats');
+const socket = { ...HEXAGON, names: T('Sleutelwijdte binnenzeskant', 'Width across the socket') };
+const shank = (nodes, value) => nodes.map((n) => ({ ...n, inputs: n.inputs.map((i) => (i.name === 'shank' ? { ...i, expression: value } : i)) }));
+const bolt = (...of) => { const made = screw(...of); return { ...made, inputs: [...made.inputs, { name: 'blunt', expression: 'true' }] }; };
+const SHAPED = 'Een maat die de bron niet geeft is een voorbeeld: ';
+const TBS = [[6, 15.5, 3.95, 4.5, 'TX30', 5.6, [[80, 50], [100, 60], [120, 75], [140, 75], [160, 75], [180, 75], [200, 75], [220, 100], [240, 100], [260, 100], [280, 100], [300, 100]]],
+  [8, 19, 5.4, 5.5, 'TX40', 6.75, [[60, 52], [80, 52], [100, 80], [120, 80], [140, 80], [160, 100], [180, 100], [200, 100], [220, 100], [240, 100], [260, 100], [280, 100], [300, 100]]],
+  [10, 25, 6.4, 6.5, 'TX40', 6.75, [[160, 80], [180, 80], [200, 100], [220, 100], [240, 100], [260, 100], [280, 100], [300, 100]]]];
+const more = (key, name, text, material, preview, parameters, nodes, types, sources, note) => ({ id: key, name, text, lod: 400, preview, material, parameters, nodes, types, sources, note });
+const [HEX_WOOD, FLANGE, DRILL, PAN, FRAME, DECK, SOCKET, HEX_BOLT] = [['Houtdraadbout', 'Hexagon head wood screw'], ['Tellerkopschroef', 'Flange head screw'], ['Zelfborende schroef', 'Self-drilling screw'], ['Plaatschroef', 'Tapping screw'], ['Kozijnschroef', 'Window frame screw'], ['Vlonderschroef', 'Decking screw'], ['Binnenzeskantbout', 'Socket head cap screw'], ['Zeskantbout', 'Hexagon head bolt']];
+FAMILIES.push(
+  more('houtdraadbout', HEX_WOOD, ['Zware houtschroef met zeskantkop, DIN 571.', 'Heavy wood screw with a hexagon head, DIN 571.'], ZINC, '10x100', [...PARAMETERS, HEXAGON],
+    shank([screw('schroef', ZINC, 'hex', 'hexagon')], '0.98 * d'), [[8, 5.5, 13, 5.6], [10, 7, 17, 7], [12, 8, 19, 9]].flatMap(([d, k, s, di]) => [50, 60, 80, 100, 120, 140].filter((l) => l >= 5 * d).map((l) => one(d, l, HEX_WOOD, { dk: s, k, di, p: round(0.45 * d), ld: round(0.6 * l), a: s }, ['DIN 571', 'slotbout hout']))),
+    [FASTEN('din_571', 'Kophoogte, sleutelwijdte en draadlengte'), SHEET('Rothoblaas, KOP', '261953/KOP-nl-technical-data-sheet.pdf', 'De kerndiameter')], `${SHAPED}hier de spoed. De draad is minstens 0,6 keer de lengte. Niet elke lengte is er in elke diameter.`),
+  more('tellerkopschroef', FLANGE, ['Constructieschroef voor hout met een brede platte kop, die geen ring nodig heeft.', 'Structural timber screw with a wide flat head that needs no washer.'], ZINC, '8x160', [...PARAMETERS, WIDE, DRIVE(['TX30', 'TX40'])],
+    [screw('schroef', ZINC, 'washer', 'torx')], TBS.flatMap(([d, dk, di, k, bit, a, lengths]) => lengths.map(([l, ld]) => one(d, l, FLANGE, { dk, k, di, p: round(0.55 * d), ld, a, bit }, ['constructieschroef', 'torx'], `, ${bit}`))),
+    [SHEET('Rothoblaas, TBS', '678/TBS-en.pdf', 'Diameters van kop en kern, lengten en draadlengten')], `${SHAPED}hier de kophoogte en de spoed. De kopdiameter verschilt per merk.`),
+  more('zelfborende-schroef', DRILL, ['Schroef met zeskantkop en flens die zijn eigen gat in staal boort, ISO 15480 (eerder DIN 7504-K).', 'Hexagon washer head screw that drills its own hole in steel, ISO 15480 (formerly DIN 7504-K).'], ZINC, '5-5x38', [...PARAMETERS, HEXAGON],
+    shank([screw('schroef', ZINC, 'hex', 'hexagon')], '0.8 * d'), [[3.5, 8.3, 3.4, 1.3, 5.5, [13, 16, 19, 25]], [4.2, 8.8, 4.1, 1.4, 7, [13, 16, 19, 25, 32, 38]], [4.8, 10.5, 4.3, 1.6, 8, [16, 19, 25, 32, 38, 50]], [5.5, 11, 5.4, 1.8, 8, [19, 25, 32, 38, 50]], [6.3, 13.5, 5.9, 1.8, 10, [19, 25, 32, 38, 50]]].flatMap(([d, dk, k, p, s, lengths]) => lengths.map((l) => one(d, l, DRILL, { dk, k, di: round(0.76 * d), p, ld: round(l - k - 0.5), a: s }, ['boorschroef', 'DIN 7504-K', 'tek']))),
+    [FASTEN('din_en_iso_15480', 'Spoed, kop, flens en sleutelwijdte'), page('Böllhoff', 'https://eshop-pl.boellhoff.com/out/media/pdf/DIN_7504_K_Stahl_gv___en.pdf', 'De lengten')], `${SHAPED}hier de kerndiameter. De boorpunt is als gewone punt getekend. Niet elke lengte is er in elke diameter.`),
+  more('plaatschroef', PAN, ['Schroef met bolcilinderkop en Torx voor dun staal, ISO 14585.', 'Pan head screw with a Torx recess for thin steel, ISO 14585.'], ZINC, '4-2x25', [...PARAMETERS, WIDE, DRIVE(['TX10', 'TX15', 'TX20', 'TX25', 'TX30'])],
+    shank([screw('schroef', ZINC, 'pan', 'torx')], '0.8 * d'), [[2.9, 5.6, 2.4, 1.1, 'TX10', 2.8, [9.5, 13, 16, 19]], [3.5, 7, 2.6, 1.3, 'TX15', 3.35, [9.5, 13, 16, 19, 25]], [4.2, 8, 3.1, 1.4, 'TX20', 3.95, [13, 16, 19, 25, 32, 38]], [4.8, 9.5, 3.7, 1.6, 'TX25', 4.5, [13, 16, 19, 25, 32, 38, 50]], [5.5, 11, 4, 1.8, 'TX25', 4.5, [16, 19, 25, 32, 38, 50]], [6.3, 12, 4.6, 1.8, 'TX30', 5.6, [19, 25, 32, 38, 50]]].flatMap(([d, dk, k, p, bit, a, lengths]) => lengths.map((l) => one(d, l, PAN, { dk, k, di: round(0.74 * d), p, ld: round(l - k - 0.3), a, bit }, ['parker', 'plaatschroef'], `, ${bit}`))),
+    [FASTEN('din_en_iso_14585', 'Spoed, kop en bit'), FASTEN('din_7981', 'De lengten')], `${SHAPED}hier de kerndiameter. De lengten komen uit DIN 7981, dezelfde schroef met kruiskop.`),
+  more('kozijnschroef', FRAME, ['Lange schroef met volle draad die een kozijn zonder plug in steen of beton vastzet.', 'Long fully threaded screw that fixes a frame in masonry or concrete without a plug.'], ZINC, '7-5x112', [...PARAMETERS, WIDE, DRIVE(['TX30'])],
+    [screw('schroef', ZINC, 'countersunk', 'torx')], [52, 72, 92, 112, 132, 152, 182, 212, 242].map((l) => one(7.5, l, FRAME, { dk: 10.85, k: 3.5, di: 5.4, p: 2.8, ld: l - 5, a: 5.6, bit: 'TX30' }, ['raamschroef', 'kozijnplugschroef'], ', TX30')),
+    [SHEET('Rothoblaas, MBS', '256371/MBS-%7C-MBZ-nl-technical-data-sheet.pdf', 'Kopdiameter, bit en lengten')], `${SHAPED}hier de kophoogte, de kerndiameter en de spoed. Boor voor met 6 mm.`),
+  more('vlonderschroef', DECK, ['Roestvaste schroef met een kleine kop voor vlonderplanken.', 'Stainless steel screw with a small head for decking boards.'], 'staal-rvs', '5x60', [...PARAMETERS, WIDE, DRIVE(['TX20'])],
+    shank([screw('schroef', 'staal-rvs', 'countersunk', 'torx')], '0.86 * d'), [[50, 22], [60, 27], [70, 32]].map(([l, ld]) => one(5, l, DECK, { dk: 6.8, k: 3, di: 3, p: 2.6, ld, a: 3.95, bit: 'TX20' }, ['terrasschroef', 'rvs schroef'], ', TX20')),
+    [SHEET('Rothoblaas, KKZ A2', '243484/KKZ-A2-%7C-AISI304_USA.pdf', 'Kop, kern, schacht, lengten en draadlengte')], `${SHAPED}hier de kophoogte en de spoed. De korte tweede draad onder de kop is niet getekend.`),
+  more('binnenzeskantbout', SOCKET, ['Bout met cilinderkop en binnenzeskant, ISO 4762.', 'Bolt with a cylindrical head and a hexagon socket, ISO 4762.'], ZINC, 'm10x50', [...PARAMETERS, socket],
+    shank([bolt('schroef', ZINC, 'cylinder', 'socket')], '0.999 * d'), [[5, 0.8, 8.5, 4, 22], [6, 1, 10, 5, 24], [8, 1.25, 13, 6, 28], [10, 1.5, 16, 8, 32], [12, 1.75, 18, 10, 36], [16, 2, 24, 14, 44], [20, 2.5, 30, 17, 52]].flatMap(([d, p, dk, s, b]) => [20, 30, 40, 50, 60, 80, 100].filter((l) => l >= 2 * d && l <= 10 * d).map((l) => metric(d, l, SOCKET, { l: l + d, dk, k: d, di: round(d - 1.2269 * p), p, ld: Math.min(b, l - 1), a: s }, 'inbusbout'))),
+    [FASTEN('din_en_iso_4762', 'Spoed, kop, sleutelwijdte en draadlengte')], 'De lengte in de naam is die onder de kop; de maat l telt de kop mee. De kerndiameter volgt uit de spoed. De lengten zijn een keuze uit de norm.'),
+  more('zeskantbout', HEX_BOLT, ['Bout met zeskantkop en deeldraad, ISO 4014.', 'Bolt with a hexagon head and a partial thread, ISO 4014.'], ZINC, 'm16x80', [...PARAMETERS, HEXAGON],
+    shank([bolt('schroef', ZINC, 'hex', 'hexagon')], '0.999 * d'), [[8, 1.25, 13, 5.3, 22], [10, 1.5, 16, 6.4, 26], [12, 1.75, 18, 7.5, 30], [16, 2, 24, 10, 38], [20, 2.5, 30, 12.5, 46], [24, 3, 36, 15, 54], [30, 3.5, 46, 18.7, 66]].flatMap(([d, p, s, k, b]) => [40, 50, 60, 80, 100, 120].filter((l) => l >= b + d && l <= 12 * d).map((l) => metric(d, l, HEX_BOLT, { l: round(l + k), dk: s, k, di: round(d - 1.2269 * p), p, ld: b, a: s }, 'bout'))),
+    [FASTEN('din_en_iso_4014', 'Spoed, kop, sleutelwijdte en draadlengte')], 'De lengte in de naam is die onder de kop; de maat l telt de kop mee. De kerndiameter volgt uit de spoed. De lengten zijn een keuze uit de norm.'),
+);
 
 const valueOf = ([parameter, v]) => ({ parameter, ...(typeof v === 'number' ? { number: v } : { text: v }) });
 const folder = '/library/nl/bevestigingsmiddelen';

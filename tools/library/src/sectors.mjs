@@ -8,13 +8,14 @@ const INDOORS = ['building', 'mep'];
 
 const KINDS = {
   profiles: BOTH, worldprofiles: BOTH, reinforcement: BOTH, beams: BOTH, columns: BOTH, foundations: BOTH, sheetpiles: BOTH, connections: BOTH,
-  track: INFRA, systems: BUILDING, walls: BUILDING, floors: BUILDING, roofs: BUILDING, windows: BUILDING, parts: BUILDING, timber: BUILDING, precast: BUILDING, masonry: BUILDING, stairs: BUILDING, fasteners: BUILDING, furniture: BUILDING,
+  track: INFRA, paving: INFRA, systems: BUILDING, walls: BUILDING, floors: BUILDING, roofs: BUILDING, windows: BUILDING, parts: BUILDING, timber: BUILDING, precast: BUILDING, masonry: BUILDING, stairs: BUILDING, fasteners: BUILDING, furniture: BUILDING,
   ventilation: MEP, plumbing: MEP, electrical: MEP, services: MEP,
 };
 const FAMILIES = [
   [/^nl-(kelder|hoedligger|funderingsbalk$)/, BUILDING],
   [/^nl-(betonlaag|ballastlaag|aanvulling|stapelblok|betontegel|stelconplaat)$/, BOTH],
-  [/^nl-put-beton$/, ['infra', 'mep']],
+  [/^nl-(put-beton|straatkolk|trottoirkolk|lichtmast)$/, ['infra', 'mep']],
+  [/^nl-(afzetpaal-beton|rolcontainer)$/, BOTH],
   [/^nl-(bout-moer|doorsteekanker|chemisch-anker|betonschroef)$/, SECTORS],
   [/^nl-liftkooi$/, INDOORS],
 ];

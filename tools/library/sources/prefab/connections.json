@@ -1,7 +1,7 @@
 {
   "consulted": "2026-12-22",
   "sources": {
-    "3bm": { "name": "3BM-bibliotheek, families voor constructief prefab beton", "note": "Maten en merknummers per type uitgelezen; de bestanden zelf staan niet in deze repository." },
+    "3bm": { "name": "3BM-bibliotheek, onderdelen voor constructief prefab beton", "note": "Maten en merknummers per type uitgelezen; de bestanden zelf staan niet in deze repository." },
     "hakron": { "name": "Hakron, Technische documentatie, versie 3.0 (10-09-16)", "url": "https://www.hakron.nl", "sha256": "019a5021f6652e9b5bf23a12c15d216510069d4f55a6655f45e3b00b2121a888" }
   },
   "bolts": {
