@@ -21,15 +21,18 @@ const texts = (d, shown = VIEWS[0], marked = shown, extra = []) => {
 const boxOfNote = (n) => { const w = Math.max(...n.lines.map((l) => textWidth(l, n.height))); const x = n.side === 'left' ? n.at[0] - w : n.at[0]; return [x, n.at[1] - n.high / 2, x + w, n.at[1] + n.high / 2]; };
 const apart = (a, b) => a[2] <= b[0] || b[2] <= a[0] || a[3] <= b[1] || b[3] <= a[1];
 
+const markOf = (d, note) => d.all.find((p) => p.component.id === note.component)?.component.mark?.[0].text ?? '';
+
 test('every type that shows is named once: in a build-up or in a note', () => {
   for (const d of details) for (const shown of VIEWS) {
     const { lists, notes } = texts(d, shown);
     const listed = new Set(lists.flatMap((l) => l.rows.map((r) => r.type).filter(Boolean)));
-    const types = new Set(d.all.filter(shown).map((p) => p.component.type));
+    const types = new Set(d.all.filter(shown).map((p) => `${p.component.type} ${p.component.mark?.[0].text ?? ''}`));
     const own = notes.filter((n) => !n.behind);
     // A foil under another layer has no spot of its own to point at.
     assert.ok(listed.size + own.length >= types.size - 1, `${d.detail.id}: ${listed.size} + ${own.length} for ${types.size} types`);
-    assert.equal(new Set(own.map((n) => n.type)).size, own.length);
+    // Reinforcement of one type has a note for each of its marks.
+    assert.equal(new Set(own.map((n) => `${n.type} ${markOf(d, n)}`)).size, own.length, `${d.detail.id}: ${own.map((n) => n.lines.join(' ')).sort().join(' | ')}`);
     for (const n of own) {
       assert.ok(!listed.has(n.type), `${d.detail.id}: ${n.lines} is named twice`);
       assert.ok(d.all.some((p) => p.component.id === n.component && p.component.type === n.type));
@@ -172,7 +175,9 @@ test('leaders do not cross, also with a second line in the notes', () => {
 });
 
 test('the drawing file holds the notes, each linked to its component', () => {
-  for (const d of details) {
+  for (const whole of details) {
+    // The file holds the architectural drawing: no reinforcement.
+    const d = { ...whole, all: whole.all.filter((p) => p.component.group !== 'rebar') };
     const { detail } = d;
     const drawn = json(`nl/details/${detail.id}/2d.ifcx`).data;
     const noteLayer = drawn.find((n) => n.attributes?.['ifccad::layer']?.name === 'Tekst').path;

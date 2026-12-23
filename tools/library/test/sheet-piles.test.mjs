@@ -114,12 +114,12 @@ test('a section of the handbook is made once, and one whose drawing does not fit
   assert.match(larssen.provenance.note, /hartlijn/);
 });
 
-test('a hatch that fits the thickness draws whole crosses from face to face', () => {
+test('a hatch that fits the thickness draws one zigzag from face to face', () => {
   const hatch = { key: 'nen47-17', fit: 'thickness', families: [{ angle: 120, base: [0, 0], spacing: 1 }, { angle: 60, base: [0, 0], spacing: 1 }] };
   const families = familiesFor(hatch, { x0: 0, y0: 0, x1: 1000, y1: 110 }, 10);
   assert.deepEqual(families.map((f) => Math.round(f.angle)), [60, 120]);
-  // A line under 60 degrees crosses 110 mm in 110 / tan(60) along the wall; there a cross begins again, so the crosses join up; one more lies halfway.
-  close(families[0].spacing / Math.sin(Math.PI / 3), 110 / Math.tan(Math.PI / 3) / 2, 1e-3);
+  // A line under 60 degrees crosses 110 mm in 110 / tan(60) along the wall; there the line that leans the other way takes over, and a tooth of the zigzag takes twice that.
+  close(families[0].spacing / Math.sin(Math.PI / 3), (2 * 110) / Math.tan(Math.PI / 3), 1e-3);
   assert.deepEqual(families[0].base, [0, 0]);
   const upright = familiesFor(hatch, { x0: 0, y0: 0, x1: 110, y1: 1000 }, 10);
   assert.deepEqual(upright.map((f) => Math.round(f.angle)), [150, 210]);

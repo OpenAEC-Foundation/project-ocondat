@@ -19,14 +19,18 @@ export const STANDARDS = [
   { key: 'nen47', names: { nl: 'NEN 47', en: 'NEN 47', de: 'NEN 47', fr: 'NEN 47' }, set: 'nen47' },
   { key: 'openaec', names: { nl: 'NEN 47 in kleur', en: 'NEN 47 in colour', de: 'NEN 47 in Farbe', fr: 'NEN 47 en couleur' }, set: 'openaec' },
 ];
-// Insulation is hatched with crossing lines under 60 degrees. The source draws
-// them under 45: here the tile is made as much higher as that takes.
+// Insulation is hatched with one zigzag under 60 degrees over its thickness. The
+// source draws crossing lines under 45: here the tile is as much higher as that takes.
 const INSULATION = 1.5 * Math.tan(Math.PI / 3);
 for (const hatch of source.hatches.filter((h) => h.sign === 17)) {
   hatch.tile = [1.5, Number(INSULATION.toFixed(6))];
-  // In a layer the crossing lines run from face to face.
+  // In a layer the lines run from face to face.
   hatch.fit = 'thickness';
   hatch.marks = hatch.marks.map((mark) => ({ ...mark, points: mark.points.map(([x, y]) => [x, y === 0 ? 0 : hatch.tile[1]]) }));
+  hatch.families = familiesOf(hatch);
+  const [w, h] = hatch.tile;
+  hatch.tile = [2 * w, h];
+  hatch.marks = [[[0, h], [w, 0]], [[w, 0], [2 * w, h]]].map((points) => ({ ...hatch.marks[0], points }));
 }
 // The source draws its line hatches so close together that they turn grey in print.
 // Those with a small tile are drawn wider apart here, with lines as thin as they were.
@@ -40,6 +44,8 @@ for (const hatch of source.hatches.filter((h) => h.sign <= 22 && ![10, 11, 17, 2
 }
 // A finish fills its own thickness, just like insulation.
 for (const hatch of source.hatches.filter((h) => [10, 11].includes(h.sign))) hatch.fit = 'thickness';
+// Wood cut lengthwise has lines along the grain; a board has lines square to its faces.
+for (const hatch of source.hatches.filter((h) => [14, 16].includes(h.sign))) hatch.fit = hatch.sign === 14 ? 'along' : 'across';
 // Gravel, water and glass are drawn anew: the source has one black disc for
 // gravel, and lines that do not look like water or glass.
 const line = (points, width = 0.18, colour = [0, 0, 0]) => ({ kind: 'line', points, width, colour });
@@ -61,6 +67,11 @@ const DRAWN = {
   29: { tile: [12, 12], marks: [[[1, 5], [5, 1]], [[1.8, 6.2], [6.2, 1.8]], [[3.4, 6.6], [5.4, 4.6]], [[7, 11], [11, 7]], [[7.8, 12.2 - 0.4], [11.8, 7.8]], [[8.9, 7.1], [10.1, 5.9]]].map((points) => line(points, 0.18, [70, 95, 105])) },
 };
 for (const hatch of source.hatches.filter((h) => DRAWN[h.sign])) Object.assign(hatch, DRAWN[hatch.sign], { scale: [1, 1], angle: 0 });
+// The source has no plywood. Its veneers lie crosswise: hatched and blank in turn.
+source.hatches.splice(source.hatches.findIndex((h) => h.key === 'nen47-14') + 1, 0, {
+  key: 'nen47-14a', set: 'nen47', sign: 14, names: { nl: 'triplex en ander gelamineerd plaatmateriaal', en: 'plywood and other laminated board', de: 'Sperrholz und andere Schichtplatten', fr: 'contreplaqué et autres panneaux stratifiés' },
+  tile: [2, 3], angle: 0, scale: [1, 1], fit: 'thickness', marks: [[[0, 1], [2, 1]], [[0, 2], [2, 2]], [[0, 1], [1, 0]], [[0, 3], [1, 2]]].map((points) => line(points, 0.1)),
+});
 export const hatches = () => source.hatches;
 
 export function build() {
@@ -84,7 +95,7 @@ export function build() {
               { name: 'Open BIM Suite, crates/bim-library/data/hatches-nl.json', url: 'https://github.com/OpenAEC-Foundation/open-bim-suite', consulted: DATE, use: 'De arceringen' },
               { name: 'INB-Template, arceerpatronen voor tekeningen op schaal 1:50', consulted: DATE, use: 'De oorspronkelijke patronen' },
             ],
-            note: 'Een arcering is een tegel met tekens, in millimeters op papier met y naar beneden; de tegel wordt naast elkaar gelegd, geschaald en daarna met de klok mee gedraaid. Arceringen die uit hele lijnen bestaan, hebben ook hun lijnfamilies: evenwijdige lijnen op vaste afstand, met y naar boven. Isolatie (teken 17) is hier onder 60 graden gearceerd; de bron tekent haar onder 45. De lijnen staan hier verder uit elkaar dan in de bron. Grind, water en glas (tekens 27, 28 en 29) zijn opnieuw getekend.',
+            note: 'Een arcering is een tegel met tekens, in millimeters op papier met y naar beneden; de tegel wordt naast elkaar gelegd, geschaald en daarna met de klok mee gedraaid. Arceringen die uit hele lijnen bestaan, hebben ook hun lijnfamilies: evenwijdige lijnen op vaste afstand, met y naar boven. Isolatie (teken 17) is hier één zigzag onder 60 graden over de hele dikte; de bron tekent kruisende lijnen onder 45. De lijnen staan hier verder uit elkaar dan in de bron. Grind, water en glas (tekens 27, 28 en 29) zijn opnieuw getekend.',
           },
         },
       },
@@ -94,7 +105,7 @@ export function build() {
         attributes: { 'openaec::label': s.names.nl, 'openaec::hatchstandard': s },
       })),
       ...source.hatches.map((h) => {
-        const families = familiesOf(h);
+        const families = h.families ?? familiesOf(h);
         return {
           path: hatchPath(h),
           attributes: {

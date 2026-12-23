@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readFamily, resolve } from './src/engine.mjs';
-import { behindOf, checkDetail, compose, familyPath, readDetail } from './src/detail.mjs';
+import { behindOf, castPieces, checkDetail, compose, familyPath, readDetail } from './src/detail.mjs';
 import { breakLines, cutLine, cutOff, frameOf, measuresOf, textsOf, textWords, wordsOf } from './src/sheet.mjs';
 import { sectionStyle } from './src/hatch.mjs';
 import { IFCCAD_ID, SCHEMA_ID, detailDrawing, header, readMaterials, representations, serialize, sha256 } from './src/ifcx.mjs';
@@ -95,12 +95,15 @@ function sheetLines(detail, parts, behind, breaks) {
 export function derivedFiles(library) {
   const families = new Map(library.families.map((f) => [f.family.path, f.family]));
   const details = library.details.map(({ file, text, detail }) => {
-    const parts = compose(detail, families);
+    // The drawing is the architectural view; reinforcement belongs to the structural one.
+    const parts = compose(detail, families).filter((p) => p.component.group !== 'rebar');
     const behind = behindOf(detail, families, parts);
     const breaks = breakLines(detail, parts, behind);
+    const cast = castPieces(parts);
+    const own = (part, loops) => { const piece = cast.find((c) => c.parts.includes(part)); return !piece ? loops : piece.parts[0] === part ? piece.loops : []; };
     const profiles = parts.flatMap((part) => part.profiles.map((p) => {
-      const { hatch } = sectionStyle(part.family, { material: p.material }, library.materials, library.hatches);
-      return { ...p, loops: p.open ? p.loops : p.loops.map((loop) => cutOff(loop, breaks)).filter((loop) => loop.length > 2), layer: library.materials.get(p.material)?.category === 'insulation' ? 'insulation' : 'section', ...(hatch ? { hatch } : {}), depicts: part.component.type };
+      const { hatch } = sectionStyle(part.family, { material: p.material, grain: p.grain }, library.materials, library.hatches);
+      return { ...p, loops: p.open ? p.loops : own(part, p.loops).map((loop) => cutOff(loop, breaks)).filter((loop) => loop.length > 2), layer: library.materials.get(p.material)?.category === 'insulation' ? 'insulation' : 'section', ...(hatch ? { hatch } : {}), depicts: part.component.type };
     }));
     return { file: `${dirname(file)}/2d.ifcx`, content: detailDrawing(detail, profiles.filter((p) => p.loops.length), text, sheetLines(detail, parts, behind, breaks)) };
   });
@@ -259,8 +262,8 @@ function writeDist(library, derived, target) {
       id: detail.id, path: detail.path, version: detail.version, subject: detail.subject, status: detail.status, license: detail.license,
       names: Object.fromEntries(detail.names.map((n) => [n.language, n.text])),
       descriptions: Object.fromEntries(detail.descriptions.map((n) => [n.language, n.text])),
-      families: [...new Set([...detail.components, ...detail.behind].map((c) => familyPath(c.type)))],
-      uses: [...new Set([...detail.components, ...detail.behind].map((c) => c.type))],
+      families: [...new Set([...detail.source.components, ...detail.source.behind].map((c) => familyPath(c.type)))],
+      uses: [...new Set([...detail.source.components, ...detail.source.behind].map((c) => c.type))],
       files: { detail: publish(`${base}/detail.ifcx`, text), '2d': publish(`${base}/2d.ifcx`, derived.find((d) => d.file === `${dirname(file)}/2d.ifcx`).content) },
     };
   });

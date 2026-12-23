@@ -20,7 +20,7 @@ test('details, parts and properties are the ones their scripts write', () => {
 });
 
 test('a detail holds references only, no shapes', () => {
-  assert.equal(library.details.length, 15);
+  assert.equal(library.details.length, 25);
   for (const { document, detail } of library.details) {
     for (const node of document.data.slice(1)) assert.match(Object.keys(node.attributes).join(), /^openaec::detail::(component|behind)$/, node.path);
     assert.doesNotMatch(JSON.stringify(document.data), /ifccad::|"loops"|"vertices"|"outline"/);
@@ -52,10 +52,11 @@ test('a change in the library shows in the detail', () => {
 
 test('views only name groups that exist, and cover every group', () => {
   const views = library.viewSource.document.data.map((n) => n.attributes['openaec::detail::view']);
-  assert.deepEqual(views.map((v) => v.id), ['bouwkundig', 'hsb', 'constructief', 'architectonisch', 'warmte', 'brand']);
+  assert.deepEqual(views.map((v) => v.id), ['bouwkundig', 'hsb', 'constructief', 'architectonisch', 'luchtdicht', 'warmte', 'brand']);
   const groups = new Set(library.details.flatMap((d) => d.detail.components.map((c) => c.group)));
   for (const v of views) for (const g of [...v.full, ...v.faint]) assert.ok(groups.has(g), `${v.id}: ${g}`);
-  for (const g of groups) assert.ok(views[0].full.includes(g), g);
+  // Reinforcement shows in the structural view only.
+  for (const g of groups) assert.ok(views.find((v) => v.id === (g === 'rebar' ? 'constructief' : 'bouwkundig')).full.includes(g), g);
 });
 
 test('psi closes the heat balance and does not change with a finer grid', () => {
