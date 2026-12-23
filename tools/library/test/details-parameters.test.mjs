@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadLibrary } from '../build.mjs';
-import { buildUp, compose, defaultsOf, heatOf, offered, settled, vary } from '../src/detail.mjs';
+import { buildUp, compose, crossOf, defaultsOf, heatOf, hiddenOf, offered, settled, vary } from '../src/detail.mjs';
 
 const library = loadLibrary();
 const families = new Map(library.families.map((f) => [f.family.path, f.family]));
@@ -89,8 +89,38 @@ test('the foot of a cavity wall keeps its cavity open and drains it', () => {
     assert.equal(Math.round(xs('/baksteen-')[0] - xs('/xps-')[1]), 40, id);
     assert.deepEqual(xs('/epdm-2').map(Math.round), [xs('/xps-')[1], xs('/baksteen-')[1]].map(Math.round), id);
     assert.equal(parts.filter((p) => p.component.type.includes('/rollaag-')).length, 1, id);
-    assert.equal(parts.filter((p) => p.component.type.includes('/stootvoeg/')).length, 1, id);
+    // Open joints on the membrane, and in the lowest course where the open cavity ends.
+    assert.equal(parts.filter((p) => p.component.type.includes('/stootvoeg/')).length, 2, id);
+    assert.ok(parts.filter((p) => p.component.type.includes('/stootvoeg/')).every((p) => hiddenOf(p).length === 6), id);
+    const soldier = parts.find((p) => p.component.type.includes('/rollaag-'));
+    assert.equal(crossOf(soldier, parts).length, 2, id);
+    assert.ok(!parts.some((p) => p.component.type.includes('/kimblok-')), id);
     assert.ok(!make(find(id), { rollaag: 0 }).parts.some((p) => p.component.type.includes('/rollaag-')), id);
+  }
+});
+
+test('a shallow foundation has a narrower rib on its strip, with its sizes and the level of its underside', () => {
+  const box = (p) => [0, 1].flatMap((k) => { const v = p.profiles.flatMap((q) => q.loops.flat()).map((q) => q[k]); return [Math.min(...v), Math.max(...v)]; });
+  // Below the old wall at an extension the beam that is there stays.
+  for (const { detail } of foundations.filter((d) => d.detail.id !== 'fundering-aanbouw-woning')) {
+    const { detail: own, parts } = make(detail, { fundering: 0 });
+    const all = (part) => parts.filter((p) => p.component.type.includes(part)).map(box);
+    const [[rib], [strip], nibs] = ['/funderingsrib/', '/betonlaag/types/strook-', '/oplegnok/'].map(all);
+    assert.ok(!all('/funderingsbalk/').length && rib[1] - rib[0] < 500, detail.id);
+    assert.ok(strip[0] < rib[0] && strip[1] > rib[1] && Math.abs(strip[3] - rib[2]) < 0.01, detail.id);
+    for (const nib of nibs) assert.ok(nib[0] >= rib[0] - 0.01 && nib[1] <= rib[1] + 0.01, detail.id);
+    assert.deepEqual(own.levels.filter((l) => /^(funderingsrib|funderingsbalk|betonlaag)-/.test(l.component) && l.when === 'fundering == 0').map((l) => l.names[0].text), ['bk. rib', 'bk. strook', 'ok. strook'], detail.id);
+    const width = own.sizes.find((s) => s.along === 'x');
+    assert.deepEqual(width.stops.map(Math.round), [strip[0], rib[0], rib[1], strip[1]].map(Math.round), detail.id);
+  }
+});
+
+test('a nib stands tight against the end of its slab', () => {
+  const xs = (p) => { const v = p.profiles.flatMap((q) => q.loops.flat()).map((q) => q[0]); return [Math.min(...v), Math.max(...v)]; };
+  for (const { detail } of foundations) for (const values of [{}, ...(detail.parameters.some((p) => p.name === 'binnenblad') ? [{ binnenblad: 1 }, { binnenblad: 2 }] : [])]) {
+    const { parts } = make(detail, values);
+    const ends = parts.filter((p) => /\/betonlaag\/types\/kanaalplaat-/.test(p.component.type)).flatMap(xs);
+    for (const nib of parts.filter((p) => p.component.type.includes('/oplegnok/')).map(xs)) assert.ok(ends.some((x) => nib.some((n) => Math.abs(n - x) < 0.01)), `${detail.id} ${JSON.stringify(values)}`);
   }
 });
 

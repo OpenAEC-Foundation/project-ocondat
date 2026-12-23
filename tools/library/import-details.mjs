@@ -117,17 +117,33 @@ const batten = (x, y, length) => beyond('cladding', 'houten-deel/18x46', 'bottom
  * its right side at x + 500, or with `both` its middle. `L` is the width of the drawing, `beside` the
  * ground on the other side. With `cast` the inner leaf can be a concrete wall on the beam, from `cast.x`:
  * the floor then ends there, on nibs of its own. Put it after the floor in a detail.
+ *
+ * A shallow foundation has no beam but a narrower rib on a strip. In a facade the rib lies below the
+ * floor and the inner leaf, up to `to`; the insulation and the outer leaf, with its outside at `face`,
+ * run on down to the strip (see `deep`). Below a beam that is already there the strip is all that changes.
  */
 const SINK = 310;
 /** Nibs of 200 long at centres of 1000 along the wall. */
 const AT_NIBS = { spacing: 1000, length: 200 };
 const SETTING = ['stelruimte 10 mm', 'setting space 10 mm'];
-const footing = (x, y, L, to, nibs, beside, { both = false, cast, existing = false } = {}) => {
-  const W = 'balkbreedte';
+const SHALLOW = 'fundering == 0';
+/** The width of the beam or the rib, its right side and what that moves along with. */
+const beamAt = (x, { both, to, existing }) => {
   const right = x + 500;
+  const W = existing ? 'balkbreedte' : `if(${SHALLOW}, ribbreedte, balkbreedte)`;
+  const R = both || existing ? `${right}` : `if(${SHALLOW}, ${to}, ${right})`;
+  return { W, R, anchor: both ? { mean: [x, right] } : existing ? right : { shallow: to, piles: right } };
+};
+/** What stands on the beam outside the rib runs on down to the strip. */
+const deep = (row, size = 'L') => ({ ...row, formulas: [...(row.formulas ?? []), { at: 'position.1', expression: `${row.position[1]} - if(${SHALLOW}, 500, 0)` }, ...(row.free?.y === 'still' ? [] : [{ at: `values.${size}`, expression: `${row.values[size]} + if(${SHALLOW}, 500, 0)` }])] });
+/** How far the strip reaches past the rib and the outer leaf, and past a rib in the middle. */
+const TOE = 150;
+const TOES = 200;
+const footing = (x, y, L, to, nibs, beside, { both = false, cast, existing = false, face } = {}) => {
+  const right = x + 500;
+  const { W, R, anchor } = beamAt(x, { both, to, existing });
   // Where the beam starts, its middle and its right side; `anchor` is what they move along with.
-  const [from, middle, end] = both ? [`${x + 250} - ${W} / 2`, `${x + 250}`, `${x + 250} + ${W} / 2`] : [`${right} - ${W}`, `${right} - ${W} / 2`, `${right}`];
-  const anchor = both ? { mean: [x, right] } : right;
+  const [from, middle, end] = both ? [`${x + 250} - ${W} / 2`, `${x + 250}`, `${x + 250} + ${W} / 2`] : [`${R} - ${W}`, `${R} - ${W} / 2`, R];
   const on = (row, expression) => ({ ...row, free: { ...row.free, x: { anchor } }, formulas: [{ at: 'position.0', expression }, ...(row.formulas ?? [])] });
   const still = (row) => ({ ...row, free: { ...row.free, y: 'still' } });
   const bar = (d, at, expression, cy, mark) => on(flat('rebar', `wapeningsdoorsnede/b500-${d}`, at, cy, null, { mark }), expression);
@@ -136,7 +152,7 @@ const footing = (x, y, L, to, nibs, beside, { both = false, cast, existing = fal
   const over = (group, ref, high, until, more) => {
     const own = flat(group, ref, x, y + (high ? 510 : 500), until - x, more);
     const free = on(own, from);
-    const base = both ? W : `${until - right} + ${W}`;
+    const base = both ? W : `${until} - ${R} + ${W}`;
     return { ...free, free: { x: { anchor, until }, y: 'still' }, formulas: [...free.formulas, { at: 'values.L', expression: base }, ...(high ? [{ at: 'values.d', expression: 'EXTRA' }] : [])] };
   };
   /** In cast concrete with two leaves: the layer on the beam, on either side of the walls. */
@@ -150,12 +166,15 @@ const footing = (x, y, L, to, nibs, beside, { both = false, cast, existing = fal
     return [
       ...(both && when === CAST ? aside('insulation', 'isolatielaag/steenwol-10', false, { mark: SETTING }) : [over('insulation', 'isolatielaag/steenwol-10', false, until, { mark: SETTING })]).map(only),
       ...(both && when === CAST ? aside('insulation', 'opvulling/eps', true, { values: { L: 150, d: 50 } }) : [over('insulation', 'opvulling/eps', true, until, { values: { L: until - x, d: 50 } })]).map((r) => ({ ...r, when: when === CAST ? 'if(binnenblad == 2, EXTRA, 0) > 0' : when ? 'if(binnenblad == 2, 0, EXTRA) > 0' : 'EXTRA > 0' })),
-      ...list.flatMap((n) => [only({ ...up('nib', 'oplegnok/beton-120', n, y + 510, 150, { mark: ['oplegnok, h.o.h. 1000 mm', 'bearing nib, at 1000 mm'] }), free: { x: { anchor: n }, y: 'foot' } }), only(still(flat('nib', 'strook/mortel-10', n, y + 500, 120, { free: { x: { anchor: n } }, mark: ['ondersabeling van de nok, 10 mm', 'grout below the nib, 10 mm'] })))]),
+      ...list.flatMap(([n, edge]) => [only({ ...up('nib', 'oplegnok/beton-120', n, y + 510, 150, { mark: ['oplegnok, h.o.h. 1000 mm', 'bearing nib, at 1000 mm'] }), free: { x: { anchor: edge }, y: 'foot' } }), only(still(flat('nib', 'strook/mortel-10', n, y + 500, 120, { free: { x: { anchor: edge } }, mark: ['ondersabeling van de nok, 10 mm', 'grout below the nib, 10 mm'] })))]),
     ];
   };
   const around = beside.map((r) => {
-    if (!both || r.position[0] !== right) return r;
+    // Beside a rib the ground outside is one piece, from the strip up.
+    if (face && r.position[0] === face) return deep(r, 'd');
+    if (r.position[0] !== right) return r;
     const far = right + r.values.L;
+    if (!both) return existing ? r : { ...r, when: 'fundering == 1' };
     return { ...on(r, end), free: { x: { anchor, until: far } }, formulas: [{ at: 'position.0', expression: end }, { at: 'values.L', expression: `${far - x - 250} - ${W} / 2` }] };
   });
   const cx = x + 250;
@@ -170,8 +189,10 @@ const footing = (x, y, L, to, nibs, beside, { both = false, cast, existing = fal
   return [
     flat('ground', 'aanvulling/zand', 0, y - 440, 0, { values: { L, d: 440 } }), { ...flat('ground', 'kruipruimte/leeg', 0, y, 0, { values: { L: x, d: 510 } }), free: { x: { anchor: 0, until: anchor } }, formulas: [{ at: 'values.L', expression: from }] }, ...around, ...box,
     { ...on(up('pile', 'heipaal/vierkant-290', cx - 145, y - 130 - SINK, 130 + SINK), `${middle} + paalmaat / 2`), typeBy: 'heipaal/vierkant-{paalmaat}', variants: [{ when: 'paaltype == 1', typeBy: 'heipaal/rond-{paalmaat}' }] },
-    { ...on(flat('pile', 'betonlaag/strook-200', cx - 450, y - 200, 900), `${middle} - ${W} / 2 - 200`), formulas: [{ at: 'position.0', expression: `${middle} - ${W} / 2 - 200` }, { at: 'values.L', expression: `${W} + 400` }], when: 'fundering == 0' },
-    { ...on(flat('structure', 'funderingsbalk/500x500', x, y), from), typeBy: `funderingsbalk/{${W}}x500` },
+    both || existing
+      ? { ...on(flat('pile', 'betonlaag/strook-200', cx - 450, y - 200, 900), `${middle} - ${W} / 2 - ${TOES}`), formulas: [{ at: 'position.0', expression: `${middle} - ${W} / 2 - ${TOES}` }, { at: 'values.L', expression: `${W} + ${2 * TOES}` }], when: SHALLOW }
+      : { ...flat('pile', 'betonlaag/strook-200', to - 300 - TOE, y - 200, face - to + 300 + 2 * TOE), free: { x: { anchor: to, until: face }, y: 'still' }, formulas: [{ at: 'position.0', expression: `${to - TOE} - ribbreedte` }, { at: 'values.L', expression: `${face - to + 2 * TOE} + ribbreedte` }], when: SHALLOW },
+    { ...on(flat('structure', 'funderingsbalk/500x500', x, y), from), typeBy: 'funderingsbalk/{balkbreedte}x500', ...(existing ? {} : { variants: [{ when: SHALLOW, typeBy: 'funderingsrib/{ribbreedte}x500' }] }) },
     ...[-95, 95].map((dx) => ({ ...on(up('rebar', 'wapeningsstaaf/b500-12', cx + dx - 6, y, 400, { mark: ['stekken 4\u00d812', 'starters 4\u00d812'] }), `${middle} + ${dx + 6}`), when: 'wapening * fundering == 1' })),
     ...bearing(nibs, to, cast && MASONRY), ...(cast ? bearing(cast.nibs, cast.x, CAST) : []),
     { ...on(flat('rebar', 'beugel/8-430x430', x + 35, y + 35, null, { mark: legs }), `${from} + 35`), typeBy: `beugel/8-{${W} - 70}x430` },
@@ -181,12 +202,21 @@ const footing = (x, y, L, to, nibs, beside, { both = false, cast, existing = fal
   ];
 };
 /** The dimensions of the beam; they follow its width. */
-const cageSizes = (x, y, b, h, { both = false } = {}) => {
-  const anchor = both ? { mean: [x, x + b] } : x + b;
-  const [from, end] = both ? [`${x + b / 2} - balkbreedte / 2`, `${x + b / 2} + balkbreedte / 2`] : [`${x + b} - balkbreedte`, `${x + b}`];
-  return [{ along: 'x', at: y - 80, stops: [x, x + b], group: 'rebar', free: { anchor, stops: [from, end] } }, { along: 'y', at: x - 60, stops: [y, y + h], group: 'rebar', free: { anchor, at: `${from} - 60` } }];
+const cageSizes = (x, y, b, h, { both = false, existing = false, to, face } = {}) => {
+  const { W, R, anchor } = beamAt(x, { both, to, existing });
+  const [from, end] = both ? [`${x + b / 2} - ${W} / 2`, `${x + b / 2} + ${W} / 2`] : [`${R} - ${W}`, R];
+  const beam = existing ? {} : { when: 'fundering == 1' };
+  const cage = [{ along: 'x', at: y - 80, stops: [x, x + b], group: 'rebar', free: { anchor, stops: [from, end] }, ...beam }, { along: 'y', at: x - 60, stops: [y, y + h], group: 'rebar', free: { anchor, at: `${from} - 60` }, ...beam }];
+  if (existing) return cage;
+  // On a strip: its width with the rib in it, and the heights of both.
+  const out = both ? [[`${from} - ${TOES}`, anchor], [`${end} + ${TOES}`, anchor]] : [[`${from} - ${TOE}`, anchor], [`${face + TOE}`, face]];
+  return [...cage,
+    { along: 'x', at: y - 280, stops: [x - 200, x, x + b, x + b + 200], group: 'pile', free: { anchor, stops: [out[0], from, end, out[1]] }, when: SHALLOW },
+    { along: 'y', at: x - 260, stops: [y - 200, y, y + h], group: 'pile', free: { anchor, at: `${out[0][0]} - 60` }, when: SHALLOW }];
 };
-const BEAM = [OVER('funderingsbalk-1', 'funderingsbalk', 'foundation beam'), UNDER('funderingsbalk-1', 'funderingsbalk', 'foundation beam')];
+const OLD_BEAM = [OVER('funderingsbalk-1', 'funderingsbalk', 'foundation beam'), UNDER('funderingsbalk-1', 'funderingsbalk', 'foundation beam')];
+/** `STRIP` stands for the strip footing, whatever its number is. */
+const BEAM = [...OLD_BEAM.map((l) => ({ ...l, when: 'fundering == 1' })), { ...OVER('funderingsbalk-1', 'rib', 'rib'), when: SHALLOW }, { ...OVER('STRIP', 'strook', 'strip'), when: SHALLOW }, { ...UNDER('STRIP', 'strook', 'strip'), when: SHALLOW }];
 const SLAB = UNDER('betonlaag-1', 'kanaalplaat', 'hollow-core slab');
 const NIBS = ['De kanaalplaat ligt op nokken; tussen de nokken loopt de isolatie door. Een nok is 120 x 200 mm en ze liggen hart op hart 1000 mm. Ze tellen in de psi-waarde mee: ter plaatse van de nok is met de gemiddelde lambda over de lengte gerekend. De temperatuurfactor is daarmee ook een gemiddelde; bij de nok zelf is hij iets lager. Afstand en maat van de nokken geeft de leverancier.', 'The slab bears on nibs; between them the insulation runs on. A nib is 120 x 200 mm and they lie at 1000 mm centres. They count in the psi value: at a nib the mean lambda along the length was used. The temperature factor is a mean as well; at the nib itself it is slightly lower. The supplier gives their spacing and size.'];
 const LOWERED = ['De fundering wijkt af van de oorspronkelijke tekening: de balk ligt lager en de vloer is een geïsoleerde kanaalplaat op nokken.', 'The foundation differs from the original drawing: the beam lies lower and the floor is an insulated hollow-core slab on nibs.'];
@@ -299,11 +329,17 @@ function glassOf(rows, behind) {
  * floor stays where it is: a lower beam gives higher nibs and a filling between them.
  */
 const extraDepth = (choices) => ['(balkpeil - 450)', ...[['dekvloer', 70], ['vloerisolatie', 150], ['zwevend', 20]].filter(([n]) => choices[n]).map(([n, own]) => `(${n} - ${own})`)].join(' - ');
-function beamOf({ choices, right, limit, cast, widths = [500, 600, 700, 800, 900], grown }) {
+function beamOf({ choices, right, limit, cast, widths = [500, 600, 700, 800, 900], grown, existing, wall }) {
   const down = extraDepth(choices);
+  // A beam goes with piles and a rib with a strip.
+  const only = (when, text) => (existing ? text : `if(${when}, ${text}, 9999)`);
+  // The rib carries the walls and the nibs beside a wall of cast concrete.
+  const ribs = right === undefined ? [400, 500, 600] : [300, 350, 400, 450];
+  const least = cast ? 'if(binnenblad == 2, 600, 400)' : wall ? 'if(binnenblad == 2, wanddikte + 130, 300)' : String(ribs[0]);
   return [
-    { name: 'balkbreedte', names: T('Breedte funderingsbalk', 'Width of the foundation beam'), default: 500, unit: 'mm', choices: widths.map((value) => ({ value, names: T(`${value} mm`, `${value} mm`), when: right === undefined ? `${[500, ...(cast ? [`if(binnenblad == 2, ${cast}, 0)`] : []), ...grown].join(' + ')} <= ${value}` : `${[right - value, ...grown].join(' + ')} <= ${limit}` })) },
-    { name: 'balkpeil', names: T('Bovenkant funderingsbalk', 'Top of the foundation beam'), default: 450, unit: 'mm', choices: [400, 450, 500, 550, 600, 650, 700, 750, 850].map((value) => ({ value, names: T(`${value} mm onder peil`, `${value} mm below datum`), when: `${down.replace('balkpeil', String(value))} >= 0` })) },
+    ...(existing ? [] : [{ name: 'ribbreedte', names: T('Breedte van de rib', 'Width of the rib'), default: ribs[0], unit: 'mm', choices: ribs.map((value) => ({ value, names: T(`${value} mm`, `${value} mm`), when: `${only(SHALLOW, least)} <= ${value}` })) }]),
+    { name: 'balkbreedte', names: T('Breedte funderingsbalk', 'Width of the foundation beam'), default: 500, unit: 'mm', choices: widths.map((value) => ({ value, names: T(`${value} mm`, `${value} mm`), when: right === undefined ? `${only('fundering == 1', [500, ...(cast ? [`if(binnenblad == 2, ${cast}, 0)`] : []), ...grown].join(' + '))} <= ${value}` : `${only('fundering == 1', [right - value, ...grown].join(' + '))} <= ${limit}` })) },
+    { name: 'balkpeil', names: T('Bovenkant van de fundering', 'Top of the foundation'), default: 450, unit: 'mm', choices: [400, 450, 500, 550, 600, 650, 700, 750, 850].map((value) => ({ value, names: T(`${value} mm onder peil`, `${value} mm below datum`), when: `${down.replace('balkpeil', String(value))} >= 0` })) },
   ];
 }
 const EPS = [150, 100, 150, 200, 250];
@@ -316,11 +352,19 @@ const EPS = [150, 100, 150, 200, 250];
 const FIXED = new Set(['schroef', 'hoekanker', 'kozijnhout', 'gevelregel', 'isolatieglas', 'heipaal', 'wapeningsdoorsnede', 'wapeningsstaaf', 'haakbeugel']);
 /** Parts that hang on one edge, at their own position: they move along with it, and only follow a thickness in height. */
 const HUNG = new Set(['kanaal']);
-function follow({ stretch = [], choices }, made, rows, behind, detail) {
+function follow({ stretch = [], choices, lifted }, made, rows, behind, detail) {
   const delta = (name) => (name === 'balkpeil' ? `(${extraDepth(choices)})` : `(${name} - ${choices[name][0]})`);
   const beyondAt = (axis, value, but) => stretch.filter((s) => s.axis === axis && value > s.at && s.by !== but).map((s) => delta(s.by));
   /** What an anchor moves: a place, or the middle between two places. */
-  const pulled = (anchor) => { if (!anchor.mean) return beyondAt('x', anchor); const all = anchor.mean.flatMap((v) => beyondAt('x', v)); return all.length ? [`(${all.join(' + ')}) / 2`] : []; };
+  const pulled = (anchor) => {
+    if (anchor.shallow !== undefined) {
+      const [a, b] = [anchor.shallow, anchor.piles].map((v) => beyondAt('x', v).join(' + ') || '0');
+      return a === b ? beyondAt('x', anchor.piles) : [`if(${SHALLOW}, ${a}, ${b})`];
+    }
+    if (!anchor.mean) return beyondAt('x', anchor); const all = anchor.mean.flatMap((v) => beyondAt('x', v)); return all.length ? [`(${all.join(' + ')}) / 2`] : [];
+  };
+  /** The ground outside and what stands just above it go with the finished floor, though they lie lower than its layers. */
+  const lift = (x, y) => (lifted && x >= lifted.x && lifted.ys.includes(y) ? y + lifted.by : y);
   const put = (target, at, value, terms) => {
     if (!terms.length) return;
     const own = target.formulas.find((x) => x.at === at);
@@ -340,7 +384,9 @@ function follow({ stretch = [], choices }, made, rows, behind, detail) {
     const folder = r.ref.split('/')[0];
     const turned = r.rotation === 90 || r.rotation === 270;
     ['x', 'y'].forEach((axis, k) => {
-      const [lo, hi] = [Math.min(...points.map((p) => p[k])), Math.max(...points.map((p) => p[k]))];
+      const outer = Math.min(...points.map((p) => p[0]));
+      const place = (v) => (k ? lift(outer, Math.round(v * 100) / 100) : v);
+      const [lo, hi] = [Math.min(...points.map((p) => p[k])), Math.max(...points.map((p) => p[k]))].map(place);
       const own = r.free?.[axis];
       // The parts of a foundation beam follow its side or middle, and a layer on it runs on up to its own end.
       if (typeof own === 'object' && !own.stay) {
@@ -359,7 +405,7 @@ function follow({ stretch = [], choices }, made, rows, behind, detail) {
       if (own === 'foot') put(r, 'values.L', r.values.L, stretch.filter((s) => s.by === 'balkpeil').map((s) => delta(s.by)));
       const but = own ? 'balkpeil' : undefined;
       const fixed = FIXED.has(folder) || (HUNG.has(folder) && axis === 'x');
-      put(r, `position.${k}`, r.position[k], beyondAt(axis, fixed && !HUNG.has(folder) ? (lo + hi) / 2 : r.position[k], but));
+      put(r, `position.${k}`, r.position[k], beyondAt(axis, fixed && !HUNG.has(folder) ? (lo + hi) / 2 : place(r.position[k]), but));
       const across = stretch.filter((s) => s.axis === axis && lo < s.at && hi > s.at && s.by !== but).map((s) => delta(s.by));
       if (!across.length || fixed) return;
       const lengthwise = (axis === 'x') !== turned;
@@ -391,8 +437,8 @@ function follow({ stretch = [], choices }, made, rows, behind, detail) {
     })));
     (sizes ?? []).forEach((s, i) => {
       if (s.free) {
-        const set = (at, expression) => { own.formulas.push({ at, expression }); put(own, at, 0, pulled(s.free.anchor)); };
-        s.free.stops?.forEach((expression, k) => set(`sizes.${i}.stops.${k}`, expression));
+        const set = (at, expression, anchor = s.free.anchor) => { own.formulas.push({ at, expression }); put(own, at, 0, pulled(anchor)); };
+        s.free.stops?.forEach((stop, k) => set(`sizes.${i}.stops.${k}`, ...[stop].flat()));
         if (s.free.at) set(`sizes.${i}.at`, s.free.at); else move(`sizes.${i}.at`, 'y', s.at);
         if (!s.free.stops) s.stops.forEach((v, k) => move(`sizes.${i}.stops.${k}`, s.along, v));
         return;
@@ -400,7 +446,7 @@ function follow({ stretch = [], choices }, made, rows, behind, detail) {
       move(`sizes.${i}.at`, s.along === 'x' ? 'y' : 'x', s.at); s.stops.forEach((v, k) => move(`sizes.${i}.stops.${k}`, s.along, v)); });
     if (!heat) return;
     heat.cuts.forEach((c, i) => move(`heat.cuts.${i}.at`, axisOf(c.edge), c.at));
-    heat.zones.forEach((z, i) => ['x0', 'y0', 'x1', 'y1'].forEach((key) => move(`heat.zones.${i}.${key}`, key[0], z[key])));
+    heat.zones.forEach((z, i) => ['x0', 'y0', 'x1', 'y1'].forEach((key) => put(own, `heat.zones.${i}.${key}`, z[key], [...beyondAt(key[0], key[0] === 'y' ? lift(z.x0, z[key]) : z[key]), ...(z.deep && key === 'y0' ? [`if(${SHALLOW}, -500, 0)`] : [])])));
     heat.flanks.forEach((f, i) => {
       for (const key of ['inner', 'outer']) if (f[key] !== undefined) move(`heat.flanks.${i}.${key}`, axisOf(f.edge), f[key]);
       if (f.ground) put(own, `heat.flanks.${i}.ground.wall`, f.ground.wall, stretch.filter((s) => s.axis === 'x').map((s) => delta(s.by)));
@@ -433,9 +479,9 @@ const DETAILS = [
     frame: [100, -560, 1200, 1350],
     parts: [
       flat('insulation', 'isolatielaag/eps-150', 0, 320, 870), flat('structure', 'betonlaag/kanaalplaat-200', 0, 470, 870), ...cores(870, 470),
-      ...footing(480, -190, 1241, 870, [740], [flat('ground', 'aanvulling/zand', 980, -190, 0, { values: { L: 261, d: 500 } }), flat('ground', 'aanvulling/zand', 957, 310, 0, { values: { L: 284, d: 360 } })]),
-      up('membrane', 'strook/epdm-2', 870, 310, 680), flat('membrane', 'strook/epdm-2', 872, 310, 85),
-      up('insulation', 'isolatielaag/xps-70', 872, 312, 668), up('board', 'plaat/plint-15', 942, 312, 668),
+      ...footing(480, -190, 1241, 870, [[750, 870]], [flat('ground', 'aanvulling/zand', 980, -190, 0, { values: { L: 261, d: 500 } }), flat('ground', 'aanvulling/zand', 957, 310, 0, { values: { L: 284, d: 360 } })], { face: 957 }),
+      deep(up('membrane', 'strook/epdm-2', 870, 310, 680)), { ...flat('membrane', 'strook/epdm-2', 872, 310, 85), when: 'fundering == 1' },
+      deep(up('insulation', 'isolatielaag/xps-70', 872, 312, 668)), deep(up('board', 'plaat/plint-15', 942, 312, 668)),
       flat('structure', 'strook/mortel-20', 730, 670, 140), up('structure', 'clt-paneel/clt-140-5s', 730, 690, 300),
       up('timber', 'houten-deel/38x235', 730, 990), up('insulation', 'isolatielaag/glaswol-235', 730, 1028, 555),
       flat('insulation', 'isolatielaag/steenwol-20', 0, 670, 691), flat('finish', 'dekvloer/zandcement-70', 0, 690, 684), up('insulation', 'isolatielaag/steenwol-7', 684, 690, 70),
@@ -444,7 +490,7 @@ const DETAILS = [
       foil(INSIDE, 730, 890, 693), tape(730, 890), tape(730, 690), foil(OUTSIDE, 965, 965, 618),
       screw('8x160', 800, 1028, DOWN), fixed('5x60', 718, 722, RIGHT), bolted(660, 673),
     ],
-    behind: [batten(968, 990, 593)], sizes: cageSizes(480, -190, 500, 500),
+    behind: [batten(968, 990, 593)], sizes: cageSizes(480, -190, 500, 500, { to: 870, face: 957 }),
     levels: [PEIL('dekvloer-1'), RAW('betonlaag-1'), SLAB, GRADE('aanvulling-3'), ...BEAM],
     buildUps: [line('gevel', WALL, [600, 1250], [1240, 1250]), line('begane-grondvloer', ['Begane grondvloer', 'Ground floor'], [200, 900], [200, 320])],
     heat: {
@@ -577,9 +623,9 @@ const DETAILS = [
     frame: [130, -510, 1260, 1330],
     parts: [
       flat('insulation', 'isolatielaag/eps-150', 0, 370, 841), flat('structure', 'betonlaag/kanaalplaat-200', 0, 520, 841), ...cores(841, 520),
-      ...footing(530, -140, 1297, 841, [700], [flat('ground', 'aanvulling/zand', 1030, -140, 0, { values: { L: 267, d: 500 } }), flat('ground', 'aanvulling/zand', 1008, 360, 0, { values: { L: 289, d: 418 } })]),
-      up('membrane', 'strook/epdm-2', 841, 360, 680), flat('membrane', 'strook/epdm-2', 843, 360, 165),
-      up('insulation', 'isolatielaag/xps-150', 843, 362, 678), up('board', 'plaat/plint-15', 993, 362, 678),
+      ...footing(530, -140, 1297, 841, [[721, 841]], [flat('ground', 'aanvulling/zand', 1030, -140, 0, { values: { L: 267, d: 500 } }), flat('ground', 'aanvulling/zand', 1008, 360, 0, { values: { L: 289, d: 418 } })], { face: 1008 }),
+      deep(up('membrane', 'strook/epdm-2', 841, 360, 680)), { ...flat('membrane', 'strook/epdm-2', 843, 360, 165), when: 'fundering == 1' },
+      deep(up('insulation', 'isolatielaag/xps-150', 843, 362, 678)), deep(up('board', 'plaat/plint-15', 993, 362, 678)),
       flat('structure', 'strook/mortel-20', 721, 720, 120), up('structure', 'clt-paneel/clt-120-5s', 721, 740, 669),
       up('timber', 'houten-deel/38x170', 841, 1040), up('insulation', 'isolatielaag/glaswol-170', 841, 1078, 331),
       flat('insulation', 'isolatielaag/steenwol-20', 0, 720, 691), flat('finish', 'dekvloer/zandcement-70', 0, 740, 684), up('insulation', 'isolatielaag/steenwol-7', 684, 740, 70),
@@ -587,7 +633,7 @@ const DETAILS = [
       ...rails(1032, 1071), up('cladding', 'plaat/gevelplaat-8', 1060, 1031, 378),
       tape(721, 740), foil(OUTSIDE, 1011, 1020, 389), screw('8x240', 1011, 1059, LEFT), fixed('5x60', 718, 765, RIGHT), bolted(660, 723),
     ],
-    behind: [batten(1014, 1031, 378)], sizes: cageSizes(530, -140, 500, 500),
+    behind: [batten(1014, 1031, 378)], sizes: cageSizes(530, -140, 500, 500, { to: 841, face: 1008 }),
     levels: [PEIL('dekvloer-1'), RAW('betonlaag-1'), SLAB, GRADE('aanvulling-3'), ...BEAM],
     buildUps: [line('gevel', WALL, [600, 1250], [1296, 1250]), line('begane-grondvloer', ['Begane grondvloer', 'Ground floor'], [200, 950], [200, 370])],
     heat: {
@@ -609,7 +655,7 @@ const DETAILS = [
     parts: [
       // Each dwelling has its own floor; the two lie clear of each other below the cavity.
       flat('insulation', 'isolatielaag/eps-150', 0, 320, 888), flat('insulation', 'isolatielaag/eps-150', 908, 320, 709), flat('structure', 'betonlaag/kanaalplaat-200', 0, 470, 888), flat('structure', 'betonlaag/kanaalplaat-200', 908, 470, 709), ...cores(888, 470), ...cores(908, 470, { mirror: true }),
-      ...footing(606, -190, 1617, 1106, [750, 926], [flat('ground', 'kruipruimte/leeg', 1106, -190, 0, { values: { L: 511, d: 510 } })], { both: true }),
+      ...footing(606, -190, 1617, 1106, [[768, 888], [908, 908]], [flat('ground', 'kruipruimte/leeg', 1106, -190, 0, { values: { L: 511, d: 510 } })], { both: true }),
       flat('insulation', 'isolatielaag/steenwol-20', 0, 670, 671), flat('finish', 'dekvloer/zandcement-70', 0, 690, 664), up('insulation', 'isolatielaag/steenwol-7', 664, 690, 70),
       flat('membrane', 'strook/geluidsband-5', 710, 670, 170), up('timber', 'houten-deel/38x170', 710, 675), up('insulation', 'isolatielaag/glaswol-170', 710, 713, 738),
       up('finish', 'plaat/gips-15', 671, 675, 776), up('finish', 'plaat/gips-15', 686, 675, 776), up('board', 'plaat/multiplex-9', 701, 675, 776),
@@ -817,7 +863,7 @@ const DETAILS = [
     buildUps: [line('trappenhuiswand', ['Wand tussen woning en trappenhuis', 'Wall between dwelling and stairwell'], [200, 300], [1000, 300]), line('dak', ['Dak', 'Roof'], [200, 400], [200, 1029])],
     notes: [['De temperatuur in het trappenhuis is niet bekend. Daarom is er geen psi-waarde berekend.', 'The temperature in the stairwell is not known, so no psi value was calculated.'], ['Het afschot is niet getekend.', 'The fall is not drawn.'], ['Het materiaal van de dakisolatie en van de strook in de spouw is een aanname: steenwol.', 'The material of the roof insulation and of the strip in the cavity is an assumption: stone wool.'], ADDED],
   },
-  ...rowHouses({ cores, flat, up, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, MASONRY_ONLY: MASONRY, CAST, AT_NIBS, screw, fixed, bolted, DOWN, LEFT, RIGHT, INSIDE, OUTSIDE, NOTES: { GROUND, REBAR, NIBS, FORMWORK, STUDS, GRIT } }).map((d) => ({ ...d, ...placeOf(d.id, d.shell) })),
+  ...rowHouses({ cores, flat, up, deep, OLD_BEAM, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, MASONRY_ONLY: MASONRY, CAST, AT_NIBS, screw, fixed, bolted, DOWN, LEFT, RIGHT, INSIDE, OUTSIDE, NOTES: { GROUND, REBAR, NIBS, FORMWORK, STUDS, GRIT } }).map((d) => ({ ...d, ...placeOf(d.id, d.shell) })),
   ...renovation({ flat, up, cores, beyond, line, level, OVER, UNDER, PEIL }),
 ];
 
@@ -838,7 +884,7 @@ function detail(given) {
   return write(given);
 }
 
-function write({ made, choices = {}, stretch, shell, beam, own: mine, bearing = false, least, id, number, place, systems, breaks, plane = 'vertical', scale = 5, subject, names, text, frame, parts, behind = [], demolished, buildUps, levels, junctions, heat, notes, sizes }) {
+function write({ made, choices = {}, stretch, shell, beam, own: mine, bearing = false, least, id, number, place, systems, breaks, plane = 'vertical', scale = 5, subject, names, text, frame, parts, behind = [], demolished, buildUps, levels, junctions, heat, notes, sizes, lifted }) {
   const path = `${HOME}/${id}`;
   const counts = {};
   const rows = parts.map((p) => {
@@ -846,18 +892,20 @@ function write({ made, choices = {}, stretch, shell, beam, own: mine, bearing = 
     counts[folder] = (counts[folder] ?? 0) + 1;
     return { ...p, values: { ...p.values }, folder, id: `${folder}-${counts[folder]}` };
   });
+  const strip = rows.find((r) => r.ref === 'betonlaag/strook-200')?.id;
+  levels = levels?.map((l) => (l.component === 'STRIP' ? { ...l, component: strip } : l));
   const beyondRows = behind.map((b, i) => ({ ...b, id: `achter-${i + 1}` }));
   for (const r of [...rows, ...beyondRows]) r.when ??= whenOf(r);
   // Boards that stand upright are cut along their grain.
   for (const r of rows) if (plane === 'vertical' && r.ref === 'plaat/gevelhout-18') r.grain = 'along';
   const glass = glassOf(rows, beyondRows);
   const formulas = [];
-  if (made) follow({ stretch, choices }, made, rows, beyondRows, id)({ frame, buildUps, heat, sizes, plane }, formulas);
+  if (made) follow({ stretch, choices, lifted }, made, rows, beyondRows, id)({ frame, buildUps, heat, sizes, plane }, formulas);
   // `EXTRA` stands for how much lower the beam lies than in the detail itself.
   for (const r of rows) { const fill = (text) => text?.replaceAll('EXTRA', extraDepth(choices)); r.when = fill(r.when) ?? r.when; r.formulas?.forEach((f) => { f.expression = fill(f.expression); }); }
   const shells = shellOf(shell, rows, choices);
   const materials = { ...materialsOf(rows, choices, least), ...shells };
-  const extras = [...(shells.binnenblad ?? []), ...glass, ...(beam ? beamOf({ choices, ...beam, grown: (stretch ?? []).filter((s) => s.axis === 'x' && s.by !== 'balkpeil' && s.at < (beam.right ?? Infinity) && s.at > 0).map((s) => `(${s.by} - ${choices[s.by][0]})`) }) : [])];
+  const extras = [...(shells.binnenblad ?? []), ...glass, ...(beam ? beamOf({ choices, ...beam, wall: Boolean(choices.wanddikte && shell?.cast), grown: (stretch ?? []).filter((s) => s.axis === 'x' && s.by !== 'balkpeil' && s.at < (beam.right ?? Infinity) && s.at > 0).map((s) => `(${s.by} - ${choices[s.by][0]})`) }) : [])];
   const parameters = [...PARAMETERS.slice(0, 4).map((p) => (p.name === 'overspanning' ? { ...p, default: bearing ? 0 : 1 } : p)), ...(shells.binnenblad ?? []), ...Object.entries(choices).sort(([a], [b]) => (b === 'wanddikte') - (a === 'wanddikte')).flatMap((c) => materials[c[0]] ?? [sizeOf(c)]), ...extras.filter((p) => !(shells.binnenblad ?? []).includes(p)), ...PARAMETERS.slice(4)];
   const named = new Set([...rows, ...beyondRows].flatMap((r) => [...(r.when ? references(r.when) : []), ...(r.formulas ?? []).flatMap((f) => references(f.expression))]));
   const own = parameters.filter((p) => named.has(p.name) || (p.name === 'paaltype' && named.has('paalmaat')) || choices[p.name] || extras.includes(p) || Object.values(materials).flat().includes(p));
@@ -883,7 +931,7 @@ function write({ made, choices = {}, stretch, shell, beam, own: mine, bearing = 
         'openaec::library::provenance': mine
           ? { source: `Eigen principedetails voor ${number.startsWith('V-') ? 'verbouw' : 'seriematige woningbouw'}`, rights: 'own', note: 'Opgezet uit onderdelen van de bibliotheek, met gangbare maten.' }
           : { source: 'Principedetails van 3BM voor appartementen in CLT en HSB', rights: 'own', note: 'Opnieuw opgezet uit onderdelen van de bibliotheek; maten afgerond op hele millimeters.' },
-        'openaec::detail': { id, version: VERSION, status: 'proof', subject, plane, license: 'CC-BY-4.0', number, ...(place ? { place, systems } : {}), scale, frame, breaks, buildUps, ...(own.length ? { parameters: own } : {}), ...(formulas.length ? { formulas } : {}), ...(sizes ? { sizes: sizes.map(({ free, ...s }) => s) } : {}), ...(junctions ? { junctions } : {}), ...window, ...(levels ? { levels } : {}), ...(demolished ? { demolished } : {}), ...(heat ? { heat: { ...heat, ...alone } } : {}), notes: [...notes, ...(materials.spouwisolatie || materials.dakisolatie?.[0].choices.length > 3 ? [MAKERS] : [])].map((n) => T(...n)) },
+        'openaec::detail': { id, version: VERSION, status: 'proof', subject, plane, license: 'CC-BY-4.0', number, ...(place ? { place, systems } : {}), scale, frame, breaks, buildUps, ...(own.length ? { parameters: own } : {}), ...(formulas.length ? { formulas } : {}), ...(sizes ? { sizes: sizes.map(({ free, ...s }) => s) } : {}), ...(junctions ? { junctions } : {}), ...window, ...(levels ? { levels } : {}), ...(demolished ? { demolished } : {}), ...(heat ? { heat: { ...heat, zones: heat.zones.map(({ deep: _, ...z }) => z), ...alone } } : {}), notes: [...notes, ...(materials.spouwisolatie || materials.dakisolatie?.[0].choices.length > 3 ? [MAKERS] : [])].map((n) => T(...n)) },
       },
     }, ...rows.map((r) => ({
       path: `${path}/${r.id}`,

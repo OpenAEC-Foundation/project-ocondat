@@ -8,8 +8,8 @@ const W = 1600;
 const nth = (parts, wanted, group) => { const folder = wanted.split('/')[0]; const list = parts.filter((p) => p.ref.startsWith(`${folder}/`)); const at = list.findIndex((p) => p.ref.startsWith(wanted) && (!group || p.group === group)); return `${folder}-${at + 1}`; };
 
 function houseOf(system, kit) {
-  const { cores, flat, up, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, AT_NIBS, screw, fixed, bolted, DOWN, LEFT, RIGHT, INSIDE, OUTSIDE, NOTES } = kit;
-  const { MASONRY: OWN, TIES, STRIP, FOOT, DRAINED, ROOFED, LATER, FLOATING, FLOAT, CHOICES, LOWER, CAVITY, brick, slab, floating, foot, slope, flatRoof, tiled, verge, joists, HEAD } = kit.house;
+  const { cores, flat, up, deep, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, AT_NIBS, screw, fixed, bolted, DOWN, LEFT, RIGHT, INSIDE, OUTSIDE, NOTES } = kit;
+  const { MASONRY: OWN, TIES, STRIP, FOOT, DRAINED, ROOFED, LATER, FLOATING, FLOAT, CHOICES, LOWER, CAVITY, FOOTED, weep, brick, slab, floating, foot, slope, flatRoof, tiled, verge, joists, HEAD } = kit.house;
   const H = system === 'hsb';
   const pick = (hsb, clt) => (H ? hsb : clt);
   const SCREED = CHOICES.dekvloer;
@@ -87,20 +87,20 @@ function houseOf(system, kit) {
     const E = pick(870, 800);
     const parts = [
       slab(0, 660, E), flat('insulation', 'isolatielaag/eps-150', 0, 510, E), ...cores(E, 660),
-      ...footing(620, 0, 1360, E, [pick(730, 660)], [flat('ground', 'aanvulling/zand', 1120, 0, 0, { values: { L: 240, d: 500 } }), flat('ground', 'aanvulling/zand', 1110, 500, 0, { values: { L: 250, d: 360 } })]),
+      ...footing(620, 0, 1360, E, [[E - 120, E]], [flat('ground', 'aanvulling/zand', 1120, 0, 0, { values: { L: 240, d: 500 } }), flat('ground', 'aanvulling/zand', 1110, 500, 0, { values: { L: 250, d: 360 } })], { face: 1110 }),
       ...floating(0, 860, room(d) - 7, 'eps'), strip(room(d) - 7, 860), flat('structure', 'strook/mortel-20', pick(726, 800 - d), 860, pick(144, d), { free: { y: { stay: 'zwevend' } } }),
-      ...wall(880, 1700, { d, head: false }), ...pick([up('insulation', 'isolatielaag/xps-100', 870, 500, 380)], [up('insulation', 'isolatielaag/xps-170', 800, 500, 430)]), ...(H ? rooted : (rows) => rows)(skin(pick(880, 930), 1700)),
-      skirting(room(d), 950), up('structure', 'steenlaag/baksteen-100', 1010, 500, 428), flat('membrane', 'strook/epdm-2', 970, 928, 140), ...foot(1010, 930, 770), ...ties(1240, 1490), tape(bare(d), 880),
+      ...wall(880, 1700, { d, head: false }), deep(pick(up('insulation', 'isolatielaag/xps-100', 870, 500, 380), up('insulation', 'isolatielaag/xps-170', 800, 500, 430))), ...(H ? rooted : (rows) => rows)(skin(pick(880, 930), 1700)),
+      skirting(room(d), 950), deep(up('structure', 'steenlaag/baksteen-100', 1010, 500, 365.5)), weep(1010, 500), flat('membrane', 'strook/epdm-2', 970, 865.5, 140), ...foot(1010, 867.5, 832.5), ...ties(1240, 1490), tape(bare(d), 880),
       flat('connector', 'hoekanker/100x70x3', bare(d) - 100, 860), bolted(bare(d) - 61, 863), ...rooted([fixed('5x60', bare(d) - 3, 912, RIGHT)]),
     ];
     return {
       ...common, id, text, bearing, breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', frame: [160, -370, 1290, 1520], parts,
-      sizes: cageSizes(620, 0, 500, 500), levels: [PEIL('dekvloer-1'), RAW('betonlaag-1'), SLAB, ...BEAM, GRADE('aanvulling-3')],
+      sizes: cageSizes(620, 0, 500, 500, { to: E, face: 1110 }), lifted: FOOTED, levels: [PEIL('dekvloer-1'), RAW('betonlaag-1'), SLAB, ...BEAM, GRADE('aanvulling-3')],
       buildUps: [FACADE(1380), line('begane-grondvloer', ['Begane grondvloer', 'Ground floor'], [200, 1180], [200, 510])],
       heat: {
         nibs: AT_NIBS, inside: 20, outside: 0, nta: {}, leaveOut: ['cladding', 'connector'],
         cuts: [{ edge: 'left', at: 0, extend: 3309 }, { edge: 'right', at: 1360, extend: 20000 }, { edge: 'bottom', at: -440, extend: 20000 }, { edge: 'top', at: 1700, extend: 1000 }],
-        zones: [zone('outside', 970, 500, 1010, 928, 0.13), zone('inside', 0, 950, room(d), 1700, AIR), zone('outside', 970, 928, 1010, 1700, 0.13), zone('outside', 1010, 928, 1110, 1700, 0.13), zone('outside', 1110, 860, 1360, 1700, 0.04)],
+        zones: [{ ...zone('outside', 970, 500, 1010, 865.5, 0.13), deep: true }, zone('inside', 0, 950, room(d), 1700, AIR), zone('outside', 970, 865.5, 1010, 1700, 0.13), zone('outside', 1010, 865.5, 1110, 1700, 0.13), zone('outside', 1110, 860, 1360, 1700, 0.04)],
         flanks: [{ buildUp: 'gevel', edge: 'top', inner: 950, rsi: 0.13, rse: 0.13 }, { buildUp: 'begane-grondvloer', edge: 'left', inner: room(d), rsi: 0.17, rse: 0.04, ground: { wall: 1110 - room(d), conductivity: 2 } }],
       },
       beam: { right: 1120, limit: pick(710, 640) }, choices: { ...THICK, dekvloer: SCREED, zwevend: FLOATING, vloerisolatie: [150, 100, 150, 200, 250] },
@@ -133,7 +133,7 @@ function houseOf(system, kit) {
     (() => {
       const parts = [
         flat('insulation', 'isolatielaag/eps-150', 0, 510, 770), flat('insulation', 'isolatielaag/eps-150', 830, 510, 770), slab(0, 660, 770), slab(830, 660, 770), ...cores(770, 660), ...cores(830, 660, { mirror: true }),
-        ...footing(550, 0, W, 1050, [560, 920], [flat('ground', 'kruipruimte/leeg', 1050, 0, 0, { values: { L: 550, d: 510 } })], { both: true }),
+        ...footing(550, 0, W, 1050, [[650, 770], [830, 830]], [flat('ground', 'kruipruimte/leeg', 1050, 0, 0, { values: { L: 550, d: 510 } })], { both: true }),
         ...floating(0, 860, PARTY_ROOM - 7, 'eps'), ...floating(W - PARTY_ROOM + 7, 860, PARTY_ROOM - 7, 'eps'),
         ...mirrored((m) => [m.v('insulation', 'isolatielaag/steenwol-7', PARTY_ROOM - 7, 860, 90), m.h('structure', 'strook/mortel-20', pick(630, 670), 860, pick(140, 100), { free: { y: { stay: 'zwevend' } } }), ...leafOf(m, 880, 1580, { head: false }), skirting(m.at(PARTY_ROOM), 950, m.far ? 1 : -1), m.seal(PARTY_BARE, 880)]), between(860, 720),
       ];
