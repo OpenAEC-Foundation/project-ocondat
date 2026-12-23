@@ -17,8 +17,10 @@ python -m http.server 8791 --directory dist   # daarna http://localhost:8791/lib
 Controle met IFCX Explorer:
 
 ```sh
-node tools/library/package.mjs <nieuwe-map> <map-van-ifcx-explorer>
-ifcx-reference validate <nieuwe-map>
+node tools/library/package.mjs <nieuwe-map-2d> <map-van-ifcx-explorer> 2d   # bronnen en tekeningen
+node tools/library/package.mjs <nieuwe-map-3d> <map-van-ifcx-explorer> 3d   # bronnen en modellen
+ifcx-reference validate <nieuwe-map-2d>
+ifcx-reference validate <nieuwe-map-3d>
 ```
 
 ## Wat is bron en wat is gemaakt
@@ -35,6 +37,9 @@ ifcx-reference validate <nieuwe-map>
 | `nl/27-daken/dakplaat-staal` | gemaakt met `import-roofs.mjs` uit `sources/sab/roof-decks.json`: hartlijn, werkende breedte en massa uit de documentatie van de fabrikant |
 | `shared/standards/hatches.ifcx` | gemaakt met `import-standards.mjs` uit `sources/open-bim-suite/hatches-nl.json` |
 | `nl/systemen/*` | gemaakt met `import-systems.mjs`: opbouwen in lagen (stijlen, platen, isolatie, metselverbanden), uitgewerkt door `src/layers.mjs`; de groepen staan in `src/systems.mjs` |
+| dakranden, goten, houtverbindingen, ladders, hekwerk en hang- en sluitwerk | gemaakt met `import-envelope.mjs` |
+| bedden, kasten, zitmeubels, witgoed, liften en roltrap | gemaakt met `import-interior.mjs` |
+| `nl/terrein/*`: beplanting, straatmeubilair, voertuigen en bouwplaats | gemaakt met `import-site.mjs` |
 | `nl/21-wanden/geveldrager`, `geveldrager-anker` | gemaakt met `import-masonry.mjs`; de vorm staat in `src/facade.mjs` |
 | `nl/spoor/*` | gemaakt met `import-track.mjs` uit `sources/rails/rails.json`: maten en massa volgens de leveranciers |
 | `nl/28-draagconstructie/ligger-*`, `kolom-*` | gemaakt met `import-members.mjs` uit de staalprofielen van de bibliotheek |

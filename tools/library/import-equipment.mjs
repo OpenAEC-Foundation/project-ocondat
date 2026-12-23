@@ -220,5 +220,6 @@ const FURNITURE = [
 
 export const EQUIPMENT = [...CLIMATE, ...WATER, ...ELECTRIC, ...KITCHENS, ...STORE, ...FURNITURE];
 export const build = () => EQUIPMENT.map(documentOf);
+export { BOARD, C, DEPTH, HIGH, SERIES, SIZES, STEELWORK, WOOD, cushion, disc, flat, legs, one, only };
 
 if (process.argv[1]?.replaceAll('\\', '/').endsWith('import-equipment.mjs')) writeFamilies(EQUIPMENT);
