@@ -14,6 +14,10 @@ const KINDS = {
 const FAMILIES = [
   [/^nl-(kelder|hoedligger|funderingsbalk$)/, BUILDING],
   [/^nl-(betonlaag|ballastlaag|aanvulling|stapelblok|betontegel|stelconplaat)$/, BOTH],
+  [/^nl-(kokerligger-brug|kokerligger-brug-tweecellig|brugligger-(koker|i|u)|brugpijler-(hamerstuk|v)|brugjuk|landhoofd|brugoplegging-rubber)$/, INFRA],
+  [/^nl-(poer-kelk|poer-kelk-opgezet|ligger-beton-i|dakligger-beton-zadel|kolom-beton-consoles|(c|z|sigma)-gording|hoedprofiel|kolomschoen|raatligger|cellenligger)$/, BUILDING],
+  [/^nl-(varkensrug|mobiele-kraan|betonmixer|veiligheidstourniquet)$/, BOTH],
+  [/^nl-(paalarmatuur|lichtmast-uithouder|lichtmast-klassiek|putdeksel-rond|brandkraan-bovengronds)$/, ['infra', 'mep']],
   [/^nl-(put-beton|straatkolk|trottoirkolk|lichtmast)$/, ['infra', 'mep']],
   [/^nl-(afzetpaal-(beton|verzinkbaar)|rolcontainer|spijlenhekwerk|staafmathekwerk|bouwhek|slagboom|informatiebord|fietsenrek|fiets|auto|trekker-oplegger|bouwkeet|bouwcontainer|toiletcabine-mobiel|rolsteiger|brandstoftank|heg|struik|boom-(loof|naald)|vlaggenmast)$/, BOTH],
   [/^nl-(bout-moer|doorsteekanker|chemisch-anker|betonschroef)$/, SECTORS],

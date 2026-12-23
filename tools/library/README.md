@@ -40,6 +40,9 @@ ifcx-reference validate <nieuwe-map-3d>
 | dakranden, goten, houtverbindingen, ladders, hekwerk en hang- en sluitwerk | gemaakt met `import-envelope.mjs` |
 | bedden, kasten, zitmeubels, witgoed, liften en roltrap | gemaakt met `import-interior.mjs` |
 | `nl/terrein/*`: beplanting, straatmeubilair, voertuigen en bouwplaats | gemaakt met `import-site.mjs` |
+| paalpoeren, kelkpoeren, keerwanden, raat- en plaatliggers, koudgevormde gordingen, brugdelen, vangrails en kolomverbindingen | gemaakt met `import-structures.mjs` |
+| lampen, lichtmasten, elektrische toestellen, klimaattechniek, pompen, vaten en brandkranen | gemaakt met `import-technical.mjs` |
+| keukenkasten, extra sanitair, kantoormeubels, bijzondere deuren en lichtkoepels | gemaakt met `import-fittings.mjs` |
 | `nl/21-wanden/geveldrager`, `geveldrager-anker` | gemaakt met `import-masonry.mjs`; de vorm staat in `src/facade.mjs` |
 | `nl/spoor/*` | gemaakt met `import-track.mjs` uit `sources/rails/rails.json`: maten en massa volgens de leveranciers |
 | `nl/28-draagconstructie/ligger-*`, `kolom-*` | gemaakt met `import-members.mjs` uit de staalprofielen van de bibliotheek |

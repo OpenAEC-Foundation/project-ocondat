@@ -66,7 +66,7 @@ test('each size with a body is a type object with an IFC class', () => {
   const library = loadLibrary();
   // Only the frames are worked out: that is what is looked at here.
   const models = derivedFiles({ ...library, details: [], families: library.families.filter(({ file }) => /31-kozijnen/.test(file)) }).filter((d) => /31-kozijnen\/.*\/3d\.ifcx$/.test(d.file));
-  assert.equal(models.length, families.length + 18);
+  assert.equal(models.length, families.length + 26);
   for (const { file, content } of models) {
     const { data } = JSON.parse(content);
     const types = data.filter((n) => /\/types\/[^/]+$/.test(n.path));
