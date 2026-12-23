@@ -34,6 +34,14 @@ for (const fix of CORRECTIONS) {
   corrected.set(key, fix.why);
 }
 
+// Sizes from the older workbook that the table does not hold.
+const additions = JSON.parse(readFileSync(new URL('./sources/steel-additions.json', import.meta.url), 'utf8')).rows;
+for (const [key, { coords, values, synonyms }] of Object.entries(additions)) {
+  if (rows[key]) throw new Error(`${key} is in the table by now; remove the addition`);
+  // An angle holds its toe radius as t plus that radius, as the table does.
+  rows[key] = [{ shape_coords: coords ?? [values.h, values.b, values.t, 0, values.t + values.r2], synonyms, radius: values?.r }];
+}
+
 const T = (nl, en) => [{ language: 'nl', text: nl }, { language: 'en', text: en }];
 const size = (name, symbol, nl, en, ifc, minimum = 0.1) => ({
   name, symbol, kind: 'length', unit: 'mm', role: 'fixed', minimum, ifc, names: T(nl, en),
@@ -49,6 +57,7 @@ const P = {
   t: size('t', 't', 'Dikte', 'Thickness', 'Thickness'),
   ro: size('ro', 'r_o', 'Afronding buiten', 'Outer radius', 'OuterFilletRadius', 0),
   ri: size('ri', 'r_i', 'Afronding binnen', 'Inner radius', 'InnerFilletRadius', 0),
+  c: size('c', 'c', 'Omzetting', 'Lip', 'Girth'),
   d: size('d', 'd', 'Diameter', 'Diameter', 'Radius × 2'),
   slope: (value) => ({
     name: 'slope', symbol: 'α', kind: 'number', unit: '%', role: 'fixed', default: { number: value }, minimum: 0, ifc: 'FlangeSlope', names: T('Flenshelling', 'Flange slope'),
@@ -68,6 +77,7 @@ const SHAPES = {
     ifc: 'IfcLShapeProfileDef', node: 'lShape@1', parameters: ['h', 'b', 't', 'r', 'r2'],
     read: ([h, b, t, , stored]) => ({ h, b, t, r: Math.round(2 * (stored - t) * 100) / 100, r2: Math.round((stored - t) * 100) / 100 }),
   },
+  c: { ifc: 'IfcCShapeProfileDef', node: 'cShape@1', parameters: ['h', 'b', 't', 'c', 'ro', 'ri'], read: ([h, b, t, c, ro, ri]) => ({ h, b, t, c, ro, ri }) },
   hollow: { ifc: 'IfcRectangleHollowProfileDef', node: 'rectangleHollow@1', parameters: ['h', 'b', 't', 'ro', 'ri'], read: ([h, b, t, x, y]) => ({ h, b, t, ro: Math.max(x, y), ri: Math.min(x, y) }) },
   tube: { ifc: 'IfcCircleHollowProfileDef', node: 'circleHollow@1', parameters: ['d', 't'], read: ([d, t]) => ({ d, t }) },
   strip: { ifc: 'IfcRectangleProfileDef', node: 'rectangle@1', parameters: ['b', 't'], inputs: { b: 'b', h: 't' }, read: ([b, t]) => ({ b, t }) },
@@ -91,6 +101,7 @@ const SERIES = [
   { id: 'l', shape: 'l', preview: 'l-50-50-5', name: ['L gelijkzijdig', 'Equal angle'], text: ['Hoekprofiel, gelijke benen. EN 10056.', 'Angle, equal legs. EN 10056.'], match: /^L\d/, when: ([h, b]) => h === b, note: ANGLE_NOTE },
   { id: 'l-ongelijk', shape: 'l', name: ['L ongelijkzijdig', 'Unequal angle'], text: ['Hoekprofiel, ongelijke benen. EN 10056.', 'Angle, unequal legs. EN 10056.'], match: /^L\d/, when: ([h, b]) => h !== b, note: ANGLE_NOTE },
   { id: 't', shape: 't', name: ['T', 'T'], text: ['T-profiel. EN 10055.', 'T-section. EN 10055.'], match: /^T\d/, note: 'Vereenvoudigd: lijf en flens zonder helling.' },
+  { id: 'c-koud', shape: 'c', preview: 'c-150-50-10-2', name: ['C koudgevormd', 'C-section, cold-formed'], text: ['Koudgevormd C-profiel met omgezette randen.', 'Cold-formed channel with lips.'], match: /^C\d/, note: 'De buitenstraal is de dikte plus 1 mm.' },
   { id: 'koker-warm', shape: 'hollow', name: ['Koker warmgevormd', 'Hollow section, hot-finished'], text: ['Rechthoekige of vierkante koker, warmgevormd. EN 10210.', 'Rectangular or square hollow section, hot-finished. EN 10210.'], match: /^K\d/, more: hollowNames },
   { id: 'koker-koud', shape: 'hollow', name: ['Koker koudgevormd', 'Hollow section, cold-formed'], text: ['Rechthoekige of vierkante koker, koudgevormd. EN 10219.', 'Rectangular or square hollow section, cold-formed. EN 10219.'], match: /^CFRHS\d/, more: hollowNames },
   { id: 'buis', shape: 'tube', name: ['Buis', 'Tube'], text: ['Ronde buis.', 'Circular hollow section.'], match: /^B\d/ },
@@ -125,7 +136,7 @@ const families = SERIES.map((series) => {
       if (placed.has(key)) throw new Error(`${key} fits ${placed.get(key)} and ${series.id}`);
       placed.set(key, series.id);
       const name = (series.label ?? spaced)(key);
-      const values = shape.read(row.shape_coords);
+      const values = { ...shape.read(row.shape_coords), ...(row.radius ? { r: row.radius } : {}) };
       const aliases = aliasesOf([key, ...row.synonyms], name);
       // Names that the source does not list but that are in use.
       for (const extra of series.more?.(values) ?? []) if (extra !== name && !aliases.includes(extra)) aliases.push(extra);
@@ -151,6 +162,7 @@ if (missing.length) throw new Error(`Rows without a series: ${missing.join(', ')
 const noteOf = (series, types) => [
   series.note,
   ...types.filter((t) => t.correction).map((t) => `Gecorrigeerd: ${t.correction}.`),
+  types.some((t) => additions[t.key]) ? `Uit Data/Steelprofiles.xlsx: ${types.filter((t) => additions[t.key]).map((t) => t.name).join(', ')}.` : '',
   types.some((t) => t.review) ? `Te controleren: ${types.filter((t) => t.review).map((t) => t.name).join(', ')}; ${REVIEW.why}.` : '',
 ].filter(Boolean).join(' ');
 
@@ -210,6 +222,7 @@ const NODES_INPUTS = {
   'uShape@1': { h: 0, b: 0, tw: 0, tf: 0, r: 0, r2: 0, slope: 0 },
   'tShape@1': { h: 0, b: 0, tw: 0, tf: 0, r: 0, r2: 0, r3: 0 },
   'lShape@1': { h: 0, b: 0, t: 0, r: 0, r2: 0 },
+  'cShape@1': { h: 0, b: 0, t: 0, c: 0, ro: 0, ri: 0 },
   'rectangleHollow@1': { h: 0, b: 0, t: 0, ro: 0, ri: 0 },
   'circleHollow@1': { d: 0, t: 0 },
   'rectangle@1': { b: 0, h: 0 },

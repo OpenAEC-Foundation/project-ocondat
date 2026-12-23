@@ -18,6 +18,7 @@ const nl = (v) => String(v).replace('.', ',');
 
 const { products } = read('./sources/vebo/elements.json');
 const { walls } = read('./sources/revit/stud-walls.json');
+const { walls: gyproc } = read('./sources/revit/gyproc-walls.json');
 const REVIT = { name: '3BM, Revit-bibliotheek', consulted: DATE };
 
 const size = (name, symbol, nlName, enName, more = {}) => ({ name, symbol, kind: 'length', unit: 'mm', role: 'fixed', minimum: 0.1, names: T(nlName, enName), ...more });
@@ -73,22 +74,29 @@ const block = SECTIONS.block;
 const lintel = (id, name, text, groups, kind, options) => { const f = precast(id, name, text, 'IfcBeam', kind, groups, options); if (kind === block) f.parameters = f.parameters.filter((p) => p.name !== 'n'); return f; };
 const SLOPED = [size('s', 's', 'Diepte van het schuine deel', 'Depth of the sloped part'), ANGLE];
 
-/** A stud wall over 1.2 m: boards, and studs every 600 mm with mineral wool between them. */
-function studWall([stud, front, back]) {
-  const [w, board, t, flange, pitch] = [1200, 12.5, 0.6, 50, 600];
-  const total = stud + (front + back) * board;
-  const from = -total / 2 + front * board;
+/**
+ * A stud wall over 1.2 m, from its front to its back: boards, one or two rows of studs every
+ * 600 mm with mineral wool in the first `insulated` rows, and boards again.
+ */
+function studWall({ front, studs: rows, back, gap = 0, insulated = rows.length }) {
+  const [w, t, flange, pitch] = [1200, 0.6, 50, 600];
+  const sum = (list) => list.reduce((a, b) => a + b, 0);
+  const total = sum(front) + sum(rows) + sum(back) + gap * (rows.length - 1);
   const rect = (x0, x1, y0, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map((p) => p.map(round));
-  const channel = (x) => [[x, from], [x + flange, from], [x + flange, from + t], [x + t, from + t], [x + t, from + stud - t], [x + flange, from + stud - t], [x + flange, from + stud], [x, from + stud]].map((p) => p.map(round));
+  const channel = (x, from, stud) => [[x, from], [x + flange, from], [x + flange, from + t], [x + t, from + t], [x + t, from + stud - t], [x + flange, from + stud - t], [x + flange, from + stud], [x, from + stud]].map((p) => p.map(round));
   const studs = [-pitch / 2, pitch / 2];
-  const sheet = (i, base) => ({ material: 'gips', loops: [rect(-w / 2, w / 2, base + i * board, base + (i + 1) * board)] });
   const edges = [-w / 2, ...studs, w / 2];
-  return { regions: [
-    ...Array.from({ length: front }, (_, i) => sheet(i, -total / 2)),
-    ...edges.slice(1).map((x, i) => ({ material: 'isolatie-steenwol', loops: [rect(edges[i] + (i ? t : 0), x, from + t, from + stud - t)] })),
-    ...studs.map((x) => ({ material: 'staal-thermisch-verzinkt', loops: [channel(x)] })),
-    ...Array.from({ length: back }, (_, i) => sheet(i, from + stud)),
-  ] };
+  let y = -total / 2;
+  const sheet = (thick) => { y += thick; return { material: 'gips', loops: [rect(-w / 2, w / 2, y - thick, y)] }; };
+  const row = (stud, i) => {
+    const from = y + (i ? gap : 0);
+    y = from + stud;
+    return [
+      ...(i < insulated ? edges.slice(1).map((x, k) => ({ material: 'isolatie-steenwol', loops: [rect(edges[k] + (k ? t : 0), x, from + t, from + stud - t)] })) : []),
+      ...studs.map((x) => ({ material: 'staal-thermisch-verzinkt', loops: [channel(x, from, stud)] })),
+    ];
+  };
+  return { regions: [...front.map(sheet), ...rows.flatMap(row), ...back.map(sheet)] };
 }
 const studType = (row) => {
   const [stud, front, back] = row;
@@ -96,7 +104,18 @@ const studType = (row) => {
   const boards = back ? `${front} + ${back} platen` : `${front} ${front > 1 ? 'platen' : 'plaat'} aan één zijde`;
   const english = back ? `${front} + ${back} boards` : `${front} board${front > 1 ? 's' : ''} on one side`;
   const name = `${back ? 'Metalstudwand' : 'Voorzetwand'} ${nl(d)} mm (${stud}), ${boards}`;
-  return { id: `ms-${stud}-${front}-${back}`, name, names: T(name, `${back ? 'Metal stud wall' : 'Lining'} ${d} mm (${stud}), ${english}`), aliases: [`MS ${nl(d)}/${stud}`, `${stud}/${nl(d)}`, `metal stud ${stud}`, `${front}.${stud}.${back}`], values: { d, stijl: stud, voor: front, achter: back }, shape: studWall(row) };
+  return { id: `ms-${stud}-${front}-${back}`, name, names: T(name, `${back ? 'Metal stud wall' : 'Lining'} ${d} mm (${stud}), ${english}`), aliases: [`MS ${nl(d)}/${stud}`, `${stud}/${nl(d)}`, `metal stud ${stud}`, `${front}.${stud}.${back}`], values: { d, stijl: stud, voor: front, achter: back }, shape: studWall({ front: Array(front).fill(12.5), studs: [stud], back: Array(back).fill(12.5) }) };
+};
+const SOUND = 'niet opgegeven';
+const gyprocType = ({ series, code, thickness, boards, studs, insulated, sound }) => {
+  const [frame, wool] = [studs.join(' + '), insulated ? '' : ', zonder isolatie'];
+  const layers = boards.map(nl).join(' + ');
+  const name = `Gyproc ${series} ${code}`;
+  return {
+    id: code.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name, names: T(name, name), aliases: [code, code.replace('/', '_'), `${series} ${thickness} mm, stijl ${frame}, platen ${layers}${wool}`],
+    values: { d: thickness, stijl: studs[0], rijen: studs.length, platen: boards.length, plaat: boards.reduce((a, b) => a + b, 0), isolatie: insulated, geluid: sound ? `${sound} dB` : SOUND },
+    shape: studWall({ front: boards, studs, back: [...boards].reverse(), gap: 5, insulated }),
+  };
 };
 const count = (name, nlName, enName) => ({ name, kind: 'number', unit: '1', role: 'fixed', names: T(nlName, enName) });
 
@@ -142,6 +161,17 @@ export const FAMILIES = [
     parameters: [size('d', 'd', 'Dikte', 'Thickness', { ifc: 'LayerThickness' }), size('stijl', 'h_s', 'Breedte stijl', 'Stud width'), count('voor', 'Platen aan de voorzijde', 'Boards at the front'), count('achter', 'Platen aan de achterzijde', 'Boards at the back')],
     nodes: SHAPE, types: walls.map(studType), sources: [{ ...REVIT, use: 'De opbouwen: stijl en aantal platen' }],
     note: 'Getekend over 1,2 m. De stijlen om de 600 mm, hun flens van 50 mm, de staaldikte van 0,6 mm en de steenwol zijn een voorbeeld: de bron noemt alleen de laagdikten. Neem hoogte, brandwerendheid en geluidwering van de leverancier van het systeem.',
+  },
+  {
+    id: 'metalstudwand-gyproc', name: ['Metalstudwand, Gyproc-systemen', 'Metal stud wall, Gyproc systems'], text: ['Wandsystemen van Gyproc met enkele of dubbele stijlen, per plaatsoort.', 'Gyproc wall systems with single or double studs, per kind of board.'], folder: '21-wanden', category: 'walls', lod: 300, preview: 'gf-100-1-75-1-a',
+    classification: [IFC('IfcWall'), SFB('22.11')],
+    parameters: [
+      size('d', 'd', 'Dikte', 'Thickness', { ifc: 'LayerThickness' }), size('stijl', 'h_s', 'Breedte stijl', 'Stud width'), count('rijen', 'Rijen stijlen', 'Rows of studs'),
+      count('platen', 'Platen per zijde', 'Boards on each side'), size('plaat', 't_p', 'Plaatdikte per zijde', 'Board thickness on each side'), count('isolatie', 'Rijen met isolatie', 'Rows with insulation'),
+      { name: 'geluid', kind: 'choice', unit: '1', role: 'fixed', choices: [SOUND, ...[...new Set(gyproc.filter((w) => w.sound).map((w) => w.sound))].sort().map((v) => `${v} dB`)], names: T('Geluidsisolatie volgens het bestand', 'Sound insulation by the file') },
+    ],
+    nodes: SHAPE, types: gyproc.map(gyprocType), sources: [{ ...REVIT, consulted: '2026-12-23', use: 'De opbouwen en de geluidsisolatie, uit de BIM-objecten van Saint-Gobain Gyproc van 2013' }],
+    note: 'De gegevens zijn van 2013: vraag Gyproc of het systeem nog bestaat en welke waarden nu gelden. Bij dubbele stijlen zit er 5 mm tussen de rijen; dat volgt uit de totale dikte. Een A of AA achter de code is gelezen als isolatie in één of twee rijen; dat staat niet letterlijk in de bron. De stijlen om de 600 mm, hun flens en staaldikte en een geheel gevulde rij zijn een voorbeeld.',
   },
   {
     id: 'sandwichwand-beton', name: ['Betonnen sandwichwand', 'Concrete sandwich wall'], text: ['Prefab wand met buitenblad, isolatie en dragend binnenblad.', 'Precast wall with an outer leaf, insulation and a bearing inner leaf.'], folder: '21-wanden', category: 'walls', lod: 200, preview: '100-120-120',

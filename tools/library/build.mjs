@@ -244,6 +244,7 @@ function writeDist(library, derived, target) {
           name: p.name, symbol: p.symbol, ifc: p.ifc, unit: p.unit, value: values[p.name],
         })),
         ...(category.endsWith('profiles') ? { section: { area: round(area, 1), areaUnit: 'mm2', massPerMetre: round((area * DENSITY) / 1e6, 2), massUnit: 'kg/m', density: DENSITY } } : {}),
+        ...(type.packages.length ? { packages: type.packages } : {}),
         ...(rounded ? { path: type.path, quantities: rounded, ...(type.product ? { product: type.product, generic: pointsAt('generic')[0] } : { products: pointsAt('product') }) } : {}),
         license,
         files: item.files,
