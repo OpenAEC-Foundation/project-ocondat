@@ -1,11 +1,11 @@
 // Makes the in-wall frames, cisterns and flush plates of Geberit. Sizes, article numbers and
-// colours were read from the maker's Revit library; the shapes are our own.
+// colours were read from the maker's product library; the shapes are our own.
 //   node tools/library/import-geberit.mjs
 // The finished wall is y = 0 and the finished floor z = 0. The front of a frame lies at y = g.
 import { DATE, B, H, IFC, SFB, box, documentOf, free, node, size, type, writeFamilies } from './import-library-parts.mjs';
 import { CHROME, PLAIN, PLAIN_NOTE, ZINC, bar, knob, loft, plate, post, rect, ring, rounded, sheet } from './shapes.mjs';
 
-const GEBERIT = { name: 'Geberit, Revit-bibliotheek Sanitairsystemen 2017', url: 'https://www.geberit.nl/', consulted: DATE };
+const GEBERIT = { name: 'Geberit, productbibliotheek Sanitairsystemen 2017', url: 'https://www.geberit.nl/', consulted: DATE };
 const PAINT = { blue: [0.1, 0.27, 0.53, 0.35], tank: [0.8, 0.83, 0.86, 0.25], panel: [0.7, 0.75, 0.8, 0.25], box: [0.45, 0.68, 0.86, 0.3], black: [0.09, 0.09, 0.1, 0.35], grey: [0.47, 0.5, 0.54, 0.3], brass: [0.8, 0.66, 0.32, 0.8], zinc: [0.7, 0.73, 0.76, 0.6], label: [0.0, 0.42, 0.72, 0.4] };
 const part = (id, name, text, ifc, lod, preview, parameters, nodes, types, use, note, colours, material = PLAIN) => ({
   id, name, text, folder: '74-sanitair', category: 'plumbing', lod, preview, material, classification: [IFC(ifc), SFB('74.1')], parameters, nodes: nodes.flat(9), types, note, colours, sources: [{ ...GEBERIT, use }],

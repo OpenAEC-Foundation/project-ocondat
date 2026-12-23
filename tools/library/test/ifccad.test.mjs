@@ -64,7 +64,7 @@ test('every 2D file of the library opens and every size has a drawing', () => {
   const floor = read2d('nl/23-vloeren/kanaalplaatvloer');
   assert.equal(floor.layouts.length, 14);
   const drawing = flatten(floor, floor.layouts.find((l) => l.path.includes('/types/kp-200/')).path);
-  assert.equal(drawing.count, 9, 'eight outlines and the hatch');
+  assert.equal(drawing.count, 10, 'eight outlines, the colour and the hatch');
   close(drawing.bounds.x1 - drawing.bounds.x0, 1196);
   const beam = read2d('nl/28-draagconstructie/hoedligger-gelast');
   assert.equal(flatten(beam, beam.layouts[0].path).count, 16, 'eight outlines, each filled in black');

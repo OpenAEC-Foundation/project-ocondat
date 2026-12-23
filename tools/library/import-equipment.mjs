@@ -19,7 +19,7 @@ const CHOSEN = 'De maten zijn een gangbare keuze.';
 const SERIES = 'De reeks maten is een gangbare keuze.';
 const make = (category, folder, sfb, source) => (id, name, text, ifc, lod, parameters, nodes, types, colours, note = SIZES, material = PLAIN) => ({
   id, name, text, folder, category, lod, preview: types[0].id, material, classification: [IFC(ifc), SFB(sfb)], parameters, nodes: nodes.flat(9), types, colours,
-  note: `${PLAIN_NOTE} ${note}`, sources: [{ name: `BIM Tutorials, Revit-bibliotheek 2024, ${source}`, consulted: DATE, use: note === SIZES ? 'Het onderdeel en de maten' : 'Het onderdeel' }],
+  note: `${PLAIN_NOTE} ${note}`, sources: [{ name: `BIM Tutorials, bibliotheek 2024, ${source}`, consulted: DATE, use: note === SIZES ? 'Het onderdeel en de maten' : 'Het onderdeel' }],
 });
 const PARTS = 'onderdelen voor installaties';
 const air = make('ventilation', '57-luchtbehandeling', '57.1', PARTS);

@@ -6,7 +6,7 @@ import { DATE, IFC, SFB, documentOf, free, node, size, type, writeFamilies } fro
 import { PLAIN, STEEL, ZINC, loft, prism, ring, rounded, sheet } from './shapes.mjs';
 
 const TABLES = JSON.parse(readFileSync(new URL('./sources/geberit/pipes.json', import.meta.url), 'utf8'));
-const GEBERIT = { name: 'Geberit, Revit-bibliotheek Leidingsystemen 2015', url: 'https://www.geberit.nl/', consulted: DATE };
+const GEBERIT = { name: 'Geberit, productbibliotheek Leidingsystemen 2015', url: 'https://www.geberit.nl/', consulted: DATE };
 const USE = 'De artikelnummers, de diameters en de inbouwmaten';
 const BRASS = 'metaal-messing';
 

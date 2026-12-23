@@ -1,4 +1,4 @@
-// Makes the components that came out of the older Revit libraries: precast
+// Makes the components that came out of the older 3BM libraries: precast
 // lintels, sills and copings, stud walls, a concrete sandwich wall, foundation
 // beams, boards, pits and a paving slab. Sizes of precast parts are the maker's.
 //   node tools/library/import-elements.mjs
@@ -17,9 +17,9 @@ const SFB = (code) => ({ system: 'NL-SfB 2005', code, uri: `https://identifier.b
 const nl = (v) => String(v).replace('.', ',');
 
 const { products } = read('./sources/vebo/elements.json');
-const { walls } = read('./sources/revit/stud-walls.json');
-const { walls: gyproc } = read('./sources/revit/gyproc-walls.json');
-const REVIT = { name: '3BM, Revit-bibliotheek', consulted: DATE };
+const { walls } = read('./sources/parametric/stud-walls.json');
+const { walls: gyproc } = read('./sources/parametric/gyproc-walls.json');
+const OURS = { name: '3BM-bibliotheek', consulted: DATE };
 
 const size = (name, symbol, nlName, enName, more = {}) => ({ name, symbol, kind: 'length', unit: 'mm', role: 'fixed', minimum: 0.1, names: T(nlName, enName), ...more });
 const H = size('h', 'h', 'Hoogte', 'Height');
@@ -146,20 +146,20 @@ export const FAMILIES = [
     parameters: [B, H, size('t', 't', 'Wanddikte', 'Wall thickness'), size('bodem', 't_b', 'Dikte bodem', 'Bottom thickness')],
     nodes: [box('bodem', '-b/2', 'b/2', '-b/2', 'b/2', 0, 'bodem'), box('voor', '-b/2', 'b/2', '-b/2', 't - b/2', 'bodem', 'h'), box('achter', '-b/2', 'b/2', 'b/2 - t', 'b/2', 'bodem', 'h'), box('links', '-b/2', 't - b/2', 't - b/2', 'b/2 - t', 'bodem', 'h'), box('rechts', 'b/2 - t', 'b/2', 't - b/2', 'b/2 - t', 'bodem', 'h')],
     types: [[600, 1200, 100, 100], [800, 1200, 100, 100], [1200, 1500, 150, 150]].map(([b, h, t, bodem]) => ({ id: `${b}x${b}x${h}`, name: `Betonput ${b} x ${b} x ${h}`, names: T(`Betonput ${b} x ${b} x ${h}`, `Concrete pit ${b} x ${b} x ${h}`), aliases: [`${b}x${b}x${h}`, `put ${b}`], values: { b, h, t, bodem } })),
-    sources: [{ ...REVIT, use: 'De maten van de putten' }], note: 'Afdekking, rooster en aansluitingen horen er niet bij. Vraag de fabrikant naar de leverbare maten.',
+    sources: [{ ...OURS, use: 'De maten van de putten' }], note: 'Afdekking, rooster en aansluitingen horen er niet bij. Vraag de fabrikant naar de leverbare maten.',
   },
   {
     id: 'stelconplaat', name: ['Stelconplaat', 'Concrete paving slab'], text: ['Zware betonplaat voor terreinverharding.', 'Heavy concrete slab for paving.'], folder: '28-prefab-beton', category: 'precast', material: 'beton-prefab', lod: 200, preview: '2000x2000x140',
     classification: [IFC('IfcPavement'), SFB('90.40')], parameters: [B, size('l', 'l', 'Lengte', 'Length'), H],
     nodes: [box('plaat', 0, 'l', '-b/2', 'b/2', 0, 'h')],
     types: [{ id: '2000x2000x140', name: 'Stelconplaat 2000 x 2000 x 140', names: T('Stelconplaat 2000 x 2000 x 140', 'Concrete paving slab 2000 x 2000 x 140'), aliases: ['stelcon 2x2', '2000x2000x140'], values: { b: 2000, l: 2000, h: 140 } }],
-    sources: [{ ...REVIT, use: 'De maten van de plaat' }], note: 'De stalen randen en hijsgaten zijn niet getekend.',
+    sources: [{ ...OURS, use: 'De maten van de plaat' }], note: 'De stalen randen en hijsgaten zijn niet getekend.',
   },
   {
     id: 'metalstudwand', name: ['Metalstudwand', 'Metal stud wall'], text: ['Gipsplaten van 12,5 mm op stalen stijlen, aan twee zijden of als voorzetwand.', 'Gypsum boards of 12.5 mm on steel studs, on both sides or as a lining.'], folder: '21-wanden', category: 'walls', lod: 300, preview: 'ms-75-1-1',
     classification: [IFC('IfcWall'), SFB('22.11')],
     parameters: [size('d', 'd', 'Dikte', 'Thickness', { ifc: 'LayerThickness' }), size('stijl', 'h_s', 'Breedte stijl', 'Stud width'), count('voor', 'Platen aan de voorzijde', 'Boards at the front'), count('achter', 'Platen aan de achterzijde', 'Boards at the back')],
-    nodes: SHAPE, types: walls.map(studType), sources: [{ ...REVIT, use: 'De opbouwen: stijl en aantal platen' }],
+    nodes: SHAPE, types: walls.map(studType), sources: [{ ...OURS, use: 'De opbouwen: stijl en aantal platen' }],
     note: 'Getekend over 1,2 m. De stijlen om de 600 mm, hun flens van 50 mm, de staaldikte van 0,6 mm en de steenwol zijn een voorbeeld: de bron noemt alleen de laagdikten. Neem hoogte, brandwerendheid en geluidwering van de leverancier van het systeem.',
   },
   {
@@ -170,14 +170,14 @@ export const FAMILIES = [
       count('platen', 'Platen per zijde', 'Boards on each side'), size('plaat', 't_p', 'Plaatdikte per zijde', 'Board thickness on each side'), count('isolatie', 'Rijen met isolatie', 'Rows with insulation'),
       { name: 'geluid', kind: 'choice', unit: '1', role: 'fixed', choices: [SOUND, ...[...new Set(gyproc.filter((w) => w.sound).map((w) => w.sound))].sort().map((v) => `${v} dB`)], names: T('Geluidsisolatie volgens het bestand', 'Sound insulation by the file') },
     ],
-    nodes: SHAPE, types: gyproc.map(gyprocType), sources: [{ ...REVIT, consulted: '2026-12-23', use: 'De opbouwen en de geluidsisolatie, uit de BIM-objecten van Saint-Gobain Gyproc van 2013' }],
+    nodes: SHAPE, types: gyproc.map(gyprocType), sources: [{ ...OURS, consulted: '2026-12-23', use: 'De opbouwen en de geluidsisolatie, uit de BIM-objecten van Saint-Gobain Gyproc van 2013' }],
     note: 'De gegevens zijn van 2013: vraag Gyproc of het systeem nog bestaat en welke waarden nu gelden. Bij dubbele stijlen zit er 5 mm tussen de rijen; dat volgt uit de totale dikte. Een A of AA achter de code is gelezen als isolatie in één of twee rijen; dat staat niet letterlijk in de bron. De stijlen om de 600 mm, hun flens en staaldikte en een geheel gevulde rij zijn een voorbeeld.',
   },
   {
     id: 'sandwichwand-beton', name: ['Betonnen sandwichwand', 'Concrete sandwich wall'], text: ['Prefab wand met buitenblad, isolatie en dragend binnenblad.', 'Precast wall with an outer leaf, insulation and a bearing inner leaf.'], folder: '21-wanden', category: 'walls', lod: 200, preview: '100-120-120',
     classification: [IFC('IfcWall'), SFB('21.21')], parameters: [size('d', 'd', 'Dikte', 'Thickness', { ifc: 'LayerThickness' })], nodes: SHAPE,
     types: [{ id: '100-120-120', name: 'Betonnen sandwichwand 100/120/120', names: T('Betonnen sandwichwand 100/120/120', 'Concrete sandwich wall 100/120/120'), aliases: ['100.120.120', 'sandwich 340'], values: { d: 340 }, shape: { regions: [['beton-prefab', -170, -70], ['isolatie', -70, 50], ['beton-prefab', 50, 170]].map(([material, y0, y1]) => ({ material, loops: [[[-500, y0], [500, y0], [500, y1], [-500, y1]]] })) } }],
-    sources: [{ ...REVIT, use: 'De dikte van de lagen' }], note: 'De verankering tussen de bladen is niet getekend. De bron noemt de soort isolatie niet.',
+    sources: [{ ...OURS, use: 'De dikte van de lagen' }], note: 'De verankering tussen de bladen is niet getekend. De bron noemt de soort isolatie niet.',
   },
   {
     id: 'funderingsbalk-beton', name: ['Funderingsbalk, beton', 'Foundation beam, concrete'], text: ['Rechthoekige funderingsbalk van gestort beton.', 'Rectangular foundation beam of cast concrete.'], folder: '28-draagconstructie', category: 'beams', material: 'beton', lod: 200, preview: '400x500',
@@ -185,7 +185,7 @@ export const FAMILIES = [
     parameters: [{ ...B, ifc: 'XDim' }, { ...H, ifc: 'YDim' }, size('L', 'L', 'Lengte', 'Length', { role: 'instance', default: { number: 500 }, minimum: 10 })],
     nodes: [{ id: 'section', type: 'rectangle@1', inputs: [{ name: 'b', expression: 'b' }, { name: 'h', expression: 'h' }] }, { id: 'balk', type: 'extrude@1', inputs: [{ name: 'profile', from: 'section.profile' }, { name: 'length', expression: 'L' }, { name: 'material', text: 'beton' }] }],
     types: BEAMS.map((id) => { const [b, h] = id.split('x').map(Number); return { id, name: `Funderingsbalk ${b} x ${h}`, names: T(`Funderingsbalk ${b} x ${h}`, `Foundation beam ${b} x ${h}`), aliases: [id, `vorstrand ${id}`], values: { b, h } }; }),
-    sources: [{ ...REVIT, use: 'De gebruikte maten, breedte x hoogte' }], note: 'Zonder wapening en betondekking; de constructeur bepaalt beide.',
+    sources: [{ ...OURS, use: 'De gebruikte maten, breedte x hoogte' }], note: 'Zonder wapening en betondekking; de constructeur bepaalt beide.',
   },
   {
     id: 'plaatmateriaal', name: ['Plaatmateriaal', 'Boards'], text: ['MDF, OSB, spaanplaat, multiplex en gipsplaat in handelsdikten.', 'MDF, OSB, chipboard, plywood and gypsum board in trade thicknesses.'], folder: 'detailonderdelen', category: 'parts', lod: 200, preview: 'multiplex-18',
@@ -193,7 +193,7 @@ export const FAMILIES = [
     parameters: [size('d', 'd', 'Dikte', 'Thickness', { ifc: 'LayerThickness' }), { name: 'material', kind: 'choice', unit: '1', role: 'fixed', choices: [...new Set(BOARDS.map((b) => b[3]))], ifc: 'Material', names: T('Materiaal', 'Material') }, size('L', 'L', 'Lengte in de doorsnede', 'Length in the section', { role: 'instance', default: { number: 200 }, minimum: 1 })],
     nodes: [{ id: 'laag', type: 'region@1', inputs: [{ name: 'loops', loops: [[['0', '0'], ['L', '0'], ['L', 'd'], ['0', 'd']].map(([x, y]) => ({ x, y }))] }, { name: 'material', expression: 'material' }] }],
     types: BOARDS.flatMap(([id, nlName, enName, material, sizes, formats]) => sizes.map((d) => ({ id: `${id}-${String(d).replace('.', '-')}`, name: `${nlName}, ${nl(d)} mm`, names: T(`${nlName}, ${nl(d)} mm`, `${enName}, ${d} mm`), aliases: [`${nlName} ${nl(d)}`, ...formats.map((f) => `${nl(d)} mm ${f}`)], values: { d, material } }))),
-    sources: [{ ...REVIT, use: 'De dikten en de plaatmaten' }], note: 'De plaatmaten staan bij de andere namen. Vraag de leverancier naar de voorraad.',
+    sources: [{ ...OURS, use: 'De dikten en de plaatmaten' }], note: 'De plaatmaten staan bij de andere namen. Vraag de leverancier naar de voorraad.',
   },
 ];
 

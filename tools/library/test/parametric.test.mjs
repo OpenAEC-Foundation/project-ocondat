@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { readFamily, resolve } from '../src/engine.mjs';
 import { evaluate } from '../src/formula.mjs';
 import { outline } from '../src/profiles.mjs';
-import { FAMILIES, convert, translate } from '../import-revit.mjs';
+import { FAMILIES, convert, translate } from '../import-parametric.mjs';
 
 const library = (path) => readFileSync(new URL(`../../../library/${path}`, import.meta.url), 'utf8');
 const hat = readFamily(JSON.parse(library('shared/profiles/hoedligger/family.ifcx')));

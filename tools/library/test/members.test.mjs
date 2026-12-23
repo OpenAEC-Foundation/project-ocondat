@@ -66,7 +66,7 @@ test('insulation is hatched with crossing lines under 60 degrees', async () => {
   close(low, 60, 1e-4);
   close(high, 120, 1e-4);
   const drawing = JSON.parse(library('nl/21-wanden/wand/2d.ifcx'));
-  const hatch = drawing.data.find((n) => n.path.includes('/types/isolatie-pir-110/') && n.attributes['ifccad::hatch']).attributes['ifccad::hatch'];
+  const hatch = drawing.data.find((n) => n.path.includes('/types/isolatie-pir-110/') && n.attributes['ifccad::hatch']?.fill.name).attributes['ifccad::hatch'];
   assert.equal(hatch.fill.name, 'nen47-17');
   const turns = hatch.fill.families[0].angle / (Math.PI / 3);
   close(turns, Math.round(turns), 1e-5);

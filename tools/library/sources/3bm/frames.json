@@ -1,5 +1,5 @@
 {
- "note": "Outlines of frame and curtain wall profiles in millimetres, read from the 3BM Revit model with openings and frames. x is the distance from the grid line, y the depth from outside to inside.",
+ "note": "Outlines of frame and curtain wall profiles in millimetres, read from the 3BM model with openings and frames. x is the distance from the grid line, y the depth from outside to inside.",
  "consulted": "2026-12-22",
  "profiles": [
   {"id": "fw50-stijl", "system": "fw50", "source": "31_PR_vliesgevel_schuco_50+profiel_190", "outline": [[25.0, 103.85], [5.0, 103.85], [5.0, 135.85], [25.0, 135.85], [25.0, 270.5], [-25.0, 270.5], [-25.0, 135.85], [-5.0, 135.85], [-5.0, 103.85], [-25.0, 103.85], [-25.0, 80.5], [25.0, 80.5]]},

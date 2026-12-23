@@ -1,4 +1,4 @@
-// Makes the components that came out of the remaining Revit libraries: piles,
+// Makes the components that came out of the other 3BM libraries: piles,
 // pads, a basement box, concrete columns and beams, stairs, railings, masonry
 // units, fasteners, trims, a lift car and solar panels. Only sizes were read.
 //   node tools/library/import-library-parts.mjs
@@ -44,9 +44,9 @@ const chamfered = (v) => { const [x, y] = half; return [[`${v} - ${x}`, `-${y}`]
 
 /** One size: the values go with the names; the other names are for searching. */
 const type = (nlName, enName, values, aliases = [], id = slug(aliases[0] ?? nlName)) => ({ id, name: nlName, names: T(nlName, enName), aliases, values });
-const REVIT = (use) => [{ name: '3BM, Revit-bibliotheek', consulted: DATE, use }];
+const OURS = (use) => [{ name: '3BM-bibliotheek', consulted: DATE, use }];
 const family = (id, name, text, folder, category, ifc, sfb, lod, preview, parameters, nodes, types, use, note, material) => ({
-  id, name, text, folder, category, lod, preview, material, classification: [IFC(ifc), typeof sfb === 'string' && /^\d/.test(sfb) ? SFB(sfb) : NLSFB(sfb)], parameters, nodes, types, sources: REVIT(use), note,
+  id, name, text, folder, category, lod, preview, material, classification: [IFC(ifc), typeof sfb === 'string' && /^\d/.test(sfb) ? SFB(sfb) : NLSFB(sfb)], parameters, nodes, types, sources: OURS(use), note,
 });
 const PLACE = 'Hangt af van de plaats en de toepassing in het gebouw.';
 
@@ -319,6 +319,7 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
         'openaec::label': t.name,
         'openaec::library::names': t.names,
         'openaec::library::type': { id: t.id, family: path, status: 'active', aliases: t.aliases, values: Object.entries(t.values).map(valueOf) },
+        ...(t.shape ? { 'openaec::library::shape': t.shape } : {}),
         ...(t.colours ? { 'openaec::library::appearance': finishes(t.colours) } : {}),
       },
     }))],

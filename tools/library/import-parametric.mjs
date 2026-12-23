@@ -1,7 +1,7 @@
-// Converts family definitions read from Revit families to parametric library
-// families. The definitions are the JSON that the Revit reader writes
-// (`rvt family <file> [family id]`), kept in tools/library/sources/revit/.
-//   node tools/library/import-revit.mjs
+// Converts parametric family definitions to parametric library
+// families. The definitions are JSON with parameters, formulas and planes,
+// kept in tools/library/sources/parametric/.
+//   node tools/library/import-parametric.mjs
 //
 // What is converted: parameters, formulas, the reference planes with the
 // dimensions that place them (labelled dimensions and equal divisions), and
@@ -32,7 +32,7 @@ const angle = (name, symbol, nl, en) => ({ name, symbol, kind: 'number', unit: '
  */
 export const FAMILIES = [{
   source: '28_SF_THQ',
-  file: 'BIMTutorials_Revit_Bibliotheek_2019, 28 Steel/28_SF_THQ.rfa',
+  file: 'BIM Tutorials, bibliotheek 2019, hoedligger',
   sourceSha256: '3c6b249ed87d461170357802f51b7d6dda8e4b66c62544e627c6a1691e42dada',
   path: '/library/shared/profiles/hoedligger',
   id: 'hoedligger',
@@ -78,11 +78,11 @@ export const FAMILIES = [{
   typesNote: 'De THQ-maten komen uit de tabel van STM Steel (hoogte lijf x dikte, bovenflens, onderflens); de lijven liggen gelijk met de rand van de bovenflens.',
 }];
 
-const read = (name) => JSON.parse(readFileSync(new URL(`tools/library/sources/revit/${name}.json`, root), 'utf8'));
+const read = (name) => JSON.parse(readFileSync(new URL(`tools/library/sources/parametric/${name}.json`, root), 'utf8'));
 const stm = () => JSON.parse(readFileSync(new URL('tools/library/sources/stm/hat-beams.json', root), 'utf8'));
 /** Where the data comes from and the day it was consulted. */
 const sourcesOf = (config) => [
-  { name: `BIM Tutorials Revit-bibliotheek 2019, ${config.file.split(', ').pop()}`, consulted: DATE, use: 'Vorm, parameters, formules en de eerste maat' },
+  { name: `BIM Tutorials, bibliotheek 2019, ${config.file.split(', ').pop()}`, consulted: DATE, use: 'Vorm, parameters, formules en de eerste maat' },
   ...(config.moreTypes ? [{ name: 'STM Steel, THQ-tabel', url: stm().url, consulted: stm().consulted, use: 'De THQ-maten' }] : []),
 ];
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -232,7 +232,7 @@ export function convert(config) {
   const loops = sketchLoops(profile, placement);
   const angles = profile.dimensions.filter((d) => d.kind === 'angular' && d.segments.some((s) => s.label !== null));
   const note = [
-    `Omgezet uit de Revit-familie ${config.file} met het profiel "${profile.name}".`,
+    `Omgezet uit ${config.file} met het profiel "${profile.name}".`,
     'Formules, referentievlakken, gelabelde maten en gelijke verdelingen zijn overgenomen.',
     ...(angles.length ? [`Niet omgezet: ${angles.length} gelabelde hoekmaten. De lijven staan daarom vast op de hoek uit de bron.`] : []),
     ...(config.typesNote ? [config.typesNote] : []),
@@ -263,7 +263,7 @@ export function convert(config) {
           { system: 'IFC 4.3', code: config.ifc, uri: `${IFC_DOCS}${config.ifc}.htm`, reason: 'bSDD bevat geen profieldefinities.' },
           { system: 'NL-SfB 2005', reason: 'Een profiel is geen bouwdeel; de code hoort bij het element dat het gebruikt.' },
         ],
-        'openaec::library::provenance': { source: 'BIM Tutorials Revit-bibliotheek 2019', sourceSha256: config.sourceSha256, rights: 'licensed', note, sources: sourcesOf(config) },
+        'openaec::library::provenance': { source: 'BIM Tutorials, bibliotheek 2019', sourceSha256: config.sourceSha256, rights: 'licensed', note, sources: sourcesOf(config) },
         'openaec::parametric::parameters': parameters,
         'openaec::parametric::formulas': formulas,
         'openaec::parametric::constraints': placement.constraints,
@@ -328,7 +328,7 @@ export function assemble(config, { types, typeNode }) {
           { system: 'NL-SfB 2005', reason: 'Hangt af van de constructie waarin de ligger zit.' },
         ],
         'openaec::library::provenance': {
-          source: 'BIM Tutorials Revit-bibliotheek 2019',
+          source: 'BIM Tutorials, bibliotheek 2019',
           sourceSha256: config.sourceSha256,
           rights: 'licensed',
           sources: sourcesOf(config),

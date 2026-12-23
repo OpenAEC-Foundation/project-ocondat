@@ -6,11 +6,11 @@ import { DATE, B, H, IFC, SFB, box, documentOf, free, node, size, type, writeFam
 import { BUILD, FLUSH, FLUSH_COLOURS, FRAME, FRAME_COLOURS, ROOM } from './import-geberit.mjs';
 import { CHROME, PLAIN, PLAIN_NOTE, STEEL, WHITE, bar, knob, loft, plate, post, ring } from './shapes.mjs';
 
-const TUTORIAL = { name: 'BIM Tutorials, Revit-bibliotheek 2024, vaste voorzieningen', consulted: DATE };
+const TUTORIAL = { name: 'BIM Tutorials, bibliotheek 2024, vaste voorzieningen', consulted: DATE };
 /** The frame is one size here, behind the bowl. */
 const fixed = (list) => [list].flat(9).map((n) => ({ ...n, inputs: n.inputs.map((i) => (i.loops ? { ...i, loops: i.loops.map((l) => l.map(({ x, y }) => ({ x: sized(x), y: sized(y) }))) } : i.expression ? { ...i, expression: sized(i.expression) } : i)) }));
 const sized = (text) => text.replace(/\bbf\b/g, '500').replace(/\bhf\b/g, '1120');
-const GEBERIT = { name: 'Geberit, Revit-bibliotheek Sanitairsystemen 2017', url: 'https://www.geberit.nl/', consulted: DATE };
+const GEBERIT = { name: 'Geberit, productbibliotheek Sanitairsystemen 2017', url: 'https://www.geberit.nl/', consulted: DATE };
 const ware = (id, name, text, ifc, lod, preview, parameters, nodes, types, sources, note, material = WHITE) => ({
   colours: hues(id, nodes.flat(9)),
   id, name, text, folder: '74-sanitair', category: 'plumbing', lod, preview, material, classification: [IFC(ifc), SFB('74.1')], parameters, nodes: nodes.flat(9), types, note, sources,
@@ -96,7 +96,7 @@ const TOILET = [
     loft('zitting', [ring('zh', '-0.32 * l', '2 - l', 'b - 6', 3.2, 2.2), ring('zh + 16', '-0.32 * l', '4 - l', 'b - 10', 3.2, 2.2), ring('zh + 18', '-0.33 * l', '16 - l', 'b - 34', 3.2, 2.2), ring('zh + 14', '-0.42 * l', '62 - l', 'b - 124', 2.4, 2.1), ring('zh', '-0.42 * l', '58 - l', 'b - 116', 2.4, 2.1)], PLAIN, 'ring'),
     loft('reservoir', [ring('zh', -5, -165, '0.94 * b', 9), ring('zh + 20', -3, -172, '0.98 * b', 9), ring('zh + hr - 32', 0, -180, 'b', 9)], WHITE), loft('reservoirdeksel', [ring('zh + hr - 32', 0, -186, 'b + 10', 9), ring('zh + hr - 6', 0, -186, 'b + 10', 9), ring('zh + hr', -6, -178, 'b - 4', 9)], WHITE),
     post('spoelknop', [[0, 0], [0, 22], [5, 20], [5, 0]], CHROME, { dy: -92, dz: 'zh + hr' })],
-    [type('Staand toilet met reservoir 360 x 660', 'Close-coupled toilet 360 x 660', { b: 360, l: 660 }, ['360x660', 'duoblok', 'wc', 'staand toilet'])], [{ name: '3BM, Revit-bibliotheek', consulted: DATE, use: 'Het onderdeel' }], `${SHAPE} De maten zijn een gangbare keuze.`),
+    [type('Staand toilet met reservoir 360 x 660', 'Close-coupled toilet 360 x 660', { b: 360, l: 660 }, ['360x660', 'duoblok', 'wc', 'staand toilet'])], [{ name: '3BM-bibliotheek', consulted: DATE, use: 'Het onderdeel' }], `${SHAPE} De maten zijn een gangbare keuze.`),
   ware('urinoir', ['Urinoir', 'Urinal'], ['Wandurinoir met een schuine opening.', 'Wall-hung urinal with a sloping opening.'], 'IfcSanitaryTerminal', 300, '350x340', [B, DEPTH, free('zr', 'z', 'Hoogte rand voorkant boven de vloer', 'Height of the front rim above the floor', 650, 450)],
     [loft('urinoir', [ring('zr - 170', 0, '-0.40 * l', '0.42 * b', 6, 2.6), ring('zr - 160', 0, '-0.44 * l', '0.46 * b', 6, 2.6), ring(['zr - 60', 'zr - 90'], 0, '-0.80 * l', '0.82 * b', 6, 2.3), ring(['zr + 120', 'zr - 22'], 0, '-0.98 * l', 'b', 6, 2.2), ring(['zr + 500', 'zr - 6'], 0, '-l', '0.96 * b', 5, 2.2), ring(['zr + 512', 'zr'], -14, '8 - l', '0.92 * b', 5, 2.2),
       ring(['zr + 440', 'zr - 2'], -62, '38 - l', 'b - 80', 3, 2.1), ring(['zr + 400', 'zr - 20'], -66, '46 - l', 'b - 96', 3, 2.1), ring(['zr + 60', 'zr - 60'], -56, '-0.74 * l', '0.56 * b', 3, 2), ring(['zr - 40', 'zr - 80'], '-0.26 * l', '-0.60 * l', '0.30 * b', 2, 2)], WHITE)],
@@ -125,7 +125,7 @@ const BASINS = [
     [type('Uitstortgootsteen 480 x 335', 'Bucket sink 480 x 335', { b: 480, l: 335 }, ['480x335', 'uitstort', 'werkkastgootsteen'])], tutorial('De buitenmaten, de hoogte van 450 mm en de spatrand'), SHAPE),
   ware('bad', ['Bad', 'Bathtub'], ['Inbouwbad met een ronde kuip.', 'Built-in bathtub with a rounded tub.'], 'IfcSanitaryTerminal', 300, '1800x800', [B, DEPTH, TOP(560, 400)],
     [loft('bad', [ring(0, 0, '-l', 'b', 40), ring('zh', 0, '-l', 'b', 40), ring('zh', -65, '65 - l', 'b - 130', 3.4), ring('zh - 20', -72, '72 - l', 'b - 146', 3.4), ring('0.45 * zh', -115, '115 - l', 'b - 330', 3.4), ring(110, -165, '165 - l', 'b - 520', 3.2)], WHITE), post('afvoerplug', [[0, 0], [0, 35], [4, 33], [4, 0]], CHROME, { dy: '-l / 2', dz: 110 })],
-    wash('Bad', 'Bathtub', [[1600, 700], [1700, 750], [1800, 800], [1900, 900]], ['ligbad', 'badkuip', 'inbouwbad']), [{ name: '3BM, Revit-bibliotheek', consulted: DATE, use: 'Het onderdeel' }], `${SHAPE} De reeks maten is een gangbare keuze. De ombouw is als een dicht blok getekend.`),
+    wash('Bad', 'Bathtub', [[1600, 700], [1700, 750], [1800, 800], [1900, 900]], ['ligbad', 'badkuip', 'inbouwbad']), [{ name: '3BM-bibliotheek', consulted: DATE, use: 'Het onderdeel' }], `${SHAPE} De reeks maten is een gangbare keuze. De ombouw is als een dicht blok getekend.`),
 ];
 
 const RAIL = [bar('glijstang', [[0, 'zo'], [0, 'zo + 800']], 22, CHROME, { dy: -65 }), ...[60, 740].map((z, i) => knob(`houder-${i + 1}`, [[-65, 0], [-65, 10], [-6, 10], [-6, 24], [0, 24], [0, 0]], CHROME, { dz: `zo + ${z}` })),

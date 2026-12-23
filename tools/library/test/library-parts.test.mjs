@@ -1,4 +1,4 @@
-// Components out of the remaining Revit libraries: piles, pads, concrete members, stairs, railings, fasteners and trims.
+// Components out of the other 3BM libraries: piles, pads, concrete members, stairs, railings, fasteners and trims.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

@@ -45,7 +45,7 @@ test('a precast floor carries the precast hatch into its IFCCAD drawing', () => 
   const type = family.types.find((t) => t.id === 'kp-200');
   assert.equal(resolve(family, type.path).profiles[0].hatch.key, 'nen47-6');
   const drawing = JSON.parse(library('nl/23-vloeren/kanaalplaatvloer/2d.ifcx'));
-  const hatch = drawing.data.find((n) => n.path.includes('/types/kp-200/') && n.attributes['ifccad::hatch']).attributes['ifccad::hatch'];
+  const hatch = drawing.data.find((n) => n.path.includes('/types/kp-200/') && n.attributes['ifccad::hatch']?.fill.name).attributes['ifccad::hatch'];
   assert.equal(hatch.fill.name, 'nen47-6');
   // Drawn for a scale of 1:10.
   close(hatch.fill.families[0].offset[1], 19.6875);

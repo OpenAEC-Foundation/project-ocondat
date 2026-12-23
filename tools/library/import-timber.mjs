@@ -23,7 +23,7 @@ const GLULAM = { name: 'Pfeifer, productblad gelamineerd hout 2026', url: 'https
 const PANELS = { name: 'KLH, panel types, surfaces and technical details', url: 'https://www.klh.at/en/panel-types-surfaces-technical-details/', consulted: DATE, use: 'De plaattypen met de dikte van elke laag en de grootste maten' };
 // The library KLH publishes for its designers has more build-ups, also with layers of 25 and 35 mm.
 const { panels: OLDER } = JSON.parse(readFileSync(new URL('./sources/klh/panels.json', import.meta.url), 'utf8'));
-const DESIGN = { name: 'KLH, Revit-bibliotheek met plaattypen, uitgave 31-01-2019', url: 'https://www.klh.at/en/', consulted: DATE, use: 'De opbouwen waarvan de lagen in de naam staan' };
+const DESIGN = { name: 'KLH, productbibliotheek met plaattypen, uitgave 31-01-2019', url: 'https://www.klh.at/en/', consulted: DATE, use: 'De opbouwen waarvan de lagen in de naam staan' };
 const APPROVAL = { name: 'ETA-06/0138, KLH CLT, 18 januari 2021', url: 'https://www.klh.at/en/', consulted: DATE, use: 'De grootste plaat, de dikte van de lagen en de breedte van de planken' };
 
 // Trade sizes [thickness, widths] of sawn spruce for beams, and what planing leaves of them.

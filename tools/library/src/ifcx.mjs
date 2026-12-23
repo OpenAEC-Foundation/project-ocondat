@@ -84,16 +84,17 @@ export function drawingNodes(typePath, name, { solids, profiles, drawn = true, e
   const regions = new Map();
   // A cut region: closed, in the section layer. Loops of one profile form one region.
   const cut = lines.filter((l) => !l.open && (l.layer === 'section' || l.layer === 'insulation')).map((l, i) => ({ ...l, group: l.group ?? `line-${i}`, hatch: l.hatch === undefined ? style.hatch : l.hatch }));
-  const filled = cut.filter((l) => (style.solid && l.hatch !== null) || l.solid);
+  const black = (l) => (style.solid && l.hatch !== null) || l.solid;
+  const filled = cut.filter((l) => black(l) || (l.fill ?? style.fill));
   if (filled.length) {
-    // Steel: the region filled, in black.
+    // Steel is filled in black, any other material in its own colour, under its hatch.
     const solids = new Map();
     for (const line of filled) solids.set(line.group, [...(solids.get(line.group) ?? []), line]);
     for (const group of solids.values()) {
       entities.push({
         path: `${root}/e${entities.length + 1}`,
         attributes: {
-          'ifccad::entity': { layer: layerPath(group[0].layer), appearance: { color: { mode: 'Explicit', value: { rgb: style.solid ?? [0, 0, 0] } } } },
+          'ifccad::entity': { layer: layerPath(group[0].layer), appearance: { color: { mode: 'Explicit', value: { rgb: black(group[0]) ? style.solid ?? [0, 0, 0] : (group[0].fill ?? style.fill).map((v) => Math.round(v * 255)) } } } },
           'ifccad::hatch': {
             areaRule: 'normal',
             fill: { kind: 'solid' },

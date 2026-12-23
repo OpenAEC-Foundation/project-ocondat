@@ -27,13 +27,15 @@ ifcx-reference validate <nieuwe-map>
 |---|---|
 | `family.ifcx` van het kozijn, `materials.ifcx`, `schemas/*.ifcx` | bron, met de hand te wijzigen |
 | `shared/profiles/*/family.ifcx`, `nl/library.ifcx` | gemaakt uit `steelprofile.json` met `import-steel.mjs` |
-| `shared/profiles/hoedligger/family.ifcx` | gemaakt uit `sources/revit/*.json` met `import-revit.mjs`; die JSON schrijft de Revit-lezer (`rvt family <bestand> [familie-id]`) |
+| `shared/profiles/hoedligger/family.ifcx` | gemaakt uit `sources/parametric/*.json` met `import-parametric.mjs`; die JSON bevat parameters, formules en referentievlakken |
 | `shared/profiles/sfb-ligger`, `ifb-ligger` | gemaakt met `import-floor-beams.mjs` uit `sources/stm/hat-beams.json` (door `export-stm.py` uit de tabellen van de leverancier gehaald) en de walsprofielen van de bibliotheek |
 | `nl/23-vloeren/kanaalplaatvloer`, `isolatieplaatvloer`, `ps-isolatievloer` | gemaakt met `import-floors.mjs` uit `sources/open-pdf-studio/floors.json` |
 | `shared/symbols/*/symbols.ifcx` | gemaakt met `import-symbols.mjs` uit `sources/open-pdf-studio/library.json` (met `export-symbols.mjs` uit de Open PDF Studio library gehaald), de eigen symbolen in `sources/symbols/fire-plan.mjs` en de componenten in `vendor/open-pdf-studio/`; namen staan in `sources/symbols/names.txt` |
 | `shared/profiles-world/*/family.ifcx` | gemaakt met `import-world-steel.mjs` uit hetzelfde `library.json` |
 | `nl/27-daken/dakplaat-staal` | gemaakt met `import-roofs.mjs` uit `sources/sab/roof-decks.json`: hartlijn, werkende breedte en massa uit de documentatie van de fabrikant |
 | `shared/standards/hatches.ifcx` | gemaakt met `import-standards.mjs` uit `sources/open-bim-suite/hatches-nl.json` |
+| `nl/systemen/*` | gemaakt met `import-systems.mjs`: opbouwen in lagen (stijlen, platen, isolatie, metselverbanden), uitgewerkt door `src/layers.mjs`; de groepen staan in `src/systems.mjs` |
+| `nl/spoor/*` | gemaakt met `import-track.mjs` uit `sources/rails/rails.json`: maten en massa volgens de leveranciers |
 | `nl/28-draagconstructie/ligger-*`, `kolom-*` | gemaakt met `import-members.mjs` uit de staalprofielen van de bibliotheek |
 | `shared/profiles/damwand-*` | gemaakt met `import-sheet-piles.mjs` uit `sources/open-geotechniek-studio/sheet-piles.json` en de omtrekken in `sources/arcelormittal/` (met `export-sheet-piles.py` uit de catalogus gehaald) |
 | `shared/profiles/damwand-larssen`, `damwand-hoesch` | gemaakt met `import-sheet-piles.mjs` uit `sources/terra-infrastructure/sheet-piles.json`: de tabellen en de hartlijn van de doorsnedetekeningen uit het handboek van de fabrikant (met `export-terra-sheet-piles.py` uit de pdf gehaald) |
@@ -61,7 +63,7 @@ ifcx-reference validate <nieuwe-map>
 - Constraints: afstand, uitlijnen, zichtbaarheid en wel of niet op tekening (`drawn`). Nodes: acht profielvormen, een
   vrij profiel (`outline`), een vaste vorm per maat (`typeShape`), `extrude`, `prism`, `turn`, `bar`, `horn`, `box`, `plate`, `weld`, `divide` en `boxes`. Geneste families
   zijn er nog niet.
-- Uit Revit-families komen formules, referentievlakken, gelabelde maten, gelijke
+- Uit een parametrische bron komen formules, referentievlakken, gelabelde maten, gelijke
   verdelingen en rechte schetslijnen mee. Gelabelde hoekmaten en bogen nog niet.
 - Het kozijn is vereenvoudigd: geen sponningen, glaslatten of draaiende delen.
 - De build bewaakt nog niet dat een uitgebrachte versie ongewijzigd blijft. Dat moet

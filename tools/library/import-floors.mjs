@@ -1,5 +1,5 @@
 // Makes the floors. The hollow core slabs and insulated floor slabs come from
-// Open PDF Studio; other kinds of floors from the Revit library of 3BM; three
+// Open PDF Studio; other kinds of floors from the 3BM library; three
 // are drawn here. Each size keeps its own fixed shape; these are not parametric.
 //   node tools/library/import-floors.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -22,7 +22,7 @@ const FAMILIES = {
   'ps-isolatievloer': { prefix: 'PS-isolatie', name: ['PS-isolatievloer', 'EPS insulated rib floor'], text: ['Ribbenvloer met isolatie van geëxpandeerd polystyreen, voor de begane grond.', 'Rib floor with expanded polystyrene insulation, for ground floors.'] },
 };
 const own3bm = JSON.parse(readFileSync(new URL('tools/library/sources/3bm/floors.json', root), 'utf8'));
-const LIBRARY = { name: 'Revit-bibliotheek van 3BM, Vloersystemen 2D families', consulted: own3bm.consulted, use: 'De doorsneden' };
+const LIBRARY = { name: '3BM-bibliotheek, Vloersystemen 2D families', consulted: own3bm.consulted, use: 'De doorsneden' };
 const MATERIAL = { c: 'concrete', i: 'insulation' };
 // The hatch of a cut through each material: precast concrete and insulation of NEN 47.
 const HATCH = Object.fromEntries(Object.entries({ concrete: 'nen47-6', insulation: 'nen47-17' })
@@ -155,7 +155,7 @@ const DRAWN = 'OpenAEC Library, eigen tekening';
 const MORE = [
   { id: 'breedplaatvloer', name: ['Breedplaatvloer', 'Lattice girder plank floor'], text: ['Dunne prefab plaat met tralieliggers als blijvende bekisting; de rest wordt op de bouw gestort.', 'Thin precast plank with lattice girders as permanent formwork; the rest is cast on site.'],
     types: [plank(50, 200), plank(60, 250), plank(70, 280), plank(100, 320)], source: DRAWN, rights: 'own', lod: 300,
-    sources: [{ name: 'Revit-bibliotheek van 3BM, bekistingsplaatvloeren', consulted: own3bm.consulted, use: 'De plaatdikten 50, 70 en 100' }],
+    sources: [{ name: '3BM-bibliotheek, bekistingsplaatvloeren', consulted: own3bm.consulted, use: 'De plaatdikten 50, 70 en 100' }],
     note: 'De plaatdikten komen uit de bron of zijn gangbaar. De totale dikte, de breedte van 2400 en de plaats van de tralieliggers zijn voorbeelden; de constructeur en de leverancier bepalen ze.' },
   { id: 'bollenplaatvloer', name: ['Bollenplaatvloer', 'Bubble deck floor'], text: ['Breedplaatvloer met holle kunststof bollen, die gewicht besparen; ook bekend als Bubbledeck.', 'Plank floor with hollow plastic balls that save weight; also known as Bubbledeck.'],
     types: [ballFloor(230, 180, 200), ballFloor(280, 225, 250), ballFloor(340, 270, 300), ballFloor(390, 315, 350), ballFloor(450, 360, 400, 70)], source: DRAWN, rights: 'own', lod: 300,
@@ -251,7 +251,7 @@ export function build() {
       note: 'Open PDF Studio heeft deze doorsneden omgezet uit de DXF-bibliotheek van een vloerenleverancier. Elke maat heeft een vaste vorm; de familie is niet parametrisch. Waar de bron geen materiaal bij een omtrek geeft, staat die als losse lijn in de tekening.',
     } });
   });
-  return [...slabs, ...MORE.map(({ id, name, text, lod, types, preview, source: from = 'Revit-bibliotheek van 3BM', rights = 'unknown', sources = [LIBRARY], note }) => documentOf({
+  return [...slabs, ...MORE.map(({ id, name, text, lod, types, preview, source: from = '3BM-bibliotheek', rights = 'unknown', sources = [LIBRARY], note }) => documentOf({
     id, name, text, lod, types, preview, period: PERIODS[id], provenance: { source: from, rights, sources, note: [note, 'Elke maat heeft een vaste vorm; de familie is niet parametrisch.'].filter(Boolean).join(' ') },
   }))];
 }

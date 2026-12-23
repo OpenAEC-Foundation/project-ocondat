@@ -7,7 +7,7 @@ const ZINC = 'staal-thermisch-verzinkt';
 const COPPER = 'metaal-koper';
 const WHITE = 'keramiek';
 const PLAIN = 'generiek';
-const TUTORIAL = 'BIM Tutorials, Revit-bibliotheek 2024, onderdelen voor installaties';
+const TUTORIAL = 'BIM Tutorials, bibliotheek 2024, onderdelen voor installaties';
 const service = (category, folder, sfb) => (id, name, text, ifc, lod, preview, parameters, nodes, types, use, note, material) => ({
   id, name, text, folder, category, lod, preview, material, classification: [IFC(ifc), SFB(sfb)], parameters, nodes, types, note,
   sources: [{ name: TUTORIAL, consulted: DATE, use }],

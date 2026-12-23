@@ -14,7 +14,7 @@ const SFB = (code) => ({ system: 'NL-SfB 2005', code, uri: `https://identifier.b
 const { profiles } = JSON.parse(readFileSync(new URL('./sources/3bm/frames.json', import.meta.url), 'utf8'));
 const round = (v) => Number(v.toFixed(3));
 
-const MODEL = { name: '3BM, Revit-model met sparingen en kozijnen (2026)', consulted: DATE, use: 'De omtrek van de profielen' };
+const MODEL = { name: '3BM, model met sparingen en kozijnen (2026)', consulted: DATE, use: 'De omtrek van de profielen' };
 const SCHUCO = { name: 'Baukobox, Schüco facade FW 50+', url: 'https://baukobox.de/en/produkte/690-schueco-international-kg-schueco-facade-fw-50', consulted: DATE, use: 'De breedte van 50 mm in het zicht' };
 const REYNAERS = { name: 'Reynaers, SlimLine 38 Cubic', url: 'https://www.reynaers.com/products/windows/slimline-38/cubic', consulted: DATE, use: 'De kozijndiepte van 76 mm' };
 const ALU = 'metaal-aluminium';

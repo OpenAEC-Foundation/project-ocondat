@@ -9,6 +9,8 @@ import { breakLines, cutLine, cutOff, frameOf, measuresOf, textsOf, textWords, w
 import { sectionStyle } from './src/hatch.mjs';
 import { IFCCAD_ID, SCHEMA_ID, detailDrawing, header, readMaterials, representations, serialize, sha256 } from './src/ifcx.mjs';
 import { quantitiesOf } from './src/quantities.mjs';
+import { sectorsOf } from './src/sectors.mjs';
+import { systemOf } from './src/systems.mjs';
 import { cadNodes, svgOf } from './src/symbols.mjs';
 import { checkFamily, checkPaths, checkProducts, checkValues } from './src/validate.mjs';
 
@@ -204,6 +206,8 @@ function writeDist(library, derived, target) {
       path: family.path,
       version,
       category,
+      sectors: sectorsOf(id, category, ifcTypes[0]),
+      ...(systemOf(id, category) ? { system: systemOf(id, category) } : {}),
       status,
       license,
       licenseStatus,
@@ -294,6 +298,8 @@ function writeDist(library, derived, target) {
       aliases: t.aliases,
       family: f.id,
       category: f.category,
+      sectors: f.sectors,
+      ...(f.system ? { system: f.system } : {}),
       ifc: f.ifcTypes,
       url: `families/${f.id}/${f.version}/types/${t.id}.json`,
     }))));
@@ -302,7 +308,7 @@ function writeDist(library, derived, target) {
   put('api/v1/index.json', { api: 'v1', countries: editions, schemas });
 
   cpSync(join(here, 'site'), join(target, 'library'), { recursive: true });
-  for (const module of ['formula', 'geometry', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail', 'symbols', 'thermal']) {
+  for (const module of ['formula', 'geometry', 'layers', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail', 'symbols', 'thermal']) {
     // As .js: not every web server knows the .mjs file type.
     put(`core/${module}.js`, readText(join(here, 'src', `${module}.mjs`)).replaceAll(".mjs'", ".js'"));
   }

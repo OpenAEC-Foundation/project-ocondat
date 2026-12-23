@@ -1,3 +1,4 @@
+import { SECTORS, sectorsOf } from '../src/sectors.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -43,12 +44,19 @@ test('library text can only enter the page as text', () => {
 
 test('all content is CC BY 4.0', () => {
   const families = loadLibrary().families.map((f) => f.family);
-  assert.equal(families.length, 509);
+  assert.equal(families.length, 521);
   assert.equal(new Set(families.map((f) => f.identity.id)).size, families.length, 'an id is used twice');
   assert.ok(families.every((f) => f.identity.license === 'CC-BY-4.0' && f.identity.licenseStatus === 'final'));
   const hea = (l) => l.families.find((f) => f.family.identity.id === 'hea').family.identity;
   assert.match(change((l) => { Object.assign(hea(l), { license: 'LGPL-3.0', licenseStatus: 'awaiting-consent' }); }), /licence must be CC-BY-4.0/);
   assert.match(change((l) => { Object.assign(hea(l), { license: 'CC-BY-SA-4.0', licenseStatus: 'final' }); }), /licence must be CC-BY-4.0/);
+});
+
+test('every family has a field of work, and an exception names a real family', () => {
+  const families = loadLibrary().families.map((f) => f.family);
+  const of = new Map(families.map((f) => [f.identity.id, sectorsOf(f.identity.id, f.identity.category, f.classification.find((c) => c.system === 'IFC 4.3')?.code)]));
+  assert.deepEqual([...of].filter(([, s]) => !s.length || s.some((one) => !SECTORS.includes(one))), []);
+  for (const [id, wanted] of Object.entries({ hea: 'building infra', 'nl-kanaalplaatvloer': 'building', 'nl-put-beton': 'infra mep', 'nl-heipaal-vierkant': 'building infra', 'nl-kelderbak': 'building', 'nl-geberit-pe-bocht': 'mep', 'nl-wastafel': 'building mep', 'nl-bout-moer': 'building infra mep', 'nl-vaatwasser': 'building mep', 'nl-stoel': 'building', 'nl-liftkooi': 'building mep' })) assert.equal(of.get(id)?.join(' '), wanted, id);
 });
 
 test('the API has a search index and one endpoint per size', async () => {
