@@ -7,8 +7,8 @@ import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { updateCollection } from './src/collection.mjs';
 
 const root = new URL('../../', import.meta.url);
-const VERSION = '1.0.0';
-const DATE = '2026-12-23';
+export const VERSION = '1.0.0';
+export const DATE = '2026-12-23';
 const T = (nl, en) => [{ language: 'nl', text: nl }, { language: 'en', text: en }];
 const IFC = (code) => ({ system: 'IFC 4.3', code, uri: `https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/${code}` });
 const SFB = (code) => ({ system: 'NL-SfB 2005', code, uri: `https://identifier.buildingsmart.org/uri/nlsfb/nlsfb2005/2.2/class/${code}` });
@@ -294,7 +294,7 @@ const SERVICES = [
 export const FAMILIES = [...FOUNDATIONS, ...STRUCTURE, ...STAIRS, ...MASONRY, ...FASTENERS, ...FINISHES, ...SERVICES];
 
 const valueOf = ([parameter, v]) => ({ parameter, ...(typeof v === 'number' ? { number: v } : { text: v }) });
-function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types, sources, note }) {
+export function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types, sources, note }) {
   const path = `/library/nl/${folder}/${id}`;
   return { path, document: serialize({
     header: header(`urn:openaec${path.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
@@ -326,14 +326,18 @@ function documentOf({ id, name, text, folder, category, material, lod, preview, 
   }) };
 }
 export const build = () => FAMILIES.map(documentOf);
+export { B, D, H, IFC, L, LONG, RECT, ROUND, SFB, T, along, box, count, free, node, size, turnUp, type };
 
-if (process.argv[1]?.replaceAll('\\', '/').endsWith('import-library-parts.mjs')) {
-  const made = build();
+/** Write families to their folders and list them in the collection. */
+export function writeFamilies(families) {
+  const made = families.map(documentOf);
   for (const { path, document } of made) {
     const url = new URL(`library/${path.replace('/library/', '')}/family.ifcx`, root);
     mkdirSync(new URL('.', url), { recursive: true });
     writeFileSync(url, document);
   }
   updateCollection(new URL('library/nl/library.ifcx', root), { owned: (path) => made.some((f) => f.path === path), families: made.map((f) => ({ family: f.path, version: VERSION })), edition: '2026.52', date: DATE });
-  console.log(`${made.length} families, ${FAMILIES.reduce((n, f) => n + f.types.length, 0)} sizes`);
+  console.log(`${made.length} families, ${families.reduce((n, f) => n + f.types.length, 0)} sizes`);
 }
+
+if (process.argv[1]?.replaceAll('\\', '/').endsWith('import-library-parts.mjs')) writeFamilies(FAMILIES);
