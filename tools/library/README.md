@@ -70,3 +70,11 @@ ifcx-reference validate <nieuwe-map>
 - T-profielen zijn vereenvoudigd: lijf en flens zonder helling.
 - Na een nieuwe build kan de browser oude scripts uit zijn cache gebruiken; voor de
   website is een versienummer in de bestandsnamen nodig.
+
+## Afbeeldingen op de site
+
+De foto's van onderdelen worden in de browser gemaakt, uit de modellen van de bibliotheek zelf. Er staan geen fotobestanden in de repository.
+
+- `site/surface.js`: hoe een materiaal eruitziet (kleur, structuur, glans). Een nieuw materiaal krijgt hier zo nodig een regel.
+- `site/studio.js`: maakt een foto met zacht licht en schaduw. Zonder WebGL 2 maakt `site/viewer.js` een eenvoudiger beeld.
+- `site/covers.js`: wat er op de tegels van de startpagina staat.

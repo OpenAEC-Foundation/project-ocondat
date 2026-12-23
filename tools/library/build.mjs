@@ -172,7 +172,10 @@ function writeDist(library, derived, target) {
     };
   }).sort((a, b) => a.rank - b.rank || a.names.nl.localeCompare(b.names.nl, 'nl'));
   put('api/v1/symbols/index.json', { sets: symbolSets });
-  const symbols = { url: 'symbols/index.json', sets: symbolSets.length, count: symbolSets.reduce((n, s) => n + (s.group === 'components' ? 0 : s.symbols.length), 0), components: symbolSets.reduce((n, s) => n + (s.group === 'components' ? s.symbols.length : 0), 0) };
+  const symbols = { url: 'symbols/index.json', sets: symbolSets.length, count: symbolSets.reduce((n, s) => n + (s.group === 'components' ? 0 : s.symbols.length), 0), components: symbolSets.reduce((n, s) => n + (s.group === 'components' ? s.symbols.length : 0), 0),
+    // One drawing from each of four sets, and four components, for the start page.
+    samples: ['nen1414-fire', 'iso7010-safety', 'nl-electrical', 'common-hvac-symbols'].flatMap((id) => symbolSets.find((s) => s.id === id)?.samples[0] ?? []),
+    componentSamples: symbolSets.find((s) => s.group === 'components')?.groups?.slice(0, 5).flatMap((g) => g.samples[0] ?? []).slice(0, 4) ?? [] };
   // Texts: specification paragraphs and execution techniques.
   const texts = library.sources.filter((s) => /^(nl\/(bestek|uitvoering)|shared\/normen)\//.test(s.file))
     .map((s) => ({ kind: s.file.split('/')[1], count: s.document.data.filter((n) => n.attributes?.['openaec::library::formula'] || n.attributes?.['openaec::library::clause'] || n.attributes?.['openaec::library::technique']).length, ...publish(`texts/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text) }));
