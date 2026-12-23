@@ -2129,6 +2129,23 @@
     }
    }
   },
+  "openaec::library::phase": {
+   "value": {
+    "dataType": "Object",
+    "objectRestrictions": {
+     "values": {
+      "demolished": {
+       "dataType": "Enum",
+       "enumRestrictions": {
+        "options": [
+         "cut-off"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
   "openaec::library::quantity": {
    "value": {
     "dataType": "Object",

@@ -165,6 +165,57 @@ export const NODE_TYPES = {
       }) };
     },
   },
+  // A straight part that stands up from z0, as an element that is seen and not cut.
+  // `demolished` names the phase in which it goes, such as a pile head above the
+  // cut-off level; a part to be demolished may have no length, and is then not there.
+  'standing@1': {
+    inputs: { profile: 'port', z0: 'number', length: 'number', material: 'text' },
+    optional: { ifc: 'text', demolished: 'text' },
+    replaces: 'profile',
+    run: ({ profile: [outline, ...holes], z0, length, material, ifc, demolished }, id) => {
+      if (demolished !== undefined && length === 0) return { solids: [] };
+      if (!(length > 0)) throw new Error(`Node "${id}": length must be larger than 0`);
+      return { solids: [{ kind: 'extrusion', id, material, axis: 'z', x0: z0, length, outline, ...(holes.length ? { holes } : {}), views: true, ...(ifc ? part(ifc) : {}), ...(demolished ? { phase: { demolished } } : {}) }] };
+    },
+  },
+  // A half section, as height and radius, turned round the z axis.
+  'turnUp@1': {
+    inputs: { section: 'loops', material: 'text' },
+    optional: { ifc: 'text' },
+    run: ({ section, material, ifc }, id) => {
+      if (section.length !== 1 || section[0].length < 3 || section[0].some(([, r]) => r < 0)) throw new Error(`Node "${id}": needs one half section with radii from 0`);
+      return { solids: [{ kind: 'turn', id, material, axis: 'z', section: section[0], views: true, ...(ifc ? part(ifc) : {}) }] };
+    },
+  },
+  // Blades that wind up round the z axis from z0: `count` of them, evenly spread, each
+  // `turns` long, from radius r0 to r1.
+  'blade@1': {
+    inputs: { ...numbers('r0', 'r1', 't', 'pitch', 'turns', 'count', 'z0'), material: 'text' },
+    run: ({ r0, r1, t, pitch, turns, count, z0, material }, id) => {
+      if (!(r0 > 0 && r1 > r0 && t > 0 && turns > 0 && Number.isInteger(count) && count > 0)) throw new Error(`Node "${id}": needs a blade wider than its tube, and a whole count`);
+      if (pitch * Math.min(1, turns * count) < t || (turns > 1 / count && pitch / count <= t)) throw new Error(`Node "${id}": the blade runs into itself`);
+      return { solids: Array.from({ length: count }, (_, i) => ({ kind: 'sweep', id: count > 1 ? `${id}-${i + 1}` : id, material, section: [[r0, 0], [r1, 0], [r1, t], [r0, t]], pitch, turns, z0, start: i / count, views: true, ...part('IfcPlate') })) };
+    },
+  },
+  // A round cage of reinforcement standing up from z0: bars inside hoops, `d` over the
+  // hoops, the hoops at most `step` apart up to `hooped`.
+  'cage@1': {
+    inputs: { ...numbers('d', 'count', 'bar', 'hoop', 'step', 'z0', 'length', 'hooped'), material: 'text' },
+    run: ({ d, count, bar, hoop, step, z0, length, hooped, material }, id) => {
+      const r = d / 2 - hoop - bar / 2;
+      if (!(Number.isInteger(count) && count > 1 && bar > 0 && hoop > 0 && step > 0 && length > 0 && hooped > hoop && r > bar)) throw new Error(`Node "${id}": the cage does not fit`);
+      const more = { material, views: true, ...part('IfcReinforcingBar') };
+      const spaces = Math.max(1, Math.ceil((hooped - hoop) / step - 1e-9));
+      const round = Array.from({ length: 8 }, (_, k) => [(d - hoop) / 2 + (hoop / 2) * Math.cos((k * Math.PI) / 4), (hoop / 2) * (1 + Math.sin((k * Math.PI) / 4))]);
+      return { solids: [
+        ...Array.from({ length: count }, (_, i) => {
+          const [x, y] = [r * Math.cos((2 * Math.PI * i) / count), r * Math.sin((2 * Math.PI * i) / count)];
+          return { kind: 'extrusion', id: `${id}-staaf-${i + 1}`, axis: 'z', x0: z0, length, outline: [[x + bar / 2, y, 1], [x - bar / 2, y, 1]], ...more };
+        }),
+        ...Array.from({ length: spaces + 1 }, (_, i) => ({ kind: 'sweep', id: `${id}-beugel-${i + 1}`, section: round, pitch: 0, turns: 1, z0: z0 + ((hooped - hoop) * i) / spaces, ...more })),
+      ] };
+    },
+  },
   // A steel plate: a box that is an element of its own.
   'plate@1': {
     inputs: { x0: 'number', x1: 'number', y0: 'number', y1: 'number', z0: 'number', z1: 'number', material: 'text' },

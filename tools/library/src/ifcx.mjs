@@ -1,6 +1,6 @@
 // IFCX documents: header, hashes and the derived 2D and 3D representation.
 import { createHash } from 'node:crypto';
-import { meshOf } from './geometry.mjs';
+import { DEMOLISHED, meshOf } from './geometry.mjs';
 import { resolve } from './engine.mjs';
 import { quantitiesOf } from './quantities.mjs';
 import { familiesFor, hatchParts, sectionStyle } from './hatch.mjs';
@@ -36,6 +36,7 @@ const LAYERS = {
   elevation: { name: 'Aanzicht', rgb: [90, 90, 100], weight: 0.25 },
   glass: { name: 'Glas', rgb: [37, 99, 235], weight: 0.18 },
   insulation: { name: 'Isolatie', rgb: [176, 124, 20], weight: 0.25 },
+  demolished: { name: 'Te slopen', rgb: [217, 119, 6], weight: 0.35, pattern: 2 },
   axis: { name: 'Hartlijn', rgb: [107, 107, 117], weight: 0.18, pattern: 1 },
   break: { name: 'Afbreeklijn', rgb: [42, 42, 50], weight: 0.25, pattern: 2 },
   dimension: { name: 'Maatvoering', rgb: [42, 42, 50], weight: 0.18 },
@@ -195,7 +196,8 @@ function modelNodes(typePath, name, result, materials, ifc, weighed) {
             ...(solid.part.weld ? { weld: { kind: solid.part.weld.kind, throat: tidy(solid.part.weld.throat, 3), legs: solid.part.weld.legs.map((v) => tidy(v, 3)), length: tidy(solid.part.weld.length, 3), unit: 'mm' } } : {}),
           },
         } : {}),
-        'bsi::ifc::presentation::diffuseColor': material.colour,
+        ...(solid.phase ? { 'openaec::library::phase': solid.phase } : {}),
+        'bsi::ifc::presentation::diffuseColor': solid.phase?.demolished ? DEMOLISHED : material.colour,
         'bsi::ifc::presentation::opacity': material.opacity,
         'usd::usdgeom::mesh': { faceVertexIndices: faces.flat(), points: points.map((p) => p.map((v) => tidy(v / 1000, 7))) },
       },
