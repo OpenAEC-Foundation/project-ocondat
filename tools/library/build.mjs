@@ -42,7 +42,7 @@ export function loadLibrary(root = join(repository, 'library')) {
     hatches: new Map(sources.flatMap((s) => s.document.data).filter((n) => n.attributes?.['openaec::library::hatch']).map((n) => [n.attributes['openaec::library::hatch'].key, n.attributes['openaec::library::hatch']])),
     properties: new Map(sources.flatMap((s) => s.document.data).map((n) => n.attributes?.['openaec::library::properties']).filter(Boolean).map((p) => [p.material, p])),
     // Tables of values: strength, heat, products of makers and windows.
-    valueSources: ['quantity', 'grade', 'physical', 'product'].flatMap((k) => holding(`openaec::material::${k}`)).concat(holding('openaec::window::value')),
+    valueSources: ['quantity', 'grade', 'physical', 'product'].flatMap((k) => holding(`openaec::material::${k}`)).concat(holding('openaec::window::value'), holding('openaec::junction::default')),
     details: holding('openaec::detail').map((s) => ({ ...s, detail: readDetail(s.document) })),
     viewSource: holding('openaec::detail::view')[0],
     symbolSets: holding('openaec::library::symbolset').map(readSymbols),

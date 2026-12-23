@@ -7,7 +7,7 @@ import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { DETAIL_SCHEMA_ID, build as buildLayers } from './import-layers.mjs';
 
 const root = new URL('../../', import.meta.url);
-const VERSION = '1.3.0';
+const VERSION = '1.4.0';
 const DATE = '2026-12-22';
 const HOME = '/library/nl/details';
 const T = (nl, en) => [{ language: 'nl', text: nl }, { language: 'en', text: en }];
@@ -78,7 +78,7 @@ const GRILLE = ['De oorspronkelijke tekening heeft hier ook een variant met een 
 
 const DETAILS = [
   {
-    id: 'fundering-hsb-gevel', number: 'D-101', breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', names: ['Fundering met HSB-gevel', 'Foundation with timber-frame facade'],
+    id: 'fundering-hsb-gevel', number: 'D-101', junctions: [{ position: '1', met: false }], breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', names: ['Fundering met HSB-gevel', 'Foundation with timber-frame facade'],
     text: ['Aansluiting van de begane grondvloer en de HSB-gevel op een funderingsbalk, met een opstand van CLT.', 'Ground floor and timber-frame facade on a foundation beam, with an upstand of CLT.'],
     frame: [100, -60, 1200, 1350],
     parts: [
@@ -99,7 +99,7 @@ const DETAILS = [
     levels: [PEIL('dekvloer-1'), RAW('betonlaag-1'), UNDER('betonlaag-1', 'betonvloer', 'concrete floor'), GRADE('aanvulling-4'), UNDER('funderingsbalk-1', 'funderingsbalk', 'foundation beam')],
     buildUps: [line('gevel', WALL, [600, 1250], [1240, 1250]), line('begane-grondvloer', ['Begane grondvloer', 'Ground floor'], [200, 900], [200, 320])],
     heat: {
-      inside: 20, outside: 0, leaveOut: ['cladding', 'connector'],
+      inside: 20, outside: 0, nta: {}, leaveOut: ['cladding', 'connector'],
       cuts: [{ edge: 'left', at: 0, extend: 3309 }, { edge: 'right', at: 1241, extend: 20000 }, { edge: 'bottom', at: -130, extend: 20000 }, { edge: 'top', at: 1583, extend: 1000 }],
       zones: [zone('inside', 0, 760, 691, 1583, AIR), zone('outside', 942, 670, 986, 1583, 0.13), zone('outside', 986, 670, 1241, 1583, 0.04)],
       flanks: [
@@ -110,7 +110,7 @@ const DETAILS = [
     notes: [GROUND, VENTILATED, STUDS],
   },
   {
-    id: 'verdiepingsvloer-hsb-gevel', number: 'D-201', breaks: ['left', 'bottom', 'top'], subject: 'floor', names: ['Verdiepingsvloer met HSB-gevel', 'Storey floor with timber-frame facade'],
+    id: 'verdiepingsvloer-hsb-gevel', number: 'D-201', junctions: [{ position: '10', met: false }], breaks: ['left', 'bottom', 'top'], subject: 'floor', names: ['Verdiepingsvloer met HSB-gevel', 'Storey floor with timber-frame facade'],
     text: ['CLT-vloer met split en een zwevende dekvloer tussen twee HSB-gevelelementen.', 'CLT floor with grit and a floating screed between two timber-frame facade elements.'],
     frame: [60, 420, 997, 1400],
     parts: [
@@ -127,7 +127,7 @@ const DETAILS = [
     levels: STOREY,
     buildUps: [line('gevel', WALL, [500, 1250], [990, 1250]), line('verdiepingsvloer', ['Verdiepingsvloer', 'Storey floor'], [250, 1300], [250, 500])],
     heat: {
-      inside: 20, outside: 0, leaveOut: ['cladding', 'connector'],
+      inside: 20, outside: 0, nta: { middle: true }, leaveOut: ['cladding', 'connector'],
       cuts: [{ edge: 'left', at: 0, extend: 1000 }, { edge: 'bottom', at: 0, extend: 1000 }, { edge: 'top', at: 1671, extend: 1000 }],
       zones: [zone('inside', 0, 1093, 561, 1671, AIR), zone('inside', 0, 0, 561, 683, AIR), zone('outside', 700, 0, 997, 1671, 0.13)],
       flanks: [
@@ -138,7 +138,7 @@ const DETAILS = [
     notes: [GRIT, VENTILATED, STUDS],
   },
   {
-    id: 'dakrand-clt', number: 'D-501', breaks: ['left', 'bottom'], subject: 'roof', names: ['Dakrand op CLT-dak', 'Roof edge on CLT roof'],
+    id: 'dakrand-clt', number: 'D-501', junctions: [{ position: '68', met: false }], breaks: ['left', 'bottom'], subject: 'roof', names: ['Dakrand op CLT-dak', 'Roof edge on CLT roof'],
     text: ['Plat dak van CLT met een opstand van CLT boven een HSB-gevel.', 'Flat CLT roof with a CLT parapet above a timber-frame facade.'],
     frame: [150, 540, 1180, 1540],
     parts: [
@@ -153,7 +153,7 @@ const DETAILS = [
     levels: [...ROOF, OVER('zetwerk-1', 'dakrand', 'roof edge')],
     buildUps: [line('gevel', WALL, [600, 575], [1150, 575]), line('dak', ['Dak', 'Roof'], [300, 500], [300, 1200])],
     heat: {
-      inside: 20, outside: 0, leaveOut: ['cladding', 'connector'],
+      inside: 20, outside: 0, nta: {}, leaveOut: ['cladding', 'connector'],
       cuts: [{ edge: 'left', at: 0, extend: 1500 }, { edge: 'bottom', at: 0, extend: 1000 }],
       zones: [zone('inside', 0, 0, 742, 683, AIR), zone('outside', 1016, 0, 1180, 1540, 0.13), zone('outside', 0, 823, 1180, 1540, 0.04)],
       flanks: [
@@ -184,7 +184,7 @@ const DETAILS = [
     notes: [GRIT, ['Aan beide kanten is het warm, dus hier hoort geen psi-waarde bij.', 'Both sides are heated, so there is no psi value here.']],
   },
   {
-    id: 'kozijn-hsb-gevel', number: 'D-301', plane: 'horizontal', breaks: ['left', 'right'], subject: 'opening', names: ['Kozijnstijl in HSB-gevel', 'Window jamb in timber-frame facade'],
+    id: 'kozijn-hsb-gevel', number: 'D-301', junctions: [{ position: '6', met: true }], plane: 'horizontal', breaks: ['left', 'right'], subject: 'opening', names: ['Kozijnstijl in HSB-gevel', 'Window jamb in timber-frame facade'],
     text: ['Horizontale doorsnede over een kozijnstijl met stelkozijn, tegen een CLT-wand met HSB ervoor.', 'Horizontal section through a window jamb with subframe, against a CLT wall with timber frame in front.'],
     frame: [0, 0, 766, 400],
     parts: [
@@ -197,7 +197,7 @@ const DETAILS = [
     behind: [beyond('frame', 'kozijnhout/onderdorpel-67x114', 'top', 'x', 0, 237, 230, { mirror: true })],
     buildUps: [line('gevel', WALL, [600, 399], [600, -1])],
     heat: {
-      inside: 20, outside: 0, leaveOut: ['cladding', 'connector'],
+      inside: 20, outside: 0, nta: { reveals: [{ pane: 'isolatieglas-1', at: 262 }] }, leaveOut: ['cladding', 'connector'],
       cuts: [{ edge: 'right', at: 766, extend: 1000 }],
       zones: [zone('inside', 0, 216, 277, 400, 0.13), zone('inside', 262, 384, 766, 400, 0.13), zone('outside', 0, 0, 217, 192, 0.04), zone('outside', 217, 0, 267, 174, 0.04), zone('outside', 267, 0, 766, 174, 0.13)],
       flanks: [{ buildUp: 'gevel', edge: 'right', inner: 267, outer: 267, rsi: 0.13, rse: 0.13 }],
@@ -206,7 +206,7 @@ const DETAILS = [
     notes: [['Het glas en de glaslat staan niet in de oorspronkelijke tekening en zijn toegevoegd voor de berekening. De afstandhouder in het glas telt niet mee.', 'The glass and its bead are not in the original drawing and were added for the calculation. The spacer of the glass is not included.'], ['Dit is de psi-waarde van de inbouw: kozijn en glas zijn apart berekend en eraf gehaald.', 'This is the psi value of the installation: frame and glass were solved apart and taken off.'], VENTILATED, STUDS],
   },
   {
-    id: 'fundering-clt-gevel', number: 'D-102', breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', names: ['Fundering met CLT-gevel', 'Foundation with CLT facade'],
+    id: 'fundering-clt-gevel', number: 'D-102', junctions: [{ position: '3', met: false }], breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', names: ['Fundering met CLT-gevel', 'Foundation with CLT facade'],
     text: ['Dragende CLT-wand op de fundering, met een geïsoleerd HSB-element ervoor en een geïsoleerde kantplank.', 'Bearing CLT wall on the foundation, with an insulated timber-frame element in front and an insulated plinth.'],
     frame: [100, 20, 1260, 1330],
     parts: [
@@ -227,7 +227,7 @@ const DETAILS = [
     levels: [PEIL('dekvloer-1'), RAW('betonlaag-1'), UNDER('betonlaag-1', 'betonvloer', 'concrete floor'), GRADE('aanvulling-4'), UNDER('funderingsbalk-1', 'funderingsbalk', 'foundation beam')],
     buildUps: [line('gevel', WALL, [600, 1250], [1296, 1250]), line('begane-grondvloer', ['Begane grondvloer', 'Ground floor'], [200, 950], [200, 370])],
     heat: {
-      inside: 20, outside: 0, leaveOut: ['cladding', 'connector'],
+      inside: 20, outside: 0, nta: {}, leaveOut: ['cladding', 'connector'],
       cuts: [{ edge: 'left', at: 0, extend: 3309 }, { edge: 'right', at: 1297, extend: 20000 }, { edge: 'bottom', at: 0, extend: 20000 }, { edge: 'top', at: 1409, extend: 1000 }],
       zones: [zone('inside', 0, 810, 691, 1409, AIR), zone('outside', 993, 778, 1032, 1409, 0.13), zone('outside', 1032, 778, 1297, 1409, 0.04)],
       flanks: [
@@ -238,7 +238,7 @@ const DETAILS = [
     notes: [GROUND, VENTILATED, STUDS],
   },
   {
-    id: 'fundering-woningscheiding', number: 'D-103', breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', names: ['Fundering onder woningscheidende wand', 'Foundation below wall between dwellings'],
+    id: 'fundering-woningscheiding', number: 'D-103', junctions: [{ position: '4', met: true }], breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', names: ['Fundering onder woningscheidende wand', 'Foundation below wall between dwellings'],
     text: ['Een HSB-wand en een CLT-wand naast elkaar op één funderingsbalk, met een open spouw ertussen.', 'A timber-frame wall and a CLT wall side by side on one foundation beam, with an open cavity between them.'],
     frame: [250, -60, 1430, 1250],
     parts: [
@@ -258,7 +258,7 @@ const DETAILS = [
     notes: [['Aan beide kanten is het warm. Het warmteverlies naar de grond is hier niet berekend.', 'Both sides are heated. The heat loss to the ground is not calculated here.'], ['Het zand onder en naast de fundering staat niet in de oorspronkelijke tekening.', 'The sand below and beside the foundation is not in the original drawing.']],
   },
   {
-    id: 'galerij-clt', number: 'D-202', breaks: ['left', 'right', 'bottom', 'top'], subject: 'floor', names: ['Galerij op doorlopende CLT-vloer', 'Access gallery on continuous CLT floor'],
+    id: 'galerij-clt', number: 'D-202', junctions: [{ position: '58', met: false }], breaks: ['left', 'right', 'bottom', 'top'], subject: 'floor', names: ['Galerij op doorlopende CLT-vloer', 'Access gallery on continuous CLT floor'],
     text: ['De CLT-vloer loopt door de gevel heen naar buiten en draagt daar de galerij.', 'The CLT floor runs through the facade and carries the access gallery outside.'],
     frame: [250, 390, 1600, 1330],
     parts: [
@@ -275,7 +275,7 @@ const DETAILS = [
     levels: [...STOREY, OVER('plaat-6', 'galerij', 'gallery')],
     buildUps: [line('gevel', ['Gevel boven', 'Facade above'], [600, 1250], [1300, 1250]), line('gevel-onder', ['Gevel onder', 'Facade below'], [600, 430], [1300, 430]), line('verdiepingsvloer', ['Verdiepingsvloer', 'Storey floor'], [300, 1200], [300, 400])],
     heat: {
-      inside: 20, outside: 0, leaveOut: ['cladding', 'connector'],
+      inside: 20, outside: 0, nta: { middle: true }, leaveOut: ['cladding', 'connector'],
       cuts: ['left', 'right', 'bottom', 'top'].map((edge, i) => ({ edge, at: [0, 1872, 0, 1550][i], extend: 1000 })),
       zones: [
         zone('inside', 0, 977, 708, 1550, AIR), zone('inside', 0, 0, 713, 567, AIR),
@@ -286,7 +286,7 @@ const DETAILS = [
     notes: [GRIT, ['Het afschot en de tegeldragers zijn niet getekend; de isolatie op de galerij heeft de gemiddelde dikte.', 'The fall and the paver supports are not drawn; the insulation on the gallery has its mean thickness.'], VENTILATED, STUDS],
   },
   {
-    id: 'dak-woningscheiding', number: 'D-402', breaks: ['left', 'right', 'bottom'], subject: 'separation', names: ['Dak boven woningscheidende wand', 'Roof above wall between dwellings'],
+    id: 'dak-woningscheiding', number: 'D-402', junctions: [{ position: 'geen', met: false }], breaks: ['left', 'right', 'bottom'], subject: 'separation', names: ['Dak boven woningscheidende wand', 'Roof above wall between dwellings'],
     text: ['Dubbele HSB-wand onder een CLT-dak dat boven de spouw is onderbroken.', 'Double timber-frame wall below a CLT roof that is interrupted above the cavity.'],
     frame: [250, -420, 1450, 460],
     parts: [
@@ -304,7 +304,7 @@ const DETAILS = [
     levels: ROOF_ON('strook-3'),
     buildUps: [line('dak', ['Dak', 'Roof'], [400, -100], [400, 459]), line('woningscheidende-wand', ['Woningscheidende wand', 'Wall between dwellings'], [500, -300], [1200, -300])],
     heat: {
-      inside: 20, outside: 0, leaveOut: ['cladding', 'connector'],
+      inside: 20, outside: 0, nta: { middle: true }, leaveOut: ['cladding', 'connector'],
       cuts: [{ edge: 'left', at: 0, extend: 1500 }, { edge: 'right', at: 1694, extend: 1500 }, { edge: 'bottom', at: -600, extend: 1000 }],
       zones: [zone('inside', 0, -600, 702, 43, AIR), zone('inside', 992, -600, 1694, 43, AIR), zone('outside', 0, 423, 1694, 460, 0.04)],
       flanks: [{ buildUp: 'dak', edge: 'left', inner: 702, outer: 847, rsi: 0.1, rse: 0.04 }, { buildUp: 'dak', edge: 'right', inner: 992, outer: 847, rsi: 0.1, rse: 0.04 }],
@@ -312,7 +312,7 @@ const DETAILS = [
     notes: [['Het afschot is niet getekend; de dakisolatie heeft de gemiddelde dikte.', 'The fall is not drawn; the roof insulation has its mean thickness.'], ['Het materiaal van de dakisolatie is een aanname: steenwol.', 'The material of the roof insulation is an assumption: stone wool.']],
   },
   {
-    id: 'gevelhoek-clt-hsb', number: 'D-302', plane: 'horizontal', breaks: ['right', 'top'], subject: 'corner', names: ['Gevelhoek van CLT en HSB', 'Facade corner of CLT and timber frame'],
+    id: 'gevelhoek-clt-hsb', number: 'D-302', junctions: [{ position: '9', met: true }], plane: 'horizontal', breaks: ['right', 'top'], subject: 'corner', names: ['Gevelhoek van CLT en HSB', 'Facade corner of CLT and timber frame'],
     text: ['Horizontale doorsnede over de hoek waar een CLT-wand met HSB-element en een HSB-gevel samenkomen.', 'Horizontal section through the corner where a CLT wall with timber-frame element meets a timber-frame facade.'],
     frame: [0, 0, 862, 720],
     parts: [
@@ -325,15 +325,15 @@ const DETAILS = [
     ],
     buildUps: [line('gevel-clt', ['Gevel met CLT', 'Facade with CLT'], [600, 660], [-1, 660]), line('gevel-hsb', ['HSB-gevel', 'Timber-frame facade'], [560, 500], [560, -1])],
     heat: {
-      inside: 20, outside: 0, leaveOut: ['cladding', 'connector'],
+      inside: 20, outside: 0, nta: {}, leaveOut: ['cladding', 'connector'],
       cuts: [{ edge: 'right', at: 862, extend: 1000 }, { edge: 'top', at: 720, extend: 1000 }],
       zones: [zone('inside', 384, 279, 862, 720, 0.13), zone('outside', 0, 0, 64, 720, 0.13), zone('outside', 64, 0, 862, 70, 0.13)],
       flanks: [{ buildUp: 'gevel-clt', edge: 'top', inner: 279, outer: 70, rsi: 0.13, rse: 0.13 }, { buildUp: 'gevel-hsb', edge: 'right', inner: 384, outer: 64, rsi: 0.13, rse: 0.13 }],
     },
-    notes: [['De stijlen bij de hoek tellen mee in de psi-waarde; verderop is met het geïsoleerde vlak gerekend.', 'The studs near the corner count in the psi value; further on the insulated part was used.'], VENTILATED],
+    notes: [['Met de stijlen erbij blijft de HSB-gevel onder Rc 4,7. De vaste waarde uit bijlage I van NTA 8800 is dan alleen ter vergelijking.', 'With its studs the timber-frame facade stays below Rc 4.7. The default value of annex I of NTA 8800 is then only for comparison.'], ['De stijlen bij de hoek tellen mee in de psi-waarde; verderop is met het geïsoleerde vlak gerekend.', 'The studs near the corner count in the psi value; further on the insulated part was used.'], VENTILATED],
   },
   {
-    id: 'dakrand-kozijn', number: 'D-502', breaks: ['left', 'bottom'], subject: 'roof', names: ['Dakrand boven kozijn', 'Roof edge above window'],
+    id: 'dakrand-kozijn', number: 'D-502', junctions: [{ position: '7', met: false }, { position: '68', met: false }], breaks: ['left', 'bottom'], subject: 'roof', names: ['Dakrand boven kozijn', 'Roof edge above window'],
     text: ['Plat dak van CLT met een opstand van CLT, direct boven de bovendorpel van een kozijn.', 'Flat CLT roof with a CLT parapet, directly above the head of a window.'],
     frame: [150, 262, 1180, 1343],
     parts: [
@@ -346,7 +346,7 @@ const DETAILS = [
     levels: [...ROOF, OVER('zetwerk-1', 'dakrand', 'roof edge'), OVER('kozijnhout-1', 'kozijn', 'window')],
     buildUps: [line('dak', ['Dak', 'Roof'], [300, 300], [300, 1000])],
     heat: {
-      inside: 20, outside: 0, leaveOut: ['cladding', 'connector'],
+      inside: 20, outside: 0, nta: { reveals: [{ pane: 'isolatieglas-1', at: 486 }] }, leaveOut: ['cladding', 'connector'],
       cuts: [{ edge: 'left', at: 0, extend: 1500 }, { edge: 'bottom', at: 0, extend: 1000 }],
       zones: [zone('inside', 0, 0, 842, 486, AIR), zone('inside', 842, 0, 869, 338, 0.13), ...below(842, 481, 1180), zone('outside', 1016, 485, 1180, 1340, 0.13), zone('outside', 0, 626, 1180, 1340, 0.04)],
       flanks: [{ buildUp: 'dak', edge: 'left', inner: 842, outer: 1016, rsi: 0.1, rse: 0.04 }],
@@ -355,7 +355,7 @@ const DETAILS = [
     notes: [EDGE_BEYOND, GLASS_ADDED, INSTALLED, ['Voor het dak is de buitenmaat aangehouden, tot de buitenkant van de CLT-opstand.', 'The outer size was used for the roof, up to the outer face of the CLT parapet.'], ['Het afschot is niet getekend; de dakisolatie heeft de gemiddelde dikte.', 'The fall is not drawn; the roof insulation has its mean thickness.'], ['Het materiaal van de dakisolatie is een aanname: steenwol.', 'The material of the roof insulation is an assumption: stone wool.'], VENTILATED],
   },
   {
-    id: 'vloer-tussen-kozijnen', number: 'D-303', breaks: ['left', 'bottom', 'top'], subject: 'opening', names: ['CLT-vloer tussen twee kozijnen', 'CLT floor between two windows'],
+    id: 'vloer-tussen-kozijnen', number: 'D-303', junctions: [{ position: '5', met: false }, { position: '7', met: false }, { position: '10', met: false }], breaks: ['left', 'bottom', 'top'], subject: 'opening', names: ['CLT-vloer tussen twee kozijnen', 'CLT floor between two windows'],
     text: ['Verticale doorsnede over de vloerrand, met de onderdorpel erboven, de bovendorpel eronder en zetwerk voor een geïsoleerde strook.', 'Vertical section through the floor edge, with the window sill above, the head below and folded metal in front of an insulated band.'],
     frame: [200, 180, 1200, 1210],
     parts: [
@@ -368,7 +368,7 @@ const DETAILS = [
     levels: [...STOREY, ...WINDOWS],
     buildUps: [line('vloerrand', ['Strook voor de vloerrand', 'Band in front of the floor edge'], [905, 585], [1100, 585]), line('verdiepingsvloer', ['Verdiepingsvloer', 'Storey floor'], [300, 1100], [300, 400])],
     heat: {
-      inside: 20, outside: 0, leaveOut: ['cladding', 'connector'],
+      inside: 20, outside: 0, nta: { reveals: [{ pane: 'isolatieglas-1', at: 920 }, { pane: 'isolatieglas-2', at: 485 }], strip: { buildUp: 'vloerrand', from: 485, to: 920 } }, leaveOut: ['cladding', 'connector'],
       cuts: [{ edge: 'left', at: 0, extend: 1000 }, { edge: 'bottom', at: 0, extend: 1000 }, { edge: 'top', at: 1300, extend: 1000 }],
       zones: [
         zone('inside', 0, 0, 842, 485, AIR), zone('inside', 842, 0, 869, 337, 0.13), zone('inside', 0, 895, 845, 1300, AIR), zone('inside', 842, 987, 869, 1300, 0.13),
@@ -376,10 +376,10 @@ const DETAILS = [
       ],
       flanks: [], alone: true,
     },
-    notes: [GRIT, GLASS_ADDED, BAND, GRILLE, ['De geleiding van de isolatie in de strook is een aanname; de tekening noemt een betere soort.', 'The conductivity of the insulation in the band is an assumption; the drawing names a better kind.']],
+    notes: [GRIT, GLASS_ADDED, BAND, GRILLE, ['De strook tussen de kozijnen haalt geen Rc 4,7. De vaste waarden uit bijlage I van NTA 8800 zijn dan alleen ter vergelijking.', 'The band between the windows does not reach Rc 4.7. The default values of annex I of NTA 8800 are then only for comparison.'], ['De geleiding van de isolatie in de strook is een aanname; de tekening noemt een betere soort.', 'The conductivity of the insulation in the band is an assumption; the drawing names a better kind.']],
   },
   {
-    id: 'galerij-kozijn', number: 'D-304', breaks: ['left', 'right', 'bottom', 'top'], subject: 'opening', names: ['Kozijn aan de galerij', 'Window on the access gallery'],
+    id: 'galerij-kozijn', number: 'D-304', junctions: [{ position: '59', met: false }], breaks: ['left', 'right', 'bottom', 'top'], subject: 'opening', names: ['Kozijn aan de galerij', 'Window on the access gallery'],
     text: ['Verticale doorsnede over de doorlopende CLT-vloer, met een kozijn met dicht paneel boven de galerij en een bovendorpel eronder.', 'Vertical section through the continuous CLT floor, with a window and closed panel above the gallery and a window head below.'],
     frame: [330, 190, 1500, 1215],
     parts: [
@@ -392,7 +392,7 @@ const DETAILS = [
     levels: [...STOREY, ...WINDOWS, OVER('plaat-3', 'galerij', 'gallery')],
     buildUps: [line('verdiepingsvloer', ['Verdiepingsvloer', 'Storey floor'], [300, 1100], [300, 400]), line('galerijvloer', ['Galerijvloer', 'Gallery floor'], [1400, 1100], [1400, 400])],
     heat: {
-      inside: 20, outside: 0, leaveOut: ['cladding', 'connector'],
+      inside: 20, outside: 0, nta: { reveals: [{ pane: 'isolatieglas-1', at: 485 }] }, leaveOut: ['cladding', 'connector'],
       cuts: ['left', 'right', 'bottom', 'top'].map((edge, i) => ({ edge, at: [0, 1830, 0, 1400][i], extend: 1000 })),
       zones: [
         zone('inside', 0, 0, 842, 485, AIR), zone('inside', 842, 0, 869, 337, 0.13), zone('inside', 0, 895, 845, 1400, AIR),
@@ -443,7 +443,7 @@ const VIEWS = [
   { id: 'brand', names: ['Brand', 'Fire'], text: ['Kleur per brandklasse van het materiaal.', 'Coloured by the reaction to fire of the material.'], paint: 'fire', ...state(['structure', 'timber', 'board', 'insulation', 'finish', 'cladding', 'membrane', 'connector', 'frame', 'glass'], ['ground']) },
 ];
 
-function detail({ id, number, breaks, plane = 'vertical', scale = 5, subject, names, text, frame, parts, behind = [], buildUps, levels, heat, notes }) {
+function detail({ id, number, breaks, plane = 'vertical', scale = 5, subject, names, text, frame, parts, behind = [], buildUps, levels, junctions, heat, notes }) {
   const path = `${HOME}/${id}`;
   const counts = {};
   const rows = parts.map((p) => {
@@ -469,7 +469,7 @@ function detail({ id, number, breaks, plane = 'vertical', scale = 5, subject, na
         'openaec::library::names': T(...names),
         'openaec::library::descriptions': T(...text),
         'openaec::library::provenance': { source: 'Principedetails van 3BM voor appartementen in CLT en HSB', rights: 'own', note: 'Opnieuw opgezet uit onderdelen van de bibliotheek; maten afgerond op hele millimeters.' },
-        'openaec::detail': { id, version: VERSION, status: 'proof', subject, plane, license: 'CC-BY-4.0', number, scale, frame, breaks, buildUps, ...window, ...(levels ? { levels } : {}), ...(heat ? { heat: { ...heat, ...alone } } : {}), notes: notes.map((n) => T(...n)) },
+        'openaec::detail': { id, version: VERSION, status: 'proof', subject, plane, license: 'CC-BY-4.0', number, scale, frame, breaks, buildUps, ...(junctions ? { junctions } : {}), ...window, ...(levels ? { levels } : {}), ...(heat ? { heat: { ...heat, ...alone } } : {}), notes: notes.map((n) => T(...n)) },
       },
     }, ...rows.map((r) => ({
       path: `${path}/${r.id}`,

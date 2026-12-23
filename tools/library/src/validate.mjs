@@ -97,6 +97,8 @@ export function checkValues(documents, materials, details = []) {
     const range = row.range ?? [row.conductivity, row.conductivity];
     for (const { thickness, resistance } of row.boards) if (resistance > thickness / 1000 / range[0] + 0.05 || resistance < thickness / 1000 / range[1] - 0.06) problems.push(`${path}: ${resistance} does not go with ${thickness} mm`);
   }
+  const junctions = new Set(rows('openaec::junction::default').map(({ path, row }) => { if (!/^https:/.test(row.url ?? '') || row.psiOtherwise < row.psi) problems.push(`${path}: page is missing or the values are the wrong way round`); return row.id; }));
+  for (const d of details) for (const { position } of d.junctions ?? []) if (!junctions.has(position)) problems.push(`${d.path}: junction ${position} is not in the library`);
   const window = new Set(rows('openaec::window::value').map(({ row }) => `${row.kind}/${row.id}`));
   for (const { path, window: w } of details) if (w) for (const key of [`glazing/${w.glazing}`, `spacer/${w.spacer}`, ...w.joints.map((j) => `joint/${j}`)]) if (!window.has(key)) problems.push(`${path}: ${key} is not in the library`);
   return problems;
