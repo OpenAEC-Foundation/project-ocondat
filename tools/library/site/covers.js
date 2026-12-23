@@ -57,6 +57,7 @@ const FAMILIES = {
   ventilation: ['nl-bocht-rond', 'nl-t-stuk-rechthoekig', 'nl-dakkap'],
   plumbing: ['nl-toilet-inbouwreservoir', 'nl-wastafel', 'nl-afsluiter'],
   electrical: ['nl-bocht-kabelgoot', 'nl-wandcontactdoos', 'nl-armatuur-paneel'],
+  furniture: ['nl-stoel', 'nl-bank', 'nl-oven'],
   floors: ['nl-kanaalplaatvloer', 'nl-bollenplaatvloer'],
   roofs: ['nl-dakplaat-staal'],
   walls: ['nl-metalstudwand', 'nl-sandwichwand-beton'],

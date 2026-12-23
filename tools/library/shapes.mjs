@@ -19,4 +19,12 @@ export const post = (id, corners, material, { dx = 0, dy = 0, dz = 0 } = {}) => 
 export const knob = (id, corners, material, { dx = 0, dy = 0, dz = 0 } = {}) => node(id, 'turn', { section: corners, dx, dy, dz }, { material, axis: 'y' });
 /** A sheet or plate with an outline in x (mirrored) and z, from y0 over t. */
 export const plate = (id, corners, y0, t, material, dz = 0) => [node(`${id}-vorm`, 'outline', { loops: corners }), node(`${id}-plaats`, 'place', { dx: 0, dy: 0 }, { profile: `${id}-vorm` }), node(id, 'piece', { x0: y0, length: t, dz }, { profile: `${id}-plaats`, material, axis: 'y' })];
-export const rounded = (b, h, r) => [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]].flatMap(([sx, sy, q]) => Array.from({ length: 7 }, (_, i) => ((q + i / 6) * Math.PI) / 2).map((a) => [`${sx} * (${b} / 2 - ${r}) + ${(Math.cos(a)).toFixed(6)} * ${r}`, `${sy} * (${h} / 2 - ${r}) + ${(Math.sin(a)).toFixed(6)} * ${r}`]));
+const whole = (v) => (/[-+]/.test(String(v).slice(1)) ? `(${v})` : v);
+export const rounded = (b, h, r) => [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]].flatMap(([sx, sy, q]) => Array.from({ length: 7 }, (_, i) => ((q + i / 6) * Math.PI) / 2).map((a) => [`${sx} * (${whole(b)} / 2 - ${r}) + ${(Math.cos(a)).toFixed(6)} * ${r}`, `${sy} * (${whole(h)} / 2 - ${r}) + ${(Math.sin(a)).toFixed(6)} * ${r}`]));
+/** A sheet with holes, its outlines in x and z, from y0 over t. */
+export const sheet = (id, loops, y0, t, material, dz, dx = 0) => [{ id: `${id}-vorm`, type: 'outline@1', inputs: [{ name: 'loops', loops: loops.map((l) => l.map(([x, y]) => ({ x: String(x), y: String(y) }))) }] }, node(id, 'piece', { x0: y0, length: t, dx, dz }, { profile: `${id}-vorm`, material, axis: 'y' })];
+export const rect = (x, z) => [[`-(${x})`, `-(${z})`], [x, `-(${z})`], [x, z], [`-(${x})`, z]];
+/** The same along x: an outline in y and z with holes, from x0 over a length. */
+export const prism = (id, loops, x0, length, material, dy = 0, dz = 0) => [{ id: `${id}-vorm`, type: 'outline@1', inputs: [{ name: 'loops', loops: loops.map((l) => l.map(([x, y]) => ({ x: String(x), y: String(y) }))) }] }, node(id, 'piece', { x0, length, dy, dz }, { profile: `${id}-vorm`, material })];
+/** A block with rounded corners, `n` says how square; its edges at the top and bottom are eased by e. */
+export const soft = (id, w, [back, front], [z0, z1], material, { n = 12, e = 6, x = 0 } = {}) => loft(id, [ring(z0, `${back} - ${e}`, `${front} + ${e}`, `${w} - ${2 * e}`, n, n, x), ring(`${z0} + ${e}`, back, front, w, n, n, x), ring(`${z1} - ${e}`, back, front, w, n, n, x), ring(z1, `${back} - ${e}`, `${front} + ${e}`, `${w} - ${2 * e}`, n, n, x)], material);

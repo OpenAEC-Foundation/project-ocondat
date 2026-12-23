@@ -1,0 +1,2351 @@
+{
+ "source": "ÖKOBAUDAT 2024-I",
+ "url": "https://www.oekobaudat.de/",
+ "indicator": "GWP-total (EN 15804+A2)",
+ "read": "2026-12-23",
+ "groups": {
+  "aluminium": {
+   "nl": "Aluminium",
+   "en": "Aluminium"
+  },
+  "brick": {
+   "nl": "Metselwerk",
+   "en": "Masonry"
+  },
+  "cement": {
+   "nl": "Cement",
+   "en": "Cement"
+  },
+  "ready_mix": {
+   "nl": "Beton",
+   "en": "Concrete"
+  },
+  "glass": {
+   "nl": "Glas",
+   "en": "Glass"
+  },
+  "insulation": {
+   "nl": "Isolatie",
+   "en": "Insulation"
+  },
+  "plasterboard": {
+   "nl": "Gipsplaten",
+   "en": "Gypsum boards"
+  },
+  "steel": {
+   "nl": "Staal",
+   "en": "Steel"
+  },
+  "timber": {
+   "nl": "Hout",
+   "en": "Timber"
+  }
+ },
+ "rows": [
+  {
+   "id": "aluminium-extrusion",
+   "group": "aluminium",
+   "nl": "Aluminium persblok",
+   "original": "Aluminium extrusion billets",
+   "unit": "kg",
+   "amount": 1,
+   "density": 2700.0,
+   "uuid": "682a260a-06da-40c4-9e54-b2ffd7486427",
+   "version": "00.02.000",
+   "owner": "Höfer Metall Technik GmbH & Co KG",
+   "reference": 2022,
+   "valid": 2027,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 1.03
+    },
+    {
+     "module": "C1",
+     "value": 0.0
+    },
+    {
+     "module": "C2",
+     "value": 0.00302
+    },
+    {
+     "module": "C3",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "value": 0.00242
+    },
+    {
+     "module": "D",
+     "value": -0.0316
+    }
+   ]
+  },
+  {
+   "id": "aluminium-ingot-primary",
+   "group": "aluminium",
+   "nl": "Aluminium persblok, ander product",
+   "original": "Aluminium billets",
+   "unit": "kg",
+   "amount": 1,
+   "density": 2700.0,
+   "uuid": "d6736232-1016-46ab-a3f7-acade10da5d3",
+   "version": "00.03.000",
+   "owner": "Aluminium GmbH Nachrodt",
+   "reference": 2021,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 1.89593699542092
+    },
+    {
+     "module": "C1",
+     "value": 0.0
+    },
+    {
+     "module": "C2",
+     "value": 0.00303
+    },
+    {
+     "module": "C3",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "value": 0.00247
+    },
+    {
+     "module": "D",
+     "value": -0.967372269465751
+    }
+   ]
+  },
+  {
+   "id": "aluminium-recycled-secondary",
+   "group": "aluminium",
+   "nl": "Aluminium slugs, gerecycled",
+   "original": "PCR-aluminum slugs",
+   "unit": "kg",
+   "amount": 1,
+   "density": 2699.0,
+   "uuid": "bbbdf73c-f262-4098-bb82-2ee2be9bde1e",
+   "version": "00.01.000",
+   "owner": "Aluminium-Werke Wutöschingen AG & Co. KG",
+   "reference": 2024,
+   "valid": 2029,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 1.38329505388787
+    },
+    {
+     "module": "C1",
+     "value": 0.0
+    },
+    {
+     "module": "C2",
+     "value": 0.00302971246172551
+    },
+    {
+     "module": "C3",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "value": 0.0023924920307004
+    },
+    {
+     "module": "D",
+     "value": 1.22689244414236
+    }
+   ]
+  },
+  {
+   "id": "brick-aerated-concrete",
+   "group": "brick",
+   "nl": "Cellenbeton",
+   "original": "autoclaved aerated concrete units",
+   "unit": "m3",
+   "amount": 1,
+   "density": 428.0,
+   "material": "cellenbeton",
+   "uuid": "e6819670-eb6c-4104-adea-f7f8bb2f49e6",
+   "version": "00.02.000",
+   "owner": "Bundesverband Porenbetonindustrie e.V.",
+   "reference": 2023,
+   "valid": 2028,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 206.942086162686
+    },
+    {
+     "module": "A4",
+     "value": 2.63210945637465
+    },
+    {
+     "module": "A5",
+     "value": 5.74834645978938
+    },
+    {
+     "module": "B1",
+     "value": -80.0989904094179
+    },
+    {
+     "module": "C1",
+     "value": 0.279813225240778
+    },
+    {
+     "module": "C2",
+     "value": 1.30773992326599
+    },
+    {
+     "module": "C3",
+     "value": 1.15262465504687
+    },
+    {
+     "module": "C4",
+     "value": 6.49801255758558
+    },
+    {
+     "module": "D",
+     "value": -3.214052267523
+    }
+   ]
+  },
+  {
+   "id": "brick-clay-perforated",
+   "group": "brick",
+   "nl": "Baksteen, gevuld met isolatie",
+   "original": "Brick (filled with insulating material)",
+   "unit": "m3",
+   "amount": 1,
+   "density": 605.0,
+   "uuid": "ccee13d3-1e5b-41e2-a867-0d844ee6c1bf",
+   "version": "00.03.000",
+   "owner": "Bundesverband der Deutschen Ziegelindustrie e.V.",
+   "reference": 2021,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 146.0
+    },
+    {
+     "module": "A4",
+     "value": 4.15
+    },
+    {
+     "module": "A5",
+     "value": 0.824
+    },
+    {
+     "module": "C1",
+     "value": 0.352
+    },
+    {
+     "module": "C2",
+     "value": 0.942
+    },
+    {
+     "module": "C3",
+     "value": -10.1
+    },
+    {
+     "module": "C4",
+     "value": 0.5
+    },
+    {
+     "module": "D",
+     "scenario": "S0",
+     "value": -1.46
+    },
+    {
+     "module": "D",
+     "scenario": "S1",
+     "value": -1.06
+    }
+   ]
+  },
+  {
+   "id": "brick-clay-solid",
+   "group": "brick",
+   "nl": "Baksteen, ongevuld",
+   "original": "Brick (unfilled)",
+   "unit": "m3",
+   "amount": 1,
+   "density": 575.0,
+   "uuid": "30514538-fcb4-483b-b5d5-c108d2037536",
+   "version": "00.04.000",
+   "owner": "Bundesverband der Deutschen Ziegelindustrie e.V.",
+   "reference": 2021,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 113.0
+    },
+    {
+     "module": "A4",
+     "value": 4.15
+    },
+    {
+     "module": "A5",
+     "value": 0.824
+    },
+    {
+     "module": "C1",
+     "value": 0.352
+    },
+    {
+     "module": "C2",
+     "value": 0.942
+    },
+    {
+     "module": "C3",
+     "value": -10.1
+    },
+    {
+     "module": "C4",
+     "value": 0.5
+    },
+    {
+     "module": "D",
+     "scenario": "S0",
+     "value": -1.46
+    },
+    {
+     "module": "D",
+     "scenario": "S1",
+     "value": -1.06
+    }
+   ]
+  },
+  {
+   "id": "brick-sand-lime",
+   "group": "brick",
+   "nl": "Kalkzandsteen",
+   "original": "Sand-lime brick",
+   "unit": "kg",
+   "amount": 1000,
+   "density": 1800.0,
+   "material": "kalkzandsteen",
+   "uuid": "cc0d7baa-755a-4a4a-baf3-4fe53d68a041",
+   "version": "00.02.000",
+   "owner": "Bundesverband Kalksandsteinindustrie e.V.",
+   "reference": 2021,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 126.0
+    },
+    {
+     "module": "A4",
+     "value": 3.93
+    },
+    {
+     "module": "A5",
+     "value": 3.04
+    },
+    {
+     "module": "B1",
+     "value": -47.5
+    },
+    {
+     "module": "C1",
+     "value": 0.612
+    },
+    {
+     "module": "C2",
+     "value": 1.64
+    },
+    {
+     "module": "C3",
+     "scenario": "S1",
+     "value": 2.51
+    },
+    {
+     "module": "C3",
+     "scenario": "S2",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "value": 14.0
+    },
+    {
+     "module": "D",
+     "scenario": "S0",
+     "value": -0.932
+    },
+    {
+     "module": "D",
+     "scenario": "S1",
+     "value": -2.71
+    }
+   ]
+  },
+  {
+   "id": "concrete-cement-average-d",
+   "group": "cement",
+   "nl": "Cement, gemiddeld Duitsland",
+   "original": "average cement D",
+   "unit": "kg",
+   "amount": 1000,
+   "uuid": "d368f4bb-ae22-4e33-b9e4-22a7b27966c6",
+   "version": "00.02.000",
+   "owner": "Verein Deutscher Zementwerke e. V.",
+   "reference": 2022,
+   "valid": 2027,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 553.0
+    }
+   ]
+  },
+  {
+   "id": "concrete-cement-cem-i-portland",
+   "group": "cement",
+   "nl": "Portlandcement CEM I",
+   "original": "Portland cement CEM I",
+   "unit": "kg",
+   "amount": 1000,
+   "uuid": "87371640-546c-4d9c-84cc-c13b6be94146",
+   "version": "00.02.000",
+   "owner": "Verein Deutscher Zementwerke e. V.",
+   "reference": 2022,
+   "valid": 2027,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 665.0
+    }
+   ]
+  },
+  {
+   "id": "concrete-cement-cem-ii-portland-composite",
+   "group": "cement",
+   "nl": "Cement CEM II/A",
+   "original": "Cement (CEM II/A)",
+   "unit": "kg",
+   "amount": 1,
+   "uuid": "aaaedf41-a759-4756-bd55-cd2af3af17f4",
+   "version": "20.24.070",
+   "owner": "Sphera Solutions GmbH",
+   "reference": 2023,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 0.894975353236286
+    }
+   ]
+  },
+  {
+   "id": "concrete-cement-cem-iii-blast-furnace",
+   "group": "cement",
+   "nl": "Hoogovencement CEM III/A",
+   "original": "blast furnace cement CEM III/A",
+   "unit": "kg",
+   "amount": 1000,
+   "uuid": "202fc149-0a84-40c8-a5d3-fbb5cdcb55a8",
+   "version": "00.02.000",
+   "owner": "Verein Deutscher Zementwerke e. V.",
+   "reference": 2022,
+   "valid": 2027,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 433.0
+    }
+   ]
+  },
+  {
+   "id": "concrete-cement-cem-iv-pozzolanic",
+   "group": "cement",
+   "nl": "Cement CEM IV 42,5",
+   "original": "Cement (CEM IV 42,5)",
+   "unit": "kg",
+   "amount": 1,
+   "uuid": "73f94f3c-83c9-4758-abf4-7a4a03a7a1e9",
+   "version": "20.24.070",
+   "owner": "Sphera Solutions GmbH",
+   "reference": 2023,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 0.704141752921689
+    }
+   ]
+  },
+  {
+   "id": "concrete-ready-mix-c12-15",
+   "group": "ready_mix",
+   "nl": "Betonmortel C12/15",
+   "original": "Concrete C12/15",
+   "unit": "m3",
+   "amount": 1,
+   "density": 2400.0,
+   "uuid": "d9d204f1-453f-401e-8e48-7f078d30054f",
+   "version": "00.02.000",
+   "owner": "InformationsZentrum Beton GmbH",
+   "reference": 2023,
+   "valid": 2028,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 129.0
+    },
+    {
+     "module": "A4",
+     "value": 3.75
+    },
+    {
+     "module": "A5",
+     "value": 0.874
+    },
+    {
+     "module": "B1",
+     "value": -14.0
+    },
+    {
+     "module": "C1",
+     "value": 3.32
+    },
+    {
+     "module": "C2",
+     "value": 10.3
+    },
+    {
+     "module": "C3",
+     "value": 5.05
+    },
+    {
+     "module": "D",
+     "value": -12.1
+    }
+   ]
+  },
+  {
+   "id": "concrete-ready-mix-c16-20",
+   "group": "ready_mix",
+   "nl": "Betonmortel C16/20",
+   "original": "Concrete C16/20",
+   "unit": "m3",
+   "amount": 1,
+   "density": 2400.0,
+   "uuid": "fee19a6f-6f79-4906-88fd-41e94757aa3c",
+   "version": "00.02.000",
+   "owner": "InformationsZentrum Beton GmbH",
+   "reference": 2023,
+   "valid": 2028,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 150.0
+    },
+    {
+     "module": "A4",
+     "value": 3.75
+    },
+    {
+     "module": "A5",
+     "value": 0.874
+    },
+    {
+     "module": "B1",
+     "value": -14.0
+    },
+    {
+     "module": "C1",
+     "value": 3.32
+    },
+    {
+     "module": "C2",
+     "value": 10.3
+    },
+    {
+     "module": "C3",
+     "value": 5.05
+    },
+    {
+     "module": "D",
+     "value": -12.1
+    }
+   ]
+  },
+  {
+   "id": "concrete-ready-mix-c20-25",
+   "group": "ready_mix",
+   "nl": "Betonmortel C20/25",
+   "original": "Concrete C20/25",
+   "unit": "m3",
+   "amount": 1,
+   "density": 2400.0,
+   "material": "beton-c20-25",
+   "uuid": "d5d98d4b-a9ba-4fb3-b2d2-6766f8ef5a59",
+   "version": "00.02.000",
+   "owner": "InformationsZentrum Beton GmbH",
+   "reference": 2023,
+   "valid": 2028,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 157.0
+    },
+    {
+     "module": "A4",
+     "value": 3.75
+    },
+    {
+     "module": "A5",
+     "value": 0.874
+    },
+    {
+     "module": "B1",
+     "value": -14.0
+    },
+    {
+     "module": "C1",
+     "value": 3.32
+    },
+    {
+     "module": "C2",
+     "value": 10.3
+    },
+    {
+     "module": "C3",
+     "value": 5.05
+    },
+    {
+     "module": "D",
+     "value": -12.1
+    }
+   ]
+  },
+  {
+   "id": "concrete-ready-mix-c25-30",
+   "group": "ready_mix",
+   "nl": "Betonmortel C25/30",
+   "original": "Concrete C25/30",
+   "unit": "m3",
+   "amount": 1,
+   "density": 2400.0,
+   "uuid": "8347f9a7-f4ec-4a36-a266-a0281f5fd16d",
+   "version": "00.02.000",
+   "owner": "InformationsZentrum Beton GmbH",
+   "reference": 2023,
+   "valid": 2028,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 181.0
+    },
+    {
+     "module": "A4",
+     "value": 3.95
+    },
+    {
+     "module": "A5",
+     "value": 0.874
+    },
+    {
+     "module": "B1",
+     "value": -14.0
+    },
+    {
+     "module": "C1",
+     "value": 3.32
+    },
+    {
+     "module": "C2",
+     "value": 10.3
+    },
+    {
+     "module": "C3",
+     "value": 5.05
+    },
+    {
+     "module": "D",
+     "value": -12.1
+    }
+   ]
+  },
+  {
+   "id": "concrete-ready-mix-c30-37",
+   "group": "ready_mix",
+   "nl": "Betonmortel C30/37",
+   "original": "Concrete C30/37",
+   "unit": "m3",
+   "amount": 1,
+   "density": 2400.0,
+   "uuid": "b3fb0ba9-2376-49bf-b21a-7f7a5cd97233",
+   "version": "00.02.000",
+   "owner": "InformationsZentrum Beton GmbH",
+   "reference": 2023,
+   "valid": 2028,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 196.0
+    },
+    {
+     "module": "A4",
+     "value": 4.35
+    },
+    {
+     "module": "A5",
+     "value": 0.874
+    },
+    {
+     "module": "B1",
+     "value": -14.0
+    },
+    {
+     "module": "C1",
+     "value": 3.32
+    },
+    {
+     "module": "C2",
+     "value": 10.3
+    },
+    {
+     "module": "C3",
+     "value": 5.05
+    },
+    {
+     "module": "D",
+     "value": -12.1
+    }
+   ]
+  },
+  {
+   "id": "concrete-ready-mix-c35-45",
+   "group": "ready_mix",
+   "nl": "Betonmortel C35/45",
+   "original": "Concrete C35/45",
+   "unit": "m3",
+   "amount": 1,
+   "density": 2400.0,
+   "material": "beton-c35-45",
+   "uuid": "90999905-ace2-49ee-90f0-f2a649c8989e",
+   "version": "00.02.000",
+   "owner": "InformationsZentrum Beton GmbH",
+   "reference": 2023,
+   "valid": 2028,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 220.0
+    },
+    {
+     "module": "A4",
+     "value": 8.18
+    },
+    {
+     "module": "A5",
+     "value": 0.874
+    },
+    {
+     "module": "B1",
+     "value": -12.0
+    },
+    {
+     "module": "C1",
+     "value": 3.32
+    },
+    {
+     "module": "C2",
+     "value": 10.3
+    },
+    {
+     "module": "C3",
+     "value": 5.05
+    },
+    {
+     "module": "D",
+     "value": -12.1
+    }
+   ]
+  },
+  {
+   "id": "concrete-ready-mix-c45-55",
+   "group": "ready_mix",
+   "nl": "Betonmortel C45/55",
+   "original": "Concrete C45/55",
+   "unit": "m3",
+   "amount": 1,
+   "density": 2400.0,
+   "uuid": "fbe36042-d050-4840-abc9-baff055dc0f3",
+   "version": "00.02.000",
+   "owner": "InformationsZentrum Beton GmbH",
+   "reference": 2023,
+   "valid": 2028,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 273.0
+    },
+    {
+     "module": "A4",
+     "value": 16.8
+    },
+    {
+     "module": "A5",
+     "value": 0.874
+    },
+    {
+     "module": "B1",
+     "value": -12.0
+    },
+    {
+     "module": "C1",
+     "value": 3.32
+    },
+    {
+     "module": "C2",
+     "value": 10.3
+    },
+    {
+     "module": "C3",
+     "value": 5.05
+    },
+    {
+     "module": "D",
+     "value": -12.1
+    }
+   ]
+  },
+  {
+   "id": "concrete-ready-mix-c50-60",
+   "group": "ready_mix",
+   "nl": "Betonmortel C50/60",
+   "original": "Concrete C50/60",
+   "unit": "m3",
+   "amount": 1,
+   "density": 2400.0,
+   "uuid": "5f9cf5f3-c5e1-4b32-8359-a9102f1483ec",
+   "version": "00.02.000",
+   "owner": "InformationsZentrum Beton GmbH",
+   "reference": 2023,
+   "valid": 2028,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 275.0
+    },
+    {
+     "module": "A4",
+     "value": 13.0
+    },
+    {
+     "module": "A5",
+     "value": 0.874
+    },
+    {
+     "module": "B1",
+     "value": -12.0
+    },
+    {
+     "module": "C1",
+     "value": 3.32
+    },
+    {
+     "module": "C2",
+     "value": 10.3
+    },
+    {
+     "module": "C3",
+     "value": 5.05
+    },
+    {
+     "module": "D",
+     "value": -12.1
+    }
+   ]
+  },
+  {
+   "id": "concrete-ready-mix-c55-67",
+   "group": "ready_mix",
+   "nl": "Betonmortel C55/67",
+   "original": "Concrete C55/67",
+   "unit": "m3",
+   "amount": 1,
+   "density": 2400.0,
+   "uuid": "a2a2cb0e-c0fd-4fdc-baee-2b2d6fe4a375",
+   "version": "00.02.000",
+   "owner": "InformationsZentrum Beton GmbH",
+   "reference": 2023,
+   "valid": 2028,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 286.0
+    },
+    {
+     "module": "A4",
+     "value": 11.0
+    },
+    {
+     "module": "A5",
+     "value": 0.874
+    },
+    {
+     "module": "B1",
+     "value": -12.0
+    },
+    {
+     "module": "C1",
+     "value": 3.32
+    },
+    {
+     "module": "C2",
+     "value": 10.3
+    },
+    {
+     "module": "C3",
+     "value": 5.05
+    },
+    {
+     "module": "D",
+     "value": -12.1
+    }
+   ]
+  },
+  {
+   "id": "concrete-ready-mix-c8-10",
+   "group": "ready_mix",
+   "nl": "Betonmortel C8/10",
+   "original": "Concrete C8/10",
+   "unit": "m3",
+   "amount": 1,
+   "density": 2400.0,
+   "uuid": "83fae93c-605a-449c-8508-525ea1bc58ba",
+   "version": "00.02.000",
+   "owner": "InformationsZentrum Beton GmbH",
+   "reference": 2023,
+   "valid": 2028,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 112.0
+    },
+    {
+     "module": "A4",
+     "value": 3.75
+    },
+    {
+     "module": "A5",
+     "value": 0.874
+    },
+    {
+     "module": "B1",
+     "value": -14.0
+    },
+    {
+     "module": "C1",
+     "value": 3.32
+    },
+    {
+     "module": "C2",
+     "value": 10.3
+    },
+    {
+     "module": "C3",
+     "value": 5.05
+    },
+    {
+     "module": "D",
+     "value": -12.1
+    }
+   ]
+  },
+  {
+   "id": "glass-float",
+   "group": "glass",
+   "nl": "Floatglas",
+   "original": "Float glass in construction: EUROFLOAT",
+   "unit": "m2",
+   "amount": 1,
+   "mass": 10.0,
+   "thickness": 4.0,
+   "material": "glas",
+   "uuid": "036793bc-4027-4299-8f63-e2565bde9858",
+   "version": "00.04.000",
+   "owner": "Glas Trösch Holding AG",
+   "reference": 2024,
+   "valid": 2029,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 9.82525668975165
+    },
+    {
+     "module": "C2",
+     "scenario": "S1",
+     "value": 0.0515032369499355
+    },
+    {
+     "module": "C2",
+     "scenario": "S2",
+     "value": 0.0515032369499355
+    },
+    {
+     "module": "C3",
+     "value": 0.216317463578157
+    },
+    {
+     "module": "C4",
+     "value": 0.0601768960994056
+    },
+    {
+     "module": "D",
+     "scenario": "S1",
+     "value": -2.56255485887749
+    },
+    {
+     "module": "D",
+     "scenario": "S2",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "id": "glass-insulating-unit-2pane",
+   "group": "glass",
+   "nl": "Isolatieglas, dubbel",
+   "original": "Flat glass - Bundesverband Flachglas e.V - Insulating glass unit double structure",
+   "unit": "m2",
+   "amount": 1,
+   "mass": 21.21,
+   "thickness": 32.0,
+   "uuid": "1fd9f4eb-e087-49ba-a09d-a5f9f7162c42",
+   "version": "00.00.016",
+   "owner": "Bundesverband Flachglas e.V.",
+   "reference": 2024,
+   "valid": 2029,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 39.6
+    },
+    {
+     "module": "A4",
+     "value": 2.76
+    },
+    {
+     "module": "A5",
+     "value": 0.4
+    },
+    {
+     "module": "B1",
+     "value": 0.0
+    },
+    {
+     "module": "B2",
+     "value": 0.00483
+    },
+    {
+     "module": "B3",
+     "value": 0.0
+    },
+    {
+     "module": "B4",
+     "value": 0.0
+    },
+    {
+     "module": "B5",
+     "value": 0.0
+    },
+    {
+     "module": "B6",
+     "value": 0.0
+    },
+    {
+     "module": "B7",
+     "value": 0.0
+    },
+    {
+     "module": "C1",
+     "value": 0.0
+    },
+    {
+     "module": "C2",
+     "value": 0.26
+    },
+    {
+     "module": "C3",
+     "value": 1.17
+    },
+    {
+     "module": "C4",
+     "value": 0.28
+    },
+    {
+     "module": "D",
+     "value": -2.38
+    }
+   ]
+  },
+  {
+   "id": "glass-insulating-unit-3pane",
+   "group": "glass",
+   "nl": "Isolatieglas, drievoudig",
+   "original": "Flat glass - Bundesverband Flachglas e.V - Insulating glass unit triple structure",
+   "unit": "m2",
+   "amount": 1,
+   "mass": 31.34,
+   "thickness": 108.0,
+   "uuid": "c07b71e8-111b-4093-b8d8-a521c03c0c99",
+   "version": "00.00.012",
+   "owner": "Bundesverband Flachglas e.V.",
+   "reference": 2024,
+   "valid": 2029,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 57.01
+    },
+    {
+     "module": "A4",
+     "value": 4.05
+    },
+    {
+     "module": "A5",
+     "value": 0.45
+    },
+    {
+     "module": "B1",
+     "value": 0.0
+    },
+    {
+     "module": "B2",
+     "value": 0.00483
+    },
+    {
+     "module": "B3",
+     "value": 0.0
+    },
+    {
+     "module": "B4",
+     "value": 0.0
+    },
+    {
+     "module": "B5",
+     "value": 0.0
+    },
+    {
+     "module": "B6",
+     "value": 0.0
+    },
+    {
+     "module": "B7",
+     "value": 0.0
+    },
+    {
+     "module": "C1",
+     "value": 0.0
+    },
+    {
+     "module": "C2",
+     "value": 0.38
+    },
+    {
+     "module": "C3",
+     "value": 1.5
+    },
+    {
+     "module": "C4",
+     "value": 0.42
+    },
+    {
+     "module": "D",
+     "value": -3.46
+    }
+   ]
+  },
+  {
+   "id": "glass-laminated",
+   "group": "glass",
+   "nl": "Gelaagd veiligheidsglas",
+   "original": "Flat glass - Bundesverband Flachglas e.V - Laminated safety glass",
+   "unit": "m2",
+   "amount": 1,
+   "mass": 31.63,
+   "thickness": 14.0,
+   "uuid": "f7f14041-760f-4984-b5ae-e5f0033f384e",
+   "version": "00.00.012",
+   "owner": "Bundesverband Flachglas e.V.",
+   "reference": 2024,
+   "valid": 2029,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 65.4
+    },
+    {
+     "module": "A4",
+     "value": 4.09
+    },
+    {
+     "module": "A5",
+     "value": 0.16
+    },
+    {
+     "module": "B1",
+     "value": 0.0
+    },
+    {
+     "module": "B2",
+     "value": 0.00483
+    },
+    {
+     "module": "B3",
+     "value": 0.0
+    },
+    {
+     "module": "B4",
+     "value": 0.0
+    },
+    {
+     "module": "B5",
+     "value": 0.0
+    },
+    {
+     "module": "B6",
+     "value": 0.0
+    },
+    {
+     "module": "B7",
+     "value": 0.0
+    },
+    {
+     "module": "C1",
+     "value": 0.0
+    },
+    {
+     "module": "C2",
+     "value": 0.38
+    },
+    {
+     "module": "C3",
+     "value": 2.02
+    },
+    {
+     "module": "C4",
+     "value": 0.42
+    },
+    {
+     "module": "D",
+     "value": -3.44
+    }
+   ]
+  },
+  {
+   "id": "glass-toughened",
+   "group": "glass",
+   "nl": "Gehard glas",
+   "original": "Flat glass - PRESS GLASS SA - thermally toughened safety glass",
+   "unit": "m2",
+   "amount": 1,
+   "mass": 15.96,
+   "thickness": 6.0,
+   "uuid": "9b7f821b-e6db-450b-b23e-e41f1feab9e0",
+   "version": "00.00.029",
+   "owner": "PRESS GLASS Holding SA",
+   "reference": 2023,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 11.18
+    },
+    {
+     "module": "A4",
+     "value": 0.19
+    },
+    {
+     "module": "A5",
+     "value": 0.00495
+    },
+    {
+     "module": "B1",
+     "value": 0.0
+    },
+    {
+     "module": "B2",
+     "value": 0.000129
+    },
+    {
+     "module": "B3",
+     "value": 0.0
+    },
+    {
+     "module": "B4",
+     "value": 0.0
+    },
+    {
+     "module": "B5",
+     "value": 0.0
+    },
+    {
+     "module": "B6",
+     "value": 0.0
+    },
+    {
+     "module": "B7",
+     "value": 0.0
+    },
+    {
+     "module": "C1",
+     "value": 0.0
+    },
+    {
+     "module": "C2",
+     "value": 0.00188
+    },
+    {
+     "module": "C3",
+     "value": 0.0388
+    },
+    {
+     "module": "C4",
+     "value": 0.0254
+    },
+    {
+     "module": "D",
+     "value": -0.37
+    }
+   ]
+  },
+  {
+   "id": "insulation-cellulose",
+   "group": "insulation",
+   "nl": "Cellulose, ingeblazen",
+   "original": "Cellulose fibre blowing insulation material",
+   "unit": "m3",
+   "amount": 1,
+   "density": 45.0,
+   "uuid": "5fac6347-55b0-47be-9118-d8229d7e62c4",
+   "version": "20.24.070",
+   "owner": "Sphera Solutions GmbH",
+   "reference": 2023,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": -72.7166093398296
+    },
+    {
+     "module": "C2",
+     "value": 0.167130117439472
+    },
+    {
+     "module": "C3",
+     "value": 84.1429446019754
+    },
+    {
+     "module": "D",
+     "value": -24.650341454245
+    }
+   ]
+  },
+  {
+   "id": "insulation-cork-expanded",
+   "group": "insulation",
+   "nl": "Geëxpandeerde kurk",
+   "original": "Expanded cork",
+   "unit": "m3",
+   "amount": 1,
+   "density": 80.0,
+   "uuid": "fdbe82c6-7073-4f8c-a540-c37a6bf16cd6",
+   "version": "20.24.070",
+   "owner": "Sphera Solutions GmbH",
+   "reference": 2023,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": -85.0816545123129
+    },
+    {
+     "module": "C2",
+     "value": 0.297120208781283
+    },
+    {
+     "module": "C3",
+     "value": 128.321253666157
+    },
+    {
+     "module": "D",
+     "value": -24.9790126736349
+    }
+   ]
+  },
+  {
+   "id": "insulation-eps",
+   "group": "insulation",
+   "nl": "EPS, 20 kg/m³",
+   "original": "Expanded Polystyrene (EPS) Foam Insulation (density 20 kg/m³)",
+   "unit": "m3",
+   "amount": 1,
+   "density": 20.0,
+   "material": "isolatie-eps",
+   "uuid": "757297f1-9325-4df4-af51-96510be76bf3",
+   "version": "00.02.000",
+   "owner": "Bundesfachabteilung Qualitätssicherung EPS-Hartschaum BFA QS EPS",
+   "reference": 2022,
+   "valid": 2027,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 59.806
+    },
+    {
+     "module": "A5",
+     "value": 0.39
+    },
+    {
+     "module": "C1",
+     "value": 0.0
+    },
+    {
+     "module": "C2",
+     "value": 0.0604
+    },
+    {
+     "module": "C3",
+     "value": 67.2
+    },
+    {
+     "module": "C4",
+     "value": 0.0
+    },
+    {
+     "module": "D",
+     "value": -27.8
+    }
+   ]
+  },
+  {
+   "id": "insulation-flax",
+   "group": "insulation",
+   "nl": "Vlasvlies",
+   "original": "Flax fibre fleece",
+   "unit": "m3",
+   "amount": 1,
+   "density": 38.0,
+   "uuid": "b7b7c6be-122f-48d9-b1c2-9b81a6b7e95c",
+   "version": "20.24.070",
+   "owner": "Sphera Solutions GmbH",
+   "reference": 2023,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 64.0657683830792
+    },
+    {
+     "module": "C2",
+     "value": 0.146441097207101
+    },
+    {
+     "module": "C3",
+     "value": 76.0705546887438
+    },
+    {
+     "module": "D",
+     "value": -19.0956561289922
+    }
+   ]
+  },
+  {
+   "id": "insulation-hemp",
+   "group": "insulation",
+   "nl": "Hennepvlies",
+   "original": "Hemp fibre fleece",
+   "unit": "m3",
+   "amount": 1,
+   "density": 38.0,
+   "uuid": "9a9f76b6-54f0-421e-9f8a-6a5db3a22e1d",
+   "version": "20.24.070",
+   "owner": "Sphera Solutions GmbH",
+   "reference": 2023,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 58.2580504177886
+    },
+    {
+     "module": "C2",
+     "value": 0.146441097207101
+    },
+    {
+     "module": "C3",
+     "value": 75.4781614787438
+    },
+    {
+     "module": "D",
+     "value": -19.0956561289922
+    }
+   ]
+  },
+  {
+   "id": "insulation-mineral-wool-glass",
+   "group": "insulation",
+   "nl": "Glaswol",
+   "original": "SAGLAN glass wool, bonded with phenolic resin +A2",
+   "unit": "kg",
+   "amount": 1,
+   "density": 30.0,
+   "material": "isolatie-glaswol",
+   "uuid": "ceaaae5b-c6f1-4710-beb9-f38d0d94308c",
+   "version": "00.02.000",
+   "owner": "Sager AG",
+   "reference": 2021,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 1.34496525030678
+    },
+    {
+     "module": "A4",
+     "value": 0.0240670245179066
+    },
+    {
+     "module": "A5",
+     "value": 0.454674166430043
+    },
+    {
+     "module": "C1",
+     "value": 0.0
+    },
+    {
+     "module": "C2",
+     "value": 0.00206841805544456
+    },
+    {
+     "module": "C3",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "value": 0.00727657303219126
+    },
+    {
+     "module": "D",
+     "value": -0.0533412613712809
+    }
+   ]
+  },
+  {
+   "id": "insulation-mineral-wool-stone",
+   "group": "insulation",
+   "nl": "Steenwol, lage dichtheid",
+   "original": "ROCKWOOL Mineral-wool insulation (low bulk density range)",
+   "unit": "m3",
+   "amount": 1,
+   "density": 24.0,
+   "material": "isolatie-steenwol",
+   "uuid": "15fb59fb-085b-4d66-9240-d098e4724112",
+   "version": "00.02.000",
+   "owner": "Deutsche Rockwool Mineralwoll GmbH & Co. OHG",
+   "reference": 2024,
+   "valid": 2029,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 44.1152956854331
+    },
+    {
+     "module": "A4",
+     "value": 0.967677199108488
+    },
+    {
+     "module": "A5",
+     "value": 5.31906044206419
+    },
+    {
+     "module": "C1",
+     "value": 0.0
+    },
+    {
+     "module": "C2",
+     "value": 0.138239599872641
+    },
+    {
+     "module": "C3",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "value": 1.23802961223498
+    },
+    {
+     "module": "D",
+     "value": -1.46072148411979
+    }
+   ]
+  },
+  {
+   "id": "insulation-phenolic",
+   "group": "insulation",
+   "nl": "Resolschuim",
+   "original": "Phenolic resin foam",
+   "unit": "m3",
+   "amount": 1,
+   "density": 40.0,
+   "uuid": "4da47295-f607-4254-ab06-6925e3d5fc07",
+   "version": "20.24.070",
+   "owner": "Sphera Solutions GmbH",
+   "reference": 2023,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 94.3790447349112
+    },
+    {
+     "module": "C2",
+     "value": 0.185816230959005
+    },
+    {
+     "module": "C3",
+     "value": 90.841966462127
+    },
+    {
+     "module": "D",
+     "value": -26.1776877139562
+    }
+   ]
+  },
+  {
+   "id": "insulation-pur-pir",
+   "group": "insulation",
+   "nl": "PIR-schuim",
+   "original": "PIR high-density foam",
+   "unit": "m3",
+   "amount": 1,
+   "density": 30.0,
+   "material": "isolatie-pir",
+   "uuid": "355dbd58-78dc-45cc-be8a-43d66d117e15",
+   "version": "20.24.070",
+   "owner": "Sphera Solutions GmbH",
+   "reference": 2023,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 98.797882138416
+    },
+    {
+     "module": "C2",
+     "value": 0.12780272400349
+    },
+    {
+     "module": "C3",
+     "value": 78.1282686884097
+    },
+    {
+     "module": "D",
+     "value": -26.7549672754029
+    }
+   ]
+  },
+  {
+   "id": "insulation-straw",
+   "group": "insulation",
+   "nl": "Stro-isolatie",
+   "original": "2.23.01. Straw insulation",
+   "unit": "m3",
+   "amount": 1,
+   "density": 100.0,
+   "uuid": "e45e2b55-a8c4-4037-bc7d-e3718c4e28f3",
+   "version": "20.24.070",
+   "owner": "Sphera Solutions GmbH",
+   "reference": 2023,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": -98.0263313955383
+    },
+    {
+     "module": "C2",
+     "value": 0.340594400973465
+    },
+    {
+     "module": "C3",
+     "value": 148.118321259293
+    },
+    {
+     "module": "D",
+     "value": -54.3451680477763
+    }
+   ]
+  },
+  {
+   "id": "insulation-xps",
+   "group": "insulation",
+   "nl": "XPS",
+   "original": "RAVATHERM™ XPS (X) extruded polystyrene foam insulation with non-halogenated blowing agents",
+   "unit": "m3",
+   "amount": 1,
+   "density": 34.4,
+   "uuid": "b452a1d8-b252-4f3b-914d-1b19bd268a2e",
+   "version": "00.03.000",
+   "owner": "RBS Germany GmbH",
+   "reference": 2023,
+   "valid": 2028,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 93.8393524649814
+    },
+    {
+     "module": "A4",
+     "value": 3.01181964821407
+    },
+    {
+     "module": "A5",
+     "value": 3.10929220338491
+    },
+    {
+     "module": "C1",
+     "value": 0.0
+    },
+    {
+     "module": "C2",
+     "value": 0.279436700022982
+    },
+    {
+     "module": "C3",
+     "value": 115.118344637212
+    },
+    {
+     "module": "C4",
+     "value": 2.44226815433566
+    },
+    {
+     "module": "D",
+     "scenario": "S1",
+     "value": -36.840536734704
+    },
+    {
+     "module": "D",
+     "scenario": "S2",
+     "value": -1.56294256020943
+    }
+   ]
+  },
+  {
+   "id": "plasterboard-fibre",
+   "group": "plasterboard",
+   "nl": "Gipsvezelplaat, droge dekvloer",
+   "original": "Dry Screed Fibreboard/Tool",
+   "unit": "m2",
+   "amount": 1,
+   "mass": 24.0,
+   "thickness": 25.0,
+   "uuid": "be06a50c-9a4a-4af7-837d-abc46d0d3da9",
+   "version": "00.03.000",
+   "owner": "Bundesverband der Gipsindustrie e.V.",
+   "reference": 2022,
+   "valid": 2027,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 7.02640065555607
+    },
+    {
+     "module": "A4",
+     "value": 0.218804312745975
+    },
+    {
+     "module": "A5",
+     "value": 0.0010112032249956
+    },
+    {
+     "module": "C1",
+     "value": 0.0
+    },
+    {
+     "module": "C2",
+     "value": 0.150888252771442
+    },
+    {
+     "module": "C3",
+     "scenario": "S1",
+     "value": 3.91579575065289
+    },
+    {
+     "module": "C3",
+     "scenario": "S2",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "scenario": "S1",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "scenario": "S2",
+     "value": 3.56639714646619
+    },
+    {
+     "module": "D",
+     "scenario": "S1",
+     "value": -0.137457002561496
+    },
+    {
+     "module": "D",
+     "scenario": "S2",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "id": "plasterboard-standard",
+   "group": "plasterboard",
+   "nl": "Gipsplaat, geïmpregneerd",
+   "original": "IMPREGNATED PLASTERBOARD / Tool",
+   "unit": "m2",
+   "amount": 1,
+   "mass": 10.0,
+   "thickness": 15.0,
+   "uuid": "398d138e-8bed-4254-b4a7-adeffb07a48d",
+   "version": "00.02.000",
+   "owner": "Bundesverband der Gipsindustrie e.V.",
+   "reference": 2021,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 1.301
+    },
+    {
+     "module": "A4",
+     "value": 0.126
+    },
+    {
+     "module": "A5",
+     "value": 0.00101
+    },
+    {
+     "module": "C1",
+     "value": 0.0
+    },
+    {
+     "module": "C2",
+     "scenario": "S1",
+     "value": 0.0629
+    },
+    {
+     "module": "C2",
+     "scenario": "S2",
+     "value": 0.0629
+    },
+    {
+     "module": "C3",
+     "scenario": "S1",
+     "value": 0.692
+    },
+    {
+     "module": "C3",
+     "scenario": "S2",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "scenario": "S1",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "scenario": "S2",
+     "value": 0.723
+    },
+    {
+     "module": "D",
+     "scenario": "S1",
+     "value": -0.0373
+    },
+    {
+     "module": "D",
+     "scenario": "S2",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "id": "steel-galvanised",
+   "group": "steel",
+   "nl": "Staal, thermisch verzinkt",
+   "original": "Hot-dip galvanised steel",
+   "unit": "kg",
+   "amount": 1000,
+   "density": 7850.0,
+   "material": "staal-thermisch-verzinkt",
+   "uuid": "fc70e3f4-bb23-4831-ac05-6f724dd9600a",
+   "version": "00.00.009",
+   "owner": "ECO-Refit GmbH",
+   "reference": 2023,
+   "valid": 2028,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 2480.0
+    },
+    {
+     "module": "C1",
+     "value": 37.7
+    },
+    {
+     "module": "C2",
+     "value": 7.21
+    },
+    {
+     "module": "C3",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "value": 0.477
+    },
+    {
+     "module": "D",
+     "value": -1110.0
+    }
+   ]
+  },
+  {
+   "id": "steel-reinforcement",
+   "group": "steel",
+   "nl": "Betonstaal",
+   "original": "Reinforcing Steel Coils & Bars",
+   "unit": "kg",
+   "amount": 1000,
+   "density": 7850.0,
+   "material": "betonstaal",
+   "uuid": "b14811fa-c9ad-4073-9d8f-68ad1fcd4d1d",
+   "version": "00.02.000",
+   "owner": "Baustahlgewebe GmbH",
+   "reference": 2022,
+   "valid": 2027,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 473.984349693345
+    },
+    {
+     "module": "C1",
+     "value": 2.23345257275995
+    },
+    {
+     "module": "C2",
+     "value": 0.126669141873786
+    },
+    {
+     "module": "C3",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "value": 0.736299917823919
+    },
+    {
+     "module": "D",
+     "value": 348.597634767981
+    }
+   ]
+  },
+  {
+   "id": "steel-sections-hot-rolled",
+   "group": "steel",
+   "nl": "Staalprofielen en staafstaal",
+   "original": "Structural Steel: Sections and merchant bars",
+   "unit": "kg",
+   "amount": 1000,
+   "density": 7850.0,
+   "material": "staal",
+   "uuid": "20c29cbd-f9a2-4518-a1ce-c681246c29c8",
+   "version": "00.03.000",
+   "owner": "bauforumstahl e.V.",
+   "reference": 2023,
+   "valid": 2028,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 560.287415289044
+    },
+    {
+     "module": "C1",
+     "value": 2.19008386994757
+    },
+    {
+     "module": "C2",
+     "value": 2.51341637274405
+    },
+    {
+     "module": "C3",
+     "scenario": "S1",
+     "value": 0.0
+    },
+    {
+     "module": "C3",
+     "scenario": "S2",
+     "value": 0.0
+    },
+    {
+     "module": "C3",
+     "scenario": "S3",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "scenario": "S1",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "scenario": "S2",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "scenario": "S3",
+     "value": 0.145067094344954
+    },
+    {
+     "module": "D",
+     "scenario": "S1",
+     "value": 284.967329927546
+    },
+    {
+     "module": "D",
+     "scenario": "S2",
+     "value": -557.360309337828
+    },
+    {
+     "module": "D",
+     "scenario": "S3",
+     "value": 209.624792050989
+    }
+   ]
+  },
+  {
+   "id": "steel-sheet-cold-rolled",
+   "group": "steel",
+   "nl": "Staalplaat, thermisch verzinkt (2-20 mm)",
+   "original": "Steel sheet hot dip galvanized (2-20mm)",
+   "unit": "kg",
+   "amount": 1,
+   "density": 7850.0,
+   "uuid": "fb5aca98-636a-4dcb-b0dd-9ed09117486e",
+   "version": "20.24.070",
+   "owner": "Sphera Solutions GmbH",
+   "reference": 2023,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 2.74418555162376
+    },
+    {
+     "module": "C1",
+     "value": 0.000302139657545658
+    },
+    {
+     "module": "C2",
+     "value": 0.00426009080011634
+    },
+    {
+     "module": "C3",
+     "value": 0.0
+    },
+    {
+     "module": "D",
+     "value": -1.48655334986825
+    }
+   ]
+  },
+  {
+   "id": "steel-stainless",
+   "group": "steel",
+   "nl": "Roestvaststalen schroeven",
+   "original": "Stainless Steel screws",
+   "unit": "kg",
+   "amount": 1,
+   "density": 7900.0,
+   "uuid": "d829265e-0858-4743-91cb-56a63fb7ed6a",
+   "version": "00.02.001",
+   "owner": "Würth Group / Adolf Würth GmbH & Co. KG",
+   "reference": 2024,
+   "valid": 2029,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": 6.88346076619204
+    },
+    {
+     "module": "A4",
+     "value": 0.00668847095513505
+    },
+    {
+     "module": "A5",
+     "value": 0.120465883541386
+    },
+    {
+     "module": "C1",
+     "value": 0.0426362349922894
+    },
+    {
+     "module": "C2",
+     "value": 0.0043431629578799
+    },
+    {
+     "module": "C3",
+     "value": 0.0
+    },
+    {
+     "module": "C4",
+     "value": 0.0
+    },
+    {
+     "module": "D",
+     "value": -4.31283111139019
+    }
+   ]
+  },
+  {
+   "id": "timber-clt",
+   "group": "timber",
+   "nl": "CLT",
+   "original": "HASSLACHER CROSS LAMINATED TIMBER",
+   "unit": "m3",
+   "amount": 1,
+   "density": 470.0,
+   "material": "hout-vuren-clt",
+   "uuid": "7688e355-8e03-4f2f-94dc-741052b78a02",
+   "version": "00.01.000",
+   "owner": "HASSLACHER Holding GmbH",
+   "reference": 2021,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": -660.122358965634
+    },
+    {
+     "module": "C1",
+     "value": 0.0
+    },
+    {
+     "module": "C2",
+     "value": 1.42131282649183
+    },
+    {
+     "module": "C3",
+     "value": 753.424631563166
+    },
+    {
+     "module": "C4",
+     "value": 0.0
+    },
+    {
+     "module": "D",
+     "value": -409.858075351754
+    }
+   ]
+  },
+  {
+   "id": "timber-glulam",
+   "group": "timber",
+   "nl": "Gelamineerd hout",
+   "original": "Glued laminated timber, glued solid timber, block glued glulam, special components",
+   "unit": "m3",
+   "amount": 1,
+   "density": 470.0,
+   "uuid": "e8cf2935-ef5c-40db-a819-953a9ef12df8",
+   "version": "00.01.000",
+   "owner": "HASSLACHER Holding GmbH",
+   "reference": 2021,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": -608.414726529582
+    },
+    {
+     "module": "C1",
+     "value": 0.0
+    },
+    {
+     "module": "C2",
+     "value": 1.42131282649183
+    },
+    {
+     "module": "C3",
+     "value": 753.424631563166
+    },
+    {
+     "module": "C4",
+     "value": 0.0
+    },
+    {
+     "module": "D",
+     "value": -409.858075351754
+    }
+   ]
+  },
+  {
+   "id": "timber-hardwood-sawn",
+   "group": "timber",
+   "nl": "Gezaagd eiken",
+   "original": "Timber oak (generic, 12% moisture / 10.7% H2O content)",
+   "unit": "m3",
+   "amount": 1,
+   "density": 716.8,
+   "material": "hout-eiken",
+   "uuid": "17bcb2ce-39fd-400b-baf9-370c63589efd",
+   "version": "20.24.070",
+   "owner": "Sphera Solutions GmbH",
+   "reference": 2023,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": -1019.32351305463
+    },
+    {
+     "module": "C2",
+     "value": 2.4413806661778
+    },
+    {
+     "module": "C3",
+     "value": 1142.02636246323
+    },
+    {
+     "module": "D",
+     "value": -382.268928525109
+    }
+   ]
+  },
+  {
+   "id": "timber-lvl",
+   "group": "timber",
+   "nl": "LVL",
+   "original": "Laminated veneer board (generic)",
+   "unit": "m3",
+   "amount": 1,
+   "density": 465.7,
+   "uuid": "27f4902c-8a26-4a87-b723-f4a650350781",
+   "version": "20.24.070",
+   "owner": "Sphera Solutions GmbH",
+   "reference": 2023,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": -400.889834404612
+    },
+    {
+     "module": "C2",
+     "value": 1.58598464002096
+    },
+    {
+     "module": "C3",
+     "value": 784.982197791485
+    },
+    {
+     "module": "D",
+     "value": -199.892355639592
+    }
+   ]
+  },
+  {
+   "id": "timber-osb",
+   "group": "timber",
+   "nl": "OSB",
+   "original": "Oriented Strand Board (German average)",
+   "unit": "m3",
+   "amount": 1,
+   "density": 600.0,
+   "material": "hout-plaatmateriaal-osb",
+   "uuid": "aab0ed28-e5b0-43d6-a932-4cdc4770c518",
+   "version": "01.00.025",
+   "owner": "Thünen-Institut für Holzforschung",
+   "reference": 2023,
+   "valid": 2028,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": -639.2855812615953
+    },
+    {
+     "module": "A5",
+     "value": 13.676119344654328
+    },
+    {
+     "module": "C2",
+     "value": 0.823555400338024
+    },
+    {
+     "module": "C3",
+     "value": 983.2021399374678
+    },
+    {
+     "module": "D",
+     "scenario": "energetisch",
+     "value": -165.4960750614068
+    },
+    {
+     "module": "D",
+     "scenario": "stofflich",
+     "value": -14.728087789550996
+    }
+   ]
+  },
+  {
+   "id": "timber-softwood-sawn",
+   "group": "timber",
+   "nl": "Constructiehout, naaldhout",
+   "original": "Solid construction timber (generic, 15% moisture / 13% H2O content)",
+   "unit": "m3",
+   "amount": 1,
+   "density": 529.0,
+   "material": "hout-naald",
+   "uuid": "6b363ddc-f127-4d44-9f4b-54daada07465",
+   "version": "20.24.070",
+   "owner": "Sphera Solutions GmbH",
+   "reference": 2023,
+   "valid": 2026,
+   "values": [
+    {
+     "module": "A1-A3",
+     "value": -629.370198947723
+    },
+    {
+     "module": "C2",
+     "value": 1.80174438114963
+    },
+    {
+     "module": "C3",
+     "value": 862.971725412515
+    },
+    {
+     "module": "D",
+     "value": -274.849194402506
+    }
+   ]
+  }
+ ]
+}

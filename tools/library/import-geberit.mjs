@@ -3,7 +3,7 @@
 //   node tools/library/import-geberit.mjs
 // The finished wall is y = 0 and the finished floor z = 0. The front of a frame lies at y = g.
 import { DATE, B, H, IFC, SFB, box, documentOf, free, node, size, type, writeFamilies } from './import-library-parts.mjs';
-import { CHROME, PLAIN, PLAIN_NOTE, ZINC, bar, knob, loft, plate, post, ring, rounded } from './shapes.mjs';
+import { CHROME, PLAIN, PLAIN_NOTE, ZINC, bar, knob, loft, plate, post, rect, ring, rounded, sheet } from './shapes.mjs';
 
 const GEBERIT = { name: 'Geberit, Revit-bibliotheek Sanitairsystemen 2017', url: 'https://www.geberit.nl/', consulted: DATE };
 const PAINT = { blue: [0.1, 0.27, 0.53, 0.35], tank: [0.8, 0.83, 0.86, 0.25], panel: [0.7, 0.75, 0.8, 0.25], box: [0.45, 0.68, 0.86, 0.3], black: [0.09, 0.09, 0.1, 0.35], grey: [0.47, 0.5, 0.54, 0.3], brass: [0.8, 0.66, 0.32, 0.8], zinc: [0.7, 0.73, 0.76, 0.6], label: [0.0, 0.42, 0.72, 0.4] };
@@ -13,9 +13,6 @@ const part = (id, name, text, ifc, lod, preview, parameters, nodes, types, use, 
 export const ROOM = free('g', 'g', 'Afstand frame tot afgewerkte wand', 'Distance from the frame to the finished wall', 25, 0);
 export const BUILD = free('v', 'v', 'Afstand ruwe vloer tot afgewerkte vloer', 'Distance from the bare floor to the finished floor', 80, 0);
 
-/** A sheet with holes, its outlines in x and z, from y0 over t. */
-const sheet = (id, loops, y0, t, material, dz, dx = 0) => [{ id: `${id}-vorm`, type: 'outline@1', inputs: [{ name: 'loops', loops: loops.map((l) => l.map(([x, y]) => ({ x: String(x), y: String(y) }))) }] }, node(id, 'piece', { x0: y0, length: t, dx, dz }, { profile: `${id}-vorm`, material, axis: 'y' })];
-const rect = (x, z) => [[`-(${x})`, `-(${z})`], [x, `-(${z})`], [x, z], [`-(${x})`, z]];
 /** A bent sheet along x: its section as corners of y and z. */
 const along = (id, corners, x0, length, material, [dy, dz]) => [node(`${id}-vorm`, 'outline', { loops: corners }), node(`${id}-plaats`, 'place', { dx: dy, dy: dz }, { profile: `${id}-vorm` }), node(id, 'piece', { x0, length }, { profile: `${id}-plaats`, material })];
 /** A cold-formed channel along x, open to the back: 40 deep, 2 mm sheet. */

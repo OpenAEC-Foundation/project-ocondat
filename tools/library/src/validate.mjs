@@ -97,6 +97,12 @@ export function checkValues(documents, materials, details = []) {
     const range = row.range ?? [row.conductivity, row.conductivity];
     for (const { thickness, resistance } of row.boards) if (resistance > thickness / 1000 / range[0] + 0.05 || resistance < thickness / 1000 / range[1] - 0.06) problems.push(`${path}: ${resistance} does not go with ${thickness} mm`);
   }
+  for (const { path, row } of rows('openaec::material::environment')) {
+    if (!/^https:/.test(row.url ?? '') || !row.read || !row.uuid || !row.source) problems.push(`${path}: source, UUID or date is missing`);
+    if (!['to-verify', 'verified'].includes(row.status)) problems.push(`${path}: unknown status`);
+    if (row.material && !materials.has(row.material)) problems.push(`${path}: unknown material ${row.material}`);
+    if (!(row.amount > 0) || !row.values.some((v) => v.module === 'A1-A3') || !row.values.every((v) => Number.isFinite(v.value))) problems.push(`${path}: a value is missing`);
+  }
   const window = new Set(rows('openaec::window::value').map(({ row }) => `${row.kind}/${row.id}`));
   for (const { path, window: w } of details) if (w) for (const key of [`glazing/${w.glazing}`, `spacer/${w.spacer}`, ...w.joints.map((j) => `joint/${j}`)]) if (!window.has(key)) problems.push(`${path}: ${key} is not in the library`);
   return problems;
