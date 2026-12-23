@@ -43,7 +43,7 @@ test('library text can only enter the page as text', () => {
 
 test('all content is CC BY 4.0', () => {
   const families = loadLibrary().families.map((f) => f.family);
-  assert.equal(families.length, 242);
+  assert.equal(families.length, 249);
   assert.equal(new Set(families.map((f) => f.identity.id)).size, families.length, 'an id is used twice');
   assert.ok(families.every((f) => f.identity.license === 'CC-BY-4.0' && f.identity.licenseStatus === 'final'));
   const hea = (l) => l.families.find((f) => f.family.identity.id === 'hea').family.identity;
@@ -64,4 +64,13 @@ test('the API has a search index and one endpoint per size', async () => {
   assert.equal(size.ifc, 'IfcIShapeProfileDef');
   assert.equal(size.section.massPerMetre, 42.26);
   assert.deepEqual(size.values.find((v) => v.name === 'tw'), { name: 'tw', symbol: 't_w', ifc: 'WebThickness', unit: 'mm', value: 6.5 });
+});
+
+test('the page only calls what it has: every function in app.js is made, imported or of the browser', () => {
+  const code = readFileSync(new URL('../site/app.js', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\/|(?<![:'"`\\])\/\/.*$/gm, '').replace(/'(?:[^'\\\n]|\\.)*'/g, "''");
+  const called = new Set([...code.matchAll(/(?<![\w$.])([A-Za-z_$][\w$]*)\(/g)].map((m) => m[1]));
+  const words = new Set(['if', 'for', 'while', 'switch', 'catch', 'return', 'await', 'async', 'function', 'of', 'in', 'typeof', 'new', 'import']);
+  const missing = [...called].filter((name) => !words.has(name) && !(name in globalThis) && !['IntersectionObserver', 'ResizeObserver', 'matchMedia', 'requestAnimationFrame', 'cancelAnimationFrame', 'getComputedStyle', 'addEventListener', 'scrollTo', 'rgb'].includes(name)
+    && !new RegExp(`(?:function |const |let |[{,(\\[]\\s*(?:\\w+: )?)${name.replace(/\$/g, '\\$')}\\b(?!\\()|function ${name.replace(/\$/g, '\\$')}\\b`).test(code));
+  assert.deepEqual(missing, []);
 });

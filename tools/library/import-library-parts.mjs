@@ -2,7 +2,7 @@
 // pads, a basement box, concrete columns and beams, stairs, railings, masonry
 // units, fasteners, trims, a lift car and solar panels. Only sizes were read.
 //   node tools/library/import-library-parts.mjs
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { updateCollection } from './src/collection.mjs';
 
@@ -56,13 +56,103 @@ const ROUND = node('doorsnede', 'circle', { d: 'd' });
 const NO_BARS = 'Zonder wapening en betondekking; de constructeur bepaalt beide.';
 const XY = [{ ...B, ifc: 'XDim' }, { ...H, ifc: 'YDim' }];
 
+// Piles. The zero of a pile is its cut-off level: what is above it, the pile head, goes
+// in a later phase. The length runs from the toe to the top as the pile is made.
+const PILE = [free('L', 'L', 'Paallengte', 'Pile length', 3000, 500), free('hs', 'h_s', 'Paalkop boven de afhakhoogte', 'Pile head above the cut-off level', 500, 0)];
+const TOE = '(hs - L)';
+const standing = (id, profile, z0, length, material, more = {}) => node(id, 'standing', { z0, length }, { profile, material, ...more });
+const head = (profile, material, id = 'paalkop') => standing(id, profile, 0, 'hs', material, { demolished: 'cut-off' });
+const turnUp = (id, corners, material, ifc) => node(id, 'turnUp', { section: corners }, { material, ...(ifc ? { ifc } : {}) });
+const source = (name, url, use) => ({ name, url, consulted: DATE, use });
+const HANDBOOK = 'https://kennisbank.crow.nl/public/gastgebruiker/FUNT/Handboek_Funderingen_%E2%80%93_Deel_B/B_4500%C2%A0In_de_grond_gevormde_paalsystemen,_met_avegaar/64421';
+const EXAMPLE = 'De paallengte en de lengte van de paalkop zijn een voorbeeld; neem ze over van het palenplan.';
+const STRANDS = [count('n', 'n', 'Aantal strengen', 'Number of strands'), size('ds', 'd_s', 'Diameter strengen', 'Strand diameter'),
+  free('c', 'c', 'Dekking op de strengen', 'Cover on the strands', 35, 35), free('lk', 'l_k', 'Lengte kopspiraal', 'Length of the head spiral', 400, 400), free('lv', 'l_v', 'Lengte voetspiraal', 'Length of the toe spiral', 200, 200), free('p', 'p', 'Spoed spiralen', 'Pitch of the spirals', 50, 10)];
+const prestressed = (shape, wide) => [
+  node('streng', 'strands', { width: `${wide} - 2 * c - ds`, count: 'n', d: 'ds', z0: TOE, length: 'L' }, { shape, material: 'staal' }),
+  node('kopspiraal', 'spiral', { width: `${wide} - 2 * c`, wire: 4, pitch: 'p', z0: 'hs - lk', length: 'lk' }, { shape, material: 'betonstaal' }),
+  node('voetspiraal', 'spiral', { width: `${wide} - 2 * c`, wire: 4, pitch: 'p', z0: TOE, length: 'lv' }, { shape, material: 'betonstaal' }),
+];
+const BETONHUIS = [source('Betonhuis, Handboek Prefab Beton, hoofdstuk 6', 'https://handboek-prefab-beton.betonhuis.nl/Documenten/PBTO-hoofdstuk-06.pdf', 'De strengen, de dekking en de spiralen in kop en voet'),
+  source('Betonhuis, Handboek Prefab Beton, voorgespannen versus traditioneel', 'https://handboek-prefab-beton.betonhuis.nl/algemeen-prefab/online-handboek-prefab-beton/heipalen/heipalen-in-soorten-en-maten/voorgespannen-versus-traditioneel--2-', 'De gangbare voorspanning van 3 tot 5 N/mm²')];
+const STRANDED = 'De strengen zijn van FeP 1860, met minstens 35 mm dekking; de kopspiraal is minstens 400 mm lang en de voetspiraal minstens 200 mm.';
+const DRIVEN = [
+  family('heipaal-vierkant', ['Prefab heipaal, vierkant', 'Precast driven pile, square'], ['Vierkante betonnen heipaal met een paalkop die op de afhakhoogte wordt gesneld.', 'Square concrete driven pile with a head that is cut off at the cut-off level.'], '17-paalfundering', 'foundations', 'IfcPile', '17.21', 350, '300x300',
+    [{ ...B, ifc: 'XDim' }, ...STRANDS.slice(0, 2), ...PILE, ...STRANDS.slice(2)], [node('doorsnede', 'rectangle', { b: 'b', h: 'b' }), standing('paal', 'doorsnede', TOE, 'L - hs', 'beton-prefab'), head('doorsnede', 'beton-prefab'), ...prestressed('square', 'b')],
+    [[180, 4], [220, 4], [250, 6], [290, 6], [300, 6], [320, 8], [350, 8], [400, 12], [450, 12], [500, 16]].map(([b, n]) => type(`Heipaal ${b} x ${b}`, `Driven pile ${b} x ${b}`, { b, n, ds: 9.3 }, [`${b}x${b}`, `paal ${b}`])), 'De schachtmaten 300, 400 en 500', `${STRANDED} De bron noemt 6 strengen van 9,3 mm in paal 250 en een andere bron 8 in paal 350. De andere aantallen zijn een aanname die uitkomt op ongeveer 3 tot 5 N/mm² voorspanning, bij paal 180 meer. De fabrikant bepaalt het aantal strengen en de spoed. ${EXAMPLE}`, 'beton-prefab'),
+  family('heipaal-rond', ['Prefab heipaal, rond', 'Precast driven pile, round'], ['Ronde betonnen heipaal met een paalkop die op de afhakhoogte wordt gesneld.', 'Round concrete driven pile with a head that is cut off at the cut-off level.'], '17-paalfundering', 'foundations', 'IfcPile', '17.21', 350, 'd300',
+    [D, ...STRANDS.slice(0, 2), ...PILE, ...STRANDS.slice(2)], [ROUND, standing('paal', 'doorsnede', TOE, 'L - hs', 'beton-prefab'), head('doorsnede', 'beton-prefab'), ...prestressed('round', 'd')],
+    [[300, 6], [400, 8], [500, 12]].map(([d, n]) => type(`Heipaal rond ${d}`, `Driven pile round ${d}`, { d, n, ds: 9.3 }, [`Ø${d}`, `paal rond ${d}`], `d${d}`)), 'De schachtmaten', `${STRANDED} De eisen gelden in de bron voor een vierkante paal; het aantal strengen in een ronde paal is een aanname. De fabrikant bepaalt het aantal strengen en de spoed. ${EXAMPLE}`, 'beton-prefab'),
+];
+DRIVEN[1].sources.push(...BETONHUIS);
+DRIVEN[0].sources.push(...BETONHUIS, source('Cement, toetsing bestaande voorgespannen betonpalen', 'https://cementonline.nl/toetsing-bestaande-voorgespannen-betonpalen', 'De strengen van paal 350'),
+  source('Open Geotechniek Studio, standard-sizes.ts', 'https://github.com/OpenAEC-Foundation/open-geotechniek-studio', 'De reeks vierkante schachtmaten van 180 tot 450'));
+
+const WALL = (value) => free('t', 't', 'Wanddikte buis', 'Tube wall', value, 2);
+const PLATE = free('tv', 't_v', 'Dikte voetplaat', 'Foot plate thickness', 20, 5);
+const CAGE = (hoops, below) => [free('c', 'c', 'Dekking op de korf', 'Cover on the cage', 40, 10), free('lk', 'l_k', 'Korf onder de afhakhoogte', 'Cage below the cut-off level', below, 200), free('ls', 'l_s', 'Stekken boven de afhakhoogte', 'Starter bars above the cut-off level', 400, 0), free('hb', 's', 'Afstand beugels, hooguit', 'Hoop spacing, at most', hoops, 50)];
+const BARS = [count('n', 'n', 'Aantal staven', 'Number of bars'), size('ds', 'd_s', 'Diameter staven', 'Bar diameter')];
+const cage = (d) => node('korf', 'cage', { d: `${d} - 2 * c`, count: 'n', bar: 'ds', hoop: 6, step: 'hb', z0: '-lk', length: 'lk + ls', hooped: 'lk' }, { material: 'betonstaal-b500' });
+const TUBE = node('buisprofiel', 'circleHollow', { d: 'd', t: 't' });
+const TUBE_HEAD = node('kopprofiel', 'circleHollow', { d: 'd', t: 't' });
+const disc = (id, d) => node(id, 'circle', { d });
+const DRILLED = [
+  family('stalen-buispaal-voetplaat', ['Stalen buispaal met voetplaat', 'Steel tube pile with foot plate'], ['Gesloten stalen buis met een gelaste voetplaat, inwendig geheid en daarna gevuld met beton.', 'Closed steel tube with a welded foot plate, driven from inside and then filled with concrete.'], '17-paalfundering', 'foundations', 'IfcPile', '17.21', 400, 'd219',
+    [D, size('dv', 'd_v', 'Diameter voetplaat', 'Foot plate diameter'), ...PILE, WALL(6.3), PLATE, ...BARS, ...CAGE(250, 1000)],
+    [disc('voet', 'dv'), standing('voetplaat', 'voet', TOE, 'tv', 'staal-s235', { ifc: 'IfcPlate' }), TUBE, standing('buis', 'buisprofiel', `${TOE} + tv`, 'L - hs - tv', 'staal-s235'),
+      turnUp('las', [[`${TOE} + tv`, 'd/2'], [`${TOE} + tv`, 'd/2 + 0.4 * (dv - d)'], [`${TOE} + tv + 0.4 * (dv - d)`, 'd/2']], 'staal-s235', 'IfcFastener'),
+      disc('vulling', 'd - 2 * t'), standing('beton', 'vulling', `${TOE} + tv`, 'L - hs - tv', 'beton-c20-25'), cage('d - 2 * t'), TUBE_HEAD, head('kopprofiel', 'staal-s235')],
+    [[168, 180], [219, 231], [273, 285], [324, 336], [356, 368], [406, 418], [457, 469], [508, 520]].map(([d, dv]) => type(`Stalen buispaal ${d}, voetplaat ${dv}`, `Steel tube pile ${d}, foot plate ${dv}`, { d, dv, n: 4, ds: 12 }, [`Ø${d}`, `buispaal ${d}`, `Ø${d}/${dv}`], `d${d}`)), '', `De wand van 6,3 mm ligt binnen de 4,5 tot 10 mm van de bron. De dikte van de voetplaat, de las en de kopwapening zijn een voorbeeld; de constructeur bepaalt ze. Lassen tussen de buisdelen en de grindprop zijn niet getekend. ${EXAMPLE}`, 'staal-s235'),
+  family('stalen-buispaal-schroefpunt', ['Stalen buispaal met schroefpunt', 'Steel tube pile with screw tip'], ['Gesloten stalen buis met een schroefblad aan de punt, trillingsvrij in de grond gedraaid en daarna gevuld met beton.', 'Closed steel tube with a screw blade at its tip, turned into the ground without vibration and then filled with concrete.'], '17-paalfundering', 'foundations', 'IfcPile', '17.12', 400, 'd219',
+    [D, ...PILE, WALL(8), PLATE, free('hp', 'h_p', 'Hoogte punt', 'Tip height', 100, 10), free('bb', 'b_b', 'Breedte schroefblad', 'Blade width', 60, 10), free('tb', 't_b', 'Dikte schroefblad', 'Blade thickness', 12, 3), free('p', 'p', 'Spoed', 'Pitch', 150, 20), { ...free('w', 'w', 'Aantal windingen', 'Number of turns', 3, 0.25), kind: 'number', unit: '1' }, ...BARS, ...CAGE(250, 1000)],
+    [turnUp('punt', [[TOE, 0], [`${TOE} + hp`, 0], [`${TOE} + hp`, 'd/2']], 'staal-s235'), disc('voet', 'd'), standing('voetplaat', 'voet', `${TOE} + hp`, 'tv', 'staal-s235', { ifc: 'IfcPlate' }),
+      TUBE, standing('buis', 'buisprofiel', `${TOE} + hp + tv`, 'L - hs - hp - tv', 'staal-s235'),
+      node('schroefblad', 'blade', { r0: 'd/2', r1: 'd/2 + bb', t: 'tb', pitch: 'p', turns: 'w', count: 1, z0: `${TOE} + hp` }, { material: 'staal-s235' }),
+      disc('vulling', 'd - 2 * t'), standing('beton', 'vulling', `${TOE} + hp + tv`, 'L - hs - hp - tv', 'beton-c20-25'), cage('d - 2 * t'), TUBE_HEAD, head('kopprofiel', 'staal-s235')],
+    [139, 168, 219, 273, 323].map((d) => type(`Stalen buispaal ${d} met schroefpunt`, `Steel tube pile ${d} with screw tip`, { d, n: 4, ds: d < 150 ? 10 : 12 }, [`Ø${d}`, `schroefbuispaal ${d}`, `casing draaipaal ${d}`], `d${d}`)), '', `De bron noemt wanden van 6,3, 8 en 10 mm, een dichte voetplaat en één lang schroefblad, maar geen maten van punt en blad. Die en de wapening zijn een voorbeeld; vraag ze na bij de leverancier. ${EXAMPLE}`, 'staal-s235'),
+  family('mortelschroefpaal', ['Mortelschroefpaal', 'Auger pile'], ['Paal die met een avegaar in de grond wordt gevormd: mortel met een wapeningskorf in de kop.', 'Pile formed in the ground with an auger: mortar with a reinforcement cage in its head.'], '17-paalfundering', 'foundations', 'IfcPile', '17.12', 400, 'd400',
+    [D, ...PILE, ...BARS, ...CAGE(500, 2000)],
+    [ROUND, standing('paal', 'doorsnede', TOE, 'L - hs', 'beton-c20-25'), cage('d'), disc('kopdoorsnede', 'd'), head('kopdoorsnede', 'beton-c20-25')],
+    [300, 350, 400, 450, 500, 550, 600, 650].map((d) => type(`Mortelschroefpaal ${d}`, `Auger pile ${d}`, { d, n: d < 500 ? 4 : 5, ds: d < 500 ? 12 : 16 }, [`Ø${d}`, `avegaarpaal ${d}`, `CFA ${d}`], `d${d}`)), '', `De bronnen noemen korven van 4 staven 12 mm tot 5 staven 16 mm, beugels van minstens 6 mm op hooguit 1 m en een korf van hooguit 5 m. Welke korf bij welke paal hoort, de dekking en de korflengte zijn een voorbeeld. De constructeur bepaalt de wapening. ${EXAMPLE}`, 'beton-c20-25'),
+  family('schroefinjectiepaal', ['Schroefinjectiepaal', 'Screw injection pile'], ['Stalen buis met schroefbladen aan de punt en een schacht van grout eromheen.', 'Steel tube with screw blades at its tip and a grout shaft around it.'], '17-paalfundering', 'foundations', 'IfcPile', '17.12', 400, '168-250-500',
+    [size('d', 'd', 'Diameter buis', 'Tube diameter'), size('dg', 'd_g', 'Diameter groutschacht', 'Grout shaft diameter'), size('dp', 'd_p', 'Diameter paalvoet', 'Pile foot diameter'), ...PILE, WALL(8), free('hp', 'h_p', 'Hoogte punt', 'Tip height', 150, 10), free('tb', 't_b', 'Dikte schroefbladen', 'Blade thickness', 12, 3), free('p', 'p', 'Spoed', 'Pitch', 160, 20)],
+    [turnUp('punt', [[TOE, 0], [`${TOE} + hp`, 0], [`${TOE} + hp`, 'd/2']], 'staal-s355'), TUBE, standing('buis', 'buisprofiel', `${TOE} + hp`, 'L - hs - hp', 'staal-s355'),
+      node('schroefblad', 'blade', { r0: 'd/2', r1: 'dp/2', t: 'tb', pitch: 'p', turns: 0.5, count: 2, z0: `${TOE} + hp` }, { material: 'staal-s355' }),
+      node('schil', 'circleHollow', { d: 'dg', t: '(dg - d) / 2' }), standing('groutschacht', 'schil', `${TOE} + hp + p/2 + tb`, 'L - hs - hp - p/2 - tb', 'mortel'),
+      disc('vulling', 'd - 2 * t'), standing('groutkern', 'vulling', `${TOE} + hp`, 'L - hs - hp', 'mortel'), TUBE_HEAD, head('kopprofiel', 'staal-s355')],
+    [[89, 160, 250], [114, 180, 350], [140, 220, 400], [168, 250, 500], [219, 300, 600], [273, 350, 650]].map(([d, dg, dp]) => type(`Schroefinjectiepaal ${d}/${dg}/${dp}`, `Screw injection pile ${d}/${dg}/${dp}`, { d, dg, dp }, [`Ø${d}`, `SI-paal ${d}`, `${d}/${dg}/${dp}`], `${d}-${dg}-${dp}`)), '', `De combinaties van buis, schacht en voet zijn voorbeelden van de bron. Wanden zijn 6,3, 8 of 10 mm; bij buis 89 is 10 mm gebruikelijk. De maten van punt en bladen zijn aangenomen, en koppelingen en groutgaten zijn niet getekend. ${EXAMPLE}`, 'staal-s355'),
+];
+const KAAIJ = 'Kaaij Funderingstechniek';
+Object.assign(DRILLED[0], { sources: [source('De Waal, stalen buispaal inwendig geheid', 'https://www.dewaalpaal.nl/media/2168/stalen-buispaal-inwendig-geheid-2019-hr.pdf', 'De diameters van buis en voetplaat en de wanddikte')] });
+Object.assign(DRILLED[1], { sources: [source(KAAIJ, 'https://www.kaaijfunderingstechniek.nl/casing-draaipalen', 'De buisdiameters, de wanddikten en de opbouw van de punt')] });
+Object.assign(DRILLED[2], { sources: [source('Kuipers Lemmer', 'https://www.kuiperslemmer.nl/producten/mortelschroefpalen', 'De paaldiameters, de betonklasse en de grootste korflengte'), source('CROW, Handboek Funderingen, deel B 4500', HANDBOOK, 'De staven en beugels van de korf')] });
+Object.assign(DRILLED[3], { sources: [source('Walinco', 'https://walinco.nl/nl/schroefinjectiepaal.html', 'De diameters van buis, schacht en voet, en de twee halve schroefbladen'), source(KAAIJ, 'https://www.kaaijfunderingstechniek.nl/schroefinjectiepalen', 'De wanddikten')] });
+const PILES = [...DRIVEN, ...DRILLED];
+
+// The standard basements of one maker, sizes over the outside, as its brochure tabulates them.
+const MOMBARG = JSON.parse(readFileSync(new URL('tools/library/sources/mombarg/basements.json', root), 'utf8'));
+const KIND = { 120: ['licht', 'light'], 160: ['zwaar', 'heavy'] };
+const basements = (id, name, text, preview, chosen, note) => ({
+  ...family(id, name, text, '16-fundering', 'foundations', 'IfcElementAssembly', PLACE, 200, preview,
+    [L, B, H, size('tw', 't_w', 'Wanddikte', 'Wall thickness'), size('tv', 't_v', 'Vloerdikte', 'Floor thickness'),
+      { name: 'm', symbol: 'm', kind: 'number', unit: 'kg', role: 'fixed', names: T('Massa', 'Mass') }, { name: 'V', symbol: 'V', kind: 'number', unit: 'm3', role: 'fixed', names: T('Inhoud', 'Volume inside') }],
+    [box('vloer', [0, 'l'], ['-b/2', 'b/2'], [0, 'tv'], 'beton-prefab'), box('voor', [0, 'l'], ['-b/2', 'tw - b/2'], ['tv', 'h'], 'beton-prefab'), box('achter', [0, 'l'], ['b/2 - tw', 'b/2'], ['tv', 'h'], 'beton-prefab'), box('links', [0, 'tw'], ['tw - b/2', 'b/2 - tw'], ['tv', 'h'], 'beton-prefab'), box('rechts', ['l - tw', 'l'], ['tw - b/2', 'b/2 - tw'], ['tv', 'h'], 'beton-prefab')],
+    MOMBARG.sizes.filter(chosen).map(([l, b, h, tw, tv, m, V]) => {
+      const cm = [l, b, h].map((x) => x / 10);
+      const [nlKind, enKind] = b > 4000 ? ['', ''] : KIND[tw];
+      return type(`Kelder ${cm.join(' x ')} cm${nlKind && `, ${nlKind}`}`, `Basement ${cm.join(' x ')} cm${enKind && `, ${enKind}`}`, { l, b, h, tw, tv, m, V }, [cm.join('x'), `${l}x${b}x${h}`, `Mombarg ${cm.join('x')}`]);
+    }), 'x', `De maten zijn buitenwerks en gelden zonder dek. ${note} De massa en de inhoud komen uit de brochure. Sparingen, oplegnokken, stekken en wapening zijn niet getekend. Vraag de fabrikant naar de actuele reeks.`, 'beton-prefab'),
+  sources: [{ name: 'Mombarg Beton, Brochure prefab kelder aannemer, mei 2025', url: MOMBARG.url, consulted: MOMBARG.consulted, use: 'De maten, de wand- en vloerdikte, de massa en de inhoud' }],
+});
+const BASEMENTS = [
+  basements('kelder-mombarg-licht', ['Prefab kelder Mombarg, licht', 'Precast basement Mombarg, light'], ['Betonnen kelder uit één stuk met wanden van 12 cm en een vloer van 16 cm.', 'Concrete basement in one piece with walls of 12 cm and a floor of 16 cm.'], '600x300x246', ([, b, , tw]) => b < 4000 && tw === 120, 'De maat 680 x 260 x 246 ontbreekt in de brochure; daar staat de regel erboven dubbel.'),
+  basements('kelder-mombarg-zwaar', ['Prefab kelder Mombarg, zwaar', 'Precast basement Mombarg, heavy'], ['Betonnen kelder uit één stuk met wanden van 16 cm en een vloer van 20 cm.', 'Concrete basement in one piece with walls of 16 cm and a floor of 20 cm.'], '600x300x250', ([, b, , tw]) => b < 4000 && tw === 160, 'Deze reeks is bedoeld voor een kelder die deel is van de fundering.'),
+  basements('kelder-mombarg-breed', ['Prefab kelder Mombarg, breed', 'Precast basement Mombarg, wide'], ['Betonnen kelder van 444 of 500 cm breed.', 'Concrete basement 444 or 500 cm wide.'], '900x500x250', ([, b]) => b > 4000, 'Bij 1100 x 500 x 272 noemt de brochure de massa en inhoud van een andere maat; die zijn hier berekend. Van de grotere maten van 444 breed is de inhoud in de brochure tot 2 % groter dan uit de wanddikte volgt.'),
+];
+
 const FOUNDATIONS = [
-  family('heipaal-vierkant', ['Prefab heipaal, vierkant', 'Precast driven pile, square'], ['Vierkante betonnen heipaal.', 'Square concrete driven pile.'], '17-paalfundering', 'foundations', 'IfcPile', '17.21', 200, '300x300',
-    [{ ...B, ifc: 'XDim' }, LONG()], [node('doorsnede', 'rectangle', { b: 'b', h: 'b' }), upright('paal', 'beton-prefab')],
-    [300, 400, 500].map((b) => type(`Heipaal ${b} x ${b}`, `Driven pile ${b} x ${b}`, { b }, [`${b}x${b}`, `paal ${b}`])), 'De schachtmaten', `Punt, kop en wapening zijn niet getekend. Vraag de leverancier naar de tussenmaten.`, 'beton-prefab'),
-  family('heipaal-rond', ['Prefab heipaal, rond', 'Precast driven pile, round'], ['Ronde betonnen heipaal.', 'Round concrete driven pile.'], '17-paalfundering', 'foundations', 'IfcPile', '17.21', 200, 'd300',
-    [D, LONG()], [ROUND, upright('paal', 'beton-prefab')],
-    [300, 400, 500].map((d) => type(`Heipaal rond ${d}`, `Driven pile round ${d}`, { d }, [`Ø${d}`, `paal rond ${d}`], `d${d}`)), 'De schachtmaten', 'Punt, kop en wapening zijn niet getekend.', 'beton-prefab'),
+  ...BASEMENTS,
+  ...PILES,
   family('poer-opstorting', ['Poer op staal met opstorting', 'Pad foundation with pedestal'], ['Vierkante funderingsplaat met een opstorting onder de kolom.', 'Square foundation pad with a pedestal below the column.'], '16-fundering', 'foundations', 'IfcFooting', '16.13', 200, '1200x1200x200',
     [B, H, size('bo', 'b_o', 'Breedte opstorting', 'Width of the pedestal'), size('ho', 'h_o', 'Hoogte opstorting', 'Height of the pedestal')],
     [box('plaat', ['-b/2', 'b/2'], ['-b/2', 'b/2'], [0, 'h'], 'beton'), node('opstorting', 'frustum', { b0: 'bo', d0: 'bo', b1: 'bo', d1: 'bo', z0: 'h', z1: 'h + ho' }, { material: 'beton' })],
@@ -71,7 +161,7 @@ const FOUNDATIONS = [
     [size('b', 'b', 'Breedte onderzijde', 'Width at the bottom'), size('bt', 'b_t', 'Breedte bovenzijde', 'Width at the top'), H],
     [node('poer', 'frustum', { b0: 'b', d0: 'b', b1: 'bt', d1: 'bt', z0: 0, z1: 'h' }, { material: 'beton' })],
     [[280, 200, 450], [425, 300, 500], [500, 200, 600], [500, 250, 650], [525, 350, 800], [700, 300, 825], [800, 600, 1250], [1000, 800, 1250]].map(([b, bt, h]) => type(`Trapeziumpoer ${b}/${bt} x ${h}`, `Tapered pad ${b}/${bt} x ${h}`, { b, bt, h }, [`${b}/${bt}x${h}`], `${b}-${bt}-${h}`)), 'De maten onder, boven en in de hoogte', NO_BARS, 'beton'),
-  family('kelderbak', ['Prefab kelderbak', 'Precast basement box'], ['Betonnen kelder uit één stuk, zonder dek.', 'Concrete basement in one piece, without a top slab.'], '16-fundering', 'foundations', 'IfcElementAssembly', PLACE, 200, '68xb20sz',
+  family('kelderbak', ['Prefab kelder Van den Berg', 'Precast basement Van den Berg'], ['Betonnen kelder uit één stuk, zonder dek.', 'Concrete basement in one piece, without a top slab.'], '16-fundering', 'foundations', 'IfcElementAssembly', PLACE, 200, '68xb20sz',
     [L, B, H, size('tw', 't_w', 'Wanddikte', 'Wall thickness'), size('tv', 't_v', 'Vloerdikte', 'Floor thickness'), size('o', 'o', 'Oversteek vloer', 'Floor overhang')],
     [box('vloer', ['-o', 'l + o'], ['-b/2 - o', 'b/2 + o'], [0, 'tv'], 'beton-prefab'), box('voor', [0, 'l'], ['-b/2', 'tw - b/2'], ['tv', 'h'], 'beton-prefab'), box('achter', [0, 'l'], ['b/2 - tw', 'b/2'], ['tv', 'h'], 'beton-prefab'), box('links', [0, 'tw'], ['tw - b/2', 'b/2 - tw'], ['tv', 'h'], 'beton-prefab'), box('rechts', ['l - tw', 'l'], ['tw - b/2', 'b/2 - tw'], ['tv', 'h'], 'beton-prefab')],
     [['68XB20SZ', 6800, 3600, 2320, 120, 160], ['6B23ZM', 6240, 2880, 2700, 160, 200], ['6B23SZ', 6240, 2880, 2420, 120, 160], ['68B23SM', 6800, 2880, 2580, 120, 160]].map(([code, l, b, h, tw, tv]) => type(`Kelderbak ${code}`, `Basement box ${code}`, { l, b, h, tw, tv, o: 100 }, [code, `Van den Berg ${code}`, `${l}x${b}x${h}`])),
