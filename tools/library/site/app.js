@@ -98,7 +98,9 @@ const shortBars = (solids) => solids.map((s) => {
 function shortBody(family, type) {
   const result = resolve(family, type.path);
   const drawnOut = !result.solids.length;
-  const member = ['beams', 'columns', 'timber', 'foundations'].includes(family.identity.category) && family.parameters.some((p) => p.name === 'L' && p.role === 'instance');
+  const member = ['beams', 'columns', 'timber', 'foundations'].includes(family.identity.category) && family.parameters.some((p) => p.name === 'L' && p.role === 'instance')
+    // A pile keeps its length: its tip, its cage and its head belong to it.
+    && !result.solids.some((s) => s.phase);
   if (!drawnOut && !member) return shortBars(result.solids);
   const loops = [...result.profiles.flatMap((p) => p.loops), ...result.solids.flatMap((s) => (s.outline ? [s.outline] : []))];
   if (!loops.length) return shortBars(bodyOf(result, family));

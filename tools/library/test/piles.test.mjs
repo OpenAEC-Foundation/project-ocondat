@@ -34,7 +34,8 @@ test('a pile driven to its level has no head, and a head longer than the pile ca
 });
 
 test('cutting off takes away exactly the concrete of the head', () => {
-  const [shaft, head] = solidsOf('heipaal-vierkant', '290x290', { L: 10000, hs: 600 });
+  const [shaft, head, ...steel] = solidsOf('heipaal-vierkant', '290x290', { L: 10000, hs: 600 });
+  assert.ok(steel.length && steel.every((s) => !s.phase), 'the strands stay when the concrete goes');
   near(solidVolume(shaft), 290 * 290 * 9400);
   near(solidVolume(head), 290 * 290 * 600);
 });
@@ -75,4 +76,31 @@ test('the drawing shows the head as an area of its own', () => {
 test('the foot plates and grout shafts are those of the sources', () => {
   for (const { values } of families.get('stalen-buispaal-voetplaat').types) assert.equal(values.dv - values.d, 12);
   for (const { values: { d, dg, dp } } of families.get('schroefinjectiepaal').types) assert.ok(d < dg && dg < dp);
+});
+
+test('the strands lie evenly round the pile, with their cover, over its whole length', () => {
+  for (const [id, reach] of [['heipaal-vierkant', ([x, y]) => Math.max(Math.abs(x), Math.abs(y))], ['heipaal-rond', ([x, y]) => Math.hypot(x, y)]]) {
+    const f = families.get(id);
+    for (const type of f.types) {
+      const solids = solidsOf(id, type.id, { L: 9000 });
+      const strands = solids.filter((s) => s.part?.ifc === 'IfcTendon');
+      assert.equal(strands.length, type.values.n, type.id);
+      near(heights(strands)[0], -8500); near(heights(strands)[1], 500);
+      const points = strands.flatMap((s) => meshOf(s, 4).points);
+      const wide = Math.max(...points.map(reach));
+      assert.ok(wide <= type.values[id === 'heipaal-rond' ? 'd' : 'b'] / 2 - 35 + 1e-6 && wide > type.values[id === 'heipaal-rond' ? 'd' : 'b'] / 2 - 37, `${type.id}: ${wide}`);
+      // Balanced round the axis, so that the prestress does not bend the pile.
+      for (const i of [0, 1]) near(points.reduce((sum, p) => sum + p[i], 0) / points.length, 0);
+    }
+  }
+});
+
+test('a strand has about the steel of its seven wires, and a spiral the length of its wire', () => {
+  const area = solidVolume(solidsOf('heipaal-vierkant', '250x250').find((s) => s.part?.ifc === 'IfcTendon')) / 3000;
+  assert.ok(area > 50 && area < 60, String(area));
+  for (const shape of ['square', 'round']) {
+    const [s] = NODE_TYPES['spiral@1'].run({ width: 200, wire: 4, pitch: 50, z0: 0, length: 404, shape, material: 'x' }, 'spiral').solids;
+    near(solidVolume(s), volumeOf(meshOf(s, 8)), 3e-3);
+    near(heights([s])[1], 404);
+  }
 });

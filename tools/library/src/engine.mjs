@@ -197,6 +197,37 @@ export const NODE_TYPES = {
       return { solids: Array.from({ length: count }, (_, i) => ({ kind: 'sweep', id: count > 1 ? `${id}-${i + 1}` : id, material, section: [[r0, 0], [r1, 0], [r1, t], [r0, t]], pitch, turns, z0, start: i / count, views: true, ...part('IfcPlate') })) };
     },
   },
+  // Prestressing strands of seven wires that stand up, evenly along a square or a circle:
+  // `width` is the distance between the outer strands, centre to centre.
+  'strands@1': {
+    inputs: { ...numbers('width', 'count', 'd', 'z0', 'length'), shape: 'text', material: 'text' },
+    run: ({ width, count, d, z0, length, shape, material }, id) => {
+      const square = shape === 'square';
+      if (!['square', 'round'].includes(shape) || !(d > 0 && width > 2 * d && length > 0) || !Number.isInteger(count) || count < 3 || (square && (count < 4 || count % 2))) throw new Error(`Node "${id}": these strands do not fit`);
+      const h = width / 2;
+      // On a square one strand in each corner, and the others evenly along the sides, two sides first.
+      const [across, up] = [Math.ceil((count - 4) / 4), Math.floor((count - 4) / 4)];
+      const along = (n) => Array.from({ length: n }, (_, i) => -h + (width * (i + 1)) / (n + 1));
+      const places = square
+        ? [[-h, -h], [h, -h], [h, h], [-h, h], ...along(across).flatMap((y) => [[-h, y], [h, y]]), ...along(up).flatMap((x) => [[x, -h], [x, h]])]
+        : Array.from({ length: count }, (_, i) => [h * Math.cos((2 * Math.PI * i) / count), h * Math.sin((2 * Math.PI * i) / count)]);
+      // Six wires round one: the outline runs from one groove between two wires to the next.
+      const groove = (d / 3) * Math.cos(Math.PI / 6);
+      return { solids: places.map(([x, y], i) => ({
+        kind: 'extrusion', id: `${id}-${i + 1}`, material, axis: 'z', x0: z0, length, views: true, ...part('IfcTendon'),
+        outline: Array.from({ length: 6 }, (_, k) => [x + groove * Math.cos((k * Math.PI) / 3), y + groove * Math.sin((k * Math.PI) / 3), Math.sqrt(3)]),
+      })) };
+    },
+  },
+  // A wire wound round strands or bars from z0 up, square or round; `width` is its inside width.
+  'spiral@1': {
+    inputs: { ...numbers('width', 'wire', 'pitch', 'z0', 'length'), shape: 'text', material: 'text' },
+    run: ({ width, wire, pitch, z0, length, shape, material }, id) => {
+      if (!['square', 'round'].includes(shape) || !(wire > 0 && width > 2 * wire && pitch > wire && length > wire)) throw new Error(`Node "${id}": this spiral does not fit`);
+      const section = Array.from({ length: 8 }, (_, k) => [(width + wire) / 2 + (wire / 2) * Math.cos((k * Math.PI) / 4), (wire / 2) * (1 + Math.sin((k * Math.PI) / 4))]);
+      return { solids: [{ kind: 'sweep', id, material, section, pitch, turns: (length - wire) / pitch, z0, ...(shape === 'square' ? { square: true, start: 1 / 8 } : {}), views: true, ...part('IfcReinforcingBar') }] };
+    },
+  },
   // A round cage of reinforcement standing up from z0: bars inside hoops, `d` over the
   // hoops, the hoops at most `step` apart up to `hooped`.
   'cage@1': {

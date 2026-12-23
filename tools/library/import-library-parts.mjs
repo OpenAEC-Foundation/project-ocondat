@@ -66,15 +66,27 @@ const turnUp = (id, corners, material, ifc) => node(id, 'turnUp', { section: cor
 const source = (name, url, use) => ({ name, url, consulted: DATE, use });
 const HANDBOOK = 'https://kennisbank.crow.nl/public/gastgebruiker/FUNT/Handboek_Funderingen_%E2%80%93_Deel_B/B_4500%C2%A0In_de_grond_gevormde_paalsystemen,_met_avegaar/64421';
 const EXAMPLE = 'De paallengte en de lengte van de paalkop zijn een voorbeeld; neem ze over van het palenplan.';
-const DRIVEN = [
-  family('heipaal-vierkant', ['Prefab heipaal, vierkant', 'Precast driven pile, square'], ['Vierkante betonnen heipaal met een paalkop die op de afhakhoogte wordt gesneld.', 'Square concrete driven pile with a head that is cut off at the cut-off level.'], '17-paalfundering', 'foundations', 'IfcPile', '17.21', 300, '300x300',
-    [{ ...B, ifc: 'XDim' }, ...PILE], [node('doorsnede', 'rectangle', { b: 'b', h: 'b' }), standing('paal', 'doorsnede', TOE, 'L - hs', 'beton-prefab'), head('doorsnede', 'beton-prefab')],
-    [180, 220, 250, 290, 300, 320, 350, 400, 450, 500].map((b) => type(`Heipaal ${b} x ${b}`, `Driven pile ${b} x ${b}`, { b }, [`${b}x${b}`, `paal ${b}`])), 'De schachtmaten 300, 400 en 500', `Punt en wapening zijn niet getekend. ${EXAMPLE}`, 'beton-prefab'),
-  family('heipaal-rond', ['Prefab heipaal, rond', 'Precast driven pile, round'], ['Ronde betonnen heipaal met een paalkop die op de afhakhoogte wordt gesneld.', 'Round concrete driven pile with a head that is cut off at the cut-off level.'], '17-paalfundering', 'foundations', 'IfcPile', '17.21', 300, 'd300',
-    [D, ...PILE], [ROUND, standing('paal', 'doorsnede', TOE, 'L - hs', 'beton-prefab'), head('doorsnede', 'beton-prefab')],
-    [300, 400, 500].map((d) => type(`Heipaal rond ${d}`, `Driven pile round ${d}`, { d }, [`Ø${d}`, `paal rond ${d}`], `d${d}`)), 'De schachtmaten', `Punt en wapening zijn niet getekend. ${EXAMPLE}`, 'beton-prefab'),
+const STRANDS = [count('n', 'n', 'Aantal strengen', 'Number of strands'), size('ds', 'd_s', 'Diameter strengen', 'Strand diameter'),
+  free('c', 'c', 'Dekking op de strengen', 'Cover on the strands', 35, 35), free('lk', 'l_k', 'Lengte kopspiraal', 'Length of the head spiral', 400, 400), free('lv', 'l_v', 'Lengte voetspiraal', 'Length of the toe spiral', 200, 200), free('p', 'p', 'Spoed spiralen', 'Pitch of the spirals', 50, 10)];
+const prestressed = (shape, wide) => [
+  node('streng', 'strands', { width: `${wide} - 2 * c - ds`, count: 'n', d: 'ds', z0: TOE, length: 'L' }, { shape, material: 'staal' }),
+  node('kopspiraal', 'spiral', { width: `${wide} - 2 * c`, wire: 4, pitch: 'p', z0: 'hs - lk', length: 'lk' }, { shape, material: 'betonstaal' }),
+  node('voetspiraal', 'spiral', { width: `${wide} - 2 * c`, wire: 4, pitch: 'p', z0: TOE, length: 'lv' }, { shape, material: 'betonstaal' }),
 ];
-DRIVEN[0].sources.push(source('Open Geotechniek Studio, standard-sizes.ts', 'https://github.com/OpenAEC-Foundation/open-geotechniek-studio', 'De reeks vierkante schachtmaten van 180 tot 450'));
+const BETONHUIS = [source('Betonhuis, Handboek Prefab Beton, hoofdstuk 6', 'https://handboek-prefab-beton.betonhuis.nl/Documenten/PBTO-hoofdstuk-06.pdf', 'De strengen, de dekking en de spiralen in kop en voet'),
+  source('Betonhuis, Handboek Prefab Beton, voorgespannen versus traditioneel', 'https://handboek-prefab-beton.betonhuis.nl/algemeen-prefab/online-handboek-prefab-beton/heipalen/heipalen-in-soorten-en-maten/voorgespannen-versus-traditioneel--2-', 'De gangbare voorspanning van 3 tot 5 N/mm²')];
+const STRANDED = 'De strengen zijn van FeP 1860, met minstens 35 mm dekking; de kopspiraal is minstens 400 mm lang en de voetspiraal minstens 200 mm.';
+const DRIVEN = [
+  family('heipaal-vierkant', ['Prefab heipaal, vierkant', 'Precast driven pile, square'], ['Vierkante betonnen heipaal met een paalkop die op de afhakhoogte wordt gesneld.', 'Square concrete driven pile with a head that is cut off at the cut-off level.'], '17-paalfundering', 'foundations', 'IfcPile', '17.21', 350, '300x300',
+    [{ ...B, ifc: 'XDim' }, ...STRANDS.slice(0, 2), ...PILE, ...STRANDS.slice(2)], [node('doorsnede', 'rectangle', { b: 'b', h: 'b' }), standing('paal', 'doorsnede', TOE, 'L - hs', 'beton-prefab'), head('doorsnede', 'beton-prefab'), ...prestressed('square', 'b')],
+    [[180, 4], [220, 4], [250, 6], [290, 6], [300, 6], [320, 8], [350, 8], [400, 12], [450, 12], [500, 16]].map(([b, n]) => type(`Heipaal ${b} x ${b}`, `Driven pile ${b} x ${b}`, { b, n, ds: 9.3 }, [`${b}x${b}`, `paal ${b}`])), 'De schachtmaten 300, 400 en 500', `${STRANDED} De bron noemt 6 strengen van 9,3 mm in paal 250 en een andere bron 8 in paal 350. De andere aantallen zijn een aanname die uitkomt op ongeveer 3 tot 5 N/mm² voorspanning, bij paal 180 meer. De fabrikant bepaalt het aantal strengen en de spoed. ${EXAMPLE}`, 'beton-prefab'),
+  family('heipaal-rond', ['Prefab heipaal, rond', 'Precast driven pile, round'], ['Ronde betonnen heipaal met een paalkop die op de afhakhoogte wordt gesneld.', 'Round concrete driven pile with a head that is cut off at the cut-off level.'], '17-paalfundering', 'foundations', 'IfcPile', '17.21', 350, 'd300',
+    [D, ...STRANDS.slice(0, 2), ...PILE, ...STRANDS.slice(2)], [ROUND, standing('paal', 'doorsnede', TOE, 'L - hs', 'beton-prefab'), head('doorsnede', 'beton-prefab'), ...prestressed('round', 'd')],
+    [[300, 6], [400, 8], [500, 12]].map(([d, n]) => type(`Heipaal rond ${d}`, `Driven pile round ${d}`, { d, n, ds: 9.3 }, [`Ø${d}`, `paal rond ${d}`], `d${d}`)), 'De schachtmaten', `${STRANDED} De eisen gelden in de bron voor een vierkante paal; het aantal strengen in een ronde paal is een aanname. De fabrikant bepaalt het aantal strengen en de spoed. ${EXAMPLE}`, 'beton-prefab'),
+];
+DRIVEN[1].sources.push(...BETONHUIS);
+DRIVEN[0].sources.push(...BETONHUIS, source('Cement, toetsing bestaande voorgespannen betonpalen', 'https://cementonline.nl/toetsing-bestaande-voorgespannen-betonpalen', 'De strengen van paal 350'),
+  source('Open Geotechniek Studio, standard-sizes.ts', 'https://github.com/OpenAEC-Foundation/open-geotechniek-studio', 'De reeks vierkante schachtmaten van 180 tot 450'));
 
 const WALL = (value) => free('t', 't', 'Wanddikte buis', 'Tube wall', value, 2);
 const PLATE = free('tv', 't_v', 'Dikte voetplaat', 'Foot plate thickness', 20, 5);

@@ -373,15 +373,17 @@ function bent(bar, turns) {
 
 /**
  * A section swept round the z axis along a helix: the blade of a screw pile, or
- * with pitch 0 a closed hoop. The section is given as radius and height.
+ * with pitch 0 a closed hoop. The section is given as radius and height. A square
+ * one goes round straight corners; its radius is then half its width.
  */
-function swept({ section, pitch, turns, z0 = 0, start = 0 }, steps) {
+function swept({ section, pitch, turns, z0 = 0, start = 0, square }, steps) {
   const loop = signedArea(section) > 0 ? section : [...section].reverse();
   const count = Math.max(2, Math.ceil(turns * steps));
   const [points, faces, n] = [[], [], loop.length];
   for (let i = 0; i <= count; i += 1) {
     const [angle, rise] = [((start + (turns * i) / count) * 2 * Math.PI), (pitch * turns * i) / count];
-    for (const [r, z] of loop) points.push([r * Math.cos(angle), r * Math.sin(angle), z0 + z + rise]);
+    const wide = square ? 1 / Math.max(Math.abs(Math.cos(angle)), Math.abs(Math.sin(angle))) : 1;
+    for (const [r, z] of loop) points.push([wide * r * Math.cos(angle), wide * r * Math.sin(angle), z0 + z + rise]);
   }
   for (let i = 0; i < count; i += 1) {
     for (let k = 0; k < n; k += 1) {
@@ -408,7 +410,7 @@ export function solidVolume(solid) {
     // A swept section names its radius first.
     const section = solid.kind === 'sweep' ? solid.section.map(([r, z]) => [z, r]) : solid.section;
     const moment = section.reduce((sum, [x1, r1], i) => { const [x2, r2] = section[(i + 1) % section.length]; return sum + ((r1 + r2) * (x1 * r2 - x2 * r1)) / 6; }, 0);
-    return Math.abs(2 * Math.PI * moment) * (solid.turns ?? 1);
+    return Math.abs((solid.square ? 8 : 2 * Math.PI) * moment) * (solid.turns ?? 1);
   }
   // A head counts as the whole hexagon: its chamfer is not a size of the source.
   return Math.abs(volumeOf(meshOf({ ...solid, hexagon: undefined })));
