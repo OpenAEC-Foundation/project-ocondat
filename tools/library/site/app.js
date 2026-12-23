@@ -19,7 +19,7 @@ const COUNTRY = 'NL';
 // Kinds in the order of the overview.
 const CATEGORIES = { systems: 'Systemen', profiles: 'Profielen, liggers en kolommen', reinforcement: 'Wapening', walls: 'Wanden', floors: 'Vloeren', roofs: 'Daken', windows: 'Kozijnen & vliesgevels', parts: 'Detailonderdelen', timber: 'Hout', precast: 'Prefab beton', foundations: 'Fundering', sheetpiles: 'Damwanden', masonry: 'Metselwerk', stairs: 'Trappen & balustrades', fasteners: 'Bevestigingsmiddelen', services: 'Installaties & liften', ventilation: 'Klimaat & ventilatie', plumbing: 'Water & sanitair', electrical: 'Elektra & verlichting', furniture: 'Inrichting', connections: 'Prefab-verbindingen', track: 'Spoor', paving: 'Verharding', worldprofiles: 'Staalprofielen buitenland', hatches: 'Arceringen' };
 // Kinds within a kind; the IFC class of a component says where it belongs.
-const DIVISIONS = { windows: [['Deuren', 'IfcDoor'], ['Kozijnen', 'IfcWindow'], ['Vliesgevels', 'IfcCurtainWall'], ['Profielen', 'IfcMember']] };
+const DIVISIONS = { windows: [['Deuren', 'IfcDoor'], ['Kozijnen', 'IfcWindow'], ['Vliesgevels', 'IfcCurtainWall'], ['Profielen', 'IfcMember'], ['Hang- en sluitwerk', 'IfcDiscreteAccessory']] };
 // The first class is that of the whole; the others are of its parts.
 const divisionOf = (item) => DIVISIONS[item.category]?.find(([, code]) => item.ifcTypes[0] === code)?.[0];
 // Parts of details that belong with the frames.

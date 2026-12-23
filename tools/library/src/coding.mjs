@@ -19,6 +19,15 @@ const FAMILIES = [
   [/^nl-gording-unp$/, 'GC-GORDING_STAAL'],
   [/^nl-deksloof-beton$/, 'GC-DEKSLOOF_BETON'],
   [/^nl-deksloof-staal$/, 'GC-DEKSLOOF_STAAL'],
+  [/^nl-boom-(loof|naald)$/, 'GR-BOOM'],
+  [/^nl-heg$/, 'GR-HAAG'],
+  [/^nl-struik$/, 'GR-HEESTER'],
+  [/^nl-fietsenrek$/, 'IE-MEUBILAIR_WEGMEUBILAIR_FIETSENREK'],
+  [/^nl-vlaggenmast$/, 'IE-MEUBILAIR_WEGMEUBILAIR_VLAGGENMAST'],
+  [/^nl-slagboom$/, 'IE-MEUBILAIR_WEGMEUBILAIR_SLAGBOOM'],
+  [/^nl-informatiebord$/, 'IE-BORD'],
+  [/^nl-(spijlenhekwerk|staafmathekwerk)$/, 'IE-TERREINAFSCHEIDING_KUNSTMATIG_HEKWERK'],
+  [/^nl-afzetpaal-verzinkbaar$/, 'VW-AFZETTING_POLLER_BEWEEGBAAR'],
   [/^nl-betontegel$/, 'VH-OPENVERHARDING_TEGEL'],
 ];
 

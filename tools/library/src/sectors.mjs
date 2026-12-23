@@ -15,9 +15,9 @@ const FAMILIES = [
   [/^nl-(kelder|hoedligger|funderingsbalk$)/, BUILDING],
   [/^nl-(betonlaag|ballastlaag|aanvulling|stapelblok|betontegel|stelconplaat)$/, BOTH],
   [/^nl-(put-beton|straatkolk|trottoirkolk|lichtmast)$/, ['infra', 'mep']],
-  [/^nl-(afzetpaal-beton|rolcontainer)$/, BOTH],
+  [/^nl-(afzetpaal-(beton|verzinkbaar)|rolcontainer|spijlenhekwerk|staafmathekwerk|bouwhek|slagboom|informatiebord|fietsenrek|fiets|auto|trekker-oplegger|bouwkeet|bouwcontainer|toiletcabine-mobiel|rolsteiger|brandstoftank|heg|struik|boom-(loof|naald)|vlaggenmast)$/, BOTH],
   [/^nl-(bout-moer|doorsteekanker|chemisch-anker|betonschroef)$/, SECTORS],
-  [/^nl-liftkooi$/, INDOORS],
+  [/^nl-(liftkooi|liftdeur|roltrap|plateaulift|traplift)$/, INDOORS],
 ];
 // Sanitary ware and kitchen equipment are chosen by the architect and connected by the installer.
 const CLASSES = { plumbing: ['IfcSanitaryTerminal', 'IfcRailing', 'IfcFurniture'], furniture: ['IfcElectricAppliance', 'IfcAudioVisualAppliance'] };

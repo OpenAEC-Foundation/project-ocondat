@@ -28,3 +28,12 @@ export const rect = (x, z) => [[`-(${x})`, `-(${z})`], [x, `-(${z})`], [x, z], [
 export const prism = (id, loops, x0, length, material, dy = 0, dz = 0) => [{ id: `${id}-vorm`, type: 'outline@1', inputs: [{ name: 'loops', loops: loops.map((l) => l.map(([x, y]) => ({ x: String(x), y: String(y) }))) }] }, node(id, 'piece', { x0, length, dy, dz }, { profile: `${id}-vorm`, material })];
 /** A block with rounded corners, `n` says how square; its edges at the top and bottom are eased by e. */
 export const soft = (id, w, [back, front], [z0, z1], material, { n = 12, e = 6, x = 0 } = {}) => loft(id, [ring(z0, `${back} - ${e}`, `${front} + ${e}`, `${w} - ${2 * e}`, n, n, x), ring(`${z0} + ${e}`, back, front, w, n, n, x), ring(`${z1} - ${e}`, back, front, w, n, n, x), ring(z1, `${back} - ${e}`, `${front} + ${e}`, `${w} - ${2 * e}`, n, n, x)], material);
+/** Round bars in a row: upright and `step` apart along x, or lying along x and `step` apart upwards; `at` is the first. */
+export const bars = (id, axis, d, { at, from, to, count = 1, step = 0, y = 0 }, material) => node(id, 'strut', { section: Array.from({ length: 12 }, (_, i) => (i * Math.PI) / 6).map((a) => [`${(Math.cos(a) / 2).toFixed(5)} * (${d})`, `(${y}) + ${(Math.sin(a) / 2).toFixed(5)} * (${d})`]), side: 1, at, from, to, count, step }, { axis, material });
+const kept = (id, loops) => ({ id: `${id}-vorm`, type: 'outline@1', inputs: [{ name: 'loops', loops: loops.map((l) => l.map(([x, y]) => ({ x: String(x), y: String(y) }))) }, { name: 'keep', expression: 'true' }] });
+/** Parts over a free outline that stays at its own place: seen from the front in x and z, */
+export const facing = (id, loops, y0, t, material, dz = 0) => [kept(id, loops.map((l) => l.map(([x, z]) => [`-(${x})`, z]))), node(id, 'piece', { x0: y0, length: t, dz }, { profile: `${id}-vorm`, material, axis: 'y' })];
+/** from the side in y and z, */
+export const sideways = (id, loops, x0, length, material, dz = 0) => [kept(id, loops), node(id, 'piece', { x0, length, dz }, { profile: `${id}-vorm`, material })];
+/** and from above in x and y. */
+export const upright = (id, loops, z0, length, material) => [kept(id, loops), node(id, 'standing', { z0, length }, { profile: `${id}-vorm`, material })];
