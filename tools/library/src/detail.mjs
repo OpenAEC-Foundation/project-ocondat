@@ -1,16 +1,28 @@
 // A building detail: a list of library components with their place. This module
 // puts them together and works out build-ups, heat loss and fire data. Pure and
 // dependency-free apart from its neighbours, so the checks and the page share it.
+import { framesIn } from './thermal.mjs';
 import { resolve } from './engine.mjs';
+import { evaluate } from './formula.mjs';
 import { flatten } from './geometry.mjs';
 import { inside, solve } from './heat.mjs';
 import { isEdge } from './sheet.mjs';
 
 const FULL = 'openaec::detail';
 export const familyPath = (typePath) => typePath.split('/types/')[0];
+/** Every family a detail can ask for, whatever is chosen in it. */
+export const familiesOf = ({ components, behind }) => [...new Set([...components, ...behind].flatMap((c) => [c.type, ...(c.variants ?? []).map((v) => v.typeBy)]).map(familyPath))];
 const textOf = (list, language) => list?.find((n) => n.language === language)?.text;
 
+/** The detail in a document, with the values its parameters have by default; `source` keeps all of its parts. */
 export function readDetail(document) {
+  const source = sourceOf(document);
+  return { ...vary(source), source };
+}
+
+const valuesOf = ({ values = [] }) => Object.fromEntries(values.map((v) => [v.parameter, v.number ?? v.text ?? v.boolean]));
+
+function sourceOf(document) {
   const root = document.data.find((n) => n.attributes?.[FULL]);
   if (!root) throw new Error('This document holds no detail');
   const a = root.attributes;
@@ -24,13 +36,147 @@ export function readDetail(document) {
     descriptions: a['openaec::library::descriptions'],
     provenance: a['openaec::library::provenance'],
     ...a[FULL],
-    behind: Object.entries(root.children ?? {}).flatMap(([id, path]) => { const b = byPath.get(path)?.attributes?.['openaec::detail::behind']; return b ? [{ id, path, mirror: false, ...b }] : []; }),
+    behind: Object.entries(root.children ?? {}).flatMap(([id, path]) => { const b = byPath.get(path)?.attributes?.['openaec::detail::behind']; return b ? [{ id, path, mirror: false, ...b, values: valuesOf(b) }] : []; }),
     components: Object.entries(root.children ?? {}).filter(([, path]) => !byPath.get(path)?.attributes?.['openaec::detail::behind']).map(([id, path]) => {
       const component = byPath.get(path)?.attributes?.['openaec::detail::component'];
       if (!component) throw new Error(`${path}: is not a component of the library`);
-      return { id, path, position: [0, 0], rotation: 0, mirror: false, ...component, values: Object.fromEntries((component.values ?? []).map((v) => [v.parameter, v.number ?? v.text ?? v.boolean])) };
+      return { id, path, position: [0, 0], rotation: 0, mirror: false, ...component, values: valuesOf(component) };
     }),
   };
+}
+
+/** The values of a detail as it stands in the library. */
+export const defaultsOf = (detail) => Object.fromEntries((detail.parameters ?? []).map((p) => [p.name, p.default]));
+
+/** The choices of a parameter that go with the values of the others: a product comes in its own sizes. */
+export const offered = ({ choices }, scope) => choices.filter((c) => !c.when || evaluate(c.when, (name) => scope[name]) === true);
+
+/** The values a detail gets: a size that the chosen product does not come in gives way to the nearest one it does. */
+export function settled(detail, values = {}) {
+  const scope = { ...defaultsOf(detail), ...values };
+  for (const p of detail.parameters ?? []) {
+    if (!p.choices.some((c) => c.value === scope[p.name])) throw new Error(`${detail.path}: ${p.name} cannot be ${scope[p.name]}`);
+    const open = offered(p, scope).map((c) => c.value);
+    if (!open.includes(scope[p.name])) scope[p.name] = open.reduce((a, b) => (Math.abs(b - scope[p.name]) < Math.abs(a - scope[p.name]) ? b : a));
+  }
+  return scope;
+}
+
+/**
+ * The detail with other values for its parameters: parts that a value switches
+ * off are left out, and every size with a formula is worked out anew.
+ */
+export function vary({ source, ...given }, values = {}) {
+  const detail = source ?? given;
+  if (!detail.parameters?.length) return { ...detail, source: detail };
+  const scope = settled(detail, values);
+  const work = (text) => evaluate(text, (name) => scope[name]);
+  const here = (item) => !item.when || work(item.when) === true;
+  const set = (item) => {
+    if (!item.formulas?.length && !item.typeBy) return item;
+    const copy = structuredClone(item);
+    for (const { at, expression } of item.formulas ?? []) {
+      const keys = at.split('.');
+      const last = keys.pop();
+      const target = keys.reduce((o, k) => o?.[k], copy);
+      if (!target || !(last in target)) throw new Error(`${item.path}: no ${at}`);
+      target[last] = work(expression);
+    }
+    const typeBy = item.variants?.find((v) => work(v.when) === true)?.typeBy ?? item.typeBy;
+    if (typeBy) copy.type = typeBy.replace(/\{([^}]+)\}/g, (_, text) => work(text));
+    return copy;
+  };
+  const components = detail.components.filter(here).map(set);
+  const there = new Set(components.map((c) => c.id));
+  const own = set(detail);
+  return {
+    ...own, source: detail, components, behind: detail.behind.filter(here).map(set),
+    ...(own.levels ? { levels: own.levels.filter((l) => there.has(l.component)) } : {}),
+    ...(own.sizes ? { sizes: own.sizes.filter(here) } : {}),
+  };
+}
+
+/** Parts drawn on top of a build-up that take no room in it, and that the heat calculation leaves out. */
+const EXTRA = new Set(['foil', 'seal', 'rebar', 'pile', 'nib', 'core']);
+const inBuildUp = (part) => !EXTRA.has(part.component.group);
+
+/** Brick of 210 x 100 x 50 in a joint of 12.5: what repeats in a wall that is cut, upright or lying. */
+const COURSE = { vertical: { brick: 50, joint: 12.5 }, horizontal: { brick: 210, joint: 10 } };
+/**
+ * The mortar joints of brickwork, as rectangles. The courses start at the bottom;
+ * a wall that runs on below the drawing, or that ends under another one, counts down from its top.
+ */
+export function jointsOf(part, detail) {
+  // A soldier course is one brick on end, with a joint above it.
+  if (part.component.type.includes('/steenlaag/types/rollaag-')) return part.profiles.map(({ loops: [loop] }) => { const [xs, ys] = [0, 1].map((k) => loop.map((p) => p[k])); return [Math.min(...xs), Math.max(...ys) - COURSE.vertical.joint, Math.max(...xs), Math.max(...ys)]; });
+  if (!/\/steenlaag\/types\/baksteen-/.test(part.component.type)) return [];
+  const { brick, joint } = COURSE[detail.plane === 'horizontal' ? 'horizontal' : 'vertical'];
+  return part.profiles.flatMap(({ loops: [loop] }) => {
+    const [xs, ys] = [0, 1].map((k) => loop.map((p) => p[k]));
+    const box = [[Math.min(...xs), Math.max(...xs)], [Math.min(...ys), Math.max(...ys)]];
+    const k = box[1][1] - box[1][0] > box[0][1] - box[0][0] ? 1 : 0;
+    const [from, to] = box[k];
+    const edge = detail.frame[k];
+    const down = part.component.group === 'structure' || (k === 1 && from < edge && detail.frame[3] > to);
+    const joints = [];
+    for (let u = brick; u < to - from; u += brick + joint) {
+      const [a, b] = down ? [to - u - joint, to - u] : [from + u, from + u + joint];
+      const own = [Math.max(a, from), Math.min(b, to)];
+      if (own[1] > own[0]) joints.push(k ? [box[0][0], own[0], box[0][1], own[1]] : [own[0], box[1][0], own[1], box[1][1]]);
+    }
+    return joints;
+  });
+}
+
+/**
+ * Lines of a part that lies behind the section, drawn dashed and without a hatch: a bearing nib as a
+ * crossed rectangle, an open head joint as a rectangle, the cores of a slab that ends on the wall as two
+ * lines. Null for any other part.
+ */
+export function hiddenOf(part) {
+  const nib = part.component.type.includes('/oplegnok/');
+  const joint = part.component.type.includes('/stootvoeg/');
+  if (!nib && !joint && !part.component.type.includes('/kanaal/types/kop-')) return null;
+  const all = part.profiles[0].loops[0];
+  const [xs, ys] = [0, 1].map((k) => all.map((p) => p[k]));
+  const [a, b, c, d] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  const round = [[[a, b], [c, b]], [[c, b], [c, d]], [[c, d], [a, d]], [[a, d], [a, b]]];
+  return joint ? round : nib ? [...round, [[a, b], [c, d]], [[a, d], [c, b]]] : [[[a, b], [c, b]], [[a, d], [c, d]]];
+}
+
+/** Concrete cast in place that touches is one piece: per piece the parts and the outline around them. */
+export function castPieces(parts) {
+  const cast = parts.filter((p) => p.component.group === 'structure' && p.profiles.every((q) => q.material === 'beton-tpg' && q.loops.length === 1 && q.loops[0].every(([x, y], i, l) => { const [u, v] = l[(i + 1) % l.length]; return x === u || y === v; })));
+  const boxes = cast.flatMap((part) => part.profiles.map((q) => { const [xs, ys] = [0, 1].map((k) => q.loops[0].map((p) => p[k])); return { part, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] }; }));
+  const pieces = [];
+  for (const b of boxes) {
+    const touches = pieces.filter((piece) => piece.some(({ box }) => { const [w, h] = [0, 1].map((k) => Math.min(box[k + 2], b.box[k + 2]) - Math.max(box[k], b.box[k])); return w >= 0 && h >= 0 && w + h > 0; }));
+    for (const t of touches) pieces.splice(pieces.indexOf(t), 1);
+    pieces.push([...touches.flat(), b]);
+  }
+  return pieces.filter((p) => p.length > 1).map((piece) => {
+    const lines = (k) => [...new Set(piece.flatMap(({ box }) => [box[k], box[k + 2]]))].sort((a, b) => a - b);
+    const [xs, ys] = [lines(0), lines(1)];
+    const full = (i, j) => i >= 0 && j >= 0 && i + 1 < xs.length && j + 1 < ys.length && piece.some(({ box }) => box[0] <= xs[i] && box[2] >= xs[i + 1] && box[1] <= ys[j] && box[3] >= ys[j + 1]);
+    // Every side of a filled cell without a neighbour is a piece of the outline, with the concrete on its left.
+    const next = new Map();
+    const add = (a, b) => next.set(a.join(), [a, b]);
+    for (let i = 0; i + 1 < xs.length; i += 1) for (let j = 0; j + 1 < ys.length; j += 1) {
+      if (!full(i, j)) continue;
+      const [a, b, c, d] = [[xs[i], ys[j]], [xs[i + 1], ys[j]], [xs[i + 1], ys[j + 1]], [xs[i], ys[j + 1]]];
+      if (!full(i, j - 1)) add(a, b);
+      if (!full(i + 1, j)) add(b, c);
+      if (!full(i, j + 1)) add(c, d);
+      if (!full(i - 1, j)) add(d, a);
+    }
+    const loops = [];
+    while (next.size) {
+      const loop = [];
+      for (let edge = next.values().next().value; edge; edge = next.get(edge[1].join())) { next.delete(edge[0].join()); loop.push(edge[0]); }
+      loops.push(loop.filter(([x, y], i, l) => { const [[a, b], [c, d]] = [l.at(i - 1), l[(i + 1) % l.length]]; return !((a === x && x === c) || (b === y && y === d)); }));
+    }
+    return { parts: piece.map((p) => p.part), loops };
+  });
 }
 
 /** A loop turned and moved to its place; whole quarter turns stay exact. */
@@ -52,7 +198,7 @@ export function compose(detail, families) {
     if (!result.profiles.length) throw new Error(`${component.path}: ${component.type} has no section`);
     return {
       component, family, type: result.type, values: result.values,
-      profiles: result.profiles.map((p) => ({ id: `${component.id}-${p.id}`, material: p.material ?? result.values.material, grain: p.grain, open: p.open, loops: p.loops.map((loop) => placed(loop, component)) })),
+      profiles: result.profiles.map((p) => ({ id: `${component.id}-${p.id}`, material: p.material ?? result.values.material, grain: component.grain ?? p.grain, open: p.open, loops: p.loops.map((loop) => placed(loop, component)) })),
     };
   });
 }
@@ -71,7 +217,7 @@ export function behindOf(detail, families, parts) {
     const family = families.get(familyPath(item.type));
     if (!family) throw new Error(`${item.path}: ${item.type} is not in the library`);
     if (!SEEN[item.seen]) throw new Error(`${item.path}: ${item.seen} is not a side`);
-    const result = resolve(family, item.type);
+    const result = resolve(family, item.type, item.values);
     const { across, eye } = SEEN[item.seen];
     const loops = result.profiles.filter((p) => !p.open).flatMap((p) => p.loops.map((l) => flatten(l, 12)));
     const free = (point) => {
@@ -86,15 +232,24 @@ export function behindOf(detail, families, parts) {
       })));
     };
     const depths = [...new Set(loops.flat().filter(free).map((p) => Math.round(p[across] * 100) / 100))].sort((a, b) => a - b);
-    const upright = item.along === 'y';
-    const [start, base] = upright ? [item.position[1], item.position[0]] : item.position;
-    const place = (u, depth) => { const v = base + (item.mirror ? -depth : depth); return upright ? [v, u] : [u, v]; };
+    // The lines run along `ahead`; their depth is measured along `aside`. A rotation turns both.
+    const turn = ((item.rotation ?? 0) * Math.PI) / 180;
+    const [c, s] = [Math.cos(turn), Math.sin(turn)];
+    const sign = item.mirror ? -1 : 1;
+    const [ahead, aside] = (item.along === 'y' ? [[0, 1], [sign, 0]] : [[1, 0], [0, sign]]).map(([x, y]) => [x * c - y * s, x * s + y * c]);
+    const place = (u, depth) => [0, 1].map((k) => Math.round((item.position[k] + ahead[k] * u + aside[k] * depth) * 1e6) / 1e6);
     const lines = depths.flatMap((depth) => {
-      const v = place(0, depth)[upright ? 0 : 1];
-      const [k, m] = upright ? [1, 0] : [0, 1];
-      const stops = [start, start + item.length];
-      for (const part of cut) for (const loop of part) loop.forEach((a, i) => { const b = loop[(i + 1) % loop.length]; if ((a[m] > v) !== (b[m] > v)) stops.push(a[k] + ((b[k] - a[k]) * (v - a[m])) / (b[m] - a[m])); });
-      const sorted = stops.filter((u) => u >= start && u <= start + item.length).sort((a, b) => a - b);
+      const [from, to] = [place(0, depth), place(item.length, depth)];
+      const side = ([x, y]) => (x - from[0]) * ahead[1] - (y - from[1]) * ahead[0];
+      const stops = [0, item.length];
+      for (const part of cut) for (const loop of part) loop.forEach((a, i) => {
+        const b = loop[(i + 1) % loop.length];
+        const [p, q] = [side(a), side(b)];
+        if ((p > 0) === (q > 0)) return;
+        const t = p / (p - q);
+        stops.push([0, 1].reduce((sum, k) => sum + (a[k] + (b[k] - a[k]) * t - from[k]) * ahead[k], 0));
+      });
+      const sorted = stops.filter((u) => u >= 0 && u <= item.length).sort((a, b) => a - b);
       const shown = [];
       for (let i = 1; i < sorted.length; i += 1) {
         const [a, b] = [sorted[i - 1], sorted[i]];
@@ -102,9 +257,9 @@ export function behindOf(detail, families, parts) {
         if (b - a < 4 || cut.some((part) => inside(part, x, y))) continue;
         if (shown.length && shown.at(-1)[1] === a) shown.at(-1)[1] = b; else shown.push([a, b]);
       }
-      return shown.map(([a, b]) => [place(a, depth), place(b, depth)]);
+      return shown.map(([a, b]) => [a ? place(a, depth) : from, b === item.length ? to : place(b, depth)]);
     });
-    const loop = [[start, depths[0]], [start + item.length, depths[0]], [start + item.length, depths.at(-1)], [start, depths.at(-1)]].map(([u, depth]) => place(u, depth));
+    const loop = [[0, depths[0]], [item.length, depths[0]], [item.length, depths.at(-1)], [0, depths.at(-1)]].map(([u, depth]) => place(u, depth));
     return { behind: true, component: { ...item, id: item.id }, family, type: result.type, values: result.values, material: result.profiles[0].material ?? result.values.material, loop, lines };
   });
 }
@@ -123,11 +278,27 @@ function heatModel(detail, parts, properties) {
     }
     return p;
   };
-  const regions = parts.filter((p) => !skip.has(p.component.group)).flatMap((p) => p.profiles.filter((q) => !q.open).map((q) => {
+  const regions = parts.filter((p) => inBuildUp(p) && !skip.has(p.component.group)).flatMap((p) => p.profiles.filter((q) => !q.open).map((q) => {
     const conductivity = properties.get(q.material)?.conductivity;
     if (!conductivity) throw new Error(`No conductivity for ${q.material}`);
     return { component: p.component.id, name: p.type.name, material: q.material, conductivity, loops: q.loops.map((loop) => flatten(loop, 24).map(run)) };
   }));
+  // Nibs at a distance along the wall: where one lies, each layer conducts as the mean of nib and layer along the length.
+  if (heat.nibs) {
+    const share = heat.nibs.length / heat.nibs.spacing;
+    const boxOf = (loop) => { const [xs, ys] = [0, 1].map((k) => loop.map((p) => p[k])); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+    const upright = (loop) => loop.every(([x, y], i) => { const [u, v] = loop[(i + 1) % loop.length]; return x === u || y === v; });
+    const layers = regions.filter((r) => r.loops.length === 1 && upright(r.loops[0])).map((r) => ({ ...r, box: boxOf(r.loops[0]) }));
+    for (const part of parts.filter((p) => p.component.group === 'nib')) for (const q of part.profiles) {
+      const own = boxOf(q.loops[0].map(run));
+      const conductivity = properties.get(q.material)?.conductivity;
+      if (!conductivity) throw new Error(`No conductivity for ${q.material}`);
+      for (const r of layers) {
+        const [x0, y0, x1, y1] = [0, 1, 2, 3].map((k) => (k < 2 ? Math.max : Math.min)(own[k], r.box[k]));
+        if (x1 - x0 > 0.01 && y1 - y0 > 0.01) regions.push({ component: part.component.id, name: part.type.name, material: q.material, conductivity: share * conductivity + (1 - share) * r.conductivity, loops: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1]]] });
+      }
+    }
+  }
   const zones = heat.zones.map((z) => {
     const [[x0, y0], [x1, y1]] = [run([z.x0, z.y0]), run([z.x1, z.y1])];
     return { side: z.side, x0, y0, x1, y1, temperature: z.side === 'inside' ? heat.inside : heat.outside, resistance: z.resistance };
@@ -139,7 +310,7 @@ function heatModel(detail, parts, properties) {
 export function layersAlong(parts, [ax, ay], [bx, by]) {
   const length = Math.hypot(bx - ax, by - ay);
   const at = (t) => [ax + ((bx - ax) * t) / length, ay + ((by - ay) * t) / length];
-  const regions = parts.flatMap((p) => p.profiles.filter((q) => !q.open).map((q) => ({ part: p, material: q.material, grain: q.grain, loops: q.loops.map((l) => flatten(l, 24)) })));
+  const regions = parts.filter(inBuildUp).flatMap((p) => p.profiles.filter((q) => !q.open).map((q) => ({ part: p, material: q.material, grain: q.grain, loops: q.loops.map((l) => flatten(l, 24)) })));
   const stops = [0, length];
   for (const { loops } of regions) {
     for (const loop of loops) {
@@ -172,6 +343,27 @@ export function layersAlong(parts, [ax, ay], [bx, by]) {
   return layers;
 }
 
+/** Foils that a line from inside to outside goes through, with their distance from its start. */
+export function foilsAlong(parts, from, to) {
+  return parts.filter((p) => p.component.group === 'foil').flatMap((part) => { const [hit] = layersAlong([{ ...part, component: { ...part.component, group: 'finish' } }], from, to); return hit ? [{ part, material: hit.material, at: hit.at, thickness: hit.thickness }] : []; });
+}
+
+/**
+ * What a build-up weighs per square metre, layer by layer, in kilograms. The
+ * studs beside the insulation count along, at their distance; what lies behind
+ * or in front of the line, such as rails and fixings, does not.
+ */
+export function weightOf(layers, properties, studs = new Map(), spacing = 600) {
+  const density = (material) => { const v = properties.get(material)?.density; if (!v) throw new Error(`No density for ${material}`); return v; };
+  const rows = layers.map((l) => {
+    if (!l.material) return { ...l, mass: 0 };
+    const stud = studs.get(l);
+    const share = stud ? stud.width / spacing : 0;
+    return { ...l, mass: (l.thickness / 1000) * ((1 - share) * density(l.material) + (stud ? share * density(stud.material) : 0)) };
+  });
+  return { rows, mass: rows.reduce((sum, r) => sum + r.mass, 0) };
+}
+
 export function buildUp(detail, parts, id) {
   const line = detail.buildUps.find((b) => b.id === id);
   if (!line) throw new Error(`${detail.path}: unknown build-up ${id}`);
@@ -184,6 +376,28 @@ export function groundFloorU({ B, w, conductivity, resistance, rsi = 0.17, rse =
   return dt < B
     ? ((2 * conductivity) / (Math.PI * B + dt)) * Math.log((Math.PI * B) / dt + 1)
     : conductivity / (0.457 * B + dt);
+}
+
+/**
+ * Psi by the sizes of NTA 8800. A facade is measured over the thickness of the
+ * floors, a roof or facade up to the middle of a wall between dwellings, and the rest
+ * on the inside. A window is measured between its reveals on the inside, so what
+ * the frame has behind the reveal is part of the junction. A strip of facade
+ * between two windows is a surface of its own.
+ */
+function psiOfNta(detail, parts, properties, { L2D, taken, flanks, resistanceOf }) {
+  const { nta } = detail.heat;
+  if (!nta) return null;
+  const surfaces = flanks.map((f) => ({ id: f.id, U: f.U, length: nta.middle ? f.outer : f.inner }));
+  if (nta.strip) surfaces.push({ id: nta.strip.buildUp, U: 1 / (0.26 + resistanceOf(nta.strip.buildUp)), length: Math.abs(nta.strip.to - nta.strip.from) / 1000 });
+  const frames = nta.reveals ? framesIn(detail, parts, properties) : [];
+  const hidden = (nta.reveals ?? []).map(({ pane, at }) => {
+    const frame = frames.find((f) => f.pane === pane);
+    if (!frame) throw new Error(`${detail.path}: no pane ${pane}`);
+    return { pane, size: frame.hidden(at) / 1000, Uf: frame.Uf };
+  });
+  const windows = taken - hidden.reduce((sum, h) => sum + h.size * h.Uf, 0);
+  return { psi: L2D - windows - surfaces.reduce((sum, f) => sum + f.U * f.length, 0), surfaces, windows };
 }
 
 /** Heat loss of a detail: L2D, U per flank, psi by inner and outer sizes, and the f factor. */
@@ -201,12 +415,12 @@ export function heatOf(detail, parts, properties, { fine = 2, coarse = 40 } = {}
 
   const edgeAt = (edge) => { const c = heat.cuts.find((x) => x.edge === edge); return c.at + EDGES[edge][1] * c.extend; };
   const counted = parts.filter((p) => !(heat.leaveOut ?? []).includes(p.component.group));
+  const resistanceOf = (id) => buildUp(detail, counted, id).reduce((sum, l) => {
+    if (!l.material) throw new Error(`${detail.path}: an open layer in ${id}`);
+    return sum + l.thickness / 1000 / properties.get(l.material).conductivity;
+  }, 0);
   const flanks = heat.flanks.map((flank) => {
-    const layers = buildUp(detail, counted, flank.buildUp);
-    const resistance = layers.reduce((sum, l) => {
-      if (!l.material) throw new Error(`${detail.path}: an open layer in ${flank.buildUp}`);
-      return sum + l.thickness / 1000 / properties.get(l.material).conductivity;
-    }, 0);
+    const resistance = resistanceOf(flank.buildUp);
     const lengths = { inner: Math.abs(edgeAt(flank.edge) - flank.inner) / 1000, outer: flank.outer === undefined ? null : Math.abs(edgeAt(flank.edge) - flank.outer) / 1000 };
     const U = flank.ground
       ? groundFloorU({ B: 2 * lengths.inner, w: flank.ground.wall / 1000, conductivity: flank.ground.conductivity, resistance, rsi: flank.rsi, rse: flank.rse })
@@ -223,7 +437,7 @@ export function heatOf(detail, parts, properties, { fine = 2, coarse = 40 } = {}
   // Surface temperature with the higher resistance of a sheltered corner.
   const damp = solve({ parts: regions, zones: zones.map((z) => (z.side === 'inside' ? { ...z, resistance: 0.25 } : z)), ...grid });
   const lowest = Math.min(...zones.flatMap((z, i) => (z.side === 'inside' ? [damp.lowest[i]] : [])));
-  return { L2D, alone: taken, balance: Math.abs(loss - L2D) / L2D, flanks, psi: { inner: psi('inner'), outer: psi('outer') }, lowest, f: (lowest - heat.outside) / difference, field: result, run };
+  return { L2D, alone: taken, balance: Math.abs(loss - L2D) / L2D, flanks, psi: { inner: psi('inner'), outer: psi('outer') }, nta: psiOfNta(detail, parts, properties, { L2D, taken, flanks, resistanceOf }), lowest, f: (lowest - heat.outside) / difference, field: result, run };
 }
 
 /** What the materials along a build-up say about fire. The start of charring follows EN 1995-1-2, 3.4.3.3. */
@@ -247,8 +461,12 @@ export function checkDetail(detail, families, properties) {
   for (const language of ['nl', 'en']) if (!textOf(detail.names, language)) say(`name in ${language} is missing`);
   if (!detail.provenance?.source || !detail.provenance?.rights) say('source or rights are missing');
   if (!detail.number) say('has no sheet number');
+  for (const p of detail.parameters ?? []) {
+    if (!/^[a-z]\w*$/.test(p.name) || !textOf(p.names, 'nl') || !textOf(p.names, 'en')) say(`${p.name}: name is missing`);
+    if (!p.choices.some((c) => c.value === p.default)) say(`${p.name}: ${p.default} is not one of its choices`);
+  }
   for (const edge of detail.breaks ?? []) if (!isEdge(edge)) say(`${edge} is not an edge`);
-  for (const c of detail.components) {
+  for (const c of (detail.source ?? detail).components) {
     const family = families.get(familyPath(c.type ?? ''));
     if (!family?.types.some((t) => t.path === c.type)) say(`${c.id}: ${c.type} is not a type in the library`);
     if (!c.group) say(`${c.id}: has no group`);
@@ -261,6 +479,15 @@ export function checkDetail(detail, families, properties) {
     for (const l of detail.levels ?? []) if (!detail.components.some((c) => c.id === l.component) || !['top', 'bottom'].includes(l.edge)) say(`level at ${l.component}: no such component or edge`);
     if (detail.levels && detail.levels.filter((l) => l.datum).length !== 1) say('needs one datum among its levels');
     for (const b of detail.buildUps ?? []) if (!buildUp(detail, parts, b.id).length) say(`${b.id}: goes through nothing`);
+    // Every choice has to give a detail that can be drawn.
+    for (const p of detail.parameters ?? []) for (const { value, when } of p.choices) {
+      const [, by, is] = when?.match(/^(\w+) == (\d+)$/) ?? [];
+      const other = vary(detail, { [p.name]: value, ...(by ? { [by]: Number(is) } : {}) });
+      const made = compose(other, families);
+      behindOf(other, families, made);
+      for (const b of other.buildUps ?? []) if (!buildUp(other, made, b.id).length) say(`${p.name} = ${value}: ${b.id} goes through nothing`);
+      if (other.levels && other.levels.filter((l) => l.datum).length !== 1) say(`${p.name} = ${value}: needs one datum`);
+    }
   } catch (error) { say(error.message); }
   return problems;
 }
@@ -269,24 +496,58 @@ export function checkDetail(detail, families, properties) {
 export const noteText = (name, count) => `${count > 1 ? `${count}× ` : ''}${name}`;
 
 /** How far the layers step back in the opened model, so that each one shows. */
-const STEP = { structure: 0, ground: 0, frame: 0, glass: 0, membrane: 90, timber: 90, insulation: 180, board: 300, finish: 420, cladding: 420 };
+const STEP = { structure: 0, core: 0, pile: 0, nib: 0, rebar: 0, foil: 200, seal: 200, ground: 0, frame: 0, glass: 0, membrane: 90, timber: 90, insulation: 180, board: 300, finish: 420, cladding: 420 };
 export const DEPTH = 1000;
 const areaOf = (loop) => loop.reduce((sum, [x1, y1], i) => { const [x2, y2] = loop[(i + 1) % loop.length]; return sum + (x1 * y2 - x2 * y1) / 2; }, 0);
 
 /**
  * The detail as a model: every section drawn out over its depth. An upright
  * section lies in the y-z plane and faces +x; a horizontal one stands along z.
- * `opened` lets the layers step back. An anchor is a piece of its own width.
+ * `opened` lets the layers step back. An anchor is a piece of its own width, a pile is square.
  */
+/** How a view shows a part: 'full', 'faint', or null when it leaves the part out. */
+export function shownAs(view, { component }) {
+  // An entry is a family, or a group and a family.
+  if (view.leaveOut?.some((entry) => { const [folder, group] = entry.split('/').reverse(); return component.type.includes(`/${folder}/types/`) && (!group || group === component.group); })) return null;
+  return view.full.includes(component.group) ? 'full' : view.faint.includes(component.group) ? 'faint' : null;
+}
+
+/**
+ * What a view puts on its sheet. A structural view only holds what bears or loads: sizes, levels and
+ * break lines then follow from those parts alone, with the levels still measured from the finished floor.
+ */
+export function forView(detail, parts, view) {
+  const own = view.scale ? { ...detail, scale: view.scale } : detail;
+  if (view.style !== 'structural') return { detail: own, parts };
+  const kept = parts.filter((p) => shownAs(view, p));
+  const there = new Set(kept.map((p) => p.component.id));
+  const datum = own.levels?.find((l) => l.datum);
+  const ys = datum && parts.find((p) => p.component.id === datum.component).profiles.flatMap((p) => p.loops.flat()).map((q) => q[1]);
+  return { detail: { ...own, style: view.style, ...(datum ? { datumY: datum.edge === 'top' ? Math.max(...ys) : Math.min(...ys) } : {}), levels: (own.levels ?? []).filter((l) => there.has(l.component)) }, parts: kept };
+}
+
+/** Room is left out of the model, and so are cores that lie lengthwise in their slab. */
+const EMPTY = /\/(kruipruimte\/|stootvoeg\/|kanaal\/types\/kop-)/;
 export function solidsOf(detail, parts, { opened = true } = {}) {
   const standing = detail.plane === 'horizontal';
-  return parts.flatMap((part) => part.profiles.filter((p) => !p.open).flatMap((p) => {
+  // A core that the break line cuts in two would stick out beside the end of its slab.
+  const span = (loops) => { const xs = loops.flat().map(([x]) => x); return [Math.min(...xs), Math.max(...xs)]; };
+  const slabs = parts.filter((p) => p.component.type.includes('/betonlaag/types/kanaalplaat-')).map((p) => span(p.profiles.flatMap((q) => q.loops)));
+  const beside = (part, profile) => { if (!part.component.type.includes('/kanaal/')) return false; const [a, b] = span(profile.loops); return !slabs.some(([from, to]) => a > from - 0.1 && b < to + 0.1); };
+  return parts.filter((p) => !EMPTY.test(p.component.type)).flatMap((part) => part.profiles.filter((p) => !p.open && !beside(part, p)).flatMap((p) => {
     const { group } = part.component;
     const anchor = group === 'connector';
-    const [from, to] = anchor ? [DEPTH - 330, DEPTH - 240] : [0, DEPTH - (opened ? STEP[group] ?? 0 : 0)];
+    const [from, to] = part.component.type.includes('/schroef/') ? [DEPTH - 289, DEPTH - 281] : anchor ? [DEPTH - 330, DEPTH - 240] : part.component.type.includes('/heipaal/') ? [DEPTH - 20 - part.values.d, DEPTH - 20] : group === 'pile' ? [-2, DEPTH + 2] : group === 'nib' ? [DEPTH - 260, DEPTH - 60] : [0, DEPTH - (opened ? STEP[group] ?? 0 : 0)];
     const loops = p.loops.map((l) => flatten(l, 6).filter(([x, y], i, all) => { const [u, v] = all.at(i - 1); return Math.hypot(x - u, y - v) > 1e-6; }));
     const big = loops.reduce((a, b) => (Math.abs(areaOf(b)) > Math.abs(areaOf(a)) ? b : a));
     const turned = (loop, sign) => (Math.sign(areaOf(loop)) === sign ? loop : [...loop].reverse()).map(([x, y]) => [x, y]);
+    if (part.component.type.includes('/heipaal/types/rond-') && !standing) {
+      // A round pile stands: its circle is drawn out along the height.
+      const [xs, ys] = [0, 1].map((k) => big.map((q) => q[k]));
+      const [r, cy] = [(Math.max(...xs) - Math.min(...xs)) / 2, (Math.max(...xs) + Math.min(...xs)) / 2];
+      const circle = Array.from({ length: 32 }, (_, i) => [DEPTH - 20 - r + r * Math.cos((i * Math.PI) / 16), cy + r * Math.sin((i * Math.PI) / 16)]);
+      return [{ kind: 'extrusion', id: p.id, part: part.component.id, material: p.material, x0: Math.min(...ys), length: Math.max(...ys) - Math.min(...ys), outline: circle, holes: [], axis: 'z' }];
+    }
     return [{ kind: 'extrusion', id: p.id, part: part.component.id, material: p.material, x0: from, length: to - from, outline: turned(big, 1), holes: loops.filter((l) => l !== big).map((l) => turned(l, -1)), ...(standing ? { axis: 'z' } : {}) }];
   }));
 }

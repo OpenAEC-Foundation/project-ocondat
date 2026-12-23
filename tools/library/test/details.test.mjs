@@ -1,3 +1,4 @@
+import { framesOf } from '../src/thermal.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -19,7 +20,7 @@ test('details, parts and properties are the ones their scripts write', () => {
 });
 
 test('a detail holds references only, no shapes', () => {
-  assert.equal(library.details.length, 15);
+  assert.equal(library.details.length, 45);
   for (const { document, detail } of library.details) {
     for (const node of document.data.slice(1)) assert.match(Object.keys(node.attributes).join(), /^openaec::detail::(component|behind)$/, node.path);
     assert.doesNotMatch(JSON.stringify(document.data), /ifccad::|"loops"|"vertices"|"outline"/);
@@ -51,10 +52,11 @@ test('a change in the library shows in the detail', () => {
 
 test('views only name groups that exist, and cover every group', () => {
   const views = library.viewSource.document.data.map((n) => n.attributes['openaec::detail::view']);
-  assert.deepEqual(views.map((v) => v.id), ['bouwkundig', 'hsb', 'constructief', 'architectonisch', 'warmte', 'brand']);
+  assert.deepEqual(views.map((v) => v.id), ['bouwkundig', 'hsb', 'constructief', 'architectonisch', 'luchtdicht', 'warmte', 'brand']);
   const groups = new Set(library.details.flatMap((d) => d.detail.components.map((c) => c.group)));
   for (const v of views) for (const g of [...v.full, ...v.faint]) assert.ok(groups.has(g), `${v.id}: ${g}`);
-  for (const g of groups) assert.ok(views[0].full.includes(g), g);
+  // Reinforcement shows in the structural view only.
+  for (const g of groups) assert.ok(views.find((v) => v.id === (g === 'rebar' ? 'constructief' : 'bouwkundig')).full.includes(g), g);
 });
 
 test('psi closes the heat balance and does not change with a finer grid', () => {
@@ -66,6 +68,22 @@ test('psi closes the heat balance and does not change with a finer grid', () => 
     assert.ok(normal.f > 0.65 && normal.f < 1, `${detail.id}: f ${normal.f}`);
     for (const flank of normal.flanks) assert.ok(flank.U > 0.1 && flank.U < 0.2, `${detail.id}: U ${flank.U}`);
   }
+});
+
+test('psi by the sizes of NTA 8800 follows its measuring rules', () => {
+  const run = (id) => { const { detail } = get(id); return { detail, ...heatOf(detail, compose(detail, families), library.properties, { fine: 4 }) }; };
+  // A storey floor counts in the height of the facade; at a corner and a roof edge the inner sizes hold.
+  const floor = run('verdiepingsvloer-hsb-gevel');
+  close(floor.nta.psi, floor.psi.outer, 1e-12);
+  for (const id of ['gevelhoek-clt-hsb', 'dakrand-clt', 'fundering-hsb-gevel']) { const r = run(id); close(r.nta.psi, r.psi.inner, 1e-12); }
+  // The slab is 4 m wide inside, so U holds for a characteristic width of 8 m.
+  close(run('fundering-hsb-gevel').nta.surfaces.find((x) => x.id === 'begane-grondvloer').length, 4, 1e-9);
+  // Window jamb: the reveal at 262 hides 5 mm of the frame, whose outer side is at 267.
+  const jamb = run('kozijn-hsb-gevel');
+  const [frame] = framesOf(jamb.detail, families, library.properties);
+  close(jamb.nta.psi - jamb.psi.inner, 0.005 * frame.Uf, 1e-3);
+  // Two windows above each other: the facade between them is a surface of 435 mm.
+  close(run('vloer-tussen-kozijnen').nta.surfaces[0].length, 0.435, 1e-12);
 });
 
 test('a detail without a bridge has psi zero', () => {

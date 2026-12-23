@@ -58,10 +58,9 @@ test('steel is cut in solid black; other materials get the hatch of their patter
   assert.deepEqual(sectionStyle(wall, { material: 'beton' }, materials, hatches), {}, 'no hatch of line families for this sign');
 });
 
-test('insulation is hatched with crossing lines under 60 degrees', async () => {
+test('insulation is hatched with a zigzag under 60 degrees', async () => {
   const { hatches } = await import('../import-standards.mjs');
-  const { familiesOf } = await import('../src/hatch.mjs');
-  const families = familiesOf(hatches().find((h) => h.key === 'nen47-17'));
+  const families = hatches().find((h) => h.key === 'nen47-17').families;
   const [low, high] = families.map((f) => f.angle).sort((a, b) => a - b);
   close(low, 60, 1e-4);
   close(high, 120, 1e-4);

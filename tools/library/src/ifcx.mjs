@@ -39,6 +39,7 @@ const LAYERS = {
   demolished: { name: 'Te slopen', rgb: [217, 119, 6], weight: 0.35, pattern: 2 },
   axis: { name: 'Hartlijn', rgb: [107, 107, 117], weight: 0.18, pattern: 1 },
   break: { name: 'Afbreeklijn', rgb: [42, 42, 50], weight: 0.25, pattern: 2 },
+  hidden: { name: 'Verborgen lijn', rgb: [42, 42, 50], weight: 0.25, pattern: 4 },
   dimension: { name: 'Maatvoering', rgb: [42, 42, 50], weight: 0.18 },
   datum: { name: 'Peillijn', rgb: [42, 42, 50], weight: 0.18, pattern: 3 },
   level: { name: 'Peilmaat', rgb: [42, 42, 50], weight: 0.18 },
@@ -52,6 +53,7 @@ const PATTERNS = [
   // For the sheet of a detail, at 1:5.
   { name: 'Afbreeklijn', pattern: [35, -12.5].map((length) => ({ length })) },
   { name: 'Peillijn', pattern: [45, -8, 6, -8].map((length) => ({ length })) },
+  { name: 'Verborgen lijn', pattern: [15, -7.5].map((length) => ({ length })) },
 ];
 
 /** The box around the outlines of a region; arcs are close enough by their end points. */

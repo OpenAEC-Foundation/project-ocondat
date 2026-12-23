@@ -28,7 +28,7 @@ const MATERIAL = { c: 'concrete', i: 'insulation' };
 const HATCH = Object.fromEntries(Object.entries({ concrete: 'nen47-6', insulation: 'nen47-17' })
   .map(([material, key]) => {
     const hatch = hatches().find((h) => h.key === key);
-    return [material, { key, families: familiesOf(hatch), ...(hatch.fit ? { fit: hatch.fit } : {}) }];
+    return [material, { key, families: hatch.families ?? familiesOf(hatch), ...(hatch.fit ? { fit: hatch.fit } : {}) }];
   }));
 
 const signed = (loop) => loop.reduce((sum, [x, y], i) => {

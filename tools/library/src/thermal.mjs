@@ -44,7 +44,7 @@ export function studsOf(layers, parts, properties) {
   for (const layer of layers) {
     if (!layer.part || layer.part.component.group !== 'insulation') continue;
     const timber = parts.find((p) => p.component.type.includes('/houten-deel/') && p.component.group === 'timber' && Math.max(p.values.b, p.values.h) === layer.thickness);
-    if (timber) found.set(layer, { width: Math.min(timber.values.b, timber.values.h), conductivity: properties.get(timber.profiles[0].material).conductivity });
+    if (timber) found.set(layer, { width: Math.min(timber.values.b, timber.values.h), material: timber.profiles[0].material, conductivity: properties.get(timber.profiles[0].material).conductivity });
   }
   return found;
 }
@@ -76,8 +76,8 @@ const VISIBLE = 250;
  * Uf of every window in a detail: the frame around each pane, solved on its own.
  * What touches the building lets no heat through. The pane must run to an edge.
  */
-export function framesOf(detail, families, properties, { fine = 1.5, coarse = 15 } = {}) {
-  const parts = compose(detail, families);
+export const framesOf = (detail, families, properties, mesh) => framesIn(detail, compose(detail, families), properties, mesh);
+export function framesIn(detail, parts, properties, { fine = 1.5, coarse = 15 } = {}) {
   const frames = parts.filter((p) => p.component.group === 'frame' && !p.component.type.includes('stelkozijn')).map((p) => ({ part: p, box: boxOf(p) }));
   return parts.filter((p) => p.component.group === 'glass').map((pane) => {
     const glass = boxOf(pane);
@@ -123,7 +123,8 @@ export function framesOf(detail, families, properties, { fine = 1.5, coarse = 15
     const result = solve({ parts: model, zones, fine, coarse });
     const L2D = Math.abs(result.flow[0]) / 20;
     const Up = 1 / (PANE_RESISTANCE + (glass[across + 2] - glass[across]) / 1000 / PANEL);
-    return { pane: pane.component.id, parts: touching.map((f) => f.part.component.id), width, L2D, balance: Math.abs(result.flow[0] + result.flow[1]) / Math.abs(result.flow[0]), Uf: (L2D - Up * VISIBLE / 1000) / (width / 1000) };
+    // `edge` is the outer side of the frame, `hidden` how much of it lies behind a reveal at `at`.
+    return { pane: pane.component.id, edge: from * forward, hidden: (at) => u(at) - from, parts: touching.map((f) => f.part.component.id), width, L2D, balance: Math.abs(result.flow[0] + result.flow[1]) / Math.abs(result.flow[0]), Uf: (L2D - Up * VISIBLE / 1000) / (width / 1000) };
   });
 }
 

@@ -49,7 +49,7 @@ test('every build-up of the details has an Rc, except where both sides are outsi
     const parts = compose(d, families);
     for (const b of d.buildUps) {
       const heat = heatOfBuildUp(b.use, buildUp(d, parts.filter((p) => !['cladding', 'connector'].includes(p.component.group)), b.id), parts, library.properties);
-      if (b.use === 'outside') assert.equal(heat, null); else assert.ok(heat.rc > 1.5 && heat.rc < 9 && heat.rc <= heat.plain + 1e-9, `${d.number} ${b.id}`);
+      if (b.use === 'outside') assert.equal(heat, null); else assert.ok(heat.rc > (b.use === 'inner-wall' || b.use === 'inner-floor' ? 0.2 : 1.5) && heat.rc < 9 && heat.rc <= heat.plain + 1e-9, `${d.number} ${b.id}`);
     }
   }
 });

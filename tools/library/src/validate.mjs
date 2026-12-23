@@ -97,6 +97,8 @@ export function checkValues(documents, materials, details = []) {
     const range = row.range ?? [row.conductivity, row.conductivity];
     for (const { thickness, resistance } of row.boards) if (resistance > thickness / 1000 / range[0] + 0.05 || resistance < thickness / 1000 / range[1] - 0.06) problems.push(`${path}: ${resistance} does not go with ${thickness} mm`);
   }
+  const junctions = new Set(rows('openaec::junction::default').map(({ path, row }) => { if (!/^https:/.test(row.url ?? '') || row.psiOtherwise < row.psi) problems.push(`${path}: page is missing or the values are the wrong way round`); return row.id; }));
+  for (const d of details) for (const { position } of d.junctions ?? []) if (!junctions.has(position)) problems.push(`${d.path}: junction ${position} is not in the library`);
   for (const { path, row } of rows('openaec::material::environment')) {
     if (!/^https:/.test(row.url ?? '') || !row.read || !row.uuid || !row.source) problems.push(`${path}: source, UUID or date is missing`);
     if (!['to-verify', 'verified'].includes(row.status)) problems.push(`${path}: unknown status`);

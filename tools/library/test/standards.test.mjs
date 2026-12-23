@@ -35,7 +35,7 @@ test('the standards file is the one in the library and holds every hatch', () =>
   const { data } = JSON.parse(text);
   assert.deepEqual(data.filter((n) => n.attributes['openaec::hatchstandard']).map((n) => n.attributes['openaec::hatchstandard'].key), STANDARDS.map((s) => s.key));
   const stored = data.filter((n) => n.attributes['openaec::library::hatch']);
-  assert.equal(stored.length, 95);
+  assert.equal(stored.length, 96);
   assert.equal(stored.filter((n) => n.attributes['openaec::library::hatch'].families).length, 61);
   assert.ok(data[0].attributes['openaec::library::provenance'].sources.every((s) => s.consulted));
 });

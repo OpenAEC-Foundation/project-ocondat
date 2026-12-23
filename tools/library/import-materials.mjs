@@ -101,6 +101,24 @@ function windows({ glazings, frames }) {
   ];
 }
 
+/** Default psi values of annex I of NTA 8800, only for the junctions that the details show. `met` holds when the detail meets the condition. */
+const ANNEX = { source: 'NTA 8800, bijlage I, wijziging van 01-07-2021', url: 'https://uniec3.nl/wp-content/uploads/2021/06/Interpretatiedocument-wijzigingen-op-bijlage-I.pdf' };
+const WINDOW = ['het midden van het kozijn in de isolatielaag van de gevel ligt', 'the middle of the frame lies within the insulation layer of the facade'];
+const THROUGH = ['de isolatie overal minstens 65% van de dikte houdt en alleen hout erdoorheen gaat', 'the insulation keeps at least 65% of its thickness and only wood passes through it'];
+const EDGE = ['de galerij alleen op nokken aan de vloer vastzit, met minstens Rc 3,0 aan isolatie ertussen', 'the gallery only joins the floor at nibs, with at least Rc 3.0 of insulation between them'];
+const ROOF_EDGE = ['de dakrand een onderbreking heeft van minstens Rc 2,5 en de isolatie daarop aansluit', 'the roof edge has a break of at least Rc 2.5 that joins the insulation'];
+const FOOTING = (more = ['', '']) => [`er een systeemvloer ligt en de gevelisolatie hooguit 60 mm van de funderingsbalk begint, bij minstens Rc 4,7${more[0]}`, `there is a precast system floor and the facade insulation starts at most 60 mm from the foundation beam, with at least Rc 4.7${more[1]}`];
+const junctions = () => [
+  ['1', 'Fundering, niet-dragende gevel', 'Foundation, non-bearing facade', 0.27, 0.41, FOOTING()],
+  ['3', 'Fundering, dragende gevel', 'Foundation, bearing facade', 0.6, 0.9, FOOTING([', de dragende wand van steen is en de vloeroplegging half is geïsoleerd', ', the bearing wall is of masonry and half of the floor bearing is insulated'])],
+  ['4', 'Fundering, woningscheidende wand', 'Foundation, wall between dwellings', 0, 0],
+  ['5', 'Onderdorpel van een kozijn', 'Window sill', 0.15, 0.25, WINDOW], ['6', 'Stijl van een kozijn', 'Window jamb', 0.09, 0.19, WINDOW], ['7', 'Bovendorpel van een kozijn', 'Window head', 0.1, 0.2, WINDOW],
+  ['9', 'Uitwendige gevelhoek', 'Outer corner of the facade', 0.14, 0.24, THROUGH], ['10', 'Gevel met verdiepingsvloer', 'Facade with storey floor', 0.09, 0.19, THROUGH],
+  ['58', 'Verdiepingsvloer met galerij, bij een gevel', 'Storey floor with gallery, at a facade', 0.7, 1.05, EDGE], ['59', 'Verdiepingsvloer met galerij, bij een kozijn', 'Storey floor with gallery, at a window', 0.7, 1.05, EDGE],
+  ['68', 'Dakrand van een plat dak', 'Edge of a flat roof', 0.16, 0.26, ROOF_EDGE],
+  ['geen', 'Aansluiting die niet in de tabel staat', 'Junction that is not in the table', 0.5, 0.5],
+].map(([position, nl, en, met, otherwise, condition]) => ({ kind: 'junction', id: position, names: T(nl, en), psi: met, psiOtherwise: otherwise, ...(condition ? { descriptions: T(...condition) } : {}), ...ANNEX }));
+
 const text = (id, attribute, rows, nameOf) => serialize({
   header: header(`urn:openaec:library:nl:material-values:${id}:${VERSION}`, VERSION, DATE),
   imports: [{ uri: 'urn:openaec:library:schema:0.1.0' }, { uri: VALUES_SCHEMA_ID }, { uri: MATERIALS_ID }],
@@ -124,6 +142,7 @@ const schema = () => `${JSON.stringify({
     'openaec::material::physical': { value: object({ id: S(), names: names(), group: names(), maker: S(true), conductivity: R(true), conductivityWet: R(true), resistance: R(true), mu: R(true), sd: R(true), density: R(true), expansion: R(true), source: S() }) },
     'openaec::material::product': { value: object({ id: S(), maker: S(), name: S(), kinds: names(), material: S(), conductivity: R(true), range: list(R(), true), boards: list(object({ thickness: R(), resistance: R() })), density: R(true), reactionToFire: S(true), strength: R(true), market: S(true), url: S(), edition: S(true), read: S() }) },
     'openaec::window::value': { value: object({ kind: S(), id: S(), names: names(), descriptions: names(true), group: S(true), U: R(true), panes: R(true), psi: R(true), leak: object({ rate: R(), pressure: R() }, true), assumed: B(true), source: S() }) },
+    'openaec::junction::default': { value: object({ kind: S(), id: S(), names: names(), descriptions: names(true), psi: R(), psiOtherwise: R(), source: S(), url: S() }) },
   },
   data: [],
 }, null, 1)}\n`;
@@ -140,6 +159,7 @@ export function build() {
     { file: 'nl/materials/physical.ifcx', text: text('physical', 'openaec::material::physical', physical(values), (m) => m.names[0].text) },
     { file: 'nl/materials/products.ifcx', text: text('products', 'openaec::material::product', products, (p) => `${p.maker} ${p.name}`) },
     { file: 'nl/materials/windows.ifcx', text: text('windows', 'openaec::window::value', windows(values), (w) => w.names[0].text) },
+    { file: 'nl/materials/junctions.ifcx', text: text('junctions', 'openaec::junction::default', junctions(), (j) => j.names[0].text) },
   ];
 }
 

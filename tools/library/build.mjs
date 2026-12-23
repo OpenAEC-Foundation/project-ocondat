@@ -4,8 +4,8 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readFamily, resolve } from './src/engine.mjs';
-import { behindOf, checkDetail, compose, familyPath, readDetail } from './src/detail.mjs';
-import { breakLines, cutLine, cutOff, frameOf, measuresOf, textsOf, textWords, wordsOf } from './src/sheet.mjs';
+import { behindOf, castPieces, checkDetail, compose, familiesOf, familyPath, hiddenOf, jointsOf, readDetail } from './src/detail.mjs';
+import { besidePiles, breakLines, cutLine, cutOff, frameOf, measuresOf, textsOf, textWords, wordsOf } from './src/sheet.mjs';
 import { sectionStyle } from './src/hatch.mjs';
 import { IFCCAD_ID, SCHEMA_ID, detailDrawing, header, readMaterials, representations, serialize, sha256 } from './src/ifcx.mjs';
 import { quantitiesOf } from './src/quantities.mjs';
@@ -44,7 +44,7 @@ export function loadLibrary(root = join(repository, 'library')) {
     hatches: new Map(sources.flatMap((s) => s.document.data).filter((n) => n.attributes?.['openaec::library::hatch']).map((n) => [n.attributes['openaec::library::hatch'].key, n.attributes['openaec::library::hatch']])),
     properties: new Map(sources.flatMap((s) => s.document.data).map((n) => n.attributes?.['openaec::library::properties']).filter(Boolean).map((p) => [p.material, p])),
     // Tables of values: strength, heat, products of makers and windows.
-    valueSources: ['quantity', 'grade', 'physical', 'product', 'environment'].flatMap((k) => holding(`openaec::material::${k}`)).concat(holding('openaec::window::value')),
+    valueSources: ['quantity', 'grade', 'physical', 'product', 'environment'].flatMap((k) => holding(`openaec::material::${k}`)).concat(holding('openaec::window::value'), holding('openaec::junction::default')),
     details: holding('openaec::detail').map((s) => ({ ...s, detail: readDetail(s.document) })),
     viewSource: holding('openaec::detail::view')[0],
     symbolSets: holding('openaec::library::symbolset').map(readSymbols),
@@ -73,8 +73,11 @@ function sheetLines(detail, parts, behind, breaks) {
   const { lists, notes } = textsOf(detail, parts, { behind, words: textWords('nl') });
   const write = (text, at, height, attachment = 'bottomLeft', link = null) => ({ layer: 'note', text: [text], at, height, attachment, ...(link ? { link: `${detail.path}/${link}` } : {}) });
   return [
+    ...parts.flatMap((part) => jointsOf(part, detail).flatMap(([a, b, c, d]) => (c - a > d - b ? [[[a, b], [c, b]], [[a, d], [c, d]]] : [[[a, b], [a, d]], [[c, b], [c, d]]]).map((points) => ({ layer: 'elevation', points, link: part.component.path })))),
     ...behind.flatMap((b) => b.lines.map((l) => cutLine(l, detail)).filter(Boolean).map((points) => ({ layer: 'elevation', points, link: b.component.path }))),
+    ...parts.flatMap((part) => (hiddenOf(part) ?? []).map((l) => cutLine(l, detail)).filter(Boolean).map((points) => ({ layer: 'hidden', points, link: part.component.path }))),
     ...breaks.map(({ points }) => ({ layer: 'break', points })),
+    ...breaks.filter((b) => b.pile).flatMap((b) => [{ layer: 'break', points: b.lens, closed: true }, { layer: 'hidden', points: b.head }]),
     ...measures.lines.map(({ kind, points, closed, link }) => ({ layer: kind, points, closed, ...(link ? { link: `${detail.path}/${link}` } : {}) })),
     ...measures.texts.map(({ kind, text, at, height, align, turned, link }) => ({ layer: kind, text: [text], at, height, attachment: align === 'middle' ? 'bottomCenter' : 'bottomLeft', turned, ...(link ? { link: `${detail.path}/${link}` } : {}) })),
     ...lists.flatMap((l) => [
@@ -97,12 +100,15 @@ function sheetLines(detail, parts, behind, breaks) {
 export function derivedFiles(library) {
   const families = new Map(library.families.map((f) => [f.family.path, f.family]));
   const details = library.details.map(({ file, text, detail }) => {
-    const parts = compose(detail, families);
+    // The drawing is the architectural view; reinforcement belongs to the structural one.
+    const parts = compose(detail, families).filter((p) => p.component.group !== 'rebar');
     const behind = behindOf(detail, families, parts);
     const breaks = breakLines(detail, parts, behind);
-    const profiles = parts.flatMap((part) => part.profiles.map((p) => {
-      const { hatch } = sectionStyle(part.family, { material: p.material }, library.materials, library.hatches);
-      return { ...p, loops: p.open ? p.loops : p.loops.map((loop) => cutOff(loop, breaks)).filter((loop) => loop.length > 2), layer: library.materials.get(p.material)?.category === 'insulation' ? 'insulation' : 'section', ...(hatch ? { hatch } : {}), depicts: part.component.type };
+    const cast = castPieces(parts);
+    const own = (part, loops) => { const piece = cast.find((c) => c.parts.includes(part)); return !piece ? loops : piece.parts[0] === part ? piece.loops : []; };
+    const profiles = parts.filter((p) => !hiddenOf(p)).flatMap((part) => part.profiles.map((p) => {
+      const { hatch } = sectionStyle(part.family, { material: p.material, grain: p.grain }, library.materials, library.hatches);
+      return { ...p, loops: p.open ? p.loops : own(part, p.loops).flatMap((loop) => (part.component.group === 'ground' ? besidePiles(loop, breaks) : [loop])).map((loop) => cutOff(loop, breaks, part)).filter((loop) => loop.length > 2), layer: library.materials.get(p.material)?.category === 'insulation' ? 'insulation' : 'section', ...(hatch ? { hatch } : {}), depicts: part.component.type };
     }));
     return { file: `${dirname(file)}/2d.ifcx`, content: detailDrawing(detail, profiles.filter((p) => p.loops.length), text, sheetLines(detail, parts, behind, breaks)) };
   });
@@ -261,11 +267,11 @@ function writeDist(library, derived, target) {
   const details = library.details.map(({ file, text, detail }) => {
     const base = `details/${detail.id}/${detail.version}`;
     return {
-      id: detail.id, path: detail.path, version: detail.version, subject: detail.subject, status: detail.status, license: detail.license,
+      id: detail.id, path: detail.path, version: detail.version, number: detail.number, subject: detail.subject, status: detail.status, license: detail.license,
       names: Object.fromEntries(detail.names.map((n) => [n.language, n.text])),
       descriptions: Object.fromEntries(detail.descriptions.map((n) => [n.language, n.text])),
-      families: [...new Set([...detail.components, ...detail.behind].map((c) => familyPath(c.type)))],
-      uses: [...new Set([...detail.components, ...detail.behind].map((c) => c.type))],
+      families: familiesOf(detail.source),
+      uses: [...new Set([...detail.source.components, ...detail.source.behind].map((c) => c.type))],
       files: { detail: publish(`${base}/detail.ifcx`, text), '2d': publish(`${base}/2d.ifcx`, derived.find((d) => d.file === `${dirname(file)}/2d.ifcx`).content) },
     };
   });
