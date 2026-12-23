@@ -64,13 +64,13 @@ test('assumed sections of a manufacturer are marked', () => {
 
 test('each size with a body is a type object with an IFC class', () => {
   const models = derivedFiles(loadLibrary()).filter((d) => /\/3d\.ifcx$/.test(d.file) && /31-kozijnen/.test(d.file));
-  assert.equal(models.length, families.length + 10);
+  assert.equal(models.length, families.length + 13);
   for (const { file, content } of models) {
     const { data } = JSON.parse(content);
     const types = data.filter((n) => /\/types\/[^/]+$/.test(n.path));
     assert.ok(types.length, file);
     for (const type of types) {
-      assert.match(type.attributes['bsi::ifc::class'].code, /^Ifc(Door|Window|CurtainWall|Member)$/);
+      assert.match(type.attributes['bsi::ifc::class'].code, /^Ifc(Door|Window|CurtainWall|Member|ShadingDevice)$/);
       const body = data.find((n) => n.path === type.children.body);
       assert.ok(Object.keys(body.children).length > 0);
       // One class for the whole: a body with its own class would count as a second element.

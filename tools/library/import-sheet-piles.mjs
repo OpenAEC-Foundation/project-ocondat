@@ -11,6 +11,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize, sha256 } from './src/ifcx.mjs';
 import { updateCollection } from './src/collection.mjs';
+import { nlcsOf } from './src/coding.mjs';
 
 const root = new URL('../../', import.meta.url);
 const VERSION = '1.0.0';
@@ -181,6 +182,7 @@ export function build() {
           'openaec::library::classification': [
             { system: 'IFC 4.3', code: 'IfcArbitraryClosedProfileDef', uri: `${IFC_DOCS}IfcArbitraryClosedProfileDef.htm`, reason: 'bSDD bevat geen profieldefinities.' },
             { system: 'NL-SfB 2005', reason: 'Een profiel is geen bouwdeel; de code hoort bij het element dat het gebruikt.' },
+            nlcsOf(id),
           ],
           'openaec::library::provenance': provenance(manufacturer, left),
           'openaec::parametric::parameters': parameters,

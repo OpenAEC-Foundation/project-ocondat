@@ -5,6 +5,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { updateCollection } from './src/collection.mjs';
+import { nlcsOf } from './src/coding.mjs';
 
 const root = new URL('../../', import.meta.url);
 export const VERSION = '1.0.0';
@@ -305,7 +306,8 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
         'openaec::library::family': { id: `nl-${id}`, version: VERSION, status: 'proof', category, region: 'NL', license: 'CC-BY-4.0', licenseStatus: 'final', lod, ...(material ? { material } : {}), preview },
         'openaec::library::names': T(...name),
         'openaec::library::descriptions': T(...text),
-        'openaec::library::classification': classification,
+        // The code of the Dutch CAD standard for civil works, where the whole family has one.
+        'openaec::library::classification': [...classification, ...(nlcsOf(`nl-${id}`) ? [nlcsOf(`nl-${id}`)] : [])],
         'openaec::library::provenance': { source: sources[0].name, rights: 'own', sources, note },
         ...(colours ? { 'openaec::library::appearance': finishes(colours) } : {}),
         'openaec::parametric::parameters': parameters,
@@ -319,6 +321,7 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
         'openaec::label': t.name,
         'openaec::library::names': t.names,
         'openaec::library::type': { id: t.id, family: path, status: 'active', aliases: t.aliases, values: Object.entries(t.values).map(valueOf) },
+        ...(t.classification ? { 'openaec::library::classification': t.classification } : {}),
         ...(t.shape ? { 'openaec::library::shape': t.shape } : {}),
         ...(t.colours ? { 'openaec::library::appearance': finishes(t.colours) } : {}),
       },
@@ -326,6 +329,7 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
   }) };
 }
 export const build = () => FAMILIES.map(documentOf);
+export { BARS, CAGE, EXAMPLE, PILE, PLATE, STRANDS, TOE, cage, disc, family, head, prestressed, source, standing, upright };
 export { B, D, H, IFC, L, LONG, NLSFB, PLACE, RECT, ROUND, SFB, T, along, box, count, free, node, size, turnUp, type };
 
 /** Write families to their folders and list them in the collection. */

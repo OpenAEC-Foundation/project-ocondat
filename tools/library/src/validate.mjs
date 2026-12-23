@@ -54,6 +54,13 @@ export function checkFamily(family, document, materials) {
   return problems;
 }
 
+/** A code of a system that the library has a list of must be on that list. */
+export function checkCodes(families, codeLists) {
+  const known = new Map(codeLists.map(({ list }) => [list.system, new Set(list.codes.map((c) => c.code))]));
+  return families.flatMap((f) => [f, ...f.types]).flatMap(({ path, classification }) => classification
+    .filter((c) => known.has(c.system) && !known.get(c.system).has(c.code)).map((c) => `${path}: ${c.system} has no code ${c.code}`));
+}
+
 /** A generic part and the products of suppliers must point at each other. */
 export function checkProducts(families) {
   const types = new Map(families.flatMap((f) => f.types.map((t) => [t.path, t])));
