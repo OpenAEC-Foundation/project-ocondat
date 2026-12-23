@@ -134,10 +134,10 @@ function shortBody(family, type) {
   const member = ['beams', 'columns', 'timber', 'foundations'].includes(family.identity.category) && family.parameters.some((p) => p.name === 'L' && p.role === 'instance')
     // A pile keeps its length: its tip, its cage and its head belong to it.
     && !result.solids.some((s) => s.phase);
-  // On sanitary ware and services a bar is a rail, a leg or a hose: that keeps its length.
+  // On sanitary ware, stairs, hardware and services a bar is a rail, a leg or a hose: that keeps its length.
   // A build-up opened in steps, so that all its layers show.
   if (result.solids.some((s) => s.rank !== undefined)) return opened(result.solids);
-  if (!drawnOut && !member) return ['plumbing', 'electrical', 'ventilation', 'furniture'].includes(family.identity.category) ? result.solids : shortBars(result.solids);
+  if (!drawnOut && !member) return ['plumbing', 'electrical', 'ventilation', 'furniture', 'stairs', 'windows'].includes(family.identity.category) ? result.solids : shortBars(result.solids);
   const loops = [...result.profiles.flatMap((p) => p.loops), ...result.solids.flatMap((s) => (s.outline ? [s.outline] : []))];
   if (!loops.length) return shortBars(bodyOf(result, family));
   const across = (i) => { const all = loops.flatMap((loop) => loop.map((c) => c[i])); return Math.max(...all) - Math.min(...all); };

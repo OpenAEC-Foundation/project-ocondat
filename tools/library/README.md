@@ -17,8 +17,10 @@ python -m http.server 8791 --directory dist   # daarna http://localhost:8791/lib
 Controle met IFCX Explorer:
 
 ```sh
-node tools/library/package.mjs <nieuwe-map> <map-van-ifcx-explorer>
-ifcx-reference validate <nieuwe-map>
+node tools/library/package.mjs <nieuwe-map-2d> <map-van-ifcx-explorer> 2d   # bronnen en tekeningen
+node tools/library/package.mjs <nieuwe-map-3d> <map-van-ifcx-explorer> 3d   # bronnen en modellen
+ifcx-reference validate <nieuwe-map-2d>
+ifcx-reference validate <nieuwe-map-3d>
 ```
 
 ## Wat is bron en wat is gemaakt
