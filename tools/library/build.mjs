@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readFamily, resolve } from './src/engine.mjs';
-import { behindOf, castPieces, checkDetail, compose, familyPath, jointsOf, readDetail } from './src/detail.mjs';
+import { behindOf, castPieces, checkDetail, compose, familiesOf, familyPath, hiddenOf, jointsOf, readDetail } from './src/detail.mjs';
 import { besidePiles, breakLines, cutLine, cutOff, frameOf, measuresOf, textsOf, textWords, wordsOf } from './src/sheet.mjs';
 import { sectionStyle } from './src/hatch.mjs';
 import { IFCCAD_ID, SCHEMA_ID, detailDrawing, header, readMaterials, representations, serialize, sha256 } from './src/ifcx.mjs';
@@ -73,8 +73,9 @@ function sheetLines(detail, parts, behind, breaks) {
   return [
     ...parts.flatMap((part) => jointsOf(part, detail).flatMap(([a, b, c, d]) => (c - a > d - b ? [[[a, b], [c, b]], [[a, d], [c, d]]] : [[[a, b], [a, d]], [[c, b], [c, d]]]).map((points) => ({ layer: 'elevation', points, link: part.component.path })))),
     ...behind.flatMap((b) => b.lines.map((l) => cutLine(l, detail)).filter(Boolean).map((points) => ({ layer: 'elevation', points, link: b.component.path }))),
+    ...parts.flatMap((part) => (hiddenOf(part) ?? []).map((l) => cutLine(l, detail)).filter(Boolean).map((points) => ({ layer: 'hidden', points, link: part.component.path }))),
     ...breaks.map(({ points }) => ({ layer: 'break', points })),
-    ...breaks.filter((b) => b.pile).flatMap((b) => [{ layer: 'break', points: b.lens, closed: true }, { layer: 'break', points: b.head }]),
+    ...breaks.filter((b) => b.pile).flatMap((b) => [{ layer: 'break', points: b.lens, closed: true }, { layer: 'hidden', points: b.head }]),
     ...measures.lines.map(({ kind, points, closed, link }) => ({ layer: kind, points, closed, ...(link ? { link: `${detail.path}/${link}` } : {}) })),
     ...measures.texts.map(({ kind, text, at, height, align, turned, link }) => ({ layer: kind, text: [text], at, height, attachment: align === 'middle' ? 'bottomCenter' : 'bottomLeft', turned, ...(link ? { link: `${detail.path}/${link}` } : {}) })),
     ...lists.flatMap((l) => [
@@ -103,7 +104,7 @@ export function derivedFiles(library) {
     const breaks = breakLines(detail, parts, behind);
     const cast = castPieces(parts);
     const own = (part, loops) => { const piece = cast.find((c) => c.parts.includes(part)); return !piece ? loops : piece.parts[0] === part ? piece.loops : []; };
-    const profiles = parts.flatMap((part) => part.profiles.map((p) => {
+    const profiles = parts.filter((p) => !hiddenOf(p)).flatMap((part) => part.profiles.map((p) => {
       const { hatch } = sectionStyle(part.family, { material: p.material, grain: p.grain }, library.materials, library.hatches);
       return { ...p, loops: p.open ? p.loops : own(part, p.loops).flatMap((loop) => (part.component.group === 'ground' ? besidePiles(loop, breaks) : [loop])).map((loop) => cutOff(loop, breaks, part)).filter((loop) => loop.length > 2), layer: library.materials.get(p.material)?.category === 'insulation' ? 'insulation' : 'section', ...(hatch ? { hatch } : {}), depicts: part.component.type };
     }));
@@ -265,7 +266,7 @@ function writeDist(library, derived, target) {
       id: detail.id, path: detail.path, version: detail.version, number: detail.number, subject: detail.subject, status: detail.status, license: detail.license,
       names: Object.fromEntries(detail.names.map((n) => [n.language, n.text])),
       descriptions: Object.fromEntries(detail.descriptions.map((n) => [n.language, n.text])),
-      families: [...new Set([...detail.source.components, ...detail.source.behind].map((c) => familyPath(c.type)))],
+      families: familiesOf(detail.source),
       uses: [...new Set([...detail.source.components, ...detail.source.behind].map((c) => c.type))],
       files: { detail: publish(`${base}/detail.ifcx`, text), '2d': publish(`${base}/2d.ifcx`, derived.find((d) => d.file === `${dirname(file)}/2d.ifcx`).content) },
     };

@@ -1,17 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { behindOf, compose, layersAlong, solidsOf } from '../src/detail.mjs';
+import { behindOf, compose, layersAlong, solidsOf, vary } from '../src/detail.mjs';
 import { breakLines, cutOff, frameOf, levelsOf, measuresOf, paperOf, textWidth, wordsOf } from '../src/sheet.mjs';
 import { meshOf, volumeOf } from '../src/geometry.mjs';
 import { details, DRAWINGS, families, json, SLOPED, structural, texts, VIEWS } from './drawings.mjs';
 
-const markOf = (d, note) => d.all.find((p) => p.component.id === note.component)?.component.mark?.[0].text ?? '';
+// The bars above and below in a beam have a note each.
+const markOf = (d, note) => { const c = d.all.find((p) => p.component.id === note.component)?.component; return `${c?.mark?.[0].text ?? ''} ${c?.type.includes('/wapeningsdoorsnede/') ? c.position[1] : ''}`; };
 
 test('every type that shows is named once: in a build-up or in a note', () => {
   for (const d of details) for (const shown of VIEWS) {
     const { lists, notes } = texts(d, shown);
     const listed = new Set(lists.flatMap((l) => l.rows.map((r) => r.type).filter(Boolean)));
-    const types = new Set(d.all.filter(shown).map((p) => `${p.component.type} ${p.component.mark?.[0].text ?? ''}`));
+    const types = new Set(d.all.filter((p) => shown(p) && p.component.group !== 'core').map((p) => `${p.component.type} ${p.component.mark?.[0].text ?? ''}`));
     const own = notes.filter((n) => !n.behind);
     // A foil under another layer has no spot of its own to point at.
     assert.ok(listed.size + own.length >= types.size - 1, `${d.detail.id}: ${listed.size} + ${own.length} for ${types.size} types`);
@@ -90,7 +91,7 @@ test('dimensions add up, and everything beside the detail stays on the sheet and
   for (const [d, views] of DRAWINGS) for (const shown of views) for (const language of ['nl', 'en']) {
     const { detail, all } = d;
     const { frame, block, chains } = paperOf(detail, all);
-    assert.ok(chains.length || SLOPED(d), `${detail.id} has no dimensions`);
+    assert.ok(chains.length || !detail.buildUps.length || SLOPED(d) || (detail.style === 'structural' && all.length < 4), `${detail.id} has no dimensions`);
     const { lines, texts, marks } = measuresOf(detail, all, shown, language);
     for (const c of chains) {
       const own = texts.filter((t) => t.buildUp === c.buildUp).map((t) => Number(t.text.replace(',', '.')));
@@ -124,17 +125,19 @@ test('levels follow the components they name', () => {
   assert.match(levelsOf(detail, compose(detail, families), 'en')[1].text, /0\.090 {2}top of bare floor/);
 });
 
+// Room is not a body, and cores that lie lengthwise in a slab are drawn as lines only.
+const ROOM = /\/(kruipruimte\/|kanaal\/types\/kop-)/;
 test('the model has a closed body for every section of the detail', () => {
   for (const { detail, all } of details) for (const opened of [true, false]) {
     const solids = solidsOf(detail, all, { opened });
-    assert.equal(new Set(solids.map((s) => s.part)).size, all.filter((p) => p.profiles.some((q) => !q.open)).length);
+    assert.equal(new Set(solids.map((s) => s.part)).size, all.filter((p) => p.profiles.some((q) => !q.open) && !ROOM.test(p.component.type)).length);
     for (const s of solids) assert.ok(volumeOf(meshOf(s)) > 0, `${detail.id}: ${s.id}`);
   }
 });
 
-test('the structural view is at 1:20, without soil and with its insulation', () => {
+test('the structural view is at 1:20, with only what bears or loads', () => {
   assert.equal(structural.scale, 20);
-  assert.ok(structural.full.includes('insulation') && ![...structural.full, ...structural.faint].includes('ground'));
+  for (const group of ['insulation', 'finish', 'ground', 'foil']) assert.ok(![...structural.full, ...structural.faint].includes(group), group);
 });
 
 test('the drawing file holds the notes, each linked to its component', () => {
@@ -148,5 +151,16 @@ test('the drawing file holds the notes, each linked to its component', () => {
     assert.equal(linked.length, texts(d).notes.length + texts(d).lists.flatMap((l) => l.rows).filter((r) => r.component).length);
     const paths = new Set([...detail.components, ...detail.behind].map((c) => `${detail.path}/${c.id}`));
     for (const target of linked) assert.ok(paths.has(target), target);
+  }
+});
+
+test('no core sticks out beside its slab in the model', () => {
+  const { detail } = details.find((d) => d.detail.id === 'fundering-ks-langsgevel');
+  for (const values of [{}, { binnenblad: 2 }, { wanddikte: 150 }]) {
+    const own = vary(detail, values);
+    const all = compose(own, families);
+    const solids = solidsOf(own, all);
+    const reach = (type) => Math.min(...solids.filter((s) => all.find((p) => p.component.id === s.part).component.type.includes(type)).flatMap((s) => s.outline.map(([x]) => x)));
+    assert.ok(reach('/kanaal/') >= reach('/betonlaag/types/kanaalplaat-') - 0.1);
   }
 });

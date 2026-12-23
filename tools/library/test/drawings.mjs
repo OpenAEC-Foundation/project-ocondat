@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { readFamily } from '../src/engine.mjs';
-import { behindOf, compose, readDetail } from '../src/detail.mjs';
+import { behindOf, compose, forView, readDetail, shownAs } from '../src/detail.mjs';
 import { measuresOf, paperOf, textsOf, textWidth, textWords } from '../src/sheet.mjs';
 
 const library = new URL('../../../library/', import.meta.url);
@@ -16,8 +16,8 @@ export const VIEWS = [() => true, (p) => ['structure', 'timber', 'connector'].in
 export const SLOPED = (d) => d.all.some((p) => p.component.rotation % 90);
 /** The structural view has a scale of its own. */
 export const structural = json('nl/details/views.ifcx').data.map((n) => n.attributes['openaec::detail::view']).find((v) => v.id === 'constructief');
-const STRUCTURAL = (p) => structural.full.includes(p.component.group);
-const small = details.map((d) => ({ ...d, detail: { ...d.detail, scale: structural.scale } }));
+const STRUCTURAL = (p) => shownAs(structural, p) === 'full';
+const small = details.map((d) => { const own = forView(d.detail, d.all, structural); return { ...d, detail: own.detail, all: own.parts }; });
 export const DRAWINGS = [...details.map((d) => [d, VIEWS]), ...small.map((d) => [d, [STRUCTURAL]])];
 const cache = new Map();
 export const texts = (d, shown = VIEWS[0], marked = shown, extra = []) => {

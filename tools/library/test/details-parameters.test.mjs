@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadLibrary } from '../build.mjs';
-import { buildUp, compose, defaultsOf, vary } from '../src/detail.mjs';
+import { buildUp, compose, defaultsOf, offered, settled, vary } from '../src/detail.mjs';
 
 const library = loadLibrary();
 const families = new Map(library.families.map((f) => [f.family.path, f.family]));
@@ -18,7 +18,7 @@ test('a thicker layer makes its build-up thicker by as much', () => {
   for (const [id, name, line] of cases) {
     const detail = find(id);
     const p = detail.parameters.find((x) => x.name === name);
-    for (const { value } of p.choices) assert.ok(Math.abs(thickness(make(detail, { [name]: value }), line) - thickness(make(detail, {}), line) - (value - p.default)) < 0.01, `${id}: ${name} = ${value}`);
+    for (const { value } of offered(p, settled(detail, {}))) assert.ok(Math.abs(thickness(make(detail, { [name]: value }), line) - thickness(make(detail, {}), line) - (value - p.default)) < 0.01, `${id}: ${name} = ${value}`);
   }
   const wall = find('verdiepingsvloer-ks-woningscheiding');
   assert.equal(Math.round(thickness(make(wall, { wand: 150 }), 'woningscheidende-wand') - thickness(make(wall, {}), 'woningscheidende-wand')), 60);
@@ -27,15 +27,48 @@ test('a thicker layer makes its build-up thicker by as much', () => {
 test('every foundation bears its insulated floor on nibs, 10 mm clear of the beam', () => {
   const box = (p) => { const y = p.profiles.flatMap((q) => q.loops.flat()).map((q) => q[1]); return [Math.min(...y), Math.max(...y)]; };
   const list = library.details.filter(({ detail }) => detail.subject === 'foundation');
-  assert.equal(list.length, 6);
+  assert.equal(list.length, 9);
   for (const { detail } of list) for (const vloerisolatie of [100, 150, 250]) {
     const { detail: own, parts } = make(detail, { vloerisolatie });
     const at = (part) => box(parts.find((p) => p.component.type.includes(part)));
     const [slab, eps, nib, beam] = ['/kanaalplaat-', '/eps-', '/oplegnok/', '/funderingsbalk/'].map(at);
-    assert.deepEqual([slab[0] - eps[1], eps[0] - beam[1], nib[0] - beam[1], slab[0] - nib[1], eps[1] - eps[0]].map(Math.round), [0, 10, 10, 0, vloerisolatie], detail.id);
+    // Thinner insulation leaves the beam where it is; a filling closes what is left below it.
+    const fill = parts.find((p) => p.component.type.includes('/opvulling/'));
+    const extra = fill ? box(fill)[1] - box(fill)[0] : 0;
+    assert.deepEqual([slab[0] - eps[1], eps[0] - beam[1], nib[0] - beam[1], slab[0] - nib[1], eps[1] - eps[0]].map(Math.round), [0, 10 + Math.round(extra), 10, 0, vloerisolatie], detail.id);
     assert.deepEqual(own.levels.filter((l) => l.component === 'funderingsbalk-1').map((l) => l.edge), ['top', 'bottom'], detail.id);
     const bars = parts.filter((p) => p.component.type.endsWith('/wapeningsdoorsnede/types/b500-16'));
     assert.deepEqual([bars.length, parts.filter((p) => p.component.type.includes('beugel/')).length], [8, 2], detail.id);
+  }
+});
+
+test('the beam takes the width and the level that are asked, and its cage goes along', () => {
+  const box = (p) => [0, 1].flatMap((k) => { const v = p.profiles.flatMap((q) => q.loops.flat()).map((q) => q[k]); return [Math.min(...v), Math.max(...v)]; });
+  for (const { detail } of library.details.filter(({ detail: d }) => d.subject === 'foundation')) {
+    const { parts } = make(detail, { balkbreedte: 800, balkpeil: 530 });
+    const one = (part) => box(parts.find((p) => p.component.type.includes(part)));
+    const [beam, link, nib, fill] = ['/funderingsbalk/', '/beugel/', '/oplegnok/', '/opvulling/'].map(one);
+    assert.equal(beam[1] - beam[0], 800, detail.id);
+    assert.ok(Math.abs(link[0] - beam[0] - 35) < 0.01 && Math.abs(beam[1] - link[1] - 35) < 0.01, detail.id);
+    assert.equal(Math.round(nib[3] - nib[2]), Math.round(box(make(detail, {}).parts.find((p) => p.component.type.includes('/oplegnok/')))[3] - box(make(detail, {}).parts.find((p) => p.component.type.includes('/oplegnok/')))[2]) + 100, detail.id);
+    assert.equal(Math.round(fill[3] - fill[2]), 100, detail.id);
+  }
+});
+
+test('the inner leaf is a choice: in cast concrete the wall stands on a wider beam', () => {
+  for (const id of ['fundering-ks-langsgevel', 'fundering-ks-kopgevel']) {
+    const has = (values, part) => make(find(id), values).parts.filter((p) => p.component.type.includes(part));
+    assert.ok(has({}, '/kalkzandsteen-').length && !has({}, '/wand-gestort-').length, id);
+    assert.ok(has({ binnenblad: 1 }, '/poriso-').length, id);
+    assert.ok(has({ binnenblad: 2 }, '/wand-gestort-').length && !has({ binnenblad: 2 }, '/kimblok-').length, id);
+    assert.ok(Number(has({ binnenblad: 2 }, '/funderingsbalk/')[0].component.type.match(/(\d+)x/)[1]) > 500, id);
+  }
+});
+
+test('double and triple glazing show every pane', () => {
+  for (const [value, panes] of [[0, 2], [1, 3]]) for (const id of ['kozijn-ks-onderdorpel', 'dakraam-hellend-dak']) {
+    const glass = make(find(id), { beglazing: value }).parts.find((p) => p.component.type.includes('/isolatieglas/'));
+    assert.equal(glass.profiles.filter((p) => p.material === 'glas-helder').length, panes, id);
   }
 });
 
