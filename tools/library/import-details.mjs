@@ -9,6 +9,7 @@ import { DETAIL_SCHEMA_ID, build as buildLayers } from './import-layers.mjs';
 import { compose, readDetail } from './src/detail.mjs';
 import { rowHouses } from './details-row-houses.mjs';
 import { placeOf } from './housing-places.mjs';
+import { renovation } from './details-renovation.mjs';
 
 const root = new URL('../../', import.meta.url);
 const VERSION = '1.5.0';
@@ -817,6 +818,7 @@ const DETAILS = [
     notes: [['De temperatuur in het trappenhuis is niet bekend. Daarom is er geen psi-waarde berekend.', 'The temperature in the stairwell is not known, so no psi value was calculated.'], ['Het afschot is niet getekend.', 'The fall is not drawn.'], ['Het materiaal van de dakisolatie en van de strook in de spouw is een aanname: steenwol.', 'The material of the roof insulation and of the strip in the cavity is an assumption: stone wool.'], ADDED],
   },
   ...rowHouses({ cores, flat, up, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, MASONRY_ONLY: MASONRY, CAST, AT_NIBS, screw, fixed, bolted, DOWN, LEFT, RIGHT, INSIDE, OUTSIDE, NOTES: { GROUND, REBAR, NIBS, FORMWORK, STUDS, GRIT } }).map((d) => ({ ...d, ...placeOf(d.id, d.shell) })),
+  ...renovation({ flat, up, cores, beyond, line, level, OVER, UNDER, PEIL }),
 ];
 
 const state = (full, faint = []) => ({ full, faint });
@@ -836,7 +838,7 @@ function detail(given) {
   return write(given);
 }
 
-function write({ made, choices = {}, stretch, shell, beam, own: mine, bearing = false, least, id, number, place, systems, breaks, plane = 'vertical', scale = 5, subject, names, text, frame, parts, behind = [], buildUps, levels, junctions, heat, notes, sizes }) {
+function write({ made, choices = {}, stretch, shell, beam, own: mine, bearing = false, least, id, number, place, systems, breaks, plane = 'vertical', scale = 5, subject, names, text, frame, parts, behind = [], demolished, buildUps, levels, junctions, heat, notes, sizes }) {
   const path = `${HOME}/${id}`;
   const counts = {};
   const rows = parts.map((p) => {
@@ -879,24 +881,24 @@ function write({ made, choices = {}, stretch, shell, beam, own: mine, bearing = 
         'openaec::library::names': T(...names),
         'openaec::library::descriptions': T(...text),
         'openaec::library::provenance': mine
-          ? { source: 'Eigen principedetails voor seriematige woningbouw', rights: 'own', note: 'Opgezet uit onderdelen van de bibliotheek, met gangbare maten.' }
+          ? { source: `Eigen principedetails voor ${number.startsWith('V-') ? 'verbouw' : 'seriematige woningbouw'}`, rights: 'own', note: 'Opgezet uit onderdelen van de bibliotheek, met gangbare maten.' }
           : { source: 'Principedetails van 3BM voor appartementen in CLT en HSB', rights: 'own', note: 'Opnieuw opgezet uit onderdelen van de bibliotheek; maten afgerond op hele millimeters.' },
-        'openaec::detail': { id, version: VERSION, status: 'proof', subject, plane, license: 'CC-BY-4.0', number, ...(place ? { place, systems } : {}), scale, frame, breaks, buildUps, ...(own.length ? { parameters: own } : {}), ...(formulas.length ? { formulas } : {}), ...(sizes ? { sizes: sizes.map(({ free, ...s }) => s) } : {}), ...(junctions ? { junctions } : {}), ...window, ...(levels ? { levels } : {}), ...(heat ? { heat: { ...heat, ...alone } } : {}), notes: [...notes, ...(materials.spouwisolatie || materials.dakisolatie?.[0].choices.length > 3 ? [MAKERS] : [])].map((n) => T(...n)) },
+        'openaec::detail': { id, version: VERSION, status: 'proof', subject, plane, license: 'CC-BY-4.0', number, ...(place ? { place, systems } : {}), scale, frame, breaks, buildUps, ...(own.length ? { parameters: own } : {}), ...(formulas.length ? { formulas } : {}), ...(sizes ? { sizes: sizes.map(({ free, ...s }) => s) } : {}), ...(junctions ? { junctions } : {}), ...window, ...(levels ? { levels } : {}), ...(demolished ? { demolished } : {}), ...(heat ? { heat: { ...heat, ...alone } } : {}), notes: [...notes, ...(materials.spouwisolatie || materials.dakisolatie?.[0].choices.length > 3 ? [MAKERS] : [])].map((n) => T(...n)) },
       },
     }, ...rows.map((r) => ({
       path: `${path}/${r.id}`,
       attributes: {
         'openaec::detail::component': {
-          type: typeOf(r.ref).path, group: r.group, position: r.position,
+          type: typeOf(r.ref).path, group: r.group, ...(r.state ? { state: r.state } : {}), position: r.position,
           ...(r.rotation ? { rotation: r.rotation } : {}), ...(r.mirror ? { mirror: true } : {}),
           ...(r.grain ? { grain: r.grain } : {}), ...(r.mark ? { mark: T(...r.mark) } : {}), ...(r.when ? { when: r.when } : {}), ...(r.formulas?.length ? { formulas: r.formulas } : {}), ...(r.typeBy ? { typeBy: pathBy(r.typeBy) } : {}),
           ...(r.variants ? { variants: r.variants.map(({ when, typeBy }) => ({ when, typeBy: pathBy(typeBy) })) } : {}),
           ...(Object.keys(r.values).length ? { values: Object.entries(r.values).map(([parameter, number]) => ({ parameter, number })) } : {}),
         },
       },
-    })), ...beyondRows.map(({ id: name, when, typeBy, formulas: moves, ref, group, seen, along, position, length, mirror, rotation, values }) => ({
+    })), ...beyondRows.map(({ id: name, state, when, typeBy, formulas: moves, ref, group, seen, along, position, length, mirror, rotation, values }) => ({
       path: `${path}/${name}`,
-      attributes: { 'openaec::detail::behind': { type: typeOf(ref).path, group, seen, along, position, length, ...(rotation ? { rotation } : {}), ...(mirror ? { mirror: true } : {}), ...(values ? { values: Object.entries(values).map(([parameter, number]) => ({ parameter, number })) } : {}), ...(when ? { when } : {}), ...(moves?.length ? { formulas: moves } : {}), ...(typeBy ? { typeBy: pathBy(typeBy) } : {}) } },
+      attributes: { 'openaec::detail::behind': { type: typeOf(ref).path, group, ...(state ? { state } : {}), seen, along, position, length, ...(rotation ? { rotation } : {}), ...(mirror ? { mirror: true } : {}), ...(values ? { values: Object.entries(values).map(([parameter, number]) => ({ parameter, number })) } : {}), ...(when ? { when } : {}), ...(moves?.length ? { formulas: moves } : {}), ...(typeBy ? { typeBy: pathBy(typeBy) } : {}) } },
     }))],
   }) };
 }

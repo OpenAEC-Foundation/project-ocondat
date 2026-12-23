@@ -6,7 +6,7 @@ import { meshOf, volumeOf } from '../src/geometry.mjs';
 import { details, DRAWINGS, families, json, SLOPED, structural, texts, VIEWS } from './drawings.mjs';
 
 // The bars above and below in a beam have a note each.
-const markOf = (d, note) => { const c = d.all.find((p) => p.component.id === note.component)?.component; return `${c?.mark?.[0].text ?? ''} ${c?.type.includes('/wapeningsdoorsnede/') ? c.position[1] : ''}`; };
+const markOf = (d, note) => { const c = d.all.find((p) => p.component.id === note.component)?.component; return `${note.lines.some((l) => l.includes('bestaand')) ? 'existing' : ''} ${c?.mark?.[0].text ?? ''} ${c?.type.includes('/wapeningsdoorsnede/') ? c.position[1] : ''}`; };
 
 test('every type that shows is named once: in a build-up or in a note', () => {
   for (const d of details) for (const shown of VIEWS) {
@@ -112,7 +112,9 @@ test('dimensions add up, and everything beside the detail stays on the sheet and
       assert.ok(box[2] < block[0] || box[1] > block[3], `${detail.id}: ${text} lies on the title block`);
       for (const other of boxes) if (other.box !== box) assert.ok(box[0] >= other.box[2] || box[2] <= other.box[0] || box[1] >= other.box[3] || box[3] <= other.box[1], `${detail.id}: ${text} lies on ${other.text}`);
     }
-    for (const m of marks) for (const l of lines.filter((x) => x.kind === 'dimension')) for (const [x, y] of l.points) assert.ok(!(x > m.box[0] && x < m.box[2] && y > m.box[1] && y < m.box[3]), `${detail.id}: a level lies on a dimension`);
+    // On a structural sheet the chain of heights stands at the start of the level lines, so its ends reach just into them.
+    const lead = detail.style === 'structural' ? 1.5 * detail.scale : 0;
+    for (const m of marks) for (const l of lines.filter((x) => x.kind === 'dimension')) for (const [x, y] of l.points) assert.ok(!(x > m.box[0] + lead && x < m.box[2] && y > m.box[1] && y < m.box[3]), `${detail.id}: a level lies on a dimension`);
   }
 });
 

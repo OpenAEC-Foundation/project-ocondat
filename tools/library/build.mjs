@@ -70,7 +70,7 @@ function sheetLines(detail, parts, behind, breaks) {
   const sheet = frameOf(detail, parts, wordsOf(detail, 'Bouwkundig'));
   const [x0, y0, x1, y1] = sheet.frame;
   const measures = measuresOf(detail, parts);
-  const { lists, notes } = textsOf(detail, parts, { behind, words: textWords('nl') });
+  const { lists, notes, legend } = textsOf(detail, parts, { behind, words: textWords('nl') });
   const write = (text, at, height, attachment = 'bottomLeft', link = null) => ({ layer: 'note', text: [text], at, height, attachment, ...(link ? { link: `${detail.path}/${link}` } : {}) });
   return [
     ...parts.flatMap((part) => jointsOf(part, detail).flatMap(([a, b, c, d]) => (c - a > d - b ? [[[a, b], [c, b]], [[a, d], [c, d]]] : [[[a, b], [a, d]], [[c, b], [c, d]]]).map((points) => ({ layer: 'elevation', points, link: part.component.path })))),
@@ -78,7 +78,7 @@ function sheetLines(detail, parts, behind, breaks) {
     ...parts.flatMap((part) => (hiddenOf(part) ?? []).map((l) => cutLine(l, detail)).filter(Boolean).map((points) => ({ layer: 'hidden', points, link: part.component.path }))),
     ...breaks.map(({ points }) => ({ layer: 'break', points })),
     ...breaks.filter((b) => b.pile).flatMap((b) => [{ layer: 'break', points: b.lens, closed: true }, { layer: 'hidden', points: b.head }]),
-    ...measures.lines.map(({ kind, points, closed, link }) => ({ layer: kind, points, closed, ...(link ? { link: `${detail.path}/${link}` } : {}) })),
+    ...measures.lines.map(({ kind, points, closed, link }) => ({ layer: kind === 'demolished' ? 'hidden' : kind, points, closed, ...(link ? { link: `${detail.path}/${link}` } : {}) })),
     ...measures.texts.map(({ kind, text, at, height, align, turned, link }) => ({ layer: kind, text: [text], at, height, attachment: align === 'middle' ? 'bottomCenter' : 'bottomLeft', turned, ...(link ? { link: `${detail.path}/${link}` } : {}) })),
     ...lists.flatMap((l) => [
       ...l.lines.map((points) => ({ layer: 'note', points })),
@@ -90,6 +90,7 @@ function sheetLines(detail, parts, behind, breaks) {
       const link = `${detail.path}/${n.component}`;
       return [{ layer: 'note', points: n.leader, link }, { layer: 'note', text: n.lines, at: n.at, height: n.height, attachment: n.side === 'left' ? 'middleRight' : 'middleLeft', link }];
     }),
+    ...legend.flatMap((l) => [{ layer: l.sample === 'demolished' ? 'hidden' : 'note', points: [[l.at[0], l.at[1] + l.height / 2], [l.at[0] + 12 * detail.scale, l.at[1] + l.height / 2]] }, write(l.meaning, l.end, l.height)]),
     { layer: 'sheet', points: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], closed: true },
     ...sheet.lines.map((points) => ({ layer: 'sheet', points })),
     ...sheet.texts.map((t) => ({ layer: 'sheet', text: [t.text], at: t.at, height: t.height, attachment: t.align === 'end' ? 'bottomRight' : 'bottomLeft' })),
