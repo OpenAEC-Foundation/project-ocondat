@@ -55,7 +55,7 @@ const FAMILIES = {
   fasteners: ['nl-schroef-torx', 'nl-bout-moer', 'nl-doorsteekanker'],
   services: ['nl-liftkooi', 'nl-zonnepaneel'],
   ventilation: ['nl-bocht-rond', 'nl-t-stuk-rechthoekig', 'nl-dakkap'],
-  plumbing: ['nl-wandcloset', 'nl-afsluiter', 'nl-bocht-koper'],
+  plumbing: ['nl-toilet-inbouwreservoir', 'nl-wastafel', 'nl-afsluiter'],
   electrical: ['nl-bocht-kabelgoot', 'nl-wandcontactdoos', 'nl-armatuur-paneel'],
   floors: ['nl-kanaalplaatvloer', 'nl-bollenplaatvloer'],
   roofs: ['nl-dakplaat-staal'],

@@ -47,7 +47,7 @@ test('a rectangular bend has the volume of its four sheets', () => {
   near(volume, 2 * ring(100, 500) + 298 * (ring(100, 101) + ring(499, 500)), 5e-3);
 });
 
-test('the walls of a bend stand on the edges of its bottom, and a toilet hangs on the wall', () => {
+test('the walls of a bend stand on the edges of its bottom', () => {
   for (const [id, inner, outer] of [['bocht-rechthoekig', 'binnenwand', 'buitenwand'], ['bocht-kabelgoot', 'binnenrand', 'buitenrand']]) {
     const solids = solidsOf(id, id === 'bocht-kabelgoot' ? '300x60' : '400x300');
     const [floor, small, large] = ['bodem', inner, outer].map((name) => solids.filter((s) => s.id === name));
@@ -57,7 +57,6 @@ test('the walls of a bend stand on the edges of its bottom, and a toilet hangs o
       assert.ok(Math.abs(extent(floor, i)[0]) < 1e-6 && Math.abs(extent(small, i)[0]) < 1e-6);
     }
   }
-  for (const s of solidsOf('wandcloset', '355x530')) { const [y0, y1] = extent([s], 1); assert.ok(y0 > -1e-6 && y1 < 530 + 1e-6, s.id); }
 });
 
 test('a longer ladder gets more rungs, and a manifold one connection per circuit', () => {

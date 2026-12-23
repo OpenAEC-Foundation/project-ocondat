@@ -294,7 +294,9 @@ const SERVICES = [
 export const FAMILIES = [...FOUNDATIONS, ...STRUCTURE, ...STAIRS, ...MASONRY, ...FASTENERS, ...FINISHES, ...SERVICES];
 
 const valueOf = ([parameter, v]) => ({ parameter, ...(typeof v === 'number' ? { number: v } : { text: v }) });
-export function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types, sources, note }) {
+/** Colours of parts as red, green, blue and, if wanted, how much they shine; all from 0 to 1. */
+const finishes = (colours) => Object.entries(colours).map(([part, [r, g, b, shine]]) => ({ part, colour: [r, g, b], ...(shine === undefined ? {} : { shine }) }));
+export function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types, sources, note, colours }) {
   const path = `/library/nl/${folder}/${id}`;
   return { path, document: serialize({
     header: header(`urn:openaec${path.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
@@ -310,6 +312,7 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
         'openaec::library::descriptions': T(...text),
         'openaec::library::classification': classification,
         'openaec::library::provenance': { source: sources[0].name, rights: 'own', sources, note },
+        ...(colours ? { 'openaec::library::appearance': finishes(colours) } : {}),
         'openaec::parametric::parameters': parameters,
         'openaec::parametric::formulas': [],
         'openaec::parametric::constraints': [],
@@ -321,6 +324,7 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
         'openaec::label': t.name,
         'openaec::library::names': t.names,
         'openaec::library::type': { id: t.id, family: path, status: 'active', aliases: t.aliases, values: Object.entries(t.values).map(valueOf) },
+        ...(t.colours ? { 'openaec::library::appearance': finishes(t.colours) } : {}),
       },
     }))],
   }) };

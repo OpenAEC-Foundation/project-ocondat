@@ -1,5 +1,5 @@
 // Makes the parts of building services: air ducts, pipes, sanitary ware, cable trays,
-// outlets and luminaires. Only sizes were read from the source; the shapes are our own.
+// outlets and luminaires; toilets and basins are in import-sanitary.mjs. Only sizes were read from the source; the shapes are our own.
 //   node tools/library/import-services.mjs
 import { DATE, B, D, H, L, LONG, T, IFC, SFB, along, box, count, free, node, size, turnUp, type, writeFamilies, documentOf } from './import-library-parts.mjs';
 
@@ -36,8 +36,6 @@ const standing = (id, profile, z0, length, material) => node(id, 'standing', { z
 const quarter = (r) => Array.from({ length: 13 }, (_, i) => (i * Math.PI) / 24).map((v) => [`${Math.cos(v).toFixed(6)} * ${r}`, `${Math.sin(v).toFixed(6)} * ${r}`]);
 // An outline is laid round its own middle, so it is put back in its place.
 const sector = (id, inner, outer) => [node(`${id}-vorm`, 'outline', { loops: [...quarter(outer), ...quarter(inner).reverse()] }), node(id, 'place', { dx: `${outer} / 2`, dy: `${outer} / 2` }, { profile: `${id}-vorm` })];
-/** An ellipse as an outline, `w` wide and `l` deep, its back at y = y0. */
-const oval = (id, w, l, y0) => [node(`${id}-vorm`, 'outline', { loops: Array.from({ length: 32 }, (_, i) => (i * Math.PI) / 16).map((v) => [`${(Math.cos(v) / 2).toFixed(6)} * ${w}`, `${(Math.sin(v) / 2).toFixed(6)} * ${l}`]) }), node(id, 'place', { dx: 0, dy: `${y0} + ${l} / 2` }, { profile: `${id}-vorm` })];
 const diameters = (nl, en, list, values = () => ({}), more = () => []) => list.map((d) => type(`${nl} Ø${d}`, `${en} Ø${d}`, { d, ...values(d) }, [`Ø${d}`, `${nl.toLowerCase()} ${d}`, ...more(d)], `d${d}`));
 const rectangles = (nl, en, list, values = () => ({})) => list.map(([b, h]) => type(`${nl} ${b} x ${h}`, `${en} ${b} x ${h}`, { b, h, ...values(b, h) }, [`${b}x${h}`, `${nl.toLowerCase()} ${b}x${h}`]));
 
@@ -134,13 +132,6 @@ const PLUMBING = [
   drain('vloerput', ['Vloerput', 'Floor drain'], ['Vierkante vloerput met een rooster en een aansluiting aan de onderkant.', 'Square floor drain with a grate and a connection at its bottom.'], 'IfcWasteTerminal', 200, '150-50', [size('b', 'b', 'Roostermaat', 'Grate size'), H, size('dp', 'd_p', 'Diameter pot', 'Pot diameter'), D],
     [box('rooster', ['-b/2', 'b/2'], ['-b/2', 'b/2'], [-5, 0], 'staal-rvs'), turnUp('pot', [['-h', 0], ['-h', 'dp/2 - 1'], [-5, 'dp/2 - 1'], [-5, 0]], 'staal-rvs'), turnUp('aansluiting', [['-h - 35', 'd/2 - 2'], ['-h', 'd/2 - 2'], ['-h', 'd/2'], ['-h - 35', 'd/2']], PLAIN)],
     [[150, 70, 150, 50], [200, 100, 150, 75]].map(([b, h, dp, d]) => type(`Vloerput ${b} x ${b}, aansluiting ${d}`, `Floor drain ${b} x ${b}, connection ${d}`, { b, h, dp, d }, [`${b}-${d}`, `putje ${b}x${b}`])), 'De roostermaat, de pot en de aansluiting', 'De pot is als dicht lichaam getekend; het stankslot en de gaten in het rooster staan er niet bij.', 'staal-rvs'),
-  ware('wandcloset', ['Wandcloset', 'Wall-hung toilet'], ['Toiletpot aan de wand met een zitting.', 'Wall-hung toilet bowl with a seat.'], 'IfcSanitaryTerminal', 200, '355x530', [B, size('l', 'd', 'Diepte', 'Depth'), free('zh', 'h', 'Hoogte bovenkant pot', 'Height of the top of the bowl', 420, 350)],
-    [...oval('voet', '0.7 * b', '0.75 * l', 0), standing('pot-onder', 'voet', 'zh - 330', 130, WHITE), ...oval('midden', '0.88 * b', '0.9 * l', 0), standing('pot-midden', 'midden', 'zh - 200', 100, WHITE), ...oval('rand', 'b', 'l', 0), standing('pot-boven', 'rand', 'zh - 100', 100, WHITE), box('achterkant', ['-0.4 * b', '0.4 * b'], [0, '0.35 * l'], ['zh - 330', 'zh'], WHITE), ...oval('zitting-plaats', '1.02 * b', '0.9 * l', '0.1 * l'), standing('zitting', 'zitting-plaats', 'zh', 40, PLAIN)],
-    [[355, 530], [355, 700]].map(([b, l]) => type(`Wandcloset ${b} x ${l}`, `Wall-hung toilet ${b} x ${l}`, { b, l }, [`${b}x${l}`, 'toilet', 'wc', ...(l === 700 ? ['MIVA-toilet'] : [])])), 'De breedte van 355 mm en de hoogte van 420 mm', 'De diepten 530 en, voor een toegankelijk toilet, 700 mm zijn een aanname. De vorm is vereenvoudigd en de kom is niet uitgehold.', WHITE),
-  ware('wastafel', ['Wastafel', 'Washbasin'], ['Rechthoekige wastafel met een uitgeholde kom en een sifon.', 'Rectangular washbasin with a hollow bowl and a trap.'], 'IfcSanitaryTerminal', 200, '600x450', [B, size('l', 'd', 'Diepte', 'Depth'), free('zh', 'h', 'Hoogte bovenkant', 'Height of the top', 900, 600), free('hk', 'h_k', 'Hoogte wastafel', 'Height of the basin', 150, 60), free('r', 'r', 'Breedte rand', 'Rim width', 40, 10)],
-    [box('bodem', ['-b/2', 'b/2'], [0, 'l'], ['zh - hk', 'zh - hk + 25'], WHITE), box('rand-achter', ['-b/2', 'b/2'], [0, '2 * r'], ['zh - hk + 25', 'zh'], WHITE), box('rand-voor', ['-b/2', 'b/2'], ['l - r', 'l'], ['zh - hk + 25', 'zh'], WHITE), box('rand-links', ['-b/2', 'r - b/2'], ['2 * r', 'l - r'], ['zh - hk + 25', 'zh'], WHITE), box('rand-rechts', ['b/2 - r', 'b/2'], ['2 * r', 'l - r'], ['zh - hk + 25', 'zh'], WHITE),
-      box('kraan', [-20, 20], ['r - 15', 'r + 25'], ['zh', 'zh + 90'], 'staal-rvs'), box('uitloop', [-12, 12], ['r + 25', 'r + 130'], ['zh + 65', 'zh + 85'], 'staal-rvs'), node('sifonvorm', 'circle', { d: 60 }), node('sifonplaats', 'place', { dx: 0, dy: 'l/2' }, { profile: 'sifonvorm' }), standing('sifon', 'sifonplaats', 'zh - hk - 160', 160, 'staal-rvs')],
-    [[360, 250], [500, 400], [600, 450]].map(([b, l]) => type(`Wastafel ${b} x ${l}`, `Washbasin ${b} x ${l}`, { b, l }, [`${b}x${l}`, ...(b === 360 ? ['fontein'] : [])])), 'De hoogte van 900 mm', 'De breedte en diepte zijn gangbare maten en geen productreeks. Kraan en sifon zijn een voorbeeld.', WHITE),
   ware('douchebak', ['Douchebak', 'Shower tray'], ['Vlakke douchebak met een opstaande rand en een afvoerplug.', 'Flat shower tray with a raised rim and a waste.'], 'IfcSanitaryTerminal', 200, '900x900', [B, size('l', 'd', 'Diepte', 'Depth'), free('h', 'h', 'Hoogte rand', 'Height of the rim', 40, 10), free('r', 'r', 'Breedte rand', 'Rim width', 50, 10)],
     [box('bodem', ['-b/2', 'b/2'], [0, 'l'], [0, 'h/2'], WHITE), box('voor', ['-b/2', 'b/2'], [0, 'r'], ['h/2', 'h'], WHITE), box('achter', ['-b/2', 'b/2'], ['l - r', 'l'], ['h/2', 'h'], WHITE), box('links', ['-b/2', 'r - b/2'], ['r', 'l - r'], ['h/2', 'h'], WHITE), box('rechts', ['b/2 - r', 'b/2'], ['r', 'l - r'], ['h/2', 'h'], WHITE), node('plugvorm', 'circle', { d: 90 }), node('plugplaats', 'place', { dx: 0, dy: 'l/2' }, { profile: 'plugvorm' }), standing('plug', 'plugplaats', 'h/2', 3, 'staal-rvs')],
     [[800, 800], [900, 900], [900, 1200], [1000, 1000]].map(([b, l]) => type(`Douchebak ${b} x ${l}`, `Shower tray ${b} x ${l}`, { b, l }, [`${b}x${l}`])), 'Het onderdeel', 'De maten zijn gangbare maten en geen productreeks. Het afschot is niet getekend.', WHITE),
@@ -180,7 +171,18 @@ const ELECTRICAL = [
     [[800, 800, 2300], [800, 1000, 2100]].map(([b, l, h]) => type(`Patchkast ${b} x ${l} x ${h}`, `Data cabinet ${b} x ${l} x ${h}`, { b, l, h }, [`${b}x${l}x${h}`, 'SER', 'serverkast'])), 'De buitenmaten', 'De wanddikte en de apparatuur in de kast zijn een voorbeeld. Houd voor en achter de kast ruimte vrij voor onderhoud.', 'staal'),
 ];
 
-export const SERVICES = [...MECHANICAL, ...PLUMBING, ...ELECTRICAL];
+/** Colours that a material does not tell: red for fire, green for fresh air, blue and yellow for supply and return. */
+const [RED, BLUE, GREEN, YELLOW, BROWN, BLACK, DARK, OFF, SOIL] = [[0.76, 0.1, 0.09, 0.6], [0.12, 0.36, 0.68, 0.5], [0.2, 0.55, 0.3, 0.4], [0.93, 0.72, 0.13, 0.4], [0.48, 0.32, 0.2, 0.4], [0.08, 0.08, 0.09, 0.4], [0.24, 0.26, 0.29, 0.4], [0.95, 0.95, 0.94, 0.5], [0.52, 0.34, 0.24, 0.35]];
+const COLOURS = {
+  'brandklep-rechthoekig': { klepblad: [0.85, 0.8, 0.72, 0.1], bediening: RED }, 'inregelklep-rond': { hendel: BLUE }, 'vav-regelaar-rond': { regelaar: BLUE },
+  plafondrooster: Object.fromEntries([1, 2, 3, 4].flatMap((n) => ['voor', 'achter', 'links', 'rechts'].map((k) => [`lamel-${n}-${k}`, OFF]))), afzuigventiel: { bus: OFF, schotel: OFF }, dakkap: { kap: DARK, kraag: DARK, pijp: DARK },
+  luchtbehandelingskast: { 'frame-voor': DARK, 'frame-achter': DARK, retour: [0.86, 0.88, 0.9, 0.4], midden: [0.86, 0.88, 0.9, 0.4], toevoer: [0.86, 0.88, 0.9, 0.4], 'toevoer-aansluiting': BLUE, 'retour-aansluiting': YELLOW, aanzuig: GREEN, afblaas: BROWN },
+  'verdeler-vloerverwarming': { retouren: BLUE, aanvoeren: RED, regelaars: OFF }, 'cv-ketel': { ketel: OFF, rookgasafvoer: [0.9, 0.9, 0.9, 0.5] }, afsluiter: { handwiel: RED },
+  afvoerbuis: { buis: SOIL }, 'bocht-afvoer': { bocht: SOIL }, vloerput: { aansluiting: SOIL }, brandblusser: { fles: RED, greep: BLACK },
+  wandcontactdoos: { afdekraam: OFF, contact: OFF }, schakelaar: { afdekraam: OFF, wip: OFF }, rookmelder: { voet: OFF, melder: OFF }, 'armatuur-paneel': { voor: OFF, achter: OFF, links: OFF, rechts: OFF, lichtvlak: [1, 0.96, 0.82, 0.3] },
+  patchkast: { bodem: DARK, dak: DARK, links: DARK, rechts: DARK, achter: DARK, apparaat: BLUE },
+};
+export const SERVICES = [...MECHANICAL, ...PLUMBING, ...ELECTRICAL].map((s) => (COLOURS[s.id] ? { ...s, colours: COLOURS[s.id] } : s));
 export const build = () => SERVICES.map(documentOf);
 
 if (process.argv[1]?.replaceAll('\\', '/').endsWith('import-services.mjs')) writeFamilies(SERVICES);

@@ -101,7 +101,8 @@ function shortBody(family, type) {
   const member = ['beams', 'columns', 'timber', 'foundations'].includes(family.identity.category) && family.parameters.some((p) => p.name === 'L' && p.role === 'instance')
     // A pile keeps its length: its tip, its cage and its head belong to it.
     && !result.solids.some((s) => s.phase);
-  if (!drawnOut && !member) return shortBars(result.solids);
+  // On sanitary ware and services a bar is a rail, a leg or a hose: that keeps its length.
+  if (!drawnOut && !member) return ['plumbing', 'electrical', 'ventilation', 'furniture'].includes(family.identity.category) ? result.solids : shortBars(result.solids);
   const loops = [...result.profiles.flatMap((p) => p.loops), ...result.solids.flatMap((s) => (s.outline ? [s.outline] : []))];
   if (!loops.length) return shortBars(bodyOf(result, family));
   const across = (i) => { const all = loops.flatMap((loop) => loop.map((c) => c[i])); return Math.max(...all) - Math.min(...all); };
@@ -152,7 +153,7 @@ async function home(list) {
       kind('fasteners', 'Bevestigingsmiddelen', 'Schroeven, bouten, ankers, nagels, balkschoenen en raveelijzers.'),
       kind('connections', 'Prefab-verbindingen', 'Stekankers, gaines, hijsankers en stekkenbakken, generiek en per leverancier, met gewicht.'),
       kind('ventilation', 'Klimaat & ventilatie', 'Luchtkanalen met bochten en T-stukken, kleppen, roosters, een cv-ketel en verdelers.'),
-      kind('plumbing', 'Water & sanitair', 'Leidingen met bochten, afsluiters, afvoer, vloerputten en sanitair.'),
+      kind('plumbing', 'Water & sanitair', 'Leidingen, afvoer, toiletten, wastafels, kranen en inbouwframes.'),
       kind('electrical', 'Elektra & verlichting', 'Kabelgoten, wandcontactdozen, schakelaars, armaturen en een patchkast.'),
       kind('services', 'Installaties & liften', 'Zonnepanelen, een radiator en liftkooien.'),
     ].filter((t) => !t.href.includes('/onderdelen/') || t.facts[0][0] !== '0')),

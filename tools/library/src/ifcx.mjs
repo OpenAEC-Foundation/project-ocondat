@@ -197,7 +197,7 @@ function modelNodes(typePath, name, result, materials, ifc, weighed) {
           },
         } : {}),
         ...(solid.phase ? { 'openaec::library::phase': solid.phase } : {}),
-        'bsi::ifc::presentation::diffuseColor': solid.phase?.demolished ? DEMOLISHED : material.colour,
+        'bsi::ifc::presentation::diffuseColor': solid.phase?.demolished ? DEMOLISHED : solid.finish?.colour ?? material.colour,
         'bsi::ifc::presentation::opacity': material.opacity,
         'usd::usdgeom::mesh': { faceVertexIndices: faces.flat(), points: points.map((p) => p.map((v) => tidy(v / 1000, 7))) },
       },
