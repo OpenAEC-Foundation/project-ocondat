@@ -1,0 +1,73 @@
+// Serial housing: one house, thirty places, four building systems.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { loadLibrary } from '../build.mjs';
+import { SYSTEMS } from '../housing-places.mjs';
+import { compose, vary } from '../src/detail.mjs';
+import { FLOORS } from '../details-renovation.mjs';
+import { FLOOR_NAMES, SYSTEM_NAMES, wordsOf } from '../src/sheet.mjs';
+
+const library = loadLibrary();
+const families = new Map(library.families.map((f) => [f.family.path, f.family]));
+const placed = library.details.map((d) => d.detail).filter((d) => d.place);
+const housing = placed.filter((d) => SYSTEMS.includes(d.systems[0].system));
+const renovation = placed.filter((d) => !housing.includes(d));
+const fixed = (detail, system) => Object.fromEntries((detail.systems.find((s) => s.system === system).values ?? []).map((v) => [v.parameter, v.number]));
+const partsIn = (place, system) => {
+  const detail = housing.find((d) => d.place === place && d.systems.some((s) => s.system === system));
+  return compose(vary(detail, fixed(detail, system)), families).map((p) => p.component.type);
+};
+
+test('every place in the house has one detail in every system, under one name and number', () => {
+  const places = [...new Set(housing.map((d) => d.place))];
+  assert.equal(places.length, 30);
+  for (const place of places) {
+    const here = housing.filter((d) => d.place === place);
+    for (const system of SYSTEMS) assert.equal(here.filter((d) => d.systems.some((s) => s.system === system)).length, 1, `${place}: ${system}`);
+    assert.equal(new Set(here.map((d) => d.number + JSON.stringify(d.names))).size, 1, place);
+  }
+  assert.equal(new Set(housing.map((d) => d.number)).size, 30);
+  assert.deepEqual([Object.keys(SYSTEM_NAMES.nl), Object.keys(SYSTEM_NAMES.en)], [SYSTEMS, SYSTEMS]);
+});
+
+test('every place in a renovation has one detail for every existing floor', () => {
+  const places = [...new Set(renovation.map((d) => d.place))];
+  assert.equal(places.length, 10);
+  for (const place of places) {
+    const here = renovation.filter((d) => d.place === place);
+    assert.deepEqual(here.map((d) => d.systems[0].system).sort(), [...FLOORS].sort(), place);
+    assert.equal(new Set(here.map((d) => d.number + JSON.stringify(d.names))).size, 1, place);
+  }
+  assert.deepEqual([Object.keys(FLOOR_NAMES.nl), Object.keys(FLOOR_NAMES.en)], [FLOORS, FLOORS]);
+});
+
+test('a renovation shows what is there and what is new, in the kind of its floor', () => {
+  const own = { balklaag: /houten-deel\/types\/71x196|vloerdelen/, breedplaat: /breedplaat-50/, kanaalplaat: /kanaalplaat-200/, gestort: /vloer-200/ };
+  for (const d of renovation) {
+    const old = [...d.components, ...d.behind].filter((c) => c.state === 'existing');
+    assert.ok(old.some((c) => own[d.systems[0].system].test(c.type)), `${d.id} lacks its floor`);
+    assert.ok(d.components.some((c) => !c.state), `${d.id} has nothing new`);
+    // What is taken away does not lie over what is new.
+    for (const [a, b, c, e] of d.demolished ?? []) assert.ok(a < c && b < e && a >= d.frame[0] && c <= d.frame[2] && b >= d.frame[1] && e <= d.frame[3], `${d.id}: demolition outside the frame`);
+  }
+});
+
+test('a detail is built in the material of its system', () => {
+  const brick = /kalkzandsteen-|kimblok|poriso-/;
+  const own = { kalkzandsteen: /kalkzandsteen-/, gietbouw: /wand-gestort-/, hsb: /houten-deel\//, clt: /clt-paneel\// };
+  for (const place of ['fundering-langsgevel', 'fundering-kopgevel', 'fundering-woningscheiding', 'verdiepingsvloer-langsgevel', 'verdiepingsvloer-kopgevel', 'verdiepingsvloer-woningscheiding', 'dak-woningscheiding', 'aanbouw-dakrand']) {
+    for (const system of SYSTEMS) {
+      const types = partsIn(place, system);
+      assert.ok(types.some((t) => own[system].test(t)), `${place} in ${system}`);
+      if (system !== 'kalkzandsteen') assert.ok(!types.some((t) => brick.test(t)), `${place} in ${system} still has masonry walls`);
+      if (place.startsWith('verdiepingsvloer') && system !== 'kalkzandsteen') assert.ok(!types.some((t) => t.includes('/kanaalplaat-')), `${place} in ${system}`);
+    }
+  }
+});
+
+test('the title block names the system', () => {
+  const find = (id) => housing.find((d) => d.id === id);
+  assert.equal(wordsOf(find('fundering-hsb-langsgevel'), 'Bouwkundig').view[1], 'Bouwkundig, HSB');
+  assert.equal(wordsOf(find('fundering-ks-langsgevel'), 'Bouwkundig').view[1], 'Bouwkundig');
+  assert.equal(wordsOf(find('fundering-ks-langsgevel'), 'Bouwkundig', 'nl', 'gietbouw').view[1], 'Bouwkundig, gietbouw');
+});

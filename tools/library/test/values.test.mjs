@@ -45,11 +45,12 @@ test('Rc by hand: a wall without and with studs', () => {
 });
 
 test('every build-up of the details has an Rc, except where both sides are outside', () => {
+  // Two insulated timber-frame leaves with wool between them come to more than a facade.
   for (const { detail: d } of library.details) {
     const parts = compose(d, families);
     for (const b of d.buildUps) {
       const heat = heatOfBuildUp(b.use, buildUp(d, parts.filter((p) => !['cladding', 'connector'].includes(p.component.group)), b.id), parts, library.properties);
-      if (b.use === 'outside') assert.equal(heat, null); else assert.ok(heat.rc > (b.use === 'inner-wall' || b.use === 'inner-floor' ? 0.2 : 1.5) && heat.rc < 9 && heat.rc <= heat.plain + 1e-9, `${d.number} ${b.id}`);
+      if (b.use === 'outside') assert.equal(heat, null); else assert.ok(heat.rc > (b.use === 'inner-wall' || b.use === 'inner-floor' ? 0.2 : 1.5) && heat.rc < (b.use === 'inner-wall' ? 11 : 9) && heat.rc <= heat.plain + 1e-9, `${d.number} ${b.id}`);
     }
   }
 });

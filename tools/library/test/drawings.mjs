@@ -17,7 +17,7 @@ export const SLOPED = (d) => d.all.some((p) => p.component.rotation % 90);
 /** The structural view has a scale of its own. */
 export const structural = json('nl/details/views.ifcx').data.map((n) => n.attributes['openaec::detail::view']).find((v) => v.id === 'constructief');
 const STRUCTURAL = (p) => shownAs(structural, p) === 'full';
-const small = details.map((d) => { const own = forView(d.detail, d.all, structural); return { ...d, detail: own.detail, all: own.parts }; });
+const small = details.map((d) => { const own = forView(d.detail, d.all, structural); return { ...d, detail: own.detail, all: own.parts, behind: behindOf(own.detail, families, own.parts) }; });
 export const DRAWINGS = [...details.map((d) => [d, VIEWS]), ...small.map((d) => [d, [STRUCTURAL]])];
 const cache = new Map();
 export const texts = (d, shown = VIEWS[0], marked = shown, extra = []) => {
