@@ -24,8 +24,8 @@ test('a thicker layer makes its build-up thicker by as much', () => {
   assert.equal(Math.round(thickness(make(wall, { wand: 150 }), 'woningscheidende-wand') - thickness(make(wall, {}), 'woningscheidende-wand')), 60);
 });
 
-// In a renovation the floor that is there bears on the old beam, without nibs.
-const foundations = library.details.filter(({ detail }) => detail.subject === 'foundation' && !detail.id.startsWith('verbouw-'));
+// A hall has a solid floor on the ground. In a renovation the floor that is there bears on the old beam, without nibs.
+const foundations = library.details.filter(({ detail }) => detail.subject === 'foundation' && !/^(verbouw|hal)-/.test(detail.id));
 
 test('every new foundation bears its insulated floor on nibs, 10 mm clear of the beam', () => {
   const box = (p) => { const y = p.profiles.flatMap((q) => q.loops.flat()).map((q) => q[1]); return [Math.min(...y), Math.max(...y)]; };

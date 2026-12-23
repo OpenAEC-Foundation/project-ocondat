@@ -11,7 +11,8 @@ const library = loadLibrary();
 const families = new Map(library.families.map((f) => [f.family.path, f.family]));
 const placed = library.details.map((d) => d.detail).filter((d) => d.place);
 const housing = placed.filter((d) => SYSTEMS.includes(d.systems[0].system));
-const renovation = placed.filter((d) => !housing.includes(d));
+const halls = placed.filter((d) => d.number.startsWith('H-'));
+const renovation = placed.filter((d) => !housing.includes(d) && !halls.includes(d));
 const fixed = (detail, system) => Object.fromEntries((detail.systems.find((s) => s.system === system).values ?? []).map((v) => [v.parameter, v.number]));
 const partsIn = (place, system) => {
   const detail = housing.find((d) => d.place === place && d.systems.some((s) => s.system === system));
@@ -28,6 +29,12 @@ test('every place in the house has one detail in every system, under one name an
   }
   assert.equal(new Set(housing.map((d) => d.number)).size, 30);
   assert.deepEqual([Object.keys(SYSTEM_NAMES.nl), Object.keys(SYSTEM_NAMES.en)], [SYSTEMS, SYSTEMS]);
+});
+
+test('the steel hall has twelve details, each at a place and with a number of its own', () => {
+  const steel = halls.filter((d) => d.systems.some((s) => s.system === 'staal'));
+  assert.deepEqual(['place', 'number'].map((key) => new Set(steel.map((d) => d[key])).size), [12, 12]);
+  assert.equal(steel.length, 12);
 });
 
 test('every place in a renovation has one detail for every existing floor', () => {

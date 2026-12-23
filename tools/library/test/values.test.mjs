@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadLibrary } from '../build.mjs';
 import { build } from '../import-materials.mjs';
-import { buildUp, compose } from '../src/detail.mjs';
+import { insulating, buildUp, compose } from '../src/detail.mjs';
 import { framesOf, heatOfBuildUp, leakOf, rcOf, uwOf } from '../src/thermal.mjs';
 import { checkValues } from '../src/validate.mjs';
 
@@ -49,7 +49,7 @@ test('every build-up of the details has an Rc, except where both sides are outsi
   for (const { detail: d } of library.details) {
     const parts = compose(d, families);
     for (const b of d.buildUps) {
-      const heat = heatOfBuildUp(b.use, buildUp(d, parts.filter((p) => !['cladding', 'connector'].includes(p.component.group)), b.id), parts, library.properties);
+      const heat = heatOfBuildUp(b.use, buildUp(d, insulating(parts), b.id), parts, library.properties);
       if (b.use === 'outside') assert.equal(heat, null); else assert.ok(heat.rc > (b.use === 'inner-wall' || b.use === 'inner-floor' ? 0.2 : 1.5) && heat.rc < (b.use === 'inner-wall' ? 11 : 9) && heat.rc <= heat.plain + 1e-9, `${d.number} ${b.id}`);
     }
   }

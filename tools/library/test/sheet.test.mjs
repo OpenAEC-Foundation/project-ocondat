@@ -25,12 +25,15 @@ test('every type that shows is named once: in a build-up or in a note', () => {
   }
 });
 
+/** A build-up of one component, such as a sandwich panel, needs no list. */
+const single = (d, id) => { const { from, to } = d.detail.buildUps.find((b) => b.id === id); return new Set(layersAlong(d.all, from, to).map((l) => l.part).filter(Boolean)).size < 2; };
+
 test('a build-up lists its layers with a total that adds up', () => {
   const value = (t) => Number(t.replace(',', '.'));
   for (const d of details) {
     const { lists } = texts(d);
     // Below a pitched roof a list may find no room; its layers then have notes of their own.
-    assert.deepEqual(d.detail.buildUps.map((b) => b.id).filter((id) => id !== 'hellend-dak' && !lists.some((l) => l.buildUp === id)), [], d.detail.id);
+    assert.deepEqual(d.detail.buildUps.map((b) => b.id).filter((id) => id !== 'hellend-dak' && !single(d, id) && !lists.some((l) => l.buildUp === id)), [], d.detail.id);
     for (const l of lists) {
       const { from, to } = d.detail.buildUps.find((b) => b.id === l.buildUp);
       const total = layersAlong(d.all, from, to).reduce((sum, x) => sum + x.thickness, 0);
@@ -73,16 +76,16 @@ test('break lines lie along the cut edges and nothing is left beyond them', () =
   }
 });
 
-test('every detail stands at 1:5 on a sheet that holds it, and the title block says what it is', () => {
+test('every detail stands at 1:5, or a large one of a hall at 1:10, on a sheet that holds it, and the title block says what it is', () => {
   for (const { detail, all } of details) {
-    assert.equal(detail.scale, 5, detail.id);
+    assert.ok(detail.scale === 5 || (detail.scale === 10 && detail.number.startsWith('H-')), detail.id);
     const sheet = frameOf(detail, all, wordsOf(detail, 'Bouwkundig'));
     const { frame, block } = sheet;
     const [x0, y0, x1, y1] = detail.frame;
     assert.ok(x0 > frame[0] && x1 < frame[2] && y0 > frame[1] && y1 < frame[3], detail.id);
     assert.ok(y0 > block[3] || x1 < block[0], `${detail.id} lies on the title block`);
     const texts = sheet.texts.map((t) => t.text);
-    for (const word of [detail.names[0].text, detail.number, '1:5', sheet.name, wordsOf(detail, 'Bouwkundig').view[1], 'OpenAEC Foundation']) assert.ok(texts.includes(word), word);
+    for (const word of [detail.names[0].text, detail.number, `1:${detail.scale}`, sheet.name, wordsOf(detail, 'Bouwkundig').view[1], 'OpenAEC Foundation']) assert.ok(texts.includes(word), word);
   }
   // One number per place; the same place in another building system is another detail.
   const own = details.map(({ detail }) => `${detail.number} ${detail.systems?.map((s) => s.system).join('+') ?? ''}`);
@@ -93,7 +96,7 @@ test('dimensions add up, and everything beside the detail stays on the sheet and
   for (const [d, views] of DRAWINGS) for (const shown of views) for (const language of ['nl', 'en']) {
     const { detail, all } = d;
     const { frame, block, chains } = paperOf(detail, all);
-    assert.ok(chains.length || !detail.buildUps.length || SLOPED(d) || (detail.style === 'structural' && (all.length < 4 || d.behind.length)), `${detail.id} has no dimensions`);
+    assert.ok(chains.length || !detail.buildUps.length || SLOPED(d) || (detail.style === 'structural' && (all.length < 4 || d.behind.length || detail.buildUps.every((b) => single(d, b.id)))), `${detail.id} has no dimensions`);
     const { lines, texts, marks } = measuresOf(detail, all, shown, language);
     for (const c of chains) {
       const own = texts.filter((t) => t.buildUp === c.buildUp).map((t) => Number(t.text.replace(',', '.')));
@@ -120,7 +123,7 @@ test('dimensions add up, and everything beside the detail stays on the sheet and
 
 test('levels follow the components they name', () => {
   const upright = details.filter((d) => d.detail.plane !== 'horizontal');
-  for (const { detail, all } of upright.filter((d) => d.detail.levels)) assert.equal(levelsOf(detail, all).filter((l) => l.datum && l.value === 0).length, 1, detail.id);
+  for (const { detail, all } of upright.filter((d) => d.detail.levels)) assert.equal(levelsOf(detail, all).filter((l) => l.datum && l.value === Math.round(detail.datumAt ?? 0) / 1000).length, 1, detail.id);
   const { detail } = details.find((d) => d.detail.id === 'fundering-hsb-gevel');
   const moved = { ...detail, components: detail.components.map((c) => (c.id === 'dekvloer-1' ? { ...c, position: [c.position[0], c.position[1] + 10] } : c)) };
   const raw = (d) => levelsOf(d, compose(d, families)).find((l) => l.component === 'betonlaag-1' && l.text.includes('ruwe vloer'));
