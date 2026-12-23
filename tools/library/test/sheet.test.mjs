@@ -126,7 +126,7 @@ test('levels follow the components they name', () => {
 });
 
 // Room is not a body, and cores that lie lengthwise in a slab are drawn as lines only.
-const ROOM = /\/(kruipruimte\/|kanaal\/types\/kop-)/;
+const ROOM = /\/(kruipruimte\/|stootvoeg\/|kanaal\/types\/kop-)/;
 test('the model has a closed body for every section of the detail', () => {
   for (const { detail, all } of details) for (const opened of [true, false]) {
     const solids = solidsOf(detail, all, { opened });

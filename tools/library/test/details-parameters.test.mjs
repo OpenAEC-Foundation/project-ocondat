@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadLibrary } from '../build.mjs';
-import { buildUp, compose, defaultsOf, offered, settled, vary } from '../src/detail.mjs';
+import { buildUp, compose, defaultsOf, heatOf, offered, settled, vary } from '../src/detail.mjs';
 
 const library = loadLibrary();
 const families = new Map(library.families.map((f) => [f.family.path, f.family]));
@@ -45,7 +45,7 @@ test('every foundation bears its insulated floor on nibs, 10 mm clear of the bea
 test('the beam takes the width and the level that are asked, and its cage goes along', () => {
   const box = (p) => [0, 1].flatMap((k) => { const v = p.profiles.flatMap((q) => q.loops.flat()).map((q) => q[k]); return [Math.min(...v), Math.max(...v)]; });
   for (const { detail } of library.details.filter(({ detail: d }) => d.subject === 'foundation')) {
-    const { parts } = make(detail, { balkbreedte: 800, balkpeil: 530 });
+    const { parts } = make(detail, { balkbreedte: 800, balkpeil: 550 });
     const one = (part) => box(parts.find((p) => p.component.type.includes(part)));
     const [beam, link, nib, fill] = ['/funderingsbalk/', '/beugel/', '/oplegnok/', '/opvulling/'].map(one);
     assert.equal(beam[1] - beam[0], 800, detail.id);
@@ -77,4 +77,38 @@ test('switching off a part leaves it out', () => {
   assert.ok(!d.parts.some((p) => p.component.group === 'rebar' || /\/(schroef|heipaal)\//.test(p.component.type)));
   assert.ok(d.parts.some((p) => p.component.type.endsWith('/strook-200')));
   assert.throws(() => vary(find('fundering-hsb-gevel'), { dekvloer: 55 }), /cannot be 55/);
+});
+
+test('the foot of a cavity wall keeps its cavity open and drains it', () => {
+  for (const id of ['fundering-ks-langsgevel', 'fundering-ks-kopgevel']) for (const spouwisolatie of [130, 200]) {
+    const { parts } = make(find(id), { spouwisolatie });
+    const xs = (part) => { const v = parts.filter((p) => p.component.type.includes(part)).flatMap((p) => p.profiles.flatMap((q) => q.loops.flat())).map((q) => q[0]); return [Math.min(...v), Math.max(...v)]; };
+    assert.equal(Math.round(xs('/baksteen-')[0] - xs('/xps-')[1]), 40, id);
+    assert.deepEqual(xs('/epdm-2').map(Math.round), [xs('/xps-')[1], xs('/baksteen-')[1]].map(Math.round), id);
+    assert.equal(parts.filter((p) => p.component.type.includes('/rollaag-')).length, 1, id);
+    assert.equal(parts.filter((p) => p.component.type.includes('/stootvoeg/')).length, 1, id);
+    assert.ok(!make(find(id), { rollaag: 0 }).parts.some((p) => p.component.type.includes('/rollaag-')), id);
+  }
+});
+
+test('the bearing nibs count in the psi value', () => {
+  const detail = find('fundering-ks-langsgevel');
+  const psi = (heat) => heatOf({ ...make(detail, {}).detail, heat }, make(detail, {}).parts, library.properties, { fine: 5 }).nta.psi;
+  const { heat } = make(detail, {}).detail;
+  assert.deepEqual(heat.nibs, { spacing: 1000, length: 200 });
+  const [without, far, near] = [undefined, { spacing: 2000, length: 200 }, heat.nibs].map((nibs) => psi({ ...heat, nibs }));
+  assert.ok(without < far && far < near, `${without} ${far} ${near}`);
+});
+
+test('EPS formwork lies round a beam on piles only, clear of the pile', () => {
+  const list = library.details.filter(({ detail }) => detail.subject === 'foundation' && detail.parameters.some((p) => p.name === 'bekisting'));
+  assert.equal(list.length, 8);
+  for (const { detail } of list) for (const paalmaat of [220, 320]) {
+    const { parts } = make(detail, { bekisting: 1, paalmaat, balkbreedte: 700 });
+    const xs = (p) => { const v = p.profiles.flatMap((q) => q.loops.flat()).map((q) => q[0]); return [Math.min(...v), Math.max(...v)].map(Math.round); };
+    const box = parts.filter((p) => p.component.type.includes('/bekisting/')).map(xs);
+    const [beam, pile] = ['/funderingsbalk/', '/heipaal/'].map((t) => xs(parts.find((p) => p.component.type.includes(t))));
+    assert.deepEqual(box, [[beam[0] - 80, beam[0]], [beam[1], beam[1] + 80], [beam[0] - 80, pile[0]], [pile[1], beam[1] + 80]], detail.id);
+  }
+  for (const { detail } of list) assert.ok(!make(detail, { fundering: 0, bekisting: 1 }).parts.some((p) => p.component.type.includes('/bekisting/')), detail.id);
 });

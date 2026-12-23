@@ -117,7 +117,9 @@ const batten = (x, y, length) => beyond('cladding', 'houten-deel/18x46', 'bottom
  * the floor then ends there, on nibs of its own. Put it after the floor in a detail.
  */
 const SINK = 310;
-const footing = (x, y, L, to, nibs, beside, { both = false, cast } = {}) => {
+/** Nibs of 200 long at centres of 1000 along the wall. */
+const AT_NIBS = { spacing: 1000, length: 200 };
+const footing = (x, y, L, to, nibs, beside, { both = false, cast, existing = false } = {}) => {
   const W = 'balkbreedte';
   const right = x + 500;
   // Where the beam starts, its middle and its right side; `anchor` is what they move along with.
@@ -139,7 +141,7 @@ const footing = (x, y, L, to, nibs, beside, { both = false, cast } = {}) => {
     return [
       only(over('insulation', 'isolatielaag/steenwol-10', false, until, { mark: ['stelruimte 10 mm', 'setting space 10 mm'] })),
       { ...over('insulation', 'opvulling/eps', true, until, { values: { L: until - x, d: 50 } }), when: when === CAST ? 'if(binnenblad == 2, EXTRA, 0) > 0' : when ? 'if(binnenblad == 2, 0, EXTRA) > 0' : 'EXTRA > 0' },
-      ...list.flatMap((n) => [only({ ...up('nib', 'oplegnok/beton-120', n, y + 510, 150), free: { x: { anchor: n }, y: 'foot' } }), only(still(flat('nib', 'strook/mortel-10', n, y + 500, 120, { free: { x: { anchor: n } }, mark: ['ondersabeling van de nok, 10 mm', 'grout below the nib, 10 mm'] })))]),
+      ...list.flatMap((n) => [only({ ...up('nib', 'oplegnok/beton-120', n, y + 510, 150, { mark: ['oplegnok, h.o.h. 1000 mm', 'bearing nib, at 1000 mm'] }), free: { x: { anchor: n }, y: 'foot' } }), only(still(flat('nib', 'strook/mortel-10', n, y + 500, 120, { free: { x: { anchor: n } }, mark: ['ondersabeling van de nok, 10 mm', 'grout below the nib, 10 mm'] })))]),
     ];
   };
   const around = beside.map((r) => {
@@ -148,8 +150,16 @@ const footing = (x, y, L, to, nibs, beside, { both = false, cast } = {}) => {
     return { ...on(r, end), free: { x: { anchor, until: far } }, formulas: [{ at: 'position.0', expression: end }, { at: 'values.L', expression: `${far - x - 250} - ${W} / 2` }] };
   });
   const cx = x + 250;
+  // Permanent formwork of EPS round a beam on piles; the pile goes through its bottom.
+  const K = 80;
+  const half = `${W} / 2 + ${K} - paalmaat / 2`;
+  const box = existing ? [] : [
+    on(up('insulation', `bekisting/ps-${K}`, x - K, y, 500), from), on(up('insulation', `bekisting/ps-${K}`, right, y, 500), `${end} + ${K}`),
+    { ...on(flat('insulation', `bekisting/ps-${K}`, x - K, y - K, 185), `${from} - ${K}`), formulas: [{ at: 'position.0', expression: `${from} - ${K}` }, { at: 'values.L', expression: half }] },
+    { ...on(flat('insulation', `bekisting/ps-${K}`, cx + 145, y - K, 185), `${middle} + paalmaat / 2`), formulas: [{ at: 'position.0', expression: `${middle} + paalmaat / 2` }, { at: 'values.L', expression: half }] },
+  ].map((r) => ({ ...r, when: 'bekisting == 1' }));
   return [
-    flat('ground', 'aanvulling/zand', 0, y - 440, 0, { values: { L, d: 440 } }), { ...flat('ground', 'kruipruimte/leeg', 0, y, 0, { values: { L: x, d: 510 } }), free: { x: { anchor: 0, until: anchor } }, formulas: [{ at: 'values.L', expression: from }] }, ...around,
+    flat('ground', 'aanvulling/zand', 0, y - 440, 0, { values: { L, d: 440 } }), { ...flat('ground', 'kruipruimte/leeg', 0, y, 0, { values: { L: x, d: 510 } }), free: { x: { anchor: 0, until: anchor } }, formulas: [{ at: 'values.L', expression: from }] }, ...around, ...box,
     { ...on(up('pile', 'heipaal/vierkant-290', cx - 145, y - 130 - SINK, 130 + SINK), `${middle} + paalmaat / 2`), typeBy: 'heipaal/vierkant-{paalmaat}', variants: [{ when: 'paaltype == 1', typeBy: 'heipaal/rond-{paalmaat}' }] },
     { ...on(flat('pile', 'betonlaag/strook-200', cx - 450, y - 200, 900), `${middle} - ${W} / 2 - 200`), formulas: [{ at: 'position.0', expression: `${middle} - ${W} / 2 - 200` }, { at: 'values.L', expression: `${W} + 400` }], when: 'fundering == 0' },
     { ...on(flat('structure', 'funderingsbalk/500x500', x, y), from), typeBy: `funderingsbalk/{${W}}x500` },
@@ -169,9 +179,10 @@ const cageSizes = (x, y, b, h, { both = false } = {}) => {
 };
 const BEAM = [OVER('funderingsbalk-1', 'funderingsbalk', 'foundation beam'), UNDER('funderingsbalk-1', 'funderingsbalk', 'foundation beam')];
 const SLAB = UNDER('betonlaag-1', 'kanaalplaat', 'hollow-core slab');
-const NIBS = ['De kanaalplaat ligt op nokken; tussen de nokken loopt de isolatie door. De psi-waarde geldt tussen de nokken: tel de nokken zelf apart als puntverlies. Afstand en maat van de nokken geeft de leverancier.', 'The slab bears on nibs; between them the insulation runs on. The psi value holds between the nibs: count the nibs apart as point losses. The supplier gives their spacing and size.'];
+const NIBS = ['De kanaalplaat ligt op nokken; tussen de nokken loopt de isolatie door. Een nok is 120 x 200 mm en ze liggen hart op hart 1000 mm. Ze tellen in de psi-waarde mee: ter plaatse van de nok is met de gemiddelde lambda over de lengte gerekend. De temperatuurfactor is daarmee ook een gemiddelde; bij de nok zelf is hij iets lager. Afstand en maat van de nokken geeft de leverancier.', 'The slab bears on nibs; between them the insulation runs on. A nib is 120 x 200 mm and they lie at 1000 mm centres. They count in the psi value: at a nib the mean lambda along the length was used. The temperature factor is a mean as well; at the nib itself it is slightly lower. The supplier gives their spacing and size.'];
 const LOWERED = ['De fundering wijkt af van de oorspronkelijke tekening: de balk ligt lager en de vloer is een geïsoleerde kanaalplaat op nokken.', 'The foundation differs from the original drawing: the beam lies lower and the floor is an insulated hollow-core slab on nibs.'];
 const REBAR = ['De wapening is een voorbeeld. De staven, de dekking en de balkmaat volgen uit de constructieberekening.', 'The reinforcement is an example. Bars, cover and beam size follow from the structural calculation.'];
+const FORMWORK = ['Een PS-kist is een blijvende bekisting voor een balk op palen. De dikte van 80 mm is een voorbeeld. Reken met 5 mm extra betondekking, omdat het betonoppervlak niet te controleren is.', 'EPS formwork stays in place round a beam on piles. The thickness of 80 mm is an example. Allow 5 mm more concrete cover, as the surface of the concrete cannot be checked.'];
 const PILES = ['De paal is een keuze van dit detail, met een voorbeeldmaat. Hij telt niet mee in de psi-waarde.', 'The pile is a choice of this detail, with an example size. It is left out of the psi value.'];
 const ADDED = ['Folies, tape en schroeven staan niet in de oorspronkelijke tekening. Ze zijn een voorstel; maat en afstand van de schroeven volgen uit een berekening.', 'Foils, tape and screws are not in the original drawing. They are a proposal; size and spacing of the screws follow from a calculation.'];
 
@@ -182,12 +193,15 @@ const PARAMETERS = [
   { name: 'overspanning', names: T('Kanaalplaat', 'Hollow-core slab'), default: 1, choices: [{ value: 1, names: T('langs de wand, zijoplegging', 'along the wall, side bearing') }, { value: 0, names: T('haaks op de wand, kopoplegging', 'onto the wall, end bearing') }] },
   { name: 'paaltype', names: T('Paaltype', 'Pile type'), default: 0, choices: [{ value: 0, names: T('vierkant, prefab', 'square, precast') }, { value: 1, names: T('rond, prefab', 'round, precast') }] },
   { name: 'paalmaat', names: T('Paalmaat', 'Pile size'), default: 290, unit: 'mm', choices: [[220, 0], [250, 0], [290, 0], [320, 0], [300, 1], [400, 1]].map(([value, round]) => ({ value, names: round ? T(`\u00d8${value} mm`, `\u00d8${value} mm`) : T(`${value} x ${value} mm`, `${value} x ${value} mm`), when: `paaltype == ${round}` })) },
-  ...[['plafond', 'Vrijhangend plafond', 'Suspended ceiling'], ['folie_binnen', 'Folie binnen', 'Foil inside'], ['folie_buiten', 'Folie buiten', 'Foil outside'], ['tape', 'Luchtdichte tape', 'Airtight tape'], ['gevelbekleding', 'Gevelbekleding', 'Cladding'], ['ankers', 'Hoekankers', 'Angle brackets'], ['schroeven', 'Schroeven', 'Screws'], ['wapening', 'Wapening', 'Reinforcement']].map(([name, nl, en]) => ({ name, names: T(nl, en), default: 1, choices: YES })),
+  { name: 'bekisting', names: T('Bekisting van de balk', 'Formwork of the beam'), default: 0, choices: [{ value: 0, names: T('geen, traditioneel', 'none, traditional') }, { value: 1, names: T('PS-kist, 80 mm', 'EPS formwork, 80 mm'), when: 'fundering == 1' }] },
+  ...[['stuclaag', 'Stuclaag', 'Plaster'], ['designplint', 'Designplint', 'Design skirting'], ['rollaag', 'Rollaag onderin de gevel', 'Soldier course at the foot'], ['stootvoegen', 'Open stootvoegen', 'Open head joints'], ['plafond', 'Vrijhangend plafond', 'Suspended ceiling'], ['folie_binnen', 'Folie binnen', 'Foil inside'], ['folie_buiten', 'Folie buiten', 'Foil outside'], ['tape', 'Luchtdichte tape', 'Airtight tape'], ['gevelbekleding', 'Gevelbekleding', 'Cladding'], ['ankers', 'Hoekankers', 'Angle brackets'], ['schroeven', 'Schroeven', 'Screws'], ['wapening', 'Wapening', 'Reinforcement']].map(([name, nl, en]) => ({ name, names: T(nl, en), default: 1, choices: YES })),
 ];
 /** Layers that can be made thicker; a detail names the sizes it offers, the first one being its own. */
 const THICKNESS = { gevelisolatie: ['Isolatie in de gevel', 'Insulation in the facade'], spouwisolatie: ['Isolatie in de spouw', 'Insulation in the cavity'], vloerisolatie: ['Isolatie onder de vloer', 'Insulation below the floor'], dakisolatie: ['Isolatie op het dak', 'Insulation on the roof'], dekvloer: ['Dekvloer', 'Screed'], split: ['Splitlaag', 'Grit layer'], vloer: ['Kanaalplaat', 'Hollow-core slab'], wand: ['Kalkzandsteen per blad', 'Sand-lime brick per leaf'], spouw: ['Spouw tussen de bladen', 'Cavity between the leaves'] };
+THICKNESS.zwevend = ['Isolatie onder de dekvloer', 'Insulation below the screed'];
 THICKNESS.wanddikte = ['Dikte van het binnenblad', 'Thickness of the inner leaf'];
-const sizeOf = ([name, [own, ...values]]) => ({ name, names: T(...THICKNESS[name]), default: own, unit: 'mm', choices: values.map((value) => ({ value, names: T(`${value} mm`, `${value} mm`) })) });
+const inMm = (value) => (value ? T(`${value} mm`, `${value} mm`) : T('geen', 'none'));
+const sizeOf = ([name, [own, ...values]]) => ({ name, names: T(...THICKNESS[name]), default: own, unit: 'mm', choices: values.map((value) => ({ value, names: inMm(value) })) });
 const SCREED = [70, 50, 60, 70, 80, 90];
 const SPLIT = [100, 60, 80, 100, 120, 150];
 const ROOFING = [240, 240, 280, 320];
@@ -197,12 +211,13 @@ const MATERIALS = {
   spouwisolatie: { glaswol: [...SOFT, ['pir', 'PIR', 'PIR', [100, 120, 140]], ['rockwool-rockfit-mono-next', 'ROCKWOOL Rockfit Mono Next', 'ROCKWOOL Rockfit Mono Next', [120, 130, 140, 150, 160, 170, 180, 190, 200]], ['isover-mupan-ultra-xs', 'ISOVER Mupan Ultra XS', 'ISOVER Mupan Ultra XS', [128, 131, 138, 148, 157, 165]], ['kingspan-kooltherm-k108', 'Kingspan Kooltherm K108', 'Kingspan Kooltherm K108', [94, 103, 113, 125, 144]]] },
   gevelisolatie: { glaswol: SOFT },
   vloerisolatie: { eps: [['eps', 'EPS', 'EPS'], ['pir', 'PIR', 'PIR']] },
+  zwevend: { eps: [['eps', 'EPS', 'EPS'], ...SOFT.slice(1)], steenwol: [...SOFT.slice(1), ['eps', 'EPS', 'EPS']] },
   dakisolatie: {
     pir: [['pir', 'PIR', 'PIR'], ['steenwol', 'Steenwol', 'Stone wool'], ['kingspan-therma-tr26', 'Kingspan Therma TR26', 'Kingspan Therma TR26', [100, 110, 120, 142, 160]], ['rockwool-rhinoxx', 'ROCKWOOL Rhinoxx', 'ROCKWOOL Rhinoxx', [120, 130, 140, 150, 160]]],
     steenwol: [['steenwol', 'Steenwol', 'Stone wool'], ['pir', 'PIR', 'PIR'], ['eps', 'EPS', 'EPS']],
   },
 };
-const MADE_OF = { spouwisolatie: ['Materiaal in de spouw', 'Material in the cavity'], gevelisolatie: ['Materiaal in de gevel', 'Material in the facade'], vloerisolatie: ['Materiaal onder de vloer', 'Material below the floor'], dakisolatie: ['Materiaal op het dak', 'Material on the roof'] };
+const MADE_OF = { spouwisolatie: ['Materiaal in de spouw', 'Material in the cavity'], gevelisolatie: ['Materiaal in de gevel', 'Material in the facade'], vloerisolatie: ['Materiaal onder de vloer', 'Material below the floor'], dakisolatie: ['Materiaal op het dak', 'Material on the roof'], zwevend: ['Materiaal onder de dekvloer', 'Material below the screed'] };
 const MAKERS = ['Lambda en maten van een merk komen uit het productblad van de fabrikant. Het merk is een voorbeeld en geen aanbeveling; controleer het actuele productblad.', 'Lambda and sizes of a brand come from the data sheet of its maker. The brand is an example and not a recommendation; check the current data sheet.'];
 /** Adds the choice of material to the layers that follow a thickness, and gives back its parameters by the name of that thickness. */
 function materialsOf(rows, choices, least = 0) {
@@ -217,7 +232,7 @@ function materialsOf(rows, choices, least = 0) {
       const unique = [...new Set(choices[size].slice(1))];
       made[size] = [
         { name, names: T(...MADE_OF[size]), default: 0, choices: options.map(([, nl, en], value) => ({ value, names: T(nl, en) })) },
-        { ...sizeOf([size, choices[size]]), choices: options.flatMap(([, , , sizes = unique], i) => sizes.filter((value) => value >= least).map((value) => ({ value, names: T(`${value} mm`, `${value} mm`), when: `${name} == ${i}` }))) },
+        { ...sizeOf([size, choices[size]]), choices: options.flatMap(([, , , sizes = unique], i) => sizes.filter((value) => value >= least).map((value) => ({ value, names: inMm(value), when: `${name} == ${i}` }))) },
       ];
     }
   }
@@ -273,12 +288,12 @@ function glassOf(rows, behind) {
  * The choices of a foundation beam: its width and the level of its top below the finished floor. The
  * floor stays where it is: a lower beam gives higher nibs and a filling between them.
  */
-const extraDepth = (choices) => ['(balkpeil - 430)', ...[['dekvloer', 70], ['vloerisolatie', 150]].filter(([n]) => choices[n]).map(([n, own]) => `(${n} - ${own})`)].join(' - ');
+const extraDepth = (choices) => ['(balkpeil - 450)', ...[['dekvloer', 70], ['vloerisolatie', 150], ['zwevend', 20]].filter(([n]) => choices[n]).map(([n, own]) => `(${n} - ${own})`)].join(' - ');
 function beamOf({ choices, right, limit, widths = [500, 600, 700, 800, 900], grown }) {
   const down = extraDepth(choices);
   return [
     { name: 'balkbreedte', names: T('Breedte funderingsbalk', 'Width of the foundation beam'), default: 500, unit: 'mm', choices: widths.map((value) => ({ value, names: T(`${value} mm`, `${value} mm`), when: right === undefined ? `${[500, ...grown].join(' + ')} <= ${value}` : `${[right - value, ...grown].join(' + ')} <= ${limit}` })) },
-    { name: 'balkpeil', names: T('Bovenkant funderingsbalk', 'Top of the foundation beam'), default: 430, unit: 'mm', choices: [380, 430, 480, 530, 580, 630, 680, 730, 830].map((value) => ({ value, names: T(`${value} mm onder peil`, `${value} mm below datum`), when: `${down.replace('balkpeil', String(value))} >= 0` })) },
+    { name: 'balkpeil', names: T('Bovenkant funderingsbalk', 'Top of the foundation beam'), default: 450, unit: 'mm', choices: [400, 450, 500, 550, 600, 650, 700, 750, 850].map((value) => ({ value, names: T(`${value} mm onder peil`, `${value} mm below datum`), when: `${down.replace('balkpeil', String(value))} >= 0` })) },
   ];
 }
 const EPS = [150, 100, 150, 200, 250];
@@ -381,6 +396,8 @@ function whenOf({ group, ref }) {
   if (ref === 'folie/tape') return 'tape == 1';
   if (group === 'pile') return 'fundering == 1';
   if (group === 'rebar') return 'wapening == 1';
+  if (ref.startsWith('pleisterlaag/')) return 'stuclaag == 1';
+  if (ref === 'plaat/designplint-15') return 'designplint == 1';
   if (ref.startsWith('schroef/')) return 'schroeven == 1';
   if (ref.startsWith('hoekanker/')) return 'ankers == 1';
   if (group === 'cladding' && /^(gevelregel|plaat|houten-deel)\//.test(ref)) return 'gevelbekleding == 1';
@@ -410,7 +427,7 @@ const DETAILS = [
     levels: [PEIL('dekvloer-1'), RAW('betonlaag-1'), SLAB, GRADE('aanvulling-3'), ...BEAM],
     buildUps: [line('gevel', WALL, [600, 1250], [1240, 1250]), line('begane-grondvloer', ['Begane grondvloer', 'Ground floor'], [200, 900], [200, 320])],
     heat: {
-      inside: 20, outside: 0, nta: {}, leaveOut: ['cladding', 'connector'],
+      nibs: AT_NIBS, inside: 20, outside: 0, nta: {}, leaveOut: ['cladding', 'connector'],
       cuts: [{ edge: 'left', at: 0, extend: 3309 }, { edge: 'right', at: 1241, extend: 20000 }, { edge: 'bottom', at: -630, extend: 20000 }, { edge: 'top', at: 1583, extend: 1000 }],
       zones: [zone('inside', 0, 760, 691, 1583, AIR), zone('outside', 942, 670, 986, 1583, 0.13), zone('outside', 986, 670, 1241, 1583, 0.04)],
       flanks: [
@@ -418,7 +435,7 @@ const DETAILS = [
         { buildUp: 'begane-grondvloer', edge: 'left', inner: 691, rsi: 0.17, rse: 0.04, ground: { wall: 274, conductivity: 2 } },
       ],
     },
-    notes: [LOWERED, NIBS, GROUND, VENTILATED, STUDS, ADDED, REBAR, PILES],
+    notes: [LOWERED, NIBS, FORMWORK, GROUND, VENTILATED, STUDS, ADDED, REBAR, PILES],
   },
   {
     id: 'verdiepingsvloer-hsb-gevel', number: 'D-201', junctions: [{ position: '10', met: false }], breaks: ['left', 'bottom', 'top'], subject: 'floor', names: ['Verdiepingsvloer met HSB-gevel', 'Storey floor with timber-frame facade'],
@@ -553,7 +570,7 @@ const DETAILS = [
     levels: [PEIL('dekvloer-1'), RAW('betonlaag-1'), SLAB, GRADE('aanvulling-3'), ...BEAM],
     buildUps: [line('gevel', WALL, [600, 1250], [1296, 1250]), line('begane-grondvloer', ['Begane grondvloer', 'Ground floor'], [200, 950], [200, 370])],
     heat: {
-      inside: 20, outside: 0, nta: {}, leaveOut: ['cladding', 'connector'],
+      nibs: AT_NIBS, inside: 20, outside: 0, nta: {}, leaveOut: ['cladding', 'connector'],
       cuts: [{ edge: 'left', at: 0, extend: 3309 }, { edge: 'right', at: 1297, extend: 20000 }, { edge: 'bottom', at: -580, extend: 20000 }, { edge: 'top', at: 1409, extend: 1000 }],
       zones: [zone('inside', 0, 810, 691, 1409, AIR), zone('outside', 993, 778, 1032, 1409, 0.13), zone('outside', 1032, 778, 1297, 1409, 0.04)],
       flanks: [
@@ -561,7 +578,7 @@ const DETAILS = [
         { buildUp: 'begane-grondvloer', edge: 'left', inner: 691, rsi: 0.17, rse: 0.04, ground: { wall: 320, conductivity: 2 } },
       ],
     },
-    notes: [LOWERED, NIBS, GROUND, VENTILATED, STUDS, ADDED, REBAR, PILES],
+    notes: [LOWERED, NIBS, FORMWORK, GROUND, VENTILATED, STUDS, ADDED, REBAR, PILES],
   },
   {
     id: 'fundering-woningscheiding', number: 'D-103', bearing: true, junctions: [{ position: '4', met: true }], breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', names: ['Fundering onder woningscheidende wand', 'Foundation below wall between dwellings'],
@@ -585,7 +602,7 @@ const DETAILS = [
     sizes: cageSizes(606, -190, 500, 500, { both: true }),
     levels: [PEIL('dekvloer-1'), RAW('betonlaag-1'), SLAB, ...BEAM],
     buildUps: [line('woningscheidende-wand', ['Woningscheidende wand', 'Wall between dwellings'], [500, 1200], [1200, 1200]), line('begane-grondvloer', ['Begane grondvloer', 'Ground floor'], [200, 950], [200, 320])],
-    notes: [LOWERED, NIBS, ['Aan beide kanten is het warm. Het warmteverlies naar de grond is hier niet berekend.', 'Both sides are heated. The heat loss to the ground is not calculated here.'], ['Het zand onder en naast de fundering staat niet in de oorspronkelijke tekening.', 'The sand below and beside the foundation is not in the original drawing.'], ADDED, REBAR, PILES],
+    notes: [LOWERED, NIBS, FORMWORK, ['Aan beide kanten is het warm. Het warmteverlies naar de grond is hier niet berekend.', 'Both sides are heated. The heat loss to the ground is not calculated here.'], ['Het zand onder en naast de fundering staat niet in de oorspronkelijke tekening.', 'The sand below and beside the foundation is not in the original drawing.'], ADDED, REBAR, PILES],
   },
   {
     id: 'galerij-clt', number: 'D-202', junctions: [{ position: '58', met: false }], breaks: ['left', 'right', 'bottom', 'top'], subject: 'floor', names: ['Galerij op doorlopende CLT-vloer', 'Access gallery on continuous CLT floor'],
@@ -779,14 +796,14 @@ const DETAILS = [
     buildUps: [line('trappenhuiswand', ['Wand tussen woning en trappenhuis', 'Wall between dwelling and stairwell'], [200, 300], [1000, 300]), line('dak', ['Dak', 'Roof'], [200, 400], [200, 1029])],
     notes: [['De temperatuur in het trappenhuis is niet bekend. Daarom is er geen psi-waarde berekend.', 'The temperature in the stairwell is not known, so no psi value was calculated.'], ['Het afschot is niet getekend.', 'The fall is not drawn.'], ['Het materiaal van de dakisolatie en van de strook in de spouw is een aanname: steenwol.', 'The material of the roof insulation and of the strip in the cavity is an assumption: stone wool.'], ADDED],
   },
-  ...rowHouses({ cores, flat, up, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, MASONRY_ONLY: MASONRY, CAST, NOTES: { GROUND, REBAR, NIBS } }),
+  ...rowHouses({ cores, flat, up, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, MASONRY_ONLY: MASONRY, CAST, AT_NIBS, NOTES: { GROUND, REBAR, NIBS, FORMWORK } }),
 ];
 
 const state = (full, faint = []) => ({ full, faint });
 const VIEWS = [
   { id: 'bouwkundig', names: ['Bouwkundig', 'Architectural engineering'], text: ['Alle lagen en onderdelen.', 'All layers and parts.'], paint: 'hatch', ...state(['structure', 'core', 'pile', 'nib', 'timber', 'board', 'insulation', 'finish', 'cladding', 'membrane', 'foil', 'seal', 'connector', 'frame', 'glass', 'ground']) },
   { id: 'hsb', names: ['HSB-technisch', 'Timber frame'], text: ['CLT, stijlen, regels, platen, isolatie en folies, met de schroeven en ankers die ze verbinden.', 'CLT, studs, rails, boards, insulation and foils, with the screws and brackets that connect them.'], paint: 'hatch', ...state(['structure', 'timber', 'board', 'insulation', 'connector', 'membrane', 'foil', 'seal'], ['pile', 'nib', 'finish', 'cladding', 'frame', 'glass', 'ground']) },
-  { id: 'constructief', names: ['Constructief', 'Structural'], text: ['Alleen wat draagt of belast, met de wapening en peilmaten. Getekend volgens de les Constructietekeningen van de Academy.', 'Only what bears or loads, with the reinforcement and levels. Drawn by the rules of the Academy lesson on structural drawings.'], paint: 'hatch', scale: 20, style: 'structural', leaveOut: ['spouwanker', 'strook', 'zetwerk', 'dakgoot', 'dakpan', 'gevelregel', 'lat', 'panlat', 'plaat', 'cladding/houten-deel', 'dagkant'], ...state(['structure', 'core', 'pile', 'nib', 'timber', 'connector', 'rebar', 'cladding']) },
+  { id: 'constructief', names: ['Constructief', 'Structural'], text: ['Alleen wat draagt of belast, met de wapening en peilmaten. Getekend volgens de les Constructietekeningen van de Academy.', 'Only what bears or loads, with the reinforcement and levels. Drawn by the rules of the Academy lesson on structural drawings.'], paint: 'hatch', scale: 20, style: 'structural', leaveOut: ['spouwanker', 'stootvoeg', 'strook', 'zetwerk', 'dakgoot', 'dakpan', 'gevelregel', 'lat', 'panlat', 'plaat', 'cladding/houten-deel', 'dagkant'], ...state(['structure', 'core', 'pile', 'nib', 'timber', 'connector', 'rebar', 'cladding']) },
   { id: 'architectonisch', names: ['Architectonisch', 'Architectural'], text: ['Wat je ziet: afwerking, gevel en kozijn. De rest is één vlak.', 'What shows: finishes, cladding and frame. The rest is one area.'], paint: 'plain', ...state(['finish', 'cladding', 'frame', 'glass'], ['structure', 'core', 'pile', 'nib', 'timber', 'board', 'insulation', 'membrane', 'ground']) },
   { id: 'luchtdicht', names: ['Luchtdichtheid', 'Air tightness'], text: ['Alles wat lucht en wind tegenhoudt. De rest is licht getekend.', 'Everything that stops air and wind. The rest is drawn lightly.'], paint: 'air', ...state(['foil', 'seal', 'membrane'], ['structure', 'core', 'pile', 'nib', 'timber', 'board', 'insulation', 'finish', 'cladding', 'connector', 'frame', 'glass', 'ground']) },
   { id: 'warmte', names: ['Warmte', 'Heat'], text: ['Temperatuur in het detail, met lijnen per 2 graden.', 'Temperature in the detail, with lines every 2 degrees.'], paint: 'temperature', ...state(['structure', 'timber', 'board', 'insulation', 'finish', 'membrane', 'frame', 'glass', 'ground'], ['cladding', 'connector', 'pile', 'nib']) },

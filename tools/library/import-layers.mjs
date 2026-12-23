@@ -96,7 +96,7 @@ const PRODUCTS = [
 ];
 /** Thicknesses a cavity can be filled with; the plinth board and the capping follow them. */
 const CAVITIES = [...new Set([100, 120, 130, 140, 150, 170, 200, ...PRODUCTS.slice(0, 3).flatMap((p) => p.sizes)])];
-const XPS = [...new Set([70, 120, 135, 150, 170, 190, 210, 215, 240, 265, ...CAVITIES.map((d) => d + 40)])].sort((a, b) => a - b);
+const XPS = [...new Set([70, 120, 135, 150, 170, 190, 210, 215, 240, 265, ...CAVITIES, ...CAVITIES.map((d) => d + 40)])].sort((a, b) => a - b);
 
 /**
  * What shows of a hollow-core slab, from the real sections in the library. `zij` is a slab that lies
@@ -183,13 +183,13 @@ const FAMILIES = [
     ['gips-12-5', 'Gipsplaat', 'Gypsum board', 12.5, 'gips'], ['gips-15', 'Gipsplaat', 'Gypsum board', 15, 'gips'],
     ['multiplex-9', 'Multiplex', 'Plywood', 9, 'hout-plaatmateriaal-multiplex'], ['multiplex-18', 'Multiplex', 'Plywood', 18, 'hout-plaatmateriaal-multiplex'],
     ['osb-12', 'OSB', 'OSB', 12, 'hout-plaatmateriaal-osb'], ['gevelhout-18', 'Houten gevelbekleding', 'Timber cladding', 18, 'hout-naald'],
-    ['plint-15', 'Vezelcementplaat', 'Fibre cement board', 15, 'vezelcement'], ['gevelplaat-6', 'Vezelcement gevelplaat', 'Fibre cement cladding board', 6, 'vezelcement'], ['gevelplaat-8', 'Vezelcement gevelplaat', 'Fibre cement cladding board', 8, 'vezelcement'],
+    ['designplint-15', 'Designplint, MDF', 'Design skirting, MDF', 15, 'hout-plaatmateriaal-mdf'], ['plint-15', 'Vezelcementplaat', 'Fibre cement board', 15, 'vezelcement'], ['gevelplaat-6', 'Vezelcement gevelplaat', 'Fibre cement cladding board', 6, 'vezelcement'], ['gevelplaat-8', 'Vezelcement gevelplaat', 'Fibre cement cladding board', 8, 'vezelcement'],
     ['betontegel-50', 'Betontegel', 'Concrete paver', 50, 'beton-tpg'],
   ])),
   bevelled(layered('isolatielaag', 'Isolatielaag', 'Insulation layer', ['Isolatie van één dikte; de lengte is vrij.', 'Insulation of one thickness; its length is free.'], 'IfcCovering', [
     ...[50, 89, 110, 130, 135, 140, 150, 170, 185, 200, 235, 285, 300].map((d) => [`glaswol-${d}`, 'Glaswol', 'Glass wool', d, 'isolatie-glaswol']),
-    ...[7, 10, 20, 36, 60, 110, 130, 135, 140, 150, 160, 170, 180, 185, 200, 235, 240, 250, 280, 285, 290, 300, 320, 330].map((d) => [`steenwol-${d}`, 'Steenwol', 'Stone wool', d, 'isolatie-steenwol']),
-    ...[70, 100, 120, 150, 170, 185, 200, 235, 240, 250, 280, 290, 320, 330].map((d) => [`eps-${d}`, 'EPS', 'EPS', d, 'isolatie-eps']),
+    ...[7, 10, 20, 30, 36, 60, 110, 130, 135, 140, 150, 160, 170, 180, 185, 200, 235, 240, 250, 280, 285, 290, 300, 320, 330].map((d) => [`steenwol-${d}`, 'Steenwol', 'Stone wool', d, 'isolatie-steenwol']),
+    ...[20, 30, 70, 100, 120, 150, 170, 185, 200, 235, 240, 250, 280, 290, 320, 330].map((d) => [`eps-${d}`, 'EPS', 'EPS', d, 'isolatie-eps']),
     ...PRODUCTS.flatMap(({ id, names, sizes, material }) => sizes.map((d) => [`${id}-${d}`, ...names, d, material])),
     ...XPS.map((d) => [`xps-${d}`, 'XPS', 'XPS', d, 'isolatie-xps']), ...[20, 35, 60, 100, 120, 140, 150, 160, 180, 200, 240, 250, 280, 290, 320, 330].map((d) => [`pir-${d}`, 'PIR', 'PIR', d, 'isolatie-pir']),
   ])),
@@ -216,7 +216,7 @@ const FAMILIES = [
     ...[60, 80, 100, 120, 150].map((d) => [`split-${d}`, 'Split, los gestort', 'Loose grit', d, 'grondstof-split']),
   ]),
   layered('steenlaag', 'Steen en blok', 'Brick and block', ['Metselwerk of lijmwerk van één dikte; de lengte is vrij.', 'Brickwork or blockwork of one thickness; its length is free.'], 'IfcWall', [
-    ...[100, 120, 150].map((d) => [`kalkzandsteen-${d}`, 'Kalkzandsteen', 'Sand-lime blockwork', d, 'kalkzandsteen']), ...[100, 120, 140, 150].map((d) => [`poriso-${d}`, 'Poriso', 'Poriso blockwork', d, 'metselwerk-poriso']), ['baksteen-100', 'Metselwerk van baksteen', 'Brickwork', 100, 'metselwerk-baksteen'],
+    ...[100, 120, 150].map((d) => [`kalkzandsteen-${d}`, 'Kalkzandsteen', 'Sand-lime blockwork', d, 'kalkzandsteen']), ...[100, 120, 140, 150].map((d) => [`poriso-${d}`, 'Poriso', 'Poriso blockwork', d, 'metselwerk-poriso']), ['baksteen-100', 'Metselwerk van baksteen', 'Brickwork', 100, 'metselwerk-baksteen'], ['rollaag-100', 'Rollaag van baksteen', 'Soldier course of brick', 100, 'metselwerk-baksteen'],
     ...[100, 120, 140, 150].map((d) => [`kimblok-${d}`, 'Isolerend kimblok', 'Insulating base block', d, 'cellenbeton']),
   ]),
   layered('spouwanker', 'Spouwanker', 'Cavity tie', ['Anker tussen twee spouwbladen, in de lengte gezien; de lengte is vrij.', 'Tie between two leaves of a cavity wall, seen lengthwise; its length is free.'], 'IfcDiscreteAccessory', [['rvs-4', 'Spouwanker', 'Cavity tie', 4, 'staal-thermisch-verzinkt']]),
@@ -241,6 +241,9 @@ const FAMILIES = [
   shaped('beugel', 'Beugel', 'Stirrup', ['Gesloten beugel, buitenmaat b x h.', 'Closed stirrup, outer size b x h.'], 'IfcReinforcingBar', [[8, 330, 525], [8, 430, 525], ...[...new Set([530, 630, 730, 830, 390, 410, 430, 450, 460, 480, 490, 495, 510, 545, ...CAVITIES.map((d) => d + 260)])].sort((a, b) => a - b).map((b) => [8, b, 430])].map(([d, b, h]) => [`${d}-${b}x${h}`, `Beugel rond ${d}, ${b} x ${h}`, `Stirrup diameter ${d}, ${b} x ${h}`, 'betonstaal-b500', stirrup(d, b, h)])),
   layered('heipaal', 'Heipaal', 'Driven pile', ['Vierkante of ronde prefab betonpaal in aanzicht, alleen als omtrek; de getekende lengte is vrij.', 'Square or round precast concrete pile in elevation, as an outline only; the length drawn is free.'], 'IfcPile', [...[220, 250, 290, 320].map((b) => [`vierkant-${b}`, 'Prefab heipaal vierkant', 'Square precast pile', b, 'beton-aanzicht']), ...[300, 400].map((d) => [`rond-${d}`, 'Prefab heipaal rond', 'Round precast pile', d, 'beton-aanzicht'])]),
   layered('oplegnok', 'Oplegnok', 'Bearing nib', ['Betonnen nok onder een geïsoleerde kanaalplaat, door de isolatie heen. Hij ligt achter de doorsnede en staat als gestippeld kruis op de tekening; de hoogte is vrij.', 'Concrete nib below an insulated hollow-core slab, through the insulation. It lies behind the section and is drawn as a dashed cross; its height is free.'], 'IfcBuildingElementPart', [['beton-120', 'Oplegnok', 'Bearing nib', 120, 'beton-verborgen']]),
+  layered('stootvoeg', 'Open stootvoeg', 'Open head joint', ['Open voeg tussen twee stenen, die de spouw ventileert en water uitlaat. Hij ligt niet in elke doorsnede en staat gestippeld op de tekening; de hoogte is vrij.', 'Open joint between two bricks that ventilates the cavity and lets water out. It is not in every section and is drawn dashed; its height is free.'], 'IfcVoidingFeature', [['open-100', 'Open stootvoeg', 'Open head joint', 100, 'lucht']]),
+  layered('pleisterlaag', 'Stuclaag', 'Plaster', ['Gipspleister op een binnenwand; de lengte is vrij.', 'Gypsum plaster on an inner wall; its length is free.'], 'IfcCovering', [['gips-10', 'Stuclaag', 'Plaster', 10, 'gipspleister']]),
+  layered('bekisting', 'PS-kist', 'EPS formwork', ['Blijvende bekisting van EPS rond een funderingsbalk op palen; de lengte is vrij. De dikte is een voorbeeld.', 'Permanent EPS formwork round a foundation beam on piles; its length is free. The thickness is an example.'], 'IfcCovering', [['ps-80', 'PS-kist, EPS', 'EPS formwork', 80, 'isolatie-eps']]),
   fill('aanvulling', ['Aanvulling', 'Backfill'], ['Zand of grond rond de fundering; lengte en hoogte zijn vrij.', 'Sand or soil round the foundation; length and height are free.'], 'IfcEarthworksFill', [['zand', 'Zand', 'Sand', 'grondstof-zand'], ['grond', 'Grond', 'Soil', 'grondstof-klei']]),
   fill('kruipruimte', ['Kruipruimte', 'Crawl space'], ['Lege ruimte onder de begane grondvloer; lengte en hoogte zijn vrij.', 'Empty space below the ground floor; length and height are free.'], 'IfcSpace', [['leeg', 'Kruipruimte', 'Crawl space', 'lucht-kruipruimte']]),
   fill('opvulling', ['Opvulling', 'Filling'], ['Isolatie tussen de fundering en de isolatie van de vloer; lengte en hoogte zijn vrij.', 'Insulation between the foundation and the insulation of the floor; length and height are free.'], 'IfcCovering', [['eps', 'Opvulling, EPS', 'Filling, EPS', 'isolatie-eps']]),
@@ -314,6 +317,7 @@ const PROPERTIES = {
   'hout-vuren-clt': [0.13, ISO, CLT_PANEL, [0.65, EN5]], 'hout-vuren-c18': [0.13, ISO, WOOD, [0.65, EN5]], 'hout-vuren-gewolmaniseerd': [0.13, ISO, WOOD, [0.65, EN5]], 'hout-naald': [0.13, ISO, null, [0.9, EN5]], 'hout-meranti': [0.13, ISO, null, null],
   'hout-plaatmateriaal-multiplex': [0.17, ISO, PANEL, [1.0, EN5]], 'hout-plaatmateriaal-osb': [0.13, ISO, PANEL, [0.9, EN5]],
   'isolatie-glaswol': [0.035, PRODUCT, A1], 'isolatie-steenwol': [0.037, PRODUCT, A1], 'isolatie-eps': [0.036, PRODUCT, null], 'isolatie-xps': [0.034, PRODUCT, null], 'isolatie-pir': [0.023, PRODUCT, null],
+  gipspleister: [0.51, 'Materialendatabase van Open Heatloss Studio, stucwerk gips', A1], 'hout-plaatmateriaal-mdf': [0.14, 'Materialendatabase van Open Heatloss Studio, MDF', null],
   keramiek: [1.0, ISO, A1], 'metaal-lood': [35, ISO, A1], 'metaal-zink': [110, ISO, A1], 'staal-s235': [50, ISO, A1], 'staal-aanzicht': [50, ISO, A1],
   'natuursteen-hardsteen': [2.3, 'NEN-EN-ISO 10456, tabel 3, kalksteen, extra hard', A1], 'kunststof-pvc-hard': [0.17, ISO, null],
   epdm: [0.25, ISO, null], elastomeer: [0.25, 'Aanname: als massief polyurethaan', null], bitumen: [0.23, ISO, null], 'staal-thermisch-verzinkt': [50, ISO, A1], 'metaal-aluminium': [160, ISO, A1],
@@ -334,7 +338,7 @@ const PROPERTIES = {
 /** Density in kg/m3, for the weight of a build-up. Mean values: a calculation of the structure takes those of NEN-EN 1991-1-1 or of the product. */
 const DENSITY = {
   'natuursteen-hardsteen': 2600, 'kunststof-pvc-hard': 1390,
-  keramiek: 2000, 'metaal-lood': 11300, 'metaal-zink': 7200, 'staal-s235': 7850, 'staal-aanzicht': 7850,
+  gipspleister: 1300, 'hout-plaatmateriaal-mdf': 750, keramiek: 2000, 'metaal-lood': 11300, 'metaal-zink': 7200, 'staal-s235': 7850, 'staal-aanzicht': 7850,
   'beton-tpg': 2500, 'beton-prefab': 2500, 'grondstof-zand': 1800, 'grondstof-klei': 1800, 'grondstof-split': 1600, zandcement: 2000, anhydriet: 2000, 'mortel-cement': 2000, gips: 900, vezelcement: 1500, 'hout-vuren-clt': 500, 'hout-vuren-c18': 380, 'hout-vuren-gewolmaniseerd': 450, 'hout-naald': 450, 'hout-meranti': 600, 'hout-plaatmateriaal-multiplex': 550, 'hout-plaatmateriaal-osb': 650, 'isolatie-glaswol': 25, 'isolatie-steenwol': 100, 'isolatie-eps': 20, 'isolatie-xps': 35, 'isolatie-pir': 35, epdm: 1200, bitumen: 1100, 'staal-thermisch-verzinkt': 7850, 'metaal-aluminium': 2700, 'isolatieglas-hr-plus-plus': 850,
   'beton-aanzicht': 2500, elastomeer: 500, kalkzandsteen: 1750, 'metselwerk-poriso': 1200, 'glas-helder': 2500, 'metselwerk-baksteen': 1900, cellenbeton: 600, 'beton-kanaalplaat': 1540, lucht: 1.2, 'lucht-kruipruimte': 1.2, 'beton-verborgen': 2500,
   'isolatie-rockwool-rockfit-mono-next': 40, 'isolatie-isover-mupan-ultra-xs': 40, 'isolatie-kingspan-kooltherm-k108': 35, 'isolatie-kingspan-therma-tr26': 30, 'isolatie-rockwool-rhinoxx': 130,
@@ -342,6 +346,7 @@ const DENSITY = {
 };
 /** Materials the other file does not have. */
 const EXTRA = [
+  { id: 'gipspleister', names: ['gipspleister', 'gypsum plaster'], category: 'other', base: 'gips', type: 'pleister', pattern: 'CUSTOM_0_pleister', colour: [0.94, 0.93, 0.9] },
   { id: 'grondstof-split', names: ['grondstof split', 'grit'], category: 'earth', base: 'grondstof', type: 'split', pattern: 'NEN47_27_grind', colour: [0.8, 0.77, 0.71] },
   { id: 'isolatie-xps', names: ['isolatie XPS', 'XPS insulation'], category: 'insulation', base: 'isolatie', type: 'XPS', pattern: 'NEN47_17_isolatie', colour: [0.78, 0.86, 0.93] },
   { id: 'folie-dampremmend', names: ['dampremmende folie', 'vapour-retarding foil'], category: 'other', base: 'folie', type: 'dampremmend', pattern: 'CUSTOM_0_folie', colour: [0.78, 0.08, 0.36] },
