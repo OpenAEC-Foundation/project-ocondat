@@ -161,11 +161,6 @@ const FOUNDATIONS = [
     [size('b', 'b', 'Breedte onderzijde', 'Width at the bottom'), size('bt', 'b_t', 'Breedte bovenzijde', 'Width at the top'), H],
     [node('poer', 'frustum', { b0: 'b', d0: 'b', b1: 'bt', d1: 'bt', z0: 0, z1: 'h' }, { material: 'beton' })],
     [[280, 200, 450], [425, 300, 500], [500, 200, 600], [500, 250, 650], [525, 350, 800], [700, 300, 825], [800, 600, 1250], [1000, 800, 1250]].map(([b, bt, h]) => type(`Trapeziumpoer ${b}/${bt} x ${h}`, `Tapered pad ${b}/${bt} x ${h}`, { b, bt, h }, [`${b}/${bt}x${h}`], `${b}-${bt}-${h}`)), 'De maten onder, boven en in de hoogte', NO_BARS, 'beton'),
-  family('kelderbak', ['Prefab kelder Van den Berg', 'Precast basement Van den Berg'], ['Betonnen kelder uit één stuk, zonder dek.', 'Concrete basement in one piece, without a top slab.'], '16-fundering', 'foundations', 'IfcElementAssembly', PLACE, 200, '68xb20sz',
-    [L, B, H, size('tw', 't_w', 'Wanddikte', 'Wall thickness'), size('tv', 't_v', 'Vloerdikte', 'Floor thickness'), size('o', 'o', 'Oversteek vloer', 'Floor overhang')],
-    [box('vloer', ['-o', 'l + o'], ['-b/2 - o', 'b/2 + o'], [0, 'tv'], 'beton-prefab'), box('voor', [0, 'l'], ['-b/2', 'tw - b/2'], ['tv', 'h'], 'beton-prefab'), box('achter', [0, 'l'], ['b/2 - tw', 'b/2'], ['tv', 'h'], 'beton-prefab'), box('links', [0, 'tw'], ['tw - b/2', 'b/2 - tw'], ['tv', 'h'], 'beton-prefab'), box('rechts', ['l - tw', 'l'], ['tw - b/2', 'b/2 - tw'], ['tv', 'h'], 'beton-prefab')],
-    [['68XB20SZ', 6800, 3600, 2320, 120, 160], ['6B23ZM', 6240, 2880, 2700, 160, 200], ['6B23SZ', 6240, 2880, 2420, 120, 160], ['68B23SM', 6800, 2880, 2580, 120, 160]].map(([code, l, b, h, tw, tv]) => type(`Kelderbak ${code}`, `Basement box ${code}`, { l, b, h, tw, tv, o: 100 }, [code, `Van den Berg ${code}`, `${l}x${b}x${h}`])),
-    'De uitwendige maten, de wand- en vloerdikte en de oversteek', 'Maten uit de reeks van Van den Berg. Lengte en breedte zijn buiten de wanden gemeten; de vloer steekt daar rondom buiten. De verdikking onder aan de wanden, sparingen en wapening zijn niet getekend. Vraag de fabrikant naar de actuele reeks.', 'beton-prefab'),
 ];
 
 const ledge = [size('h1', 'h_1', 'Hoogte oplegrand', 'Height of the ledge'), size('o', 'o', 'Breedte oplegrand', 'Width of the ledge')];
@@ -294,7 +289,9 @@ const SERVICES = [
 export const FAMILIES = [...FOUNDATIONS, ...STRUCTURE, ...STAIRS, ...MASONRY, ...FASTENERS, ...FINISHES, ...SERVICES];
 
 const valueOf = ([parameter, v]) => ({ parameter, ...(typeof v === 'number' ? { number: v } : { text: v }) });
-export function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types, sources, note }) {
+/** Colours of parts as red, green, blue and, if wanted, how much they shine; all from 0 to 1. */
+const finishes = (colours) => Object.entries(colours).map(([part, [r, g, b, shine]]) => ({ part, colour: [r, g, b], ...(shine === undefined ? {} : { shine }) }));
+export function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types, sources, note, colours }) {
   const path = `/library/nl/${folder}/${id}`;
   return { path, document: serialize({
     header: header(`urn:openaec${path.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
@@ -310,6 +307,7 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
         'openaec::library::descriptions': T(...text),
         'openaec::library::classification': classification,
         'openaec::library::provenance': { source: sources[0].name, rights: 'own', sources, note },
+        ...(colours ? { 'openaec::library::appearance': finishes(colours) } : {}),
         'openaec::parametric::parameters': parameters,
         'openaec::parametric::formulas': [],
         'openaec::parametric::constraints': [],
@@ -321,12 +319,13 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
         'openaec::label': t.name,
         'openaec::library::names': t.names,
         'openaec::library::type': { id: t.id, family: path, status: 'active', aliases: t.aliases, values: Object.entries(t.values).map(valueOf) },
+        ...(t.colours ? { 'openaec::library::appearance': finishes(t.colours) } : {}),
       },
     }))],
   }) };
 }
 export const build = () => FAMILIES.map(documentOf);
-export { B, D, H, IFC, L, LONG, RECT, ROUND, SFB, T, along, box, count, free, node, size, turnUp, type };
+export { B, D, H, IFC, L, LONG, NLSFB, PLACE, RECT, ROUND, SFB, T, along, box, count, free, node, size, turnUp, type };
 
 /** Write families to their folders and list them in the collection. */
 export function writeFamilies(families) {
