@@ -7,6 +7,7 @@ import { SOURCE as DECKS } from '../import-roofs.mjs';
 import { boundsOf, cadNodes, component, hatchMarks, inputsOf, startOf, strokes, svgOf } from '../src/symbols.mjs';
 import { flatten, read } from '../site/cad/ifccad.js';
 import * as templates from '../vendor/open-pdf-studio/templates.mjs';
+import { templateOf } from '../src/components.mjs';
 
 const root = new URL('../../../library/', import.meta.url);
 const near = (a, b, tolerance, text) => assert.ok(Math.abs(a - b) <= tolerance, `${text ?? ''} ${a} is not ${b}`);
@@ -52,7 +53,7 @@ test('every component draws with its start values and with each choice', async (
   const all = await components();
   assert.equal(all.length, templates.listTemplates().length);
   for (const { template: id } of all) {
-    const template = templates.getTemplate(id);
+    const template = templateOf(templates, id);
     const start = startOf(templates, template);
     for (const p of inputsOf(templates, template)) {
       const values = p.type === 'enum' ? p.options.map((o) => o.value) : p.type === 'boolean' ? [true, false] : [];

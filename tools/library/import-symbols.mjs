@@ -6,6 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { arc, component, hatchMarks, inputsOf, settled, startOf } from './src/symbols.mjs';
 import * as templates from './vendor/open-pdf-studio/templates.mjs';
+import { OWN_SOURCE, templateOf } from './src/components.mjs';
 import { SYMBOLS as FIRE_PLAN, wrap } from './sources/symbols/fire-plan.mjs';
 
 const root = new URL('../../library/', import.meta.url);
@@ -240,9 +241,9 @@ export async function components() {
   const lost = all.map((t) => t.id).filter((id) => !placed.includes(id));
   if (lost.length || placed.length !== all.length) throw new Error(`components without a group: ${lost.join(', ')}`);
   return GROUPS.flatMap(([group, , ids]) => ids.map((id) => {
-    const template = templates.getTemplate(id);
+    const template = templateOf(templates, id);
     const drawn = component(templates, template, startOf(templates, template));
-    return { id: slug(id), template: id, group, names: { nl: DUTCH[id] ?? template.name, en: ENGLISH[id] ?? template.nameEn }, ...drawn, parameters: inputsOf(templates, template).map(parameterOf) };
+    return { id: slug(id), template: id, own: !!template.draw, group, names: { nl: DUTCH[id] ?? template.name, en: ENGLISH[id] ?? template.nameEn }, ...drawn, parameters: inputsOf(templates, template).map(parameterOf) };
   }));
 }
 
@@ -264,14 +265,14 @@ function documentOf({ id, name, standard, country, group, rank, note, sources, s
         'openaec::library::symbolset': { key: id, group, rank, license: 'CC-BY-4.0', ...(standard ? { standard } : {}), ...(country ? { country } : {}), ...(groups ? { groups } : {}) },
         'openaec::library::provenance': { source: sources[0].name, rights, sources, note },
       },
-    }, ...symbols.map(({ id: key, names, size, marks, families, parameters, template, scale, group: part }) => ({
+    }, ...symbols.map(({ id: key, names, size, marks, families, parameters, template, own, scale, group: part }) => ({
       path: `${path}/${key}`,
       attributes: {
         'openaec::label': names.nl,
         'openaec::library::names': T(names),
         'openaec::library::symbol': { key, set: id, ...(part ? { group: part } : {}), size, ...(!template && scale ? { scale } : {}), marks },
         ...(families ? { 'openaec::library::linehatch': { key, families } } : {}),
-        ...(template ? { 'openaec::library::template': { id: template, ...TEMPLATE_SOURCE, ...(scale ? { scale } : {}) }, 'openaec::parametric::parameters': parameters } : {}),
+        ...(template ? { 'openaec::library::template': { id: template, ...(own ? OWN_SOURCE : TEMPLATE_SOURCE), ...(scale ? { scale } : {}) }, 'openaec::parametric::parameters': parameters } : {}),
       },
     }))],
   }) };
@@ -297,8 +298,8 @@ export const build = async () => [
   documentOf({
     id: 'tekencomponenten', name: { nl: 'Tekencomponenten', en: 'Drawing components' }, group: 'components', rank: 0, country: null,
     groups: GROUPS.map(([key, names]) => ({ key, names })),
-    note: 'De code die tekent, komt ongewijzigd uit Open PDF Studio en valt onder LGPL-3.0-or-later.',
-    sources: [{ name: TEMPLATE_SOURCE.source, url: TEMPLATE_SOURCE.url, consulted: DATE, use: 'De code en de invoer van de componenten' }],
+    note: 'Een deel tekent de bibliotheek zelf, op schaal en met vaste pendiktes en letterhoogten. De andere komen uit Open PDF Studio; die code valt onder LGPL-3.0-or-later. De maten van voertuigen, kranen en keten zijn een voorbeeld.',
+    sources: [{ name: TEMPLATE_SOURCE.source, url: TEMPLATE_SOURCE.url, consulted: DATE, use: 'De code en de invoer van de componenten die daar vandaan komen' }, { name: 'OpenAEC, eigen tekenwerk', consulted: DATE, use: 'De componenten die op schaal zijn getekend' }],
     symbols: await components(),
   }),
 ];

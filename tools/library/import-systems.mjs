@@ -57,7 +57,19 @@ const BONDS = [
   ['stapel', 'stack', 'Tegelverband', 'Stack bond', ['stapelverband', 'blokverband']], ['staand', 'english', 'Staand verband', 'English bond', []],
   ['kruis', 'cross', 'Kruisverband', 'English cross bond', []], ['vlaams', 'flemish', 'Vlaams verband', 'Flemish bond', []],
 ];
-const FORMATS = [['waal', 'waalformaat', 'Waal format', [210, 50, 12.5]], ['dik', 'dikformaat', 'thick format', [210, 65, 10]]];
+// Length, width and height of the brick, the bed joint and the head joint, as the trade lists them.
+const FORMATS = [
+  ['waal', 'waalformaat', 'Waal format', 210, 100, 50, 12.5], ['dik', 'dikformaat', 'thick format', 210, 100, 65, 10], ['ijssel', 'IJsselformaat', 'IJssel format', 160, 78, 41, 10],
+  ['vecht', 'vechtformaat', 'Vecht format', 210, 100, 40, 10], ['rijn', 'rijnformaat', 'Rijn format', 180, 87, 41, 10], ['hilversum', 'Hilversums formaat', 'Hilversum format', 240, 90, 40, 10],
+  ['romeins', 'Romeins formaat', 'Roman format', 240, 115, 42, 10], ['nf', 'normaalformaat', 'normal format', 240, 115, 71, 12], ['moduul-50', 'moduul 50', 'modular 50', 190, 90, 50, 12.5],
+  ['moduul-65', 'moduul 65', 'modular 65', 190, 90, 65, 10], ['moduul-90', 'moduul 90', 'modular 90', 190, 90, 90, 10], ['klooster', 'kloostermop', 'monastery brick', 280, 105, 80, 12],
+  ['lang', 'langformaat', 'long format', 500, 100, 40, 10],
+].map(([id, ...format]) => ({ id, format }));
+// Blocks that are glued with a thin joint; the bond of whole blocks only.
+const GLUED = [[437, 100, 198], [437, 150, 198], [437, 214, 198]];
+const COLOURS = ['metselwerk-baksteen', ...['oranje', 'geel', 'zand', 'bruin', 'paars', 'grijs', 'antraciet', 'wit'].map((c) => `metselwerk-${c}`), 'kalkzandsteen'];
+const JOINTS = ['mortel', ...['wit', 'zand', 'donkergrijs', 'antraciet'].map((c) => `mortel-${c}`)];
+const choice = (name, nlName, enName, choices) => ({ name, kind: 'choice', unit: '1', role: 'type', choices, names: T(nlName, enName) });
 
 export const FAMILIES = [
   system('hsb-buitenwand', ['HSB-buitenwand', 'Timber frame external wall'], ['Houtskeletbouwwand met stijlen, regels, isolatie, folies, leidingspouw en gipsplaat.', 'Timber frame wall with studs, plates, insulation, membranes, service cavity and gypsum board.'], 'IfcWall', '21.10', 350,
@@ -65,10 +77,15 @@ export const FAMILIES = [
   system('hsb-binnenwand', ['HSB-binnenwand', 'Timber frame internal wall'], ['Binnenwand van houten stijlen met isolatie en gipsplaten.', 'Internal wall of timber studs with insulation and gypsum boards.'], 'IfcWall', '22.10', 350,
     [STUD, SPACING(), LENGTH(), HEIGHT()], FRAMED,
     [[1, 'enkele beplating', 'single boards'], [2, 'dubbele beplating', 'double boards']].map(([n, a, b]) => type(`hsb-89-${n}`, `HSB-binnenwand 89, ${a}`, `Timber frame internal wall 89, ${b}`, [...Array(n).fill(gypsum()), timber(89), ...Array(n).fill(gypsum())], ['HSB 89', '38x89'], { stijl: 89 })), 'hsb-89-2', 'De lagen en stijlen', 'Stijlen en regels zijn 38 mm dik; aan beide einden staat een stijl.'),
-  { ...system('metselverband', ['Metselverband', 'Brick bond'], ['Halfsteens metselwerk in zes verbanden, met steen en voeg naar keuze.', 'Half-brick masonry in six bonds, with the brick and joint of your choice.'], 'IfcWall', '21.11', 350,
-    [], [node('opbouw', 'buildUp', { length: 'L', height: 'h', brickLength: 'ls', brickHeight: 'hs', brickWidth: 'd', headJoint: 'sv', bedJoint: 'lv', recess: 'vd' })],
-    FORMATS.flatMap(([f, fNl, fEn, [ls, hs, lv]]) => BONDS.map(([id, bond, a, b, aliases]) => type(`${id}-${f}`, `${a}, ${fNl}`, `${b}, ${fEn}`, [bricks(bond, [ls + 10, hs + lv, 10, lv])], [a, ...aliases, `metselwerk ${fNl}`], { ls, hs, sv: 10, lv, vd: 5 }, { face: true }))), 'halfsteens-waal', 'De verbanden, steenmaten en voegen', 'Een kop is hier een halve steen, zoals in een buitenblad van een halve steen dik. Klezoren aan de einden volgen uit de lengte en zijn niet uitgezet. De stootvoeg is 10 mm en de voeg ligt 5 mm terug; steen en voeg zijn aan te passen.'),
+  { ...system('metselverband', ['Metselverband', 'Brick bond'], ['Metselwerk en lijmblokken in zes verbanden, met steenformaat, kleur en voeg naar keuze.', 'Brickwork and glued blocks in six bonds, with the format, colour and joint of your choice.'], 'IfcWall', '21.11', 350,
+    [], [node('opbouw', 'buildUp', { length: 'L', height: 'h', brickLength: 'ls', brickHeight: 'hs', brickWidth: 'd', headJoint: 'sv', bedJoint: 'lv', recess: 'vd', brick: 'steen', mortar: 'voeg' })],
+    [
+      ...FORMATS.flatMap(({ id: f, format: [fNl, fEn, ls, d, hs, lv] }) => BONDS.map(([id, bond, a, b, aliases]) => type(`${id}-${f}`, `${a}, ${fNl}`, `${b}, ${fEn}`, [bricks(bond, [ls + 10, hs + lv, 10, lv], d)], [a, ...aliases, `metselwerk ${fNl}`, `${ls}x${d}x${hs}`], { ls, hs, sv: 10, lv, vd: 5, steen: COLOURS[0], voeg: JOINTS[0] }, { face: true }))),
+      ...GLUED.flatMap(([ls, d, hs]) => BONDS.slice(0, 3).map(([id, bond, a, b]) => type(`${id}-lijmblok-${d}`, `${a}, lijmblok ${d}`, `${b}, glued block ${d}`, [bricks(bond, [ls + 3, hs + 2, 3, 2], d)], ['lijmblok', 'kalkzandsteen lijmblok', `${ls}x${d}x${hs}`, 'CS12'], { ls, hs, sv: 3, lv: 2, vd: 0, steen: 'kalkzandsteen', voeg: JOINTS[0] }, { face: true }))),
+    ], 'halfsteens-waal', 'De verbanden, steenmaten en voegen', 'Een kop is hier een halve steen, zoals in een buitenblad van een halve steen dik. Klezoren aan de einden volgen uit de lengte en zijn niet uitgezet. De stootvoeg is 10 mm, bij lijmblokken 3 mm. Steenmaten verschillen per fabrikant enkele millimeters en de kleuren zijn een benadering; steen en voeg zijn aan te passen.'),
+  sources: [...SOURCE('De verbanden'), { name: 'Baksteencentrum Limburg, steenformaten', url: 'https://www.baksteencentrumlimburg.nl/steenformaten.html', consulted: DATE, use: 'De maten van de steenformaten' }, { name: 'Bouwencyclopedie, baksteenformaten', url: 'https://bouwencyclopedie.nl/term/definition/baksteenformaten', consulted: DATE, use: 'De maten van het langformaat' }],
   parameters: [
+    choice('steen', 'Steen en kleur', 'Brick and colour', COLOURS), choice('voeg', 'Kleur voeg', 'Joint colour', JOINTS),
     own('ls', 'l_s', 'Steenlengte', 'Brick length', 80, 1000), own('d', 'b_s', 'Steenbreedte', 'Brick width', 20, 500, { ifc: 'LayerThickness' }), own('hs', 'h_s', 'Steenhoogte', 'Brick height', 20, 500),
     own('sv', 't_s', 'Stootvoeg', 'Head joint', 1, 30), own('lv', 't_l', 'Lintvoeg', 'Bed joint', 1, 30), own('vd', 't_v', 'Diepte voeg', 'Joint recess', 0, 50),
     { ...LENGTH(1320), maximum: 6000 }, { ...HEIGHT(1000), maximum: 4000 },

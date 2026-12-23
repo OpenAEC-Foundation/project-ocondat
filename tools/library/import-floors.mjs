@@ -22,7 +22,7 @@ const FAMILIES = {
   'ps-isolatievloer': { prefix: 'PS-isolatie', name: ['PS-isolatievloer', 'EPS insulated rib floor'], text: ['Ribbenvloer met isolatie van geëxpandeerd polystyreen, voor de begane grond.', 'Rib floor with expanded polystyrene insulation, for ground floors.'] },
 };
 const own3bm = JSON.parse(readFileSync(new URL('tools/library/sources/3bm/floors.json', root), 'utf8'));
-const LIBRARY = { name: '3BM-bibliotheek, Vloersystemen 2D families', consulted: own3bm.consulted, use: 'De doorsneden' };
+const LIBRARY = { name: '3BM-bibliotheek, Vloersystemen 2D', consulted: own3bm.consulted, use: 'De doorsneden' };
 const MATERIAL = { c: 'concrete', i: 'insulation' };
 // The hatch of a cut through each material: precast concrete and insulation of NEN 47.
 const HATCH = Object.fromEntries(Object.entries({ concrete: 'nen47-6', insulation: 'nen47-17' })
@@ -248,11 +248,11 @@ export function build() {
         { name: `Open PDF Studio (uitgave ${source.commit}), js/symbols/data/vbi-vloeren.js`, url: source.url, consulted: source.consulted, use: 'De doorsneden' },
         ...(hollow ? [{ ...LIBRARY, use: 'De doorsneden van 165 en 265' }] : []),
       ],
-      note: 'Open PDF Studio heeft deze doorsneden omgezet uit de DXF-bibliotheek van een vloerenleverancier. Elke maat heeft een vaste vorm; de familie is niet parametrisch. Waar de bron geen materiaal bij een omtrek geeft, staat die als losse lijn in de tekening.',
+      note: 'Open PDF Studio heeft deze doorsneden omgezet uit de DXF-bibliotheek van een vloerenleverancier. Elke maat heeft een vaste vorm; het component is niet parametrisch. Waar de bron geen materiaal bij een omtrek geeft, staat die als losse lijn in de tekening.',
     } });
   });
   return [...slabs, ...MORE.map(({ id, name, text, lod, types, preview, source: from = '3BM-bibliotheek', rights = 'unknown', sources = [LIBRARY], note }) => documentOf({
-    id, name, text, lod, types, preview, period: PERIODS[id], provenance: { source: from, rights, sources, note: [note, 'Elke maat heeft een vaste vorm; de familie is niet parametrisch.'].filter(Boolean).join(' ') },
+    id, name, text, lod, types, preview, period: PERIODS[id], provenance: { source: from, rights, sources, note: [note, 'Elke maat heeft een vaste vorm; het component is niet parametrisch.'].filter(Boolean).join(' ') },
   }))];
 }
 

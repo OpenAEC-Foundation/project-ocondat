@@ -319,7 +319,7 @@ function writeDist(library, derived, target) {
   put('api/v1/index.json', { api: 'v1', countries: editions, schemas });
 
   cpSync(join(here, 'site'), join(target, 'library'), { recursive: true });
-  for (const module of ['formula', 'geometry', 'layers', 'paving', 'retaining', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail', 'symbols', 'thermal']) {
+  for (const module of ['formula', 'geometry', 'layers', 'facade', 'paving', 'retaining', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail', 'symbols', 'components', 'thermal']) {
     // As .js: not every web server knows the .mjs file type.
     put(`core/${module}.js`, readText(join(here, 'src', `${module}.mjs`)).replaceAll(".mjs'", ".js'"));
   }

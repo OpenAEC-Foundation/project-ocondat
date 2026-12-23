@@ -4,7 +4,7 @@ export const SYSTEMS = ['timber-frame', 'masonry', 'stud-wall', 'curtain-wall', 
 
 const FAMILIES = [
   [/^nl-(hsb-(buiten|binnen)wand|clt-(vloer|wand)-klh)$/, 'timber-frame'],
-  [/^nl-(metselverband|spouwmuur)$/, 'masonry'],
+  [/^nl-(metselverband|spouwmuur|geveldrager(-anker)?)$/, 'masonry'],
   [/^nl-(metalstudwand(-gyproc)?|staalframewand)$/, 'stud-wall'],
   [/^nl-vliesgevel-/, 'curtain-wall'],
   [/^nl-gevelbekleding$/, 'cladding'],
