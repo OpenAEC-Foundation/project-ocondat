@@ -90,7 +90,8 @@ function partsOf(layer, { length, height, spacing }, id) {
     ];
   }
   if (kind === 'bond') {
-    const [, rise, joint] = layer.unit;
+    // The unit is the brick with its joints: its length, its height and the head joint; the bed joint may differ.
+    const [, rise, headJoint, joint = headJoint] = layer.unit;
     const back = layer.recess ?? 0;
     const [bricks, joints] = [[], []];
     for (let c = 0; c * rise < height - EPS; c += 1) {
@@ -100,9 +101,16 @@ function partsOf(layer, { length, height, spacing }, id) {
       joints.push(...between(length, course).map(([a, b]) => [a, b, low, high, back, t]));
       if (high < height - EPS) joints.push([0, length, high, Math.min(height, high + joint), back, t]);
     }
-    return [{ id, material, ifc: 'IfcBuildingElementPart', boxes: bricks }, { id: `${id}-voeg`, material: layer.mortar, ifc: 'IfcBuildingElementPart', boxes: joints }];
+    return [{ id, material, ifc: 'IfcBuildingElementPart', single: true, boxes: bricks }, { id: `${id}-voeg`, material: layer.mortar, ifc: 'IfcBuildingElementPart', boxes: joints }];
   }
   throw new Error(`Unknown kind of layer "${kind}"`);
+}
+
+/** The layers with the first brickwork in bricks of another size: length, height and width, the head and bed joint, and how deep the joint lies. */
+function laid(layers, { length, height, width, head, bed, recess }) {
+  if (recess >= width) throw new Error('the joint lies deeper than the brick is wide');
+  const k = layers.findIndex((l) => l.kind === 'bond');
+  return layers.map((l, i) => (i === k ? { ...l, unit: [length + head, height + bed, head, bed], thickness: width, recess } : l));
 }
 
 /**
@@ -110,7 +118,8 @@ function partsOf(layer, { length, height, spacing }, id) {
  * front instead of the cut, as for a brick pattern. The cut of a wall is its plan
  * halfway up; that of a floor stands on its edge, with the top above.
  */
-export function buildUp({ lay = 'wall', face = false, layers }, { length, height, spacing }) {
+export function buildUp({ lay = 'wall', face = false, layers: given }, { length, height, spacing, brick }) {
+  const layers = brick ? laid(given, brick) : given;
   const total = layers.reduce((sum, l) => sum + l.thickness, 0);
   if (!(length > 0 && height > 0 && total > 0)) throw new Error('needs layers, a length and a height');
   const floor = lay === 'floor';
@@ -125,7 +134,7 @@ export function buildUp({ lay = 'wall', face = false, layers }, { length, height
     for (const p of parts) {
       const common = { material: p.material, model: true, part: { ifc: p.ifc }, rank: rank + (filled && !p.filling ? 1 : 0) };
       const place = ([a, b, c, d, e, f]) => (floor ? [a, b, c, d, -at - f, -at - e] : [a, b, at + e - total / 2, at + f - total / 2, c, d]);
-      if (p.boxes?.length) solids.push({ ...common, kind: 'blocks', id: p.id, boxes: p.boxes.map(place) });
+      if (p.boxes?.length) solids.push({ ...common, kind: 'blocks', id: p.id, ...(p.single ? { single: true } : {}), boxes: p.boxes.map(place) });
       for (const [i, outline] of (p.channels ?? []).entries()) solids.push({ ...common, kind: 'extrusion', id: `${p.id}-${i + 1}`, axis: 'z', outline: outline.map(([u, w]) => [u, at + w - total / 2, 0]), x0: p.from, length: p.to - p.from });
       if (face) continue;
       const cut = (loops) => profiles.push(...loops.map((l) => ({ layer: 'section', material: p.material, loops: [l] })));

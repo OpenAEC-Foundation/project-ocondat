@@ -22,10 +22,12 @@ const gypsum = (width = 1200) => sheet('gips', 12.5, { size: [width, 0], gap: 1 
 const plywood = sheet('hout-plaatmateriaal-multiplex', 18, { size: [1200, 0], gap: 2, ...PLATE });
 const timber = (depth, fill = WOOL, width = 38) => ({ kind: 'frame', material: WOOD, thickness: depth, width, spacing: 600, plate: 38, ...(fill ? { fill } : {}) });
 const steel = (depth, t = 1.5, fill = WOOL) => ({ kind: 'frame', material: ZINC, thickness: depth, width: 50, spacing: 600, steel: t, ...(fill ? { fill } : {}) });
-const bricks = (bond, unit = [220, 62.5, 10], thickness = 100) => ({ kind: 'bond', bond, unit, material: 'metselwerk-baksteen', mortar: 'mortel', thickness, recess: 5 });
+const bricks = (bond, unit = [220, 62.5, 10, 12.5], thickness = 100) => ({ kind: 'bond', bond, unit, material: 'metselwerk-baksteen', mortar: 'mortel', thickness, recess: 5 });
 const blocks = { kind: 'bond', bond: 'stretcher', unit: [900, 646.5, 3], material: 'kalkzandsteen', mortar: 'mortel', thickness: 100 };
 
 const THICK = size('d', 'd', 'Dikte', 'Thickness', { ifc: 'LayerThickness' });
+/** A size that starts at that of the type and can be changed. */
+const own = (name, symbol, nlName, enName, minimum, maximum, more = {}) => size(name, symbol, nlName, enName, { role: 'type', minimum, maximum, ...more });
 const STUD = size('stijl', 'h_s', 'Breedte stijl', 'Stud depth');
 const LENGTH = (v = 1800) => free('L', 'L', 'Lengte', 'Length', v, 100);
 const HEIGHT = (v = 1200) => free('h', 'h', 'Hoogte', 'Height', v, 100);
@@ -55,7 +57,7 @@ const BONDS = [
   ['stapel', 'stack', 'Tegelverband', 'Stack bond', ['stapelverband', 'blokverband']], ['staand', 'english', 'Staand verband', 'English bond', []],
   ['kruis', 'cross', 'Kruisverband', 'English cross bond', []], ['vlaams', 'flemish', 'Vlaams verband', 'Flemish bond', []],
 ];
-const FORMATS = [['waal', 'waalformaat', 'Waal format', [220, 62.5, 10]], ['dik', 'dikformaat', 'thick format', [220, 75, 10]]];
+const FORMATS = [['waal', 'waalformaat', 'Waal format', [210, 50, 12.5]], ['dik', 'dikformaat', 'thick format', [210, 65, 10]]];
 
 export const FAMILIES = [
   system('hsb-buitenwand', ['HSB-buitenwand', 'Timber frame external wall'], ['Houtskeletbouwwand met stijlen, regels, isolatie, folies, leidingspouw en gipsplaat.', 'Timber frame wall with studs, plates, insulation, membranes, service cavity and gypsum board.'], 'IfcWall', '21.10', 350,
@@ -63,9 +65,15 @@ export const FAMILIES = [
   system('hsb-binnenwand', ['HSB-binnenwand', 'Timber frame internal wall'], ['Binnenwand van houten stijlen met isolatie en gipsplaten.', 'Internal wall of timber studs with insulation and gypsum boards.'], 'IfcWall', '22.10', 350,
     [STUD, SPACING(), LENGTH(), HEIGHT()], FRAMED,
     [[1, 'enkele beplating', 'single boards'], [2, 'dubbele beplating', 'double boards']].map(([n, a, b]) => type(`hsb-89-${n}`, `HSB-binnenwand 89, ${a}`, `Timber frame internal wall 89, ${b}`, [...Array(n).fill(gypsum()), timber(89), ...Array(n).fill(gypsum())], ['HSB 89', '38x89'], { stijl: 89 })), 'hsb-89-2', 'De lagen en stijlen', 'Stijlen en regels zijn 38 mm dik; aan beide einden staat een stijl.'),
-  system('metselverband', ['Metselverband', 'Brick bond'], ['Halfsteens metselwerk in zes verbanden, met de voeg teruggelegd.', 'Half-brick masonry in six bonds, with recessed joints.'], 'IfcWall', '21.11', 350,
-    [size('lagenmaat', 'h_l', 'Lagenmaat', 'Course height'), LENGTH(1320), HEIGHT(1000)], BUILD,
-    FORMATS.flatMap(([f, fNl, fEn, unit]) => BONDS.map(([id, bond, a, b, aliases]) => type(`${id}-${f}`, `${a}, ${fNl}`, `${b}, ${fEn}`, [bricks(bond, unit)], [a, ...aliases, `metselwerk ${fNl}`], { lagenmaat: unit[1] }, { face: true }))), 'halfsteens-waal', 'De verbanden, steenmaten en voegen', 'Een kop is hier een halve steen, zoals in een buitenblad van een halve steen dik. Klezoren aan de einden volgen uit de lengte en zijn niet uitgezet. De voeg is 10 mm dik en ligt 5 mm terug.'),
+  { ...system('metselverband', ['Metselverband', 'Brick bond'], ['Halfsteens metselwerk in zes verbanden, met steen en voeg naar keuze.', 'Half-brick masonry in six bonds, with the brick and joint of your choice.'], 'IfcWall', '21.11', 350,
+    [], [node('opbouw', 'buildUp', { length: 'L', height: 'h', brickLength: 'ls', brickHeight: 'hs', brickWidth: 'd', headJoint: 'sv', bedJoint: 'lv', recess: 'vd' })],
+    FORMATS.flatMap(([f, fNl, fEn, [ls, hs, lv]]) => BONDS.map(([id, bond, a, b, aliases]) => type(`${id}-${f}`, `${a}, ${fNl}`, `${b}, ${fEn}`, [bricks(bond, [ls + 10, hs + lv, 10, lv])], [a, ...aliases, `metselwerk ${fNl}`], { ls, hs, sv: 10, lv, vd: 5 }, { face: true }))), 'halfsteens-waal', 'De verbanden, steenmaten en voegen', 'Een kop is hier een halve steen, zoals in een buitenblad van een halve steen dik. Klezoren aan de einden volgen uit de lengte en zijn niet uitgezet. De stootvoeg is 10 mm en de voeg ligt 5 mm terug; steen en voeg zijn aan te passen.'),
+  parameters: [
+    own('ls', 'l_s', 'Steenlengte', 'Brick length', 80, 1000), own('d', 'b_s', 'Steenbreedte', 'Brick width', 20, 500, { ifc: 'LayerThickness' }), own('hs', 'h_s', 'Steenhoogte', 'Brick height', 20, 500),
+    own('sv', 't_s', 'Stootvoeg', 'Head joint', 1, 30), own('lv', 't_l', 'Lintvoeg', 'Bed joint', 1, 30), own('vd', 't_v', 'Diepte voeg', 'Joint recess', 0, 50),
+    { ...LENGTH(1320), maximum: 6000 }, { ...HEIGHT(1000), maximum: 4000 },
+    { ...size('lagenmaat', 'h_l', 'Lagenmaat', 'Course height'), role: 'computed' }],
+  formulas: [{ parameter: 'lagenmaat', expression: 'hs + lv' }] },
   system('spouwmuur', ['Spouwmuur', 'Cavity wall'], ['Baksteen buitenblad, luchtspouw, isolatie en binnenblad van kalkzandsteenelementen.', 'Brick outer leaf, air cavity, insulation and an inner leaf of sand-lime elements.'], 'IfcWall', '21.11', 350,
     [size('iso', 'd_i', 'Dikte isolatie', 'Insulation thickness'), LENGTH(), HEIGHT(1300)], BUILD,
     [120, 150].map((t) => type(`100-40-${t}-100`, `Spouwmuur 100/40/${t}/100`, `Cavity wall 100/40/${t}/100`, [bricks('stretcher'), gap(40), sheet(WOOL, t, { size: [1000, 600], ifc: 'IfcBuildingElementPart' }), blocks], [`spouw ${t}`, 'baksteen kalkzandsteen'], { iso: t })), '100-40-150-100', 'De lagen en steenmaten', 'Van buiten naar binnen. Spouwankers en open stootvoegen zijn niet getekend.'),

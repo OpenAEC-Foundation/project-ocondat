@@ -98,10 +98,11 @@ export const NODE_TYPES = {
   // A build-up of layers that the type carries: studs, boards, brickwork and what lies between them.
   'buildUp@1': {
     inputs: { length: 'number', height: 'number' },
-    optional: { spacing: 'number' },
-    run: (v, id, type) => {
+    // The size of the bricks and their joints, when they can be chosen; all six go together.
+    optional: { spacing: 'number', ...numbers('brickLength', 'brickHeight', 'brickWidth', 'headJoint', 'bedJoint', 'recess') },
+    run: ({ brickLength, brickHeight, brickWidth, headJoint, bedJoint, recess, ...v }, id, type) => {
       if (!type.shape?.build) throw new Error(`Node "${id}": this type has no layers`);
-      return buildUp(type.shape.build, v);
+      return buildUp(type.shape.build, { ...v, ...(brickLength ? { brick: { length: brickLength, height: brickHeight, width: brickWidth, head: headJoint, bed: bedJoint, recess } } : {}) });
     },
   },
   // The fixed section that a type carries: regions of one material each, and loose lines.

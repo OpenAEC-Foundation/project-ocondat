@@ -578,7 +578,9 @@ function shapeOf(solid, fine, close) {
 }
 
 /** The meshes as a picture shows them: a screw is turned round, so that its head and the recess in it face the viewer. */
-export function shownMeshes(solids, fine) {
+export function shownMeshes(all, fine) {
+  // Loose bricks come in seven tints, spread over the wall.
+  const solids = all.flatMap((s) => (s.single && s.boxes ? Array.from({ length: 7 }, (_, k) => ({ ...s, tint: (k + 1) / 7, boxes: s.boxes.filter((_b, i) => (i * i + 3 * i + (i >> 3)) % 7 === k) })).filter((p) => p.boxes.length) : [s]));
   const meshes = solids.map((solid) => ({ solid, mesh: meshOf(solid, fine) }));
   if (!solids.some((s) => s.screw)) return meshes;
   return meshes.map(({ solid, mesh }) => ({ solid, mesh: { ...mesh, points: mesh.points.map(([x, y, z]) => [-x, -y, z]) } }));

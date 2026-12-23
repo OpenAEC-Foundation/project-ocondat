@@ -7,7 +7,7 @@ import { FAMILIES as TRACK, areaAndAxis } from '../import-track.mjs';
 import { documentOf } from '../import-library-parts.mjs';
 import { derivedFiles, loadLibrary } from '../build.mjs';
 import { readFamily, resolve } from '../src/engine.mjs';
-import { meshOf, volumeOf } from '../src/geometry.mjs';
+import { meshOf, shownMeshes, volumeOf } from '../src/geometry.mjs';
 import { hatchParts, sectionStyle } from '../src/hatch.mjs';
 import { BONDS, courseOf, opened } from '../src/layers.mjs';
 import { areaOf } from '../src/profiles.mjs';
@@ -66,6 +66,26 @@ test('the bonds shift their bricks as they should, and no joint runs through whe
     const shared = heads(bond, c).slice(1).filter((x) => heads(bond, c + 1).slice(1).some((y) => Math.abs(x - y) < 10));
     assert.deepEqual(shared, [], `${bond}, course ${c}`);
   }
+});
+
+test('a brick bond follows the size of the brick and its joints', () => {
+  const f = family('metselverband');
+  const type = f.types.find((t) => t.id === 'halfsteens-waal');
+  const plain = resolve(f, type.path);
+  assert.equal(plain.values.lagenmaat, 62.5);
+  const { solids, profiles, values } = resolve(f, type.path, { ls: 240, hs: 71, d: 115, sv: 12, lv: 12, vd: 8, L: 1260, h: 830 });
+  assert.equal(values.lagenmaat, 83);
+  const [bricks, joints] = solids;
+  assert.deepEqual(bricks.boxes[0], [0, 240, -57.5, 57.5, 0, 71]);
+  assert.equal(bricks.boxes.filter((b) => b[4] === 0).length, 5);
+  assert.equal(new Set(bricks.boxes.map((b) => b[4])).size, 10);
+  assert.equal(joints.boxes[0][2], -57.5 + 8);
+  // The drawing shows the same bricks as the model.
+  assert.deepEqual(profiles.slice(1).map((p) => [p.loops[0][0][0], p.loops[0][1][0], p.loops[0][0][1], p.loops[0][2][1]]), bricks.boxes.map(([a, b, , , c, d]) => [a, b, c, d]));
+  assert.throws(() => resolve(f, type.path, { d: 20, vd: 30 }), /deeper/);
+  const shown = shownMeshes(solids).filter((m) => m.solid.single);
+  assert.equal(shown.reduce((sum, m) => sum + m.solid.boxes.length, 0), bricks.boxes.length);
+  assert.ok(shown.length > 1);
 });
 
 test('an opened build-up shows every layer', () => {

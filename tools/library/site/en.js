@@ -792,4 +792,5 @@ export const EN = {
   'Hele opbouw': 'Whole build-up',
   'HSB-wanden met stijlen en regels, metselverbanden, metal stud, vliesgevels, vloeren, plafonds en spoor.': 'Timber frame walls with studs and plates, brick bonds, metal stud, curtain walls, floors, ceilings and track.',
   'Spoorstaven van S7 tot 60E1, groefrails, een betonnen dwarsligger en ballastspoor.': 'Rails from S7 to 60E1, grooved rails, a concrete sleeper and ballasted track.',
+  'De stootvoeg is 10 mm en de voeg ligt 5 mm terug; steen en voeg zijn aan te passen.': 'The head joint is 10 mm and the joint is recessed by 5 mm; brick and joint can be changed.',
 };
