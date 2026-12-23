@@ -2,7 +2,7 @@
 // pads, a basement box, concrete columns and beams, stairs, railings, masonry
 // units, fasteners, trims, a lift car and solar panels. Only sizes were read.
 //   node tools/library/import-library-parts.mjs
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { updateCollection } from './src/collection.mjs';
 
@@ -129,7 +129,29 @@ Object.assign(DRILLED[2], { sources: [source('Kuipers Lemmer', 'https://www.kuip
 Object.assign(DRILLED[3], { sources: [source('Walinco', 'https://walinco.nl/nl/schroefinjectiepaal.html', 'De diameters van buis, schacht en voet, en de twee halve schroefbladen'), source(KAAIJ, 'https://www.kaaijfunderingstechniek.nl/schroefinjectiepalen', 'De wanddikten')] });
 const PILES = [...DRIVEN, ...DRILLED];
 
+// The standard basements of one maker, sizes over the outside, as its brochure tabulates them.
+const MOMBARG = JSON.parse(readFileSync(new URL('tools/library/sources/mombarg/basements.json', root), 'utf8'));
+const KIND = { 120: ['licht', 'light'], 160: ['zwaar', 'heavy'] };
+const basements = (id, name, text, preview, chosen, note) => ({
+  ...family(id, name, text, '16-fundering', 'foundations', 'IfcElementAssembly', PLACE, 200, preview,
+    [L, B, H, size('tw', 't_w', 'Wanddikte', 'Wall thickness'), size('tv', 't_v', 'Vloerdikte', 'Floor thickness'),
+      { name: 'm', symbol: 'm', kind: 'number', unit: 'kg', role: 'fixed', names: T('Massa', 'Mass') }, { name: 'V', symbol: 'V', kind: 'number', unit: 'm3', role: 'fixed', names: T('Inhoud', 'Volume inside') }],
+    [box('vloer', [0, 'l'], ['-b/2', 'b/2'], [0, 'tv'], 'beton-prefab'), box('voor', [0, 'l'], ['-b/2', 'tw - b/2'], ['tv', 'h'], 'beton-prefab'), box('achter', [0, 'l'], ['b/2 - tw', 'b/2'], ['tv', 'h'], 'beton-prefab'), box('links', [0, 'tw'], ['tw - b/2', 'b/2 - tw'], ['tv', 'h'], 'beton-prefab'), box('rechts', ['l - tw', 'l'], ['tw - b/2', 'b/2 - tw'], ['tv', 'h'], 'beton-prefab')],
+    MOMBARG.sizes.filter(chosen).map(([l, b, h, tw, tv, m, V]) => {
+      const cm = [l, b, h].map((x) => x / 10);
+      const [nlKind, enKind] = b > 4000 ? ['', ''] : KIND[tw];
+      return type(`Kelder ${cm.join(' x ')} cm${nlKind && `, ${nlKind}`}`, `Basement ${cm.join(' x ')} cm${enKind && `, ${enKind}`}`, { l, b, h, tw, tv, m, V }, [cm.join('x'), `${l}x${b}x${h}`, `Mombarg ${cm.join('x')}`]);
+    }), 'x', `De maten zijn buitenwerks en gelden zonder dek. ${note} De massa en de inhoud komen uit de brochure. Sparingen, oplegnokken, stekken en wapening zijn niet getekend. Vraag de fabrikant naar de actuele reeks.`, 'beton-prefab'),
+  sources: [{ name: 'Mombarg Beton, Brochure prefab kelder aannemer, mei 2025', url: MOMBARG.url, consulted: MOMBARG.consulted, use: 'De maten, de wand- en vloerdikte, de massa en de inhoud' }],
+});
+const BASEMENTS = [
+  basements('kelder-mombarg-licht', ['Prefab kelder Mombarg, licht', 'Precast basement Mombarg, light'], ['Betonnen kelder uit één stuk met wanden van 12 cm en een vloer van 16 cm.', 'Concrete basement in one piece with walls of 12 cm and a floor of 16 cm.'], '600x300x246', ([, b, , tw]) => b < 4000 && tw === 120, 'De maat 680 x 260 x 246 ontbreekt in de brochure; daar staat de regel erboven dubbel.'),
+  basements('kelder-mombarg-zwaar', ['Prefab kelder Mombarg, zwaar', 'Precast basement Mombarg, heavy'], ['Betonnen kelder uit één stuk met wanden van 16 cm en een vloer van 20 cm.', 'Concrete basement in one piece with walls of 16 cm and a floor of 20 cm.'], '600x300x250', ([, b, , tw]) => b < 4000 && tw === 160, 'Deze reeks is bedoeld voor een kelder die deel is van de fundering.'),
+  basements('kelder-mombarg-breed', ['Prefab kelder Mombarg, breed', 'Precast basement Mombarg, wide'], ['Betonnen kelder van 444 of 500 cm breed.', 'Concrete basement 444 or 500 cm wide.'], '900x500x250', ([, b]) => b > 4000, 'Bij 1100 x 500 x 272 noemt de brochure de massa en inhoud van een andere maat; die zijn hier berekend. Van de grotere maten van 444 breed is de inhoud in de brochure tot 2 % groter dan uit de wanddikte volgt.'),
+];
+
 const FOUNDATIONS = [
+  ...BASEMENTS,
   ...PILES,
   family('poer-opstorting', ['Poer op staal met opstorting', 'Pad foundation with pedestal'], ['Vierkante funderingsplaat met een opstorting onder de kolom.', 'Square foundation pad with a pedestal below the column.'], '16-fundering', 'foundations', 'IfcFooting', '16.13', 200, '1200x1200x200',
     [B, H, size('bo', 'b_o', 'Breedte opstorting', 'Width of the pedestal'), size('ho', 'h_o', 'Hoogte opstorting', 'Height of the pedestal')],
@@ -139,7 +161,7 @@ const FOUNDATIONS = [
     [size('b', 'b', 'Breedte onderzijde', 'Width at the bottom'), size('bt', 'b_t', 'Breedte bovenzijde', 'Width at the top'), H],
     [node('poer', 'frustum', { b0: 'b', d0: 'b', b1: 'bt', d1: 'bt', z0: 0, z1: 'h' }, { material: 'beton' })],
     [[280, 200, 450], [425, 300, 500], [500, 200, 600], [500, 250, 650], [525, 350, 800], [700, 300, 825], [800, 600, 1250], [1000, 800, 1250]].map(([b, bt, h]) => type(`Trapeziumpoer ${b}/${bt} x ${h}`, `Tapered pad ${b}/${bt} x ${h}`, { b, bt, h }, [`${b}/${bt}x${h}`], `${b}-${bt}-${h}`)), 'De maten onder, boven en in de hoogte', NO_BARS, 'beton'),
-  family('kelderbak', ['Prefab kelderbak', 'Precast basement box'], ['Betonnen kelder uit één stuk, zonder dek.', 'Concrete basement in one piece, without a top slab.'], '16-fundering', 'foundations', 'IfcElementAssembly', PLACE, 200, '68xb20sz',
+  family('kelderbak', ['Prefab kelder Van den Berg', 'Precast basement Van den Berg'], ['Betonnen kelder uit één stuk, zonder dek.', 'Concrete basement in one piece, without a top slab.'], '16-fundering', 'foundations', 'IfcElementAssembly', PLACE, 200, '68xb20sz',
     [L, B, H, size('tw', 't_w', 'Wanddikte', 'Wall thickness'), size('tv', 't_v', 'Vloerdikte', 'Floor thickness'), size('o', 'o', 'Oversteek vloer', 'Floor overhang')],
     [box('vloer', ['-o', 'l + o'], ['-b/2 - o', 'b/2 + o'], [0, 'tv'], 'beton-prefab'), box('voor', [0, 'l'], ['-b/2', 'tw - b/2'], ['tv', 'h'], 'beton-prefab'), box('achter', [0, 'l'], ['b/2 - tw', 'b/2'], ['tv', 'h'], 'beton-prefab'), box('links', [0, 'tw'], ['tw - b/2', 'b/2 - tw'], ['tv', 'h'], 'beton-prefab'), box('rechts', ['l - tw', 'l'], ['tw - b/2', 'b/2 - tw'], ['tv', 'h'], 'beton-prefab')],
     [['68XB20SZ', 6800, 3600, 2320, 120, 160], ['6B23ZM', 6240, 2880, 2700, 160, 200], ['6B23SZ', 6240, 2880, 2420, 120, 160], ['68B23SM', 6800, 2880, 2580, 120, 160]].map(([code, l, b, h, tw, tv]) => type(`Kelderbak ${code}`, `Basement box ${code}`, { l, b, h, tw, tv, o: 100 }, [code, `Van den Berg ${code}`, `${l}x${b}x${h}`])),

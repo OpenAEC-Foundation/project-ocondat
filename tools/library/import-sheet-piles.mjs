@@ -58,11 +58,58 @@ const PARAMETERS = [
   value('Wpl', 'W_pl', 'cm3/m', 'Plastisch weerstandsmoment per meter wand', 'Plastic section modulus per metre of wall'),
 ];
 
+// The radius inside the corner between flange and web of a U pile, by flange thickness.
+// The handbook gives the flat width between these corners for some sections; the
+// radius follows from it. In between it is interpolated.
+const INSIDE = [[7.5, 30], [8.4, 28], [12.3, 29], [13, 28], [16.3, 46], [19, 64], [20, 67]];
+const insideOf = (t) => {
+  const i = INSIDE.findIndex(([at]) => t <= at);
+  if (i <= 0) return (i === 0 ? INSIDE[0] : INSIDE.at(-1))[1];
+  const [[t0, r0], [t1, r1]] = [INSIDE[i - 1], INSIDE[i]];
+  return r0 + ((r1 - r0) * (t - t0)) / (t1 - t0);
+};
+
+/** The outline with its corners rounded, as a rolled pile has them. */
+export function rounded(loop, p) {
+  const n = loop.length;
+  const long = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const round = loop.flatMap((q, i) => {
+    const [a, b] = [loop[(i + n - 1) % n], loop[(i + 1) % n]];
+    const [la, lb] = [long(a, q), long(q, b)];
+    const [u, v] = [[(q[0] - a[0]) / la, (q[1] - a[1]) / la], [(b[0] - q[0]) / lb, (b[1] - q[1]) / lb]];
+    const turn = Math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]);
+    if (Math.abs(turn) < 0.1) return [q];
+    // Between flange and web both sides are long; the other corners belong to an interlock.
+    const main = Math.min(la, lb) > 60;
+    const inside = p.shape === 'U' ? insideOf(p.flangeMm) : Math.max(25, 1.6 * p.flangeMm);
+    const wanted = main ? (turn > 0 ? 1.5 * p.flangeMm : inside) : turn > 0 ? (p.shape === 'U' ? 10 : 6) : 5;
+    const half = Math.tan(Math.abs(turn) / 2);
+    const cut = Math.min(wanted * half, 0.45 * la, 0.45 * lb);
+    const r = cut / half;
+    const steps = Math.max(1, Math.min(Math.ceil(Math.abs(turn) / (Math.PI / 20)), Math.floor((r * Math.abs(turn)) / 0.8)));
+    const side = Math.sign(turn);
+    const start = [q[0] - u[0] * cut, q[1] - u[1] * cut];
+    const centre = [start[0] - u[1] * r * side, start[1] + u[0] * r * side];
+    return Array.from({ length: steps + 1 }, (_, k) => {
+      const angle = (turn * k) / steps;
+      const [x, y] = [start[0] - centre[0], start[1] - centre[1]];
+      return [x * Math.cos(angle) - y * Math.sin(angle) + centre[0], x * Math.sin(angle) + y * Math.cos(angle) + centre[1]].map((w) => Math.round(w * 100) / 100);
+    });
+  });
+  // Two arcs that almost touch share the point halfway.
+  const near = round.map((q, i) => long(q, round[(i + 1) % round.length]) <= 0.6);
+  return round.flatMap((q, i) => {
+    if (near[(i + round.length - 1) % round.length]) return [];
+    const next = round[(i + 1) % round.length];
+    return [near[i] ? [0, 1].map((k) => Math.round(50 * (q[k] + next[k])) / 100) : q];
+  });
+}
+
 /** The outline that the handbook's drawing gave, counter-clockwise, or null when it gave none. */
 export function handbookOutlineOf(p) {
   const found = handbook.outlines[p.id]?.outline;
   if (!found) return null;
-  return signed(found) > 0 ? found : [...found].reverse();
+  return rounded(signed(found) > 0 ? found : [...found].reverse(), p);
 }
 
 /** Where the catalogue families come from; left holds the profiles without an outline. */
@@ -88,7 +135,7 @@ function handbookProvenance(manufacturer, left) {
     sourceSha256: handbook.sha256,
     rights: 'unknown',
     sources: [{ name, url: handbook.url, consulted: handbook.consulted, use: 'De tekening van de doorsnede en de waarden per meter wand' }],
-    note: `De doorsnede is de hartlijn van de tekening van de fabrikant, met de diktes van flens en lijf uit de tabel; de sloten zijn vereenvoudigd. Het handboek tekent een plank als een klein plaatje, waaruit de dikte niet te meten is. De oppervlakte van de omtrek wijkt ten hoogste 8 % af van die in de tabel. Reken daarom met de waarden van het handboek, niet met de oppervlakte van de tekening.${left.length ? ` Niet opgenomen, omdat de tekening niet op schaal is of de omtrek meer dan 8 % van de tabel afwijkt: ${left.join(', ')}.` : ''}`,
+    note: `De doorsnede is de hartlijn van de tekening van de fabrikant, met de diktes van flens en lijf uit de tabel; de sloten zijn vereenvoudigd. De afronding binnen in de hoek van een U-plank volgt uit de vlakke flensbreedte in het handboek; de andere afrondingen zijn een aanname. Het handboek tekent een plank als een klein plaatje, waaruit de dikte niet te meten is. De oppervlakte van de omtrek wijkt ten hoogste 8 % af van die in de tabel. Reken daarom met de waarden van het handboek, niet met de oppervlakte van de tekening.${left.length ? ` Niet opgenomen, omdat de tekening niet op schaal is of de omtrek meer dan 8 % van de tabel afwijkt: ${left.join(', ')}.` : ''}`,
   };
 }
 

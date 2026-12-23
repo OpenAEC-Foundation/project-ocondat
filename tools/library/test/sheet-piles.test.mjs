@@ -71,7 +71,7 @@ test('a pile of the handbook has a closed counter-clockwise outline with the ste
       const { profiles, values } = resolve(piles, type.path);
       assert.equal(profiles[0].loops.length, 1);
       const points = profiles[0].loops[0];
-      assert.ok(points.length >= 12 && points.length <= 80, `${type.name}: ${points.length} points`);
+      assert.ok(points.length >= 12 && points.length <= 400, `${type.name}: ${points.length} points`);
       assert.ok(points.every((p, i) => Math.hypot(p[0] - points[(i + 1) % points.length][0], p[1] - points[(i + 1) % points.length][1]) > 0.5), `${type.name} repeats a point`);
       assert.ok(profiles[0].area > 0, `${type.name} runs clockwise`);
       const ratio = profiles[0].area / 100 / row.singleAreaCm2;
