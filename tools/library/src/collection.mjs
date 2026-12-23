@@ -19,7 +19,8 @@ export function updateCollection(file, { owned, families, materials = [], editio
   const oldMaterials = (old?.imports ?? []).map((i) => i.uri).filter((uri) => uri.includes(':materials'));
   const imports = [...new Set([SCHEMA_ID, ...oldMaterials, ...materials, ...list.map(documentId)])];
   writeFileSync(file, serialize({
-    header: header(`urn:openaec:library:nl:${edition}`, `${edition}.0`, date),
+    // An importer that ran before does not turn the date back.
+    header: header(`urn:openaec:library:nl:${edition}`, `${edition}.0`, [date, old?.header.timestamp.slice(0, 10) ?? ''].sort().at(-1)),
     imports: imports.map((uri) => ({ uri })),
     schemas: {},
     data: [{
