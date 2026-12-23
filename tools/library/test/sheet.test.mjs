@@ -82,16 +82,18 @@ test('every detail stands at 1:5 on a sheet that holds it, and the title block s
     assert.ok(x0 > frame[0] && x1 < frame[2] && y0 > frame[1] && y1 < frame[3], detail.id);
     assert.ok(y0 > block[3] || x1 < block[0], `${detail.id} lies on the title block`);
     const texts = sheet.texts.map((t) => t.text);
-    for (const word of [detail.names[0].text, detail.number, '1:5', sheet.name, 'Bouwkundig', 'OpenAEC Foundation']) assert.ok(texts.includes(word), word);
+    for (const word of [detail.names[0].text, detail.number, '1:5', sheet.name, wordsOf(detail, 'Bouwkundig').view[1], 'OpenAEC Foundation']) assert.ok(texts.includes(word), word);
   }
-  assert.equal(new Set(details.map((d) => d.detail.number)).size, details.length);
+  // One number per place; the same place in another building system is another detail.
+  const own = details.map(({ detail }) => `${detail.number} ${detail.systems?.map((s) => s.system).join('+') ?? ''}`);
+  assert.equal(new Set(own).size, details.length);
 });
 
 test('dimensions add up, and everything beside the detail stays on the sheet and apart', () => {
   for (const [d, views] of DRAWINGS) for (const shown of views) for (const language of ['nl', 'en']) {
     const { detail, all } = d;
     const { frame, block, chains } = paperOf(detail, all);
-    assert.ok(chains.length || !detail.buildUps.length || SLOPED(d) || (detail.style === 'structural' && all.length < 4), `${detail.id} has no dimensions`);
+    assert.ok(chains.length || !detail.buildUps.length || SLOPED(d) || (detail.style === 'structural' && (all.length < 4 || d.behind.length)), `${detail.id} has no dimensions`);
     const { lines, texts, marks } = measuresOf(detail, all, shown, language);
     for (const c of chains) {
       const own = texts.filter((t) => t.buildUp === c.buildUp).map((t) => Number(t.text.replace(',', '.')));

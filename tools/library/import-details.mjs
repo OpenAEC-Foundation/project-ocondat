@@ -8,6 +8,7 @@ import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { DETAIL_SCHEMA_ID, build as buildLayers } from './import-layers.mjs';
 import { compose, readDetail } from './src/detail.mjs';
 import { rowHouses } from './details-row-houses.mjs';
+import { placeOf } from './housing-places.mjs';
 
 const root = new URL('../../', import.meta.url);
 const VERSION = '1.5.0';
@@ -119,6 +120,7 @@ const batten = (x, y, length) => beyond('cladding', 'houten-deel/18x46', 'bottom
 const SINK = 310;
 /** Nibs of 200 long at centres of 1000 along the wall. */
 const AT_NIBS = { spacing: 1000, length: 200 };
+const SETTING = ['stelruimte 10 mm', 'setting space 10 mm'];
 const footing = (x, y, L, to, nibs, beside, { both = false, cast, existing = false } = {}) => {
   const W = 'balkbreedte';
   const right = x + 500;
@@ -136,11 +138,17 @@ const footing = (x, y, L, to, nibs, beside, { both = false, cast, existing = fal
     const base = both ? W : `${until - right} + ${W}`;
     return { ...free, free: { x: { anchor, until }, y: 'still' }, formulas: [...free.formulas, { at: 'values.L', expression: base }, ...(high ? [{ at: 'values.d', expression: 'EXTRA' }] : [])] };
   };
+  /** In cast concrete with two leaves: the layer on the beam, on either side of the walls. */
+  const aside = (group, ref, high, more) => [[cast.x, false], [cast.right, true]].map(([edge, far]) => {
+    const own = flat(group, ref, far ? edge : x, y + (high ? 510 : 500), far ? right - edge : edge - x, more);
+    const base = far ? `${end} - ${edge}` : `${edge} - (${from})`;
+    return { ...own, free: { x: far ? { anchor: edge, until: anchor } : { anchor, until: edge }, y: 'still' }, formulas: [...(far ? [] : [{ at: 'position.0', expression: from }]), { at: 'values.L', expression: base }, ...(high ? [{ at: 'values.d', expression: 'EXTRA' }] : [])] };
+  });
   const bearing = (list, until, when) => {
     const only = (row) => (when ? { ...row, when } : row);
     return [
-      only(over('insulation', 'isolatielaag/steenwol-10', false, until, { mark: ['stelruimte 10 mm', 'setting space 10 mm'] })),
-      { ...over('insulation', 'opvulling/eps', true, until, { values: { L: until - x, d: 50 } }), when: when === CAST ? 'if(binnenblad == 2, EXTRA, 0) > 0' : when ? 'if(binnenblad == 2, 0, EXTRA) > 0' : 'EXTRA > 0' },
+      ...(both && when === CAST ? aside('insulation', 'isolatielaag/steenwol-10', false, { mark: SETTING }) : [over('insulation', 'isolatielaag/steenwol-10', false, until, { mark: SETTING })]).map(only),
+      ...(both && when === CAST ? aside('insulation', 'opvulling/eps', true, { values: { L: 150, d: 50 } }) : [over('insulation', 'opvulling/eps', true, until, { values: { L: until - x, d: 50 } })]).map((r) => ({ ...r, when: when === CAST ? 'if(binnenblad == 2, EXTRA, 0) > 0' : when ? 'if(binnenblad == 2, 0, EXTRA) > 0' : 'EXTRA > 0' })),
       ...list.flatMap((n) => [only({ ...up('nib', 'oplegnok/beton-120', n, y + 510, 150, { mark: ['oplegnok, h.o.h. 1000 mm', 'bearing nib, at 1000 mm'] }), free: { x: { anchor: n }, y: 'foot' } }), only(still(flat('nib', 'strook/mortel-10', n, y + 500, 120, { free: { x: { anchor: n } }, mark: ['ondersabeling van de nok, 10 mm', 'grout below the nib, 10 mm'] })))]),
     ];
   };
@@ -197,7 +205,7 @@ const PARAMETERS = [
   ...[['stuclaag', 'Stuclaag', 'Plaster'], ['designplint', 'Designplint', 'Design skirting'], ['rollaag', 'Rollaag onderin de gevel', 'Soldier course at the foot'], ['stootvoegen', 'Open stootvoegen', 'Open head joints'], ['plafond', 'Vrijhangend plafond', 'Suspended ceiling'], ['folie_binnen', 'Folie binnen', 'Foil inside'], ['folie_buiten', 'Folie buiten', 'Foil outside'], ['tape', 'Luchtdichte tape', 'Airtight tape'], ['gevelbekleding', 'Gevelbekleding', 'Cladding'], ['ankers', 'Hoekankers', 'Angle brackets'], ['schroeven', 'Schroeven', 'Screws'], ['wapening', 'Wapening', 'Reinforcement']].map(([name, nl, en]) => ({ name, names: T(nl, en), default: 1, choices: YES })),
 ];
 /** Layers that can be made thicker; a detail names the sizes it offers, the first one being its own. */
-const THICKNESS = { gevelisolatie: ['Isolatie in de gevel', 'Insulation in the facade'], spouwisolatie: ['Isolatie in de spouw', 'Insulation in the cavity'], vloerisolatie: ['Isolatie onder de vloer', 'Insulation below the floor'], dakisolatie: ['Isolatie op het dak', 'Insulation on the roof'], dekvloer: ['Dekvloer', 'Screed'], split: ['Splitlaag', 'Grit layer'], vloer: ['Kanaalplaat', 'Hollow-core slab'], wand: ['Kalkzandsteen per blad', 'Sand-lime brick per leaf'], spouw: ['Spouw tussen de bladen', 'Cavity between the leaves'] };
+const THICKNESS = { gevelisolatie: ['Isolatie in de gevel', 'Insulation in the facade'], spouwisolatie: ['Isolatie in de spouw', 'Insulation in the cavity'], vloerisolatie: ['Isolatie onder de vloer', 'Insulation below the floor'], dakisolatie: ['Isolatie op het dak', 'Insulation on the roof'], dekvloer: ['Dekvloer', 'Screed'], split: ['Splitlaag', 'Grit layer'], vloer: ['Kanaalplaat', 'Hollow-core slab'], wand: ['Dikte per blad', 'Thickness of each leaf'], spouw: ['Spouw tussen de bladen', 'Cavity between the leaves'] };
 THICKNESS.zwevend = ['Isolatie onder de dekvloer', 'Insulation below the screed'];
 THICKNESS.wanddikte = ['Dikte van het binnenblad', 'Thickness of the inner leaf'];
 const inMm = (value) => (value ? T(`${value} mm`, `${value} mm`) : T('geen', 'none'));
@@ -240,6 +248,7 @@ function materialsOf(rows, choices, least = 0) {
 }
 /** What the inner leaf is made of. In cast concrete the wall stands on the foundation beam and the storey floors are cast along. */
 const SHELL = [['kalkzandsteen', 'Kalkzandsteen', 'Sand-lime brick'], ['poriso', 'Poriso', 'Poriso (clay block)'], ['gestort', 'Gietbouw, beton', 'Cast concrete']];
+const POURED = { name: 'binnenblad', names: T('Verdiepingsvloer', 'Storey floor'), default: 0, choices: [{ value: 0, names: T('Kanaalplaat', 'Hollow-core slab') }, { value: 2, names: T('Gietbouw, beton', 'Cast concrete') }] };
 const INNER = (cast) => ({ name: 'binnenblad', names: T(...(cast ? ['Binnenblad', 'Inner leaf'] : ['Wand', 'Wall'])), default: 0, choices: SHELL.slice(0, cast ? 3 : 2).map(([, nl, en], value) => ({ value, names: T(nl, en) })) });
 const MASONRY = 'binnenblad != 2';
 const CAST = 'binnenblad == 2';
@@ -250,7 +259,7 @@ function shellOf(shell, rows, choices) {
   // A floor poured along with the wall has no joint to tape.
   if (shell.cast && rows.some((r) => r.ref.startsWith('betonlaag/kanaalplaat-') && !r.when)) for (const r of rows) if (r.ref === 'folie/tape') r.when = 'if(binnenblad == 2, 0, tape) == 1';
   for (const r of rows) {
-    if (r.ref.startsWith('wandvlak/')) { r.typeBy ??= r.ref; r.variants = [{ when: 'binnenblad == 1', typeBy: 'wandvlak/poriso' }]; continue; }
+    if (r.ref.startsWith('wandvlak/')) { r.typeBy ??= r.ref; r.variants = [{ when: 'binnenblad == 1', typeBy: 'wandvlak/poriso' }, { when: CAST, typeBy: 'wandvlak/beton' }]; continue; }
     const slab = r.ref.startsWith('betonlaag/kanaalplaat-');
     if (!slab && !/^steenlaag\/(kalkzandsteen|kimblok)-/.test(r.ref)) continue;
     r.typeBy ??= r.ref;
@@ -258,7 +267,7 @@ function shellOf(shell, rows, choices) {
     r.variants = [...(r.ref.startsWith('steenlaag/kalkzandsteen-') ? [{ when: 'binnenblad == 1', typeBy: r.typeBy.replace('kalkzandsteen-', 'poriso-') }] : []), ...poured];
     if (!r.variants.length) { delete r.variants; if (r.typeBy === r.ref) delete r.typeBy; }
   }
-  if (!choices.wanddikte) return { binnenblad: [INNER(shell.cast)] };
+  if (!choices.wanddikte) return { binnenblad: [shell.floor ? POURED : INNER(shell.cast)] };
   const own = choices.wanddikte[0];
   const sizes = own === 100 ? [[100, 120, 150], [100, 120, 140], [180, 200, 250]] : [[120, 150], [120, 140, 150], [180, 200, 250]];
   return { wanddikte: [INNER(shell.cast), { ...sizeOf(['wanddikte', [own, own]]), choices: sizes.flatMap((list, i) => list.map((value) => ({ value, names: T(`${value} mm`, `${value} mm`), when: `binnenblad == ${i}` }))) }] };
@@ -289,10 +298,10 @@ function glassOf(rows, behind) {
  * floor stays where it is: a lower beam gives higher nibs and a filling between them.
  */
 const extraDepth = (choices) => ['(balkpeil - 450)', ...[['dekvloer', 70], ['vloerisolatie', 150], ['zwevend', 20]].filter(([n]) => choices[n]).map(([n, own]) => `(${n} - ${own})`)].join(' - ');
-function beamOf({ choices, right, limit, widths = [500, 600, 700, 800, 900], grown }) {
+function beamOf({ choices, right, limit, cast, widths = [500, 600, 700, 800, 900], grown }) {
   const down = extraDepth(choices);
   return [
-    { name: 'balkbreedte', names: T('Breedte funderingsbalk', 'Width of the foundation beam'), default: 500, unit: 'mm', choices: widths.map((value) => ({ value, names: T(`${value} mm`, `${value} mm`), when: right === undefined ? `${[500, ...grown].join(' + ')} <= ${value}` : `${[right - value, ...grown].join(' + ')} <= ${limit}` })) },
+    { name: 'balkbreedte', names: T('Breedte funderingsbalk', 'Width of the foundation beam'), default: 500, unit: 'mm', choices: widths.map((value) => ({ value, names: T(`${value} mm`, `${value} mm`), when: right === undefined ? `${[500, ...(cast ? [`if(binnenblad == 2, ${cast}, 0)`] : []), ...grown].join(' + ')} <= ${value}` : `${[right - value, ...grown].join(' + ')} <= ${limit}` })) },
     { name: 'balkpeil', names: T('Bovenkant funderingsbalk', 'Top of the foundation beam'), default: 450, unit: 'mm', choices: [400, 450, 500, 550, 600, 650, 700, 750, 850].map((value) => ({ value, names: T(`${value} mm onder peil`, `${value} mm below datum`), when: `${down.replace('balkpeil', String(value))} >= 0` })) },
   ];
 }
@@ -333,10 +342,17 @@ function follow({ stretch = [], choices }, made, rows, behind, detail) {
       const [lo, hi] = [Math.min(...points.map((p) => p[k])), Math.max(...points.map((p) => p[k]))];
       const own = r.free?.[axis];
       // The parts of a foundation beam follow its side or middle, and a layer on it runs on up to its own end.
-      if (typeof own === 'object') {
+      if (typeof own === 'object' && !own.stay) {
         const moved = pulled(own.anchor);
         put(r, 'position.0', r.position[0], moved);
         if (own.until !== undefined) put(r, 'values.L', r.values.L, [...pulled(own.until), ...moved.map((m) => `-1 * ${m}`)]);
+        return;
+      }
+      // What stands on the bare floor stays there: a thicker layer beside it only makes it longer.
+      if (own?.stay) {
+        const less = stretch.filter((s) => s.axis === axis && s.by === own.stay && r.position[k] + 100 > s.at && hi > s.at).map((s) => delta(s.by));
+        put(r, `position.${k}`, r.position[k], stretch.filter((s) => s.axis === axis && r.position[k] > s.at && s.by !== own.stay).map((s) => delta(s.by)));
+        if (r.values.L && (axis === 'x') !== turned) put(r, 'values.L', r.values.L, [...less, ...stretch.filter((s) => s.axis === axis && lo < s.at && hi > s.at && s.by !== own.stay).map((s) => delta(s.by))]);
         return;
       }
       if (own === 'foot') put(r, 'values.L', r.values.L, stretch.filter((s) => s.by === 'balkpeil').map((s) => delta(s.by)));
@@ -353,10 +369,14 @@ function follow({ stretch = [], choices }, made, rows, behind, detail) {
   });
   behind.forEach((b) => {
     b.formulas = [];
+    const stay = b.free?.y?.stay;
     ['x', 'y'].forEach((axis, k) => {
-      put(b, `position.${k}`, b.position[k], beyondAt(axis, b.position[k]));
+      put(b, `position.${k}`, b.position[k], beyondAt(axis, b.position[k], axis === 'y' ? stay : undefined));
       const crossed = (size) => stretch.filter((s) => s.axis === axis && b.position[k] < s.at && b.position[k] + size > s.at).map((s) => delta(s.by));
-      if (b.along === axis) put(b, 'length', b.length, crossed(b.length)); else if (b.values?.d) put(b, 'values.d', b.values.d, crossed(b.values.d));
+      // A stud that stands on the bare floor only gets longer, and one in a thicker wall gets deeper.
+      const onFloor = axis === 'y' && stay ? stretch.filter((s) => s.axis === 'y' && s.by === stay && b.position[1] + 100 > s.at && b.position[1] + b.length > s.at && b.position[1] >= s.at).map((s) => delta(s.by)) : [];
+      if (b.along === axis) put(b, 'length', b.length, [...crossed(b.length), ...onFloor]);
+      else if (b.stud) { const terms = crossed(b.stud); if (terms.length) b.typeBy = b.ref.replace(/\d+$/, `{${[b.stud, ...terms].join(' + ')}}`); } else if (b.values?.d) put(b, 'values.d', b.values.d, crossed(b.values.d));
     });
   });
   /** Every other coordinate of the detail moves along in the same way. */
@@ -796,7 +816,7 @@ const DETAILS = [
     buildUps: [line('trappenhuiswand', ['Wand tussen woning en trappenhuis', 'Wall between dwelling and stairwell'], [200, 300], [1000, 300]), line('dak', ['Dak', 'Roof'], [200, 400], [200, 1029])],
     notes: [['De temperatuur in het trappenhuis is niet bekend. Daarom is er geen psi-waarde berekend.', 'The temperature in the stairwell is not known, so no psi value was calculated.'], ['Het afschot is niet getekend.', 'The fall is not drawn.'], ['Het materiaal van de dakisolatie en van de strook in de spouw is een aanname: steenwol.', 'The material of the roof insulation and of the strip in the cavity is an assumption: stone wool.'], ADDED],
   },
-  ...rowHouses({ cores, flat, up, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, MASONRY_ONLY: MASONRY, CAST, AT_NIBS, NOTES: { GROUND, REBAR, NIBS, FORMWORK } }),
+  ...rowHouses({ cores, flat, up, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, MASONRY_ONLY: MASONRY, CAST, AT_NIBS, screw, fixed, bolted, DOWN, LEFT, RIGHT, INSIDE, OUTSIDE, NOTES: { GROUND, REBAR, NIBS, FORMWORK, STUDS, GRIT } }).map((d) => ({ ...d, ...placeOf(d.id, d.shell) })),
 ];
 
 const state = (full, faint = []) => ({ full, faint });
@@ -816,7 +836,7 @@ function detail(given) {
   return write(given);
 }
 
-function write({ made, choices = {}, stretch, shell, beam, own: mine, bearing = false, least, id, number, breaks, plane = 'vertical', scale = 5, subject, names, text, frame, parts, behind = [], buildUps, levels, junctions, heat, notes, sizes }) {
+function write({ made, choices = {}, stretch, shell, beam, own: mine, bearing = false, least, id, number, place, systems, breaks, plane = 'vertical', scale = 5, subject, names, text, frame, parts, behind = [], buildUps, levels, junctions, heat, notes, sizes }) {
   const path = `${HOME}/${id}`;
   const counts = {};
   const rows = parts.map((p) => {
@@ -861,7 +881,7 @@ function write({ made, choices = {}, stretch, shell, beam, own: mine, bearing = 
         'openaec::library::provenance': mine
           ? { source: 'Eigen principedetails voor seriematige woningbouw', rights: 'own', note: 'Opgezet uit onderdelen van de bibliotheek, met gangbare maten.' }
           : { source: 'Principedetails van 3BM voor appartementen in CLT en HSB', rights: 'own', note: 'Opnieuw opgezet uit onderdelen van de bibliotheek; maten afgerond op hele millimeters.' },
-        'openaec::detail': { id, version: VERSION, status: 'proof', subject, plane, license: 'CC-BY-4.0', number, scale, frame, breaks, buildUps, ...(own.length ? { parameters: own } : {}), ...(formulas.length ? { formulas } : {}), ...(sizes ? { sizes: sizes.map(({ free, ...s }) => s) } : {}), ...(junctions ? { junctions } : {}), ...window, ...(levels ? { levels } : {}), ...(heat ? { heat: { ...heat, ...alone } } : {}), notes: [...notes, ...(materials.spouwisolatie || materials.dakisolatie?.[0].choices.length > 3 ? [MAKERS] : [])].map((n) => T(...n)) },
+        'openaec::detail': { id, version: VERSION, status: 'proof', subject, plane, license: 'CC-BY-4.0', number, ...(place ? { place, systems } : {}), scale, frame, breaks, buildUps, ...(own.length ? { parameters: own } : {}), ...(formulas.length ? { formulas } : {}), ...(sizes ? { sizes: sizes.map(({ free, ...s }) => s) } : {}), ...(junctions ? { junctions } : {}), ...window, ...(levels ? { levels } : {}), ...(heat ? { heat: { ...heat, ...alone } } : {}), notes: [...notes, ...(materials.spouwisolatie || materials.dakisolatie?.[0].choices.length > 3 ? [MAKERS] : [])].map((n) => T(...n)) },
       },
     }, ...rows.map((r) => ({
       path: `${path}/${r.id}`,
@@ -874,9 +894,9 @@ function write({ made, choices = {}, stretch, shell, beam, own: mine, bearing = 
           ...(Object.keys(r.values).length ? { values: Object.entries(r.values).map(([parameter, number]) => ({ parameter, number })) } : {}),
         },
       },
-    })), ...beyondRows.map(({ id: name, when, formulas: moves, ref, group, seen, along, position, length, mirror, rotation, values }) => ({
+    })), ...beyondRows.map(({ id: name, when, typeBy, formulas: moves, ref, group, seen, along, position, length, mirror, rotation, values }) => ({
       path: `${path}/${name}`,
-      attributes: { 'openaec::detail::behind': { type: typeOf(ref).path, group, seen, along, position, length, ...(rotation ? { rotation } : {}), ...(mirror ? { mirror: true } : {}), ...(values ? { values: Object.entries(values).map(([parameter, number]) => ({ parameter, number })) } : {}), ...(when ? { when } : {}), ...(moves?.length ? { formulas: moves } : {}) } },
+      attributes: { 'openaec::detail::behind': { type: typeOf(ref).path, group, seen, along, position, length, ...(rotation ? { rotation } : {}), ...(mirror ? { mirror: true } : {}), ...(values ? { values: Object.entries(values).map(([parameter, number]) => ({ parameter, number })) } : {}), ...(when ? { when } : {}), ...(moves?.length ? { formulas: moves } : {}), ...(typeBy ? { typeBy: pathBy(typeBy) } : {}) } },
     }))],
   }) };
 }

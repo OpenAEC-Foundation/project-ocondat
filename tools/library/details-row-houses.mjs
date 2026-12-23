@@ -1,7 +1,10 @@
 // Details for serial housing: sand-lime brick walls, hollow-core floors and a brick
 // facade. Own principle details, drawn from left (inside) to right (outside). They
 // share their helpers with the other details, which hand them over as a kit.
-export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, MASONRY_ONLY, CAST, AT_NIBS, NOTES }) => {
+import { timberHouses } from './details-timber-houses.mjs';
+
+export const rowHouses = (kit) => {
+  const { cores, flat, up, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, MASONRY_ONLY, CAST, AT_NIBS, NOTES } = kit;
   const MASONRY = ['Eigen principedetail voor seriematige woningbouw. Maten zijn gangbare maten, geen berekening.', 'Own principle detail for serial housing. Its sizes are common ones, not the outcome of a calculation.'];
   const TIES = ['De spouwankers staan als voorbeeld in de tekening en tellen niet mee in de Rc-waarde.', 'The cavity ties are an example and are left out of the Rc value.'];
   const SOUND = ['Twee bladen met een spouw zonder ankers. Laat de geluidwering toetsen: die hangt ook af van de fundering en het dak.', 'Two leaves with a cavity without ties. Have the sound insulation checked: it also depends on foundation and roof.'];
@@ -11,6 +14,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
   const wool = (x, y, L) => up('insulation', 'isolatielaag/glaswol-170', x, y, L);
   const ties = (...ys) => ys.map((y) => flat('connector', 'spouwanker/rvs-4', 750, y, 310));
   const slab = (x, y, L) => flat('structure', 'betonlaag/kanaalplaat-200', x, y, L);
+  /** The cores of a ground floor that ends against a cast wall. */
+  const poured = (x, y, more = {}) => cores(x, y, more).map((c) => ({ ...c, when: c.when.replace(/^overspanning/, 'if(binnenblad == 2, overspanning, 9)') }));
   /** Floating floor on a slab with its top at y: 20 of insulation and 70 of screed, 90 in all. `own` is without a choice. */
   const floating = (x, y, L, kind = 'steenwol', own = false) => [flat('insulation', `isolatielaag/${kind}-20`, x, y, L, own ? {} : { when: 'zwevend > 0' }), flat('finish', 'dekvloer/zandcement-70', x, y + 20, L)];
   const FLOATING = [20, 0, 20, 30];
@@ -26,6 +31,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
     { ...up('core', 'stootvoeg/open-100', x, y, 50, { mark: ['open stootvoeg, h.o.h. ca. 1000 mm', 'open head joint, at about 1000 mm'] }), when: 'stootvoegen == 1' },
   ];
   const FLOOR = [PEIL('dekvloer-1'), RAW('betonlaag-1'), SLAB];
+  /** On a storey the floor is a hollow-core slab or cast concrete. */
+  const UPPER = [PEIL('dekvloer-1'), RAW('betonlaag-1'), UNDER('betonlaag-1', 'ruwe vloer', 'bare floor')];
   const FACADE = (y) => line('gevel', ['Gevel', 'Facade'], [500, y], [1300, y]);
   const CHOICES = { spouwisolatie: [170, 130, 150, 170, 200], dekvloer: [70, 50, 60, 70, 80, 90] };
   const CAVITY = (at = 900) => ({ by: 'spouwisolatie', axis: 'x', at });
@@ -35,15 +42,15 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
   const DRAINED = ['Onder de waterkering blijft de luchtspouw open. In de berekening telt die spouw als buitenlucht, aan de veilige kant.', 'Below the damp-proof course the cavity stays open. In the calculation it counts as outside air, on the safe side.'];
   const FINISHED = ['De stuclaag van 10 mm en de designplint van 120 x 15 mm zijn voorbeelden.', 'The plaster of 10 mm and the design skirting of 120 x 15 mm are examples.'];
   const LOWER = { by: 'balkpeil', axis: 'y', at: 505 };
-  const SHELLS = ['Kies het binnenblad: kalkzandsteen, Poriso of gietbouw. Bij gietbouw is de vloer op de verdieping in het werk gestort en staat de betonwand op de funderingsbalk. De maten zijn een voorbeeld.', 'Choose the inner leaf: sand-lime brick, Poriso or cast concrete. In cast concrete the storey floor is poured in place and the wall stands on the foundation beam. The sizes are an example.'];
+  const SHELLS = ['Dit detail geldt voor kalkzandsteen en voor gietbouw. Bij gietbouw is de vloer op de verdieping in het werk gestort en staat de betonwand op de funderingsbalk. De maten zijn een voorbeeld.', 'This detail holds for sand-lime brick and for cast concrete. In cast concrete the storey floor is poured in place and the wall stands on the foundation beam. The sizes are an example.'];
 
   /** Foundation of a facade; the inner leaf is 100 thick, or 120 where the floor bears on it. */
-  const foundation = ({ id, number, d, names, text, bearing, r = 160, q = r + 20, cast = true }) => ({
-    id, number, breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', names, text, own: true,
+  const foundation = ({ id, d, text, bearing, r = 160, q = r + 20, cast = true }) => ({
+    id, breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', text, own: true,
     frame: [160, -370, 1290, 1340 + q], bearing,
     parts: [
       ...(cast ? [{ ...slab(0, 500 + r, 800), when: MASONRY_ONLY }, { ...slab(0, 500 + r, 800 - d), when: CAST }, { ...flat('insulation', 'isolatielaag/eps-150', 0, 350 + r, 800), when: MASONRY_ONLY }, { ...flat('insulation', 'isolatielaag/eps-150', 0, 350 + r, 800 - d), when: CAST }] : [slab(0, 500 + r, 800), flat('insulation', 'isolatielaag/eps-150', 0, 350 + r, 800)]), ...cores(800, 500 + r),
-      ...(cast ? cores(800 - d, 500 + r).map((c) => ({ ...c, when: c.when.replace(/^overspanning/, 'if(binnenblad == 2, overspanning, 9)') })) : []),
+      ...(cast ? poured(800 - d, 500 + r) : []),
       ...footing(620, 0, 1360, 800, [660], [flat('ground', 'aanvulling/zand', 1120, 0, 0, { values: { L: 240, d: 500 } }), flat('ground', 'aanvulling/zand', 1110, 500, 0, { values: { L: 250, d: 180 + q } })], cast ? { cast: { x: 800 - d, nibs: [800 - d - 140] } } : {}),
       ...floating(0, 700 + r, 800 - d - 7, 'eps', !cast), up('insulation', 'isolatielaag/steenwol-7', 800 - d - 7, 700 + r, 90),
       ...[leaf(800 - d, 700 + r, 100, d, 'kimblok'), leaf(800 - d, 800 + r, 740, d)].map((l) => (cast ? { ...l, when: MASONRY_ONLY } : l)), ...(cast ? [{ ...up('structure', `betonlaag/wand-gestort-${d}`, 800 - d, 500, 1020 + q), when: CAST }] : []), plaster(800 - d, 770 + q, 750), skirting(800 - d, 770 + q), up('insulation', 'isolatielaag/xps-170', 800, 500, 250 + q), wool(800, 750 + q, 770),
@@ -72,8 +79,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
    * Foundation below a door: no wall on it, and the floor runs on over the top of the insulation up
    * to the threshold. `sill` is what stands there, `front` its inner face.
    */
-  const entrance = ({ id, number, names, text, front, sill, behind, notes }) => {
-    const base = foundation({ id, number, d: 100, names, text, bearing: false, cast: false });
+  const entrance = ({ id, text, front, sill, behind, notes }) => {
+    const base = foundation({ id, d: 100, text, bearing: false, cast: false });
     const gone = /^(steenlaag|spouwanker|dekvloer|strook\/epdm|isolatielaag\/(glaswol|xps|steenwol-7|eps-20)|folie|pleisterlaag|plaat|stootvoeg)/;
     return {
       ...base, heat: undefined, breaks: ['left', 'right', 'bottom'], frame: [160, -370, 1290, 1520], behind,
@@ -146,13 +153,13 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
     const above = slope(600, 500);
     return [
       {
-        id: 'verdiepingsvloer-ks-kopgevel', number: 'D-212', breaks: ['left', 'bottom', 'top'], subject: 'floor', own: true, bearing: true,
-        names: ['Verdiepingsvloer met kopgevel', 'Storey floor with gable wall'], text: ['Vloer die met zijn kop op het dragende binnenblad ligt; de isolatie loopt voor de vloer door.', 'Floor that bears with its head on the load-bearing inner leaf; the insulation runs on in front of it.'],
+        id: 'verdiepingsvloer-ks-kopgevel', breaks: ['left', 'bottom', 'top'], subject: 'floor', own: true, bearing: true,
+        text: ['Vloer die met zijn kop op het dragende binnenblad ligt; de isolatie loopt voor de vloer door.', 'Floor that bears with its head on the load-bearing inner leaf; the insulation runs on in front of it.'],
         frame: [60, 60, 1240, 1260],
         parts: [
           slab(0, 500, 800), ...cores(800, 500), ...floating(0, 700, 673), up('insulation', 'isolatielaag/steenwol-7', 673, 700, 90), leaf(680, 0, 500, 120), leaf(680, 700, 620, 120), plaster(680, 0, 500), plaster(680, 790, 530), skirting(680, 790), wool(800, 0, 1320), brick(1010, 0, 1320), ...ties(250, 1020), tape(680, 500), tape(680, 700),
         ],
-        levels: FLOOR, buildUps: [FACADE(1120), line('verdiepingsvloer', ['Verdiepingsvloer', 'Storey floor'], [200, 1020], [200, 300])],
+        levels: UPPER, buildUps: [FACADE(1120), line('verdiepingsvloer', ['Verdiepingsvloer', 'Storey floor'], [200, 1020], [200, 300])],
         heat: {
           inside: 20, outside: 0, nta: { middle: true }, leaveOut: ['cladding', 'connector'],
           cuts: [{ edge: 'left', at: 0, extend: 1000 }, { edge: 'bottom', at: 0, extend: 1000 }, { edge: 'top', at: 1320, extend: 1000 }],
@@ -162,8 +169,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
         shell: { cast: true }, choices: { wanddikte: [120], ...CHOICES, zwevend: FLOATING, vloer: [200, 200, 260, 320] }, stretch: [LEAF(740), CAVITY(), { by: 'dekvloer', axis: 'y', at: 755 }, FLOAT(700), { by: 'vloer', axis: 'y', at: 600 }], notes: [MASONRY, SHELLS, TIES, FINISHED],
       },
       {
-        id: 'dak-ks-woningscheiding', number: 'D-412', breaks: ['left', 'right', 'bottom'], subject: 'separation', own: true, shell: {},
-        names: ['Hellend dak op ankerloze spouwmuur', 'Pitched roof on party wall without ties'], text: ['Doorsnede evenwijdig aan de nok: de dakelementen zijn boven de spouw onderbroken en de naad is met steenwol gevuld.', 'Section parallel to the ridge: the roof elements are interrupted above the cavity and the joint is filled with stone wool.'],
+        id: 'dak-ks-woningscheiding', breaks: ['left', 'right', 'bottom'], subject: 'separation', own: true, shell: { cast: true },
+        text: ['Doorsnede evenwijdig aan de nok: de dakelementen zijn boven de spouw onderbroken en de naad is met steenwol gevuld.', 'Section parallel to the ridge: the roof elements are interrupted above the cavity and the joint is filled with stone wool.'],
         frame: [180, 60, 1420, 960],
         parts: [
           ...twin(0, 480), plaster(650, 0, 500), plaster(950, 0, 500, 1), ...[650, 830].map((x) => flat('insulation', 'isolatielaag/steenwol-20', x, 480, 120)),
@@ -180,8 +187,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
         notes: [MASONRY, SOUND, ROOFED],
       },
       {
-        id: 'dakvoet-ks', number: 'D-512', breaks: ['left', 'bottom'], subject: 'roof', own: true, shell: {},
-        names: ['Dakvoet met goot op spouwmuur', 'Eaves with gutter on cavity wall'], text: ['Pannendak op een muurplaat op de zoldervloer; de isolatie van dak en spouw sluit op elkaar aan.', 'Tiled roof on a wall plate on the attic floor; the insulation of roof and cavity meets.'],
+        id: 'dakvoet-ks', breaks: ['left', 'bottom'], subject: 'roof', own: true, shell: { cast: true },
+        text: ['Pannendak op een muurplaat op de zoldervloer; de isolatie van dak en spouw sluit op elkaar aan.', 'Tiled roof on a wall plate on the attic floor; the insulation of roof and cavity meets.'],
         frame: [300, 60, 1340, 1490],
         parts: [
           slab(0, 300, 800), ...cores(800, 300), leaf(700, 0, 300), plaster(700, 0, 300), ...floating(0, 500, 673, 'steenwol', true), up('insulation', 'isolatielaag/steenwol-7', 673, 500, 90),
@@ -193,8 +200,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
         buildUps: [FACADE(200), eaves.through(-200)], notes: [MASONRY, TIES, ROOFED, LATER],
       },
       {
-        id: 'nok-hellend-dak', number: 'D-513', breaks: ['left', 'right'], subject: 'roof', own: true,
-        names: ['Nok van het pannendak', 'Ridge of the tiled roof'], text: ['Twee dakelementen steunen in de nok tegen elkaar; de nokvorst ligt op een ruiter.', 'Two roof elements lean against each other at the ridge; the ridge tile lies on a ridge batten.'],
+        id: 'nok-hellend-dak', breaks: ['left', 'right'], subject: 'roof', own: true,
+        text: ['Twee dakelementen steunen in de nok tegen elkaar; de nokvorst ligt op een ruiter.', 'Two roof elements lean against each other at the ridge; the ridge tile lies on a ridge batten.'],
         frame: [250, 0, 1350, 1040],
         parts: [
           ...left.element(1200), ...right.element(1200), ...[left, right].flatMap((r) => [r.rib(0), r.batten(-322 * TAN + 20, 1200), ...r.tiles(-219, 126, 471, 816), r.put('membrane', 'strook/epdm-2', -270, 366, 130)]),
@@ -203,8 +210,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
         buildUps: [right.through(300)], notes: [MASONRY, ROOFED, LATER],
       },
       {
-        id: 'dakrand-ks-kopgevel', number: 'D-514', breaks: ['left', 'bottom'], subject: 'roof', own: true, shell: {},
-        names: ['Hellend dak op kopgevel', 'Pitched roof on gable wall'], text: ['Doorsnede evenwijdig aan de nok: het dakelement loopt over het binnenblad door tot aan de spouwisolatie; een gevelpan dekt het metselwerk af.', 'Section parallel to the ridge: the roof element runs over the inner leaf up to the cavity insulation; a verge tile covers the brickwork.'],
+        id: 'dakrand-ks-kopgevel', breaks: ['left', 'bottom'], subject: 'roof', own: true, shell: { cast: true },
+        text: ['Doorsnede evenwijdig aan de nok: het dakelement loopt over het binnenblad door tot aan de spouwisolatie; een gevelpan dekt het metselwerk af.', 'Section parallel to the ridge: the roof element runs over the inner leaf up to the cavity insulation; a verge tile covers the brickwork.'],
         frame: [60, 60, 1240, 960],
         parts: [
           leaf(680, 0, 480, 120), plaster(680, 0, 500), flat('insulation', 'isolatielaag/steenwol-20', 680, 480, 120), wool(800, 0, 500), brick(1010, 0, 800), ...ties(200),
@@ -220,8 +227,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
         notes: [MASONRY, TIES, ROOFED],
       },
       {
-        id: 'dakkapel-onderdorpel', number: 'D-515', breaks: ['right', 'top'], subject: 'opening', own: true,
-        names: ['Dakkapel: onderdorpel boven het pannendak', 'Dormer: sill above the tiled roof'], text: ['Borstwering van de dakkapel op de raveling, met een loodslabbe over de pannen.', 'Apron wall of the dormer on the trimmed roof, with a lead flashing over the tiles.'],
+        id: 'dakkapel-onderdorpel', breaks: ['right', 'top'], subject: 'opening', own: true,
+        text: ['Borstwering van de dakkapel op de raveling, met een loodslabbe over de pannen.', 'Apron wall of the dormer on the trimmed roof, with a lead flashing over the tiles.'],
         frame: [380, 20, 1250, 1480],
         parts: [
           ...below.element(1200), below.rib(10), below.batten(-262, 1300), ...below.tiles(-240, 105, 450, 795),
@@ -234,8 +241,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
         buildUps: [line('gevel', ['Borstwering', 'Apron wall'], [430, 960], [711, 960]), below.through(300)], notes: [MASONRY, ROOFED, TRIMMED, LATER],
       },
       {
-        id: 'dakkapel-dakrand', number: 'D-516', breaks: ['left', 'bottom'], subject: 'roof', own: true,
-        names: ['Dakkapel: dakrand boven het kozijn', 'Dormer: roof edge above the window'], text: ['Plat dak van de dakkapel met een boeiboord; de isolatie loopt voor de kopbalk langs.', 'Flat roof of the dormer with a fascia; the insulation runs on in front of the header.'],
+        id: 'dakkapel-dakrand', breaks: ['left', 'bottom'], subject: 'roof', own: true,
+        text: ['Plat dak van de dakkapel met een boeiboord; de isolatie loopt voor de kopbalk langs.', 'Flat roof of the dormer with a fascia; the insulation runs on in front of the header.'],
         frame: [400, 330, 1160, 1160],
         parts: [
           flat('board', 'plaat/multiplex-18', 0, 803, 960), flat('timber', 'plaat/multiplex-18', 700, 600, 278), flat('timber', 'houten-deel/38x185', 884, 618), flat('timber', 'houten-deel/38x185', 922, 618), up('board', 'plaat/multiplex-18', 960, 618, 442),
@@ -248,8 +255,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
         buildUps: [line('dak', ['Dak van de dakkapel', 'Roof of the dormer'], [550, 520], [550, 1050])], notes: [MASONRY, TRIMMED, LATER, ['Het afschot van het dak is niet getekend.', 'The fall of the roof is not drawn.']],
       },
       {
-        id: 'dakkapel-hellend-dak', number: 'D-517', breaks: ['left', 'right'], subject: 'roof', own: true,
-        names: ['Dakkapel: plat dak tegen het pannendak', 'Dormer: flat roof against the tiled roof'], text: ['Het platte dak van de dakkapel sluit aan op het pannendak; de dakbedekking loopt onder de pannen omhoog.', 'The flat roof of the dormer meets the tiled roof; its roofing runs up below the tiles.'],
+        id: 'dakkapel-hellend-dak', breaks: ['left', 'right'], subject: 'roof', own: true,
+        text: ['Het platte dak van de dakkapel sluit aan op het pannendak; de dakbedekking loopt onder de pannen omhoog.', 'The flat roof of the dormer meets the tiled roof; its roofing runs up below the tiles.'],
         frame: [100, 360, 1150, 1430],
         parts: [
           ...above.element(1400, { run: 'up' }), above.rib(-300), above.batten(-345, 1200, 'up'), above.put('cladding', 'panlat/50x37', -400, 322), ...above.tiles(-710, -1055),
@@ -260,8 +267,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
         buildUps: [line('dak', ['Dak van de dakkapel', 'Roof of the dormer'], [900, 440], [900, 950]), above.through(-560)], notes: [MASONRY, ROOFED, TRIMMED, LATER],
       },
       {
-        id: 'dakkapel-zijwang', number: 'D-518', breaks: ['left', 'top'], subject: 'roof', own: true,
-        names: ['Dakkapel: zijwang op het pannendak', 'Dormer: cheek on the tiled roof'], text: ['Doorsnede evenwijdig aan de nok: de geïsoleerde zijwang staat op de raveling, met een loden goot langs de pannen.', 'Section parallel to the ridge: the insulated cheek stands on the trimmed roof, with a lead gutter beside the tiles.'],
+        id: 'dakkapel-zijwang', breaks: ['left', 'top'], subject: 'roof', own: true,
+        text: ['Doorsnede evenwijdig aan de nok: de geïsoleerde zijwang staat op de raveling, met een loden goot langs de pannen.', 'Section parallel to the ridge: the insulated cheek stands on the trimmed roof, with a lead gutter beside the tiles.'],
         frame: [60, 420, 900, 1200],
         parts: [
           ...flatRoof(0, 600, 500, [524, 562]), foilFlat('dampopen', 0, 797, 591), flat('cladding', 'panlat/50x25', 250, 797), flat('cladding', 'panlat/50x25', 535, 797), flat('cladding', 'lat/panlat-22', 0, 822, 560), flat('membrane', 'strook/lood-2', 400, 844, 188), ...[-140, 160].map((x) => flat('cladding', 'dakpan/dwars-300', x, 846)),
@@ -271,8 +278,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
         buildUps: [line('gevel', ['Zijwang', 'Cheek'], [860, 1100], [500, 1100]), line('hellend-dak', ['Hellend dak', 'Pitched roof'], [400, 440], [400, 930])], notes: [MASONRY, ROOFED, TRIMMED, LATER],
       },
       {
-        id: 'dakrand-aanbouw', number: 'D-521', breaks: ['left', 'bottom'], subject: 'roof', own: true, shell: {},
-        names: ['Aanbouw: dakrand op spouwmuur', 'Extension: roof edge on cavity wall'], text: ['Houten balklaag met een warm dak; de spouwisolatie loopt door tot onder de dakrand.', 'Timber joists with a warm roof; the cavity insulation runs on up to the roof edge.'],
+        id: 'dakrand-aanbouw', breaks: ['left', 'bottom'], subject: 'roof', own: true, shell: { cast: true },
+        text: ['Houten balklaag met een warm dak; de spouwisolatie loopt door tot onder de dakrand.', 'Timber joists with a warm roof; the cavity insulation runs on up to the roof edge.'],
         frame: [240, 60, 1190, 1120],
         parts: [
           leaf(700, 0, 500), plaster(700, 0, 525.5), up('timber', 'houten-deel/38x89', 705, 500), wool(800, 0, 1040), brick(1010, 0, 1040), ...ties(300), flat('board', 'plaat/multiplex-18', 0, 723, 782), up('board', 'plaat/multiplex-18', 782, 538, 502),
@@ -284,8 +291,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
         choices: { spouwisolatie: CHOICES.spouwisolatie }, stretch: [CAVITY()], notes: [MASONRY, TIES, LATER, ['Het afschot van het dak is niet getekend.', 'The fall of the roof is not drawn.']],
       },
       {
-        id: 'aanbouw-doorbraak', number: 'D-522', breaks: ['left', 'right', 'top'], subject: 'roof', own: true, shell: {},
-        names: ['Aanbouw: dak tegen de gevel boven de doorbraak', 'Extension: roof against the facade above the opening'], text: ['Een stalen ligger vangt vloer en binnenblad op en een hoeklijn het metselwerk; dakisolatie en spouwisolatie sluiten op elkaar aan.', 'A steel beam carries floor and inner leaf and an angle the brickwork; the insulation of roof and cavity meets.'],
+        id: 'aanbouw-doorbraak', breaks: ['left', 'right', 'top'], subject: 'roof', own: true, shell: { cast: true },
+        text: ['Een stalen ligger vangt vloer en binnenblad op en een hoeklijn het metselwerk; dakisolatie en spouwisolatie sluiten op elkaar aan.', 'A steel beam carries floor and inner leaf and an angle the brickwork; the insulation of roof and cavity meets.'],
         frame: [300, 200, 1560, 1240],
         parts: [
           slab(0, 500, 800), ...cores(800, 500), ...floating(0, 700, 693, 'steenwol', true), up('insulation', 'isolatielaag/steenwol-7', 693, 700, 90), leaf(700, 700, 600), plaster(700, 790, 510), skirting(700, 790), flat('structure', 'staalprofiel/hea200', 650, 310),
@@ -304,14 +311,14 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
   /** The details that complete the building: doors, stairwell, extension, roof window and rooflight. */
   const completing = [
     entrance({
-      id: 'fundering-ks-voordeur', number: 'D-114', front: 880, names: ['Fundering bij de voordeur', 'Foundation at the front door'],
+      id: 'fundering-ks-voordeur', front: 880, 
       text: ['De vloer loopt door tot de hardstenen dorpel; de isolatie onder de dorpel sluit aan op die onder de vloer.', 'The floor runs on to the stone threshold; the insulation below the threshold meets that below the floor.'],
       sill: [flat('frame', 'drempel/deur-114x85', 880, 880), up('frame', 'deurblad/hout-54', 882, 969, 700)],
       behind: [reveal('gips', 700, 880, 950, 570), reveal('metselwerk', 994, 1110, 942, 578), beyond('frame', 'kozijnhout/stijl-67x114', 'left', 'y', 994, 965, 700, { mirror: true })], notes: [STEP],
     }),
     {
-      id: 'fundering-aanbouw-woning', number: 'D-115', breaks: ['left', 'right', 'bottom'], subject: 'foundation', own: true, bearing: false,
-      names: ['Fundering van de aanbouw tegen de woning', 'Foundation of the extension against the house'], text: ['Onder de doorbraak blijven de oude funderingsbalk en de voet van het metselwerk staan. De vloer van de aanbouw ligt er los van en mag apart zetten.', 'Below the opening the old foundation beam and the foot of the brickwork stay in place. The floor of the extension is kept apart and may settle on its own.'],
+      id: 'fundering-aanbouw-woning', breaks: ['left', 'right', 'bottom'], subject: 'foundation', own: true, bearing: false,
+      text: ['Onder de doorbraak blijven de oude funderingsbalk en de voet van het metselwerk staan. De vloer van de aanbouw ligt er los van en mag apart zetten.', 'Below the opening the old foundation beam and the foot of the brickwork stay in place. The floor of the extension is kept apart and may settle on its own.'],
       frame: [160, -370, 1640, 1150],
       parts: [
         flat('insulation', 'isolatielaag/eps-150', 0, 510, 800), flat('insulation', 'isolatielaag/eps-150', 1170, 510, 630), slab(0, 660, 800), slab(1170, 660, 630), ...cores(800, 660), ...cores(1170, 660, { mirror: true }),
@@ -325,27 +332,27 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
       notes: [MASONRY, STRIP, NOTES.NIBS, ['De vloer van de aanbouw draagt op de eigen fundering van de aanbouw, buiten deze doorsnede. Zet de voeg ook door in de vloerafwerking.', 'The floor of the extension bears on its own foundation, outside this section. Carry the joint through in the floor finish.'], NOTES.REBAR, LATER],
     },
     entrance({
-      id: 'fundering-schuifpui', number: 'D-116', front: 834, names: ['Schuifpui van de aanbouw op de fundering', 'Sliding door of the extension on the foundation'],
+      id: 'fundering-schuifpui', front: 834, 
       text: ['Doorsnede waar het schuivende en het vaste deel elkaar overlappen; de onderdorpel ligt bijna gelijk met de vloer.', 'Section where the sliding and the fixed leaf overlap; the sill lies almost level with the floor.'],
       sill: [flat('frame', 'drempel/schuifpui-160x85', 834, 880), ...[[846, 968], [924, 961]].flatMap(([x, y]) => [flat('frame', 'kozijnhout/schuifdeel-56x90', x, y), up('glass', 'isolatieglas/hr-plus-plus-24', x + 16, y + 72, 560)])],
       behind: [reveal('gips', 700, 834, 950, 570), reveal('hout', 834, 994, 965, 555), reveal('metselwerk', 994, 1110, 942, 578)], notes: [STEP, ['Het profiel van de schuifpui is een voorbeeld; de leverancier geeft de maten en de bevestiging.', 'The profile of the sliding door is an example; the supplier gives sizes and fixings.']],
     }),
     {
-      id: 'verdiepingsvloer-ks-trapgat', number: 'D-213', breaks: ['left'], subject: 'floor', own: true, bearing: false,
-      names: ['Verdiepingsvloer bij het trapgat', 'Storey floor at the stairwell'], text: ['De trap hangt aan een houten regel tegen de vloerrand; de bovenste trede dekt de rand en de dekvloer af.', 'The stair hangs on a timber rail against the floor edge; the top tread covers the edge and the screed.'],
+      id: 'verdiepingsvloer-ks-trapgat', shell: { cast: true, floor: true }, breaks: ['left'], subject: 'floor', own: true, bearing: false,
+      text: ['De trap hangt aan een houten regel tegen de vloerrand; de bovenste trede dekt de rand en de dekvloer af.', 'The stair hangs on a timber rail against the floor edge; the top tread covers the edge and the screed.'],
       frame: [120, 260, 1380, 1340],
       parts: [
         slab(0, 500, 800), ...cores(800, 500), ...floating(0, 700, 780), up('timber', 'plaat/multiplex-18', 800, 480, 270), flat('timber', 'houten-deel/38x185', 818, 510), flat('timber', 'trede/vuren-40', 780, 750, 110),
         flat('timber', 'trede/vuren-40', 870, 560, 250), flat('timber', 'trede/vuren-40', 1090, 370, 250), flat('connector', 'schroef/betonschroef-10x100', 856, 600, null, { rotation: 180 }),
       ],
       behind: [beyond('timber', 'houten-deel/38x89', 'bottom', 'y', 786, 790, 460), beyond('timber', 'houten-deel/38x89', 'bottom', 'y', 976, 600, 460)],
-      levels: FLOOR, buildUps: [line('verdiepingsvloer', ['Verdiepingsvloer', 'Storey floor'], [300, 1000], [300, 300])],
+      levels: UPPER, buildUps: [line('verdiepingsvloer', ['Verdiepingsvloer', 'Storey floor'], [300, 1000], [300, 300])],
       choices: { dekvloer: CHOICES.dekvloer, zwevend: FLOATING }, stretch: [{ by: 'dekvloer', axis: 'y', at: 735 }, FLOAT(700)],
       notes: [MASONRY, ['De optrede is hier 190 mm en de aantrede 220 mm. De bevestiging van de trap en de raveling in de vloer volgen uit een berekening.', 'The rise is 190 mm and the going 220 mm here. The fixing of the stair and the trimming of the floor follow from a calculation.']],
     },
     {
-      id: 'voordeur-ks-bovendorpel', least: 110, number: 'D-315', breaks: ['bottom', 'top'], subject: 'opening', own: true,
-      names: ['Voordeur in spouwmuur', 'Front door in cavity wall'], text: ['Bovendorpel van de voordeur onder een betonlatei en een stalen hoeklijn; het deurblad draait naar binnen.', 'Head of the front door below a concrete lintel and a steel angle; the leaf opens inwards.'],
+      id: 'voordeur-ks-bovendorpel', least: 110, breaks: ['bottom', 'top'], subject: 'opening', own: true,
+      text: ['Bovendorpel van de voordeur, met een stalen hoeklijn onder het metselwerk; het deurblad draait naar binnen.', 'Head of the front door, with a steel angle below the brickwork; the leaf opens inwards.'],
       frame: [560, 300, 1240, 1160],
       parts: [
         { ...flat('structure', 'latei/100x140', 700, 600), when: MASONRY_ONLY }, { ...up('structure', 'betonlaag/wand-gestort-100', 700, 600, 140), when: CAST }, leaf(700, 740, 500), plaster(700, 587.5, 652.5), wool(800, 618, 622), flat('structure', 'hoeklijn/100x100x10', 1000, 590), brick(1010, 600, 640),
@@ -358,8 +365,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
       notes: [MASONRY, SHELLS, TIES, ['Maat en oplegging van latei en hoeklijn volgen uit een berekening.', 'Size and bearing of lintel and angle follow from a calculation.'], LATER],
     },
     {
-      id: 'gevelhoek-aanbouw', number: 'D-316', plane: 'horizontal', breaks: ['left', 'bottom'], subject: 'corner', own: true,
-      names: ['Inwendige hoek van gevel en aanbouw', 'Inner corner of facade and extension'], text: ['Horizontale doorsnede waar de gevel van de aanbouw op die van de woning aansluit; isolatie en luchtspouw lopen de hoek om.', 'Horizontal section where the facade of the extension meets that of the house; insulation and air gap run round the corner.'],
+      id: 'gevelhoek-aanbouw', plane: 'horizontal', breaks: ['left', 'bottom'], subject: 'corner', own: true,
+      text: ['Horizontale doorsnede waar de gevel van de aanbouw op die van de woning aansluit; isolatie en luchtspouw lopen de hoek om.', 'Horizontal section where the facade of the extension meets that of the house; insulation and air gap run round the corner.'],
       frame: [60, 60, 1000, 1000],
       parts: [
         flat('cladding', 'steenlaag/baksteen-100', 0, 500, 500), up('cladding', 'steenlaag/baksteen-100', 500, 0, 600), flat('insulation', 'isolatielaag/glaswol-170', 0, 640, 640), up('insulation', 'isolatielaag/glaswol-170', 640, 0, 810),
@@ -370,21 +377,21 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
       notes: [MASONRY, SHELLS, TIES, LATER],
     },
     {
-      id: 'ligger-oplegging', number: 'D-317', breaks: ['left', 'right', 'bottom', 'top'], subject: 'opening', own: true, shell: {},
-      names: ['Oplegging van de stalen ligger', 'Bearing of the steel beam'], text: ['Doorsnede over de lengte van de ligger boven de doorbraak. Een oplegblok spreidt de last over het binnenblad.', 'Section along the beam above the opening. A padstone spreads the load over the inner leaf.'],
+      id: 'ligger-oplegging', breaks: ['left', 'right', 'bottom', 'top'], subject: 'opening', own: true, shell: { cast: true },
+      text: ['Doorsnede over de lengte van de ligger boven de doorbraak. Een oplegblok spreidt de last over het binnenblad.', 'Section along the beam above the opening. A padstone spreads the load over the inner leaf.'],
       frame: [60, -60, 1340, 1000],
       parts: [
-        slab(0, 500, 1500), ...[680, 1500].map((x) => { const { when, ...core } = cores(x, 500)[0]; return core; }),
+        slab(0, 500, 1500), ...[680, 1500].map((x) => { return { ...cores(x, 500)[0], when: MASONRY_ONLY }; }),
         flat('structure', 'wandvlak/kalkzandsteen', 0, -200, 0, { values: { L: 600, d: 340 } }), flat('structure', 'wandvlak/kalkzandsteen', 0, 140, 0, { values: { L: 380, d: 360 } }), flat('structure', 'wandvlak/kalkzandsteen', 0, 700, 0, { values: { L: 1500, d: 400 } }),
         flat('structure', 'oplegblok/beton-140', 380, 140, 220), flat('membrane', 'strook/mortel-10', 400, 280, 200), flat('structure', 'staalligger/plaat-20', 400, 290, 200),
         flat('structure', 'staalligger/flens-10', 400, 310, 1100), flat('structure', 'staalligger/hea200-lijf', 400, 320, 1100), flat('structure', 'staalligger/flens-10', 400, 490, 1100), flat('finish', 'plaat/gips-12-5', 600, 297.5, 900),
       ],
-      levels: [level('top', 'betonlaag-1', 'bk. kanaalplaat', 'top of slab', { datum: true }), UNDER('staalligger-2', 'ligger', 'beam')], buildUps: [],
+      levels: [level('top', 'betonlaag-1', 'bk. ruwe vloer', 'top of bare floor', { datum: true }), UNDER('staalligger-2', 'ligger', 'beam')], buildUps: [],
       notes: [MASONRY, ['Ligger, oplegplaat, oplegblok en brandwerende bekleding volgen uit een berekening. Stut de vloer en de gevel voordat de doorbraak wordt gemaakt.', 'Beam, bearing plate, padstone and fire protection follow from a calculation. Prop the floor and the facade before the opening is made.']],
     },
     {
-      id: 'dakraam-hellend-dak', number: 'D-519', breaks: ['left', 'right'], subject: 'opening', own: true,
-      names: ['Dakraam in het pannendak', 'Roof window in the tiled roof'], text: ['Doorsnede in de lengte van de helling: een VELUX GGL-dakraam tussen twee ravelingen, met gootstukken onder en over de pannen.', 'Section along the slope: a VELUX GGL roof window between two trimmers, with flashings below and over the tiles.'],
+      id: 'dakraam-hellend-dak', breaks: ['left', 'right'], subject: 'opening', own: true,
+      text: ['Doorsnede in de lengte van de helling: een VELUX GGL-dakraam tussen twee ravelingen, met gootstukken onder en over de pannen.', 'Section along the slope: a VELUX GGL roof window between two trimmers, with flashings below and over the tiles.'],
       frame: [380, 130, 1500, 1660],
       parts: [
         ...upper.element(504.5, { from: 0 }), upper.rib(504.5), upper.batten(-200, 704), ...upper.tiles(-305, 40), upper.put('membrane', 'strook/lood-2', 440, 346, 103),
@@ -398,8 +405,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
       buildUps: [upper.through(1470)], notes: [MASONRY, ROOFED, TRIMMED, ['Maten, glasopbouw en U-waarden komen van de productbladen van de VELUX GGL, versies van 3 en 15 december 2026. Uw is 1,3 W/m2K met beglazing 70 en 1,0 met 66SG. De kozijndoorsnede is vereenvoudigd en getekend voor de kleinste hoogte, 550 mm; het merk is een voorbeeld en geen aanbeveling.', 'Sizes, glazing and U values come from the data sheets of the VELUX GGL, versions of 3 and 15 December 2026. Uw is 1.3 W/m2K with glazing 70 and 1.0 with 66SG. The section of the frame is simplified and drawn for the smallest height, 550 mm; the brand is an example and not a recommendation.'], ['Inbouwdiepte en gootstukken staan er als principe; volg de inbouwtekening van de fabrikant.', 'Installation depth and flashings are shown in principle; follow the installation drawing of the maker.'], LATER],
     },
     {
-      id: 'lichtkoepel-plat-dak', number: 'D-523', breaks: ['left', 'right'], subject: 'opening', own: true,
-      names: ['Lichtkoepel in het platte dak', 'Rooflight in the flat roof'], text: ['Geïsoleerde opstand op de raveling; de dakbedekking loopt tot onder de rand van de lichtkoepel omhoog.', 'Insulated upstand on the trimmer; the roofing runs up to below the rim of the rooflight.'],
+      id: 'lichtkoepel-plat-dak', breaks: ['left', 'right'], subject: 'opening', own: true,
+      text: ['Geïsoleerde opstand op de raveling; de dakbedekking loopt tot onder de rand van de lichtkoepel omhoog.', 'Insulated upstand on the trimmer; the roofing runs up to below the rim of the rooflight.'],
       frame: [180, 420, 1120, 1200],
       parts: [
         flat('board', 'plaat/multiplex-18', 0, 723, 700), flat('timber', 'houten-deel/38x185', 624, 538), flat('timber', 'houten-deel/38x185', 662, 538), foilFlat('dampremmend', 0, 741, 622),
@@ -415,33 +422,34 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
 
   return [
     ...pitched(), ...completing,
-    foundation({ id: 'fundering-ks-langsgevel', number: 'D-111', d: 100, bearing: false, names: ['Fundering met langsgevel', 'Foundation with long facade'], text: ['Spouwmuur op een funderingsbalk met een geïsoleerde kanaalplaatvloer op nokken. De plaat ligt hier met zijn zijkant langs de gevel; kopoplegging kan ook.', 'Cavity wall on a foundation beam with an insulated hollow-core floor on nibs. The slab lies with its side along the facade here; end bearing is a choice.'] }),
-    foundation({ id: 'fundering-ks-kopgevel', number: 'D-112', d: 120, bearing: true, names: ['Fundering met kopgevel', 'Foundation with gable wall'], text: ['Dragende spouwmuur aan het einde van het blok; de geïsoleerde kanaalplaatvloer ligt met nokken op de funderingsbalk.', 'Load-bearing cavity wall at the end of the terrace; the insulated hollow-core floor bears on the foundation beam with nibs.'] }),
+    ...timberHouses({ ...kit, house: { MASONRY, TIES, STRIP, FOOT, DRAINED, ROOFED, LATER, FLOATING, FLOAT, CHOICES, LOWER, CAVITY, brick, slab, floating, foot, slope, flatRoof, tiled, joists, HEAD } }),
+    foundation({ id: 'fundering-ks-langsgevel', d: 100, bearing: false, text: ['Spouwmuur op een funderingsbalk met een geïsoleerde kanaalplaatvloer op nokken. De plaat ligt hier met zijn zijkant langs de gevel; kopoplegging kan ook.', 'Cavity wall on a foundation beam with an insulated hollow-core floor on nibs. The slab lies with its side along the facade here; end bearing is a choice.'] }),
+    foundation({ id: 'fundering-ks-kopgevel', d: 120, bearing: true, text: ['Dragende spouwmuur aan het einde van het blok; de geïsoleerde kanaalplaatvloer ligt met nokken op de funderingsbalk.', 'Load-bearing cavity wall at the end of the terrace; the insulated hollow-core floor bears on the foundation beam with nibs.'] }),
     {
-      id: 'fundering-ks-woningscheiding', number: 'D-113', breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', own: true, shell: {}, bearing: true,
-      names: ['Fundering onder ankerloze spouwmuur', 'Foundation below party wall without ties'], text: ['Woningscheidende wand van twee losse bladen op één funderingsbalk; de vloeren liggen los van elkaar.', 'Party wall of two separate leaves on one foundation beam; the floors are kept apart.'],
+      id: 'fundering-ks-woningscheiding', breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', own: true, shell: { cast: true }, bearing: true,
+      text: ['Woningscheidende wand van twee losse bladen op één funderingsbalk; de vloeren liggen los van elkaar.', 'Party wall of two separate leaves on one foundation beam; the floors are kept apart.'],
       frame: [230, -370, 1370, 1480],
       parts: [
-        flat('insulation', 'isolatielaag/eps-150', 0, 510, 770), flat('insulation', 'isolatielaag/eps-150', 830, 510, 770), slab(0, 660, 770), slab(830, 660, 770), ...cores(770, 660), ...cores(830, 660, { mirror: true }),
-        ...footing(550, 0, W, 1050, [560, 920], [flat('ground', 'kruipruimte/leeg', 1050, 0, 0, { values: { L: 550, d: 510 } })], { both: true }),
+        ...[[770, 830, MASONRY_ONLY], [650, 950, CAST]].flatMap(([to, from, when]) => [slab(0, 660, to), slab(from, 660, W - from), flat('insulation', 'isolatielaag/eps-150', 0, 510, to), flat('insulation', 'isolatielaag/eps-150', from, 510, W - from)].map((r) => ({ ...r, when }))), ...cores(770, 660), ...cores(830, 660, { mirror: true }), ...poured(650, 660), ...poured(950, 660, { mirror: true }),
+        ...footing(550, 0, W, 1050, [560, 920], [flat('ground', 'kruipruimte/leeg', 1050, 0, 0, { values: { L: 550, d: 510 } })], { both: true, cast: { x: 650, right: 950, nibs: [525, 955] } }),
         ...floating(0, 860, 643, 'eps'), ...floating(957, 860, 643, 'eps'), up('insulation', 'isolatielaag/steenwol-7', 643, 860, 90), up('insulation', 'isolatielaag/steenwol-7', 950, 860, 90),
-        ...twin(860, 100, 'kimblok'), ...twin(960, 620), plaster(650, 950, 630), plaster(950, 950, 630, 1), skirting(650, 950), skirting(950, 950, 1), tape(650, 860), tape(950, 860),
+        ...[...twin(860, 100, 'kimblok'), ...twin(960, 620)].map((l) => ({ ...l, when: MASONRY_ONLY })), ...[650, 830].map((x) => ({ ...up('structure', 'betonlaag/wand-gestort-120', x, 500, 1080), when: CAST })), plaster(650, 950, 630), plaster(950, 950, 630, 1), skirting(650, 950), skirting(950, 950, 1), tape(650, 860), tape(950, 860),
       ],
       sizes: cageSizes(550, 0, 500, 500, { both: true }),
-      levels: [...FLOOR, ...BEAM],
+      levels: [...FLOOR, RAW('betonlaag-3'), { ...SLAB, component: 'betonlaag-3' }, ...BEAM],
       buildUps: [PARTY(1280), line('begane-grondvloer', ['Begane grondvloer', 'Ground floor'], [200, 1180], [200, 510])],
-      choices: { ...TWIN_CHOICES, zwevend: FLOATING, vloerisolatie: [150, 100, 150, 200, 250] }, beam: {}, stretch: [LOWER, ...TWIN, { by: 'dekvloer', axis: 'y', at: 915 }, FLOAT(860), { by: 'vloerisolatie', axis: 'y', at: 585 }],
+      choices: { ...TWIN_CHOICES, zwevend: FLOATING, vloerisolatie: [150, 100, 150, 200, 250] }, beam: { cast: 100 }, stretch: [LOWER, ...TWIN, { by: 'dekvloer', axis: 'y', at: 915 }, FLOAT(860), { by: 'vloerisolatie', axis: 'y', at: 585 }],
       notes: [MASONRY, STRIP, NOTES.NIBS, NOTES.FORMWORK, SOUND, FINISHED, NOTES.REBAR],
     },
     {
-      id: 'verdiepingsvloer-ks-langsgevel', number: 'D-211', breaks: ['left', 'bottom', 'top'], subject: 'floor', own: true,
-      names: ['Verdiepingsvloer met langsgevel', 'Storey floor with long facade'], text: ['Vloer langs de gevel; de isolatie loopt voor de vloerrand door.', 'Floor along the facade; the insulation runs on in front of the floor edge.'],
+      id: 'verdiepingsvloer-ks-langsgevel', breaks: ['left', 'bottom', 'top'], subject: 'floor', own: true,
+      text: ['Vloer langs de gevel; de isolatie loopt voor de vloerrand door.', 'Floor along the facade; the insulation runs on in front of the floor edge.'],
       frame: [60, 60, 1240, 1260],
       parts: [
         slab(0, 500, 800), ...cores(800, 500), ...floating(0, 700, 693), up('insulation', 'isolatielaag/steenwol-7', 693, 700, 90),
         leaf(700, 0, 500), leaf(700, 700, 620), plaster(700, 0, 500), plaster(700, 790, 530), skirting(700, 790), wool(800, 0, 1320), brick(1010, 0, 1320), ...ties(250, 1020), tape(700, 500), tape(700, 700),
       ],
-      levels: FLOOR, buildUps: [FACADE(1120), line('verdiepingsvloer', ['Verdiepingsvloer', 'Storey floor'], [200, 1020], [200, 300])],
+      levels: UPPER, buildUps: [FACADE(1120), line('verdiepingsvloer', ['Verdiepingsvloer', 'Storey floor'], [200, 1020], [200, 300])],
       heat: {
         inside: 20, outside: 0, nta: { middle: true }, leaveOut: ['cladding', 'connector'],
         cuts: [{ edge: 'left', at: 0, extend: 1000 }, { edge: 'bottom', at: 0, extend: 1000 }, { edge: 'top', at: 1320, extend: 1000 }],
@@ -452,20 +460,20 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
       notes: [MASONRY, SHELLS, TIES, FINISHED],
     },
     {
-      id: 'verdiepingsvloer-ks-woningscheiding', number: 'D-411', breaks: ['left', 'right', 'bottom', 'top'], subject: 'separation', own: true, shell: {}, bearing: true,
-      names: ['Verdiepingsvloer op ankerloze spouwmuur', 'Storey floor on party wall without ties'], text: ['De kanaalplaatvloeren van twee woningen liggen elk op een eigen blad; de spouw loopt door.', 'The hollow-core floors of two dwellings each bear on their own leaf; the cavity runs on.'],
+      id: 'verdiepingsvloer-ks-woningscheiding', breaks: ['left', 'right', 'bottom', 'top'], subject: 'separation', own: true, shell: { cast: true }, bearing: true,
+      text: ['De vloeren van twee woningen liggen elk op een eigen blad; de spouw loopt door.', 'The floors of two dwellings each bear on their own leaf; the cavity runs on.'],
       frame: [180, 60, 1420, 1260],
       parts: [
         slab(0, 500, 770), slab(830, 500, 770), ...cores(770, 500), ...cores(830, 500, { mirror: true }), ...floating(0, 700, 643), ...floating(957, 700, 643), up('insulation', 'isolatielaag/steenwol-7', 643, 700, 90), up('insulation', 'isolatielaag/steenwol-7', 950, 700, 90),
         ...twin(0, 500), ...twin(700, 620), plaster(650, 0, 500), plaster(950, 0, 500, 1), plaster(650, 790, 530), plaster(950, 790, 530, 1), skirting(650, 790), skirting(950, 790, 1), tape(650, 500), tape(650, 700), tape(950, 500), tape(950, 700),
       ],
-      levels: FLOOR, buildUps: [PARTY(1120), line('verdiepingsvloer', ['Verdiepingsvloer', 'Storey floor'], [200, 1020], [200, 300])],
+      levels: UPPER, buildUps: [PARTY(1120), line('verdiepingsvloer', ['Verdiepingsvloer', 'Storey floor'], [200, 1020], [200, 300])],
       choices: { ...TWIN_CHOICES, zwevend: FLOATING, vloer: [200, 200, 260, 320] }, stretch: [...TWIN, { by: 'dekvloer', axis: 'y', at: 755 }, FLOAT(700), { by: 'vloer', axis: 'y', at: 600 }],
       notes: [MASONRY, SOUND, FINISHED],
     },
     {
-      id: 'kozijn-ks-onderdorpel', least: 110, number: 'D-311', breaks: ['bottom', 'top'], subject: 'opening', own: true,
-      names: ['Onderdorpel in spouwmuur', 'Window sill in cavity wall'], text: ['Houten kozijn voor in de spouw, op een multiplex strook die de isolatie afdekt.', 'Timber window at the front of the cavity, on a plywood strip that covers the insulation.'],
+      id: 'kozijn-ks-onderdorpel', least: 110, breaks: ['bottom', 'top'], subject: 'opening', own: true,
+      text: ['Houten kozijn voor in de spouw, op een multiplex strook die de isolatie afdekt.', 'Timber window at the front of the cavity, on a plywood strip that covers the insulation.'],
       frame: [560, 60, 1240, 900],
       parts: [
         leaf(700, 0, 600), plaster(700, 0, 600), wool(800, 0, 582), brick(1010, 0, 570), flat('timber', 'plaat/multiplex-18', 800, 582, 194), flat('finish', 'plaat/multiplex-18', 670, 600, 210),
@@ -478,8 +486,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
       notes: [MASONRY, SHELLS, TIES],
     },
     {
-      id: 'kozijn-ks-bovendorpel', least: 110, number: 'D-312', breaks: ['bottom', 'top'], subject: 'opening', own: true,
-      names: ['Bovendorpel in spouwmuur', 'Window head in cavity wall'], text: ['Betonlatei in het binnenblad en een stalen hoeklijn onder het metselwerk, met een waterkering boven het kozijn.', 'Concrete lintel in the inner leaf and a steel angle below the brickwork, with a damp-proof course above the window.'],
+      id: 'kozijn-ks-bovendorpel', least: 110, breaks: ['bottom', 'top'], subject: 'opening', own: true,
+      text: ['Een stalen hoeklijn draagt het metselwerk, met een waterkering boven het kozijn. Een gemetseld binnenblad ligt op een betonlatei.', 'A steel angle carries the brickwork, with a damp-proof course above the window. An inner leaf of blockwork bears on a concrete lintel.'],
       frame: [560, 300, 1240, 1160],
       parts: [
         { ...flat('structure', 'latei/100x140', 700, 600), when: MASONRY_ONLY }, { ...up('structure', 'betonlaag/wand-gestort-100', 700, 600, 140), when: CAST }, leaf(700, 740, 500), plaster(700, 587.5, 652.5), wool(800, 618, 622), flat('structure', 'hoeklijn/100x100x10', 1000, 590), brick(1010, 600, 640),
@@ -493,8 +501,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
       notes: [MASONRY, SHELLS, TIES, ['Maat en oplegging van latei en hoeklijn volgen uit een berekening.', 'Size and bearing of lintel and angle follow from a calculation.']],
     },
     {
-      id: 'kozijn-ks-stijl', number: 'D-313', plane: 'horizontal', breaks: ['left', 'right'], subject: 'opening', own: true,
-      names: ['Kozijnstijl in spouwmuur', 'Window jamb in cavity wall'], text: ['Horizontale doorsnede over de stijl; het metselwerk dekt de buitenrand van het kozijn af.', 'Horizontal section through the jamb; the brickwork covers the outer edge of the window.'],
+      id: 'kozijn-ks-stijl', plane: 'horizontal', breaks: ['left', 'right'], subject: 'opening', own: true,
+      text: ['Horizontale doorsnede over de stijl; het metselwerk dekt de buitenrand van het kozijn af.', 'Horizontal section through the jamb; the brickwork covers the outer edge of the window.'],
       frame: [0, -50, 840, 460],
       parts: [
         flat('glass', 'isolatieglas/hr-plus-plus-24', 0, 185, 215, { values: { L: 215, rand: 1 } }), flat('frame', 'houten-deel/17x21', 200, 209), flat('frame', 'kozijnhout/stijl-67x114', 200, 116), up('timber', 'plaat/multiplex-18', 270, 116, 194),
@@ -506,8 +514,8 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
       notes: [MASONRY, SHELLS, TIES],
     },
     {
-      id: 'gevelhoek-ks', number: 'D-314', plane: 'horizontal', breaks: ['right', 'top'], subject: 'corner', own: true,
-      names: ['Gevelhoek van spouwmuren', 'Corner of cavity walls'], text: ['Horizontale doorsnede over een buitenhoek; isolatie en luchtspouw lopen de hoek om.', 'Horizontal section through an outer corner; insulation and air gap run round it.'],
+      id: 'gevelhoek-ks', plane: 'horizontal', breaks: ['right', 'top'], subject: 'corner', own: true,
+      text: ['Horizontale doorsnede over een buitenhoek; isolatie en luchtspouw lopen de hoek om.', 'Horizontal section through an outer corner; insulation and air gap run round it.'],
       frame: [-20, -20, 840, 840],
       parts: [
         up('cladding', 'steenlaag/baksteen-100', 0, 0, 900), flat('cladding', 'steenlaag/baksteen-100', 100, 0, 800), up('insulation', 'isolatielaag/glaswol-170', 140, 140, 760), flat('insulation', 'isolatielaag/glaswol-170', 310, 140, 590),
@@ -524,15 +532,15 @@ export const rowHouses = ({ cores, flat, up, tape, tapeFlat, foil, foilFlat, acr
       notes: [MASONRY, SHELLS, TIES],
     },
     {
-      id: 'dakrand-ks', number: 'D-511', breaks: ['left', 'bottom'], subject: 'roof', own: true,
-      names: ['Dakrand op spouwmuur', 'Roof edge on cavity wall'], text: ['Plat dak van kanaalplaat met een gemetselde opstand; de dakisolatie loopt tegen de opstand omhoog.', 'Flat roof of hollow-core slabs with a masonry upstand; the roof insulation turns up against it.'],
+      id: 'dakrand-ks', breaks: ['left', 'bottom'], subject: 'roof', own: true,
+      text: ['Plat dak van kanaalplaat met een gemetselde opstand; de dakisolatie loopt tegen de opstand omhoog.', 'Flat roof of hollow-core slabs with a masonry upstand; the roof insulation turns up against it.'],
       frame: [60, 60, 1190, 1080],
       parts: [
         slab(0, 500, 800), ...cores(800, 500), leaf(700, 0, 500), leaf(700, 700, 300), plaster(700, 0, 500), wool(800, 0, 1000), brick(1010, 0, 1000),
         flat('insulation', 'isolatielaag/pir-160', 0, 700, 640), up('insulation', 'isolatielaag/pir-60', 640, 700, 300), flat('membrane', 'strook/bitumen-5', 0, 860, 640), up('membrane', 'strook/bitumen-5', 635, 865, 135),
         flat('timber', 'plaat/multiplex-18', 635, 1000, 475), flat('cladding', 'muurafdekking/aluminium-60', 620, 962, 505), ...ties(300), tape(700, 500),
       ],
-      levels: [level('top', 'betonlaag-1', 'bk. kanaalplaat', 'top of slab', { datum: true }), OVER('strook-1', 'dakbedekking', 'roofing'), OVER('muurafdekking-1', 'dakrand', 'roof edge')],
+      levels: [level('top', 'betonlaag-1', 'bk. ruwe vloer', 'top of bare floor', { datum: true }), OVER('strook-1', 'dakbedekking', 'roofing'), OVER('muurafdekking-1', 'dakrand', 'roof edge')],
       buildUps: [FACADE(200), line('dak', ['Dak', 'Roof'], [200, 300], [200, 1000])],
       heat: {
         inside: 20, outside: 0, nta: {}, leaveOut: ['cladding', 'connector'],

@@ -27,7 +27,7 @@ test('a thicker layer makes its build-up thicker by as much', () => {
 test('every foundation bears its insulated floor on nibs, 10 mm clear of the beam', () => {
   const box = (p) => { const y = p.profiles.flatMap((q) => q.loops.flat()).map((q) => q[1]); return [Math.min(...y), Math.max(...y)]; };
   const list = library.details.filter(({ detail }) => detail.subject === 'foundation');
-  assert.equal(list.length, 9);
+  assert.equal(list.length, 15);
   for (const { detail } of list) for (const vloerisolatie of [100, 150, 250]) {
     const { detail: own, parts } = make(detail, { vloerisolatie });
     const at = (part) => box(parts.find((p) => p.component.type.includes(part)));
@@ -102,7 +102,7 @@ test('the bearing nibs count in the psi value', () => {
 
 test('EPS formwork lies round a beam on piles only, clear of the pile', () => {
   const list = library.details.filter(({ detail }) => detail.subject === 'foundation' && detail.parameters.some((p) => p.name === 'bekisting'));
-  assert.equal(list.length, 8);
+  assert.equal(list.length, 14);
   for (const { detail } of list) for (const paalmaat of [220, 320]) {
     const { parts } = make(detail, { bekisting: 1, paalmaat, balkbreedte: 700 });
     const xs = (p) => { const v = p.profiles.flatMap((q) => q.loops.flat()).map((q) => q[0]); return [Math.min(...v), Math.max(...v)].map(Math.round); };
