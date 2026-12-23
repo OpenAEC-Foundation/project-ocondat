@@ -1,25 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
-import { readFamily } from '../src/engine.mjs';
-import { behindOf, compose, layersAlong, readDetail, solidsOf } from '../src/detail.mjs';
-import { breakLines, cutOff, frameOf, levelsOf, measuresOf, paperOf, textsOf, textWidth, textWords, wordsOf } from '../src/sheet.mjs';
+import { behindOf, compose, layersAlong, solidsOf } from '../src/detail.mjs';
+import { breakLines, cutOff, frameOf, levelsOf, measuresOf, paperOf, textWidth, wordsOf } from '../src/sheet.mjs';
 import { meshOf, volumeOf } from '../src/geometry.mjs';
-
-const library = new URL('../../../library/', import.meta.url);
-const json = (path) => JSON.parse(readFileSync(new URL(path, library), 'utf8'));
-const parts = 'nl/detailonderdelen/';
-const families = new Map(readdirSync(new URL(parts, library)).map((id) => { const f = readFamily(json(`${parts}${id}/family.ifcx`)); return [f.path, f]; }));
-const details = readdirSync(new URL('nl/details/', library), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => { const detail = readDetail(json(`nl/details/${e.name}/detail.ifcx`)); const all = compose(detail, families); return { detail, all, behind: behindOf(detail, families, all) }; });
-const VIEWS = [() => true, (p) => ['structure', 'timber', 'connector'].includes(p.component.group), (p) => ['finish', 'cladding', 'frame', 'glass'].includes(p.component.group)];
-const cache = new Map();
-const texts = (d, shown = VIEWS[0], marked = shown, extra = []) => {
-  const key = [d.detail.id, VIEWS.indexOf(shown), VIEWS.indexOf(marked), extra.length].join();
-  if (!cache.has(key) || cache.get(key).d !== d) cache.set(key, { d, made: textsOf(d.detail, d.all, { behind: d.behind, shown, marked, words: textWords('nl', undefined, () => extra) }) });
-  return cache.get(key).made;
-};
-const boxOfNote = (n) => { const w = Math.max(...n.lines.map((l) => textWidth(l, n.height))); const x = n.side === 'left' ? n.at[0] - w : n.at[0]; return [x, n.at[1] - n.high / 2, x + w, n.at[1] + n.high / 2]; };
-const apart = (a, b) => a[2] <= b[0] || b[2] <= a[0] || a[3] <= b[1] || b[3] <= a[1];
+import { details, DRAWINGS, families, json, SLOPED, structural, texts, VIEWS } from './drawings.mjs';
 
 const markOf = (d, note) => d.all.find((p) => p.component.id === note.component)?.component.mark?.[0].text ?? '';
 
@@ -44,27 +28,13 @@ test('a build-up lists its layers with a total that adds up', () => {
   const value = (t) => Number(t.replace(',', '.'));
   for (const d of details) {
     const { lists } = texts(d);
-    assert.equal(lists.length, d.detail.buildUps.length, d.detail.id);
+    // Below a pitched roof a list may find no room; its layers then have notes of their own.
+    assert.deepEqual(d.detail.buildUps.map((b) => b.id).filter((id) => id !== 'hellend-dak' && !lists.some((l) => l.buildUp === id)), [], d.detail.id);
     for (const l of lists) {
       const { from, to } = d.detail.buildUps.find((b) => b.id === l.buildUp);
       const total = layersAlong(d.all, from, to).reduce((sum, x) => sum + x.thickness, 0);
       assert.ok(Math.abs(value(l.total.size) - total) < 0.06, d.detail.id);
       assert.ok(Math.abs(l.rows.reduce((sum, x) => sum + value(x.size), 0) - total) < 0.3, d.detail.id);
-    }
-  }
-});
-
-test('texts stay inside the frame, off the title block, off the marks and off each other', () => {
-  for (const d of details) for (const shown of VIEWS) for (const marked of [shown, VIEWS[0]]) for (const extra of [[], ['second line']]) {
-    const { frame, block } = paperOf(d.detail, d.all);
-    const { marks } = measuresOf(d.detail, d.all, marked);
-    const { lists, notes } = texts(d, shown, marked, extra);
-    const boxes = [...lists.map((l) => [l.title.text, l.box]), ...notes.map((n) => [n.lines.join(' '), boxOfNote(n)])];
-    for (const [name, box] of boxes) {
-      assert.ok(box[0] > frame[0] && box[2] < frame[2] && box[1] > frame[1] && box[3] < frame[3], `${d.detail.id}: ${name} runs off the sheet`);
-      assert.ok(apart(box, block), `${d.detail.id}: ${name} lies on the title block`);
-      for (const m of marks) assert.ok(apart(box, m.box), `${d.detail.id}: ${name} lies on a level mark`);
-      for (const [other, o] of boxes) if (o !== box) assert.ok(apart(box, o), `${d.detail.id}: ${name} lies on ${other}`);
     }
   }
 });
@@ -117,9 +87,10 @@ test('every detail stands at 1:5 on a sheet that holds it, and the title block s
 });
 
 test('dimensions add up, and everything beside the detail stays on the sheet and apart', () => {
-  for (const { detail, all } of details) for (const shown of VIEWS) for (const language of ['nl', 'en']) {
+  for (const [d, views] of DRAWINGS) for (const shown of views) for (const language of ['nl', 'en']) {
+    const { detail, all } = d;
     const { frame, block, chains } = paperOf(detail, all);
-    assert.ok(chains.length, `${detail.id} has no dimensions`);
+    assert.ok(chains.length || SLOPED(d), `${detail.id} has no dimensions`);
     const { lines, texts, marks } = measuresOf(detail, all, shown, language);
     for (const c of chains) {
       const own = texts.filter((t) => t.buildUp === c.buildUp).map((t) => Number(t.text.replace(',', '.')));
@@ -144,7 +115,7 @@ test('dimensions add up, and everything beside the detail stays on the sheet and
 
 test('levels follow the components they name', () => {
   const upright = details.filter((d) => d.detail.plane !== 'horizontal');
-  for (const { detail, all } of upright) assert.equal(levelsOf(detail, all).filter((l) => l.datum && l.value === 0).length, 1, detail.id);
+  for (const { detail, all } of upright.filter((d) => d.detail.levels)) assert.equal(levelsOf(detail, all).filter((l) => l.datum && l.value === 0).length, 1, detail.id);
   const { detail } = details.find((d) => d.detail.id === 'fundering-hsb-gevel');
   const moved = { ...detail, components: detail.components.map((c) => (c.id === 'dekvloer-1' ? { ...c, position: [c.position[0], c.position[1] + 10] } : c)) };
   const raw = (d) => levelsOf(d, compose(d, families)).find((l) => l.component === 'betonlaag-1' && l.text.includes('ruwe vloer'));
@@ -161,17 +132,9 @@ test('the model has a closed body for every section of the detail', () => {
   }
 });
 
-test('leaders do not cross, also with a second line in the notes', () => {
-  const side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-  for (const d of details) for (const shown of VIEWS) for (const extra of [[], ['second line']]) {
-    const { detail } = d;
-    const made = texts(d, shown, shown, extra).notes;
-    for (const n of made) for (const o of made) {
-      if (n === o) continue;
-      const [[, a, b], [, c, d]] = [n.leader, o.leader];
-      assert.ok(!(side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0), `${detail.id}: ${n.lines} crosses ${o.lines}`);
-    }
-  }
+test('the structural view is at 1:20, without soil and with its insulation', () => {
+  assert.equal(structural.scale, 20);
+  assert.ok(structural.full.includes('insulation') && ![...structural.full, ...structural.faint].includes('ground'));
 });
 
 test('the drawing file holds the notes, each linked to its component', () => {

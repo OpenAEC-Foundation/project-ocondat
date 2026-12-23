@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readFamily, resolve } from './src/engine.mjs';
-import { behindOf, castPieces, checkDetail, compose, familyPath, readDetail } from './src/detail.mjs';
+import { behindOf, castPieces, checkDetail, compose, familyPath, jointsOf, readDetail } from './src/detail.mjs';
 import { breakLines, cutLine, cutOff, frameOf, measuresOf, textsOf, textWords, wordsOf } from './src/sheet.mjs';
 import { sectionStyle } from './src/hatch.mjs';
 import { IFCCAD_ID, SCHEMA_ID, detailDrawing, header, readMaterials, representations, serialize, sha256 } from './src/ifcx.mjs';
@@ -71,6 +71,7 @@ function sheetLines(detail, parts, behind, breaks) {
   const { lists, notes } = textsOf(detail, parts, { behind, words: textWords('nl') });
   const write = (text, at, height, attachment = 'bottomLeft', link = null) => ({ layer: 'note', text: [text], at, height, attachment, ...(link ? { link: `${detail.path}/${link}` } : {}) });
   return [
+    ...parts.flatMap((part) => jointsOf(part, detail).flatMap(([a, b, c, d]) => (c - a > d - b ? [[[a, b], [c, b]], [[a, d], [c, d]]] : [[[a, b], [a, d]], [[c, b], [c, d]]]).map((points) => ({ layer: 'elevation', points, link: part.component.path })))),
     ...behind.flatMap((b) => b.lines.map((l) => cutLine(l, detail)).filter(Boolean).map((points) => ({ layer: 'elevation', points, link: b.component.path }))),
     ...breaks.map(({ points }) => ({ layer: 'break', points })),
     ...measures.lines.map(({ kind, points, closed, link }) => ({ layer: kind, points, closed, ...(link ? { link: `${detail.path}/${link}` } : {}) })),
@@ -260,7 +261,7 @@ function writeDist(library, derived, target) {
   const details = library.details.map(({ file, text, detail }) => {
     const base = `details/${detail.id}/${detail.version}`;
     return {
-      id: detail.id, path: detail.path, version: detail.version, subject: detail.subject, status: detail.status, license: detail.license,
+      id: detail.id, path: detail.path, version: detail.version, number: detail.number, subject: detail.subject, status: detail.status, license: detail.license,
       names: Object.fromEntries(detail.names.map((n) => [n.language, n.text])),
       descriptions: Object.fromEntries(detail.descriptions.map((n) => [n.language, n.text])),
       families: [...new Set([...detail.source.components, ...detail.source.behind].map((c) => familyPath(c.type)))],
