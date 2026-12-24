@@ -6,7 +6,7 @@ import { loadLibrary } from '../build.mjs';
 import { behindOf, compose, vary } from '../src/detail.mjs';
 import { textsOf, textWords } from '../src/sheet.mjs';
 
-const HANDS = 5;
+const HANDS = 12;
 export function dealt(hand) {
   test(`every choice can be drawn with its texts, part ${hand + 1} of ${HANDS}`, () => {
     const library = loadLibrary();

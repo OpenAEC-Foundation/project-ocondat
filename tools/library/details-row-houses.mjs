@@ -33,7 +33,7 @@ export const rowHouses = (kit) => {
   /** Open head joints in the lowest course of the outer leaf, where the open cavity ends. */
   const weep = (x, y) => deep({ ...up('core', 'stootvoeg/open-100', x, y, 50, { mark: ['open stootvoeg, h.o.h. ca. 1000 mm', 'open head joint, at about 1000 mm'], free: { y: 'still' } }), when: 'stootvoegen == 1' });
   /** The membrane and the foot of the brickwork stand one course above the ground outside. They go with the finished floor. */
-  const FOOTED = { x: 900, ys: [860, 865.5, 867.5], by: 62.5 };
+  const FOOTED = { x: 900, ys: [860, 877.5, 879.5], by: 62.5 };
   const FLOOR = [PEIL('dekvloer-1'), RAW('betonlaag-1'), SLAB];
   /** On a storey the floor is a hollow-core slab or cast concrete. */
   const UPPER = [PEIL('dekvloer-1'), RAW('betonlaag-1'), UNDER('betonlaag-1', 'ruwe vloer', 'bare floor')];
@@ -46,19 +46,19 @@ export const rowHouses = (kit) => {
   const DRAINED = ['Onder de waterkering blijft de luchtspouw open. In de berekening telt die spouw als buitenlucht, aan de veilige kant.', 'Below the damp-proof course the cavity stays open. In the calculation it counts as outside air, on the safe side.'];
   const FINISHED = ['De stuclaag van 10 mm en de designplint van 120 x 15 mm zijn voorbeelden.', 'The plaster of 10 mm and the design skirting of 120 x 15 mm are examples.'];
   const LOWER = { by: 'balkpeil', axis: 'y', at: 505 };
-  const SHELLS = ['Dit detail geldt voor kalkzandsteen en voor gietbouw. Bij gietbouw is de vloer op de verdieping in het werk gestort en staat de betonwand op de funderingsbalk. De maten zijn een voorbeeld.', 'This detail holds for sand-lime brick and for cast concrete. In cast concrete the storey floor is poured in place and the wall stands on the foundation beam. The sizes are an example.'];
+  const SHELLS = ['Dit detail geldt voor kalkzandsteen en voor gietbouw. Bij gietbouw is de vloer op de verdieping in het werk gestort en staat de betonwand op de funderingsbalk; de kanaalplaatvloer op de begane grond ligt 10 mm vrij van die wand. De maten zijn een voorbeeld.', 'This detail holds for sand-lime brick and for cast concrete. In cast concrete the storey floor is poured in place and the wall stands on the foundation beam; the hollow-core ground floor is kept 10 mm clear of that wall. The sizes are an example.'];
 
   /** Foundation of a facade; the inner leaf is 100 thick, or 120 where the floor bears on it. */
   const foundation = ({ id, d, text, bearing, r = 160, q = r + 20, cast = true }) => ({
     id, breaks: ['left', 'right', 'bottom', 'top'], subject: 'foundation', text, own: true,
     frame: [160, -370, 1290, 1340 + q], bearing,
     parts: [
-      ...(cast ? [{ ...slab(0, 500 + r, 800), when: MASONRY_ONLY }, { ...slab(0, 500 + r, 800 - d), when: CAST }, { ...flat('insulation', 'isolatielaag/eps-150', 0, 350 + r, 800), when: MASONRY_ONLY }, { ...flat('insulation', 'isolatielaag/eps-150', 0, 350 + r, 800 - d), when: CAST }] : [slab(0, 500 + r, 800), flat('insulation', 'isolatielaag/eps-150', 0, 350 + r, 800)]), ...cores(800, 500 + r),
-      ...(cast ? poured(800 - d, 500 + r) : []),
-      ...footing(620, 0, 1360, 800, [[680, 800]], [flat('ground', 'aanvulling/zand', 1120, 0, 0, { values: { L: 240, d: 500 } }), flat('ground', 'aanvulling/zand', 1110, 500, 0, { values: { L: 250, d: 180 + q } })], { face: 1110, ...(cast ? { cast: { x: 800 - d, nibs: [[680 - d, 800 - d]] } } : {}) }),
+      ...(cast ? [{ ...slab(0, 500 + r, 800), when: MASONRY_ONLY }, { ...slab(0, 500 + r, 790 - d), when: CAST }, { ...flat('insulation', 'isolatielaag/eps-150', 0, 350 + r, 800), when: MASONRY_ONLY }, { ...flat('insulation', 'isolatielaag/eps-150', 0, 350 + r, 790 - d), when: CAST }] : [slab(0, 500 + r, 800), flat('insulation', 'isolatielaag/eps-150', 0, 350 + r, 800)]), ...cores(800, 500 + r),
+      ...(cast ? poured(790 - d, 500 + r) : []),
+      ...footing(620, 0, 1360, 800, [[680, 800]], [flat('ground', 'aanvulling/zand', 1120, 0, 0, { values: { L: 240, d: 500 } }), flat('ground', 'aanvulling/zand', 1110, 500, 0, { values: { L: 250, d: 180 + q } })], { face: 1110, ...(cast ? { cast: { x: 790 - d, nibs: [[670 - d, 790 - d]] } } : {}) }),
       ...floating(0, 700 + r, 800 - d - 7, 'eps', !cast), up('insulation', 'isolatielaag/steenwol-7', 800 - d - 7, 700 + r, 90),
       { ...leaf(800 - d, 700 + r, 840, d), ...(cast ? { when: MASONRY_ONLY } : {}) }, ...(cast ? [{ ...up('structure', `betonlaag/wand-gestort-${d}`, 800 - d, 500, 1020 + q), when: CAST }] : []), plaster(800 - d, 770 + q, 750), skirting(800 - d, 770 + q), deep(up('insulation', 'isolatielaag/xps-170', 800, 500, 250 + q)), wool(800, 750 + q, 770),
-      deep(up('structure', 'steenlaag/baksteen-100', 1010, 500, 365.5)), weep(1010, 500), flat('membrane', 'strook/epdm-2', 970, 865.5, 140), ...foot(1010, 867.5, 652.5 + q), ...ties(1060 + q, 1310 + q),
+      deep(up('structure', 'steenlaag/baksteen-100', 1010, 500, 377.5)), weep(1010, 515), flat('membrane', 'strook/epdm-2', 970, 877.5, 140), ...foot(1010, 879.5, 640.5 + q), ...ties(1060 + q, 1310 + q),
       tape(800 - d, 700 + r),
     ],
     sizes: cageSizes(620, 0, 500, 500, { to: 800, face: 1110 }), lifted: FOOTED,
@@ -67,7 +67,7 @@ export const rowHouses = (kit) => {
     heat: {
       nibs: AT_NIBS, inside: 20, outside: 0, nta: {}, leaveOut: ['cladding', 'connector'],
       cuts: [{ edge: 'left', at: 0, extend: 3309 }, { edge: 'right', at: 1360, extend: 20000 }, { edge: 'bottom', at: -440, extend: 20000 }, { edge: 'top', at: 1520 + q, extend: 1000 }],
-      zones: [{ ...zone('outside', 970, 500, 1010, 865.5, 0.13), deep: true }, zone('inside', 0, 770 + q, 800 - d, 1520 + q, AIR), zone('outside', 970, 865.5, 1010, 1520 + q, 0.13), zone('outside', 1010, 865.5, 1110, 1520 + q, 0.13), zone('outside', 1110, 680 + q, 1360, 1520 + q, 0.04)],
+      zones: [{ ...zone('outside', 970, 500, 1010, 877.5, 0.13), deep: true }, zone('inside', 0, 770 + q, 800 - d, 1520 + q, AIR), zone('outside', 970, 877.5, 1010, 1520 + q, 0.13), zone('outside', 1010, 877.5, 1110, 1520 + q, 0.13), zone('outside', 1110, 680 + q, 1360, 1520 + q, 0.04)],
       flanks: [
         { buildUp: 'gevel', edge: 'top', inner: 770 + q, rsi: 0.13, rse: 0.13 },
         { buildUp: 'begane-grondvloer', edge: 'left', inner: 800 - d, rsi: 0.17, rse: 0.04, ground: { wall: 310 + d, conductivity: 2 } },
@@ -91,7 +91,7 @@ export const rowHouses = (kit) => {
       parts: [
         ...base.parts.filter((p) => !gone.test(p.ref) && !(p.ref === 'aanvulling/zand' && p.position[1] === 500)),
         deep(flat('ground', 'aanvulling/zand', 1110, 500, 0, { values: { L: 250, d: 390 } }), 'd'), deep(up('insulation', 'isolatielaag/xps-170', 800, 500, 362)), flat('timber', 'plaat/multiplex-18', 800, 862, 194),
-        ...floating(0, 860, 800, 'eps', true).slice(0, 1), flat('finish', 'dekvloer/zandcement-70', 0, 880, front - 7), up('insulation', 'isolatielaag/steenwol-7', front - 7, 880, 70), deep(up('structure', 'steenlaag/baksteen-100', 1010, 500, 390)), flat('membrane', 'strook/epdm-2', 994, 890, 116), flat('finish', 'plaat/betontegel-50', 994, 892, 366), ...sill,
+        ...floating(0, 860, 800, 'eps', true).slice(0, 1), flat('finish', 'dekvloer/zandcement-70', 0, 880, front - 7), up('insulation', 'isolatielaag/steenwol-7', front - 7, 880, 70), deep(up('structure', 'steenlaag/baksteen-100', 1010, 500, 390)), weep(1010, 515), flat('membrane', 'strook/epdm-2', 994, 890, 116), flat('finish', 'plaat/betontegel-50', 994, 892, 366), ...sill,
       ],
       levels: [...FLOOR, ...BEAM, level('top', 'plaat-2', 'bestrating', 'paving')],
       buildUps: [base.buildUps[1]], choices: { spouwisolatie: base.choices.spouwisolatie, vloerisolatie: base.choices.vloerisolatie }, stretch: [LOWER, CAVITY(front - 10), base.stretch.at(-1)],
@@ -362,7 +362,7 @@ export const rowHouses = (kit) => {
       text: ['Bovendorpel van de voordeur, met een stalen hoeklijn onder het metselwerk; het deurblad draait naar binnen.', 'Head of the front door, with a steel angle below the brickwork; the leaf opens inwards.'],
       frame: [560, 300, 1240, 1160],
       parts: [
-        { ...flat('structure', 'latei/100x140', 700, 600), when: MASONRY_ONLY }, { ...up('structure', 'betonlaag/wand-gestort-100', 700, 600, 140), when: CAST }, leaf(700, 740, 500), plaster(700, 587.5, 652.5), wool(800, 618, 622), flat('structure', 'hoeklijn/100x100x10', 1000, 590), brick(1010, 600, 640),
+        { ...flat('structure', 'latei/100x140', 700, 600), when: 'binnenblad < 2' }, { ...up('structure', 'betonlaag/wand-prefab-100', 700, 600, 140), when: 'binnenblad == 3' }, { ...up('structure', 'betonlaag/wand-gestort-100', 700, 600, 140), when: CAST }, leaf(700, 740, 500), plaster(700, 587.5, 652.5), wool(800, 618, 622), flat('structure', 'hoeklijn/100x100x10', 1000, 590), brick(1010, 600, 640),
         flat('timber', 'plaat/multiplex-18', 800, 600, 194), up('membrane', 'strook/epdm-2', 970, 618, 300), flat('membrane', 'strook/epdm-2', 970, 616, 30),
         flat('frame', 'kozijnhout/bovendorpel-67x114', 880, 533), up('frame', 'deurblad/hout-54', 878, 200, 347), flat('finish', 'plaat/gips-12-5', 700, 587.5, 180), ...ties(950), tapeFlat(880, 600),
       ],
@@ -437,8 +437,8 @@ export const rowHouses = (kit) => {
       text: ['Woningscheidende wand van twee losse bladen op één funderingsbalk; de vloeren liggen los van elkaar.', 'Party wall of two separate leaves on one foundation beam; the floors are kept apart.'],
       frame: [230, -370, 1370, 1480],
       parts: [
-        ...[[770, 830, MASONRY_ONLY], [650, 950, CAST]].flatMap(([to, from, when]) => [slab(0, 660, to), slab(from, 660, W - from), flat('insulation', 'isolatielaag/eps-150', 0, 510, to), flat('insulation', 'isolatielaag/eps-150', from, 510, W - from)].map((r) => ({ ...r, when }))), ...cores(770, 660), ...cores(830, 660, { mirror: true }), ...poured(650, 660), ...poured(950, 660, { mirror: true }),
-        ...footing(550, 0, W, 1050, [[650, 770], [830, 830]], [flat('ground', 'kruipruimte/leeg', 1050, 0, 0, { values: { L: 550, d: 510 } })], { both: true, cast: { x: 650, right: 950, nibs: [[530, 650], [950, 950]] } }),
+        ...[[770, 830, MASONRY_ONLY], [640, 960, CAST]].flatMap(([to, from, when]) => [slab(0, 660, to), slab(from, 660, W - from), flat('insulation', 'isolatielaag/eps-150', 0, 510, to), flat('insulation', 'isolatielaag/eps-150', from, 510, W - from)].map((r) => ({ ...r, when }))), ...cores(770, 660), ...cores(830, 660, { mirror: true }), ...poured(640, 660), ...poured(960, 660, { mirror: true }),
+        ...footing(550, 0, W, 1050, [[650, 770], [830, 830]], [flat('ground', 'kruipruimte/leeg', 1050, 0, 0, { values: { L: 550, d: 510 } })], { both: true, cast: { x: 640, right: 960, nibs: [[520, 640], [960, 960]] } }),
         ...floating(0, 860, 643, 'eps'), ...floating(957, 860, 643, 'eps'), up('insulation', 'isolatielaag/steenwol-7', 643, 860, 90), up('insulation', 'isolatielaag/steenwol-7', 950, 860, 90),
         ...twin(860, 720).map((l) => ({ ...l, when: MASONRY_ONLY })), ...[650, 830].map((x) => ({ ...up('structure', 'betonlaag/wand-gestort-120', x, 500, 1080), when: CAST })), plaster(650, 950, 630), plaster(950, 950, 630, 1), skirting(650, 950), skirting(950, 950, 1), tape(650, 860), tape(950, 860),
       ],
@@ -497,7 +497,7 @@ export const rowHouses = (kit) => {
       text: ['Een stalen hoeklijn draagt het metselwerk, met een waterkering boven het kozijn. Een gemetseld binnenblad ligt op een betonlatei.', 'A steel angle carries the brickwork, with a damp-proof course above the window. An inner leaf of blockwork bears on a concrete lintel.'],
       frame: [560, 300, 1240, 1160],
       parts: [
-        { ...flat('structure', 'latei/100x140', 700, 600), when: MASONRY_ONLY }, { ...up('structure', 'betonlaag/wand-gestort-100', 700, 600, 140), when: CAST }, leaf(700, 740, 500), plaster(700, 587.5, 652.5), wool(800, 618, 622), flat('structure', 'hoeklijn/100x100x10', 1000, 590), brick(1010, 600, 640),
+        { ...flat('structure', 'latei/100x140', 700, 600), when: 'binnenblad < 2' }, { ...up('structure', 'betonlaag/wand-prefab-100', 700, 600, 140), when: 'binnenblad == 3' }, { ...up('structure', 'betonlaag/wand-gestort-100', 700, 600, 140), when: CAST }, leaf(700, 740, 500), plaster(700, 587.5, 652.5), wool(800, 618, 622), flat('structure', 'hoeklijn/100x100x10', 1000, 590), brick(1010, 600, 640),
         flat('timber', 'plaat/multiplex-18', 800, 600, 194), up('membrane', 'strook/epdm-2', 970, 618, 300), flat('membrane', 'strook/epdm-2', 970, 616, 30),
         flat('frame', 'kozijnhout/bovendorpel-67x114', 880, 533), up('glass', 'isolatieglas/hr-plus-plus-24', 907, 200, 348, { values: { L: 348, rand: 1 } }), up('frame', 'houten-deel/17x21', 886, 533),
         flat('finish', 'plaat/gips-12-5', 700, 587.5, 180), ...ties(950), tapeFlat(880, 600),

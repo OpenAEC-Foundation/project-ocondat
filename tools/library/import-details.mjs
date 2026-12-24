@@ -230,14 +230,14 @@ const ADDED = ['Folies, tape en schroeven staan niet in de oorspronkelijke teken
 const YES = [{ value: 1, names: T('aan', 'on') }, { value: 0, names: T('uit', 'off') }];
 const PARAMETERS = [
   { name: 'fundering', names: T('Fundering', 'Foundation'), default: 1, choices: [{ value: 0, names: T('op staal', 'shallow') }, { value: 1, names: T('op palen', 'on piles') }] },
-  { name: 'overspanning', names: T('Kanaalplaat', 'Hollow-core slab'), default: 1, choices: [{ value: 1, names: T('langs de wand, zijoplegging', 'along the wall, side bearing') }, { value: 0, names: T('haaks op de wand, kopoplegging', 'onto the wall, end bearing') }] },
+  { name: 'overspanning', names: T('Richting van de vloer', 'Direction of the floor'), default: 1, choices: [{ value: 1, names: T('langs de wand, zijoplegging', 'along the wall, side bearing') }, { value: 0, names: T('haaks op de wand, kopoplegging', 'onto the wall, end bearing') }] },
   { name: 'paaltype', names: T('Paaltype', 'Pile type'), default: 0, choices: [{ value: 0, names: T('vierkant, prefab', 'square, precast') }, { value: 1, names: T('rond, prefab', 'round, precast') }] },
   { name: 'paalmaat', names: T('Paalmaat', 'Pile size'), default: 290, unit: 'mm', choices: [[220, 0], [250, 0], [290, 0], [320, 0], [300, 1], [400, 1]].map(([value, round]) => ({ value, names: round ? T(`\u00d8${value} mm`, `\u00d8${value} mm`) : T(`${value} x ${value} mm`, `${value} x ${value} mm`), when: `paaltype == ${round}` })) },
   { name: 'bekisting', names: T('Bekisting van de balk', 'Formwork of the beam'), default: 0, choices: [{ value: 0, names: T('geen, traditioneel', 'none, traditional') }, { value: 1, names: T('PS-kist, 80 mm', 'EPS formwork, 80 mm'), when: 'fundering == 1' }] },
   ...[['stuclaag', 'Stuclaag', 'Plaster'], ['designplint', 'Designplint', 'Design skirting'], ['rollaag', 'Rollaag onderin de gevel', 'Soldier course at the foot'], ['stootvoegen', 'Open stootvoegen', 'Open head joints'], ['plafond', 'Vrijhangend plafond', 'Suspended ceiling'], ['folie_binnen', 'Folie binnen', 'Foil inside'], ['folie_buiten', 'Folie buiten', 'Foil outside'], ['tape', 'Luchtdichte tape', 'Airtight tape'], ['gevelbekleding', 'Gevelbekleding', 'Cladding'], ['ankers', 'Hoekankers', 'Angle brackets'], ['schroeven', 'Schroeven', 'Screws'], ['wapening', 'Wapening', 'Reinforcement']].map(([name, nl, en]) => ({ name, names: T(nl, en), default: 1, choices: YES })),
 ];
 /** Layers that can be made thicker; a detail names the sizes it offers, the first one being its own. */
-const THICKNESS = { gevelisolatie: ['Isolatie in de gevel', 'Insulation in the facade'], spouwisolatie: ['Isolatie in de spouw', 'Insulation in the cavity'], vloerisolatie: ['Isolatie onder de vloer', 'Insulation below the floor'], dakisolatie: ['Isolatie op het dak', 'Insulation on the roof'], dekvloer: ['Dekvloer', 'Screed'], split: ['Splitlaag', 'Grit layer'], vloer: ['Kanaalplaat', 'Hollow-core slab'], wand: ['Dikte per blad', 'Thickness of each leaf'], spouw: ['Spouw tussen de bladen', 'Cavity between the leaves'] };
+const THICKNESS = { gevelisolatie: ['Isolatie in de gevel', 'Insulation in the facade'], spouwisolatie: ['Isolatie in de spouw', 'Insulation in the cavity'], vloerisolatie: ['Isolatie onder de vloer', 'Insulation below the floor'], dakisolatie: ['Isolatie op het dak', 'Insulation on the roof'], dekvloer: ['Dekvloer', 'Screed'], split: ['Splitlaag', 'Grit layer'], vloer: ['Dikte van de vloer', 'Thickness of the slab'], wand: ['Dikte per blad', 'Thickness of each leaf'], spouw: ['Spouw tussen de bladen', 'Cavity between the leaves'] };
 THICKNESS.zwevend = ['Isolatie onder de dekvloer', 'Insulation below the screed'];
 THICKNESS.wanddikte = ['Dikte van het binnenblad', 'Thickness of the inner leaf'];
 const inMm = (value) => (value ? T(`${value} mm`, `${value} mm`) : T('geen', 'none'));
@@ -279,9 +279,9 @@ function materialsOf(rows, choices, least = 0) {
   return made;
 }
 /** What the inner leaf is made of. In cast concrete the wall stands on the foundation beam and the storey floors are cast along. */
-const SHELL = [['kalkzandsteen', 'Kalkzandsteen', 'Sand-lime brick'], ['poriso', 'Poriso', 'Poriso (clay block)'], ['gestort', 'Gietbouw, beton', 'Cast concrete']];
+const SHELL = [['kalkzandsteen', 'Kalkzandsteen', 'Sand-lime brick'], ['poriso', 'Poriso', 'Poriso (clay block)'], ['gestort', 'Gietbouw, beton', 'Cast concrete'], ['prefab', 'Prefab beton', 'Precast concrete']];
 const POURED = { name: 'binnenblad', names: T('Verdiepingsvloer', 'Storey floor'), default: 0, choices: [{ value: 0, names: T('Kanaalplaat', 'Hollow-core slab') }, { value: 2, names: T('Gietbouw, beton', 'Cast concrete') }] };
-const INNER = (cast) => ({ name: 'binnenblad', names: T(...(cast ? ['Binnenblad', 'Inner leaf'] : ['Wand', 'Wall'])), default: 0, choices: SHELL.slice(0, cast ? 3 : 2).map(([, nl, en], value) => ({ value, names: T(nl, en) })) });
+const INNER = (cast) => ({ name: 'binnenblad', names: T(...(cast ? ['Binnenblad', 'Inner leaf'] : ['Wand', 'Wall'])), default: 0, choices: SHELL.map(([, nl, en], value) => ({ value, names: T(nl, en) })).filter((c) => cast || c.value !== 2) });
 const MASONRY = 'binnenblad != 2';
 const CAST = 'binnenblad == 2';
 /** The choice of the inner leaf. `shell` holds its own thickness and, with `cast`, the thicknesses that go with each material. */
@@ -291,17 +291,17 @@ function shellOf(shell, rows, choices) {
   // A floor poured along with the wall has no joint to tape.
   if (shell.cast && rows.some((r) => r.ref.startsWith('betonlaag/kanaalplaat-') && !r.when)) for (const r of rows) if (r.ref === 'folie/tape') r.when = 'if(binnenblad == 2, 0, tape) == 1';
   for (const r of rows) {
-    if (r.ref.startsWith('wandvlak/')) { r.typeBy ??= r.ref; r.variants = [{ when: 'binnenblad == 1', typeBy: 'wandvlak/poriso' }, { when: CAST, typeBy: 'wandvlak/beton' }]; continue; }
+    if (r.ref.startsWith('wandvlak/')) { r.typeBy ??= r.ref; r.variants = [{ when: 'binnenblad == 1', typeBy: 'wandvlak/poriso' }, { when: 'binnenblad >= 2', typeBy: 'wandvlak/beton' }]; continue; }
     const slab = r.ref.startsWith('betonlaag/kanaalplaat-');
     if (!slab && !/^steenlaag\/(kalkzandsteen|kimblok)-/.test(r.ref)) continue;
     r.typeBy ??= r.ref;
     const poured = shell.cast && !r.when ? [{ when: CAST, typeBy: slab ? r.typeBy.replace('kanaalplaat-', 'vloer-') : r.typeBy.replace(/^steenlaag\/[a-z]+-/, 'betonlaag/wand-gestort-') }] : [];
-    r.variants = [...(r.ref.startsWith('steenlaag/kalkzandsteen-') ? [{ when: 'binnenblad == 1', typeBy: r.typeBy.replace('kalkzandsteen-', 'poriso-') }] : []), ...poured];
+    r.variants = [...(r.ref.startsWith('steenlaag/kalkzandsteen-') ? [{ when: 'binnenblad == 1', typeBy: r.typeBy.replace('kalkzandsteen-', 'poriso-') }, { when: 'binnenblad == 3', typeBy: r.typeBy.replace('steenlaag/kalkzandsteen-', 'betonlaag/wand-prefab-') }] : []), ...poured];
     if (!r.variants.length) { delete r.variants; if (r.typeBy === r.ref) delete r.typeBy; }
   }
   if (!choices.wanddikte) return { binnenblad: [shell.floor ? POURED : INNER(shell.cast)] };
   const own = choices.wanddikte[0];
-  const sizes = own === 100 ? [[100, 120, 150], [100, 120, 140], [180, 200, 250]] : [[120, 150], [120, 140, 150], [180, 200, 250]];
+  const sizes = own === 100 ? [[100, 120, 150], [100, 120, 140], [180, 200, 250], [100, 120, 150]] : [[120, 150], [120, 140, 150], [180, 200, 250], [100, 120, 150]];
   return { wanddikte: [INNER(shell.cast), { ...sizeOf(['wanddikte', [own, own]]), choices: sizes.flatMap((list, i) => list.map((value) => ({ value, names: T(`${value} mm`, `${value} mm`), when: `binnenblad == ${i}` }))) }] };
 }
 /**
@@ -329,9 +329,10 @@ function glassOf(rows, behind) {
  * The choices of a foundation beam: its width and the level of its top below the finished floor. The
  * floor stays where it is: a lower beam gives higher nibs and a filling between them.
  */
-const extraDepth = (choices) => ['(balkpeil - 450)', ...[['dekvloer', 70], ['vloerisolatie', 150], ['zwevend', 20]].filter(([n]) => choices[n]).map(([n, own]) => `(${n} - ${own})`)].join(' - ');
-function beamOf({ choices, right, limit, cast, widths = [500, 600, 700, 800, 900], grown, existing, wall }) {
-  const down = extraDepth(choices);
+const extraDepth = (choices, floors) => (floors ? `if(grondvloer >= 3, -130, ${depthOf(choices)})` : depthOf(choices));
+const depthOf = (choices) => ['(balkpeil - 450)', ...[['dekvloer', 70], ['vloerisolatie', 150], ['zwevend', 20]].filter(([n]) => choices[n]).map(([n, own]) => `(${n} - ${own})`)].join(' - ');
+function beamOf({ choices, floors, right, limit, cast, widths = [500, 600, 700, 800, 900], grown, existing, wall }) {
+  const down = depthOf(choices);
   // A beam goes with piles and a rib with a strip.
   const only = (when, text) => (existing ? text : `if(${when}, ${text}, 9999)`);
   // The rib carries the walls and the nibs beside a wall of cast concrete.
@@ -340,7 +341,7 @@ function beamOf({ choices, right, limit, cast, widths = [500, 600, 700, 800, 900
   return [
     ...(existing ? [] : [{ name: 'ribbreedte', names: T('Breedte van de rib', 'Width of the rib'), default: ribs[0], unit: 'mm', choices: ribs.map((value) => ({ value, names: T(`${value} mm`, `${value} mm`), when: `${only(SHALLOW, least)} <= ${value}` })) }]),
     { name: 'balkbreedte', names: T('Breedte funderingsbalk', 'Width of the foundation beam'), default: 500, unit: 'mm', choices: widths.map((value) => ({ value, names: T(`${value} mm`, `${value} mm`), when: right === undefined ? `${only('fundering == 1', [500, ...(cast ? [`if(binnenblad == 2, ${cast}, 0)`] : []), ...grown].join(' + '))} <= ${value}` : `${only('fundering == 1', [right - value, ...grown].join(' + '))} <= ${limit}` })) },
-    { name: 'balkpeil', names: T('Bovenkant van de fundering', 'Top of the foundation'), default: 450, unit: 'mm', choices: [400, 450, 500, 550, 600, 650, 700, 750, 850].map((value) => ({ value, names: T(`${value} mm onder peil`, `${value} mm below datum`), when: `${down.replace('balkpeil', String(value))} >= 0` })) },
+    { name: 'balkpeil', names: T('Bovenkant van de fundering', 'Top of the foundation'), default: 450, unit: 'mm', choices: [400, 450, 500, 550, 600, 650, 700, 750, 850].map((value) => ({ value, names: T(`${value} mm onder peil`, `${value} mm below datum`), when: floors ? `if(grondvloer >= 3, ${value === 450 ? 0 : -1}, ${down.replace('balkpeil', String(value))}) >= 0` : `${down.replace('balkpeil', String(value))} >= 0` })) },
   ];
 }
 const EPS = [150, 100, 150, 200, 250];
@@ -353,8 +354,10 @@ const EPS = [150, 100, 150, 200, 250];
 const FIXED = new Set(['schroef', 'hoekanker', 'kozijnhout', 'gevelregel', 'isolatieglas', 'heipaal', 'wapeningsdoorsnede', 'wapeningsstaaf', 'haakbeugel']);
 /** Parts that hang on one edge, at their own position: they move along with it, and only follow a thickness in height. */
 const HUNG = new Set(['kanaal']);
-function follow({ stretch = [], choices, lifted }, made, rows, behind, detail) {
-  const delta = (name) => (name === 'balkpeil' ? `(${extraDepth(choices)})` : `(${name} - ${choices[name][0]})`);
+/** Parts with a height of their own, that only move along with their place. */
+const RIGID = new Set(['grondvloer', 'grondvloerdruklaag', 'grondvloerisolatie']);
+function follow({ stretch = [], choices, lifted, floors }, made, rows, behind, detail) {
+  const delta = (name) => (name === 'balkpeil' ? `(${extraDepth(choices, floors)})` : `(${name} - ${choices[name][0]})`);
   const beyondAt = (axis, value, but) => stretch.filter((s) => s.axis === axis && value > s.at && s.by !== but).map((s) => delta(s.by));
   /** What an anchor moves: a place, or the middle between two places. */
   const pulled = (anchor) => {
@@ -388,6 +391,7 @@ function follow({ stretch = [], choices, lifted }, made, rows, behind, detail) {
       const outer = Math.min(...points.map((p) => p[0]));
       const place = (v) => (k ? lift(outer, Math.round(v * 100) / 100) : v);
       const [lo, hi] = [Math.min(...points.map((p) => p[k])), Math.max(...points.map((p) => p[k]))].map(place);
+      if (RIGID.has(folder)) { put(r, `position.${k}`, r.position[k], beyondAt(axis, r.position[k])); return; }
       const own = r.free?.[axis];
       // The parts of a foundation beam follow its side or middle, and a layer on it runs on up to its own end.
       if (typeof own === 'object' && !own.stay) {
@@ -880,13 +884,68 @@ const VIEWS = [
   { id: 'brand', names: ['Brand', 'Fire'], text: ['Kleur per brandklasse van het materiaal.', 'Coloured by the reaction to fire of the material.'], paint: 'fire', ...state(['structure', 'timber', 'board', 'insulation', 'finish', 'cladding', 'membrane', 'connector', 'frame', 'glass'], ['core', 'pile', 'nib', 'ground']) },
 ];
 
-function detail(given) {
+/** One condition on top of another. */
+const and = (a, b) => (a ? `if(${a}, if(${b}, 1, 0), 0) == 1` : b);
+const FLOORS = { name: 'grondvloer', names: T('Begane grondvloer', 'Ground floor'), default: 0, choices: [['Geïsoleerde kanaalplaatvloer', 'Insulated hollow-core slab'], ['Ribcassettevloer, Rc 4,0', 'Rib cassette floor, Rc 4.0'], ['Ribcassettevloer, Rc 6,6', 'Rib cassette floor, Rc 6.6'], ['PS-combinatievloer, Rc 4,0', 'Beam and block floor, Rc 4.0'], ['PS-combinatievloer, Rc 6,5', 'Beam and block floor, Rc 6.5']].map(([nl, en], value) => ({ value, names: T(nl, en) })) };
+const FLOOR_NOTE = ['Voor de begane grond kun je ook een ribcassettevloer of een PS-combinatievloer kiezen. Hun doorsnede komt uit de vloerenbibliotheek en de Rc is die van het vloertype. Bij de combinatievloer ligt de fundering 130 mm hoger, zodat de liggers op een mortelbed van 10 mm dragen. De psi-waarde is alleen voor de kanaalplaatvloer uitgerekend.', 'For the ground floor a rib cassette floor or a beam and block floor can be chosen as well. Their section comes from the library of floors and the Rc is that of the floor type. With the beam and block floor the foundation lies 130 mm higher, so that the beams bear on a mortar bed of 10 mm. The psi value was only worked out for the hollow-core slab.'];
+/** The other ground floors, in the place of an insulated hollow-core slab with its top at the same level. */
+function withFloors(given) {
+  const slabs = given.parts.filter((p) => p.ref === 'betonlaag/kanaalplaat-200');
+  if (given.subject !== 'foundation' || !given.beam || given.beam.existing || !slabs.length || !given.parts.some((p) => p.ref === 'oplegnok/beton-120')) return given;
+  const beds = given.parts.filter((p) => p.ref === 'strook/mortel-10' && p.free);
+  const sides = [];
+  const parts = given.parts.flatMap((p) => {
+    if (slabs.includes(p) || p.ref === 'isolatielaag/eps-150') return [{ ...p, when: and(p.when, 'grondvloer == 0') }];
+    if (p.ref === 'oplegnok/beton-120') return [{ ...p, when: and(p.when, 'grondvloer < 3'), formulas: [...(p.formulas ?? []), { at: 'values.L', expression: `${p.values.L} - if(grondvloer >= 1, 50, 0)` }] }];
+    if (beds.includes(p) || p.mark === SETTING || p.ref === 'opvulling/eps') return [{ ...p, when: and(p.when, 'grondvloer < 3') }];
+    if (p.group !== 'core' || !p.ref.startsWith('kanaal/')) return [p];
+    const own = given.shell?.cast ? p.when.replace(/^overspanning == (\d)$/, 'if(binnenblad == 2, 9, overspanning) == $1') : p.when;
+    const end = p.ref.split('/')[1].split('-')[0];
+    const more = { position: [...p.position], values: {}, ...(p.mirror ? { mirror: true } : {}), when: and(own, 'grondvloer >= 1') };
+    sides.push(p.mirror);
+    return [{ ...p, when: and(own, 'grondvloer == 0') },
+      { group: 'insulation', ref: `grondvloerisolatie/rib40-${end}`, typeBy: `grondvloerisolatie/rib40-${end}`, variants: ['rib66', 'combi40', 'combi65'].map((id, i) => ({ when: `grondvloer == ${i + 2}`, typeBy: `grondvloerisolatie/${id}-${end}` })), ...more },
+      { group: 'structure', ref: `grondvloer/rib-${end}`, typeBy: `grondvloer/rib-${end}`, variants: [{ when: 'grondvloer >= 3', typeBy: `grondvloer/combi-${end}` }], ...more, position: [...p.position] },
+      ...(end === 'zij' ? [{ group: 'structure', ref: 'grondvloerdruklaag/combi-zij', ...more, position: [...p.position], when: and(own, 'grondvloer >= 3') }] : [])];
+  });
+  const cores = given.parts.filter((p) => p.group === 'core' && p.ref.startsWith('kanaal/'));
+  /** Clear of the ribs and beams, where every floor has its layers one above the other. */
+  const buildUps = given.buildUps.map((b) => {
+    const side = b.use === 'ground' && cores.find((c) => (c.mirror ? c.position[0] < b.from[0] : c.position[0] > b.from[0]));
+    if (!side) return b;
+    const x = side.position[0] + (side.mirror ? 490 : -490);
+    return x > given.frame[0] + 40 && x < given.frame[2] - 40 ? { ...b, from: [x, b.from[1]], to: [x, b.to[1]] } : b;
+  });
+  const tops = parts.filter((p) => p.ref === 'grondvloerdruklaag/combi-zij').flatMap((p, i) => (p.mirror ? [] : [RAW(`grondvloerdruklaag-${i + 1}`)]));
+  const count = parts.filter((p) => p.ref.startsWith('betonlaag/')).length;
+  const levels = [...given.levels, ...sides.flatMap((mirror, i) => (mirror ? [] : [{ ...RAW(`grondvloer-${i + 1}`), when: 'grondvloer < 3' }])), ...slabs.flatMap((s, i) => (s.position[0] === 0 ? [RAW(`betonlaag-${count + i + 1}`)] : []))];
+  return {
+    ...given, floors: true, buildUps, levels: [...levels, ...tops], notes: [...given.notes, FLOOR_NOTE], ...(given.heat ? { heat: { ...given.heat, when: 'grondvloer == 0' } } : {}),
+    parts: [...parts, ...slabs.map((s) => ({ ...s, ref: 'betonlaag/druklaag-50', position: [s.position[0], s.position[1] + 150], values: { ...s.values }, when: and(and(s.when, 'overspanning == 0'), 'grondvloer >= 3') })), ...beds.map((b) => ({ ...b, mark: ['mortelbed, 10 mm', 'mortar bed, 10 mm'], values: { ...b.values }, when: and(b.when, 'grondvloer >= 3') }))],
+  };
+}
+/** The slab of a storey floor: another one with the same top and thickness, with cores of its own. */
+const SORTS = (cast) => ({ name: 'vloersoort', names: T('Soort vloer', 'Kind of slab'), default: 0, choices: [['Kanaalplaatvloer', 'Hollow-core slab'], ['Appartementenvloer', 'Apartment slab'], ['Leidingplaatvloer', 'Slab with pipe grooves']].map(([nl, en], value) => ({ value, names: T(nl, en), ...(cast ? { when: MASONRY } : {}) })) });
+const SORT_NOTE = ['Een appartementenvloer heeft kleine, hoog liggende kanalen en is daardoor zwaarder. Een leidingplaatvloer heeft in de bovenzijde een leidingsleuf, hier 240 mm breed en 100 mm diep bij een vloer van 200 en 120 mm diep bij 260. De sleuf wordt na het leggen van de leidingen met beton gevuld. Plaats en breedte van de sleuf zijn een voorbeeld.', 'An apartment slab has small cores placed high, which makes it heavier. A slab with pipe grooves has a groove in its top, here 240 mm wide and 100 mm deep in a slab of 200 and 120 mm deep in one of 260. It is filled with concrete once the pipes are in. Place and width of the groove are an example.'];
+function sortsOf(place, rows, shell) {
+  if (!place?.startsWith('verdiepingsvloer')) return [];
+  const slabs = rows.filter((r) => /^(betonlaag\/kanaalplaat-|kanaal\/(zij|kop)-)/.test(r.ref));
+  if (!slabs.length) return [];
+  for (const r of slabs) {
+    r.typeBy ??= r.ref;
+    r.variants = [...(r.variants ?? []), ...['app', 'leiding'].map((id, i) => ({ when: `vloersoort == ${i + 1}`, typeBy: r.typeBy.replace(/(kanaalplaat|zij|kop)-/, `$1-${id}-`) }))];
+  }
+  return [SORTS(shell?.cast)];
+}
+
+function detail(whole) {
+  const given = whole.made ? whole : withFloors(whole);
   // First as it stands, to see where its parts lie; then with what follows from its thicknesses.
   if (given.choices && !given.made) return detail({ ...given, made: compose(readDetail(JSON.parse(write({ ...given, stretch: [], made: null }).document)).source, byPath) });
   return write(given);
 }
 
-function write({ made, choices = {}, stretch, shell, beam, own: mine, bearing = false, least, id, number, place, systems, breaks, plane = 'vertical', scale = 5, subject, names, text, frame, parts, behind = [], demolished, buildUps, levels, junctions, heat, notes, sizes, lifted, datumAt }) {
+function write({ made, floors, choices = {}, stretch, shell, beam, own: mine, bearing = false, least, id, number, place, systems, breaks, plane = 'vertical', scale = 5, subject, names, text, frame, parts, behind = [], demolished, buildUps, levels, junctions, heat, notes, sizes, lifted, datumAt }) {
   const path = `${HOME}/${id}`;
   const counts = {};
   const rows = parts.map((p) => {
@@ -902,15 +961,20 @@ function write({ made, choices = {}, stretch, shell, beam, own: mine, bearing = 
   for (const r of rows) if (plane === 'vertical' && r.ref === 'plaat/gevelhout-18') r.grain = 'along';
   const glass = glassOf(rows, beyondRows);
   const formulas = [];
-  if (made) follow({ stretch, choices, lifted }, made, rows, beyondRows, id)({ frame, buildUps, heat, sizes, plane }, formulas);
+  if (made) follow({ stretch, choices, lifted, floors }, made, rows, beyondRows, id)({ frame, buildUps, heat, sizes, plane }, formulas);
   // `EXTRA` stands for how much lower the beam lies than in the detail itself.
-  for (const r of rows) { const fill = (text) => text?.replaceAll('EXTRA', extraDepth(choices)); r.when = fill(r.when) ?? r.when; r.formulas?.forEach((f) => { f.expression = fill(f.expression); }); }
+  for (const r of rows) { const fill = (text) => text?.replaceAll('EXTRA', extraDepth(choices, floors)); r.when = fill(r.when) ?? r.when; r.formulas?.forEach((f) => { f.expression = fill(f.expression); }); }
   const shells = shellOf(shell, rows, choices);
+  const sorts = sortsOf(id, rows, shell);
+  if (sorts.length) notes = [...notes, SORT_NOTE];
   const materials = { ...materialsOf(rows, choices, least), ...shells };
-  const extras = [...(shells.binnenblad ?? []), ...glass, ...(beam ? beamOf({ choices, ...beam, wall: Boolean(choices.wanddikte && shell?.cast), grown: (stretch ?? []).filter((s) => s.axis === 'x' && s.by !== 'balkpeil' && s.at < (beam.right ?? Infinity) && s.at > 0).map((s) => `(${s.by} - ${choices[s.by][0]})`) }) : [])];
-  const parameters = [...PARAMETERS.slice(0, 4).map((p) => (p.name === 'overspanning' ? { ...p, default: bearing ? 0 : 1 } : p)), ...(shells.binnenblad ?? []), ...Object.entries(choices).sort(([a], [b]) => (b === 'wanddikte') - (a === 'wanddikte')).flatMap((c) => materials[c[0]] ?? [sizeOf(c)]), ...extras.filter((p) => !(shells.binnenblad ?? []).includes(p)), ...PARAMETERS.slice(4)];
+  // The other ground floors come with their own insulation.
+  if (floors) for (const p of materials.vloerisolatie ?? []) for (const c of p.choices) if (c.value !== p.default) c.when = and(c.when, 'grondvloer == 0');
+  if (sorts.length && choices.vloer) materials.vloer = [{ ...sizeOf(['vloer', choices.vloer]) }].map((p) => ({ ...p, choices: p.choices.map((c) => (c.value === 320 ? { ...c, when: 'vloersoort != 2' } : c)) }));
+  const extras = [...(shells.binnenblad ?? []), ...glass, ...(beam ? beamOf({ choices, floors, ...beam, wall: Boolean(choices.wanddikte && shell?.cast), grown: (stretch ?? []).filter((s) => s.axis === 'x' && s.by !== 'balkpeil' && s.at < (beam.right ?? Infinity) && s.at > 0).map((s) => `(${s.by} - ${choices[s.by][0]})`) }) : [])];
+  const parameters = [...PARAMETERS.slice(0, 4).map((p) => (p.name === 'overspanning' ? { ...p, default: bearing ? 0 : 1 } : p)), ...(floors ? [FLOORS] : []), ...(shells.binnenblad ?? []), ...sorts, ...Object.entries(choices).sort(([a], [b]) => (b === 'wanddikte') - (a === 'wanddikte')).flatMap((c) => materials[c[0]] ?? [sizeOf(c)]), ...extras.filter((p) => !(shells.binnenblad ?? []).includes(p)), ...PARAMETERS.slice(4)];
   const named = new Set([...rows, ...beyondRows].flatMap((r) => [...(r.when ? references(r.when) : []), ...(r.formulas ?? []).flatMap((f) => references(f.expression))]));
-  const own = parameters.filter((p) => named.has(p.name) || (p.name === 'paaltype' && named.has('paalmaat')) || choices[p.name] || extras.includes(p) || Object.values(materials).flat().includes(p));
+  const own = parameters.filter((p) => named.has(p.name) || (p.name === 'paaltype' && named.has('paalmaat')) || choices[p.name] || extras.includes(p) || sorts.includes(p) || Object.values(materials).flat().includes(p));
   const used = [...new Set([...rows, ...beyondRows].flatMap((r) => [r.ref, ...(r.variants ?? []).map((v) => v.typeBy)]).map((ref) => families.get(ref.split('/')[0])))];
   /** The path of a type that is worked out from the choices. */
   const pathBy = (typeBy) => { const [folder, ...rest] = typeBy.split('/'); return `${families.get(folder).path}/types/${rest.join('/')}`; };

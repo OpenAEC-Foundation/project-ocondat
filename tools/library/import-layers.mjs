@@ -113,22 +113,89 @@ const XPS = [...new Set([70, 120, 135, 150, 170, 190, 210, 215, 240, 265, ...CAV
  * along the wall: its cores cut across and the room beside its profiled edge. `kop` is one that ends
  * on the wall: its cores lie behind the section. The edge of the slab is at x = 0, its underside at y = 0.
  */
-const CORES = JSON.parse(readFileSync(new URL('library/nl/23-vloeren/kanaalplaatvloer/family.ifcx', root), 'utf8')).data.filter((n) => /\/kp-(200|260|320)$/.test(n.path)).flatMap(({ path, attributes }) => {
+const typesOf = (floor) => JSON.parse(readFileSync(new URL(`library/nl/23-vloeren/${floor}/family.ifcx`, root), 'utf8')).data.filter((n) => n.path.includes('/types/'));
+const spread = (loop, k) => loop.map((q) => q[k]);
+/** A model is made of outlines that run counterclockwise. */
+const areaOf = (loop) => loop.reduce((sum, [x, y], i) => { const [p, q] = loop[(i + 1) % loop.length]; return sum + x * q - p * y; }, 0);
+const areaIn = (material, loop, holes = []) => ({ material, loops: [areaOf(loop) < 0 ? loop.toReversed() : loop, ...holes.map((l) => (areaOf(l) > 0 ? l.toReversed() : l))] });
+const coresOf = (floor, prefix, id, names, change = (cores) => ({ cores, more: [] })) => typesOf(floor).filter((n) => new RegExp(`/${prefix}-(200|260|320)$`).test(n.path)).flatMap(({ path, attributes }) => {
   const h = Number(path.split('-').pop());
   const [outline, ...holes] = attributes['openaec::library::shape'].regions[0].loops;
-  const right = Math.max(...outline.map(([x]) => x));
+  const right = Math.max(...spread(outline, 0));
   const place = ([x, y]) => [x - right, y + h / 2].map((v) => Number(v.toFixed(1)) + 0);
-  const cores = holes.map((l) => l.map(place)).filter((l) => Math.min(...l.map(([x]) => x)) > -830).sort((a, b) => b[0][0] - a[0][0]);
+  const all = holes.map((l) => l.map(place)).filter((l) => Math.min(...spread(l, 0)) > -830).sort((a, b) => b[0][0] - a[0][0]);
   const edge = outline.map(place).filter(([x, y]) => x > -40 && y >= 20).sort((a, b) => a[1] - b[1]);
-  const [low, high] = [Math.min(...cores[0].map(([, y]) => y)), Math.max(...cores[0].map(([, y]) => y))];
-  // A model is made of outlines that run counterclockwise.
-  const area = (loop) => loop.reduce((sum, [x, y], i) => { const [p, q] = loop[(i + 1) % loop.length]; return sum + x * q - p * y; }, 0);
-  const region = (loop) => ({ material: 'lucht', loops: [area(loop) < 0 ? loop.toReversed() : loop] });
+  const [low, high] = [Math.min(...spread(all[0], 1)), Math.max(...spread(all[0], 1))];
+  const made = change(all, h);
+  if (!made) return [];
   return [
-    { id: `zij-${h}`, name: `Kanalen, kanaalplaat ${h}`, english: `Cores of slab ${h}`, values: { material: 'lucht' }, shape: { regions: [...cores.map(region), region([[0, h], ...edge.toReversed(), [0, 20]]), region([[-10, 0], [0, 0], [0, 10]])] } },
-    { id: `kop-${h}`, name: `Kanalen in de lengte, kanaalplaat ${h}`, english: `Cores lengthwise, slab ${h}`, values: { material: 'lucht' }, shape: { regions: [region([[-820, low], [0, low], [0, high], [-820, high]])] } },
+    { id: `zij-${id}${h}`, name: `Kanalen, ${names[0]} ${h}`, english: `Cores of ${names[1]} ${h}`, values: { material: 'lucht' }, shape: { regions: [...made.cores.map((l) => areaIn('lucht', l)), areaIn('lucht', [[0, h], ...edge.toReversed(), [0, 20]]), areaIn('lucht', [[-10, 0], [0, 0], [0, 10]]), ...made.more] } },
+    { id: `kop-${id}${h}`, name: `Kanalen in de lengte, ${names[0]} ${h}`, english: `Cores lengthwise, ${names[1]} ${h}`, values: { material: 'lucht' }, shape: { regions: [areaIn('lucht', [[-820, low], [0, low], [0, high], [-820, high]])] } },
   ];
 });
+const round = (cx, cy, r) => Array.from({ length: 24 }, (_, i) => [cx + r * Math.cos((i * Math.PI) / 12), cy + r * Math.sin((i * Math.PI) / 12)].map((v) => Number(v.toFixed(1)) + 0));
+/** A groove for pipes in the top of the slab, 240 wide, filled with concrete on site; the cores in its way are left out. */
+const GROOVE = { 200: 100, 260: 120 };
+const grooved = (cores, h) => {
+  const deep = GROOVE[h];
+  if (!deep) return null;
+  const [a, b] = [-520, -280];
+  const pipes = [round(a + 70, h - deep + 48, 37.5), round(b - 60, h - deep + 28, 16)];
+  return { cores: cores.filter((l) => Math.max(...spread(l, 0)) < a - 15 || Math.min(...spread(l, 0)) > b + 15), more: [areaIn('beton-tpg', [[a, h - deep], [b, h - deep], [b, h], [a, h]], pipes), ...pipes.map((l) => areaIn('lucht', l))] };
+};
+const CORES = [
+  ...coresOf('kanaalplaatvloer', 'kp', '', ['kanaalplaat', 'slab']),
+  ...coresOf('appartementenvloer', 'app', 'app-', ['appartementenvloer', 'apartment slab']),
+  ...coresOf('kanaalplaatvloer', 'kp', 'leiding-', ['leidingplaatvloer', 'slab with pipe grooves'], grooved),
+];
+
+/**
+ * Ground floors with their insulation in them, from the real sections in the library. The concrete
+ * ends at x = 0; y = 0 is the underside of the hollow-core slab they take the place of, 200 below the
+ * bare floor. `zij` lies along the wall, `kop` ends on it and is cut through a rib or beam.
+ */
+const GROUND = (() => {
+  const loops = (floor, id) => { const { regions } = typesOf(floor).find((n) => n.path.endsWith(`/${id}`)).attributes['openaec::library::shape']; const of = (m) => regions.filter((r) => r.material === m).map((r) => r.loops[0]); return { concrete: of('concrete'), foam: of('insulation')[0] }; };
+  const moved = (loop, dx, dy) => loop.map(([x, y]) => [x + dx, y + dy].map((v) => Number(v.toFixed(1)) + 0));
+  /** What of an outline lies left of x = 0. */
+  const left = (loop) => loop.flatMap((q, i) => {
+    const o = loop.at(i - 1);
+    const cross = (q[0] > 0) !== (o[0] > 0) ? [[0, Number((o[1] + ((q[1] - o[1]) * (0 - o[0])) / (q[0] - o[0])).toFixed(1))]] : [];
+    return [...cross, ...(q[0] > 0 ? [] : [q])];
+  });
+  const bar = (y0, y1) => [[-1250, y0], [0, y0], [0, y1], [-1250, y1]];
+  const FOAM = 'isolatie-eps';
+  const rib = loops('ribbenvloer', 'r350-1200-rc40');
+  const [rx, ry] = [-Math.max(...spread(rib.concrete[0], 0)), 200 - Math.max(...spread(rib.concrete[0], 1))];
+  /** Outlines of concrete and insulation that meet up to rounding meet exactly. */
+  const fitted = (loop, to) => loop.map((q) => q.map((v, k) => to.map((o) => o[k]).find((o) => Math.abs(o - v) < 0.2) ?? v)).filter((q, i, all) => String(q) !== String(all.at(i - 1)));
+  const beams = loops('combinatievloer', 'cv-630-rc40');
+  const placed = ({ concrete, foam }) => {
+    const beam = concrete.reduce((a, b) => (Math.max(...spread(b, 0)) > Math.max(...spread(a, 0)) ? b : a));
+    const [dx, dy] = [-Math.max(...spread(beam, 0)), 150 - Math.max(...spread(beam, 1))];
+    return { beams: [0, 1].map((k) => moved(beam, dx - 630 * k, dy)), foam: [0, 1].map((k) => moved(foam, dx - 630 * k, dy)) };
+  };
+  const concrete = (id, nl, en, regions) => ({ id, name: nl, english: en, values: { material: 'beton-prefab' }, shape: { regions: regions.map((l) => areaIn('beton-prefab', l)) } });
+  const foam = (id, nl, en, regions) => ({ id, name: nl, english: en, values: { material: FOAM }, shape: { regions: regions.map((l) => areaIn(FOAM, l)) } });
+  const both = (id, nl, en, side, end, make) => [make(`${id}-zij`, nl, en, side), make(`${id}-kop`, nl, en, end)];
+  const low = (list) => Math.min(...list.flatMap((l) => spread(l, 1)));
+  const foams = [['rib40', 'ribbenvloer', 'r350-1200-rc40', 'Isolatie in de ribcassettevloer, Rc 4,0', 'Insulation in the rib cassette floor, Rc 4.0'], ['rib66', 'ribbenvloer', 'r350-1200-rc66', 'Isolatie in de ribcassettevloer, Rc 6,6', 'Insulation in the rib cassette floor, Rc 6.6'], ['combi40', 'combinatievloer', 'cv-630-rc40', 'Vulelement van EPS, Rc 4,0', 'EPS infill block, Rc 4.0'], ['combi65', 'combinatievloer', 'cv-630-rc65', 'Vulelement van EPS, Rc 6,5', 'EPS infill block, Rc 6.5']];
+  // The topping also fills the room beside the beams, above the insulation.
+  const [first, second] = placed(beams).beams;
+  const web = (beam, side) => { const [a, b] = [[-88, 120], [-84.4, 46]].map(([x, y]) => [side < 0 ? x : -116 - x, y]); const dx = beam === first ? 0 : -630; return [dx + a[0] + ((b[0] - a[0]) * (120 - 95)) / (120 - 46), 95].map((v) => Number(v.toFixed(1))); };
+  const past = first.slice(first.findIndex(([x, y]) => x === -28 && y === 150)).concat(first).filter(([x, y]) => x > -40 && y > 20);
+  const flank = [...new Map(past.map((q) => [String(q), q])).values()].sort((p, q) => q[1] - p[1]);
+  const topping = [[-1250, 200], [-1250, 107.9], [-1134.5, 150], [-871.5, 150], [-720.5, 95], web(second, -1), [-718, 120], [-718, 150], [-658, 150], [-658, 120], web(second, 1), [-655.5, 95], [-504.5, 150], [-241.5, 150], [-90.5, 95], web(first, -1), [-88, 120], [-88, 150], ...flank, [0, 200]];
+  return {
+    topping: [{ id: 'combi-zij', name: 'Druklaag op de liggers', english: 'Topping on the beams', values: { material: 'beton-tpg' }, shape: { regions: [areaIn('beton-tpg', topping)] } }],
+    concrete: [...both('rib', 'Ribcassettevloer, prefab beton', 'Rib cassette floor, precast concrete', [moved(rib.concrete[0], rx, ry)], [bar(150, 200), bar(-50, 150)], concrete), ...both('combi', 'Prefab ligger van de combinatievloer', 'Precast beam of the beam and block floor', placed(beams).beams, [bar(-20, 150)], concrete)],
+    foam: foams.flatMap(([id, floor, type, nl, en]) => {
+      const own = loops(floor, type);
+      const side = floor === 'ribbenvloer' ? [fitted(left(moved(own.foam, rx, ry)), moved(rib.concrete[0], rx, ry))] : placed(own).foam;
+      return both(id, nl, en, side, [bar(low(side), floor === 'ribbenvloer' ? -50 : -20)], foam);
+    }),
+  };
+})();
 
 /**
  * Panes with the gas between them, and a spacer near the edge that sits in the frame. `t1` is the pane
@@ -240,7 +307,7 @@ const FAMILIES = [
     ...[50, 60, 70, 80, 90].map((d) => [`zandcement-${d}`, 'Zandcementdekvloer', 'Sand-cement screed', d, 'zandcement']), ['anhydriet-50', 'Anhydrietvloer', 'Anhydrite screed', 50, 'anhydriet'],
   ]),
   layered('betonlaag', 'Betonlaag', 'Concrete layer', ['Vloer, druklaag of wand van beton; de lengte is vrij.', 'Concrete slab, topping or wall; its length is free.'], 'IfcSlab', [
-    ...[200, 260, 320].map((d) => [`kanaalplaat-${d}`, 'Kanaalplaatvloer', 'Hollow-core slab', d, 'beton-kanaalplaat']), ['breedplaat-50', 'Breedplaat, prefab schil', 'Precast floor plank', 50, 'beton-prefab'], ['druklaag-150', 'Druklaag', 'Concrete topping', 150, 'beton-tpg'], ['strook-200', 'Funderingsstrook', 'Strip footing', 200, 'beton-tpg'],
+    ...[200, 260, 320].map((d) => [`kanaalplaat-${d}`, 'Kanaalplaatvloer', 'Hollow-core slab', d, 'beton-kanaalplaat']), ...[200, 260, 320].map((d) => [`kanaalplaat-app-${d}`, 'Appartementenvloer', 'Apartment slab', d, d === 320 ? 'beton-appartementenvloer-320' : 'beton-appartementenvloer']), ...[200, 260].map((d) => [`kanaalplaat-leiding-${d}`, 'Leidingplaatvloer', 'Slab with pipe grooves', d, 'beton-leidingplaatvloer']), ['druklaag-50', 'Druklaag', 'Concrete topping', 50, 'beton-tpg'], ...[100, 120, 150].map((d) => [`wand-prefab-${d}`, 'Prefab betonwand', 'Precast concrete wall', d, 'beton-prefab']), ['breedplaat-50', 'Breedplaat, prefab schil', 'Precast floor plank', 50, 'beton-prefab'], ['druklaag-150', 'Druklaag', 'Concrete topping', 150, 'beton-tpg'], ['strook-200', 'Funderingsstrook', 'Strip footing', 200, 'beton-tpg'],
     ['druklaag-100', 'Druklaag', 'Concrete topping', 100, 'beton-tpg'], ['druklaag-180', 'Druklaag', 'Concrete topping', 180, 'beton-tpg'], ...[200, 260, 320].map((d) => [`vloer-${d}`, 'Betonvloer', 'Concrete slab', d, 'beton-tpg']), ...[100, 120, 150, 180, 200, 250].map((d) => [`wand-gestort-${d}`, 'Betonwand, in het werk gestort', 'Concrete wall, cast in place', d, 'beton-tpg']), ['wand-200', 'Prefab betonwand', 'Precast concrete wall', 200, 'beton-prefab'],
   ]),
   layered('ballastlaag', 'Ballastlaag', 'Ballast layer', ['Losse laag die massa geeft aan een lichte vloer; de lengte is vrij.', 'Loose layer that gives mass to a light floor; its length is free.'], 'IfcCovering', [
@@ -252,6 +319,7 @@ const FAMILIES = [
   ]),
   layered('spouwanker', 'Spouwanker', 'Cavity tie', ['Anker tussen twee spouwbladen, in de lengte gezien; de lengte is vrij.', 'Tie between two leaves of a cavity wall, seen lengthwise; its length is free.'], 'IfcDiscreteAccessory', [['rvs-4', 'Spouwanker', 'Cavity tie', 4, 'staal-thermisch-verzinkt']]),
   { folder: 'kanaal', names: ['Kanalen in een kanaalplaat', 'Cores of a hollow-core slab'], text: ['De kanalen en de geprofileerde rand van een plaat die langs de wand ligt, of de kanalen in de lengte bij een plaat die op de wand eindigt.', 'The cores and the profiled edge of a slab along the wall, or the cores lengthwise of a slab that ends on the wall.'], ifc: 'IfcVoidingFeature', types: CORES, parameters: [choice(CORES)], nodes: [{ id: 'vorm', type: 'typeShape@1', inputs: [] }] },
+  ...[['grondvloerdruklaag', ['Begane grondvloer, druklaag', 'Ground floor, topping'], ['De druklaag van een combinatievloer, langs de wand. Hij vult ook de ruimte naast de liggers.', 'The topping of a beam and block floor, along the wall. It also fills the room beside the beams.'], 'IfcSlab', GROUND.topping], ['grondvloer', ['Begane grondvloer, beton', 'Ground floor, concrete'], ['Het beton van een ribcassettevloer of combinatievloer, langs de wand of met de kop op de wand.', 'The concrete of a rib cassette floor or a beam and block floor, along the wall or ending on it.'], 'IfcSlab', GROUND.concrete], ['grondvloerisolatie', ['Begane grondvloer, isolatie', 'Ground floor, insulation'], ['De isolatie die bij een ribcassettevloer of combinatievloer hoort. De Rc in de naam is die van de vloer in de bibliotheek.', 'The insulation that belongs to a rib cassette floor or a beam and block floor. The Rc in the name is that of the floor in the library.'], 'IfcBuildingElementPart', GROUND.foam]].map(([folder, names, text, ifc, types]) => ({ folder, names, text, ifc, types, parameters: [choice(types)], nodes: [{ id: 'vorm', type: 'typeShape@1', inputs: [] }] })),
   sections('latei', 'Latei', 'Lintel', ['Betonlatei', 'Concrete lintel'], ['Rechthoekige prefab latei in doorsnede.', 'Rectangular precast lintel in section.'], 'IfcBeam', [100, 120, 140, 150].map((b) => [b, 140, 'beton-prefab'])),
   shaped('hoeklijn', 'Hoeklijn', 'Steel angle', ['Stalen hoeklijn als latei onder metselwerk.', 'Steel angle as a lintel below brickwork.'], 'IfcBeam', [['100x100x10', 'Hoeklijn 100 x 100 x 10', 'Steel angle 100 x 100 x 10', 'staal-thermisch-verzinkt', [[0, 0], [100, 0], [100, 10], [10, 10], [10, 100], [0, 100]]], ['80x80x8', 'Hoeklijn 80 x 80 x 8', 'Steel angle 80 x 80 x 8', 'staal-thermisch-verzinkt', [[0, 0], [80, 0], [80, 8], [8, 8], [8, 80], [0, 80]]], ['gordingsteun', 'Gordingsteun 80 x 150 x 8', 'Purlin cleat 80 x 150 x 8', 'staal-thermisch-verzinkt', [[0, 0], [80, 0], [80, 8], [8, 8], [8, 150], [0, 150]]]]),
   layered('strook', 'Folie, band en voeg', 'Membrane, strip and joint', ['Dunne laag die afdicht, scheidt of vult; de lengte is vrij.', 'Thin layer that seals, separates or fills; its length is free.'], 'IfcCovering', [
@@ -443,7 +511,7 @@ const PROPERTIES = {
   epdm: [0.25, ISO, null], elastomeer: [0.25, 'Aanname: als massief polyurethaan', null], bitumen: [0.23, ISO, null], 'staal-thermisch-verzinkt': [50, ISO, A1], 'metaal-aluminium': [160, ISO, A1],
   'folie-dampremmend': [0.33, ISO, null], 'folie-dampopen': [0.22, ISO, null], 'tape-luchtdicht': [0.33, 'Aanname: als polyetheen', null], 'betonstaal-b500': [50, ISO, A1],
   kalkzandsteen: [1.0, 'Aanname, dichtheid 1750 kg/m3', A1], 'metselwerk-poriso': [0.56, 'Materialendatabase van Open Heatloss Studio, A2 (Poriso)', A1], 'metselwerk-baksteen': [0.8, 'Aanname, dichtheid 1900 kg/m3', A1], cellenbeton: [0.12, 'Aanname voor een isolerend kimblok; neem de waarde van het product', A1],
-  'beton-aanzicht': [2.3, 'Aanname: als gewapend beton', A1], 'beton-kanaalplaat': [1.4, 'Aanname: beton en kanalen als één laag', A1], lucht: [0.025, ISO, null],
+  'beton-aanzicht': [2.3, 'Aanname: als gewapend beton', A1], 'beton-kanaalplaat': [1.4, 'Aanname: beton en kanalen als één laag', A1], 'beton-appartementenvloer': [1.7, 'Aanname: beton en kanalen als één laag', A1], 'beton-appartementenvloer-320': [1.9, 'Aanname: beton en kanalen als één laag', A1], 'beton-leidingplaatvloer': [1.7, 'Aanname: beton, kanalen en gevulde sleuf als één laag', A1], lucht: [0.025, ISO, null],
   'beton-verborgen': [2.3, 'Aanname: als gewapend beton', A1], 'lucht-kruipruimte': [2.2, 'Aanname: stilstaande lucht, 0,51 m hoog met R = 0,23 m2K/W (NEN-EN-ISO 6946, warmte omlaag)', null],
   'isolatie-rockwool-rockfit-mono-next': [0.034, 'Opgave ROCKWOOL, productblad Rockfit Mono Next, geraadpleegd 2026-12-23', ['A1', 'Opgave ROCKWOOL, productblad Rockfit Mono Next']],
   'isolatie-isover-mupan-ultra-xs': [0.032, 'Opgave ISOVER, productblad Mupan Ultra XS 01/2024, zonder het effect van de folie', ['A1', 'Opgave ISOVER, productblad Mupan Ultra XS 01/2024']],
@@ -463,7 +531,7 @@ const DENSITY = {
   // Ongeveer 8,5 kg per m2 bij een hoogte van 35 mm.
   'staal-dakplaat': 243,
   'beton-tpg': 2500, 'beton-prefab': 2500, 'grondstof-zand': 1800, 'grondstof-klei': 1800, 'grondstof-split': 1600, zandcement: 2000, anhydriet: 2000, 'mortel-cement': 2000, gips: 900, vezelcement: 1500, 'hout-vuren-clt': 500, 'hout-vuren-c18': 380, 'hout-vuren-gewolmaniseerd': 450, 'hout-naald': 450, 'hout-meranti': 600, 'hout-plaatmateriaal-multiplex': 550, 'hout-plaatmateriaal-osb': 650, 'isolatie-glaswol': 25, 'isolatie-steenwol': 100, 'isolatie-eps': 20, 'isolatie-xps': 35, 'isolatie-pir': 35, epdm: 1200, bitumen: 1100, 'staal-thermisch-verzinkt': 7850, 'metaal-aluminium': 2700, 'isolatieglas-hr-plus-plus': 850,
-  'beton-aanzicht': 2500, elastomeer: 500, kalkzandsteen: 1750, 'metselwerk-poriso': 1200, 'glas-helder': 2500, 'metselwerk-baksteen': 1900, cellenbeton: 600, 'beton-kanaalplaat': 1540, lucht: 1.2, 'lucht-kruipruimte': 1.2, 'beton-verborgen': 2500,
+  'beton-aanzicht': 2500, elastomeer: 500, kalkzandsteen: 1750, 'metselwerk-poriso': 1200, 'glas-helder': 2500, 'metselwerk-baksteen': 1900, cellenbeton: 600, 'beton-kanaalplaat': 1540, 'beton-appartementenvloer': 1840, 'beton-appartementenvloer-320': 2120, 'beton-leidingplaatvloer': 1965, lucht: 1.2, 'lucht-kruipruimte': 1.2, 'beton-verborgen': 2500,
   'isolatie-rockwool-rockfit-mono-next': 40, 'isolatie-isover-mupan-ultra-xs': 40, 'isolatie-kingspan-kooltherm-k108': 35, 'isolatie-kingspan-therma-tr26': 30, 'isolatie-rockwool-rhinoxx': 130,
   'folie-dampremmend': 950, 'folie-dampopen': 400, 'tape-luchtdicht': 950, 'betonstaal-b500': 7850,
 };
@@ -477,6 +545,9 @@ const EXTRA = [
   { id: 'folie-dampopen', names: ['dampopen folie', 'vapour-open foil'], category: 'other', base: 'folie', type: 'dampopen', pattern: 'CUSTOM_0_folie', colour: [0.08, 0.4, 0.75] },
   { id: 'tape-luchtdicht', names: ['luchtdichte tape', 'airtight tape'], category: 'other', base: 'tape', pattern: 'CUSTOM_0_folie', colour: [0.13, 0.55, 0.23] },
   { id: 'beton-kanaalplaat', names: ['beton, kanaalplaat', 'concrete, hollow-core slab'], category: 'concrete', base: 'beton', type: 'kanaalplaat', pattern: 'NEN47_6_gewapend_beton_prefab', colour: [0.7, 0.7, 0.7] },
+  { id: 'beton-appartementenvloer', names: ['beton, appartementenvloer', 'concrete, apartment slab'], category: 'concrete', base: 'beton', type: 'appartementenvloer', pattern: 'NEN47_6_gewapend_beton_prefab', colour: [0.7, 0.7, 0.7] },
+  { id: 'beton-appartementenvloer-320', names: ['beton, appartementenvloer 320', 'concrete, apartment slab 320'], category: 'concrete', base: 'beton', type: 'appartementenvloer-320', pattern: 'NEN47_6_gewapend_beton_prefab', colour: [0.7, 0.7, 0.7] },
+  { id: 'beton-leidingplaatvloer', names: ['beton, leidingplaatvloer', 'concrete, slab with pipe grooves'], category: 'concrete', base: 'beton', type: 'leidingplaatvloer', pattern: 'NEN47_6_gewapend_beton_prefab', colour: [0.7, 0.7, 0.7] },
   { id: 'beton-aanzicht', names: ['prefab beton, in aanzicht', 'precast concrete, in elevation'], category: 'concrete', base: 'beton', type: 'prefab', pattern: 'CUSTOM_0_aanzicht', colour: [0.86, 0.86, 0.85] },
   { id: 'kunststof-pvc-hard', names: ['hard pvc', 'rigid PVC'], category: 'plastic', base: 'kunststof', type: 'pvc', pattern: 'NEN47_22_kunststof', colour: [0.88, 0.89, 0.9] },
   { id: 'staal-dakplaat', names: ['staal, geprofileerde plaat', 'steel, profiled sheet'], category: 'metal', base: 'staal', type: 'dakplaat', pattern: 'CUSTOM_0_aanzicht', colour: [0.86, 0.88, 0.9] },

@@ -90,7 +90,7 @@ function houseOf(system, kit) {
       ...footing(620, 0, 1360, E, [[E - 120, E]], [flat('ground', 'aanvulling/zand', 1120, 0, 0, { values: { L: 240, d: 500 } }), flat('ground', 'aanvulling/zand', 1110, 500, 0, { values: { L: 250, d: 360 } })], { face: 1110 }),
       ...floating(0, 860, room(d) - 7, 'eps'), strip(room(d) - 7, 860), flat('structure', 'strook/mortel-20', pick(726, 800 - d), 860, pick(144, d), { free: { y: { stay: 'zwevend' } } }),
       ...wall(880, 1700, { d, head: false }), deep(pick(up('insulation', 'isolatielaag/xps-100', 870, 500, 380), up('insulation', 'isolatielaag/xps-170', 800, 500, 430))), ...(H ? rooted : (rows) => rows)(skin(pick(880, 930), 1700)),
-      skirting(room(d), 950), deep(up('structure', 'steenlaag/baksteen-100', 1010, 500, 365.5)), weep(1010, 500), flat('membrane', 'strook/epdm-2', 970, 865.5, 140), ...foot(1010, 867.5, 832.5), ...ties(1240, 1490), tape(bare(d), 880),
+      skirting(room(d), 950), deep(up('structure', 'steenlaag/baksteen-100', 1010, 500, 377.5)), weep(1010, 515), flat('membrane', 'strook/epdm-2', 970, 877.5, 140), ...foot(1010, 879.5, 820.5), ...ties(1240, 1490), tape(bare(d), 880),
       flat('connector', 'hoekanker/100x70x3', bare(d) - 100, 860), bolted(bare(d) - 61, 863), ...rooted([fixed('5x60', bare(d) - 3, 912, RIGHT)]),
     ];
     return {
@@ -100,7 +100,7 @@ function houseOf(system, kit) {
       heat: {
         nibs: AT_NIBS, inside: 20, outside: 0, nta: {}, leaveOut: ['cladding', 'connector'],
         cuts: [{ edge: 'left', at: 0, extend: 3309 }, { edge: 'right', at: 1360, extend: 20000 }, { edge: 'bottom', at: -440, extend: 20000 }, { edge: 'top', at: 1700, extend: 1000 }],
-        zones: [{ ...zone('outside', 970, 500, 1010, 865.5, 0.13), deep: true }, zone('inside', 0, 950, room(d), 1700, AIR), zone('outside', 970, 865.5, 1010, 1700, 0.13), zone('outside', 1010, 865.5, 1110, 1700, 0.13), zone('outside', 1110, 860, 1360, 1700, 0.04)],
+        zones: [{ ...zone('outside', 970, 500, 1010, 877.5, 0.13), deep: true }, zone('inside', 0, 950, room(d), 1700, AIR), zone('outside', 970, 877.5, 1010, 1700, 0.13), zone('outside', 1010, 877.5, 1110, 1700, 0.13), zone('outside', 1110, 860, 1360, 1700, 0.04)],
         flanks: [{ buildUp: 'gevel', edge: 'top', inner: 950, rsi: 0.13, rse: 0.13 }, { buildUp: 'begane-grondvloer', edge: 'left', inner: room(d), rsi: 0.17, rse: 0.04, ground: { wall: 1110 - room(d), conductivity: 2 } }],
       },
       beam: { right: 1120, limit: pick(710, 640) }, choices: { ...THICK, dekvloer: SCREED, zwevend: FLOATING, vloerisolatie: [150, 100, 150, 200, 250] },

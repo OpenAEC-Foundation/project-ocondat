@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadLibrary } from '../build.mjs';
-import { buildUp, compose, crossOf, defaultsOf, heatOf, hiddenOf, offered, settled, vary } from '../src/detail.mjs';
+import { buildUp, compose, crossOf, defaultsOf, heatOf, hiddenOf, jointsOf, offered, settled, vary } from '../src/detail.mjs';
 
 const library = loadLibrary();
 const families = new Map(library.families.map((f) => [f.family.path, f.family]));
@@ -91,9 +91,9 @@ test('the foot of a cavity wall keeps its cavity open and drains it', () => {
     assert.equal(parts.filter((p) => p.component.type.includes('/rollaag-')).length, 1, id);
     // Open joints on the membrane, and in the lowest course where the open cavity ends.
     assert.equal(parts.filter((p) => p.component.type.includes('/stootvoeg/')).length, 2, id);
-    assert.ok(parts.filter((p) => p.component.type.includes('/stootvoeg/')).every((p) => hiddenOf(p).length === 6), id);
+    assert.ok(parts.filter((p) => p.component.type.includes('/stootvoeg/')).every((p) => hiddenOf(p).length === 2), id);
     const soldier = parts.find((p) => p.component.type.includes('/rollaag-'));
-    assert.equal(crossOf(soldier, parts).length, 2, id);
+    assert.equal(crossOf(soldier).length, 2, id);
     assert.ok(!parts.some((p) => p.component.type.includes('/kimblok-')), id);
     assert.ok(!make(find(id), { rollaag: 0 }).parts.some((p) => p.component.type.includes('/rollaag-')), id);
   }
@@ -124,6 +124,33 @@ test('a nib stands tight against the end of its slab', () => {
   }
 });
 
+test('a nib runs up to the edge of its slab, and a cast wall stands 10 mm clear of the slab', () => {
+  const box = (p) => [0, 1].flatMap((k) => { const v = p.profiles.flatMap((q) => q.loops.flat()).map((q) => q[k]); return [Math.min(...v), Math.max(...v)]; });
+  for (const { detail } of foundations) for (const values of [{}, { fundering: 0 }, ...(detail.parameters.some((p) => p.name === 'binnenblad') ? [{ binnenblad: 2 }, { binnenblad: 2, balkbreedte: 800 }, { binnenblad: 2, overspanning: 0 }] : [])]) {
+    if (values.fundering === 0 && detail.id === 'fundering-aanbouw-woning') continue;
+    const { parts } = make(detail, values);
+    const all = (part) => parts.filter((p) => p.component.type.includes(part)).map(box);
+    const [slabs, walls, nibs] = ['/betonlaag/types/kanaalplaat-', '/wand-gestort-', '/oplegnok/'].map(all);
+    const edges = slabs.flatMap(([a, b]) => [a, b]);
+    // The nib lies below its slab and ends where the slab ends.
+    for (const [a, b] of nibs) assert.ok(slabs.some(([l, r]) => a >= l - 0.01 && b <= r + 0.01) && edges.some((x) => Math.abs(x - a) < 0.01 || Math.abs(x - b) < 0.01), detail.id);
+    for (const [a, b] of values.binnenblad === 2 ? slabs : []) assert.ok(walls.some(([l, r]) => Math.abs(l - b - 10) < 0.01 || Math.abs(a - r - 10) < 0.01), detail.id);
+  }
+});
+
+test('brickwork on a foundation starts with a bed of 15 mm, whatever its height', () => {
+  for (const { detail } of foundations.filter((d) => d.parts?.length !== 0)) for (const balkpeil of [400, 450, 500, 600, 850]) {
+    let made;
+    try { made = make(detail, { balkpeil }); } catch { continue; }
+    for (const part of made.parts.filter((p) => p.component.group === 'structure' && p.component.type.includes('/steenlaag/types/baksteen-'))) {
+      const ys = part.profiles[0].loops[0].map((q) => q[1]);
+      const [[, low, , high], ...rest] = jointsOf(part, made.detail).sort((a, b) => a[1] - b[1]);
+      assert.deepEqual([low, high - low].map(Math.round), [Math.min(...ys), 15].map(Math.round), detail.id);
+      assert.ok(rest.every(([, a, , b]) => b - a >= 7), detail.id);
+    }
+  }
+});
+
 test('the bearing nibs count in the psi value', () => {
   const detail = find('fundering-ks-langsgevel');
   const psi = (heat) => heatOf({ ...make(detail, {}).detail, heat }, make(detail, {}).parts, library.properties, { fine: 5 }).nta.psi;
@@ -144,4 +171,47 @@ test('EPS formwork lies round a beam on piles only, clear of the pile', () => {
     assert.deepEqual(box, [[beam[0] - 80, beam[0]], [beam[1], beam[1] + 80], [beam[0] - 80, pile[0]], [pile[1], beam[1] + 80]], detail.id);
   }
   for (const { detail } of list) assert.ok(!make(detail, { fundering: 0, bekisting: 1 }).parts.some((p) => p.component.type.includes('/bekisting/')), detail.id);
+});
+
+const extent = (list) => [0, 1].flatMap((k) => { const v = list.flatMap((p) => p.profiles.flatMap((q) => q.loops.flat())).map((q) => q[k]); return [Math.min(...v), Math.max(...v)]; });
+
+test('another ground floor lies at the level of the hollow-core slab and bears on the foundation', () => {
+  const list = foundations.filter(({ detail }) => detail.parameters.some((p) => p.name === 'grondvloer'));
+  assert.ok(list.length >= 13, `${list.length}`);
+  for (const { detail } of list) for (const overspanning of [0, 1]) for (const binnenblad of detail.parameters.find((p) => p.name === 'binnenblad')?.choices.map((c) => c.value) ?? [0]) {
+    const settings = { overspanning, binnenblad };
+    const bare = extent(make(detail, settings).parts.filter((p) => p.component.type.includes('/kanaalplaat-')))[3];
+    for (const grondvloer of [1, 2, 3, 4]) {
+      const { detail: own, parts } = make(detail, { ...settings, grondvloer });
+      const of = (...names) => parts.filter((p) => names.some((n) => p.component.type.includes(n)));
+      const where = `${detail.id} ${JSON.stringify({ ...settings, grondvloer })}`;
+      assert.ok(!of('/kanaalplaat-', '/kanaal/', '/eps-150').length, where);
+      const [bearing, beam] = [of('/grondvloer/'), of('/funderingsbalk/')].map(extent);
+      // The beam keeps its place in the drawing; with a beam and block floor all above it comes 130 down.
+      assert.equal(Math.round(extent(of('/grondvloer/', '/grondvloerdruklaag/', '/druklaag-50'))[3] - bare), grondvloer < 3 ? 0 : -130, where);
+      assert.equal(of('/oplegnok/').length > 0, grondvloer < 3, where);
+      if (grondvloer < 3) for (const nib of of('/oplegnok/')) { const [, , a, b] = extent([nib]); assert.deepEqual([a - beam[3], bearing[2] - b].map(Math.round), [10, 0], where); } else assert.equal(Math.round(bearing[2] - beam[3]), 10, where);
+      // The psi value holds for the hollow-core slab only.
+      assert.equal(own.heat, undefined, where);
+    }
+  }
+});
+
+test('a storey floor can be an apartment slab or one with pipe grooves, as thick as the hollow-core slab', () => {
+  const list = library.details.filter(({ detail }) => detail.parameters?.some((p) => p.name === 'vloersoort'));
+  assert.ok(list.length >= 3, `${list.length}`);
+  for (const { detail } of list) for (const [vloersoort, id] of [[1, 'app'], [2, 'leiding']]) for (const overspanning of [0, 1]) for (const { value: vloer } of (detail.parameters.find((p) => p.name === 'vloer') ? offered(detail.parameters.find((p) => p.name === 'vloer'), settled(detail, { vloersoort })) : [{ value: 200 }])) {
+    const { parts } = make(detail, { vloersoort, overspanning, vloer });
+    const slabs = parts.filter((p) => p.component.type.includes('/betonlaag/types/kanaalplaat-'));
+    assert.ok(slabs.length && slabs.every((p) => p.component.type.endsWith(`kanaalplaat-${id}-${vloer}`)), detail.id);
+    const cores = parts.filter((p) => p.component.type.includes('/kanaal/'));
+    assert.ok(cores.length && cores.every((p) => p.component.type.endsWith(`${overspanning ? 'zij' : 'kop'}-${id}-${vloer}`)), detail.id);
+  }
+});
+
+test('the inner leaf can be precast concrete of 100', () => {
+  for (const id of ['fundering-ks-langsgevel', 'verdiepingsvloer-ks-langsgevel', 'verdiepingsvloer-ks-kopgevel']) {
+    const { parts } = make(find(id), { binnenblad: 3, wanddikte: 100 });
+    assert.ok(parts.some((p) => p.component.type.endsWith('/wand-prefab-100')) && !parts.some((p) => p.component.type.includes('/kalkzandsteen-')), id);
+  }
 });
