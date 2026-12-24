@@ -11,7 +11,7 @@ const library = (path) => readFileSync(new URL(`../../../library/${path}`, impor
 const made = build();
 const families = made.map(({ document }) => readFamily(JSON.parse(document)));
 const of = (id) => families.find((f) => f.identity.id === id);
-const materials = new Map([['steel', { density: 7850 }], ['stainless', { density: 8000 }], ['rebar', { density: 7850 }], ['sheet', {}]]);
+const materials = new Map([['staal', { density: 7850 }], ['staal-rvs', { density: 7900 }], ['betonstaal', { density: 7850 }], ['staal-thermisch-verzinkt', {}]]);
 const weigh = (family, type, values) => quantitiesOf(family, resolve(family, type.path, values), materials);
 
 /** Every edge of a closed mesh is walked once in each direction. */

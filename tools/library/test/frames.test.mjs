@@ -65,7 +65,7 @@ test('the glass lies in the rebate and does not touch the profiles', () => {
   for (const f of families) for (const type of f.types) {
     const { solids } = resolve(f, type.path);
     const struts = solids.filter((s) => s.kind === 'strut' && s.axis === 'z');
-    for (const pane of solids.filter((s) => s.material === 'glass')) for (const s of struts) {
+    for (const pane of solids.filter((s) => s.material === 'glas')) for (const s of struts) {
       for (const x of [pane.x0, pane.x1]) for (const y of [pane.y0 + 0.5, (pane.y0 + pane.y1) / 2, pane.y1 - 0.5]) assert.ok(!inside(s.outline, [(x - s.at) * s.side, y]), `${type.path}: ${pane.id} in ${s.id}`);
     }
   }

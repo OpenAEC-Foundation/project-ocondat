@@ -19,8 +19,8 @@ test('the beam and column families are the ones in the library', () => {
 test('a beam is its section drawn out along x, with the assembly codes of a steel frame', () => {
   const beam = family('nl/28-draagconstructie/ligger-hea');
   const section = family('shared/profiles/hea');
-  assert.deepEqual(beam.classification.map((c) => [c.system, c.code]), [['IFC 4.3', 'IfcBeam'], ['NL-SfB 2005', '28.11'], ['STABU2', '25.31']]);
-  assert.equal(beam.identity.material, 'steel');
+  assert.deepEqual(beam.classification.map((c) => [c.system, c.code]), [['IFC 4.3', 'IfcBeam'], ['NL-SfB 2005', '28.11'], ['STABU2', '25.31'], ['STABU-Element', '28.11.21']]);
+  assert.equal(beam.identity.material, 'staal');
   const type = beam.types.find((t) => t.id === 'hea-200');
   assert.equal(type.name, 'Ligger HEA 200');
   const { solids, profiles } = resolve(beam, type.path, { L: 4000 });
@@ -48,9 +48,9 @@ test('a column stands up, and a hollow section stays hollow', () => {
 });
 
 test('steel is cut in solid black; other materials get the hatch of their pattern', () => {
-  const steel = { identity: { material: 'steel' } };
-  assert.deepEqual(sectionStyle(steel, {}, new Map(), new Map()), { solid: [0, 0, 0] });
+  const steel = { identity: { material: 'staal' } };
   const materials = new Map([['pir', { pattern: 'NEN47_17_isolatie' }], ['staal', { pattern: 'NEN47_18_staal' }], ['beton', { pattern: 'NEN47_5_gewapend_beton_tpg' }]]);
+  assert.deepEqual(sectionStyle(steel, {}, materials, new Map()), { solid: [0, 0, 0] });
   const hatches = new Map([['nen47-17', { key: 'nen47-17', families: [{ angle: 60, base: [0, 0], spacing: 1 }] }]]);
   const wall = { identity: {} };
   assert.equal(sectionStyle(wall, { material: 'pir' }, materials, hatches).hatch.key, 'nen47-17');

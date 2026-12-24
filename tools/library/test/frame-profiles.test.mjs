@@ -47,7 +47,7 @@ test('the body keeps the chambers open and is closed itself', () => {
 test('an aluminium profile with a thermal break is two shells joined by insulators', () => {
   const family = families.find((f) => f.identity.id === 'nl-profiel-reynaers-systemen');
   const { profiles: cut } = resolve(family, family.types.find((t) => t.id === 'reynaers-masterline8').path);
-  assert.deepEqual(cut.map((p) => p.material).sort(), ['metaal-aluminium', 'metaal-aluminium', 'plastic', 'plastic']);
+  assert.deepEqual(cut.map((p) => p.material).sort(), ['kunststof', 'kunststof', 'metaal-aluminium', 'metaal-aluminium']);
 });
 
 test('each part of a section has the hatch of its own material', () => {
@@ -66,7 +66,7 @@ test('each size with a body is a type object with an IFC class', () => {
   const library = loadLibrary();
   // Only the frames are worked out: that is what is looked at here.
   const models = derivedFiles({ ...library, details: [], families: library.families.filter(({ file }) => /31-kozijnen/.test(file)) }).filter((d) => /31-kozijnen\/.*\/3d\.ifcx$/.test(d.file));
-  assert.equal(models.length, families.length + 29);
+  assert.equal(models.length, families.length + 35);
   for (const { file, content } of models) {
     const { data } = JSON.parse(content);
     const types = data.filter((n) => /\/types\/[^/]+$/.test(n.path));

@@ -158,7 +158,7 @@ const FILLERS = CORES.filter((t) => t.id.startsWith('zij-')).map((t) => ({
  * bare floor. `zij` lies along the wall, `kop` ends on it and is cut through a rib or beam.
  */
 const GROUND = (() => {
-  const loops = (floor, id) => { const { regions } = typesOf(floor).find((n) => n.path.endsWith(`/${id}`)).attributes['openaec::library::shape']; const of = (m) => regions.filter((r) => r.material === m).map((r) => r.loops[0]); return { concrete: of('concrete'), foam: of('insulation')[0] }; };
+  const loops = (floor, id) => { const { regions } = typesOf(floor).find((n) => n.path.endsWith(`/${id}`)).attributes['openaec::library::shape']; const of = (m) => regions.filter((r) => r.material === m).map((r) => r.loops[0]); return { concrete: of('beton-prefab'), foam: of('isolatie-eps')[0] }; };
   const moved = (loop, dx, dy) => loop.map(([x, y]) => [x + dx, y + dy].map((v) => Number(v.toFixed(1)) + 0));
   /** What of an outline lies left of x = 0. */
   const left = (loop) => loop.flatMap((q, i) => {

@@ -32,17 +32,19 @@ export function loadLibrary(root = join(repository, 'library')) {
   // Materials can come from several files; the shared one holds those used in 3D.
   const materialSources = holding('openaec::library::material');
   const materialSource = materialSources.find((s) => s.file.startsWith('shared/'));
+  const properties = new Map(sources.flatMap((s) => s.document.data).map((n) => n.attributes?.['openaec::library::properties']).filter(Boolean).map((p) => [p.material, p]));
   const materialMaps = materialSources.map((s) => readMaterials(s.document));
   return {
     root,
     sources,
     materialSource,
     materialSources,
-    materials: new Map(materialMaps.flatMap((m) => [...m])),
+    // The density of a material stands with its properties.
+    materials: new Map(materialMaps.flatMap((m) => [...m]).map(([id, m]) => [id, properties.has(id) && !m.density ? { ...m, density: properties.get(id).density, densityUnit: 'kg/m3' } : m])),
     materialCount: materialMaps.reduce((n, m) => n + m.size, 0),
     // The hatches of the drawing standards, by key.
     hatches: new Map(sources.flatMap((s) => s.document.data).filter((n) => n.attributes?.['openaec::library::hatch']).map((n) => [n.attributes['openaec::library::hatch'].key, n.attributes['openaec::library::hatch']])),
-    properties: new Map(sources.flatMap((s) => s.document.data).map((n) => n.attributes?.['openaec::library::properties']).filter(Boolean).map((p) => [p.material, p])),
+    properties,
     // Tables of values: strength, heat, products of makers and windows.
     valueSources: ['quantity', 'grade', 'physical', 'product', 'environment'].flatMap((k) => holding(`openaec::material::${k}`)).concat(holding('openaec::window::value'), holding('openaec::junction::default')),
     details: holding('openaec::detail').map((s) => ({ ...s, detail: readDetail(s.document) })),

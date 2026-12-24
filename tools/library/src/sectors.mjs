@@ -7,7 +7,7 @@ const BOTH = ['building', 'infra'];
 const INDOORS = ['building', 'mep'];
 
 const KINDS = {
-  profiles: BOTH, worldprofiles: BOTH, reinforcement: BOTH, beams: BOTH, columns: BOTH, foundations: BOTH, sheetpiles: BOTH, connections: BOTH, site: BOTH,
+  profiles: BOTH, worldprofiles: BOTH, reinforcement: BOTH, beams: BOTH, columns: BOTH, foundations: BOTH, sheetpiles: BOTH, connections: BOTH, castin: BOTH, site: BOTH,
   track: INFRA, paving: INFRA, systems: BUILDING, walls: BUILDING, floors: BUILDING, roofs: BUILDING, windows: BUILDING, parts: BUILDING, timber: BUILDING, precast: BUILDING, masonry: BUILDING, stairs: BUILDING, fasteners: BUILDING, furniture: BUILDING,
   ventilation: MEP, plumbing: MEP, electrical: MEP, services: MEP,
 };
@@ -20,7 +20,8 @@ const FAMILIES = [
   [/^nl-(paalarmatuur|lichtmast-uithouder|lichtmast-klassiek|putdeksel-rond|brandkraan-bovengronds)$/, ['infra', 'mep']],
   [/^nl-(put-beton|straatkolk|trottoirkolk|lichtmast)$/, ['infra', 'mep']],
   [/^nl-(afzetpaal-(beton|verzinkbaar)|rolcontainer|spijlenhekwerk|staafmathekwerk|bouwhek|slagboom|informatiebord|fietsenrek|fiets|auto|bouwkeet|bouwcontainer|toiletcabine-mobiel|rolsteiger|brandstoftank|heg|struik|boom-(loof|naald)|vlaggenmast)$/, BOTH],
-  [/^nl-(bout-moer|doorsteekanker|chemisch-anker|betonschroef)$/, SECTORS],
+  [/^nl-(bout-moer|doorsteekanker|chemisch-anker|betonschroef|zeskantmoer|(lage|borg|dop|flens|vleugel|verbindings|oog)moer|sluitring|carrosseriering|veerring|draadeind|slotbout|flensbout|bolkopbout|verzonken-binnenzeskantbout|stelschroef|stokschroef|hamerkopbout|oogbout|scharnieroogbout|u-beugel|inslaganker|keilhulsanker|spanwartel|d-sluiting|mantelbuis-wand|muurkraag|sparingsblok|aardpunt)$/, SECTORS],
+  [/^nl-(centraaldoos-instort|duco-(raamrooster-(glas|brandwerend|kozijn)|gevelrooster|lamellenwand|deurrooster|doorvent))$/, INDOORS],
   [/^nl-(liftkooi|liftdeur|roltrap|plateaulift|traplift)$/, INDOORS],
 ];
 // Sanitary ware and kitchen equipment are chosen by the architect and connected by the installer.

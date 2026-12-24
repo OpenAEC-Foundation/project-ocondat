@@ -13,6 +13,16 @@
   { "id": "aluplast", "logo": "aluplast.svg", "name": "Aluplast", "url": "https://www.aluplast.net/", "families": [], "descriptions": {"nl": "Duitse fabrikant van kunststof kozijnprofielen. In de bibliotheek staan de systemen IDEAL 4000, 7000 en 8000.", "en": "German maker of plastic window profiles. The library holds the systems IDEAL 4000, 7000 and 8000."}},
   { "id": "berkvens", "logo": "berkvens.png", "name": "Berkvens", "url": "https://berkvens.nl/", "families": [], "descriptions": {"nl": "Nederlandse fabrikant van deuren en kozijnen. In de bibliotheek staat het houten binnenkozijn Berdu RZ 200.", "en": "Dutch maker of doors and frames. The library holds the timber internal frame Berdu RZ 200."}},
   { "id": "deceuninck", "logo": "deceuninck.png", "name": "Deceuninck", "url": "https://www.deceuninck.com/", "families": [], "descriptions": {"nl": "Belgische fabrikant van kunststof kozijnprofielen. In de bibliotheek staan Elegant 76 en Eforte 84.", "en": "Belgian maker of plastic window profiles. The library holds Elegant 76 and Eforte 84."}},
+  {
+    "id": "duco",
+    "name": "Duco",
+    "url": "https://www.duco.eu/",
+    "families": [],
+    "descriptions": {
+      "nl": "Belgische fabrikant van natuurlijke ventilatie, buitenzonwering en gevelroosters. In de bibliotheek staan raamroosters, gevelroosters, lamellenwanden, zonwering, schuifpanelen, ventilatieboxen en regelkleppen uit de productdocumentatie.",
+      "en": "Belgian manufacturer of natural ventilation, external solar shading and louvres. The library holds window ventilators, louvres, louvre walls, solar shading, sliding panels, ventilation units and control valves from the product documentation."
+    }
+  },
   { "id": "gealan", "logo": "gealan.svg", "name": "Gealan", "url": "https://www.gealan.de/", "families": [], "descriptions": {"nl": "Duitse fabrikant van kunststof kozijnprofielen. In de bibliotheek staan S 8000 en S 9000.", "en": "German maker of plastic window profiles. The library holds S 8000 and S 9000."}},
   { "id": "kommerling", "logo": "kommerling.png", "name": "Kömmerling", "url": "https://www.koemmerling.com/", "families": [], "descriptions": {"nl": "Duitse fabrikant van kunststof kozijnprofielen. In de bibliotheek staan de systemen 76 en 88.", "en": "German maker of plastic window profiles. The library holds the systems 76 and 88."}},
   { "id": "veka", "logo": "veka.svg", "name": "VEKA", "url": "https://www.veka.com/", "families": [], "descriptions": {"nl": "Duitse fabrikant van kunststof kozijnprofielen. In de bibliotheek staan Softline 70 en 82, met kozijn, vleugels en T-profiel.", "en": "German maker of plastic window profiles. The library holds Softline 70 and 82, with frame, vents and T profile."}},

@@ -20,7 +20,7 @@ test('a size becomes regions with holes and loose lines, centred with y up', () 
   ] });
   assert.equal(shape.regions.length, 2);
   const [concrete, insulation] = shape.regions;
-  assert.deepEqual([concrete.material, concrete.loops.length, insulation.material], ['concrete', 2, 'insulation']);
+  assert.deepEqual([concrete.material, concrete.loops.length, insulation.material], ['beton-prefab', 2, 'isolatie-eps']);
   assert.deepEqual(concrete.loops[0][0], [-50, -10]);
   assert.deepEqual(shape.lines, [[[-50, 10], [50, 10]]]);
 });
@@ -64,7 +64,7 @@ test('a hollow core slab keeps its real section, named by its depth', () => {
   const { profiles, values } = resolve(family, family.types.find((t) => t.id === 'kp-200').path);
   assert.equal(values.b, 1196);
   assert.equal(profiles.length, 1);
-  assert.equal(profiles[0].material, 'concrete');
+  assert.equal(profiles[0].material, 'beton-prefab');
   assert.equal(profiles[0].loops.length, 8, 'the outline with its edge profile, and seven cores');
   assert.ok(profiles[0].loops[0].length > 10, 'the edges are profiled, not straight');
   assert.ok(Math.abs(profiles[0].area - 144514) < 1);

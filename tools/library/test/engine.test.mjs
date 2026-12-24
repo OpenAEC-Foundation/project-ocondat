@@ -56,7 +56,7 @@ test('panes follow the width and the number of bays', () => {
   near(resolve(frame, twoBays).values.paneWidth, 799.5, 1e-9);
   const wide = resolve(frame, twoBays, { width: 2400 });
   near(wide.values.paneWidth, 1099.5, 1e-9);
-  const panes = wide.solids.filter((s) => s.material === 'glass');
+  const panes = wide.solids.filter((s) => s.material === 'glas');
   assert.equal(panes.length, 2);
   near(panes[0].x1 - panes[0].x0, 1099.5, 1e-9);
   const three = resolve(frame, twoBays, { columns: 3 });
@@ -83,7 +83,7 @@ test('parts of the frame do not overlap', () => {
 test('the glass area in the values equals the glass in the model', () => {
   for (const type of frame.types) {
     const { solids, values } = resolve(frame, type.path);
-    const area = solids.filter((s) => s.material === 'glass').reduce((sum, s) => sum + (s.x1 - s.x0) * (s.z1 - s.z0), 0);
+    const area = solids.filter((s) => s.material === 'glas').reduce((sum, s) => sum + (s.x1 - s.x0) * (s.z1 - s.z0), 0);
     near(values.glassArea, area / 1e6, 1e-9);
   }
 });
@@ -91,7 +91,7 @@ test('the glass area in the values equals the glass in the model', () => {
 test('the member length equals the timber in the model', () => {
   for (const type of frame.types) {
     const { solids, values } = resolve(frame, type.path);
-    const timber = solids.filter((s) => s.material === 'timber').reduce((sum, s) => sum + volumeOf(meshOf(s)), 0);
+    const timber = solids.filter((s) => s.material === 'hout-loof').reduce((sum, s) => sum + volumeOf(meshOf(s)), 0);
     near(values.memberLength, timber / (values.member * values.depth) / 1000, 1e-9);
   }
 });

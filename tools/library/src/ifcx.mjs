@@ -5,12 +5,16 @@ import { resolve } from './engine.mjs';
 import { quantitiesOf } from './quantities.mjs';
 import { familiesFor, hatchParts, sectionStyle } from './hatch.mjs';
 import { bodyOf, drawingOf } from './views.mjs';
+import { harmonise, modelLook } from './materials.mjs';
+import { classified } from './classes.mjs';
 
 export const SCHEMA_ID = 'urn:openaec:library:schema:0.1.0';
 export const IFCCAD_ID = 'urn:example:ifccad:0.1.0';
 
 /** JSON with one node per line: readable differences without huge files. */
-export function serialize({ header, imports, schemas, data }) {
+export function serialize(document) {
+  // A component always leaves with one name for each material and with all its codes.
+  const { header, imports, schemas, data } = classified(harmonise(document));
   const rows = data.map((node) => `    ${JSON.stringify(node)}`).join(',\n');
   return `{\n  "header": ${JSON.stringify(header)},\n  "imports": ${JSON.stringify(imports)},\n  "schemas": ${JSON.stringify(schemas)},\n  "data": [\n${rows}\n  ]\n}\n`;
 }
@@ -187,6 +191,7 @@ function modelNodes(typePath, name, result, materials, ifc, weighed) {
     const material = materials.get(solid.material);
     if (!material) throw new Error(`Unknown material "${solid.material}" in ${typePath}`);
     const { points, faces } = meshOf(solid);
+    const look = modelLook(material);
     return {
       path: `${root}/${solid.id}`,
       attributes: {
@@ -200,8 +205,8 @@ function modelNodes(typePath, name, result, materials, ifc, weighed) {
           },
         } : {}),
         ...(solid.phase ? { 'openaec::library::phase': solid.phase } : {}),
-        'bsi::ifc::presentation::diffuseColor': solid.phase?.demolished ? DEMOLISHED : solid.finish?.colour ?? material.colour,
-        'bsi::ifc::presentation::opacity': material.opacity,
+        'bsi::ifc::presentation::diffuseColor': solid.phase?.demolished ? DEMOLISHED : solid.finish?.colour ?? look.colour,
+        'bsi::ifc::presentation::opacity': look.opacity,
         'usd::usdgeom::mesh': { faceVertexIndices: faces.flat(), points: points.map((p) => p.map((v) => tidy(v / 1000, 7))) },
       },
     };
@@ -236,7 +241,8 @@ export function representations(family, familyDocument, familyText, materials, m
   const bar = family.identity.category === 'windows' && ifc?.code === 'IfcMember';
   if (bar || BODIES.has(family.identity.category) || results.some(({ result }) => result.profiles.some((p) => p.across))) for (const { result } of results) result.body = bodyOf(result, family);
   if (results.some(({ result }) => result.solids.length || result.body)) {
-    made['3d.ifcx'] = derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, materialsId), (path, name, result) => modelNodes(path, name, result, materials, ifc, family.identity.category === 'connections' && family));
+    const used = [...new Set(results.flatMap(({ result }) => (result.body ?? result.solids).map((s) => materials.get(s.material)?.document ?? materialsId)))].sort();
+    made['3d.ifcx'] = derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, ...used), (path, name, result) => modelNodes(path, name, result, materials, ifc, family.identity.category === 'connections' && family));
   }
   return made;
 }
@@ -244,6 +250,6 @@ export function representations(family, familyDocument, familyText, materials, m
 export function readMaterials(document) {
   return new Map(document.data.filter((n) => n.attributes['openaec::library::material']).map((n) => {
     const material = n.attributes['openaec::library::material'];
-    return [material.id, { path: n.path, name: n.attributes['openaec::label'], ...material }];
+    return [material.id, { path: n.path, document: document.header.id, name: n.attributes['openaec::label'], ...material }];
   }));
 }

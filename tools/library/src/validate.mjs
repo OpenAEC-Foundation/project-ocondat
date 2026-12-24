@@ -2,6 +2,8 @@
 // messages; an empty list means that everything is in order.
 import { references } from './formula.mjs';
 import { NODE_TYPES, resolve } from './engine.mjs';
+import { DOUBLES } from './materials.mjs';
+import { nlsfbUri } from './classes.mjs';
 
 const UNITS = new Set(['mm', 'deg', '%', 'kg', 'm', 'mm2', 'm2', 'm3', 'kg/m', 'kg/m2', 'kg/m3', 'cm2/m', 'cm3/m', 'cm4/m', 'kN/m', '1']);
 
@@ -25,6 +27,12 @@ export function checkFamily(family, document, materials) {
     check(found && (bsdd || found.reason), `${system} needs a bSDD URI or a reason`);
     check(!found?.uri || found.uri.startsWith('https://'), `${system} link must use https`);
   }
+  for (const { system, code, uri } of family.classification) {
+    if (system === 'NL-SfB 2005' && code) check(/^\d\d(\.\d{1,2})?$/.test(code) && uri === nlsfbUri(code), `NL-SfB ${code} has another form or link`);
+    if (system === 'STABU-Element') check(/^\d\d(\.\d{1,2}(\.\d{1,2})?)?$/.test(code), `STABU ${code} has another form`);
+    if (system === 'ETIM 10.1') check(/^EC\d{6}$/.test(code), `ETIM ${code} has another form`);
+  }
+  for (const [, one, two] of JSON.stringify(document.data).matchAll(/"material","text":"([^"]+)"|"material":"([^"]+)"/g)) check(!DOUBLES.has(one ?? two), `material ${one ?? two} has a Dutch name in the library`);
   const names = new Set();
   for (const p of family.parameters) {
     check(!names.has(p.name), `parameter ${p.name} occurs twice`);

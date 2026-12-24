@@ -36,7 +36,7 @@ test('an outline is the pile of the catalogue: as high as the wall, a little wid
 test('the drawn steel is that of the catalogue, within the spread of one rolling group', () => {
   for (const id of ['damwand-az', 'damwand-au', 'damwand-pu', 'damwand-gu']) {
     const piles = family(id);
-    assert.deepEqual([piles.identity.lod, piles.identity.material], [300, 'steel']);
+    assert.deepEqual([piles.identity.lod, piles.identity.material], [300, 'staal']);
     const ratios = piles.types.map((type) => {
       const { profiles, values } = resolve(piles, type.path);
       assert.ok(profiles[0].area > 0, 'counter-clockwise');
@@ -61,7 +61,7 @@ test('a size keeps the values per metre of wall that the catalogue gives', () =>
 test('a pile of the handbook has a closed counter-clockwise outline with the steel of the table', () => {
   for (const [id, shape] of [['damwand-larssen', 'U'], ['damwand-hoesch', 'Z']]) {
     const piles = family(id);
-    assert.deepEqual([piles.identity.lod, piles.identity.material, piles.provenance.rights], [300, 'steel', 'unknown']);
+    assert.deepEqual([piles.identity.lod, piles.identity.material, piles.provenance.rights], [300, 'staal', 'unknown']);
     assert.equal(piles.provenance.sources[0].url, handbook.url);
     assert.equal(piles.provenance.sources[0].consulted, '2026-12-22');
     assert.equal(new Set(piles.types.map((t) => t.id)).size, piles.types.length);
