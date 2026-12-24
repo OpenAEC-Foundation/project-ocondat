@@ -18,6 +18,7 @@
   { "id": "veka", "logo": "veka.svg", "name": "VEKA", "url": "https://www.veka.com/", "families": [], "descriptions": {"nl": "Duitse fabrikant van kunststof kozijnprofielen. In de bibliotheek staan Softline 70 en 82, met kozijn, vleugels en T-profiel.", "en": "German maker of plastic window profiles. The library holds Softline 70 and 82, with frame, vents and T profile."}},
   {
    "id": "orange-climate",
+   "logo": "orange-climate.svg",
    "name": "Orange Climate",
    "url": "https://www.orangeclimate.com/",
    "families": [],
