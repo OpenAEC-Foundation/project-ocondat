@@ -23,7 +23,7 @@ const ELEMENTS = [
   [/^ligger-gelamineerd-vuren$/, '28.11.11'], [/^(balk-beton|kolom-beton|kolom-beton-rond)$/, '28.11.41'], [/^(kolom-beton-|ligger-beton-|dakligger-beton)/, '28.11.42'],
   // Openings and finishes.
   [/^raam-vast-reynaers/, '31.21.22'], [/^vast-kozijn$/, '31.21'], [/^deur-buiten-reynaers/, '31.31.22'], [/^schuifpui$/, '31.32.30'], [/^(tourniquetdeur|veiligheidstourniquet)$/, '31.34.30'], [/^(binnendeur-hout|deur-binnen-reynaers)/, '32.31'],
-  [/^lichtkoepel/, '37.21.11'], [/^lichtstraat$/, '37.21.30'], [/^dakraam-hout$/, '37.22.20'], [/^dakluik$/, '37.22.28'], [/^verhoogde-vloer$/, '43.12.10'], [/^(dakpannen|felsplaat-zink|roevenbekleding-zink)$/, '47.12'],
+  [/^lichtkoepel/, '37.21.11'], [/^lichtstraat$/, '37.21.30'], [/^dakraam-hout$/, '37.22.20'], [/^dakluik$/, '37.22.28'], [/^verhoogde-vloer$/, '43.12.10'], [/^(dakpannen|keramische-dakpan|gevelpan|nokvorst-kraag|felsplaat-zink|roevenbekleding-zink)$/, '47.12'],
   // Heating, water and drainage.
   [/^cv-ketel$/, '51.21'], [/^warmtepomp-buitenunit$/, '51.51'], [/^zonnecollector$/, '51.52'], [/^brandstoftank$/, '51.29'],
   [/^(geberit-pluvia|pluviatrechter|dakafvoer)/, '52.11'], [/^hemelwaterafvoer$/, '52.12'], [/^(geberit-(pe|silent|brandmanchet)|afvoerbuis|bocht-afvoer|dakontluchting)/, '52.2'], [/^vloerput$/, '52.3'],
