@@ -128,10 +128,12 @@ export const rowHouses = (kit) => {
     /** The roof element: it starts with a plumb face through (x0, y0), or square at `from`. */
     const element = (L, { run = 'down', from } = {}) => {
       const start = (v) => (from ?? -v * TAN);
+      // Every layer ends at the same place as the insulation.
+      const end = (v) => Number((from === undefined ? L + (run === 'up' ? -1 : 1) * (v - 12) * TAN : L).toFixed(1));
       const bevel = (d) => (from === undefined ? { run, s: (run === 'up' ? 1 : -1) * d * TAN } : { run });
       return [
         put('board', 'plaat/osb-12', start(0), 0, L, bevel(12)), put('insulation', 'isolatielaag/glaswol-285', start(12), 12, L, bevel(285)),
-        put('foil', 'folie/dampremmend', start(12), 12, L, { run }), put('foil', 'folie/dampopen', start(297), 297, L, { run }),
+        put('foil', 'folie/dampremmend', start(12), 12, L, { run }), put('foil', 'folie/dampopen', start(297), 297, end(297), { run }),
       ];
     };
     const batten = (u, L, run) => put('cladding', 'lat/tengel-25', u, 297, L, { run, grain: 'along' });
@@ -150,7 +152,7 @@ export const rowHouses = (kit) => {
   /** Counter battens, a batten and the tiles across: whole tiles 202 apart, of which the last has its lock at `last`. */
   const tiled = (x1, y, battens, last) => [...battens.map((x) => flat('cladding', 'panlat/50x25', x, y + 297)), flat('cladding', 'lat/panlat-22', 0, y + 322, x1, { grain: 'along' }), ...Array.from({ length: Math.ceil(last / 202) + 1 }, (_, i) => flat('cladding', 'dakpan/dwars-202', last - i * 202, y + 344)).reverse()];
   /** The verge above a brick leaf with its outer face at x = 1110: the leaf is closed below the battens and the verge tile hangs in front of it. */
-  const verge = (y) => [...tiled(1099, y, [326, 920], 683), flat('cladding', 'dakpan/gevelpan-rechts', 885, y + 344), flat('membrane', 'strook/mortel-20', 1010, y + 300, 100)];
+  const verge = (y) => [...tiled(1099, y, [326, 920], 683), flat('cladding', 'dakpan/gevelpan-rechts', 885, y + 344), flat('cladding', 'strook/mortel-20', 1010, y + 300, 100)];
   /** Joists seen beside the section. */
   const joists = (x, y, L) => beyond('timber', 'houten-deel/38x185', 'left', 'x', x, y, L);
   const ROOFED = ['Pannendak van 40 graden op dakelementen met ribben en glaswol. De elementen, hun verankering en de latafstand volgen uit de berekening en de gekozen pan.', 'Tiled roof of 40 degrees on elements with ribs and glass wool. The elements, their fixing and the batten spacing follow from the calculation and the chosen tile.'];
@@ -270,7 +272,7 @@ export const rowHouses = (kit) => {
         text: ['Het platte dak van de dakkapel sluit aan op het pannendak; de dakbedekking loopt onder de pannen omhoog.', 'The flat roof of the dormer meets the tiled roof; its roofing runs up below the tiles.'],
         frame: [100, 360, 1150, 1430],
         parts: [
-          ...above.element(1400, { run: 'up' }), above.rib(-300), above.batten(-345, 1200, 'up'), above.put('cladding', 'panlat/50x37', -438, 322), ...above.tiles(-678, -990),
+          ...above.element(1400, { run: 'up' }), above.rib(-300), above.batten(-345, 1200, 'up'), above.put('cladding', 'panlat/50x37', -438, 322), ...above.tiles(-678, -990, -1302),
           flat('timber', 'houten-deel/38x185', 600, 512.5), flat('timber', 'houten-deel/38x185', 638, 512.5), flat('finish', 'plaat/gips-12-5', 600, 500, 700), flat('board', 'plaat/multiplex-18', 600, 697.5, 700), foilFlat('dampremmend', 600, 715.5, 700), flat('insulation', 'isolatielaag/pir-160', 600, 715.5, 700),
           flat('membrane', 'strook/bitumen-5', 600, 875.5, 700), above.put('membrane', 'strook/bitumen-5', -245, 297.5, 300, { run: 'up' }), tape(600, 500),
         ],
