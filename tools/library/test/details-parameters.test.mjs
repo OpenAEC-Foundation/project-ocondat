@@ -262,3 +262,30 @@ test('the long edge of a hollow-core slab at the stairwell is closed with a fill
   assert.deepEqual(spanOf(block, 1), spanOf(slab, 1));
   assert.ok(!make(find('verdiepingsvloer-ks-trapgat'), { overspanning: 0 }).parts.some((p) => p.component.type.includes('/vulblok/')));
 });
+
+test('only the ground floor is at peil = 0; a floor or roof higher up has its own height', () => {
+  const upstairs = library.details.filter(({ detail }) => detail.levels && (['floor', 'roof'].includes(detail.subject) || /^verdiepingsvloer|^dak/.test(detail.id)) && !/^(hal|verbouw)-/.test(detail.id));
+  assert.ok(upstairs.length > 20, `${upstairs.length}`);
+  for (const { detail } of upstairs) assert.ok(detail.datumAt > 0, detail.id);
+  for (const { detail } of library.details.filter((d) => d.detail.levels)) {
+    const datum = detail.levels.find((l) => l.datum);
+    assert.equal(datum.names[0].text === 'peil', !detail.datumAt, detail.id);
+  }
+  assert.equal(find('verdiepingsvloer-ks-langsgevel').datumAt, 3000);
+});
+
+test('the slabs of a gallery lie on supports that fill the room below them, whatever the floor is', () => {
+  for (const id of ['galerij-clt', 'galerij-kozijn']) for (const values of [{}, { dekvloer: 50, split: 60 }, { dekvloer: 90, split: 150 }]) {
+    const { parts } = make(find(id), values);
+    const supports = parts.filter((p) => p.component.type.includes('/tegeldrager-doorsnede/'));
+    const slabs = parts.filter((p) => p.component.type.endsWith('/betontegel-50'));
+    const felt = parts.find((p) => p.component.type.endsWith('/strook/types/bitumen-5') && !p.component.rotation);
+    assert.equal(supports.length, 2, id);
+    const [, top] = spanOf(felt, 1);
+    const [under] = spanOf(slabs[0], 1);
+    for (const s of supports) {
+      const head = s.profiles.find((p) => /-kop-/.test(p.id)).loops.flat().map((q) => q[1]);
+      assert.ok(Math.abs(spanOf(s, 1)[0] - top) < 0.01 && Math.abs(Math.max(...head) - under) < 0.01, `${id} ${JSON.stringify(values)}`);
+    }
+  }
+});

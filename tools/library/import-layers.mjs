@@ -323,6 +323,18 @@ const FAMILIES = [
     ...[100, 120, 140, 150].map((d) => [`kimblok-${d}`, 'Isolerend kimblok', 'Insulating base block', d, 'cellenbeton']),
   ]),
   layered('spouwanker', 'Spouwanker', 'Cavity tie', ['Anker tussen twee spouwbladen, in de lengte gezien; de lengte is vrij.', 'Tie between two leaves of a cavity wall, seen lengthwise; its length is free.'], 'IfcDiscreteAccessory', [['rvs-4', 'Spouwanker', 'Cavity tie', 4, 'staal-thermisch-verzinkt']]),
+  (() => {
+    // Lies with its foot at x = 0 and its head at x = L, like every part that stands: turned a quarter in the detail.
+    const PP = 'kunststof-polypropeen';
+    const types = [{ id: 'd200', name: 'Tegeldrager', english: 'Paving support', values: { d: 200, dk: 150, material: PP } }];
+    const band = (x0, x1, half) => [rect(x0, `d / 2 - ${half}`, x1, `d / 2 + ${half}`)];
+    return {
+      folder: 'tegeldrager-doorsnede', names: ['Tegeldrager in doorsnede', 'Paving support in section'], ifc: 'IfcDiscreteAccessory', types,
+      text: ['Verstelbare kunststof voet onder terrastegels, in doorsnede; de lengte is de hoogte onder de tegel. De nok staat in de voeg tussen de tegels; langs de rand is er geen.', 'Adjustable plastic foot below paving slabs, in section; its length is the height below the slab. The spacer stands in the joint between the slabs; along the edge there is none.'],
+      parameters: [mm('d', 'Diameter voet', 'Base diameter'), mm('dk', 'Diameter kop', 'Head diameter'), { name: 'nok', kind: 'integer', unit: '1', role: 'instance', default: { number: 1 }, minimum: 0, maximum: 1, names: T('Nok in de voeg', 'Spacer in the joint') }, choice(types), LENGTH],
+      nodes: [region('voet', band(0, 4, 'd / 2')), region('steel', band(4, 'L - 4', 40)), region('stelring', band('max(6, L - 22)', 'max(12, L - 12)', 48)), region('kop', band('L - 4', 'L', 'dk / 2')), region('nok', band('L', 'L + 15 * nok', 1.5))],
+    };
+  })(),
   { folder: 'vulblok', names: ['Vulblok langs een kanaalplaat', 'Filler block beside a hollow-core slab'], text: ['Betonnen vulling van de sleuf langs de geprofileerde rand van een kanaalplaat, zodat de rand recht is.', 'Concrete filling of the groove along the profiled edge of a hollow-core slab, which makes the edge straight.'], ifc: 'IfcBuildingElementPart', types: FILLERS, parameters: [choice(FILLERS)], nodes: [{ id: 'vorm', type: 'typeShape@1', inputs: [] }] },
   { folder: 'kanaal', names: ['Kanalen in een kanaalplaat', 'Cores of a hollow-core slab'], text: ['De kanalen en de geprofileerde rand van een plaat die langs de wand ligt, of de kanalen in de lengte bij een plaat die op de wand eindigt.', 'The cores and the profiled edge of a slab along the wall, or the cores lengthwise of a slab that ends on the wall.'], ifc: 'IfcVoidingFeature', types: CORES, parameters: [choice(CORES)], nodes: [{ id: 'vorm', type: 'typeShape@1', inputs: [] }] },
   ...[['grondvloerdruklaag', ['Begane grondvloer, druklaag', 'Ground floor, topping'], ['De druklaag van een combinatievloer, langs de wand. Hij vult ook de ruimte naast de liggers.', 'The topping of a beam and block floor, along the wall. It also fills the room beside the beams.'], 'IfcSlab', GROUND.topping], ['grondvloer', ['Begane grondvloer, beton', 'Ground floor, concrete'], ['Het beton van een ribcassettevloer of combinatievloer, langs de wand of met de kop op de wand.', 'The concrete of a rib cassette floor or a beam and block floor, along the wall or ending on it.'], 'IfcSlab', GROUND.concrete], ['grondvloerisolatie', ['Begane grondvloer, isolatie', 'Ground floor, insulation'], ['De isolatie die bij een ribcassettevloer of combinatievloer hoort. De Rc in de naam is die van de vloer in de bibliotheek.', 'The insulation that belongs to a rib cassette floor or a beam and block floor. The Rc in the name is that of the floor in the library.'], 'IfcBuildingElementPart', GROUND.foam]].map(([folder, names, text, ifc, types]) => ({ folder, names, text, ifc, types, parameters: [choice(types)], nodes: [{ id: 'vorm', type: 'typeShape@1', inputs: [] }] })),
@@ -535,7 +547,7 @@ const PROPERTIES = {
   'isolatie-glaswol': [0.035, PRODUCT, A1], 'isolatie-steenwol': [0.037, PRODUCT, A1], 'isolatie-eps': [0.036, PRODUCT, null], 'isolatie-xps': [0.034, PRODUCT, null], 'isolatie-pir': [0.023, PRODUCT, null],
   gipspleister: [0.51, 'Materialendatabase van Open Heatloss Studio, stucwerk gips', A1], 'hout-plaatmateriaal-mdf': [0.14, 'Materialendatabase van Open Heatloss Studio, MDF', null],
   keramiek: [1.0, ISO, A1], 'metaal-lood': [35, ISO, A1], 'metaal-zink': [110, ISO, A1], 'staal-s235': [50, ISO, A1], 'staal-dakplaat': [50, ISO, A1], 'staal-dakplaat-106': [50, ISO, A1], 'kunststof-polycarbonaat': [Number((0.032 / (1 / 1.2 - 0.17)).toFixed(3)), 'Aanname: afgeleid uit U = 1,2 W/m2K voor een meerwandige plaat van 32 mm; neem de waarde van het product', null], 'staal-aanzicht': [50, ISO, A1],
-  'natuursteen-hardsteen': [2.3, 'NEN-EN-ISO 10456, tabel 3, kalksteen, extra hard', A1], 'kunststof-pvc-hard': [0.17, ISO, null],
+  'natuursteen-hardsteen': [2.3, 'NEN-EN-ISO 10456, tabel 3, kalksteen, extra hard', A1], 'kunststof-pvc-hard': [0.17, ISO, null], 'kunststof-polypropeen': [0.22, ISO, null],
   epdm: [0.25, ISO, null], elastomeer: [0.25, 'Aanname: als massief polyurethaan', null], bitumen: [0.23, ISO, null], 'staal-thermisch-verzinkt': [50, ISO, A1], 'metaal-aluminium': [160, ISO, A1],
   'folie-dampremmend': [0.33, ISO, null], 'folie-dampopen': [0.22, ISO, null], 'tape-luchtdicht': [0.33, 'Aanname: als polyetheen', null], 'betonstaal-b500': [50, ISO, A1],
   kalkzandsteen: [1.0, 'Aanname, dichtheid 1750 kg/m3', A1], 'metselwerk-poriso': [0.56, 'Materialendatabase van Open Heatloss Studio, A2 (Poriso)', A1], 'metselwerk-baksteen': [0.8, 'Aanname, dichtheid 1900 kg/m3', A1], cellenbeton: [0.12, 'Aanname voor een isolerend kimblok; neem de waarde van het product', A1],
@@ -554,7 +566,7 @@ const PROPERTIES = {
 /** Density in kg/m3, for the weight of a build-up. Mean values: a calculation of the structure takes those of NEN-EN 1991-1-1 or of the product. */
 const DENSITY = {
   'kunststof-polycarbonaat': 110,
-  'natuursteen-hardsteen': 2600, 'kunststof-pvc-hard': 1390,
+  'natuursteen-hardsteen': 2600, 'kunststof-pvc-hard': 1390, 'kunststof-polypropeen': 910,
   gipspleister: 1300, 'hout-plaatmateriaal-mdf': 750, keramiek: 2000, 'metaal-lood': 11300, 'metaal-zink': 7200, 'staal-s235': 7850, 'staal-aanzicht': 7850,
   // Ongeveer 8,5 kg per m2 bij een hoogte van 35 mm.
   'staal-dakplaat': 243, 'staal-dakplaat-106': 104,
@@ -578,6 +590,7 @@ const EXTRA = [
   { id: 'beton-leidingplaatvloer', names: ['beton, leidingplaatvloer', 'concrete, slab with pipe grooves'], category: 'concrete', base: 'beton', type: 'leidingplaatvloer', pattern: 'NEN47_6_gewapend_beton_prefab', colour: [0.7, 0.7, 0.7] },
   { id: 'beton-aanzicht', names: ['prefab beton, in aanzicht', 'precast concrete, in elevation'], category: 'concrete', base: 'beton', type: 'prefab', pattern: 'CUSTOM_0_aanzicht', colour: [0.86, 0.86, 0.85] },
   { id: 'kunststof-pvc-hard', names: ['hard pvc', 'rigid PVC'], category: 'plastic', base: 'kunststof', type: 'pvc', pattern: 'NEN47_22_kunststof', colour: [0.88, 0.89, 0.9] },
+  { id: 'kunststof-polypropeen', names: ['polypropeen', 'polypropylene'], category: 'plastic', base: 'kunststof', type: 'polypropeen', pattern: 'NEN47_22_kunststof', colour: [0.36, 0.37, 0.41] },
   { id: 'staal-dakplaat', names: ['staal, geprofileerde plaat', 'steel, profiled sheet'], category: 'metal', base: 'staal', type: 'dakplaat', pattern: 'CUSTOM_0_aanzicht', colour: [0.86, 0.88, 0.9] },
   { id: 'staal-dakplaat-106', names: ['staal, geprofileerde plaat 106', 'steel, profiled sheet 106'], category: 'metal', base: 'staal', type: 'dakplaat-106', pattern: 'CUSTOM_0_aanzicht', colour: [0.86, 0.88, 0.9] },
   { id: 'staal-aanzicht', names: ['staal, in aanzicht', 'steel, in elevation'], category: 'metal', base: 'staal', type: 'S235', pattern: 'CUSTOM_0_aanzicht', colour: [0.86, 0.88, 0.9] },

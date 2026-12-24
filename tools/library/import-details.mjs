@@ -32,6 +32,19 @@ const across = (ref) => { const { family, path } = typeOf(ref); const { values }
 const level = (edge, component, nl, en, more = {}) => ({ component, edge, names: T(nl, en), ...more });
 const OVER = (component, nl, en) => level('top', component, `bk. ${nl}`, `top of ${en}`);
 const UNDER = (component, nl, en) => level('bottom', component, `ok. ${nl}`, `u/s ${en}`);
+/**
+ * How high the datum of a detail lies above the ground floor, by its place in the building. A floor
+ * or roof higher up is not at peil = 0. The heights are examples: storeys of 3000, and 2700 in an
+ * existing house.
+ */
+const HEIGHTS = {
+  'verdiepingsvloer-langsgevel': 3000, 'verdiepingsvloer-kopgevel': 3000, 'verdiepingsvloer-woningscheiding': 3000, 'verdiepingsvloer-trapgat': 3000, 'aanbouw-doorbraak': 3000,
+  'kozijn-onderdorpel': 850, 'kozijn-bovendorpel': 2450, 'voordeur-bovendorpel': 2450, dakvoet: 6000, 'ligger-oplegging': 2910,
+  'dakkapel-onderdorpel': 7000, 'dakkapel-dakrand': 8400, 'dakkapel-hellend-dak': 8800, dakrand: 2750, 'aanbouw-dakrand': 2640, lichtkoepel: 2860,
+  'verdiepingsvloer-hsb-gevel': 3000, 'vloer-langs-betonwand': 3000, 'vloer-tussen-kozijnen': 3000, 'woningscheiding-hsb': 3000, 'galerij-clt': 6000, 'galerij-kozijn': 6000,
+  'dak-woningscheiding': 9000, 'dak-trappenhuis': 9000, 'dakrand-clt': 9000, 'dakrand-kozijn': 9000,
+  ...Object.fromEntries(['doorbraak-ligger-onder', 'doorbraak-ligger-in-vloer', 'doorbraak-oplegging-wand', 'doorbraak-oplegging-kolom', 'doorbraak-woningscheiding', 'doorbraak-achtergevel', 'sparing-vloer', 'aanbouw-dak-bestaand'].map((id) => [`verbouw-${id}`, 2700])),
+};
 const PEIL = (component) => level('top', component, 'peil', 'datum', { datum: true });
 const RAW = (component) => OVER(component, 'ruwe vloer', 'bare floor');
 const GRADE = (component) => level('top', component, 'maaiveld', 'ground level');
@@ -56,6 +69,12 @@ const line = (id, names, from, to) => ({ id, names: T(...names), use: USE[id] ??
 const WALL = ['Gevel', 'Facade'];
 const VENTILATED = ['De gevelbekleding met geventileerde spouw telt niet mee in de warmteberekening.', 'The cladding with its ventilated cavity is left out of the heat calculation.'];
 const GROUND = ['Vloer van 8 m breed (B = 8 m) boven een kruipruimte, met 20 m grond eromheen. De lucht in de kruipruimte telt als stilstaande laag en de U-waarde volgt NEN-EN-ISO 13370 voor een vloer op de grond. Met ventilatie in de kruipruimte is het verlies groter.', 'Floor 8 m wide (B = 8 m) above a crawl space, with 20 m of soil around it. The air in the crawl space counts as a still layer and the U value follows ISO 13370 for a floor on the ground. With ventilation of the crawl space the loss is larger.'];
+/** The slabs of 300 beside the first one, whose edge lies at x, on supports between `low` and the slabs at `high`. */
+const pavers = (x, low, high, end) => [
+  flat('finish', 'plaat/betontegel-50', x + 4, high, 300), ...(end > x + 308 ? [flat('finish', 'plaat/betontegel-50', x + 308, high, end - x - 308)] : []),
+  up('connector', 'tegeldrager-doorsnede/d200', x - 300, low, 0, { values: { L: high - low, nok: 0 } }), up('connector', 'tegeldrager-doorsnede/d200', x + 2 - 100, low, high - low),
+];
+const PAVERS = ['De tegels van 300 x 300 liggen op verstelbare tegeldragers: één onder elk kruispunt van de voegen, met een nok die de voeg open houdt.', 'The slabs of 300 x 300 lie on adjustable supports: one below each crossing of the joints, with a spacer that keeps the joint open.'];
 const GRIT = ['De laag op de CLT-vloer is los split, als massa tegen geluid.', 'The layer on the CLT floor is loose grit, as mass against sound.'];
 const STUDS = ['De stijlen van de HSB-wand staan niet in deze doorsnede; de U-waarde is die van het geïsoleerde vlak.', 'The studs of the timber-frame wall are not in this section; the U value is that of the insulated part.'];
 
@@ -721,10 +740,11 @@ const DETAILS = [
       up('insulation', 'isolatielaag/xps-150', 858, 767, 250), up('board', 'plaat/multiplex-18', 1008, 767, 250),
       up('timber', 'houten-deel/38x170', 858, 1017), up('insulation', 'isolatielaag/glaswol-170', 858, 1055, 495), up('timber', 'houten-deel/38x170', 858, 524), up('insulation', 'isolatielaag/glaswol-170', 858, 0, 524),
       flat('insulation', 'isolatielaag/pir-60', 1026, 767, 846), flat('membrane', 'strook/bitumen-5', 1026, 827, 846), up('membrane', 'strook/bitumen-5', 1026, 832, 175),
-      flat('finish', 'plaat/betontegel-50', 1090, 927, 782), flat('connector', 'hoekanker/100x70x3', 638, 767),
+      flat('finish', 'plaat/betontegel-50', 1090, 927, 300), flat('connector', 'hoekanker/100x70x3', 638, 767),
       ...rails(1049, 1077, 1427, 127, 477), up('cladding', 'plaat/gevelplaat-8', 1077, 1007, 543), up('cladding', 'plaat/gevelplaat-8', 1077, 0, 562),
       tape(738, 772), tape(738, 562), foil(OUTSIDE, 1028, 1012, 538), foil(OUTSIDE, 1028, 0, 562),
       screw('8x300', 798, 767, DOWN), screw('8x240', 1028, 1036, LEFT), screw('8x240', 1028, 543, LEFT), fixed('5x60', 678, 770, DOWN), fixed('5x60', 735, 818, RIGHT),
+      ...pavers(1390, 832, 927, 1872),
     ],
     behind: [batten(1031, 1012, 538), batten(1031, 0, 562)],
     levels: [...STOREY, OVER('plaat-6', 'galerij', 'gallery')],
@@ -738,7 +758,7 @@ const DETAILS = [
       ],
       flanks: [{ buildUp: 'gevel', edge: 'top', inner: 977, outer: 767, rsi: 0.13, rse: 0.13 }, { buildUp: 'gevel-onder', edge: 'bottom', inner: 567, outer: 767, rsi: 0.13, rse: 0.13 }],
     },
-    notes: [GRIT, ['Het afschot en de tegeldragers zijn niet getekend; de isolatie op de galerij heeft de gemiddelde dikte.', 'The fall and the paver supports are not drawn; the insulation on the gallery has its mean thickness.'], VENTILATED, STUDS, ADDED],
+    notes: [GRIT, ['Het afschot is niet getekend; de isolatie op de galerij heeft de gemiddelde dikte.', 'The fall is not drawn; the insulation on the gallery has its mean thickness.'], PAVERS, VENTILATED, STUDS, ADDED],
   },
   {
     id: 'dak-woningscheiding', number: 'D-402', junctions: [{ position: 'geen', met: false }], breaks: ['left', 'right', 'bottom'], subject: 'separation', names: ['Dak boven woningscheidende wand', 'Roof above wall between dwellings'],
@@ -845,17 +865,17 @@ const DETAILS = [
     id: 'galerij-kozijn', number: 'D-304', junctions: [{ position: '59', met: false }], breaks: ['left', 'right', 'bottom', 'top'], subject: 'opening', names: ['Kozijn aan de galerij', 'Window on the access gallery'],
     text: ['Verticale doorsnede over de doorlopende CLT-vloer, met een kozijn met dicht paneel boven de galerij en een bovendorpel eronder.', 'Vertical section through the continuous CLT floor, with a window and closed panel above the gallery and a window head below.'],
     choices: { dekvloer: SCREED, split: SPLIT }, stretch: [{ by: 'dekvloer', axis: 'y', at: 835 }, { by: 'split', axis: 'y', at: 760 }],
-    frame: [330, 190, 1500, 1215],
+    frame: [330, 190, 1570, 1215],
     parts: [
       ...cltFloor(1830), flat('frame', 'kozijnhout/onderdorpel-67x114', 842, 920), up('frame', 'houten-deel/28x35', 851, 987), up('frame', 'plaat/multiplex-9', 842, 987, 413), up('frame', 'isolatielaag/pir-35', 851, 1015, 385), up('frame', 'plaat/gevelplaat-6', 886, 987, 413),
       flat('timber', 'kozijnhout/stelregel-35x49', 870, 885), up('insulation', 'isolatielaag/pir-20', 905, 685, 246), flat('insulation', 'isolatielaag/pir-60', 925, 685, 905), flat('membrane', 'strook/bitumen-5', 925, 745, 905), up('membrane', 'strook/bitumen-5', 925, 750, 181), flat('cladding', 'zetwerk/afdekprofiel-28x45', 905, 888),
-      flat('finish', 'zetwerk/afvoerrooster-100x50', 961, 850), flat('finish', 'plaat/betontegel-50', 1066, 850, 764),
+      flat('finish', 'zetwerk/afvoerrooster-100x50', 961, 850), flat('finish', 'plaat/betontegel-50', 1066, 850, 300),
       flat('membrane', 'strook/geluidsband-5', 845, 480, 96), ...head(842, 480),
-      tape(842, 920), tape(842, 481),
+      tape(842, 920), tape(842, 481), ...pavers(1366, 750, 850, 1830),
     ],
     behind: [...jamb(842, 0, 360), ...jamb(842, 950, 450, false)],
     levels: [...STOREY, ...WINDOWS, OVER('plaat-3', 'galerij', 'gallery')],
-    buildUps: [line('verdiepingsvloer', ['Verdiepingsvloer', 'Storey floor'], [300, 1100], [300, 400]), line('galerijvloer', ['Galerijvloer', 'Gallery floor'], [1400, 1100], [1400, 400])],
+    buildUps: [line('verdiepingsvloer', ['Verdiepingsvloer', 'Storey floor'], [300, 1100], [300, 400]), line('galerijvloer', ['Galerijvloer', 'Gallery floor'], [1515, 1100], [1515, 400])],
     heat: {
       inside: 20, outside: 0, nta: { reveals: [{ pane: 'isolatieglas-1', at: 485 }] }, leaveOut: ['cladding', 'connector'],
       cuts: ['left', 'right', 'bottom', 'top'].map((edge, i) => ({ edge, at: [0, 1830, 0, 1400][i], extend: 1000 })),
@@ -865,7 +885,7 @@ const DETAILS = [
       ],
       flanks: [], alone: true,
     },
-    notes: [GRIT, GLASS_ADDED, BAND, GRILLE, ['De platen aan weerszijden van het paneel zijn een aanname: multiplex binnen en vezelcement buiten.', 'The boards on both sides of the panel are an assumption: plywood inside and fibre cement outside.'], ['Het afschot en de tegeldragers zijn niet getekend; de isolatie op de galerij heeft ongeveer de gemiddelde dikte.', 'The fall and the paver supports are not drawn; the insulation on the gallery has about its mean thickness.']],
+    notes: [GRIT, GLASS_ADDED, BAND, GRILLE, ['De platen aan weerszijden van het paneel zijn een aanname: multiplex binnen en vezelcement buiten.', 'The boards on both sides of the panel are an assumption: plywood inside and fibre cement outside.'], ['Het afschot is niet getekend; de isolatie op de galerij heeft ongeveer de gemiddelde dikte.', 'The fall is not drawn; the insulation on the gallery has about its mean thickness.'], PAVERS],
   },
   {
     id: 'vloer-langs-betonwand', number: 'D-203', breaks: ['left', 'bottom', 'top'], subject: 'floor', names: ['CLT-vloer langs betonwand', 'CLT floor along concrete wall'],
@@ -1007,7 +1027,9 @@ function write({ made, floors, choices = {}, stretch, shell, beam, own: mine, be
   // `EXTRA` stands for how much lower the beam lies than in the detail itself.
   for (const r of rows) { const fill = (text) => text?.replaceAll('EXTRA', extraDepth(choices, floors)); r.when = fill(r.when) ?? r.when; r.formulas?.forEach((f) => { f.expression = fill(f.expression); }); }
   const shells = shellOf(shell, rows, choices);
-  levels = levels?.map((l) => ({ ...l }));
+  if (levels) datumAt ??= HEIGHTS[place ?? id];
+  // Only the ground floor is called peil.
+  levels = levels?.map((l) => (datumAt && l.datum && l.names[0].text === 'peil' ? { ...l, names: T('vloerpeil', 'floor level') } : { ...l }));
   const sorts = sortsOf(id, rows, shell, levels);
   if (sorts.length) notes = [...notes, SORT_NOTE];
   const materials = { ...materialsOf(rows, choices, least), ...shells };
