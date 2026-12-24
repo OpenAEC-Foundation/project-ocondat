@@ -2,7 +2,7 @@
 // free length, timber sections, membranes, and small parts with a fixed section.
 // Also the properties of materials for heat and fire, each with its source.
 //   node tools/library/import-layers.mjs
-import { HEAD, acrossOf, alongOf, ridgeOf, riseOf, vergeOf } from './src/tiles.mjs';
+import { HEAD, acrossOf, alongOf, ridgeOf, riseOf, vergeOf, rollOf } from './src/tiles.mjs';
 import { roofTiles } from './import-roof-tiles.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
@@ -40,7 +40,7 @@ const sections = (folder, nl, en, label, text, ifc, rows) => {
 };
 /** Parts with their own outline: [id, Dutch, English, material, loop]. */
 const shaped = (folder, nl, en, text, ifc, rows) => {
-  const types = rows.map(([id, name, english, material, loop, lines]) => ({ id, name, english, values: { material }, shape: { regions: [{ material, loops: typeof loop[0][0] === 'number' ? [loop] : loop }], ...(lines ? { lines } : {}) } }));
+  const types = rows.map(([id, name, english, material, loop, lines, more]) => ({ id, name, english, values: { material }, shape: { regions: [{ material, loops: typeof loop[0][0] === 'number' ? [loop] : loop }], ...(lines ? { lines } : {}), ...more } }));
   return { folder, names: [nl, en], text, ifc, types, parameters: [choice(types)], nodes: [{ id: 'vorm', type: 'typeShape@1', inputs: [] }] };
 };
 
@@ -92,7 +92,9 @@ const TILE = roofTiles().find((t) => t.id === 'ovh-vario').tile;
 const LATH = 312;
 /** Down the slope from the upper edge of its batten, with the roll that is seen beside the section. */
 const downhill = alongOf(TILE, LATH).map(([x, z]) => [Number((TILE.length - HEAD - x).toFixed(1)), z]).reverse();
-const rollLine = (() => { const at = (x) => [x, Number((TILE.height + riseOf(TILE, LATH) * x).toFixed(1))]; const foot = TILE.length - HEAD; return [[foot, downhill.at(-1)[1]], at(foot), at(-HEAD), [-HEAD, 10]]; })();
+const rollLine = rollOf(TILE, LATH).map(([x, z]) => [Number((TILE.length - HEAD - x).toFixed(1)), z]);
+/** In space these sections are whole tiles, laid in rows. */
+const laid = { tile: TILE, lath: LATH };
 const [across, verge] = [acrossOf(TILE), vergeOf(TILE)];
 const ridgeTile = ridgeOf(TILE.ridgeTile.width);
 
@@ -297,10 +299,10 @@ const FAMILIES = [
   ])),
   // A pitched roof: battens, tiles, gutter and what the roof stands on.
   layered('lat', 'Tengel en panlat', 'Counter batten and batten', ['Lat in de lengte gezien; de lengte is vrij.', 'Batten seen lengthwise; its length is free.'], 'IfcMember', [['tengel-25', 'Tengel', 'Counter batten', 25, 'hout-vuren-c18'], ['panlat-22', 'Panlat', 'Tile batten', 22, 'hout-vuren-c18']]),
-  sections('panlat', 'Panlat en tengel in doorsnede', 'Batten in section', ['Lat', 'Batten'], ['Lat van het pannendak, dwars doorgesneden.', 'Batten of the tiled roof, cut across.'], 'IfcMember', [[50, 22, 'hout-vuren-c18'], [50, 25, 'hout-vuren-c18'], [50, 30, 'hout-vuren-c18']]),
+  sections('panlat', 'Panlat en tengel in doorsnede', 'Batten in section', ['Lat', 'Batten'], ['Lat van het pannendak, dwars doorgesneden.', 'Batten of the tiled roof, cut across.'], 'IfcMember', [[50, 22, 'hout-vuren-c18'], [50, 25, 'hout-vuren-c18'], [50, 37, 'hout-vuren-c18']]),
   shaped('dakpan', 'Dakpan', 'Roof tile', ['Keramische golfpan in doorsnede met zijn neus, sluiting en wel; in de lengte met een latafstand van 312 mm en dwars met een dekkende breedte van 202 mm.', 'Clay pantile in section with its nib, lock and cover; lengthwise for battens 312 mm apart and across for a cover of 202 mm.'], 'IfcCovering', [
-    ['lengte-382', 'Dakpan', 'Roof tile', 'keramiek', downhill, [rollLine]], ['dwars-202', 'Dakpan, dwars', 'Roof tile, across', 'keramiek', across],
-    ['gevelpan-rechts', 'Gevelpan', 'Verge tile', 'keramiek', verge], ['nokvorst-225', 'Nokvorst', 'Ridge tile', 'keramiek', ridgeTile],
+    ['lengte-382', 'Dakpan', 'Roof tile', 'keramiek-dakpan', downhill, [rollLine], laid], ['dwars-202', 'Dakpan, dwars', 'Roof tile, across', 'keramiek-dakpan', across, undefined, laid],
+    ['gevelpan-rechts', 'Gevelpan', 'Verge tile', 'keramiek-dakpan', verge, undefined, laid], ['nokvorst-225', 'Nokvorst', 'Ridge tile', 'keramiek-dakpan', ridgeTile, undefined, { step: TILE.ridgeTile.step }],
   ]),
   // Along a ridge of 40 degrees: a plumb plate in each roof element, given square to the slope.
   shaped('nokregel', 'Nokregel', 'Ridge plate', ['Regel langs de nok van een dakelement, te lood afgeschuind voor een dak van 40 graden.', 'Plate along the ridge of a roof element, cut plumb for a roof of 40 degrees.'], 'IfcMember', [['38x285-40', 'Nokregel 38 x 285', 'Ridge plate 38 x 285', 'hout-vuren-c18', [[0, 0], [49.6, 0], [-189.5, 285], [-239.1, 285]]]]),
@@ -546,7 +548,7 @@ const PROPERTIES = {
   'hout-plaatmateriaal-multiplex': [0.17, ISO, PANEL, [1.0, EN5]], 'hout-plaatmateriaal-osb': [0.13, ISO, PANEL, [0.9, EN5]],
   'isolatie-glaswol': [0.035, PRODUCT, A1], 'isolatie-steenwol': [0.037, PRODUCT, A1], 'isolatie-eps': [0.036, PRODUCT, null], 'isolatie-xps': [0.034, PRODUCT, null], 'isolatie-pir': [0.023, PRODUCT, null],
   gipspleister: [0.51, 'Materialendatabase van Open Heatloss Studio, stucwerk gips', A1], 'hout-plaatmateriaal-mdf': [0.14, 'Materialendatabase van Open Heatloss Studio, MDF', null],
-  keramiek: [1.0, ISO, A1], 'metaal-lood': [35, ISO, A1], 'metaal-zink': [110, ISO, A1], 'staal-s235': [50, ISO, A1], 'staal-dakplaat': [50, ISO, A1], 'staal-dakplaat-106': [50, ISO, A1], 'kunststof-polycarbonaat': [Number((0.032 / (1 / 1.2 - 0.17)).toFixed(3)), 'Aanname: afgeleid uit U = 1,2 W/m2K voor een meerwandige plaat van 32 mm; neem de waarde van het product', null], 'staal-aanzicht': [50, ISO, A1],
+  keramiek: [1.0, ISO, A1], 'keramiek-dakpan': [1.0, ISO, A1], 'metaal-lood': [35, ISO, A1], 'metaal-zink': [110, ISO, A1], 'staal-s235': [50, ISO, A1], 'staal-dakplaat': [50, ISO, A1], 'staal-dakplaat-106': [50, ISO, A1], 'kunststof-polycarbonaat': [Number((0.032 / (1 / 1.2 - 0.17)).toFixed(3)), 'Aanname: afgeleid uit U = 1,2 W/m2K voor een meerwandige plaat van 32 mm; neem de waarde van het product', null], 'staal-aanzicht': [50, ISO, A1],
   'natuursteen-hardsteen': [2.3, 'NEN-EN-ISO 10456, tabel 3, kalksteen, extra hard', A1], 'kunststof-pvc-hard': [0.17, ISO, null], 'kunststof-polypropeen': [0.22, ISO, null],
   epdm: [0.25, ISO, null], elastomeer: [0.25, 'Aanname: als massief polyurethaan', null], bitumen: [0.23, ISO, null], 'staal-thermisch-verzinkt': [50, ISO, A1], 'metaal-aluminium': [160, ISO, A1],
   'folie-dampremmend': [0.33, ISO, null], 'folie-dampopen': [0.22, ISO, null], 'tape-luchtdicht': [0.33, 'Aanname: als polyetheen', null], 'betonstaal-b500': [50, ISO, A1],
@@ -567,7 +569,7 @@ const PROPERTIES = {
 const DENSITY = {
   'kunststof-polycarbonaat': 110,
   'natuursteen-hardsteen': 2600, 'kunststof-pvc-hard': 1390, 'kunststof-polypropeen': 910,
-  gipspleister: 1300, 'hout-plaatmateriaal-mdf': 750, keramiek: 2000, 'metaal-lood': 11300, 'metaal-zink': 7200, 'staal-s235': 7850, 'staal-aanzicht': 7850,
+  gipspleister: 1300, 'hout-plaatmateriaal-mdf': 750, keramiek: 2000, 'keramiek-dakpan': 2000, 'metaal-lood': 11300, 'metaal-zink': 7200, 'staal-s235': 7850, 'staal-aanzicht': 7850,
   // Ongeveer 8,5 kg per m2 bij een hoogte van 35 mm.
   'staal-dakplaat': 243, 'staal-dakplaat-106': 104,
   'beton-tpg': 2500, 'beton-prefab': 2500, 'grondstof-zand': 1800, 'grondstof-klei': 1800, 'grondstof-split': 1600, zandcement: 2000, anhydriet: 2000, 'mortel-cement': 2000, gips: 900, vezelcement: 1500, 'hout-vuren-clt': 500, 'hout-vuren-c18': 380, 'hout-vuren-gewolmaniseerd': 450, 'hout-naald': 450, 'hout-meranti': 600, 'hout-plaatmateriaal-multiplex': 550, 'hout-plaatmateriaal-osb': 650, 'isolatie-glaswol': 25, 'isolatie-steenwol': 100, 'isolatie-eps': 20, 'isolatie-xps': 35, 'isolatie-pir': 35, epdm: 1200, bitumen: 1100, 'staal-thermisch-verzinkt': 7850, 'metaal-aluminium': 2700, 'isolatieglas-hr-plus-plus': 850,
@@ -578,6 +580,7 @@ const DENSITY = {
 /** Materials the other file does not have. */
 const EXTRA = [
   { id: 'kunststof-polycarbonaat', names: ['polycarbonaat, meerwandig', 'polycarbonate, multiwall'], category: 'plastic', base: 'kunststof', type: 'polycarbonaat', pattern: 'CUSTOM_0_lucht', colour: [0.86, 0.94, 0.98], opacity: 0.5 },
+  { id: 'keramiek-dakpan', names: ['keramiek, dakpan', 'clay, roof tile'], category: 'ceramic', base: 'keramiek', type: 'dakpan', pattern: 'NEN47_1_metselwerk_baksteen', colour: [0.72, 0.36, 0.25] },
   { id: 'gipspleister', names: ['gipspleister', 'gypsum plaster'], category: 'other', base: 'gips', type: 'pleister', pattern: 'CUSTOM_0_pleister', colour: [0.94, 0.93, 0.9] },
   { id: 'grondstof-split', names: ['grondstof split', 'grit'], category: 'earth', base: 'grondstof', type: 'split', pattern: 'NEN47_27_grind', colour: [0.8, 0.77, 0.71] },
   { id: 'isolatie-xps', names: ['isolatie XPS', 'XPS insulation'], category: 'insulation', base: 'isolatie', type: 'XPS', pattern: 'NEN47_17_isolatie', colour: [0.78, 0.86, 0.93] },

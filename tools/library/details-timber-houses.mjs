@@ -282,7 +282,7 @@ function houseOf(system, kit) {
         ...pick([flat('board', 'plaat/multiplex-18', 0, 482, 802), ...[426, 726, 764].map((x) => flat('timber', 'houten-deel/38x235', x, 247)), insulated(802, 247, 168), flat('insulation', 'isolatielaag/glaswol-110', 0, 247, 426), flat('insulation', 'isolatielaag/glaswol-110', 464, 247, 262), flat('timber', 'lat/tengel-25', 0, 222, 714), flat('finish', 'plaat/gips-12-5', 0, 209.5, 714), ...wall(0, 247, { g1: 209.5, foot: false }), up('board', 'plaat/multiplex-9', 961, 0, 247), foil(OUTSIDE, 970, 0, 482)],
           [flat('structure', 'clt-paneel/clt-200-7s', 0, 300, 800), ...wall(0, 300), ...skin(0, 480), screw('8x300', 750, 500, DOWN)]),
         ...floating(0, 500, 673, 'steenwol', true), strip(673, 500), flat('insulation', 'isolatiewig/dakvoet-170', 800, 480), brick(1010, 0, 655), ...ties(150), flat('timber', 'muurplaat/120x160', 680, 500), flat('connector', 'hoekanker/70x70x3', 610, 500),
-        ...eaves.element(1240, { from: 240, run: 'up' }), eaves.rib(202), eaves.batten(322, 1340, 'up'), eaves.put('cladding', 'panlat/50x30', 270, 322), ...eaves.tiles(30, -282, -594, -906, -1218),
+        ...eaves.element(1240, { from: 240, run: 'up' }), eaves.rib(202), eaves.batten(322, 1340, 'up'), eaves.put('cladding', 'panlat/50x37', 270, 322), ...eaves.tiles(30, -282, -594, -906, -1218),
         up('cladding', 'plaat/multiplex-18', 1110, 560, 110), flat('cladding', 'dakgoot/bak-165x110', 1128, 560), eaves.put('membrane', 'strook/epdm-2', 200, 295, 165), tape(680, 660), tape(pick(726, 700), pick(247, 300)),
       ];
       return {
