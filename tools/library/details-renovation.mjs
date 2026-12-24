@@ -15,6 +15,9 @@ const PLACES = [
   ['aanbouw-dak-bestaand', 'Dak van de aanbouw tegen de bestaande gevel', 'Roof of the extension against the existing facade'],
 ];
 
+/** The foundation of an extension on the old beam, with its floor kept apart: one detail for every existing floor. */
+export const APART = { place: 'verbouw-aanbouw-fundering-los', number: 'V-11', names: ['Fundering van de aanbouw, vloer los van de woning', 'Foundation of the extension, floor kept apart from the house'], systems: FLOORS.map((system) => ({ system })) };
+
 export function renovation({ flat, up, cores, beyond, line, level, OVER, UNDER, PEIL }) {
   const old = (...rows) => rows.flat().map((r) => ({ ...r, state: 'existing' }));
   const OWN = ['Eigen principedetail voor verbouw. Maten zijn gangbare maten, geen berekening. Meet de bestaande constructie in voordat je dit detail gebruikt.', 'Own principle detail for renovation. Its sizes are common ones, not the outcome of a calculation. Survey the existing structure before using this detail.'];

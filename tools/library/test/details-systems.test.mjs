@@ -1,4 +1,4 @@
-// Serial housing: one house, thirty places, four building systems.
+// Serial housing: one house, twenty-nine places, four building systems.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadLibrary } from '../build.mjs';
@@ -21,28 +21,43 @@ const partsIn = (place, system) => {
 
 test('every place in the house has one detail in every system, under one name and number', () => {
   const places = [...new Set(housing.map((d) => d.place))];
-  assert.equal(places.length, 30);
+  assert.equal(places.length, 29);
   for (const place of places) {
     const here = housing.filter((d) => d.place === place);
     for (const system of SYSTEMS) assert.equal(here.filter((d) => d.systems.some((s) => s.system === system)).length, 1, `${place}: ${system}`);
     assert.equal(new Set(here.map((d) => d.number + JSON.stringify(d.names))).size, 1, place);
   }
-  assert.equal(new Set(housing.map((d) => d.number)).size, 30);
+  assert.equal(new Set(housing.map((d) => d.number)).size, 29);
   assert.deepEqual([Object.keys(SYSTEM_NAMES.nl), Object.keys(SYSTEM_NAMES.en)], [SYSTEMS, SYSTEMS]);
 });
 
-test('the steel hall has twelve details, each at a place and with a number of its own', () => {
+test('the steel hall has one detail at each of its twelve places, for every roof and facade', () => {
   const steel = halls.filter((d) => d.systems.some((s) => s.system === 'staal'));
   assert.deepEqual(['place', 'number'].map((key) => new Set(steel.map((d) => d[key])).size), [12, 12]);
-  assert.equal(steel.length, 12);
+  assert.equal(steel.length, 29);
+  assert.equal(new Set(steel.map((d) => `${d.place} ${d.roof} ${d.facade}`)).size, 29);
+  for (const roof of ['hellend', 'plat']) for (const facade of ['sandwich', 'binnendoos']) {
+    const here = steel.filter((d) => (!d.roof || d.roof === roof) && (!d.facade || d.facade === facade));
+    assert.equal(new Set(here.map((d) => d.place)).size, 12);
+    assert.equal(here.length, 12, `${roof}, ${facade}`);
+  }
+});
+
+test('a hall is built of what its roof and facade ask for', () => {
+  const uses = (d, part) => d.components.some((c) => c.type.includes(`/${part}`));
+  for (const d of halls) {
+    if (d.facade) assert.deepEqual([uses(d, 'sandwichpaneel/types/gevel-'), uses(d, 'binnendoos')], [d.facade === 'sandwich', d.facade === 'binnendoos'], d.id);
+    if (d.roof) assert.deepEqual([uses(d, 'dakplaat/types/langs-35') || uses(d, 'dakplaatgolf/types/dwars-35'), uses(d, 'dakplaat/types/langs-106') || uses(d, 'dakplaatgolf/types/dwars-106')], [d.roof === 'hellend', d.roof === 'plat'], d.id);
+    if (d.roof === 'plat') assert.ok(!uses(d, 'spantligger/') && !uses(d, 'dakgoot/') && !uses(d, 'gordinglengte/types/c200'), d.id);
+  }
 });
 
 test('every place in a renovation has one detail for every existing floor', () => {
   const places = [...new Set(renovation.map((d) => d.place))];
-  assert.equal(places.length, 10);
+  assert.equal(places.length, 11);
   for (const place of places) {
     const here = renovation.filter((d) => d.place === place);
-    assert.deepEqual(here.map((d) => d.systems[0].system).sort(), [...FLOORS].sort(), place);
+    assert.deepEqual(here.flatMap((d) => d.systems.map((s) => s.system)).sort(), [...FLOORS].sort(), place);
     assert.equal(new Set(here.map((d) => d.number + JSON.stringify(d.names))).size, 1, place);
   }
   assert.deepEqual([Object.keys(FLOOR_NAMES.nl), Object.keys(FLOOR_NAMES.en)], [FLOORS, FLOORS]);
@@ -52,7 +67,10 @@ test('a renovation shows what is there and what is new, in the kind of its floor
   const own = { balklaag: /houten-deel\/types\/71x196|vloerdelen/, breedplaat: /breedplaat-50/, kanaalplaat: /kanaalplaat-200/, gestort: /vloer-200/ };
   for (const d of renovation) {
     const old = [...d.components, ...d.behind].filter((c) => c.state === 'existing');
-    assert.ok(old.some((c) => own[d.systems[0].system].test(c.type)), `${d.id} lacks its floor`);
+    // One detail that serves every kind of floor shows the hollow-core slab, and its text says so.
+    const kind = d.systems.length > 1 ? 'kanaalplaat' : d.systems[0].system;
+    if (d.systems.length > 1) assert.match(d.text?.[0]?.text ?? JSON.stringify(d), /kanaalplaatvloer/);
+    assert.ok(old.some((c) => own[kind].test(c.type)), `${d.id} lacks its floor`);
     assert.ok(d.components.some((c) => !c.state), `${d.id} has nothing new`);
     // What is taken away does not lie over what is new.
     for (const [a, b, c, e] of d.demolished ?? []) assert.ok(a < c && b < e && a >= d.frame[0] && c <= d.frame[2] && b >= d.frame[1] && e <= d.frame[3], `${d.id}: demolition outside the frame`);

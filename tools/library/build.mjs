@@ -275,7 +275,7 @@ function writeDist(library, derived, target) {
   const details = library.details.map(({ file, text, detail }) => {
     const base = `details/${detail.id}/${detail.version}`;
     return {
-      id: detail.id, path: detail.path, version: detail.version, number: detail.number, ...(detail.place ? { place: detail.place, systems: detail.systems } : {}), subject: detail.subject, status: detail.status, license: detail.license,
+      id: detail.id, path: detail.path, version: detail.version, number: detail.number, ...(detail.place ? { place: detail.place, systems: detail.systems } : {}), ...(detail.roof ? { roof: detail.roof } : {}), ...(detail.facade ? { facade: detail.facade } : {}), subject: detail.subject, status: detail.status, license: detail.license,
       names: Object.fromEntries(detail.names.map((n) => [n.language, n.text])),
       descriptions: Object.fromEntries(detail.descriptions.map((n) => [n.language, n.text])),
       families: familiesOf(detail.source),

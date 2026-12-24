@@ -87,8 +87,8 @@ test('every detail stands at 1:5, or a large one of a hall at 1:10, on a sheet t
     const texts = sheet.texts.map((t) => t.text);
     for (const word of [detail.names[0].text, detail.number, `1:${detail.scale}`, sheet.name, wordsOf(detail, 'Bouwkundig').view[1], 'OpenAEC Foundation']) assert.ok(texts.includes(word), word);
   }
-  // One number per place; the same place in another building system is another detail.
-  const own = details.map(({ detail }) => `${detail.number} ${detail.systems?.map((s) => s.system).join('+') ?? ''}`);
+  // One number per place; the same place in another building system, or in a hall with another roof or facade, is another detail.
+  const own = details.map(({ detail }) => `${detail.number} ${detail.systems?.map((s) => s.system).join('+') ?? ''}${/^hal-/.test(detail.id) ? detail.id.match(/(-plat)?(-binnendoos)?$/)[0] : ''}`);
   assert.equal(new Set(own).size, details.length);
 });
 

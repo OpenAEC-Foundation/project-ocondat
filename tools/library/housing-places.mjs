@@ -12,7 +12,8 @@ const PLACES = [
   ['fundering-woningscheiding', 'Fundering met woningscheidende wand', 'Foundation with party wall', own('fundering-ks-woningscheiding', (s) => `fundering-${s}-woningscheiding`)],
   ['fundering-voordeur', 'Fundering bij de voordeur', 'Foundation at the front door', same('fundering-ks-voordeur')],
   ['fundering-schuifpui', 'Fundering bij de schuifpui', 'Foundation at the sliding door', same('fundering-schuifpui')],
-  ['fundering-aanbouw', 'Fundering van de aanbouw tegen de woning', 'Foundation of the extension against the house', same('fundering-aanbouw-woning')],
+  // D-06 has gone to the extensions, under renovation. The other places keep their number.
+  null,
   ['verdiepingsvloer-langsgevel', 'Verdiepingsvloer met langsgevel', 'Storey floor with long facade', own('verdiepingsvloer-ks-langsgevel', (s) => `verdiepingsvloer-${s}-langsgevel`)],
   ['verdiepingsvloer-kopgevel', 'Verdiepingsvloer met kopgevel', 'Storey floor with gable wall', own('verdiepingsvloer-ks-kopgevel', (s) => `verdiepingsvloer-${s}-kopgevel`)],
   ['verdiepingsvloer-woningscheiding', 'Verdiepingsvloer met woningscheidende wand', 'Storey floor with party wall', own('verdiepingsvloer-ks-woningscheiding', (s) => `verdiepingsvloer-${s}-woningscheiding`)],
@@ -41,7 +42,7 @@ const PLACES = [
 
 /** What the place gives a detail: its name, its number and the systems it is drawn for. */
 export const placeOf = (id, { cast = false } = {}) => {
-  const at = PLACES.findIndex(([, , , details]) => details[id]);
+  const at = PLACES.findIndex((p) => p?.[3][id]);
   if (at < 0) throw new Error(`${id} has no place in the house`);
   const [place, nl, en, details] = PLACES[at];
   return { place, number: `D-${String(at + 1).padStart(2, '0')}`, names: [nl, en], systems: details[id].map((system) => ({ system, ...(system === CAST && cast ? { values: [{ parameter: 'binnenblad', number: 2 }] } : {}) })) };

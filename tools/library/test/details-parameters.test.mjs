@@ -209,9 +209,56 @@ test('a storey floor can be an apartment slab or one with pipe grooves, as thick
   }
 });
 
+test('a storey floor can be a precast plank with a topping, in the place of the hollow-core slab', () => {
+  const box = (parts) => { const all = parts.flatMap((p) => p.profiles.flatMap((q) => q.loops.flat())); return [0, 1].flatMap((k) => [Math.min(...all.map((q) => q[k])), Math.max(...all.map((q) => q[k]))]).map(Math.round); };
+  const list = library.details.filter(({ detail }) => detail.parameters?.some((p) => p.name === 'vloersoort'));
+  assert.ok(list.length >= 3, `${list.length}`);
+  for (const { detail } of list) {
+    const thickness = detail.parameters.find((p) => p.name === 'vloer');
+    for (const { value: vloer } of thickness ? offered(thickness, settled(detail, { vloersoort: 3 })) : [{ value: 200 }]) {
+      const [hollow, plank] = [0, 3].map((vloersoort) => make(detail, { vloersoort, vloer }).parts);
+      const of = (parts, name) => parts.filter((p) => p.component.type.includes(`/betonlaag/types/${name}`));
+      const [shell, topping] = [of(plank, 'breedplaat-60'), of(plank, `druklaag-${vloer - 60}`)];
+      assert.ok(shell.length && shell.length === topping.length, `${detail.id}, ${vloer}`);
+      assert.ok(!plank.some((p) => /\/kanaal\/|kanaalplaat-/.test(p.component.type)), detail.id);
+      assert.deepEqual(box([...shell, ...topping]), box(of(hollow, 'kanaalplaat-')), `${detail.id}, ${vloer}`);
+    }
+  }
+});
+
 test('the inner leaf can be precast concrete of 100', () => {
   for (const id of ['fundering-ks-langsgevel', 'verdiepingsvloer-ks-langsgevel', 'verdiepingsvloer-ks-kopgevel']) {
     const { parts } = make(find(id), { binnenblad: 3, wanddikte: 100 });
     assert.ok(parts.some((p) => p.component.type.endsWith('/wand-prefab-100')) && !parts.some((p) => p.component.type.includes('/kalkzandsteen-')), id);
   }
+});
+
+const spanOf = (p, k) => { const v = p.profiles.flatMap((q) => q.loops.flat()).map((q) => q[k]); return [Math.min(...v), Math.max(...v)]; };
+
+test('the reveal of a window is 60 mm and follows its choice', () => {
+  for (const wall of ['ks', 'hsb', 'clt']) for (const [place, part, k] of [['onderdorpel', '/onderdorpel-', 0], ['bovendorpel', '/bovendorpel-', 0], ['stijl', '/stijl-', 1]]) {
+    const detail = find(`kozijn-${wall}-${place}`);
+    assert.equal(detail.parameters.find((p) => p.name === 'negge').default, 60, detail.id);
+    const at = (negge) => spanOf(make(detail, { negge }).parts.find((p) => p.component.type.includes(part)), k);
+    for (const negge of [70, 80, 110]) assert.ok(Math.abs(Math.abs(at(negge)[0] - at(60)[0]) - (negge - 60)) < 0.01, `${detail.id} ${negge}`);
+  }
+});
+
+test('triple glazing gets a thinner bead that closes the rebate, in every window', () => {
+  const beads = library.details.filter(({ detail }) => detail.parameters?.some((p) => p.name === 'beglazing') && /^kozijn-.*(onderdorpel|bovendorpel|stijl)$/.test(detail.id));
+  assert.ok(beads.length >= 9);
+  for (const { detail } of beads) {
+    const bead = (beglazing) => make(detail, { beglazing }).parts.find((p) => p.component.type.includes('/houten-deel/') && /17x(15|21)$/.test(p.component.type));
+    assert.match(bead(0).component.type, /17x21$/, detail.id);
+    assert.match(bead(1).component.type, /17x15$/, detail.id);
+  }
+});
+
+test('the long edge of a hollow-core slab at the stairwell is closed with a filler block', () => {
+  const { parts } = make(find('verdiepingsvloer-ks-trapgat'), {});
+  const block = parts.find((p) => p.component.type.includes('/vulblok/'));
+  const slab = parts.find((p) => p.component.type.includes('/kanaalplaat-'));
+  assert.ok(block && slab);
+  assert.deepEqual(spanOf(block, 1), spanOf(slab, 1));
+  assert.ok(!make(find('verdiepingsvloer-ks-trapgat'), { overspanning: 0 }).parts.some((p) => p.component.type.includes('/vulblok/')));
 });

@@ -170,7 +170,7 @@ const SHEETS = 'https://vbi.nl/wp-content/uploads/';
 /** The floors that do not come from Open PDF Studio. */
 const MORE = [
   { id: 'breedplaatvloer', name: ['Breedplaatvloer', 'Lattice girder plank floor'], text: ['Dunne prefab plaat met tralieliggers als blijvende bekisting; de rest wordt op de bouw gestort.', 'Thin precast plank with lattice girders as permanent formwork; the rest is cast on site.'],
-    types: [plank(50, 200), plank(60, 250), plank(70, 280), plank(100, 320)], source: DRAWN, rights: 'own', lod: 300,
+    types: [plank(50, 200), plank(60, 200), plank(60, 250), plank(60, 260), plank(60, 320), plank(70, 280), plank(100, 320)], source: DRAWN, rights: 'own', lod: 300,
     sources: [{ name: '3BM-bibliotheek, bekistingsplaatvloeren', consulted: own3bm.consulted, use: 'De plaatdikten 50, 70 en 100' }],
     note: 'De plaatdikten komen uit de bron of zijn gangbaar. De totale dikte, de breedte van 2400 en de plaats van de tralieliggers zijn voorbeelden; de constructeur en de leverancier bepalen ze.' },
   { id: 'bollenplaatvloer', name: ['Bollenplaatvloer', 'Bubble deck floor'], text: ['Breedplaatvloer met holle kunststof bollen, die gewicht besparen; ook bekend als Bubbledeck.', 'Plank floor with hollow plastic balls that save weight; also known as Bubbledeck.'],
