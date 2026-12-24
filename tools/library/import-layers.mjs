@@ -299,7 +299,7 @@ const FAMILIES = [
   ])),
   // A pitched roof: battens, tiles, gutter and what the roof stands on.
   layered('lat', 'Tengel en panlat', 'Counter batten and batten', ['Lat in de lengte gezien; de lengte is vrij.', 'Batten seen lengthwise; its length is free.'], 'IfcMember', [['tengel-25', 'Tengel', 'Counter batten', 25, 'hout-vuren-c18'], ['panlat-22', 'Panlat', 'Tile batten', 22, 'hout-vuren-c18']]),
-  sections('panlat', 'Panlat en tengel in doorsnede', 'Batten in section', ['Lat', 'Batten'], ['Lat van het pannendak, dwars doorgesneden.', 'Batten of the tiled roof, cut across.'], 'IfcMember', [[50, 22, 'hout-vuren-c18'], [50, 25, 'hout-vuren-c18'], [50, 37, 'hout-vuren-c18']]),
+  sections('panlat', 'Panlat en tengel in doorsnede', 'Batten in section', ['Lat', 'Batten'], ['Lat van het pannendak, dwars doorgesneden.', 'Batten of the tiled roof, cut across.'], 'IfcMember', [[50, 22, 'hout-vuren-c18'], [50, 25, 'hout-vuren-c18'], [50, 30, 'hout-vuren-c18'], [50, 37, 'hout-vuren-c18']]),
   shaped('dakpan', 'Dakpan', 'Roof tile', ['Keramische golfpan in doorsnede met zijn neus, sluiting en wel; in de lengte met een latafstand van 312 mm en dwars met een dekkende breedte van 202 mm.', 'Clay pantile in section with its nib, lock and cover; lengthwise for battens 312 mm apart and across for a cover of 202 mm.'], 'IfcCovering', [
     ['lengte-382', 'Dakpan', 'Roof tile', 'keramiek-dakpan', downhill, [rollLine], laid], ['dwars-202', 'Dakpan, dwars', 'Roof tile, across', 'keramiek-dakpan', across, undefined, laid],
     ['gevelpan-rechts', 'Gevelpan', 'Verge tile', 'keramiek-dakpan', verge, undefined, laid], ['nokvorst-225', 'Nokvorst', 'Ridge tile', 'keramiek-dakpan', ridgeTile, undefined, { step: TILE.ridgeTile.step }],
