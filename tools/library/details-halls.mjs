@@ -234,7 +234,7 @@ export function halls({ flat, up, beyond, line, OVER, UNDER, PEIL, GRADE, level 
           sand(L, R, -1450, -1200), sand(L, -800, -1200, -380), sand(-800, -300, -800, -380), sand(800, R, -1200, -380), sand(300, 800, -800, -380), sand(L, -160, -380, -350), sand(160, R, -380, -350),
           ...pad(-300, 600, 0), ...floor(L, -160), ...floor(160, R), ...mesh(L, -160), ...mesh(160, R), ...[[-160, -4.25], [4.25, 160]].map(([a, b]) => cast(a, b, -330, 0, { mark: ['aanstorten na het stellen', 'cast after setting'] })),
           flat('membrane', 'strook/mortel-30', -160, -380, 320), flat('structure', 'staalligger/plaat-20', -160, -350, 320, { mark: ['voetplaat 20 mm', 'base plate 20 mm'] }), up('structure', 'staalligger/hea300-lijfdikte', -4.25, -330, 1500), ...anchors(-80, 80),
-          flat('structure', 'schetsplaat/200x260x12', 4.25, 200), flat('structure', 'schetsplaat/gaffel-m24', px, py, null, { rotation: turn }), flat('structure', 'trekstang/m24', mm(px + 100 * c + 12 * s), mm(py + 100 * s - 12 * c), 1500, { rotation: turn }),
+          flat('structure', 'schetsplaat-gaffel/200x260x12', 4.25, 200), flat('structure', 'schetsplaat-gaffel/gaffel-m24', px, py, null, { rotation: turn }), flat('structure', 'trekstang/m24', mm(px + 100 * c + 12 * s), mm(py + 100 * s - 12 * c), 1500, { rotation: turn }),
         ],
         behind: [beyond('structure', 'staalprofiel/hea300', 'bottom', 'y', -150, 0, 1170)],
         levels: [PEIL('betonlaag-1'), UNDER('staalligger-1', 'voetplaat', 'base plate'), OVER('poer-1', 'poer', 'pad'), UNDER('poer-2', 'fundering', 'foundation')],

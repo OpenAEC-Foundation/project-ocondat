@@ -118,35 +118,33 @@ const spread = (loop, k) => loop.map((q) => q[k]);
 /** A model is made of outlines that run counterclockwise. */
 const areaOf = (loop) => loop.reduce((sum, [x, y], i) => { const [p, q] = loop[(i + 1) % loop.length]; return sum + x * q - p * y; }, 0);
 const areaIn = (material, loop, holes = []) => ({ material, loops: [areaOf(loop) < 0 ? loop.toReversed() : loop, ...holes.map((l) => (areaOf(l) > 0 ? l.toReversed() : l))] });
-const coresOf = (floor, prefix, id, names, change = (cores) => ({ cores, more: [] })) => typesOf(floor).filter((n) => new RegExp(`/${prefix}-(200|260|320)$`).test(n.path)).flatMap(({ path, attributes }) => {
-  const h = Number(path.split('-').pop());
+const coresOf = (floor, prefix, id, names, change = (cores) => ({ cores, more: [] })) => typesOf(floor).filter((n) => new RegExp(`/${prefix}-(200|260|320)(-s240)?$`).test(n.path)).flatMap(({ path, attributes }) => {
+  const h = Number(path.match(/-(\d+)(?:-s240)?$/)[1]);
   const [outline, ...holes] = attributes['openaec::library::shape'].regions[0].loops;
   const right = Math.max(...spread(outline, 0));
   const place = ([x, y]) => [x - right, y + h / 2].map((v) => Number(v.toFixed(1)) + 0);
   const all = holes.map((l) => l.map(place)).filter((l) => Math.min(...spread(l, 0)) > -830).sort((a, b) => b[0][0] - a[0][0]);
   const edge = outline.map(place).filter(([x, y]) => x > -40 && y >= 20).sort((a, b) => a[1] - b[1]);
   const [low, high] = [Math.min(...spread(all[0], 1)), Math.max(...spread(all[0], 1))];
-  const made = change(all, h);
-  if (!made) return [];
+  const made = change(all, h, outline.map(place));
   return [
     { id: `zij-${id}${h}`, name: `Kanalen, ${names[0]} ${h}`, english: `Cores of ${names[1]} ${h}`, values: { material: 'lucht' }, shape: { regions: [...made.cores.map((l) => areaIn('lucht', l)), areaIn('lucht', [[0, h], ...edge.toReversed(), [0, 20]]), areaIn('lucht', [[-10, 0], [0, 0], [0, 10]]), ...made.more] } },
     { id: `kop-${id}${h}`, name: `Kanalen in de lengte, ${names[0]} ${h}`, english: `Cores lengthwise, ${names[1]} ${h}`, values: { material: 'lucht' }, shape: { regions: [areaIn('lucht', [[-820, low], [0, low], [0, high], [-820, high]])] } },
   ];
 });
 const round = (cx, cy, r) => Array.from({ length: 24 }, (_, i) => [cx + r * Math.cos((i * Math.PI) / 12), cy + r * Math.sin((i * Math.PI) / 12)].map((v) => Number(v.toFixed(1)) + 0));
-/** A groove for pipes in the top of the slab, 240 wide, filled with concrete on site; the cores in its way are left out. */
-const GROOVE = { 200: 100, 260: 120 };
-const grooved = (cores, h) => {
-  const deep = GROOVE[h];
-  if (!deep) return null;
-  const [a, b] = [-520, -280];
+/** The groove for pipes in the top of the slab, as the library has it, with two pipes in it and filled with concrete on site. */
+const grooved = (cores, h, outline) => {
+  const groove = outline.filter(([x, y]) => x < -100 && x > -1000 && y < h && y > h / 3);
+  const [a, b] = [Math.min(...spread(groove, 0)), Math.max(...spread(groove, 0))];
+  const deep = h - groove[0][1];
   const pipes = [round(a + 70, h - deep + 48, 37.5), round(b - 60, h - deep + 28, 16)];
-  return { cores: cores.filter((l) => Math.max(...spread(l, 0)) < a - 15 || Math.min(...spread(l, 0)) > b + 15), more: [areaIn('beton-tpg', [[a, h - deep], [b, h - deep], [b, h], [a, h]], pipes), ...pipes.map((l) => areaIn('lucht', l))] };
+  return { cores, more: [areaIn('beton-tpg', [[a, h - deep], [b, h - deep], [b, h], [a, h]], pipes), ...pipes.map((l) => areaIn('lucht', l))] };
 };
 const CORES = [
   ...coresOf('kanaalplaatvloer', 'kp', '', ['kanaalplaat', 'slab']),
   ...coresOf('appartementenvloer', 'app', 'app-', ['appartementenvloer', 'apartment slab']),
-  ...coresOf('kanaalplaatvloer', 'kp', 'leiding-', ['leidingplaatvloer', 'slab with pipe grooves'], grooved),
+  ...coresOf('leidingplaatvloer', 'lp', 'leiding-', ['leidingplaatvloer', 'slab with pipe grooves'], grooved),
 ];
 
 /**
@@ -460,7 +458,7 @@ const FAMILIES = [
   })() },
   sections('poer', 'Poer', 'Pad footing', ['Poer', 'Pad footing'], ['Betonnen poer of voet onder een kolom, in doorsnede. De maten zijn een voorbeeld.', 'Concrete pad or footing below a column, in section. Its sizes are an example.'], 'IfcFooting', [[860, 420, 'beton-tpg'], [600, 420, 'beton-tpg'], [1600, 400, 'beton-tpg']]),
   layered('trekstang', 'Trekstang', 'Tie rod', ['Ronde stang van een windverband in de lengte gezien; de lengte is vrij.', 'Round rod of a bracing seen lengthwise; its length is free.'], 'IfcMember', [['m24', 'Trekstang M24', 'Tie rod M24', 24, 'staal-s235']]),
-  shaped('schetsplaat', 'Schetsplaat', 'Gusset plate', ['Plaat aan de kolom waar een windverband op aansluit, met de gaffel van de stang.', 'Plate on the column that takes a bracing, with the fork of its rod.'], 'IfcPlate', [
+  shaped('schetsplaat-gaffel', 'Schetsplaat met gaffel', 'Gusset plate with fork', ['Plaat aan de kolom waar een windverband op aansluit, met de gaffel van de stang.', 'Plate on the column that takes a bracing, with the fork of its rod.'], 'IfcPlate', [
     ['200x260x12', 'Schetsplaat 200 x 260 x 12', 'Gusset plate 200 x 260 x 12', 'staal-aanzicht', [[0, 0], [90, 0], [200, 110], [200, 200], [140, 260], [0, 260]]],
     ['gaffel-m24', 'Gaffel M24 met pen', 'Fork M24 with pin', 'staal-s235', [ccw([[-30, -30], [35, -30], [70, -20], [110, -20], [110, 20], [70, 20], [35, 30], [-30, 30]]), arc(0, 0, 13, 345, 0, 24)]],
   ]),

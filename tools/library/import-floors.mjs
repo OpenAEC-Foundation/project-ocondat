@@ -151,6 +151,22 @@ const PERIODS = {
   siegwartvloer: { from: 1900, about: true, historic: true, note: ['Alleen in bestaande gebouwen. Het laatste jaar van toepassing staat niet in de bron.', 'Only in existing buildings. The source does not give the last year of use.'] },
 };
 const DRAWN = 'OpenAEC Library, eigen tekening';
+
+/** Depth of the groove for pipes per depth of the slab, and where the middle of each width lies; the cores in its way are left out. */
+const GROOVE = { 200: { deep: 100, widths: [240] }, 260: { deep: 120, widths: [140, 240, 340, 440] } };
+const MIDDLE = { 140: 157, 240: 198, 340: 157, 440: 157 };
+/** A hollow core slab with a groove in its top, made from the section of the slab without it. */
+function grooved(h, wide) {
+  const slab = source.families.find((f) => f.id === 'kanaalplaatvloer').variants.find((v) => v.h === h && !/pasplaat/i.test(v.label));
+  const [{ loops: [outline, ...cores] }] = shapeOf(slab).regions;
+  const { deep } = GROOVE[h];
+  const [a, b, top] = [MIDDLE[wide] - wide / 2, MIDDLE[wide] + wide / 2, h / 2];
+  const at = outline.findIndex(([, y], i) => y === top && outline[(i + 1) % outline.length][1] === top);
+  const cutOut = [...outline.slice(0, at + 1), [b, top], [b, top - deep], [a, top - deep], [a, top], ...outline.slice(at + 1)];
+  const left = cores.filter((l) => Math.max(...l.map((p) => p[0])) < a - 15 || Math.min(...l.map((p) => p[0])) > b + 15);
+  return { id: `lp-${h}-s${wide}`, name: `Leidingplaatvloer ${h}, sleuf ${wide} × ${deep}`, aliases: [`LPV ${h}`, `leidingplaat ${h}`, `leidingvloer ${h}`], values: { b: slab.w, h }, shape: { regions: cut([{ material: 'concrete', loops: [cutOut, ...left] }]) } };
+}
+const SHEETS = 'https://vbi.nl/wp-content/uploads/';
 /** The floors that do not come from Open PDF Studio. */
 const MORE = [
   { id: 'breedplaatvloer', name: ['Breedplaatvloer', 'Lattice girder plank floor'], text: ['Dunne prefab plaat met tralieliggers als blijvende bekisting; de rest wordt op de bouw gestort.', 'Thin precast plank with lattice girders as permanent formwork; the rest is cast on site.'],
@@ -175,6 +191,12 @@ const MORE = [
     types: from3bm('combinatievloer'), lod: 350, note: 'Twee liggers met één vulelement, zonder de druklaag. De bron noemt de warmteweerstanden, maar niet welke vorm erbij hoort; de vorm met meer isolatie heeft hier de hogere waarde gekregen.' },
   { id: 'appartementenvloer', name: ['Appartementenvloer', 'Apartment hollow core slab'], text: ['Kanaalplaat met kleine, hoog liggende kanalen, zodat er leidingen in de onderzijde passen.', 'Hollow core slab with small cores placed high, so that services fit in the underside.'],
     types: from3bm('appartementenvloer'), lod: 350 },
+  { id: 'leidingplaatvloer', name: ['Leidingplaatvloer', 'Hollow core slab with pipe groove'], text: ['Kanaalplaat met een sleuf in de bovenzijde voor leidingen; de sleuf wordt op de bouw volgestort. Ook leidingvloer.', 'Hollow core slab with a groove in its top for pipes; the groove is filled with concrete on site.'],
+    types: Object.entries(GROOVE).flatMap(([h, { widths }]) => widths.map((wide) => grooved(Number(h), wide))), preview: 'lp-260-s240', source: 'Open PDF Studio, doorsneden van vloeren', lod: 300,
+    sources: [{ name: `Open PDF Studio (uitgave ${source.commit}), js/symbols/data/vbi-vloeren.js`, url: source.url, consulted: source.consulted, use: 'De doorsnede van de kanaalplaat zonder sleuf' },
+      { name: 'VBI, productblad Leidingvloer 260', url: `${SHEETS}2024/03/PDB11-015-Leidingvloer_260.pdf`, consulted: '2026-12-24', use: 'De sleufdiepte van 120 en de sleufbreedten bij 260' },
+      { name: 'Officiële publicatie exb-2016-18554, leidingvloer 200', url: 'https://repository.officiele-overheidspublicaties.nl/externebijlagen/exb-2016-18554/currentItem', consulted: '2026-12-24', use: 'De sleufdiepte van 100 bij 200' }],
+    note: 'Getekend zonder leidingen en zonder het beton dat later in de sleuf komt. De plaats van de sleuf, de sleufbreedte bij 200 en de kanalen die bij de sleuf vervallen zijn een voorbeeld; de leverancier bepaalt ze.' },
   { id: 'massieve-plaatvloer', name: ['Massieve plaatvloer', 'Solid precast slab'], text: ['Prefab betonplaat zonder kanalen.', 'Precast concrete slab without cores.'], types: from3bm('massieveplaatvloer'), lod: 350 },
   { id: 'siegwartvloer', name: ['Siegwartvloer', 'Siegwart floor'], text: ['Holle betonbalken naast elkaar, een vloer die in bestaande gebouwen voorkomt.', 'Hollow concrete beams side by side, a floor found in existing buildings.'], types: from3bm('siegwartvloer'), lod: 300 },
 ];

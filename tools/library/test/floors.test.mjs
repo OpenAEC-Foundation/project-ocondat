@@ -8,7 +8,7 @@ import { build, shapeOf } from '../import-floors.mjs';
 
 const library = (path) => readFileSync(new URL(`../../../library/${path}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 
-const ALL = ['kanaalplaatvloer', 'isolatieplaatvloer', 'ps-isolatievloer', 'breedplaatvloer', 'bollenplaatvloer', 'tt-plaatvloer', 'staalplaatbetonvloer', 'ribbenvloer', 'combinatievloer', 'appartementenvloer', 'massieve-plaatvloer', 'siegwartvloer'];
+const ALL = ['kanaalplaatvloer', 'isolatieplaatvloer', 'ps-isolatievloer', 'breedplaatvloer', 'bollenplaatvloer', 'tt-plaatvloer', 'staalplaatbetonvloer', 'ribbenvloer', 'combinatievloer', 'appartementenvloer', 'leidingplaatvloer', 'massieve-plaatvloer', 'siegwartvloer'];
 
 test('a size becomes regions with holes and loose lines, centred with y up', () => {
   const square = (x, y, s) => [x, y, x + s, y, x + s, y + s, x, y + s];
@@ -46,7 +46,7 @@ test('every floor size has a shape that fits its width and depth', () => {
       assert.ok(area > 0 && area <= values.b * values.h, type.name);
     }
   }
-  assert.equal(sizes, 110);
+  assert.equal(sizes, 115);
 });
 
 test('loose pieces that meet end to end become one outline', () => {

@@ -30,6 +30,7 @@ const steel = make('fasteners', 'bevestigingsmiddelen', null, 'staal');
 const climb = make('stairs', '24-trappen', '24', ZINC);
 const guard = make('stairs', '34-balustrades', '34', STEEL);
 const fence = make('furniture', 'terrein', '90', ZINC);
+const temporary = make('site', 'terrein', '90', ZINC);
 const fitting = make('windows', '31-kozijnen', '31', STEEL);
 const profile = (corners) => { const n = node('doorsnede', 'outline', { loops: corners }); return { ...n, inputs: [...n.inputs, { name: 'keep', expression: 'true' }] }; };
 const arc = (rx, rz, from, to, n = 24, [x, z] = [0, 0]) => Array.from({ length: n + 1 }, (_, i) => ((from + ((to - from) * i) / n) * Math.PI) / 180).map((a) => [`${x} + ${Math.cos(a).toFixed(6)} * (${rx})`, `${z} + ${Math.sin(a).toFixed(6)} * (${rz})`]);
@@ -165,7 +166,7 @@ const FENCES = [
   fence('staafmathekwerk', ['Dubbelstaafmathekwerk', 'Double-wire mesh fence'], ['Hekwerk van gelaste staafmatten met dubbele horizontale draden.', 'Fence of welded mesh panels with double horizontal wires.'], 'IfcRailing', PANEL,
     [posts(60, 40, 'h + 50'), bars('draad', 'z', 6, { at: `-${down('(b - 80) / 100')} * 50`, from: 50, to: 'h', count: `${down('(b - 80) / 100')} + 1`, step: 100 }, ZINC), [-7, 7].map((y, i) => bars(`dwarsdraad-${i + 1}`, 'x', 8, { at: 80, from: '30 - b / 2', to: 'b / 2 - 30', count: `${down('(h - 100) / 200')} + 1`, step: 200, y }, ZINC))],
     [1230, 1830, 2030].map((h) => type(`Dubbelstaafmathekwerk ${h}`, `Double-wire mesh fence ${h}`, { h }, [`${h}`, 'staafmathek', 'terreinhek', 'gaashekwerk'], `h${h}`)), `${SHAPE} De verticale draden staan voor de leesbaarheid 100 mm uit elkaar; in een echte mat is dat 50 mm. ${GROUND}`, { paal: GREEN, draad: GREEN, 'dwarsdraad-1': GREEN, 'dwarsdraad-2': GREEN }),
-  fence('bouwhek', ['Bouwhek', 'Site fence panel'], ['Verplaatsbaar hek van buis en draad in twee betonvoeten.', 'Movable panel of tube and wire in two concrete feet.'], 'IfcRailing', [B, H],
+  temporary('bouwhek', ['Bouwhek', 'Site fence panel'], ['Verplaatsbaar hek van buis en draad in twee betonvoeten.', 'Movable panel of tube and wire in two concrete feet.'], 'IfcRailing', [B, H],
     [[-1, 1].map((s, i) => bars(`staander-${i + 1}`, 'z', 42, { at: `${s} * (b / 2 - 21)`, from: 20, to: 'h' }, ZINC)), [150, 'h - 21'].map((z, i) => bars(`ligger-${i + 1}`, 'x', 30, { at: z, from: '42 - b / 2', to: 'b / 2 - 42' }, ZINC)), bars('draad', 'z', 4, { at: `-${down('(b - 100) / 120')} * 60`, from: 150, to: 'h - 21', count: `${down('(b - 100) / 120')} + 1`, step: 120 }, ZINC), bars('dwarsdraad', 'x', 4, { at: '150 + (h - 171) / 7', from: '42 - b / 2', to: 'b / 2 - 42', count: 6, step: '(h - 171) / 7' }, ZINC), [-1, 1].map((s, i) => box(`voet-${i + 1}`, [`${s} * (b / 2 - 21) - 115`, `${s} * (b / 2 - 21) + 115`], [-350, 350], [0, 140], 'beton'))],
     [type('Bouwhek 3500 x 2000', 'Site fence panel 3500 x 2000', { b: 3500, h: 2000 }, ['3500x2000', 'bouwplaatshek', 'tijdelijk hekwerk'], '3500x2000')], SHAPE),
 ];
