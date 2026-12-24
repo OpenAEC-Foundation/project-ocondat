@@ -302,7 +302,7 @@ function writeDist(library, derived, target) {
       products,
       symbols,
       texts,
-      suppliers: known.map(({ id, name, url, logo, descriptions }) => ({ id, name, url, logo: `logos/${logo}`, descriptions })),
+      suppliers: known.map(({ id, name, url, logo, descriptions }) => ({ id, name, url, ...(logo ? { logo: `logos/${logo}` } : {}), descriptions })),
     };
     put(`api/v1/${code}/${edition}/index.json`, list);
     put(`api/v1/${code}/index.json`, list);
