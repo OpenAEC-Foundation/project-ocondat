@@ -49,6 +49,7 @@ ifcx-reference validate <nieuwe-map-3d>
 | hout, lijstwerk en plaatmateriaal uit de handel (`nl/28-hout`) | gemaakt met `import-wood.mjs`, naar het aanbod van een houthandel |
 | roosters, kleppen, dempers en luchtbehandelingskasten uit het aanbod van een leverancier (`nl/57-luchtbehandeling`) | gemaakt met `import-grilles.mjs` en `import-climate.mjs`; gedeelde vormen in `climate.mjs` |
 | balkonplaat, verhoogde vloer, kanteldeur, zonwering, vloerluik, pompput, zonnecollector, pergola en glijbaan | gemaakt met `import-exterior.mjs` |
+| afsluiters, regelkleppen, filters en meters met flenzen, hulpstukken voor rechthoekige kanalen, hulpstukken voor kabelladders en installatiebuis | gemaakt met `import-valves.mjs` |
 | hoogwerkers, bouwliften, betonmixer en vrachtwagen | gemaakt met `import-lifts.mjs` |
 | `nl/21-wanden/geveldrager`, `geveldrager-anker` | gemaakt met `import-masonry.mjs`; de vorm staat in `src/facade.mjs` |
 | `nl/spoor/*` | gemaakt met `import-track.mjs` uit `sources/rails/rails.json`: maten en massa volgens de leveranciers |
