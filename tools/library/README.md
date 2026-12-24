@@ -45,6 +45,10 @@ ifcx-reference validate <nieuwe-map-3d>
 | keukenkasten, extra sanitair, kantoormeubels, bijzondere deuren en lichtkoepels | gemaakt met `import-fittings.mjs` |
 | kranen met hun lastentabel | gemaakt met `import-cranes.mjs`, de tabellen staan in `sources/cranes` |
 | gevelsteiger, trappentoren en losse steigerdelen | gemaakt met `import-scaffold.mjs` |
+| zinken daken met fels of roef, en houten gevels: Zweeds rabat, bevelsiding, rabat en rhombus | gemaakt met `import-cladding.mjs` |
+| hout, lijstwerk en plaatmateriaal uit de handel (`nl/28-hout`) | gemaakt met `import-wood.mjs`, naar het aanbod van een houthandel |
+| roosters, kleppen, dempers en luchtbehandelingskasten uit het aanbod van een leverancier (`nl/57-luchtbehandeling`) | gemaakt met `import-grilles.mjs` en `import-climate.mjs`; gedeelde vormen in `climate.mjs` |
+| balkonplaat, verhoogde vloer, kanteldeur, zonwering, vloerluik, pompput, zonnecollector, pergola en glijbaan | gemaakt met `import-exterior.mjs` |
 | hoogwerkers, bouwliften, betonmixer en vrachtwagen | gemaakt met `import-lifts.mjs` |
 | `nl/21-wanden/geveldrager`, `geveldrager-anker` | gemaakt met `import-masonry.mjs`; de vorm staat in `src/facade.mjs` |
 | `nl/spoor/*` | gemaakt met `import-track.mjs` uit `sources/rails/rails.json`: maten en massa volgens de leveranciers |

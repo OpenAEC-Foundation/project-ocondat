@@ -291,7 +291,7 @@ const SERVICES = [
 
 export const FAMILIES = [...FOUNDATIONS, ...STRUCTURE, ...STAIRS, ...MASONRY, ...FASTENERS, ...FINISHES, ...SERVICES];
 
-const valueOf = ([parameter, v]) => ({ parameter, ...(typeof v === 'number' ? { number: v } : { text: v }) });
+const valueOf = ([parameter, v]) => ({ parameter, ...(typeof v === 'number' ? { number: v } : typeof v === 'boolean' ? { boolean: v } : { text: v }) });
 /** Colours of parts as red, green, blue and, if wanted, how much they shine; all from 0 to 1. */
 const finishes = (colours) => Object.entries(colours).map(([part, [r, g, b, shine]]) => ({ part, colour: [r, g, b], ...(shine === undefined ? {} : { shine }) }));
 export function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types, sources, note, colours, formulas = [], constraints = [], loadChart }) {
@@ -326,6 +326,7 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
         'openaec::library::type': { id: t.id, family: path, status: 'active', aliases: t.aliases, values: Object.entries(t.values).map(valueOf) },
         ...(t.classification ? { 'openaec::library::classification': t.classification } : {}),
         ...(t.shape ? { 'openaec::library::shape': t.shape } : {}),
+        ...(t.product ? { 'openaec::library::product': t.product } : {}),
         ...(t.colours ? { 'openaec::library::appearance': finishes(t.colours) } : {}),
       },
     }))],
