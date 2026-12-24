@@ -43,6 +43,9 @@ ifcx-reference validate <nieuwe-map-3d>
 | paalpoeren, kelkpoeren, keerwanden, raat- en plaatliggers, koudgevormde gordingen, brugdelen, vangrails en kolomverbindingen | gemaakt met `import-structures.mjs` |
 | lampen, lichtmasten, elektrische toestellen, klimaattechniek, pompen, vaten en brandkranen | gemaakt met `import-technical.mjs` |
 | keukenkasten, extra sanitair, kantoormeubels, bijzondere deuren en lichtkoepels | gemaakt met `import-fittings.mjs` |
+| kranen met hun lastentabel | gemaakt met `import-cranes.mjs`, de tabellen staan in `sources/cranes` |
+| gevelsteiger, trappentoren en losse steigerdelen | gemaakt met `import-scaffold.mjs` |
+| hoogwerkers, bouwliften, betonmixer en vrachtwagen | gemaakt met `import-lifts.mjs` |
 | `nl/21-wanden/geveldrager`, `geveldrager-anker` | gemaakt met `import-masonry.mjs`; de vorm staat in `src/facade.mjs` |
 | `nl/spoor/*` | gemaakt met `import-track.mjs` uit `sources/rails/rails.json`: maten en massa volgens de leveranciers |
 | `nl/28-draagconstructie/ligger-*`, `kolom-*` | gemaakt met `import-members.mjs` uit de staalprofielen van de bibliotheek |

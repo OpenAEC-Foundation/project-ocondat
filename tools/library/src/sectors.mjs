@@ -7,7 +7,7 @@ const BOTH = ['building', 'infra'];
 const INDOORS = ['building', 'mep'];
 
 const KINDS = {
-  profiles: BOTH, worldprofiles: BOTH, reinforcement: BOTH, beams: BOTH, columns: BOTH, foundations: BOTH, sheetpiles: BOTH, connections: BOTH,
+  profiles: BOTH, worldprofiles: BOTH, reinforcement: BOTH, beams: BOTH, columns: BOTH, foundations: BOTH, sheetpiles: BOTH, connections: BOTH, site: BOTH,
   track: INFRA, paving: INFRA, systems: BUILDING, walls: BUILDING, floors: BUILDING, roofs: BUILDING, windows: BUILDING, parts: BUILDING, timber: BUILDING, precast: BUILDING, masonry: BUILDING, stairs: BUILDING, fasteners: BUILDING, furniture: BUILDING,
   ventilation: MEP, plumbing: MEP, electrical: MEP, services: MEP,
 };
@@ -16,10 +16,10 @@ const FAMILIES = [
   [/^nl-(betonlaag|ballastlaag|aanvulling|stapelblok|betontegel|stelconplaat)$/, BOTH],
   [/^nl-(kokerligger-brug|kokerligger-brug-tweecellig|brugligger-(koker|i|u)|brugpijler-(hamerstuk|v)|brugjuk|landhoofd|brugoplegging-rubber)$/, INFRA],
   [/^nl-(poer-kelk|poer-kelk-opgezet|ligger-beton-i|dakligger-beton-zadel|kolom-beton-consoles|(c|z|sigma)-gording|hoedprofiel|kolomschoen|raatligger|cellenligger)$/, BUILDING],
-  [/^nl-(varkensrug|mobiele-kraan|betonmixer|veiligheidstourniquet)$/, BOTH],
+  [/^nl-(varkensrug|veiligheidstourniquet)$/, BOTH],
   [/^nl-(paalarmatuur|lichtmast-uithouder|lichtmast-klassiek|putdeksel-rond|brandkraan-bovengronds)$/, ['infra', 'mep']],
   [/^nl-(put-beton|straatkolk|trottoirkolk|lichtmast)$/, ['infra', 'mep']],
-  [/^nl-(afzetpaal-(beton|verzinkbaar)|rolcontainer|spijlenhekwerk|staafmathekwerk|bouwhek|slagboom|informatiebord|fietsenrek|fiets|auto|trekker-oplegger|bouwkeet|bouwcontainer|toiletcabine-mobiel|rolsteiger|brandstoftank|heg|struik|boom-(loof|naald)|vlaggenmast)$/, BOTH],
+  [/^nl-(afzetpaal-(beton|verzinkbaar)|rolcontainer|spijlenhekwerk|staafmathekwerk|bouwhek|slagboom|informatiebord|fietsenrek|fiets|auto|bouwkeet|bouwcontainer|toiletcabine-mobiel|rolsteiger|brandstoftank|heg|struik|boom-(loof|naald)|vlaggenmast)$/, BOTH],
   [/^nl-(bout-moer|doorsteekanker|chemisch-anker|betonschroef)$/, SECTORS],
   [/^nl-(liftkooi|liftdeur|roltrap|plateaulift|traplift)$/, INDOORS],
 ];
