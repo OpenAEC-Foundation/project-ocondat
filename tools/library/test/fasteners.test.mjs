@@ -29,6 +29,7 @@ test('the first size of every new component has closed solids', () => {
     const family = read(f);
     const { solids } = resolve(family, `${family.path}/types/${family.types[0].id}`);
     assert.ok(solids.length > 0, f.id);
+    for (const p of f.parameters) assert.ok(Array.isArray(p.names) && p.names.length === 2, `${f.id} ${p.name} has no names in both languages`);
     for (const solid of solids) {
       const { faces } = meshOf(solid);
       const edges = new Set(faces.flatMap(([a, b, c]) => [`${a}-${b}`, `${b}-${c}`, `${c}-${a}`]));

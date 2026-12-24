@@ -20,7 +20,7 @@ test('a size becomes regions with holes and loose lines, centred with y up', () 
   ] });
   assert.equal(shape.regions.length, 2);
   const [concrete, insulation] = shape.regions;
-  assert.deepEqual([concrete.material, concrete.loops.length, insulation.material], ['beton-prefab', 2, 'isolatie-eps']);
+  assert.deepEqual([concrete.material, concrete.loops.length, insulation.material], ['concrete', 2, 'insulation']);
   assert.deepEqual(concrete.loops[0][0], [-50, -10]);
   assert.deepEqual(shape.lines, [[[-50, 10], [50, 10]]]);
 });

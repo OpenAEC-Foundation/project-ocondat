@@ -5,7 +5,7 @@
 // In a facade the outside is at -y. On a wall inside, the wall is y = 0 and the room is at -y.
 import { IFC, SFB, type, writeFamilies } from './import-library-parts.mjs';
 import { READ } from './import-cranes.mjs';
-import { ALU, DARK, GREY, LIGHT, SHEET, WHITE, WOOL, box, fit, flag, frame, free, many, no, node, on, pose, row, size, slope, square, start, steep, tidy, weather, whole, wide } from './climate.mjs';
+import { ALU, DARK, GREY, LIGHT, SHEET, T, WHITE, WOOL, box, fit, flag, frame, free, many, no, node, on, pose, row, size, slope, square, start, steep, tidy, weather, whole, wide } from './climate.mjs';
 import { tube, turn } from './bolts.mjs';
 import { facing, sideways } from './shapes.mjs';
 
@@ -238,7 +238,7 @@ SUN.push(
   }),
 );
 const H = wide('h', 'h', 'Hoogte', 'Height', 2000, 300, 6000);
-const DROP = { name: 'neer', symbol: 'q', kind: 'number', unit: '%', role: 'instance', default: { number: 60 }, minimum: 0, maximum: 100, names: { nl: 'Doek neer', en: 'Cloth down' } };
+const DROP = { name: 'neer', symbol: 'q', kind: 'number', unit: '%', role: 'instance', default: { number: 60 }, minimum: 0, maximum: 100, names: T('Doek neer', 'Cloth down') };
 /** Cloth, its bottom rail and the guides, in front of y = 0; hk is the height of the box above h. */
 const cloth = (y) => [
   box('doek', ['gb - 6', 'b - gb + 6'], [`${y} - 0.5`, `${y} + 0.5`], ['h * (1 - neer / 100) + 45 * neer / 100', 'h + 4'], 'textiel'), box('onderlat', ['gb', 'b - gb'], [`${y} - 13`, `${y} + 13`], ['(h - 45) * (1 - neer / 100)', '(h - 45) * (1 - neer / 100) + 45'], ALU),
