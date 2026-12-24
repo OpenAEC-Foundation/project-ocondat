@@ -135,7 +135,8 @@ export const rowHouses = (kit) => {
       ];
     };
     const batten = (u, L, run) => put('cladding', 'lat/tengel-25', u, 297, L, { run, grain: 'along' });
-    const tiles = (...us) => us.flatMap((u) => [put('cladding', 'panlat/50x22', u, 322), put('cladding', 'dakpan/lengte-382', u, 344)]);
+    /* The lower row comes first, so that each row lies over the one below. */
+    const tiles = (...us) => us.toSorted((a, b) => b - a).flatMap((u) => [put('cladding', 'panlat/50x22', u, 322), put('cladding', 'dakpan/lengte-382', u, 344)]);
     const rib = (u) => put('timber', 'houten-deel/38x285', u, 12);
     const through = (u) => line('hellend-dak', ['Hellend dak', 'Pitched roof'], at(u, -60), at(u, 400));
     /** Something that stands square on the slope: its far side lies at u, its foot at v. */
@@ -203,7 +204,7 @@ export const rowHouses = (kit) => {
         parts: [
           slab(0, 300, 800), ...cores(800, 300), leaf(700, 0, 300), plaster(700, 0, 300), ...floating(0, 500, 673, 'steenwol', true), up('insulation', 'isolatielaag/steenwol-7', 673, 500, 90),
           wool(800, 0, 480), flat('insulation', 'isolatiewig/dakvoet-170', 800, 480), brick(1010, 0, 655), ...ties(150), flat('timber', 'muurplaat/120x160', 680, 500), flat('connector', 'hoekanker/70x70x3', 610, 500),
-          ...eaves.element(1240, { from: 240, run: 'up' }), eaves.rib(202), eaves.batten(322, 1340, 'up'), eaves.put('cladding', 'panlat/50x30', 270, 322), ...eaves.tiles(30, -282, -594, -906, -1218),
+          ...eaves.element(1240, { from: 240, run: 'up' }), eaves.rib(202), eaves.batten(322, 1340, 'up'), eaves.put('cladding', 'panlat/50x37', 270, 322), ...eaves.tiles(30, -282, -594, -906, -1218),
           up('cladding', 'plaat/multiplex-18', 1110, 560, 110), flat('cladding', 'dakgoot/bak-165x110', 1128, 560), eaves.put('membrane', 'strook/epdm-2', 200, 295, 165), tape(680, 660), tape(700, 300),
         ],
         levels: [level('top', 'dekvloer-1', 'zoldervloer', 'attic floor', { datum: true }), OVER('betonlaag-1', 'ruwe vloer', 'bare floor'), OVER('dakgoot-1', 'goot', 'gutter')],
@@ -214,7 +215,7 @@ export const rowHouses = (kit) => {
         text: ['Twee dakelementen steunen in de nok te lood tegen elkaar. De nokvorst ligt op de bovenste pannen en zit vast op een staande ruiter; de ondervorst sluit de nok af en laat lucht door.', 'Two roof elements lean plumb against each other at the ridge. The ridge tile rests on the upper tiles and is fixed to an upright ridge batten; the ridge roll closes the ridge and lets air through.'],
         frame: [250, 0, 1350, 1160],
         parts: [
-          ...left.element(1200), ...right.element(1200), ...[left, right].flatMap((r) => [r.put('timber', 'nokregel/38x285-40', -12 * TAN, 12), r.batten(-322 * TAN + 20, 1300), ...r.tiles(-254, 58, 370, 682, 994), r.put('membrane', 'strook/ondervorst-3', -296, 377, 120)]),
+          ...left.element(1200), ...right.element(1200), ...[left, right].flatMap((r) => [r.put('timber', 'nokregel/38x285-40', -12 * TAN, 12), r.batten(-322 * TAN + 20, 1300), ...r.tiles(-234, 78, 390, 702, 1014), r.put('membrane', 'strook/ondervorst-3', -281, 362, 120)]),
           flat('timber', 'houten-deel/38x120', 781, 926), flat('cladding', 'dakpan/nokvorst-225', 800, 944), tapeFlat(800, 499.8),
         ],
         buildUps: [right.through(300)], notes: [MASONRY, ROOFED, LATER],
@@ -269,7 +270,7 @@ export const rowHouses = (kit) => {
         text: ['Het platte dak van de dakkapel sluit aan op het pannendak; de dakbedekking loopt onder de pannen omhoog.', 'The flat roof of the dormer meets the tiled roof; its roofing runs up below the tiles.'],
         frame: [100, 360, 1150, 1430],
         parts: [
-          ...above.element(1400, { run: 'up' }), above.rib(-300), above.batten(-345, 1200, 'up'), above.put('cladding', 'panlat/50x30', -400, 322), ...above.tiles(-678, -990),
+          ...above.element(1400, { run: 'up' }), above.rib(-300), above.batten(-345, 1200, 'up'), above.put('cladding', 'panlat/50x37', -438, 322), ...above.tiles(-678, -990),
           flat('timber', 'houten-deel/38x185', 600, 512.5), flat('timber', 'houten-deel/38x185', 638, 512.5), flat('finish', 'plaat/gips-12-5', 600, 500, 700), flat('board', 'plaat/multiplex-18', 600, 697.5, 700), foilFlat('dampremmend', 600, 715.5, 700), flat('insulation', 'isolatielaag/pir-160', 600, 715.5, 700),
           flat('membrane', 'strook/bitumen-5', 600, 875.5, 700), above.put('membrane', 'strook/bitumen-5', -245, 297.5, 300, { run: 'up' }), tape(600, 500),
         ],

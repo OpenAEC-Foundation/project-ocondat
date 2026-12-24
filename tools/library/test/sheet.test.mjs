@@ -171,3 +171,20 @@ test('no core sticks out beside its slab in the model', () => {
     assert.ok(reach('/kanaal/') >= reach('/betonlaag/types/kanaalplaat-') - 0.1);
   }
 });
+
+test('roof tiles lie as whole tiles in rows, on battens of 50 mm wide', () => {
+  const tiled = details.filter((d) => d.all.some((p) => p.component.type.includes('/dakpan/types/')));
+  assert.ok(tiled.length >= 8);
+  for (const { detail, all } of tiled) {
+    const solids = solidsOf(detail, all);
+    for (const { component } of all) {
+      const own = solids.filter((s) => s.part === component.id);
+      if (/\/dakpan\/types\/(lengte|dwars|gevelpan)-/.test(component.type)) {
+        assert.ok(own.length > 2, `${detail.id}: ${component.id} has ${own.length} pieces`);
+        // The model stays within its depth of one metre.
+        for (const s of own) for (const [x] of meshOf(s).points ?? []) assert.ok(x > -1 && x < 1001, `${detail.id}: ${s.id} at ${x}`);
+      }
+      if (component.type.includes('/lat/types/') && own.length) for (const s of own) assert.ok(s.length <= 50.1, `${detail.id}: ${s.id}`);
+    }
+  }
+});
