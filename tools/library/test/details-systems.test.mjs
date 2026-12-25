@@ -79,7 +79,7 @@ test('a renovation shows what is there and what is new, in the kind of its floor
 
 test('a restoration shows old and new work, and names the guideline it follows', () => {
   const restoration = placed.filter((d) => d.number.startsWith('R-'));
-  assert.deepEqual(restoration.map((d) => d.number).sort(), Array.from({ length: 13 }, (_, i) => `R-${String(i + 1).padStart(2, '0')}`));
+  assert.deepEqual(restoration.map((d) => d.number).sort(), Array.from({ length: 20 }, (_, i) => `R-${String(i + 1).padStart(2, '0')}`));
   for (const d of restoration) {
     assert.ok(d.components.some((c) => c.state === 'existing'), `${d.id} shows nothing old`);
     assert.ok(d.components.some((c) => !c.state), `${d.id} has nothing new`);

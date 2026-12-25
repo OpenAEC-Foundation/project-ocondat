@@ -69,6 +69,7 @@ function readSymbols(source) {
   };
 }
 
+const rectangle = ([x0, y0, x1, y1]) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 /** What the sheet adds to the drawing of a detail; a note names its component. */
 function sheetLines(detail, parts, behind, breaks) {
   const sheet = frameOf(detail, parts, wordsOf(detail, 'Bouwkundig'));
@@ -96,8 +97,12 @@ function sheetLines(detail, parts, behind, breaks) {
     }),
     ...legend.flatMap((l) => [{ layer: l.sample === 'demolished' ? 'hidden' : 'note', points: [[l.at[0], l.at[1] + l.height / 2], [l.at[0] + 12 * detail.scale, l.at[1] + l.height / 2]] }, write(l.meaning, l.end, l.height)]),
     { layer: 'sheet', points: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], closed: true },
-    ...sheet.lines.map((points) => ({ layer: 'sheet', points })),
-    ...sheet.texts.map((t) => ({ layer: 'sheet', text: [t.text], at: t.at, height: t.height, attachment: t.align === 'end' ? 'bottomRight' : 'bottomLeft' })),
+    // A drawing for CAD has the outlines of the title block, without its colours; the logo is the name of the office.
+    ...[...sheet.lines, ...sheet.rules].map((points) => ({ layer: 'sheet', points })),
+    ...sheet.fills.filter((f) => !f.round).map((f) => ({ layer: 'sheet', points: rectangle(f.box), closed: true })),
+    ...Array.from({ length: sheet.bar.parts }, (_, i) => { const [a, b, c, d] = sheet.bar.box; const step = (c - a) / sheet.bar.parts; return { layer: 'sheet', points: rectangle([a + i * step, b, a + (i + 1) * step, d]), closed: true }; }),
+    { layer: 'sheet', text: [sheet.logo.name], at: [(sheet.logo.box[0] + sheet.logo.box[2]) / 2, (sheet.logo.box[1] + sheet.logo.box[3]) / 2], height: 3.5 * detail.scale, attachment: 'bottomCenter' },
+    ...[...sheet.texts, sheet.bar.text].map((t) => ({ layer: 'sheet', text: [t.text], at: t.at, height: t.height, attachment: { end: 'bottomRight', middle: 'bottomCenter' }[t.align] ?? 'bottomLeft' })),
   ];
 }
 

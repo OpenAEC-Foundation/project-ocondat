@@ -85,11 +85,30 @@ test('every detail stands at 1:5, or a large one of a hall at 1:10, on a sheet t
     assert.ok(x0 > frame[0] && x1 < frame[2] && y0 > frame[1] && y1 < frame[3], detail.id);
     assert.ok(y0 > block[3] || x1 < block[0], `${detail.id} lies on the title block`);
     const texts = sheet.texts.map((t) => t.text);
-    for (const word of [detail.names[0].text, detail.number, `1:${detail.scale}`, sheet.name, wordsOf(detail, 'Bouwkundig').view[1], 'OpenAEC Foundation']) assert.ok(texts.includes(word), word);
+    for (const word of [detail.names[0].text, detail.number, `1:${detail.scale}`, sheet.name, wordsOf(detail, 'Bouwkundig').view[1]]) assert.ok(texts.includes(word) || texts.join(' ').includes(word), word);
+    assert.equal(sheet.logo.name, 'OpenAEC Foundation');
   }
   // One number per place; the same place in another building system, or in a hall with another roof or facade, is another detail.
   const own = details.map(({ detail }) => `${detail.number} ${detail.systems?.map((s) => s.system).join('+') ?? ''}${/^hal-/.test(detail.id) ? detail.id.match(/(-plat)?(-binnendoos)?$/)[0] : ''}`);
   assert.equal(new Set(own).size, details.length);
+});
+
+test('the title block keeps its texts apart, in both languages and with the longest title', () => {
+  for (const { detail, all } of details) for (const language of ['nl', 'en']) {
+    const { block, texts, fills, bar } = frameOf(detail, all, wordsOf(detail, language === 'nl' ? 'Bouwkundig' : 'Architectural engineering', language));
+    const s = detail.scale;
+    // The heading letter takes nine tenths of the width of the others.
+    const boxes = [...texts, bar.text].map((t) => {
+      const w = textWidth(t.text, t.height) * 0.9;
+      const x = t.at[0] - (t.align === 'middle' ? w / 2 : 0);
+      return { text: t.text, box: [x, t.at[1], x + w, t.at[1] + t.height] };
+    }).concat({ text: 'bar', box: bar.box });
+    for (const { text, box } of boxes) assert.ok(box[0] >= block[0] + 2 * s && box[2] <= block[2] - s && box[1] >= block[1] + s && box[3] <= block[3] - s, `${detail.id}: ${text} runs out of the title block`);
+    for (const [i, a] of boxes.entries()) for (const b of boxes.slice(i + 1)) assert.ok(a.box[2] <= b.box[0] || b.box[2] <= a.box[0] || a.box[3] <= b.box[1] || b.box[3] <= a.box[1], `${detail.id}: ${a.text} lies on ${b.text}`);
+    for (const f of fills) assert.ok(f.box[0] >= block[0] && f.box[2] <= block[2] && f.box[1] >= block[1] && f.box[3] <= block[3], detail.id);
+    // Twenty millimetres on paper stand for what the bar says.
+    assert.equal(Number.parseInt(bar.text.text, 10), Math.round(bar.box[2] - bar.box[0]), detail.id);
+  }
 });
 
 test('dimensions add up, and everything beside the detail stays on the sheet and apart', () => {
@@ -169,6 +188,23 @@ test('no core sticks out beside its slab in the model', () => {
     const solids = solidsOf(own, all);
     const reach = (type) => Math.min(...solids.filter((s) => all.find((p) => p.component.id === s.part).component.type.includes(type)).flatMap((s) => s.outline.map(([x]) => x)));
     assert.ok(reach('/kanaal/') >= reach('/betonlaag/types/kanaalplaat-') - 0.1);
+  }
+});
+
+test('slates are separate slates of 6 mm in half bond, within the depth of the model', () => {
+  const slated = details.filter((d) => d.all.some((p) => p.component.type.includes('/lei/types/')));
+  assert.equal(slated.length, 7);
+  for (const { detail, all } of slated) {
+    const ids = new Map(all.filter((p) => p.component.type.includes('/lei/types/')).map((p) => [p.component.id, p.component.type]));
+    const own = solidsOf(detail, all).filter((s) => ids.has(s.part));
+    assert.ok(own.length > 20, `${detail.id} has ${own.length} slates`);
+    assert.equal(new Set(own.map((s) => s.id)).size, own.length, detail.id);
+    for (const s of own) {
+      const points = meshOf(s).points ?? [];
+      // Seen square on, the slates hang in front of the boarding; elsewhere the model is a metre deep.
+      if (!ids.get(s.part).includes('/aanzicht-')) for (const [x] of points) assert.ok(x > -8 && x < 1008, `${detail.id}: ${s.id} at ${x}`);
+      if (s.aim && !/\/dwars-/.test(ids.get(s.part))) assert.equal(s.length, 6, `${detail.id}: ${s.id}`);
+    }
   }
 });
 
