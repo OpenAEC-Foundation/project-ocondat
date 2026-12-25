@@ -1,6 +1,7 @@
 // Writes the details of the library. A detail holds no shapes: every row places a
 // type of the library. Sizes in millimetres, x to the right (outside) and y up.
 //   node tools/library/import-details.mjs
+import { restoration } from './details-restoration.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { readFamily, resolve } from './src/engine.mjs';
 import { references } from './src/formula.mjs';
@@ -44,6 +45,7 @@ const HEIGHTS = {
   'verdiepingsvloer-hsb-gevel': 3000, 'vloer-langs-betonwand': 3000, 'vloer-tussen-kozijnen': 3000, 'woningscheiding-hsb': 3000, 'galerij-clt': 6000, 'galerij-kozijn': 6000,
   'dak-woningscheiding': 9000, 'dak-trappenhuis': 9000, 'dakrand-clt': 9000, 'dakrand-kozijn': 9000,
   ...Object.fromEntries(['doorbraak-ligger-onder', 'doorbraak-ligger-in-vloer', 'doorbraak-oplegging-wand', 'doorbraak-oplegging-kolom', 'doorbraak-woningscheiding', 'doorbraak-achtergevel', 'sparing-vloer', 'aanbouw-dak-bestaand'].map((id) => [`verbouw-${id}`, 2700])),
+  ...Object.fromEntries(['balkkop-houtlas', 'balkkop-epoxy', 'binnenisolatie-balkkop'].map((id) => [`restauratie-${id}`, 3200])), 'restauratie-dakvoet-bakgoot': 6400,
 };
 const PEIL = (component) => level('top', component, 'peil', 'datum', { datum: true });
 const RAW = (component) => OVER(component, 'ruwe vloer', 'bare floor');
@@ -922,6 +924,7 @@ const DETAILS = [
   },
   ...rowHouses({ cores, flat, up, deep, OLD_BEAM, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, WINDOW, MASONRY_ONLY: MASONRY, CAST, AT_NIBS, screw, fixed, bolted, DOWN, LEFT, RIGHT, INSIDE, OUTSIDE, NOTES: { GROUND, REBAR, NIBS, FORMWORK, STUDS, GRIT } }).map((d) => ({ ...d, ...(d.id === 'fundering-aanbouw-woning' ? APART : placeOf(d.id, d.shell)) })),
   ...renovation({ flat, up, cores, beyond, line, level, OVER, UNDER, PEIL }),
+  ...restoration({ flat, up, beyond, line, level, OVER, screw, DOWN }),
   ...halls({ flat, up, beyond, line, level, OVER, UNDER, PEIL }),
 ];
 
@@ -929,7 +932,7 @@ const state = (full, faint = []) => ({ full, faint });
 const VIEWS = [
   { id: 'bouwkundig', names: ['Bouwkundig', 'Architectural engineering'], text: ['Alle lagen en onderdelen.', 'All layers and parts.'], paint: 'hatch', ...state(['structure', 'core', 'pile', 'nib', 'timber', 'board', 'insulation', 'finish', 'cladding', 'membrane', 'foil', 'seal', 'connector', 'frame', 'glass', 'ground']) },
   { id: 'hsb', names: ['HSB-technisch', 'Timber frame'], text: ['CLT, stijlen, regels, platen, isolatie en folies, met de schroeven en ankers die ze verbinden.', 'CLT, studs, rails, boards, insulation and foils, with the screws and brackets that connect them.'], paint: 'hatch', ...state(['structure', 'timber', 'board', 'insulation', 'connector', 'membrane', 'foil', 'seal'], ['pile', 'nib', 'finish', 'cladding', 'frame', 'glass', 'ground']) },
-  { id: 'constructief', names: ['Constructief', 'Structural'], text: ['Alleen wat draagt of belast, met de wapening en peilmaten. Getekend volgens de les Constructietekeningen van de Academy.', 'Only what bears or loads, with the reinforcement and levels. Drawn by the rules of the Academy lesson on structural drawings.'], paint: 'hatch', scale: 20, style: 'structural', leaveOut: ['spouwanker', 'stootvoeg', 'strook', 'zetwerk', 'dakgoot', 'dakpan', 'gevelregel', 'lat', 'panlat', 'plaat', 'sandwichpaneel', 'gevelplaat', 'gevelplaatgolf', 'muurafdekking', 'deurloopwerk', 'cladding/schroef', 'cladding/houten-deel', 'dagkant'], ...state(['structure', 'core', 'pile', 'nib', 'timber', 'connector', 'rebar', 'cladding']) },
+  { id: 'constructief', names: ['Constructief', 'Structural'], text: ['Alleen wat draagt of belast, met de wapening en peilmaten. Getekend volgens de les Constructietekeningen van de Academy.', 'Only what bears or loads, with the reinforcement and levels. Drawn by the rules of the Academy lesson on structural drawings.'], paint: 'hatch', scale: 20, style: 'structural', leaveOut: ['spouwanker', 'stootvoeg', 'strook', 'zetwerk', 'dakgoot', 'houtengoot', 'dakpan', 'gevelregel', 'lat', 'panlat', 'plaat', 'sandwichpaneel', 'gevelplaat', 'gevelplaatgolf', 'muurafdekking', 'deurloopwerk', 'cladding/schroef', 'cladding/houten-deel', 'dagkant'], ...state(['structure', 'core', 'pile', 'nib', 'timber', 'connector', 'rebar', 'cladding']) },
   { id: 'architectonisch', names: ['Architectonisch', 'Architectural'], text: ['Wat je ziet: afwerking, gevel en kozijn. De rest is één vlak.', 'What shows: finishes, cladding and frame. The rest is one area.'], paint: 'plain', ...state(['finish', 'cladding', 'frame', 'glass'], ['structure', 'core', 'pile', 'nib', 'timber', 'board', 'insulation', 'membrane', 'ground']) },
   { id: 'luchtdicht', names: ['Luchtdichtheid', 'Air tightness'], text: ['Alles wat lucht en wind tegenhoudt. De rest is licht getekend.', 'Everything that stops air and wind. The rest is drawn lightly.'], paint: 'air', ...state(['foil', 'seal', 'membrane'], ['structure', 'core', 'pile', 'nib', 'timber', 'board', 'insulation', 'finish', 'cladding', 'connector', 'frame', 'glass', 'ground']) },
   { id: 'warmte', names: ['Warmte', 'Heat'], text: ['Temperatuur in het detail, met lijnen per 2 graden.', 'Temperature in the detail, with lines every 2 degrees.'], paint: 'temperature', ...state(['structure', 'timber', 'board', 'insulation', 'finish', 'membrane', 'frame', 'glass', 'ground'], ['cladding', 'connector', 'pile', 'nib']) },
@@ -1007,7 +1010,7 @@ function detail(whole) {
   return write(given);
 }
 
-function write({ made, floors, choices = {}, stretch, shell, beam, own: mine, bearing = false, least, id, number, place, systems, roof, facade, breaks, plane = 'vertical', scale = 5, subject, names, text, frame, parts, behind = [], demolished, buildUps, levels, junctions, heat, notes, sizes, lifted, datumAt }) {
+function write({ made, floors, choices = {}, stretch, shell, beam, own: mine, bearing = false, least, id, number, place, systems, roof, facade, breaks, plane = 'vertical', scale = 5, subject, names, text, frame, parts, behind = [], demolished, buildUps, levels, junctions, heat, notes, sizes, lifted, datumAt, source: from }) {
   const path = `${HOME}/${id}`;
   const counts = {};
   const rows = parts.map((p) => {
@@ -1060,7 +1063,7 @@ function write({ made, floors, choices = {}, stretch, shell, beam, own: mine, be
         'openaec::library::names': T(...names),
         'openaec::library::descriptions': T(...text),
         'openaec::library::provenance': mine
-          ? { source: `Eigen principedetails voor ${{ V: 'verbouw', H: 'hallenbouw' }[number[0]] ?? 'seriematige woningbouw'}`, rights: 'own', note: 'Opgezet uit onderdelen van de bibliotheek, met gangbare maten.' }
+          ? { source: `Eigen principedetails voor ${{ V: 'verbouw', H: 'hallenbouw', R: 'restauratie' }[number[0]] ?? 'seriematige woningbouw'}`, rights: 'own', note: `Opgezet uit onderdelen van de bibliotheek, met gangbare maten.${from ? ` ${from}` : ''}` }
           : { source: 'Principedetails van 3BM voor appartementen in CLT en HSB', rights: 'own', note: 'Opnieuw opgezet uit onderdelen van de bibliotheek; maten afgerond op hele millimeters.' },
         'openaec::detail': { id, version: VERSION, status: 'proof', subject, plane, license: 'CC-BY-4.0', number, ...(place ? { place, systems } : {}), ...(roof ? { roof } : {}), ...(facade ? { facade } : {}), scale, frame, breaks, buildUps, ...(own.length ? { parameters: own } : {}), ...(formulas.length ? { formulas } : {}), ...(sizes ? { sizes: sizes.map(({ free, ...s }) => s) } : {}), ...(junctions ? { junctions } : {}), ...window, ...(levels ? { levels } : {}), ...(datumAt ? { datumAt } : {}), ...(demolished ? { demolished } : {}), ...(heat ? { heat: { ...heat, zones: heat.zones.map(({ deep: _, ...z }) => z), ...alone } } : {}), notes: [...notes, ...(materials.spouwisolatie || materials.dakisolatie?.[0].choices.length > 3 ? [MAKERS] : [])].map((n) => T(...n)) },
       },
