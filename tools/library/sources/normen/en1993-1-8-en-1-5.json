@@ -1,0 +1,1838 @@
+{
+ "formulas": [
+  {
+   "id": "en1993-1-8-3-6-1-voorspankracht-rekenwaarde",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Rekenwaarde van de voorspankracht van een bout (3.1)",
+    "en": "Design preload of a bolt (3.1)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.6.1(2) (3.1)",
+   "uitleg": {
+    "nl": "De voorspankracht waarmee in de ontwerpberekening wordt gerekend is 70% van de treksterkte maal de spanningsdoorsnede, gedeeld door γ_M7 (1,1 volgens de nationale bijlage).",
+    "en": "The preload used in design is 70% of the tensile strength times the tensile stress area, divided by γ_M7 (1.1 in the Dutch national annex)."
+   },
+   "code": "f_ub = 1000 N/mm^2\nA_s = 245 mm^2\nγ_M7 = 1.1\nF_p,Cd = 0.7*f_ub*A_s/γ_M7 to kN', (3.1)'"
+  },
+  {
+   "id": "en1993-1-8-nb-3-9-1-voorspankracht-momentmethode",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Glijweerstand bij voorspannen met de momentmethode (NB bij 3.7)",
+    "en": "Slip resistance with preloading by the torque method (NA to 3.7)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.9.1(2) opmerking bij (3.7), (3.6)",
+   "uitleg": {
+    "nl": "Wordt de bout voorgespannen met de momentmethode of door het afdraaien van een wringnek, dan geldt in Nederland een voorspankracht van 50% in plaats van 70% van f_ub·A_s.",
+    "en": "When the bolt is preloaded by the torque method or by shearing off a spline end, the Dutch national annex takes the preload as 50% instead of 70% of f_ub·A_s."
+   },
+   "code": "f_ub = 1000 N/mm^2\nA_s = 245 mm^2\nk_s = 1.0\nn = 1\nμ = 0.5\nγ_M3 = 1.25\nF_p,C = 0.5*f_ub*A_s to kN\nF_s,Rd = k_s*n*μ*F_p,C/γ_M3 to kN', (3.6)'"
+  },
+  {
+   "id": "en1993-1-8-3-6-1-stuik-enkele-boutrij",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Bovengrens stuikweerstand bij asymmetrische overlap met één boutrij (3.2)",
+    "en": "Upper limit of bearing resistance in a single lap joint with one bolt row (3.2)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.6.1(10) (3.2)",
+   "uitleg": {
+    "nl": "In een enkelsnedige overlap met één rij bouten mag de stuikweerstand per bout niet groter zijn dan 1,5·f_u·d·t/γ_M2.",
+    "en": "In a single lap joint with one row of bolts the bearing resistance per bolt may not exceed 1.5·f_u·d·t/γ_M2."
+   },
+   "code": "F_b,Rd,tabel = 120 kN\nf_u = 360 N/mm^2\nd = 20 mm\nt = 10 mm\nγ_M2 = 1.25\nF_b,max = 1.5*f_u*d*t/γ_M2 to kN', (3.2)'\nF_b,Rd = min(F_b,Rd,tabel; F_b,max)"
+  },
+  {
+   "id": "en1993-1-8-3-6-1-vulplaten",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Reductie afschuifweerstand bij vulplaten (3.3)",
+    "en": "Reduction of shear resistance with packing plates (3.3)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.6.1(12) (3.3)",
+   "uitleg": {
+    "nl": "Is het pakket vulplaten dikker dan een derde van de boutdiameter, dan wordt de afschuifweerstand vermenigvuldigd met β_p.",
+    "en": "If the packing is thicker than a third of the bolt diameter, the shear resistance is multiplied by β_p."
+   },
+   "code": "d = 20 mm\nt_p = 12 mm\nF_v,Rd = 94.1 kN\nβ_p = if(t_p > d/3; min(9*d/(8*d + 3*t_p); 1); 1)', (3.3)'\nF_v,Rd,red = β_p*F_v,Rd"
+  },
+  {
+   "id": "en1993-1-8-3-6-1-stuik-binnenbout",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Stuikweerstand van een binnenbout (tabel 3.4)",
+    "en": "Bearing resistance of an inner bolt (table 3.4)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.6.1, tabel 3.4",
+   "uitleg": {
+    "nl": "Voor een bout die niet aan het einde en niet aan de rand zit gelden α_d uit de steek p_1 en k_1 uit de steek p_2; voor ruime gaten geldt 0,8 maal en voor sleufgaten dwars op de kracht 0,6 maal deze waarde.",
+    "en": "For a bolt that is neither an end bolt nor an edge bolt, α_d follows from the pitch p_1 and k_1 from the pitch p_2; oversize holes take 0.8 times and slotted holes across the force 0.6 times this value."
+   },
+   "code": "d = 20 mm\nd_0 = 22 mm\np_1 = 70 mm\np_2 = 70 mm\nt = 10 mm\nf_u = 360 N/mm^2\nf_ub = 800 N/mm^2\nγ_M2 = 1.25\nα_d = p_1/(3*d_0) - 1/4\nα_b = min(α_d; f_ub/f_u; 1.0)\nk_1 = min(1.4*p_2/d_0 - 1.7; 2.5)\nF_b,Rd = k_1*α_b*f_u*d*t/γ_M2 to kN"
+  },
+  {
+   "id": "en1993-1-8-3-6-1-ponsweerstand",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Ponsweerstand van de plaat onder boutkop of moer (tabel 3.4)",
+    "en": "Punching shear resistance of the plate under bolt head or nut (table 3.4)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.6.1, tabel 3.4",
+   "uitleg": {
+    "nl": "De plaat mag niet doorponsen onder de boutkop of de moer; d_m is het gemiddelde van de sleutelwijdte en de maat over de hoeken van de kop of de moer.",
+    "en": "The plate must not punch through under the bolt head or the nut; d_m is the mean of the across-flats and across-points dimensions of the head or nut."
+   },
+   "code": "F_t,Ed = 80 kN\nd_m = 32.4 mm\nt_p = 10 mm\nf_u = 360 N/mm^2\nγ_M2 = 1.25\nB_p,Rd = 0.6*π*d_m*t_p*f_u/γ_M2 to kN\nUC = F_t,Ed/B_p,Rd"
+  },
+  {
+   "id": "en1993-1-8-3-6-1-klinknagel",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Afschuif- en trekweerstand van een klinknagel (tabel 3.4)",
+    "en": "Shear and tension resistance of a rivet (table 3.4)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.6.1, tabel 3.4",
+   "uitleg": {
+    "nl": "Voor een klinknagel geldt voor afschuiving per snede en voor trek dezelfde waarde, met A_0 de oppervlakte van het gat; de combinatie volgt de regel voor bouten.",
+    "en": "For a rivet the same value holds for shear per shear plane and for tension, with A_0 the area of the hole; the combination follows the rule for bolts."
+   },
+   "code": "d_0 = 21 mm\nf_ur = 400 N/mm^2\nγ_M2 = 1.25\nF_v,Ed = 30 kN\nF_t,Ed = 20 kN\nA_0 = π*d_0^2/4 to mm^2\nF_v,Rd = 0.6*f_ur*A_0/γ_M2 to kN\nF_t,Rd = 0.6*f_ur*A_0/γ_M2 to kN\nUC = F_v,Ed/F_v,Rd + F_t,Ed/(1.4*F_t,Rd)"
+  },
+  {
+   "id": "en1993-1-8-3-6-2-injectiebout",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Stuikweerstand van de kunsthars van een injectiebout (3.4)",
+    "en": "Bearing resistance of the resin of an injection bolt (3.4)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.6.2.2(5) (3.4), tabel 3.5",
+   "uitleg": {
+    "nl": "De hars draagt op stuik over de effectieve dikte t_b,resin; β en t_b,resin hangen af van de dikteverhouding t_1/t_2 (tabel 3.5), k_t is 1,0 in de bruikbaarheidsgrenstoestand en 1,2 in de uiterste grenstoestand en f_b,resin volgt in Nederland uit proeven volgens bijlage A.",
+    "en": "The resin bears over the effective thickness t_b,resin; β and t_b,resin depend on the thickness ratio t_1/t_2 (table 3.5), k_t is 1.0 at serviceability and 1.2 at ultimate limit state and f_b,resin follows in the Netherlands from tests to annex A."
+   },
+   "code": "d = 20 mm\nt_1 = 15 mm\nt_2 = 10 mm\nf_b,resin = 130 N/mm^2\nk_t = 1.2\nk_s = 1.0\nγ_M4 = 1.0\nr_t = t_1/t_2\nβ = if(r_t ≥ 2; 1.0; if(r_t > 1; 1.66 - 0.33*r_t; 1.33))\nt_b,resin = min(if(r_t ≥ 2; 2*t_2; t_1); 1.5*d)\nF_b,Rd,resin = k_t*k_s*d*t_b,resin*β*f_b,resin/γ_M4 to kN', (3.4)'"
+  },
+  {
+   "id": "en1993-1-8-3-7-groep-verbindingsmiddelen",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Weerstand van een groep verbindingsmiddelen (3.7)",
+    "en": "Resistance of a group of fasteners (3.7)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.7(1)",
+   "uitleg": {
+    "nl": "De stuikweerstanden mogen worden opgeteld als elke bout meer afschuif- dan stuikweerstand heeft; anders is de groepsweerstand het aantal maal de kleinste weerstand van één verbindingsmiddel.",
+    "en": "The bearing resistances may be added if every bolt has more shear than bearing resistance; otherwise the group resistance is the number times the smallest resistance of one fastener."
+   },
+   "code": "n_b = 4\nF_v,Rd = 94.1 kN\nF_b,Rd,eind = 65 kN\nF_b,Rd,binnen = 110 kN\nn_eind = 2\nΣF_b,Rd = n_eind*F_b,Rd,eind + (n_b - n_eind)*F_b,Rd,binnen\nF_min = min(F_v,Rd; F_b,Rd,eind; F_b,Rd,binnen)\nF_gr,Rd = if(F_v,Rd ≥ max(F_b,Rd,eind; F_b,Rd,binnen); ΣF_b,Rd; n_b*F_min)"
+  },
+  {
+   "id": "en1993-1-8-3-8-lange-verbinding",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Reductiefactor voor lange boutverbindingen (3.5)",
+    "en": "Reduction factor for long bolted joints (3.5)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.8(1) (3.5)",
+   "uitleg": {
+    "nl": "Is de afstand tussen de uiterste bouten in de krachtsrichting groter dan 15d, dan neemt de afschuifweerstand van alle bouten af met β_Lf, tussen 0,75 en 1,0.",
+    "en": "If the distance between the outermost bolts in the direction of the force exceeds 15d, the shear resistance of all bolts is reduced by β_Lf, between 0.75 and 1.0."
+   },
+   "code": "d = 20 mm\nL_j = 500 mm\nF_v,Rd = 94.1 kN\nβ_Lf = max(min(1 - (L_j - 15*d)/(200*d); 1.0); 0.75)', (3.5)'\nF_v,Rd,red = β_Lf*F_v,Rd"
+  },
+  {
+   "id": "en1993-1-8-3-9-2-glijweerstand-met-trek",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Glijweerstand bij gelijktijdige trek (3.8a, 3.8b)",
+    "en": "Slip resistance with simultaneous tension (3.8a, 3.8b)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.9.2(1) (3.8a), (3.8b)",
+   "uitleg": {
+    "nl": "Een trekkracht op de bout verlaagt de klemkracht: de voorspankracht wordt verminderd met 0,8 maal de trekkracht, voor categorie B met de krachten en γ_M3,ser van de bruikbaarheidsgrenstoestand en voor categorie C met die van de uiterste grenstoestand.",
+    "en": "A tensile force on the bolt lowers the clamping force: the preload is reduced by 0.8 times the tension, for category B with the forces and γ_M3,ser of the serviceability limit state and for category C with those of the ultimate limit state."
+   },
+   "code": "F_p,C = 171.5 kN\nF_t,Ed,ser = 40 kN\nF_t,Ed = 60 kN\nk_s = 1.0\nn = 1\nμ = 0.5\nγ_M3,ser = 1.1\nγ_M3 = 1.25\nF_s,Rd,ser = k_s*n*μ*(F_p,C - 0.8*F_t,Ed,ser)/γ_M3,ser', (3.8a)'\nF_s,Rd = k_s*n*μ*(F_p,C - 0.8*F_t,Ed)/γ_M3', (3.8b)'"
+  },
+  {
+   "id": "en1993-1-8-3-10-2-uitscheuren-boutgroep",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Uitscheuren van een boutgroep (blokafschuiving) (3.9, 3.10)",
+    "en": "Block tearing of a bolt group (3.9, 3.10)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.10.2(2), (3) (3.9), (3.10)",
+   "uitleg": {
+    "nl": "Het blok scheurt uit door trek over de netto trekdoorsnede en afschuiving over de netto afschuifdoorsnede; bij excentrische belasting telt de trekbijdrage voor de helft.",
+    "en": "The block tears out by tension across the net tension area and shear along the net shear area; with eccentric loading the tension part counts for half."
+   },
+   "code": "A_nt = 380 mm^2\nA_nv = 1520 mm^2\nf_u = 360 N/mm^2\nf_y = 235 N/mm^2\nγ_M0 = 1.0\nγ_M2 = 1.25\nV_eff,1,Rd = f_u*A_nt/γ_M2 + f_y*A_nv/(sqrt(3)*γ_M0) to kN', (3.9)'\nV_eff,2,Rd = 0.5*f_u*A_nt/γ_M2 + f_y*A_nv/(sqrt(3)*γ_M0) to kN', (3.10)'"
+  },
+  {
+   "id": "en1993-1-8-3-10-3-hoekprofiel-een-flens",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Trekweerstand van een hoekprofiel dat met één flens is gebout (3.11, 3.12, 3.13)",
+    "en": "Tension resistance of an angle bolted by one leg (3.11, 3.12, 3.13)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.10.3(2) (3.11), (3.12), (3.13), tabel 3.8",
+   "uitleg": {
+    "nl": "Het excentrisch aangesloten hoekprofiel wordt berekend als centrisch belast over een effectieve nettodoorsnede; β_2 en β_3 hangen af van de steek p_1 (tabel 3.8, lineair interpoleren tussen 2,5d_0 en 5d_0).",
+    "en": "The eccentrically connected angle is designed as concentrically loaded over an effective net section; β_2 and β_3 depend on the pitch p_1 (table 3.8, linear interpolation between 2.5d_0 and 5d_0)."
+   },
+   "code": "e_2 = 35 mm\nd_0 = 22 mm\nt = 8 mm\nA_net = 950 mm^2\nf_u = 360 N/mm^2\nβ_2 = 0.5\nβ_3 = 0.6\nγ_M2 = 1.25\nN_u,Rd,1 = 2.0*(e_2 - 0.5*d_0)*t*f_u/γ_M2 to kN', (3.11) één bout'\nN_u,Rd,2 = β_2*A_net*f_u/γ_M2 to kN', (3.12) twee bouten'\nN_u,Rd,3 = β_3*A_net*f_u/γ_M2 to kN', (3.13) drie of meer bouten'"
+  },
+  {
+   "id": "en1993-1-8-3-13-1-pengat-afmetingen",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Afmetingen van de plaat rond een pengat (tabel 3.9)",
+    "en": "Dimensions of the plate around a pin hole (table 3.9)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.13.1(3), tabel 3.9",
+   "uitleg": {
+    "nl": "Bij een gegeven plaatdikte volgen de minimale afstanden a (achter het gat) en c (naast het gat); bij de vaste geometrie van type B volgt de minimale dikte en de grootste gatdiameter.",
+    "en": "For a given plate thickness the minimum distances a (behind the hole) and c (beside the hole) follow; for the fixed geometry of type B the minimum thickness and the largest hole diameter follow."
+   },
+   "code": "F_Ed = 200 kN\nt = 20 mm\nd_0 = 42 mm\nf_y = 355 N/mm^2\nγ_M0 = 1.0\na_min = F_Ed*γ_M0/(2*t*f_y) + 2*d_0/3 to mm', type A'\nc_min = F_Ed*γ_M0/(2*t*f_y) + d_0/3 to mm', type A'\nt_min = 0.7*sqrt(F_Ed*γ_M0/f_y) to mm', type B'\nd_0,max = 2.5*t', type B'"
+  },
+  {
+   "id": "en1993-1-8-3-13-2-pen",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Toetsing van een pen: afschuiving, stuik, buiging en combinatie (tabel 3.10)",
+    "en": "Check of a pin: shear, bearing, bending and combination (table 3.10)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.13.2(1), tabel 3.10",
+   "uitleg": {
+    "nl": "De massieve pen wordt getoetst op afschuiving, de plaat en pen op stuik, de pen op buiging en op de kwadratische combinatie van buiging en afschuiving; f_y is de laagste vloeigrens van pen en plaat.",
+    "en": "The solid pin is checked in shear, the plate and pin in bearing, the pin in bending and for the quadratic combination of bending and shear; f_y is the lower yield strength of pin and plate."
+   },
+   "code": "d = 40 mm\nt = 20 mm\nf_up = 510 N/mm^2\nf_yp = 355 N/mm^2\nf_y = 355 N/mm^2\nF_v,Ed = 100 kN\nF_b,Ed = 200 kN\nM_Ed = 1.5 kN*m\nγ_M0 = 1.0\nγ_M2 = 1.25\nA = π*d^2/4 to mm^2\nW_el = π*d^3/32 to mm^3\nF_v,Rd = 0.6*A*f_up/γ_M2 to kN\nF_b,Rd = 1.5*t*d*f_y/γ_M0 to kN\nM_Rd = 1.5*W_el*f_yp/γ_M0 to kN*m\nUC_v = F_v,Ed/F_v,Rd\nUC_b = F_b,Ed/F_b,Rd\nUC_M = M_Ed/M_Rd\nUC_MV = (M_Ed/M_Rd)^2 + (F_v,Ed/F_v,Rd)^2"
+  },
+  {
+   "id": "en1993-1-8-3-13-2-pen-vervangbaar",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Aanvullende toetsing van een vervangbare pen (3.14, 3.15, 3.16, tabel 3.10)",
+    "en": "Additional check of a replaceable pin (3.14, 3.15, 3.16, table 3.10)"
+   },
+   "bron": "NEN-EN 1993-1-8 3.13.2(3) (3.14), (3.15), (3.16), tabel 3.10",
+   "uitleg": {
+    "nl": "Moet de pen vervangbaar blijven, dan worden in de bruikbaarheidsgrenstoestand ook de stuikkracht, het buigend moment en de contactdruk tussen pen en gat begrensd.",
+    "en": "If the pin must stay replaceable, the bearing force, the bending moment and the contact pressure between pin and hole are also limited at the serviceability limit state."
+   },
+   "code": "d = 40 mm\nd_0 = 42 mm\nt = 20 mm\nE = 210000 N/mm^2\nf_y = 355 N/mm^2\nf_yp = 355 N/mm^2\nF_b,Ed,ser = 140 kN\nM_Ed,ser = 1.0 kN*m\nγ_M6,ser = 1.0\nW_el = π*d^3/32 to mm^3\nF_b,Rd,ser = 0.6*t*d*f_y/γ_M6,ser to kN\nM_Rd,ser = 0.8*W_el*f_yp/γ_M6,ser to kN*m\nσ_h,Ed = 0.591*sqrt(E*F_b,Ed,ser*(d_0 - d)/(d^2*t)) to N/mm^2', (3.15)'\nf_h,Rd = 2.5*f_y/γ_M6,ser', (3.16)'\nUC_b = F_b,Ed,ser/F_b,Rd,ser\nUC_M = M_Ed,ser/M_Rd,ser\nUC_h = σ_h,Ed/f_h,Rd', (3.14)'"
+  },
+  {
+   "id": "en1993-1-8-4-5-1-effectieve-laslengte",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Effectieve lengte van een hoeklas (4.5.1)",
+    "en": "Effective length of a fillet weld (4.5.1)"
+   },
+   "bron": "NEN-EN 1993-1-8 4.5.1(1), (2)",
+   "uitleg": {
+    "nl": "De effectieve lengte is de laslengte min tweemaal de keeldikte voor begin en einde; een las korter dan 30 mm of zes maal de keeldikte telt niet mee als dragend.",
+    "en": "The effective length is the weld length minus twice the throat for start and end; a weld shorter than 30 mm or six times the throat does not count as load-bearing."
+   },
+   "code": "l_las = 150 mm\na = 5 mm\nl_eff = l_las - 2*a\nl_min = max(30 mm; 6*a)\ndragend = if(l_eff ≥ l_min; 1; 0)"
+  },
+  {
+   "id": "en1993-1-8-4-8-proplas",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Weerstand van een proplas (4.5)",
+    "en": "Resistance of a plug weld (4.5)"
+   },
+   "bron": "NEN-EN 1993-1-8 4.8(1) (4.5)",
+   "uitleg": {
+    "nl": "De proplas draagt op afschuiving over de oppervlakte van het gat, met de rekenwaarde van de schuifsterkte van de las.",
+    "en": "The plug weld carries shear over the area of the hole, with the design shear strength of the weld."
+   },
+   "code": "d_gat = 24 mm\nf_u = 360 N/mm^2\nβ_w = 0.8\nγ_M2 = 1.25\nf_vw,d = f_u/(sqrt(3)*β_w*γ_M2) to N/mm^2', (4.4)'\nA_w = π*d_gat^2/4 to mm^2\nF_w,Rd = f_vw,d*A_w to kN', (4.5)'"
+  },
+  {
+   "id": "en1993-1-8-4-9-onderbroken-las",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Kracht in een onderbroken las (4.9(7))",
+    "en": "Force in an intermittent weld (4.9(7))"
+   },
+   "bron": "NEN-EN 1993-1-8 4.9(7), figuur 4.7",
+   "uitleg": {
+    "nl": "Wordt met de totale lengte gerekend, dan wordt de schuifkracht per lengte vergroot met de verhouding van steek tot laslengte.",
+    "en": "When the total length is used, the shear force per length is increased by the ratio of pitch to weld length."
+   },
+   "code": "F_w,Ed,tot = 150 N/mm\nl_las = 100 mm\ne_tussen = 150 mm\nF_w,Ed = F_w,Ed,tot*(e_tussen + l_las)/l_las"
+  },
+  {
+   "id": "en1993-1-8-4-10-onverstijfde-flens",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Plaat gelast op een onverstijfde flens van een I- of H-profiel (4.6, 4.7, 6.20)",
+    "en": "Plate welded to an unstiffened flange of an I or H section (4.6, 4.7, 6.20)"
+   },
+   "bron": "NEN-EN 1993-1-8 4.10(2), (3) (4.6a) tot (4.6d), (4.7); 6.2.6.4.3(1) (6.20)",
+   "uitleg": {
+    "nl": "De flens draagt de dwarskracht over een effectieve breedte rond het lijf; is die breedte kleiner dan f_y,p/f_u,p maal de plaatbreedte, dan moet worden verstijfd. s is de afrondingsstraal bij een gewalst profiel en √2 maal de keeldikte bij een gelast profiel.",
+    "en": "The flange carries the transverse force over an effective width around the web; if that width is less than f_y,p/f_u,p times the plate width, stiffening is needed. s is the root radius for a rolled section and √2 times the throat for a welded section."
+   },
+   "code": "t_w = 7.1 mm\nt_f = 10.7 mm\ns_w = 18 mm\nt_p = 12 mm\nb_p = 150 mm\nf_y,f = 235 N/mm^2\nf_y,p = 235 N/mm^2\nf_u,p = 360 N/mm^2\nγ_M0 = 1.0\nk = min((t_f/t_p)*(f_y,f/f_y,p); 1)', (4.6b)'\nb_eff = min(t_w + 2*s_w + 7*k*t_f; b_p)', (4.6a)'\nvoldoet = if(b_eff ≥ (f_y,p/f_u,p)*b_p; 1; 0)', (4.7)'\nF_fc,Rd = b_eff*t_p*f_y,p/γ_M0 to kN', (6.20)'"
+  },
+  {
+   "id": "en1993-1-8-4-10-effectieve-breedte-andere-profielen",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Effectieve breedte bij een plaat op een koker- of U-profiel (4.8)",
+    "en": "Effective width for a plate on a box or channel section (4.8)"
+   },
+   "bron": "NEN-EN 1993-1-8 4.10(4) (4.8)",
+   "uitleg": {
+    "nl": "Voor profielen met twee lijven, waarbij de plaat zo breed is als de flens, volgt de effectieve breedte uit de lijf- en flensdikte, begrensd met de factor k van (4.6b).",
+    "en": "For sections with two webs, where the plate is as wide as the flange, the effective width follows from the web and flange thickness, limited with the factor k of (4.6b)."
+   },
+   "code": "t_w = 8 mm\nt_f = 10 mm\nt_p = 15 mm\nf_y,f = 235 N/mm^2\nf_y,p = 235 N/mm^2\nk = min((t_f/t_p)*(f_y,f/f_y,p); 1)\nb_eff = min(2*t_w + 5*t_f; 2*t_w + 5*k*t_f)', (4.8)'"
+  },
+  {
+   "id": "en1993-1-8-4-11-lange-las",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Reductiefactor voor lange lassen (4.9, 4.10)",
+    "en": "Reduction factor for long welds (4.9, 4.10)"
+   },
+   "bron": "NEN-EN 1993-1-8 4.11(3), (4) (4.9), (4.10)",
+   "uitleg": {
+    "nl": "In een overlap langer dan 150 maal de keeldikte neemt de lasweerstand af met β_Lw,1; voor hoeklassen langer dan 1,7 m aan dwarsverstijvingen van plaatliggers geldt β_Lw,2, tussen 0,6 en 1,0.",
+    "en": "In a lap joint longer than 150 times the throat the weld resistance is reduced by β_Lw,1; for fillet welds longer than 1.7 m on transverse stiffeners of plate girders β_Lw,2 holds, between 0.6 and 1.0."
+   },
+   "code": "a = 5 mm\nL_j = 1000 mm\nL_w = 3 m\nβ_Lw,1 = min(1.2 - 0.2*L_j/(150*a); 1.0)', (4.9)'\nβ_Lw,2 = max(min(1.1 - L_w/(17 m); 1.0); 0.6)', (4.10)'"
+  },
+  {
+   "id": "en1993-1-8-5-1-5-excentriciteit-vakwerkknoop",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Grenzen voor de excentriciteit in een vakwerkknoop (5.1a, 5.1b)",
+    "en": "Limits for the eccentricity in a lattice girder joint (5.1a, 5.1b)"
+   },
+   "bron": "NEN-EN 1993-1-8 5.1.5(5) (5.1a), (5.1b)",
+   "uitleg": {
+    "nl": "Ligt de excentriciteit van de hartlijnen binnen deze grenzen van de randstaafhoogte (h_0, of d_0 bij een ronde buis), dan mag het moment daaruit in de knoop en in getrokken staven worden verwaarloosd.",
+    "en": "If the eccentricity of the centre lines lies within these limits of the chord depth (h_0, or d_0 for a circular tube), the resulting moment may be neglected in the joint and in tension members."
+   },
+   "code": "e_knoop = 20 mm\nh_0 = 150 mm\ne_min = -0.55*h_0\ne_max = 0.25*h_0\nbinnen_grenzen = if(e_knoop ≥ e_min; if(e_knoop ≤ e_max; 1; 0); 0)"
+  },
+  {
+   "id": "en1993-1-8-5-1-2-stijfheid-voor-berekening",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Rotatiestijfheid in de elastische berekening (5.1.2)",
+    "en": "Rotational stiffness in elastic global analysis (5.1.2)"
+   },
+   "bron": "NEN-EN 1993-1-8 5.1.2(3), (4), tabel 5.2",
+   "uitleg": {
+    "nl": "Tot twee derde van de momentweerstand mag met de beginstijfheid worden gerekend; daarboven, of als vereenvoudiging altijd, met S_j,ini/η, met η uit tabel 5.2 (2 voor ligger-kolomverbindingen, 3 voor de meeste andere).",
+    "en": "Up to two thirds of the moment resistance the initial stiffness may be used; above that, or always as a simplification, S_j,ini/η, with η from table 5.2 (2 for beam-to-column joints, 3 for most others)."
+   },
+   "code": "S_j,ini = 40000 kN*m\nM_j,Ed = 90 kN*m\nM_j,Rd = 120 kN*m\nη = 2\nS_j = if(M_j,Ed ≤ 2/3*M_j,Rd; S_j,ini; S_j,ini/η)"
+  },
+  {
+   "id": "en1993-1-8-5-2-2-5-classificatie-stijfheid",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Classificatie van een verbinding naar stijfheid (figuur 5.4)",
+    "en": "Classification of a joint by stiffness (figure 5.4)"
+   },
+   "bron": "NEN-EN 1993-1-8 5.2.2.5(1), figuur 5.4",
+   "uitleg": {
+    "nl": "De verbinding is stijf als de beginstijfheid ten minste k_b·E·I_b/L_b is (k_b = 8 voor geschoorde en 25 voor andere raamwerken) en scharnierend als zij niet groter is dan 0,5·E·I_b/L_b; daartussen is zij flexibel.",
+    "en": "The joint is rigid if the initial stiffness is at least k_b·E·I_b/L_b (k_b = 8 for braced and 25 for other frames) and nominally pinned if it does not exceed 0.5·E·I_b/L_b; in between it is semi-rigid."
+   },
+   "code": "S_j,ini = 40000 kN*m\nE = 210000 N/mm^2\nI_b = 8356 cm^4\nL_b = 6 m\nk_b = 8\nS_stijf = k_b*E*I_b/L_b to kN*m\nS_scharnier = 0.5*E*I_b/L_b to kN*m\nklasse = if(S_j,ini ≥ S_stijf; 1; if(S_j,ini ≤ S_scharnier; 3; 2))', 1 stijf, 2 flexibel, 3 scharnierend'"
+  },
+  {
+   "id": "en1993-1-8-5-2-2-5-kolomvoet-stijf",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Vereiste stijfheid voor een stijve kolomvoet (5.2a tot 5.2d)",
+    "en": "Required stiffness for a rigid column base (5.2a to 5.2d)"
+   },
+   "bron": "NEN-EN 1993-1-8 5.2.2.5(2) (5.2a), (5.2b), (5.2c), (5.2d)",
+   "uitleg": {
+    "nl": "In een geschoord raamwerk hangt de vereiste beginstijfheid af van de slankheid λ_0 van de kolom met twee scharnieren; in andere raamwerken is 30·E·I_c/L_c nodig.",
+    "en": "In a braced frame the required initial stiffness depends on the slenderness λ_0 of the column with both ends pinned; in other frames 30·E·I_c/L_c is needed."
+   },
+   "code": "S_j,ini = 30000 kN*m\nE = 210000 N/mm^2\nI_c = 3692 cm^4\nL_c = 4 m\nλ_0 = 1.2\ngeschoord = 1\nS_geschoord = if(λ_0 ≤ 0.5; 0 kN*m; if(λ_0 < 3.93; 7*(2*λ_0 - 1)*E*I_c/L_c; 48*E*I_c/L_c)) to kN*m', (5.2a), (5.2b), (5.2c)'\nS_ongeschoord = 30*E*I_c/L_c to kN*m', (5.2d)'\nS_vereist = if(geschoord == 1; S_geschoord; S_ongeschoord)\nstijf = if(S_j,ini ≥ S_vereist; 1; 0)"
+  },
+  {
+   "id": "en1993-1-8-5-2-3-classificatie-sterkte",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Classificatie van een verbinding naar sterkte (5.2.3)",
+    "en": "Classification of a joint by strength (5.2.3)"
+   },
+   "bron": "NEN-EN 1993-1-8 5.2.3.2(3), 5.2.3.3(2), figuur 5.5",
+   "uitleg": {
+    "nl": "De verbinding is volledig sterk als de momentweerstand niet kleiner is dan die van de ligger of van de kolom (halverwege de kolom tweemaal die van de kolom) en scharnierend als zij ten hoogste een kwart daarvan is.",
+    "en": "The joint is full-strength if the moment resistance is not less than that of the beam or of the column (within the column height twice that of the column) and nominally pinned if it is at most a quarter of that."
+   },
+   "code": "M_j,Rd = 120 kN*m\nM_b,pl,Rd = 147.7 kN*m\nM_c,pl,Rd = 193.7 kN*m\nkolom_doorgaand = 1\nM_vol = if(kolom_doorgaand == 1; min(M_b,pl,Rd; 2*M_c,pl,Rd); min(M_b,pl,Rd; M_c,pl,Rd))\nklasse = if(M_j,Rd ≥ M_vol; 1; if(M_j,Rd ≤ 0.25*M_vol; 3; 2))', 1 volledig sterk, 2 niet-volledig sterk, 3 scharnierend'"
+  },
+  {
+   "id": "en1993-1-8-5-3-dwarskracht-kolomlijf",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Dwarskracht in het kolomlijf van een ligger-kolomverbinding (5.3)",
+    "en": "Shear force in the column web panel of a beam-to-column joint (5.3)"
+   },
+   "bron": "NEN-EN 1993-1-8 5.3(3) (5.3)",
+   "uitleg": {
+    "nl": "De liggermomenten aan weerszijden geven via de hefboomsarm een schuifkracht in het lijfveld, verminderd met de helft van het verschil van de kolomdwarskrachten boven en onder.",
+    "en": "The beam moments on both sides give a shear force in the web panel through the lever arm, reduced by half the difference of the column shear forces above and below."
+   },
+   "code": "M_b1,Ed = 100 kN*m\nM_b2,Ed = 0 kN*m\nV_c1,Ed = 20 kN\nV_c2,Ed = -20 kN\nz = 290 mm\nV_wp,Ed = (M_b1,Ed - M_b2,Ed)/z - (V_c1,Ed - V_c2,Ed)/2 to kN', (5.3)'"
+  },
+  {
+   "id": "en1993-1-8-5-3-transformatieparameter",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Transformatieparameter β voor het lijfveld (5.4a, 5.4b)",
+    "en": "Transformation parameter β for the web panel (5.4a, 5.4b)"
+   },
+   "bron": "NEN-EN 1993-1-8 5.3(9) (5.4a), (5.4b)",
+   "uitleg": {
+    "nl": "β weegt de invloed van de afschuiving van het kolomlijf per zijde, uit de verhouding van de liggermomenten in het snijpunt van de hartlijnen, met 2 als bovengrens; tabel 5.4 geeft benaderingen.",
+    "en": "β weighs the influence of column web shear per side, from the ratio of the beam moments at the intersection of the centre lines, with 2 as upper limit; table 5.4 gives approximations."
+   },
+   "code": "M_j,b1,Ed = 100 kN*m\nM_j,b2,Ed = 40 kN*m\nβ_1 = min(abs(1 - M_j,b2,Ed/M_j,b1,Ed); 2)', (5.4a)'\nβ_2 = min(abs(1 - M_j,b1,Ed/M_j,b2,Ed); 2)', (5.4b)'"
+  },
+  {
+   "id": "en1993-1-8-6-2-2-kolomvoet-afschuiving",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Afschuifweerstand van een kolomvoet: wrijving en ankerbouten (6.1, 6.2, 6.3)",
+    "en": "Shear resistance of a column base: friction and anchor bolts (6.1, 6.2, 6.3)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.2(6), (7), (8) (6.1), (6.2), (6.3)",
+   "uitleg": {
+    "nl": "De dwarskracht wordt opgenomen door wrijving onder de voetplaat (C_f,d = 0,20 voor zand-cementmortel, nul bij trek in de kolom) plus de ankerbouten, elk met de kleinste van de stuikweerstand en de afschuifweerstand met α_bc.",
+    "en": "The shear force is carried by friction under the base plate (C_f,d = 0.20 for sand-cement mortar, zero with tension in the column) plus the anchor bolts, each with the smaller of the bearing resistance and the shear resistance with α_bc."
+   },
+   "code": "N_c,Ed = 300 kN\nC_f,d = 0.20\nn_b = 4\nf_yb = 640 N/mm^2\nf_ub = 800 N/mm^2\nA_s = 245 mm^2\nF_1,vb,Rd = 120 kN\nγ_M2 = 1.25\nF_f,Rd = C_f,d*N_c,Ed', (6.1)'\nα_bc = 0.44 - 0.0003*f_yb/(1 N/mm^2)\nF_2,vb,Rd = α_bc*f_ub*A_s/γ_M2 to kN', (6.2)'\nF_vb,Rd = min(F_1,vb,Rd; F_2,vb,Rd)\nF_v,Rd = F_f,Rd + n_b*F_vb,Rd', (6.3)'"
+  },
+  {
+   "id": "en1993-1-8-6-2-2-afschuiving-kopplaat-vereenvoudigd",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Afschuifweerstand van een kopplaatverbinding, vereenvoudigd (6.2.2(2))",
+    "en": "Shear resistance of an end plate joint, simplified (6.2.2(2))"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.2(2) opmerking",
+   "uitleg": {
+    "nl": "Bouten die geen trek nodig hebben dragen hun volle afschuifweerstand; bouten die op trek volledig benut zijn dragen nog 0,4/1,4 daarvan.",
+    "en": "Bolts not needed in tension carry their full shear resistance; bolts fully used in tension still carry 0.4/1.4 of it."
+   },
+   "code": "V_Ed = 150 kN\nF_v,Rd = 94.1 kN\nn_zonder_trek = 2\nn_met_trek = 4\nV_Rd = n_zonder_trek*F_v,Rd + n_met_trek*(0.4/1.4)*F_v,Rd\nUC = V_Ed/V_Rd"
+  },
+  {
+   "id": "en1993-1-8-6-2-3-moment-voor-lassen",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Moment waarop de lassen bij een plastisch scharnier worden berekend (6.2.3(5))",
+    "en": "Moment for which the welds at a plastic hinge are designed (6.2.3(5))"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.3(5)",
+   "uitleg": {
+    "nl": "Waar een plastisch scharnier roteert worden de lassen berekend op de kleinste van het plastisch moment van de staaf en α maal de momentweerstand van de verbinding, met α = 1,4 in een geschoord raamwerk en 1,7 anders.",
+    "en": "Where a plastic hinge rotates, the welds are designed for the smaller of the plastic moment of the member and α times the moment resistance of the joint, with α = 1.4 in a braced frame and 1.7 otherwise."
+   },
+   "code": "M_pl,Rd = 147.7 kN*m\nM_j,Rd = 95 kN*m\nα = 1.4\nM_las = min(M_pl,Rd; α*M_j,Rd)"
+  },
+  {
+   "id": "en1993-1-8-6-2-4-t-stuk-trek",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Equivalent T-stuk op trek: bezwijkvormen 1, 2 en 3 (tabel 6.2)",
+    "en": "Equivalent T-stub in tension: failure modes 1, 2 and 3 (table 6.2)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.4.1(6), tabel 6.2",
+   "uitleg": {
+    "nl": "Met wrikkrachten is de trekweerstand de kleinste van volledig vloeien van de flens (1), boutbreuk met vloeien van de flens (2) en boutbreuk (3); m_f en e_min volgen uit de geometrie van figuur 6.2 en de effectieve lengten uit 6.2.6.",
+    "en": "With prying the tension resistance is the smallest of complete yielding of the flange (1), bolt failure with yielding of the flange (2) and bolt failure (3); m_f and e_min follow from the geometry of figure 6.2 and the effective lengths from 6.2.6."
+   },
+   "code": "Σl_eff,1 = 180 mm\nΣl_eff,2 = 200 mm\nt_f = 15 mm\nm_f = 35 mm\ne_min = 40 mm\nf_y = 235 N/mm^2\nF_t,Rd = 141.1 kN\nn_bout = 2\nγ_M0 = 1.0\nM_pl,1,Rd = 0.25*Σl_eff,1*t_f^2*f_y/γ_M0 to kN*m\nM_pl,2,Rd = 0.25*Σl_eff,2*t_f^2*f_y/γ_M0 to kN*m\nn_e = min(e_min; 1.25*m_f)\nΣF_t,Rd = n_bout*F_t,Rd\nF_T,1,Rd = 4*M_pl,1,Rd/m_f to kN', bezwijkvorm 1, methode 1'\nF_T,2,Rd = (2*M_pl,2,Rd + n_e*ΣF_t,Rd)/(m_f + n_e) to kN', bezwijkvorm 2'\nF_T,3,Rd = ΣF_t,Rd', bezwijkvorm 3'\nF_T,Rd = min(F_T,1,Rd; F_T,2,Rd; F_T,3,Rd)"
+  },
+  {
+   "id": "en1993-1-8-6-2-4-t-stuk-achterlegplaten",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Equivalent T-stuk op trek met achterlegplaten, bezwijkvorm 1 (tabel 6.2)",
+    "en": "Equivalent T-stub in tension with backing plates, failure mode 1 (table 6.2)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.4.3(4), tabel 6.2",
+   "uitleg": {
+    "nl": "Achterlegplaten voegen bij volledig vloeien van de flens hun eigen plastisch moment toe; de bezwijkvormen 2 en 3 veranderen niet.",
+    "en": "With complete yielding of the flange, backing plates add their own plastic moment; failure modes 2 and 3 do not change."
+   },
+   "code": "Σl_eff,1 = 180 mm\nt_f = 15 mm\nt_bp = 10 mm\nm_f = 35 mm\nf_y = 235 N/mm^2\nf_y,bp = 235 N/mm^2\nγ_M0 = 1.0\nM_pl,1,Rd = 0.25*Σl_eff,1*t_f^2*f_y/γ_M0 to kN*m\nM_bp,Rd = 0.25*Σl_eff,1*t_bp^2*f_y,bp/γ_M0 to kN*m\nF_T,1,Rd = (4*M_pl,1,Rd + 2*M_bp,Rd)/m_f to kN"
+  },
+  {
+   "id": "en1993-1-8-6-2-4-t-stuk-methode-2",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Equivalent T-stuk op trek: bezwijkvorm 1 volgens methode 2 (tabel 6.2)",
+    "en": "Equivalent T-stub in tension: failure mode 1 by method 2 (table 6.2)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.4.1, tabel 6.2 methode 2",
+   "uitleg": {
+    "nl": "De alternatieve methode verdeelt de boutkracht over de breedte van de sluitring of de kop (e_w = d_w/4), wat een hogere weerstand voor bezwijkvorm 1 geeft; met achterlegplaten komt er 4·n·M_bp,Rd bij in de teller.",
+    "en": "The alternative method spreads the bolt force over the width of the washer or the head (e_w = d_w/4), which gives a higher resistance for failure mode 1; with backing plates 4·n·M_bp,Rd is added in the numerator."
+   },
+   "code": "Σl_eff,1 = 180 mm\nt_f = 15 mm\nm_f = 35 mm\ne_min = 40 mm\nd_w = 37 mm\nf_y = 235 N/mm^2\nγ_M0 = 1.0\nM_pl,1,Rd = 0.25*Σl_eff,1*t_f^2*f_y/γ_M0 to kN*m\nn_e = min(e_min; 1.25*m_f)\ne_w = d_w/4\nF_T,1,Rd = (8*n_e - 2*e_w)*M_pl,1,Rd/(2*m_f*n_e - e_w*(m_f + n_e)) to kN"
+  },
+  {
+   "id": "en1993-1-8-6-2-4-t-stuk-zonder-wrikkrachten",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Equivalent T-stuk op trek zonder wrikkrachten (tabel 6.2)",
+    "en": "Equivalent T-stub in tension without prying (table 6.2)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.4.1(7), tabel 6.2",
+   "uitleg": {
+    "nl": "Wrikkrachten kunnen optreden als de boutlengte L_b niet groter is dan L_b,grens; is de bout langer (zoals bij ankerbouten), dan vervallen de bezwijkvormen 1 en 2 voor één vorm zonder wrikkracht, naast boutbreuk.",
+    "en": "Prying can develop if the bolt length L_b does not exceed L_b,grens; if the bolt is longer (as with anchor bolts), failure modes 1 and 2 are replaced by one mode without prying, next to bolt failure."
+   },
+   "code": "Σl_eff,1 = 180 mm\nt_f = 15 mm\nm_f = 35 mm\nA_s = 245 mm^2\nn_rij = 1\nL_b = 400 mm\nf_y = 235 N/mm^2\nF_t,Rd = 141.1 kN\nn_bout = 2\nγ_M0 = 1.0\nL_b,grens = 8.8*m_f^3*A_s*n_rij/(Σl_eff,1*t_f^3) to mm\nwrikkrachten = if(L_b ≤ L_b,grens; 1; 0)\nM_pl,1,Rd = 0.25*Σl_eff,1*t_f^2*f_y/γ_M0 to kN*m\nF_T,12,Rd = 2*M_pl,1,Rd/m_f to kN\nF_T,3,Rd = n_bout*F_t,Rd\nF_T,Rd = min(F_T,12,Rd; F_T,3,Rd)"
+  },
+  {
+   "id": "en1993-1-8-6-2-5-t-stuk-druk",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Equivalent T-stuk op druk: voetplaat op beton (6.4, 6.5, 6.6)",
+    "en": "Equivalent T-stub in compression: base plate on concrete (6.4, 6.5, 6.6)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.5(3), (4), (7) (6.4), (6.5), (6.6)",
+   "uitleg": {
+    "nl": "De voetplaat draagt rond het profiel over een extra breedte c, die volgt uit de plaatdikte en de stuiksterkte van de voeg; f_jd is β_j (2/3) maal de weerstand tegen een geconcentreerde last volgens de betonnorm, gedeeld door het belaste oppervlak.",
+    "en": "The base plate bears around the section over an additional width c, which follows from the plate thickness and the bearing strength of the joint; f_jd is β_j (2/3) times the resistance to a concentrated load from the concrete standard, divided by the loaded area."
+   },
+   "code": "t = 25 mm\nf_y = 235 N/mm^2\nf_cd = 20 N/mm^2\nk_spreiding = 1.5\nβ_j = 2/3\nt_fc = 15 mm\nb_fc = 200 mm\nγ_M0 = 1.0\nf_jd = β_j*k_spreiding*f_cd', (6.6) met F_Rdu = k·f_cd·b_eff·l_eff'\nc = t*sqrt(f_y/(3*f_jd*γ_M0)) to mm', (6.5)'\nb_eff = t_fc + 2*c\nl_eff = b_fc + 2*c\nF_C,Rd = f_jd*b_eff*l_eff to kN', (6.4)'"
+  },
+  {
+   "id": "en1993-1-8-6-2-6-1-kolomlijf-afschuiving",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Kolomlijf op afschuiving (6.7, 6.8)",
+    "en": "Column web panel in shear (6.7, 6.8)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.6.1(1), (2), (4) (6.7), (6.8)",
+   "uitleg": {
+    "nl": "Het onverstijfde lijfveld draagt 0,9 maal de plastische dwarskracht over A_vc, mits d_c/t_w ≤ 69ε; dwarsverstijvingen in druk- en trekzone voegen een raamwerkbijdrage van de flenzen en verstijvingen toe.",
+    "en": "The unstiffened web panel carries 0.9 times the plastic shear over A_vc, provided d_c/t_w ≤ 69ε; transverse stiffeners in the compression and tension zones add a frame contribution of the flanges and stiffeners."
+   },
+   "code": "A_vc = 2483 mm^2\nf_y,wc = 235 N/mm^2\nd_c = 134 mm\nt_wc = 8.5 mm\nM_pl,fc,Rd = 2.64 kN*m\nM_pl,st,Rd = 1.5 kN*m\nd_s = 290 mm\nverstijfd = 0\nγ_M0 = 1.0\nε = sqrt(235 N/mm^2/f_y,wc)\ngeldig = if(d_c/t_wc ≤ 69*ε; 1; 0)\nV_wp,Rd,0 = 0.9*f_y,wc*A_vc/(sqrt(3)*γ_M0) to kN', (6.7)'\nV_wp,add,Rd = min(4*M_pl,fc,Rd/d_s; (2*M_pl,fc,Rd + 2*M_pl,st,Rd)/d_s) to kN', (6.8)'\nV_wp,Rd = V_wp,Rd,0 + verstijfd*V_wp,add,Rd"
+  },
+  {
+   "id": "en1993-1-8-6-2-6-2-reductiefactor-omega",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Reductiefactor ω voor interactie met afschuiving in het kolomlijf (tabel 6.3)",
+    "en": "Reduction factor ω for interaction with shear in the column web (table 6.3)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.6.2(1), tabel 6.3",
+   "uitleg": {
+    "nl": "ω verlaagt de dwarsdruk- en dwarstrekweerstand van het kolomlijf naarmate de transformatieparameter β (afschuiving van het lijfveld) groter is, met ω_1 bij β = 1 en ω_2 bij β = 2 en lineair daartussen.",
+    "en": "ω lowers the transverse compression and tension resistance of the column web as the transformation parameter β (shear of the web panel) grows, with ω_1 at β = 1 and ω_2 at β = 2 and linear in between."
+   },
+   "code": "β = 1.0\nb_eff,wc = 166 mm\nt_wc = 8.5 mm\nA_vc = 2483 mm^2\nω_1 = 1/sqrt(1 + 1.3*(b_eff,wc*t_wc/A_vc)^2)\nω_2 = 1/sqrt(1 + 5.2*(b_eff,wc*t_wc/A_vc)^2)\nω = if(β ≤ 0.5; 1; if(β < 1; ω_1 + 2*(1 - β)*(1 - ω_1); if(β ≤ 2; ω_1 + (β - 1)*(ω_2 - ω_1); ω_2)))"
+  },
+  {
+   "id": "en1993-1-8-6-2-6-2-kolomlijf-druk",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Kolomlijf op dwarsdruk, gelaste verbinding (6.9, 6.10, 6.13, 6.14)",
+    "en": "Column web in transverse compression, welded joint (6.9, 6.10, 6.13, 6.14)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.6.2(1), (2) (6.9), (6.10), (6.13a), (6.13b), (6.13c), (6.14)",
+   "uitleg": {
+    "nl": "Het onverstijfde lijf draagt over een effectieve breedte achter de liggerflens; de weerstand wordt verlaagd door afschuiving (ω, tabel 6.3), door plooien (ρ) en door een hoge langsdrukspanning in de kolom (k_wc). s_w is de afrondingsstraal van een gewalst profiel of √2 maal de keeldikte van een gelast profiel.",
+    "en": "The unstiffened web carries over an effective width behind the beam flange; the resistance is reduced by shear (ω, table 6.3), by plate buckling (ρ) and by a high longitudinal compressive stress in the column (k_wc). s_w is the root radius of a rolled section or √2 times the throat of a welded section."
+   },
+   "code": "t_fb = 10.7 mm\na_b = 5 mm\nt_fc = 14 mm\ns_w = 18 mm\nh_c = 200 mm\nt_wc = 8.5 mm\nf_y,wc = 235 N/mm^2\nE = 210000 N/mm^2\nω = 0.84\nσ_com,Ed = 100 N/mm^2\nγ_M0 = 1.0\nγ_M1 = 1.0\nb_eff,c,wc = t_fb + 2*sqrt(2)*a_b + 5*(t_fc + s_w)', (6.10)'\nd_wc = h_c - 2*(t_fc + s_w)\nλ_p = 0.932*sqrt(b_eff,c,wc*d_wc*f_y,wc/(E*t_wc^2))', (6.13c)'\nρ = if(λ_p ≤ 0.72; 1.0; (λ_p - 0.2)/λ_p^2)', (6.13a), (6.13b)'\nk_wc = if(σ_com,Ed ≤ 0.7*f_y,wc; 1; 1.7 - σ_com,Ed/f_y,wc)', (6.14)'\nF_c,wc,Rd = min(ω*k_wc*b_eff,c,wc*t_wc*f_y,wc/γ_M0; ω*k_wc*ρ*b_eff,c,wc*t_wc*f_y,wc/γ_M1) to kN', (6.9)'"
+  },
+  {
+   "id": "en1993-1-8-6-2-6-2-effectieve-breedte-geboute-verbinding",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Effectieve breedte van het kolomlijf op druk bij kopplaat of hoekprofielen (6.11, 6.12)",
+    "en": "Effective width of the column web in compression with end plate or cleats (6.11, 6.12)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.6.2(1) (6.11), (6.12)",
+   "uitleg": {
+    "nl": "Bij een geboute kopplaat komt de spreiding onder 45° door de kopplaat erbij (s_p tussen t_p en 2t_p); bij hoekprofielen op de flens volgt de breedte uit de dikte en de afrondingsstraal van het hoekprofiel.",
+    "en": "With a bolted end plate the 45° spread through the end plate is added (s_p between t_p and 2t_p); with flange cleats the width follows from the thickness and root radius of the angle."
+   },
+   "code": "t_fb = 10.7 mm\na_p = 5 mm\nt_fc = 14 mm\ns_w = 18 mm\nt_p = 15 mm\nt_a = 10 mm\nr_a = 12 mm\ns_p = 2*t_p\nb_eff,c,wc,kopplaat = t_fb + 2*sqrt(2)*a_p + 5*(t_fc + s_w) + s_p', (6.11)'\nb_eff,c,wc,hoekprofiel = 2*t_a + 0.6*r_a + 5*(t_fc + s_w)', (6.12)'"
+  },
+  {
+   "id": "en1993-1-8-6-2-6-3-kolomlijf-trek",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Kolomlijf op dwarstrek (6.15, 6.16)",
+    "en": "Column web in transverse tension (6.15, 6.16)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.6.3(1), (2) (6.15), (6.16)",
+   "uitleg": {
+    "nl": "Het onverstijfde lijf draagt de trek over een effectieve breedte, verlaagd met ω voor afschuiving; bij een gelaste verbinding volgt de breedte uit (6.16), bij een geboute verbinding is zij de effectieve lengte van het T-stuk van de kolomflens.",
+    "en": "The unstiffened web carries the tension over an effective width, reduced by ω for shear; in a welded joint the width follows from (6.16), in a bolted joint it is the effective length of the T-stub of the column flange."
+   },
+   "code": "t_fb = 10.7 mm\na_b = 5 mm\nt_fc = 14 mm\ns_w = 18 mm\nt_wc = 8.5 mm\nf_y,wc = 235 N/mm^2\nω = 0.84\nγ_M0 = 1.0\nb_eff,t,wc = t_fb + 2*sqrt(2)*a_b + 5*(t_fc + s_w)', (6.16)'\nF_t,wc,Rd = ω*b_eff,t,wc*t_wc*f_y,wc/γ_M0 to kN', (6.15)'"
+  },
+  {
+   "id": "en1993-1-8-6-2-6-3-lijfdikte-met-opdikplaat",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Effectieve lijfdikte van een kolomlijf met extra lijfplaten (6.17 tot 6.19)",
+    "en": "Effective web thickness of a column web with supplementary web plates (6.17 to 6.19)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.6.2(6), 6.2.6.3(8) (6.17), (6.18), (6.19a), (6.19b)",
+   "uitleg": {
+    "nl": "Op druk telt het lijf met één extra lijfplaat als 1,5 en met twee als 2,0 maal de lijfdikte; op trek geldt dat alleen bij volledig doorgelaste langslassen, en bij hoeklassen 1,4 (tot S355) of 1,3 (S420, S460) maal de lijfdikte.",
+    "en": "In compression the web with one supplementary plate counts as 1.5 and with two as 2.0 times the web thickness; in tension that only holds with full penetration longitudinal welds, and with fillet welds 1.4 (up to S355) or 1.3 (S420, S460) times the web thickness."
+   },
+   "code": "t_wc = 8.5 mm\nn_platen = 1\ndoorgelast = 0\nf_y = 235 N/mm^2\nt_w,eff,druk = if(n_platen == 1; 1.5*t_wc; 2.0*t_wc)\nt_w,eff,trek = if(doorgelast == 1; if(n_platen == 1; 1.5*t_wc; 2.0*t_wc); if(f_y ≤ 355 N/mm^2; 1.4*t_wc; 1.3*t_wc))', (6.17), (6.18), (6.19)'"
+  },
+  {
+   "id": "en1993-1-8-6-2-6-4-leff-kolomflens-onverstijfd",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Effectieve lengten voor een onverstijfde kolomflens (tabel 6.4)",
+    "en": "Effective lengths for an unstiffened column flange (table 6.4)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.6.4.1(3), tabel 6.4",
+   "uitleg": {
+    "nl": "Per boutrij volgt de effectieve lengte van het T-stuk uit een rond en een niet-rond vloeipatroon; voor bezwijkvorm 1 geldt de kleinste van beide, voor bezwijkvorm 2 het niet-ronde patroon. Hier voor een afzonderlijke tussengelegen rij en een afzonderlijke eindrij.",
+    "en": "Per bolt row the effective length of the T-stub follows from a circular and a non-circular yield pattern; for failure mode 1 the smaller of both holds, for failure mode 2 the non-circular pattern. Here for an individual inner row and an individual end row."
+   },
+   "code": "m_f = 35 mm\ne_rand = 50 mm\ne_1 = 60 mm\nl_eff,cp,binnen = 2*π*m_f\nl_eff,nc,binnen = 4*m_f + 1.25*e_rand\nl_eff,cp,eind = min(2*π*m_f; π*m_f + 2*e_1)\nl_eff,nc,eind = min(4*m_f + 1.25*e_rand; 2*m_f + 0.625*e_rand + e_1)\nl_eff,1,binnen = min(l_eff,nc,binnen; l_eff,cp,binnen)\nl_eff,2,binnen = l_eff,nc,binnen\nl_eff,1,eind = min(l_eff,nc,eind; l_eff,cp,eind)\nl_eff,2,eind = l_eff,nc,eind"
+  },
+  {
+   "id": "en1993-1-8-6-2-6-4-leff-kolomflens-groep",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Effectieve lengten voor boutrijen in een groep, onverstijfde kolomflens (tabel 6.4)",
+    "en": "Effective lengths for bolt rows in a group, unstiffened column flange (table 6.4)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.6.4.1(3), tabel 6.4",
+   "uitleg": {
+    "nl": "Werken boutrijen samen als groep, dan volgt de bijdrage van elke rij uit de steek p; de som over de rijen geeft Σl_eff, voor bezwijkvorm 1 begrensd door de som van de ronde patronen.",
+    "en": "If bolt rows act together as a group, the contribution of each row follows from the pitch p; the sum over the rows gives Σl_eff, for failure mode 1 limited by the sum of the circular patterns."
+   },
+   "code": "m_f = 35 mm\ne_rand = 50 mm\ne_1 = 60 mm\np = 80 mm\nn_binnen = 1\nl_eff,cp,binnen = 2*p\nl_eff,nc,binnen = p\nl_eff,cp,eind = min(π*m_f + p; 2*e_1 + p)\nl_eff,nc,eind = min(2*m_f + 0.625*e_rand + 0.5*p; e_1 + 0.5*p)\nΣl_eff,cp = 2*l_eff,cp,eind + n_binnen*l_eff,cp,binnen\nΣl_eff,nc = 2*l_eff,nc,eind + n_binnen*l_eff,nc,binnen\nΣl_eff,1 = min(Σl_eff,nc; Σl_eff,cp)\nΣl_eff,2 = Σl_eff,nc"
+  },
+  {
+   "id": "en1993-1-8-6-2-6-4-leff-naast-verstijving",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Effectieve lengten voor een boutrij naast een verstijving of onder de liggerflens (tabel 6.5, 6.6)",
+    "en": "Effective lengths for a bolt row next to a stiffener or below the beam flange (table 6.5, 6.6)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.6.4.2(5), tabel 6.5; 6.2.6.5(4), tabel 6.6",
+   "uitleg": {
+    "nl": "Naast een verstijving van de kolomflens, en voor de eerste boutrij onder de getrokken liggerflens van een kopplaat, bepaalt de factor α uit figuur 6.11 het niet-ronde patroon; als deel van een groep komt de halve steek erbij.",
+    "en": "Next to a column flange stiffener, and for the first bolt row below the tension flange of the beam on an end plate, the factor α from figure 6.11 sets the non-circular pattern; as part of a group half the pitch is added."
+   },
+   "code": "m_f = 35 mm\ne_rand = 50 mm\np = 80 mm\nα = 6.0\nl_eff,cp = 2*π*m_f\nl_eff,nc = α*m_f\nl_eff,cp,groep = π*m_f + p\nl_eff,nc,groep = 0.5*p + α*m_f - (2*m_f + 0.625*e_rand)"
+  },
+  {
+   "id": "en1993-1-8-6-2-6-5-leff-kopplaat-uitstekend",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Effectieve lengten voor de boutrij in het uitstekende deel van een kopplaat (tabel 6.6)",
+    "en": "Effective lengths for the bolt row in the extended part of an end plate (table 6.6)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.6.5(4), tabel 6.6",
+   "uitleg": {
+    "nl": "De boutrij boven de getrokken liggerflens vormt een eigen T-stuk, met m_x en e_x uit figuur 6.10, de boutafstand w, de randafstand e_rand en de plaatbreedte b_p.",
+    "en": "The bolt row above the tension flange of the beam forms its own T-stub, with m_x and e_x from figure 6.10, the bolt gauge w, the edge distance e_rand and the plate width b_p."
+   },
+   "code": "m_x = 30 mm\ne_x = 35 mm\nw = 100 mm\ne_rand = 50 mm\nb_p = 200 mm\nl_eff,cp = min(2*π*m_x; π*m_x + w; π*m_x + 2*e_rand)\nl_eff,nc = min(4*m_x + 1.25*e_x; e_rand + 2*m_x + 0.625*e_x; 0.5*b_p; 0.5*w + 2*m_x + 0.625*e_x)\nl_eff,1 = min(l_eff,nc; l_eff,cp)\nl_eff,2 = l_eff,nc"
+  },
+  {
+   "id": "en1993-1-8-6-2-6-7-liggerflens-druk",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Liggerflens en liggerlijf op druk (6.21)",
+    "en": "Beam flange and web in compression (6.21)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.6.7(1) (6.21)",
+   "uitleg": {
+    "nl": "De drukweerstand in het drukpunt is de momentweerstand van de liggerdoorsnede gedeeld door de afstand tussen de flenshartlijnen.",
+    "en": "The compression resistance at the centre of compression is the moment resistance of the beam cross-section divided by the distance between the flange centre lines."
+   },
+   "code": "M_c,Rd = 147.7 kN*m\nh = 300 mm\nt_fb = 10.7 mm\nF_c,fb,Rd = M_c,Rd/(h - t_fb) to kN', (6.21)'"
+  },
+  {
+   "id": "en1993-1-8-6-2-6-8-liggerlijf-trek",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Liggerlijf op trek (6.22)",
+    "en": "Beam web in tension (6.22)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.6.8(1) (6.22)",
+   "uitleg": {
+    "nl": "In een geboute kopplaatverbinding draagt het liggerlijf de trek van een boutrij over de effectieve lengte van het T-stuk van de kopplaat.",
+    "en": "In a bolted end plate joint the beam web carries the tension of a bolt row over the effective length of the T-stub of the end plate."
+   },
+   "code": "b_eff,t,wb = 180 mm\nt_wb = 7.1 mm\nf_y,wb = 235 N/mm^2\nγ_M0 = 1.0\nF_t,wb,Rd = b_eff,t,wb*t_wb*f_y,wb/γ_M0 to kN', (6.22)'"
+  },
+  {
+   "id": "en1993-1-8-6-2-7-1-moment-en-normaalkracht",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Toetsing van een verbinding op moment en normaalkracht (6.23, 6.24)",
+    "en": "Check of a joint for moment and axial force (6.23, 6.24)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.7.1(1), (3) (6.23), (6.24)",
+   "uitleg": {
+    "nl": "Is de normaalkracht in de ligger groter dan 5% van de plastische weerstand, dan mag veilig lineair worden opgeteld met de weerstanden voor moment alleen en normaalkracht alleen.",
+    "en": "If the axial force in the beam exceeds 5% of the plastic resistance, a safe linear summation may be used with the resistances for moment alone and axial force alone."
+   },
+   "code": "M_j,Ed = 70 kN*m\nM_j,Rd = 120 kN*m\nN_j,Ed = 100 kN\nN_j,Rd = 600 kN\nN_pl,Rd = 1264 kN\nUC_M = M_j,Ed/M_j,Rd', (6.23)'\nUC_MN = M_j,Ed/M_j,Rd + N_j,Ed/N_j,Rd', (6.24)'\nUC = if(N_j,Ed ≤ 0.05*N_pl,Rd; UC_M; UC_MN)"
+  },
+  {
+   "id": "en1993-1-8-6-2-7-2-momentweerstand-kopplaat",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Momentweerstand van een geboute kopplaatverbinding (6.25, 6.26)",
+    "en": "Moment resistance of a bolted end plate joint (6.25, 6.26)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.7.2(1), (9) (6.25), (6.26)",
+   "uitleg": {
+    "nl": "De momentweerstand is de som van de effectieve trekweerstanden per boutrij maal hun afstand tot het drukpunt; is een hogere rij sterker dan 1,8 maal de boutweerstand F_t,Rd (Nederlandse bijlage, in plaats van 1,9), dan worden de lagere rijen driehoekig begrensd.",
+    "en": "The moment resistance is the sum of the effective tension resistances per bolt row times their distance to the centre of compression; if a higher row is stronger than 1.8 times the bolt resistance F_t,Rd (Dutch national annex, instead of 1.9), the lower rows are limited triangularly."
+   },
+   "code": "F_t1,Rd = 260 kN\nF_t2,0 = 220 kN\nF_t3,0 = 120 kN\nh_1 = 340 mm\nh_2 = 250 mm\nh_3 = 170 mm\nF_t,Rd = 141.1 kN\ngrens = 1.8*F_t,Rd\nF_t2,Rd = if(F_t1,Rd > grens; min(F_t2,0; F_t1,Rd*h_2/h_1); F_t2,0)', (6.26)'\nF_t3,Rd = if(F_t1,Rd > grens; min(F_t3,0; F_t1,Rd*h_3/h_1); F_t3,0)', (6.26)'\nM_j,Rd = h_1*F_t1,Rd + h_2*F_t2,Rd + h_3*F_t3,Rd to kN*m', (6.25)'"
+  },
+  {
+   "id": "en1993-1-8-6-2-8-3-kolomvoet-moment-trek-druk",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Momentweerstand van een kolomvoet: links trek, rechts druk (tabel 6.7)",
+    "en": "Moment resistance of a column base: tension left, compression right (table 6.7)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.8.3(1), tabel 6.7",
+   "uitleg": {
+    "nl": "Bij een overheersend moment staat de ene zijde op trek (ankers, voetplaat) en de andere op druk (beton onder de flens); de momentweerstand volgt uit de kleinste van beide, met de excentriciteit e = M_Ed/N_Ed en N_Ed positief bij trek. Geldig voor N_Ed > 0 met e > z_T,l of N_Ed ≤ 0 met e ≤ -z_C,r.",
+    "en": "With a dominant moment one side is in tension (anchors, base plate) and the other in compression (concrete under the flange); the moment resistance follows from the smaller of both, with the eccentricity e = M_Ed/N_Ed and N_Ed positive in tension. Valid for N_Ed > 0 with e > z_T,l or N_Ed ≤ 0 with e ≤ -z_C,r."
+   },
+   "code": "M_Ed = 80 kN*m\nN_Ed = -200 kN\nF_T,l,Rd = 180 kN\nF_C,r,Rd = 600 kN\nz_T,l = 150 mm\nz_C,r = 95 mm\ne_N = M_Ed/N_Ed to mm\nz = z_T,l + z_C,r\nM_j,Rd = min(F_T,l,Rd*z/(z_C,r/e_N + 1); -F_C,r,Rd*z/(z_T,l/e_N - 1)) to kN*m"
+  },
+  {
+   "id": "en1993-1-8-6-2-8-3-kolomvoet-moment-druk-druk",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Momentweerstand van een kolomvoet: beide zijden op druk (tabel 6.7)",
+    "en": "Moment resistance of a column base: both sides in compression (table 6.7)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.8.3(1), tabel 6.7",
+   "uitleg": {
+    "nl": "Bij een overheersende drukkracht staan beide flenzen op druk; geldig voor N_Ed ≤ 0 met 0 < e < z_C,l (bij -z_C,r < e ≤ 0 gelden dezelfde twee uitdrukkingen); de uitkomst is hier de grootte van het moment.",
+    "en": "With a dominant compressive force both flanges are in compression; valid for N_Ed ≤ 0 with 0 < e < z_C,l (for -z_C,r < e ≤ 0 the same two expressions hold); the outcome here is the magnitude of the moment."
+   },
+   "code": "M_Ed = -20 kN*m\nN_Ed = -800 kN\nF_C,l,Rd = 600 kN\nF_C,r,Rd = 600 kN\nz_C,l = 95 mm\nz_C,r = 95 mm\ne_N = M_Ed/N_Ed to mm\nz = z_C,l + z_C,r\nM_j,Rd = min(abs(F_C,l,Rd*z/(z_C,r/e_N + 1)); abs(F_C,r,Rd*z/(z_C,l/e_N - 1))) to kN*m"
+  },
+  {
+   "id": "en1993-1-8-6-2-8-3-kolomvoet-moment-trek-trek",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Momentweerstand van een kolomvoet: beide zijden op trek (tabel 6.7)",
+    "en": "Moment resistance of a column base: both sides in tension (table 6.7)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.2.8.3(1), tabel 6.7",
+   "uitleg": {
+    "nl": "Bij een overheersende trekkracht staan beide zijden op trek; geldig voor N_Ed > 0 met 0 < e < z_T,l.",
+    "en": "With a dominant tensile force both sides are in tension; valid for N_Ed > 0 with 0 < e < z_T,l."
+   },
+   "code": "M_Ed = 10 kN*m\nN_Ed = 200 kN\nF_T,l,Rd = 180 kN\nF_T,r,Rd = 180 kN\nz_T,l = 150 mm\nz_T,r = 150 mm\ne_N = M_Ed/N_Ed to mm\nz = z_T,l + z_T,r\nM_j,Rd = min(F_T,l,Rd*z/(z_T,r/e_N + 1); F_T,r,Rd*z/(z_T,l/e_N - 1)) to kN*m"
+  },
+  {
+   "id": "en1993-1-8-6-3-1-rotatiestijfheid",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Rotatiestijfheid van een verbinding (6.27, 6.28)",
+    "en": "Rotational stiffness of a joint (6.27, 6.28)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.3.1(4), (6) (6.27), (6.28a), (6.28b), tabel 6.8",
+   "uitleg": {
+    "nl": "De stijfheid volgt uit de in serie geschakelde stijfheidscoëfficiënten van de basiscomponenten en de hefboomsarm; boven twee derde van de momentweerstand neemt zij af met μ, met ψ uit tabel 6.8 (2,7, of 3,1 voor hoekprofielen op de flens).",
+    "en": "The stiffness follows from the stiffness coefficients of the basic components in series and the lever arm; above two thirds of the moment resistance it drops with μ, with ψ from table 6.8 (2.7, or 3.1 for flange cleats)."
+   },
+   "code": "E = 210000 N/mm^2\nz = 290 mm\nk_1 = 3.25 mm\nk_2 = 9.2 mm\nk_3 = 9.2 mm\nM_j,Ed = 100 kN*m\nM_j,Rd = 120 kN*m\nψ = 2.7\nΣ1_k = 1/k_1 + 1/k_2 + 1/k_3\nS_j,ini = E*z^2/Σ1_k to kN*m', (6.27) met μ = 1'\nμ = if(M_j,Ed ≤ 2/3*M_j,Rd; 1; (1.5*M_j,Ed/M_j,Rd)^ψ)', (6.28)'\nS_j = S_j,ini/μ', (6.27)'"
+  },
+  {
+   "id": "en1993-1-8-6-3-2-stijfheid-kolomlijf",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Stijfheidscoëfficiënten van het kolomlijf: k_1, k_2, k_3 (tabel 6.11)",
+    "en": "Stiffness coefficients of the column web: k_1, k_2, k_3 (table 6.11)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.3.2(1), tabel 6.11",
+   "uitleg": {
+    "nl": "Voor het onverstijfde kolomlijf op afschuiving (k_1), dwarsdruk (k_2) en dwarstrek (k_3); verstijfde componenten zijn oneindig stijf en vallen uit de som.",
+    "en": "For the unstiffened column web in shear (k_1), transverse compression (k_2) and transverse tension (k_3); stiffened components are infinitely stiff and drop out of the sum."
+   },
+   "code": "A_vc = 2483 mm^2\nβ = 1.0\nz = 290 mm\nb_eff,c,wc = 185 mm\nb_eff,t,wc = 185 mm\nt_wc = 8.5 mm\nd_c = 134 mm\nk_1 = 0.38*A_vc/(β*z)\nk_2 = 0.7*b_eff,c,wc*t_wc/d_c\nk_3 = 0.7*b_eff,t,wc*t_wc/d_c"
+  },
+  {
+   "id": "en1993-1-8-6-3-2-stijfheid-boutrij-op-trek",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Stijfheidscoëfficiënten voor een boutrij op trek: k_4, k_5, k_6, k_10 (tabel 6.11)",
+    "en": "Stiffness coefficients for a bolt row in tension: k_4, k_5, k_6, k_10 (table 6.11)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.3.2(1), tabel 6.11",
+   "uitleg": {
+    "nl": "Voor de kolomflens (k_4), de kopplaat (k_5) en een hoekprofiel op de flens (k_6) op buiging en voor de bouten op trek (k_10), met de kleinste effectieve lengte van de boutrij en L_b de rekbare lengte van de bout.",
+    "en": "For the column flange (k_4), the end plate (k_5) and a flange cleat (k_6) in bending and for the bolts in tension (k_10), with the smallest effective length of the bolt row and L_b the elongation length of the bolt."
+   },
+   "code": "l_eff,fc = 180 mm\nt_fc = 14 mm\nm_fc = 35 mm\nl_eff,p = 180 mm\nt_p = 15 mm\nm_p = 35 mm\nl_eff,a = 100 mm\nt_a = 10 mm\nm_a = 30 mm\nA_s = 245 mm^2\nL_b = 47 mm\nk_4 = 0.9*l_eff,fc*t_fc^3/m_fc^3\nk_5 = 0.9*l_eff,p*t_p^3/m_p^3\nk_6 = 0.9*l_eff,a*t_a^3/m_a^3\nk_10 = 1.6*A_s/L_b"
+  },
+  {
+   "id": "en1993-1-8-6-3-2-stijfheid-bouten-afschuiving-stuik",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Stijfheidscoëfficiënten voor bouten op afschuiving en stuik: k_11, k_12 (tabel 6.11)",
+    "en": "Stiffness coefficients for bolts in shear and bearing: k_11, k_12 (table 6.11)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.3.2(1), tabel 6.11",
+   "uitleg": {
+    "nl": "Voor niet-voorgespannen bouten in een verbinding met hoekprofielen op de flens; k_12 geldt per plaatdeel waarop de bouten stuiken, met k_b uit eind- en steekafstand en k_t uit de plaatdikte. Dezelfde uitdrukkingen gelden voor k_17 en k_18 van ankerbouten.",
+    "en": "For non-preloaded bolts in a joint with flange cleats; k_12 holds per plate on which the bolts bear, with k_b from end distance and pitch and k_t from the plate thickness. The same expressions hold for k_17 and k_18 of anchor bolts."
+   },
+   "code": "n_b = 2\nd = 20 mm\nd_M16 = 16 mm\nf_ub = 800 N/mm^2\nf_u = 360 N/mm^2\nE = 210000 N/mm^2\ne_b = 40 mm\np_b = 70 mm\nt_j = 10 mm\nk_11 = 16*n_b*d^2*f_ub/(E*d_M16)\nk_b1 = min(0.25*e_b/d + 0.5; 1.25)\nk_b2 = min(0.25*p_b/d + 0.375; 1.25)\nk_b = min(k_b1; k_b2)\nk_t = min(1.5*t_j/d_M16; 2.5)\nk_12 = 24*n_b*k_b*k_t*d*f_u/E"
+  },
+  {
+   "id": "en1993-1-8-6-3-2-stijfheid-kolomvoet",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Stijfheidscoëfficiënten van een kolomvoet: k_13, k_15, k_16 (tabel 6.11)",
+    "en": "Stiffness coefficients of a column base: k_13, k_15, k_16 (table 6.11)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.3.2(1), tabel 6.11",
+   "uitleg": {
+    "nl": "Voor het beton op druk (k_13, met de afmetingen van het T-stuk bij c = 1,25 maal de voetplaatdikte), de voetplaat op buiging onder trek (k_15) en de ankerbouten (k_16); zonder wrikkrachten (lange ankers) gelden de lagere waarde voor de plaat en de hogere voor de ankers.",
+    "en": "For the concrete in compression (k_13, with the T-stub dimensions at c = 1.25 times the base plate thickness), the base plate in bending under tension (k_15) and the anchor bolts (k_16); without prying (long anchors) the lower value for the plate and the higher for the anchors hold."
+   },
+   "code": "E_c = 31000 N/mm^2\nE = 210000 N/mm^2\nb_eff = 77.5 mm\nl_eff = 262.5 mm\nl_eff,p = 150 mm\nt_p = 25 mm\nm_p = 45 mm\nA_s = 353 mm^2\nL_b = 280 mm\nL_b,grens = 8.8*m_p^3*A_s/(l_eff,p*t_p^3) to mm\nwrikkrachten = if(L_b ≤ L_b,grens; 1; 0)\nk_13 = E_c*sqrt(b_eff*l_eff)/(1.275*E)\nk_15 = if(wrikkrachten == 1; 0.85*l_eff,p*t_p^3/m_p^3; 0.425*l_eff,p*t_p^3/m_p^3)\nk_16 = if(wrikkrachten == 1; 1.6*A_s/L_b; 2.0*A_s/L_b)"
+  },
+  {
+   "id": "en1993-1-8-6-3-3-equivalente-stijfheid-boutrijen",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Equivalente stijfheid en hefboomsarm bij meer boutrijen op trek (6.29, 6.30, 6.31)",
+    "en": "Equivalent stiffness and lever arm with several bolt rows in tension (6.29, 6.30, 6.31)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.3.3.1(1), (2), (3) (6.29), (6.30), (6.31)",
+   "uitleg": {
+    "nl": "Per boutrij worden de componenten (k_3, k_4, k_5, k_10) in serie tot k_eff samengenomen; de rijen samen geven één equivalente coëfficiënt k_eq op de equivalente hefboomsarm z_eq. Hier voor twee rijen.",
+    "en": "Per bolt row the components (k_3, k_4, k_5, k_10) are combined in series into k_eff; the rows together give one equivalent coefficient k_eq at the equivalent lever arm z_eq. Here for two rows."
+   },
+   "code": "k_3,1 = 6.0 mm\nk_4,1 = 10.4 mm\nk_5,1 = 12.8 mm\nk_10,1 = 8.3 mm\nh_1 = 340 mm\nk_3,2 = 6.0 mm\nk_4,2 = 10.4 mm\nk_5,2 = 12.8 mm\nk_10,2 = 8.3 mm\nh_2 = 250 mm\nk_eff,1 = 1/(1/k_3,1 + 1/k_4,1 + 1/k_5,1 + 1/k_10,1)', (6.30)'\nk_eff,2 = 1/(1/k_3,2 + 1/k_4,2 + 1/k_5,2 + 1/k_10,2)', (6.30)'\nz_eq = (k_eff,1*h_1^2 + k_eff,2*h_2^2)/(k_eff,1*h_1 + k_eff,2*h_2)', (6.31)'\nk_eq = (k_eff,1*h_1 + k_eff,2*h_2)/z_eq', (6.29)'"
+  },
+  {
+   "id": "en1993-1-8-6-3-4-rotatiestijfheid-kolomvoet",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Rotatiestijfheid van een kolomvoet: links druk, rechts trek (tabel 6.12)",
+    "en": "Rotational stiffness of a column base: compression left, tension right (table 6.12)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.3.4(1), tabel 6.12",
+   "uitleg": {
+    "nl": "De stijfheid volgt uit de trekstijfheid van de ene zijde (k_15 en k_16 in serie) en de drukstijfheid van de andere (k_13), gecorrigeerd met de excentriciteit e = M_Ed/N_Ed en e_k; N_Ed is positief bij trek en μ volgt uit 6.3.1(6). Voor beide zijden op trek of op druk gelden dezelfde uitdrukkingen met de bijbehorende k en z.",
+    "en": "The stiffness follows from the tension stiffness of one side (k_15 and k_16 in series) and the compression stiffness of the other (k_13), corrected with the eccentricity e = M_Ed/N_Ed and e_k; N_Ed is positive in tension and μ follows from 6.3.1(6). For both sides in tension or in compression the same expressions hold with the corresponding k and z."
+   },
+   "code": "E = 210000 N/mm^2\nM_Ed = -80 kN*m\nN_Ed = -200 kN\nk_C,l = 17 mm\nk_T,r = 2.2 mm\nz_C,l = 95 mm\nz_T,r = 150 mm\nμ = 1.0\ne_N = M_Ed/N_Ed to mm\nz = z_C,l + z_T,r\ne_k = (z_T,r*k_T,r - z_C,l*k_C,l)/(k_C,l + k_T,r)\nS_j = E*z^2/(μ*(1/k_C,l + 1/k_T,r))*e_N/(e_N + e_k) to kN*m"
+  },
+  {
+   "id": "en1993-1-8-6-4-2-rotatiecapaciteit-geboute-verbinding",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Voldoende rotatiecapaciteit van een geboute verbinding (6.32)",
+    "en": "Sufficient rotation capacity of a bolted joint (6.32)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.4.2(2) (6.32)",
+   "uitleg": {
+    "nl": "Bepaalt de kolomflens of de kopplaat op buiging de momentweerstand, dan is de rotatiecapaciteit voldoende voor een plastische berekening als de plaat dun genoeg is ten opzichte van de bout.",
+    "en": "If the column flange or the end plate in bending governs the moment resistance, the rotation capacity is sufficient for plastic analysis when the plate is thin enough relative to the bolt."
+   },
+   "code": "t = 12 mm\nd = 20 mm\nf_ub = 800 N/mm^2\nf_y = 235 N/mm^2\nt_max = 0.36*d*sqrt(f_ub/f_y)', (6.32)'\nvoldoet = if(t ≤ t_max; 1; 0)"
+  },
+  {
+   "id": "en1993-1-8-6-4-3-rotatiecapaciteit-gelaste-verbinding",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Rotatiecapaciteit van een gelaste ligger-kolomverbinding (6.33)",
+    "en": "Rotation capacity of a welded beam-to-column joint (6.33)"
+   },
+   "bron": "NEN-EN 1993-1-8 6.4.3(1), (2) (6.33)",
+   "uitleg": {
+    "nl": "Met een verstijving in de drukzone en zonder in de trekzone mag op 0,025·h_c/h_b radialen worden gerekend; een onverstijfde gelaste verbinding heeft ten minste 0,015 radialen.",
+    "en": "With a stiffener in the compression zone and none in the tension zone, 0.025·h_c/h_b radians may be assumed; an unstiffened welded joint has at least 0.015 radians."
+   },
+   "code": "h_c = 200 mm\nh_b = 300 mm\nφ_Cd = 0.025*h_c/h_b', (6.33)'\nφ_Cd,onverstijfd = 0.015"
+  },
+  {
+   "id": "en1993-1-8-7-2-1-spanning-randstaaf",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Spanningen in de randstaaf bij een buisknoop (7.1, 7.2)",
+    "en": "Stresses in the chord at a hollow section joint (7.1, 7.2)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.2.1(3) (7.1), (7.2)",
+   "uitleg": {
+    "nl": "σ_0,Ed is de grootste drukspanning in de randstaaf bij de knoop en σ_p,Ed die zonder de langscomponenten van de wandstaafkrachten; hun verhouding tot de vloeigrens (n en n_p, druk positief) stuurt de factoren k_n, k_m en k_p.",
+    "en": "σ_0,Ed is the largest compressive stress in the chord at the joint and σ_p,Ed the one without the longitudinal components of the brace forces; their ratio to the yield strength (n and n_p, compression positive) drives the factors k_n, k_m and k_p."
+   },
+   "code": "N_0,Ed = 400 kN\nM_0,Ed = 5 kN*m\nA_0 = 4070 mm^2\nW_el,0 = 185000 mm^3\nN_1,Ed = 150 kN\nθ_1 = 45 deg\nN_2,Ed = 150 kN\nθ_2 = 45 deg\nf_y0 = 355 N/mm^2\nγ_M5 = 1.0\nσ_0,Ed = N_0,Ed/A_0 + M_0,Ed/W_el,0 to N/mm^2', (7.1)'\nN_p,Ed = N_0,Ed - N_1,Ed*cos(θ_1) - N_2,Ed*cos(θ_2)\nσ_p,Ed = N_p,Ed/A_0 + M_0,Ed/W_el,0 to N/mm^2', (7.2)'\nn_0 = (σ_0,Ed/f_y0)/γ_M5\nn_p = (σ_p,Ed/f_y0)/γ_M5"
+  },
+  {
+   "id": "en1993-1-8-7-4-2-chs-t-y-verbinding",
+   "groep": "en1993",
+   "naam": {
+    "nl": "T- en Y-verbinding van ronde buizen: normaalkracht (tabel 7.2)",
+    "en": "T and Y joint of circular hollow sections: axial force (table 7.2)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.4.2(1), tabel 7.2",
+   "uitleg": {
+    "nl": "De weerstand van de wandstaaf is de kleinste van het vloeien van de randstaafwand en het ponsen (alleen als d_1 ≤ d_0 − 2t_0), met β = d_1/d_0, γ = d_0/(2t_0) en k_p uit de voorspanning n_p van de randstaaf.",
+    "en": "The resistance of the brace is the smaller of chord face yielding and punching shear (only if d_1 ≤ d_0 − 2t_0), with β = d_1/d_0, γ = d_0/(2t_0) and k_p from the chord prestress n_p."
+   },
+   "code": "d_0 = 219.1 mm\nt_0 = 8 mm\nd_1 = 114.3 mm\nθ_1 = 60 deg\nf_y0 = 355 N/mm^2\nn_p = 0.3\nγ_M5 = 1.0\nβ = d_1/d_0\nγ = d_0/(2*t_0)\nk_p = if(n_p > 0; min(1 - 0.3*n_p*(1 + n_p); 1.0); 1.0)\nN_1,Rd,flens = γ^0.2*k_p*f_y0*t_0^2/sin(θ_1)*(2.8 + 14.2*β^2)/γ_M5 to kN\nN_1,Rd,pons = f_y0/sqrt(3)*t_0*π*d_1*(1 + sin(θ_1))/(2*sin(θ_1)^2)/γ_M5 to kN\nN_1,Rd = if(d_1 ≤ d_0 - 2*t_0; min(N_1,Rd,flens; N_1,Rd,pons); N_1,Rd,flens)"
+  },
+  {
+   "id": "en1993-1-8-7-4-2-chs-x-verbinding",
+   "groep": "en1993",
+   "naam": {
+    "nl": "X-verbinding van ronde buizen: normaalkracht (tabel 7.2)",
+    "en": "X joint of circular hollow sections: axial force (table 7.2)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.4.2(1), tabel 7.2",
+   "uitleg": {
+    "nl": "Bij doorgaande kracht door de randstaaf is het vloeien van de wand maatgevend met de factor 5,2/(1 − 0,81β); ponsen wordt getoetst als bij de T-verbinding.",
+    "en": "With the force passing through the chord, chord face yielding governs with the factor 5.2/(1 − 0.81β); punching shear is checked as for the T joint."
+   },
+   "code": "d_0 = 219.1 mm\nt_0 = 8 mm\nd_1 = 114.3 mm\nθ_1 = 90 deg\nf_y0 = 355 N/mm^2\nn_p = 0.3\nγ_M5 = 1.0\nβ = d_1/d_0\nk_p = if(n_p > 0; min(1 - 0.3*n_p*(1 + n_p); 1.0); 1.0)\nN_1,Rd,flens = k_p*f_y0*t_0^2/sin(θ_1)*5.2/(1 - 0.81*β)/γ_M5 to kN\nN_1,Rd,pons = f_y0/sqrt(3)*t_0*π*d_1*(1 + sin(θ_1))/(2*sin(θ_1)^2)/γ_M5 to kN\nN_1,Rd = if(d_1 ≤ d_0 - 2*t_0; min(N_1,Rd,flens; N_1,Rd,pons); N_1,Rd,flens)"
+  },
+  {
+   "id": "en1993-1-8-7-4-2-chs-k-n-verbinding",
+   "groep": "en1993",
+   "naam": {
+    "nl": "K- en N-verbinding van ronde buizen: normaalkracht (tabel 7.2)",
+    "en": "K and N joint of circular hollow sections: axial force (table 7.2)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.4.2(1), (6), tabel 7.2, figuur 7.6",
+   "uitleg": {
+    "nl": "De factor k_g beschrijft de invloed van de tussenruimte g (negatief bij overlap) tussen de wandstaven; de getrokken wandstaaf volgt uit het verticale evenwicht met de gedrukte, en bij een tussenruimte wordt ook ponsen getoetst.",
+    "en": "The factor k_g describes the influence of the gap g (negative for overlap) between the braces; the tension brace follows from vertical equilibrium with the compression brace, and with a gap punching shear is checked as well."
+   },
+   "code": "d_0 = 219.1 mm\nt_0 = 8 mm\nd_1 = 114.3 mm\nd_2 = 114.3 mm\nθ_1 = 45 deg\nθ_2 = 45 deg\ng_0 = 40 mm\nf_y0 = 355 N/mm^2\nn_p = 0.3\nγ_M5 = 1.0\nγ = d_0/(2*t_0)\nk_p = if(n_p > 0; min(1 - 0.3*n_p*(1 + n_p); 1.0); 1.0)\nk_g = γ^0.2*(1 + 0.024*γ^1.2/(1 + exp(0.5*g_0/t_0 - 1.33)))\nN_1,Rd,flens = k_g*k_p*f_y0*t_0^2/sin(θ_1)*(1.8 + 10.2*d_1/d_0)/γ_M5 to kN\nN_2,Rd,flens = sin(θ_1)/sin(θ_2)*N_1,Rd,flens\nN_1,Rd,pons = f_y0/sqrt(3)*t_0*π*d_1*(1 + sin(θ_1))/(2*sin(θ_1)^2)/γ_M5 to kN\nN_2,Rd,pons = f_y0/sqrt(3)*t_0*π*d_2*(1 + sin(θ_2))/(2*sin(θ_2)^2)/γ_M5 to kN\nN_1,Rd = min(N_1,Rd,flens; N_1,Rd,pons)\nN_2,Rd = min(N_2,Rd,flens; N_2,Rd,pons)"
+  },
+  {
+   "id": "en1993-1-8-7-4-2-chs-interactie",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Wandstaaf met normaalkracht en buiging op een ronde randstaaf (7.3)",
+    "en": "Brace with axial force and bending on a circular chord (7.3)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.4.2(2) (7.3)",
+   "uitleg": {
+    "nl": "De normaalkracht telt lineair, het moment in het vlak kwadratisch en het moment uit het vlak lineair mee.",
+    "en": "The axial force counts linearly, the in-plane moment quadratically and the out-of-plane moment linearly."
+   },
+   "code": "N_1,Ed = 100 kN\nN_1,Rd = 236 kN\nM_ip,1,Ed = 4 kN*m\nM_ip,1,Rd = 14.2 kN*m\nM_op,1,Ed = 2 kN*m\nM_op,1,Rd = 9.8 kN*m\nUC = N_1,Ed/N_1,Rd + (M_ip,1,Ed/M_ip,1,Rd)^2 + abs(M_op,1,Ed)/M_op,1,Rd', (7.3)'"
+  },
+  {
+   "id": "en1993-1-8-7-4-2-chs-plaat-dwars",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Dwarsplaat gelast op een ronde buis (tabel 7.3)",
+    "en": "Transverse plate welded to a circular hollow section (table 7.3)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.4.2, tabel 7.3",
+   "uitleg": {
+    "nl": "Een plaat dwars op de buisas draagt als T-verbinding of, met een plaat aan weerszijden, als X-verbinding; β is de plaatbreedte gedeeld door de buisdiameter (≥ 0,4). Ponsen wordt getoetst met de grootste spanning in de plaat.",
+    "en": "A plate across the tube axis acts as a T joint or, with a plate on both sides, as an X joint; β is the plate width divided by the tube diameter (≥ 0.4). Punching shear is checked with the largest stress in the plate."
+   },
+   "code": "d_0 = 219.1 mm\nt_0 = 8 mm\nb_1 = 120 mm\nt_1 = 12 mm\nf_y0 = 355 N/mm^2\nn_p = 0.3\nσ_max = 150 N/mm^2\nγ_M5 = 1.0\nβ = b_1/d_0\nk_p = if(n_p > 0; min(1 - 0.3*n_p*(1 + n_p); 1.0); 1.0)\nN_1,Rd,T = k_p*f_y0*t_0^2*(4 + 20*β^2)/γ_M5 to kN\nN_1,Rd,X = 5*k_p*f_y0*t_0^2/(1 - 0.81*β)/γ_M5 to kN\nM_op,1,Rd,T = 0.5*b_1*N_1,Rd,T to kN*m\nUC_pons = σ_max*t_1/(2*t_0*(f_y0/sqrt(3))/γ_M5)"
+  },
+  {
+   "id": "en1993-1-8-7-4-2-chs-plaat-langs",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Langsplaat gelast op een ronde buis (tabel 7.3)",
+    "en": "Longitudinal plate welded to a circular hollow section (table 7.3)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.4.2, tabel 7.3",
+   "uitleg": {
+    "nl": "Een plaat in de richting van de buisas draagt over haar lengte h_1, met η = h_1/d_0 (≤ 4); het moment in het vlak volgt uit de normaalkrachtweerstand maal de plaatlengte.",
+    "en": "A plate along the tube axis carries over its length h_1, with η = h_1/d_0 (≤ 4); the in-plane moment follows from the axial resistance times the plate length."
+   },
+   "code": "d_0 = 219.1 mm\nt_0 = 8 mm\nh_1 = 200 mm\nf_y0 = 355 N/mm^2\nn_p = 0.3\nγ_M5 = 1.0\nη = h_1/d_0\nk_p = if(n_p > 0; min(1 - 0.3*n_p*(1 + n_p); 1.0); 1.0)\nN_1,Rd = 5*k_p*f_y0*t_0^2*(1 + 0.25*η)/γ_M5 to kN\nM_ip,1,Rd = h_1*N_1,Rd to kN*m"
+  },
+  {
+   "id": "en1993-1-8-7-4-2-chs-i-h-rhs-wandstaaf",
+   "groep": "en1993",
+   "naam": {
+    "nl": "I-, H- of rechthoekig profiel gelast op een ronde buis (tabel 7.4)",
+    "en": "I, H or rectangular section welded to a circular hollow section (table 7.4)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.4.2, tabel 7.4",
+   "uitleg": {
+    "nl": "De weerstand is die van de dwarsplaat vergroot met (1 + 0,25η) voor de hoogte van het profiel; voor een I- of H-profiel wordt het moment in het vlak weer door die factor gedeeld, voor een rechthoekige buis niet.",
+    "en": "The resistance is that of the transverse plate increased by (1 + 0.25η) for the depth of the section; for an I or H section the in-plane moment is divided by that factor again, for a rectangular tube it is not."
+   },
+   "code": "d_0 = 219.1 mm\nt_0 = 8 mm\nb_1 = 100 mm\nh_1 = 200 mm\nf_y0 = 355 N/mm^2\nn_p = 0.3\nγ_M5 = 1.0\nβ = b_1/d_0\nη = h_1/d_0\nk_p = if(n_p > 0; min(1 - 0.3*n_p*(1 + n_p); 1.0); 1.0)\nN_1,Rd,T = k_p*f_y0*t_0^2*(4 + 20*β^2)*(1 + 0.25*η)/γ_M5 to kN\nN_1,Rd,X = 5*k_p*f_y0*t_0^2/(1 - 0.81*β)*(1 + 0.25*η)/γ_M5 to kN\nM_ip,1,Rd,IH = h_1*N_1,Rd,T/(1 + 0.25*η) to kN*m\nM_ip,1,Rd,RHS = h_1*N_1,Rd,T to kN*m\nM_op,1,Rd = 0.5*b_1*N_1,Rd,T to kN*m"
+  },
+  {
+   "id": "en1993-1-8-7-4-2-chs-momentweerstand",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Momentweerstand van een ronde wandstaaf op een ronde randstaaf (tabel 7.5)",
+    "en": "Moment resistance of a circular brace on a circular chord (table 7.5)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.4.2(4), tabel 7.5",
+   "uitleg": {
+    "nl": "Voor buiging in en uit het vlak geldt de kleinste van het vloeien van de randstaafwand en het ponsen (als d_1 ≤ d_0 − 2t_0).",
+    "en": "For in-plane and out-of-plane bending the smaller of chord face yielding and punching shear (if d_1 ≤ d_0 − 2t_0) holds."
+   },
+   "code": "d_0 = 219.1 mm\nt_0 = 8 mm\nd_1 = 114.3 mm\nθ_1 = 90 deg\nf_y0 = 355 N/mm^2\nn_p = 0.3\nγ_M5 = 1.0\nβ = d_1/d_0\nγ = d_0/(2*t_0)\nk_p = if(n_p > 0; min(1 - 0.3*n_p*(1 + n_p); 1.0); 1.0)\nM_ip,flens = 4.85*f_y0*t_0^2*d_1/sin(θ_1)*sqrt(γ)*β*k_p/γ_M5 to kN*m\nM_op,flens = f_y0*t_0^2*d_1/sin(θ_1)*2.7/(1 - 0.81*β)*k_p/γ_M5 to kN*m\nM_ip,pons = f_y0*t_0*d_1^2/sqrt(3)*(1 + 3*sin(θ_1))/(4*sin(θ_1)^2)/γ_M5 to kN*m\nM_op,pons = f_y0*t_0*d_1^2/sqrt(3)*(3 + sin(θ_1))/(4*sin(θ_1)^2)/γ_M5 to kN*m\nM_ip,1,Rd = min(M_ip,flens; M_ip,pons)\nM_op,1,Rd = min(M_op,flens; M_op,pons)"
+  },
+  {
+   "id": "en1993-1-8-7-4-3-chs-ruimtelijke-verbinding",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Reductiefactor voor ruimtelijke verbindingen van ronde buizen (tabel 7.7)",
+    "en": "Reduction factor for multiplanar joints of circular hollow sections (table 7.7)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.4.3(2), tabel 7.7",
+   "uitleg": {
+    "nl": "De weerstand van de vlakke verbinding wordt vermenigvuldigd met μ: 1,0 voor TT, 1 + 0,33·N_2,Ed/N_1,Ed voor XX (met teken, |N_2| ≤ |N_1|) en 0,9 voor KK, waarbij in de tussenruimte de randstaaf op normaalkracht en dwarskracht moet voldoen.",
+    "en": "The resistance of the uniplanar joint is multiplied by μ: 1.0 for TT, 1 + 0.33·N_2,Ed/N_1,Ed for XX (with sign, |N_2| ≤ |N_1|) and 0.9 for KK, where in the gap the chord must satisfy the check for axial force and shear."
+   },
+   "code": "N_1,Ed = 200 kN\nN_2,Ed = -100 kN\nN_0,Ed = 500 kN\nN_pl,0,Rd = 1445 kN\nV_0,Ed = 150 kN\nV_pl,0,Rd = 531 kN\nμ_TT = 1.0\nμ_XX = 1 + 0.33*N_2,Ed/N_1,Ed\nμ_KK = 0.9\nUC_randstaaf = (N_0,Ed/N_pl,0,Rd)^2 + (V_0,Ed/V_pl,0,Rd)^2"
+  },
+  {
+   "id": "en1993-1-8-7-5-2-rhs-t-y-x-verbinding",
+   "groep": "en1993",
+   "naam": {
+    "nl": "T-, Y- en X-verbinding op een rechthoekige randstaaf: normaalkracht (tabel 7.11)",
+    "en": "T, Y and X joint on a rectangular chord: axial force (table 7.11)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.5.2.1(4), tabel 7.11",
+   "uitleg": {
+    "nl": "Afhankelijk van β = b_1/b_0 is het vloeien van de randstaafwand (β ≤ 0,85), het bezwijken van de wandstaaf (β ≥ 0,85) of het ponsen (0,85 ≤ β ≤ 1 − 1/γ) maatgevend; tussen β = 0,85 en 1,0 wordt lineair geïnterpoleerd naar de zijwandweerstand. Voor ronde wandstaven geldt π/4 maal de waarden met d_1 in plaats van b_1 en h_1.",
+    "en": "Depending on β = b_1/b_0, chord face yielding (β ≤ 0.85), brace failure (β ≥ 0.85) or punching shear (0.85 ≤ β ≤ 1 − 1/γ) governs; between β = 0.85 and 1.0 linear interpolation to the side wall resistance applies. For circular braces π/4 times the values holds with d_1 in place of b_1 and h_1."
+   },
+   "code": "b_0 = 150 mm\nt_0 = 8 mm\nb_1 = 100 mm\nh_1 = 100 mm\nt_1 = 5 mm\nθ_1 = 90 deg\nf_y0 = 355 N/mm^2\nf_y1 = 355 N/mm^2\nn_0 = 0.3\nγ_M5 = 1.0\nβ = b_1/b_0\nη = h_1/b_0\nγ = b_0/(2*t_0)\nk_n = if(n_0 > 0; min(1.3 - 0.4*n_0/β; 1.0); 1.0)\nN_1,Rd,flens = k_n*f_y0*t_0^2/((1 - β)*sin(θ_1))*(2*η/sin(θ_1) + 4*sqrt(1 - β))/γ_M5 to kN', β ≤ 0,85'\nb_eff = min(10/(b_0/t_0)*f_y0*t_0/(f_y1*t_1)*b_1; b_1)\nN_1,Rd,wandstaaf = f_y1*t_1*(2*h_1 - 4*t_1 + 2*b_eff)/γ_M5 to kN', β ≥ 0,85'\nb_e,p = min(10/(b_0/t_0)*b_1; b_1)\nN_1,Rd,pons = f_y0*t_0/(sqrt(3)*sin(θ_1))*(2*h_1/sin(θ_1) + 2*b_e,p)/γ_M5 to kN', 0,85 ≤ β ≤ 1 − 1/γ'\nN_1,Rd = if(β ≤ 0.85; N_1,Rd,flens; if(β ≤ 1 - 1/γ; min(N_1,Rd,wandstaaf; N_1,Rd,pons); N_1,Rd,wandstaaf))"
+  },
+  {
+   "id": "en1993-1-8-7-5-2-rhs-zijwand-randstaaf",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Bezwijken van de zijwand van een rechthoekige randstaaf, β = 1,0 (tabel 7.11)",
+    "en": "Chord side wall failure of a rectangular chord, β = 1.0 (table 7.11)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.5.2.1(4), tabel 7.11",
+   "uitleg": {
+    "nl": "Is de wandstaaf even breed als de randstaaf, dan vloeit of knikt de zijwand: bij trek geldt de vloeigrens, bij druk de knikspanning van de zijwand met de slankheid uit h_0/t_0 (voor X-verbindingen nog 0,8·sin θ_1 maal). De imperfectiefactor α_k volgt uit de knikkromme van de randstaaf (0,21 warmvervaardigd, 0,49 koudvervaardigd).",
+    "en": "If the brace is as wide as the chord, the side wall yields or buckles: in tension the yield strength holds, in compression the buckling stress of the side wall with the slenderness from h_0/t_0 (for X joints times 0.8·sin θ_1). The imperfection factor α_k follows from the buckling curve of the chord (0.21 hot finished, 0.49 cold formed)."
+   },
+   "code": "h_0 = 150 mm\nt_0 = 8 mm\nh_1 = 150 mm\nθ_1 = 90 deg\nf_y0 = 355 N/mm^2\nE = 210000 N/mm^2\nα_k = 0.21\nx_verbinding = 0\ndruk = 1\nn_0 = 0.3\nγ_M5 = 1.0\nk_n = if(n_0 > 0; min(1.3 - 0.4*n_0/1.0; 1.0); 1.0)\nλ_w = 3.46*(h_0/t_0 - 2)*sqrt(1/sin(θ_1))/(π*sqrt(E/f_y0))\nΦ = 0.5*(1 + α_k*(λ_w - 0.2) + λ_w^2)\nχ = min(1/(Φ + sqrt(Φ^2 - λ_w^2)); 1)\nf_b = if(druk == 1; if(x_verbinding == 1; 0.8*χ*f_y0*sin(θ_1); χ*f_y0); f_y0)\nN_1,Rd = k_n*f_b*t_0/sin(θ_1)*(2*h_1/sin(θ_1) + 10*t_0)/γ_M5 to kN"
+  },
+  {
+   "id": "en1993-1-8-7-5-2-shs-k-n-tussenruimte",
+   "groep": "en1993",
+   "naam": {
+    "nl": "K- en N-verbinding met tussenruimte op een vierkante randstaaf (tabel 7.10)",
+    "en": "K and N gap joint on a square chord (table 7.10)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.5.2.1(2), tabel 7.9, tabel 7.10",
+   "uitleg": {
+    "nl": "Voor vierkante of ronde wandstaven op een vierkante randstaaf binnen de grenzen van tabel 7.9 (onder meer 0,6 ≤ (b_1 + b_2)/(2b_1) ≤ 1,3 en b_0/t_0 ≥ 15) volstaat het vloeien van de randstaafwand; voor ronde wandstaven π/4 maal de waarde met d in plaats van b.",
+    "en": "For square or circular braces on a square chord within the limits of table 7.9 (among others 0.6 ≤ (b_1 + b_2)/(2b_1) ≤ 1.3 and b_0/t_0 ≥ 15) chord face yielding suffices; for circular braces π/4 times the value with d in place of b."
+   },
+   "code": "b_0 = 150 mm\nt_0 = 8 mm\nb_1 = 80 mm\nb_2 = 80 mm\nθ_1 = 45 deg\nf_y0 = 355 N/mm^2\nn_0 = 0.3\nγ_M5 = 1.0\nβ = (b_1 + b_2)/(2*b_0)\nγ = b_0/(2*t_0)\nk_n = if(n_0 > 0; min(1.3 - 0.4*n_0/β; 1.0); 1.0)\nN_1,Rd = 8.9*γ^0.5*k_n*f_y0*t_0^2/sin(θ_1)*((b_1 + b_2)/(2*b_0))/γ_M5 to kN"
+  },
+  {
+   "id": "en1993-1-8-7-5-2-rhs-k-n-overlap",
+   "groep": "en1993",
+   "naam": {
+    "nl": "K- en N-verbinding met overlap op een rechthoekige randstaaf (tabel 7.10)",
+    "en": "K and N overlap joint on a rectangular chord (table 7.10)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.5.2.1(2), (4), tabel 7.10, tabel 7.12",
+   "uitleg": {
+    "nl": "Alleen de overlappende wandstaaf i wordt getoetst op bezwijken met een effectieve breedte, in drie gebieden van de overlap λ_ov (25 tot 50%, 50 tot 80%, vanaf 80%); b_eff hoort bij de aansluiting op de randstaaf en b_e,ov bij die op de overlapte wandstaaf j.",
+    "en": "Only the overlapping brace i is checked for brace failure with an effective width, in three ranges of the overlap λ_ov (25 to 50%, 50 to 80%, from 80%); b_eff belongs to the connection to the chord and b_e,ov to that to the overlapped brace j."
+   },
+   "code": "b_0 = 150 mm\nt_0 = 8 mm\nb_i = 80 mm\nh_i = 80 mm\nt_i = 5 mm\nb_j = 100 mm\nt_j = 6 mm\nf_y0 = 355 N/mm^2\nf_yi = 355 N/mm^2\nf_yj = 355 N/mm^2\nλ_ov = 40\nγ_M5 = 1.0\nb_eff = min(10/(b_0/t_0)*f_y0*t_0/(f_yi*t_i)*b_i; b_i)\nb_e,ov = min(10/(b_j/t_j)*f_yj*t_j/(f_yi*t_i)*b_i; b_i)\nN_i,Rd,25 = f_yi*t_i*(b_eff + b_e,ov + 2*h_i*λ_ov/50 - 4*t_i)/γ_M5 to kN', 25% ≤ λ_ov < 50%'\nN_i,Rd,50 = f_yi*t_i*(b_eff + b_e,ov + 2*h_i - 4*t_i)/γ_M5 to kN', 50% ≤ λ_ov < 80%'\nN_i,Rd,80 = f_yi*t_i*(b_i + b_e,ov + 2*h_i - 4*t_i)/γ_M5 to kN', λ_ov ≥ 80%'\nN_i,Rd = if(λ_ov < 50; N_i,Rd,25; if(λ_ov < 80; N_i,Rd,50; N_i,Rd,80))"
+  },
+  {
+   "id": "en1993-1-8-7-5-2-rhs-k-n-tussenruimte",
+   "groep": "en1993",
+   "naam": {
+    "nl": "K- en N-verbinding met tussenruimte op een rechthoekige randstaaf (tabel 7.12)",
+    "en": "K and N gap joint on a rectangular chord (table 7.12)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.5.2.1(4), tabel 7.12",
+   "uitleg": {
+    "nl": "De weerstand van wandstaaf i is de kleinste van het vloeien van de randstaafwand, de afschuiving van de randstaaf in de tussenruimte, het bezwijken van de wandstaaf en het ponsen (als β ≤ 1 − 1/γ). Voor ronde wandstaven π/4 maal de waarden met d in plaats van b en h, en α = 0.",
+    "en": "The resistance of brace i is the smallest of chord face yielding, chord shear in the gap, brace failure and punching shear (if β ≤ 1 − 1/γ). For circular braces π/4 times the values with d in place of b and h, and α = 0."
+   },
+   "code": "b_0 = 150 mm\nh_0 = 150 mm\nt_0 = 8 mm\nb_1 = 80 mm\nh_1 = 80 mm\nb_2 = 80 mm\nh_2 = 80 mm\nt_i = 5 mm\nθ_i = 45 deg\ng_0 = 30 mm\nf_y0 = 355 N/mm^2\nf_yi = 355 N/mm^2\nn_0 = 0.3\nγ_M5 = 1.0\nβ = (b_1 + b_2 + h_1 + h_2)/(4*b_0)\nγ = b_0/(2*t_0)\nk_n = if(n_0 > 0; min(1.3 - 0.4*n_0/β; 1.0); 1.0)\nN_i,Rd,flens = 8.9*k_n*f_y0*t_0^2*sqrt(γ)/sin(θ_i)*((b_1 + b_2 + h_1 + h_2)/(4*b_0))/γ_M5 to kN\nα = sqrt(1/(1 + 4*g_0^2/(3*t_0^2)))\nA_v = (2*h_0 + α*b_0)*t_0\nN_i,Rd,afschuiving = f_y0*A_v/(sqrt(3)*sin(θ_i))/γ_M5 to kN\nb_eff = min(10/(b_0/t_0)*f_y0*t_0/(f_yi*t_i)*b_1; b_1)\nN_i,Rd,wandstaaf = f_yi*t_i*(2*h_1 - 4*t_i + b_1 + b_eff)/γ_M5 to kN\nb_e,p = min(10/(b_0/t_0)*b_1; b_1)\nN_i,Rd,pons = f_y0*t_0/(sqrt(3)*sin(θ_i))*(2*h_1/sin(θ_i) + b_1 + b_e,p)/γ_M5 to kN', β ≤ 1 − 1/γ'\nN_i,Rd = if(β ≤ 1 - 1/γ; min(N_i,Rd,flens; N_i,Rd,afschuiving; N_i,Rd,wandstaaf; N_i,Rd,pons); min(N_i,Rd,flens; N_i,Rd,afschuiving; N_i,Rd,wandstaaf))"
+  },
+  {
+   "id": "en1993-1-8-7-5-2-randstaaf-in-tussenruimte",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Normaalkrachtweerstand van de randstaaf in de tussenruimte bij dwarskracht (tabel 7.12, 7.21, 7.24)",
+    "en": "Axial resistance of the chord in the gap with shear (table 7.12, 7.21, 7.24)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.5.2.1(4), tabel 7.12; 7.6, tabel 7.21; 7.7, tabel 7.24",
+   "uitleg": {
+    "nl": "In de tussenruimte draagt de randstaaf de dwarskracht tussen de wandstaven; het afschuifoppervlak A_v doet daardoor maar gedeeltelijk mee in de normaalkrachtweerstand. A_v volgt uit de tabel van het type randstaaf.",
+    "en": "In the gap the chord carries the shear between the braces; the shear area A_v therefore only partly takes part in the axial resistance. A_v follows from the table for the type of chord."
+   },
+   "code": "A_0 = 4480 mm^2\nA_v = 2664 mm^2\nf_y0 = 355 N/mm^2\nV_Ed = 200 kN\nγ_M5 = 1.0\nV_pl,Rd = f_y0*A_v/sqrt(3)/γ_M5 to kN\nN_0,Rd = ((A_0 - A_v)*f_y0 + A_v*f_y0*sqrt(1 - (V_Ed/V_pl,Rd)^2))/γ_M5 to kN"
+  },
+  {
+   "id": "en1993-1-8-7-5-2-rhs-plaat-dwars",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Dwarsplaat gelast op een rechthoekige buis (tabel 7.13)",
+    "en": "Transverse plate welded to a rectangular hollow section (table 7.13)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.5.2.1(4), tabel 7.13",
+   "uitleg": {
+    "nl": "Een plaat dwars op de buisas wordt getoetst op het vloeien van de wand (β ≤ 0,85), het bezwijken van de zijwand (b_1 ≥ b_0 − 2t_0) en het ponsen (b_1 ≤ b_0 − 2t_0); geldig voor 0,5 ≤ β ≤ 1,0 en b_0/t_0 ≤ 30. Bij hoeklassen geldt bovendien 4.10.",
+    "en": "A plate across the tube axis is checked for chord face yielding (β ≤ 0.85), side wall failure (b_1 ≥ b_0 − 2t_0) and punching shear (b_1 ≤ b_0 − 2t_0); valid for 0.5 ≤ β ≤ 1.0 and b_0/t_0 ≤ 30. With fillet welds 4.10 applies as well."
+   },
+   "code": "b_0 = 150 mm\nt_0 = 8 mm\nb_1 = 100 mm\nt_1 = 12 mm\nf_y0 = 355 N/mm^2\nn_0 = 0.3\nγ_M5 = 1.0\nβ = b_1/b_0\nk_n = if(n_0 > 0; min(1.3 - 0.4*n_0/β; 1.0); 1.0)\nN_1,Rd,flens = k_n*f_y0*t_0^2*(2 + 2.8*β)/sqrt(1 - 0.9*β)/γ_M5 to kN', β ≤ 0,85'\nN_1,Rd,zijwand = k_n*f_y0*t_0*(2*t_1 + 10*t_0)/γ_M5 to kN', b_1 ≥ b_0 − 2t_0'\nb_e,p = min(10/(b_0/t_0)*b_1; b_1)\nN_1,Rd,pons = f_y0*t_0/sqrt(3)*(2*t_1 + 2*b_e,p)/γ_M5 to kN', b_1 ≤ b_0 − 2t_0'\nN_1,Rd = if(b_1 ≤ b_0 - 2*t_0; min(N_1,Rd,flens; N_1,Rd,pons); N_1,Rd,zijwand)"
+  },
+  {
+   "id": "en1993-1-8-7-5-2-rhs-plaat-langs",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Langsplaat gelast op een rechthoekige buis (tabel 7.13)",
+    "en": "Longitudinal plate welded to a rectangular hollow section (table 7.13)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.5.2.1(4), tabel 7.13",
+   "uitleg": {
+    "nl": "Een plaat in de richting van de buisas (t_1/b_0 ≤ 0,2) laat de wand van de randstaaf vloeien; k_m houdt rekening met de drukspanning n in de randstaaf.",
+    "en": "A plate along the tube axis (t_1/b_0 ≤ 0.2) makes the chord face yield; k_m accounts for the compressive stress n in the chord."
+   },
+   "code": "b_0 = 150 mm\nt_0 = 8 mm\nh_1 = 200 mm\nt_1 = 12 mm\nf_y0 = 355 N/mm^2\nn_0 = 0.3\nγ_M5 = 1.0\nk_m = if(n_0 > 0; min(1.3*(1 - n_0); 1.0); 1.0)\nN_1,Rd = k_m*f_y0*t_0^2*(2*h_1/b_0 + 4*sqrt(1 - t_1/b_0))/γ_M5 to kN"
+  },
+  {
+   "id": "en1993-1-8-7-5-2-rhs-moment-in-het-vlak",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Momentweerstand in het vlak: rechthoekige wandstaaf op rechthoekige randstaaf (tabel 7.14)",
+    "en": "In-plane moment resistance: rectangular brace on rectangular chord (table 7.14)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.5.2.1(7), tabel 7.14",
+   "uitleg": {
+    "nl": "Voor T- en X-verbindingen onder 90°: het vloeien van de randstaafwand bij β ≤ 0,85, en bij 0,85 < β ≤ 1,0 de kleinste van het opstuiken van de zijwand (f_yk = f_y0 voor T, 0,8·f_y0 voor X) en het bezwijken van de wandstaaf.",
+    "en": "For T and X joints at 90°: chord face yielding for β ≤ 0.85, and for 0.85 < β ≤ 1.0 the smaller of side wall crushing (f_yk = f_y0 for T, 0.8·f_y0 for X) and brace failure."
+   },
+   "code": "b_0 = 150 mm\nt_0 = 8 mm\nb_1 = 100 mm\nh_1 = 150 mm\nt_1 = 5 mm\nW_pl,1 = 98900 mm^3\nf_y0 = 355 N/mm^2\nf_y1 = 355 N/mm^2\nx_verbinding = 0\nn_0 = 0.3\nγ_M5 = 1.0\nβ = b_1/b_0\nη = h_1/b_0\nk_n = if(n_0 > 0; min(1.3 - 0.4*n_0/β; 1.0); 1.0)\nM_ip,flens = k_n*f_y0*t_0^2*h_1*(1/(2*η) + 2/sqrt(1 - β) + η/(1 - β))/γ_M5 to kN*m', β ≤ 0,85'\nf_yk = if(x_verbinding == 1; 0.8*f_y0; f_y0)\nM_ip,zijwand = 0.5*f_yk*t_0*(h_1 + 5*t_0)^2/γ_M5 to kN*m', 0,85 < β ≤ 1,0'\nb_eff = min(10/(b_0/t_0)*f_y0*t_0/(f_y1*t_1)*b_1; b_1)\nM_ip,wandstaaf = f_y1*(W_pl,1 - (1 - b_eff/b_1)*b_1*(h_1 - t_1)*t_1)/γ_M5 to kN*m', 0,85 < β ≤ 1,0'\nM_ip,1,Rd = if(β ≤ 0.85; M_ip,flens; min(M_ip,zijwand; M_ip,wandstaaf))"
+  },
+  {
+   "id": "en1993-1-8-7-5-2-rhs-moment-uit-het-vlak",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Momentweerstand uit het vlak: rechthoekige wandstaaf op rechthoekige randstaaf (tabel 7.14)",
+    "en": "Out-of-plane moment resistance: rectangular brace on rectangular chord (table 7.14)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.5.2.1(7), tabel 7.14",
+   "uitleg": {
+    "nl": "Voor T- en X-verbindingen onder 90°: het vloeien van de randstaafwand bij β ≤ 0,85, daarboven het opstuiken van de zijwand en het bezwijken van de wandstaaf; bij T-verbindingen bovendien de vervorming van de randstaafdoorsnede, tenzij die anders is verhinderd.",
+    "en": "For T and X joints at 90°: chord face yielding for β ≤ 0.85, above that side wall crushing and brace failure; for T joints also distortion of the chord cross-section, unless prevented otherwise."
+   },
+   "code": "b_0 = 150 mm\nh_0 = 150 mm\nt_0 = 8 mm\nb_1 = 100 mm\nh_1 = 150 mm\nt_1 = 5 mm\nW_pl,1 = 74100 mm^3\nf_y0 = 355 N/mm^2\nf_y1 = 355 N/mm^2\nx_verbinding = 0\nn_0 = 0.3\nγ_M5 = 1.0\nβ = b_1/b_0\nk_n = if(n_0 > 0; min(1.3 - 0.4*n_0/β; 1.0); 1.0)\nM_op,flens = k_n*f_y0*t_0^2*(h_1*(1 + β)/(2*(1 - β)) + sqrt(2*b_0*b_1*(1 + β)/(1 - β)))/γ_M5 to kN*m', β ≤ 0,85'\nf_yk = if(x_verbinding == 1; 0.8*f_y0; f_y0)\nM_op,zijwand = f_yk*t_0*(b_0 - t_0)*(h_1 + 5*t_0)/γ_M5 to kN*m', 0,85 < β ≤ 1,0'\nM_op,vervorming = 2*f_y0*t_0*(h_1*t_0 + sqrt(b_0*h_0*t_0*(b_0 + h_0)))/γ_M5 to kN*m', alleen T-verbinding'\nb_eff = min(10/(b_0/t_0)*f_y0*t_0/(f_y1*t_1)*b_1; b_1)\nM_op,wandstaaf = f_y1*(W_pl,1 - 0.5*(1 - b_eff/b_1)^2*b_1^2*t_1)/γ_M5 to kN*m', 0,85 < β ≤ 1,0'\nM_op,β = if(β ≤ 0.85; M_op,flens; min(M_op,zijwand; M_op,wandstaaf))\nM_op,1,Rd = if(x_verbinding == 1; M_op,β; min(M_op,β; M_op,vervorming))"
+  },
+  {
+   "id": "en1993-1-8-7-5-2-interactie-lineair",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Wandstaaf met normaalkracht en buiging op een rechthoekige of I-randstaaf (7.4, 7.5)",
+    "en": "Brace with axial force and bending on a rectangular or I chord (7.4, 7.5)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.5.2.1(5) (7.4); 7.6(5) (7.5)",
+   "uitleg": {
+    "nl": "Bij een rechthoekige randstaaf worden normaalkracht en beide momenten lineair opgeteld; bij een randstaaf van I- of H-profiel geldt dezelfde som zonder het moment uit het vlak.",
+    "en": "On a rectangular chord axial force and both moments are added linearly; on an I or H chord the same sum holds without the out-of-plane moment."
+   },
+   "code": "N_i,Ed = 100 kN\nN_i,Rd = 300 kN\nM_ip,i,Ed = 5 kN*m\nM_ip,i,Rd = 20 kN*m\nM_op,i,Ed = 2 kN*m\nM_op,i,Rd = 15 kN*m\nUC_rhs = N_i,Ed/N_i,Rd + M_ip,i,Ed/M_ip,i,Rd + M_op,i,Ed/M_op,i,Rd', (7.4)'\nUC_i = N_i,Ed/N_i,Rd + M_ip,i,Ed/M_ip,i,Rd', (7.5)'"
+  },
+  {
+   "id": "en1993-1-8-7-5-2-rhs-knieverbinding",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Gelaste knieverbinding van rechthoekige buizen (tabel 7.16)",
+    "en": "Welded knee joint of rectangular hollow sections (table 7.16)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.5.2.1(8), tabel 7.16",
+   "uitleg": {
+    "nl": "Zonder tussenplaat wordt de doorsnedeweerstand verlaagd met κ, die afhangt van b_0/h_0, b_0/t_0 en de hoek θ tussen de staven; de normaalkracht mag dan niet groter zijn dan 20% van de plastische weerstand. Met een tussenplaat (t_p ≥ 1,5t en ≥ 10 mm) geldt κ = 1.",
+    "en": "Without a stiffening plate the cross-section resistance is reduced by κ, which depends on b_0/h_0, b_0/t_0 and the angle θ between the members; the axial force may then not exceed 20% of the plastic resistance. With a plate (t_p ≥ 1.5t and ≥ 10 mm) κ = 1."
+   },
+   "code": "b_0 = 150 mm\nh_0 = 150 mm\nt_0 = 8 mm\nθ = 120 deg\nN_Ed = 100 kN\nN_pl,Rd = 1590 kN\nM_Ed = 30 kN*m\nM_pl,Rd = 84 kN*m\nκ_90 = 3*sqrt(b_0/h_0)/(b_0/t_0)^0.8 + 1/(1 + 2*b_0/h_0)\nκ = if(θ ≤ 90 deg; κ_90; 1 - sqrt(2)*cos(θ/2)*(1 - κ_90))\nUC_N = N_Ed/(0.2*N_pl,Rd)\nUC = (N_Ed/N_pl,Rd + M_Ed/M_pl,Rd)/κ"
+  },
+  {
+   "id": "en1993-1-8-7-5-3-rhs-ruimtelijke-verbinding",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Reductiefactor voor ruimtelijke verbindingen op een rechthoekige randstaaf (tabel 7.19)",
+    "en": "Reduction factor for multiplanar joints on a rectangular chord (table 7.19)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.5.3(2), tabel 7.19",
+   "uitleg": {
+    "nl": "De weerstand van de vlakke verbinding wordt vermenigvuldigd met μ: 0,9 voor TT en KK (hoek tussen de vlakken 60° tot 90°) en 0,9·(1 + 0,33·N_2,Ed/N_1,Ed) voor XX, met teken en |N_2| ≤ |N_1|.",
+    "en": "The resistance of the uniplanar joint is multiplied by μ: 0.9 for TT and KK (angle between the planes 60° to 90°) and 0.9·(1 + 0.33·N_2,Ed/N_1,Ed) for XX, with sign and |N_2| ≤ |N_1|."
+   },
+   "code": "N_1,Ed = 200 kN\nN_2,Ed = -100 kN\nμ_TT = 0.9\nμ_XX = 0.9*(1 + 0.33*N_2,Ed/N_1,Ed)\nμ_KK = 0.9"
+  },
+  {
+   "id": "en1993-1-8-7-6-i-randstaaf-t-y-x",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Buiswandstaaf op een randstaaf van I- of H-profiel: T-, Y- en X-verbinding (tabel 7.21)",
+    "en": "Hollow section brace on an I or H chord: T, Y and X joint (table 7.21)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.6(4), tabel 7.21",
+   "uitleg": {
+    "nl": "De weerstand is de kleinste van het vloeien van het lijf van de randstaaf over de breedte b_w en het bezwijken van de wandstaaf over de effectieve omtrek p_eff; voor ronde wandstaven geldt π/4 maal de wandstaafweerstand met d_1 in plaats van b_1 en h_1.",
+    "en": "The resistance is the smaller of chord web yielding over the width b_w and brace failure over the effective perimeter p_eff; for circular braces π/4 times the brace resistance holds with d_1 in place of b_1 and h_1."
+   },
+   "code": "t_w = 9 mm\nt_f = 15 mm\nr = 18 mm\nb_1 = 100 mm\nh_1 = 100 mm\nt_1 = 5 mm\nθ_1 = 90 deg\nf_y0 = 355 N/mm^2\nf_y1 = 355 N/mm^2\nγ_M5 = 1.0\nb_w = min(h_1/sin(θ_1) + 5*(t_f + r); 2*t_1 + 10*(t_f + r))\nN_1,Rd,lijf = f_y0*t_w*b_w/sin(θ_1)/γ_M5 to kN\np_eff = min(t_w + 2*r + 7*t_f*f_y0/f_y1; b_1 + h_1 - 2*t_1)\nN_1,Rd,wandstaaf = 2*f_y1*t_1*p_eff/γ_M5 to kN\nN_1,Rd = min(N_1,Rd,lijf; N_1,Rd,wandstaaf)"
+  },
+  {
+   "id": "en1993-1-8-7-6-i-randstaaf-k-n-tussenruimte",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Buiswandstaven op een randstaaf van I- of H-profiel: K- en N-verbinding met tussenruimte (tabel 7.21)",
+    "en": "Hollow section braces on an I or H chord: K and N gap joint (table 7.21)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.6(4), tabel 7.21",
+   "uitleg": {
+    "nl": "Naast het vloeien van het lijf en het bezwijken van de wandstaaf wordt de afschuiving van de randstaaf in de tussenruimte getoetst met het afschuifoppervlak A_v; voor ronde wandstaven is α = 0. De wandstaaf hoeft niet te worden getoetst als g/t_f ≤ 20 − 28β, β ≤ 1 − 0,03γ en de wandstaafbreedten niet meer dan een factor 1,33 verschillen.",
+    "en": "Besides web yielding and brace failure, chord shear in the gap is checked with the shear area A_v; for circular braces α = 0. Brace failure need not be checked if g/t_f ≤ 20 − 28β, β ≤ 1 − 0.03γ and the brace widths differ by no more than a factor 1.33."
+   },
+   "code": "A_0 = 7810 mm^2\nb_0 = 200 mm\nt_w = 9 mm\nt_f = 15 mm\nr = 18 mm\nb_i = 100 mm\nh_i = 100 mm\nt_i = 5 mm\nθ_i = 45 deg\ng_0 = 40 mm\nf_y0 = 355 N/mm^2\nf_yi = 355 N/mm^2\nγ_M5 = 1.0\nb_w = min(h_i/sin(θ_i) + 5*(t_f + r); 2*t_i + 10*(t_f + r))\nN_i,Rd,lijf = f_y0*t_w*b_w/sin(θ_i)/γ_M5 to kN\np_eff = min(t_w + 2*r + 7*t_f*f_y0/f_yi; b_i + h_i - 2*t_i)\nN_i,Rd,wandstaaf = 2*f_yi*t_i*p_eff/γ_M5 to kN\nα = sqrt(1/(1 + 4*g_0^2/(3*t_f^2)))\nA_v = A_0 - (2 - α)*b_0*t_f + (t_w + 2*r)*t_f\nN_i,Rd,afschuiving = f_y0*A_v/(sqrt(3)*sin(θ_i))/γ_M5 to kN\nN_i,Rd = min(N_i,Rd,lijf; N_i,Rd,wandstaaf; N_i,Rd,afschuiving)"
+  },
+  {
+   "id": "en1993-1-8-7-6-i-randstaaf-verstijfd",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Wandstaafweerstand bij een verstijfde randstaaf van I-profiel (7.6)",
+    "en": "Brace resistance with a stiffened I section chord (7.6)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.6(8) (7.6)",
+   "uitleg": {
+    "nl": "Een verstijving in de randstaaf onder de wandstaaf voegt een tweede effectieve breedte toe; samen zijn ze begrensd door de omtrek van de wandstaaf. Bij een enkelzijdige hoeklas aan de verstijving wordt 2a vervangen door a.",
+    "en": "A stiffener in the chord under the brace adds a second effective width; together they are limited by the perimeter of the brace. With a single-sided fillet weld on the stiffener 2a is replaced by a."
+   },
+   "code": "t_w = 9 mm\nt_f = 15 mm\nr = 18 mm\nt_s = 10 mm\na = 4 mm\nb_i = 100 mm\nh_i = 100 mm\nt_i = 5 mm\nf_y0 = 355 N/mm^2\nf_yi = 355 N/mm^2\nγ_M5 = 1.0\nb_max = b_i + h_i - 2*t_i\nb_eff = min(t_w + 2*r + 7*t_f*f_y0/f_yi; b_max)\nb_eff,s = min(t_s + 2*a + 7*t_f*f_y0/f_yi; b_max)\nN_i,Rd = 2*f_yi*t_i*min(b_eff + b_eff,s; b_max)/γ_M5 to kN', (7.6)'"
+  },
+  {
+   "id": "en1993-1-8-7-6-i-randstaaf-moment",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Momentweerstand in het vlak: rechthoekige wandstaaf op I- of H-randstaaf (tabel 7.22)",
+    "en": "In-plane moment resistance: rectangular brace on I or H chord (table 7.22)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.6(7), tabel 7.22",
+   "uitleg": {
+    "nl": "Voor T- en Y-verbindingen is de momentweerstand de kleinste van het vloeien van het lijf van de randstaaf en het bezwijken van de wandstaaf, met h_z de afstand tussen de zwaartepunten van de effectieve delen van de wandstaaf.",
+    "en": "For T and Y joints the moment resistance is the smaller of chord web yielding and brace failure, with h_z the distance between the centroids of the effective parts of the brace."
+   },
+   "code": "t_w = 9 mm\nt_f = 15 mm\nr = 18 mm\nb_1 = 100 mm\nh_1 = 150 mm\nt_1 = 5 mm\nh_z = 145 mm\nθ_1 = 90 deg\nf_y0 = 355 N/mm^2\nf_y1 = 355 N/mm^2\nγ_M5 = 1.0\nb_w = min(h_1/sin(θ_1) + 5*(t_f + r); 2*t_1 + 10*(t_f + r))\np_eff = min(t_w + 2*r + 7*t_f*f_y0/f_y1; b_1 + h_1 - 2*t_1)\nM_ip,lijf = 0.5*f_y0*t_w*b_w*(h_1 - t_1)/γ_M5 to kN*m\nM_ip,wandstaaf = f_y1*t_1*p_eff*h_z/γ_M5 to kN*m\nM_ip,1,Rd = min(M_ip,lijf; M_ip,wandstaaf)"
+  },
+  {
+   "id": "en1993-1-8-7-7-u-randstaaf-k-n-tussenruimte",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Buiswandstaven op een randstaaf van U-profiel: K- en N-verbinding met tussenruimte (tabel 7.24)",
+    "en": "Hollow section braces on a channel chord: K and N gap joint (table 7.24)"
+   },
+   "bron": "NEN-EN 1993-1-8 7.7(1), tabel 7.24",
+   "uitleg": {
+    "nl": "Getoetst worden het bezwijken van de wandstaaf met een effectieve breedte op het lijf van het U-profiel en de afschuiving van de randstaaf; b_0s is de vlakke lijfbreedte b_0 − 2(t_w + r_0) en α = 0 voor ronde wandstaven.",
+    "en": "Brace failure with an effective width on the web of the channel and chord shear are checked; b_0s is the flat web width b_0 − 2(t_w + r_0) and α = 0 for circular braces."
+   },
+   "code": "A_0 = 4230 mm^2\nb_0 = 200 mm\nt_0 = 8.5 mm\nt_w = 11.5 mm\nt_f = 11.5 mm\nr_0 = 11.5 mm\nb_i = 80 mm\nh_i = 80 mm\nt_i = 5 mm\nθ_i = 45 deg\ng_0 = 30 mm\nf_y0 = 355 N/mm^2\nf_yi = 355 N/mm^2\nγ_M5 = 1.0\nb_0s = b_0 - 2*(t_w + r_0)\nb_eff = min(10/(b_0s/t_0)*f_y0*t_0/(f_yi*t_i)*b_i; b_i)\nN_i,Rd,wandstaaf = f_yi*t_i*(b_i + b_eff + 2*h_i - 4*t_i)/γ_M5 to kN\nα = sqrt(1/(1 + 4*g_0^2/(3*t_f^2)))\nA_v = A_0 - (1 - α)*b_0s*t_0\nN_i,Rd,afschuiving = f_y0*A_v/(sqrt(3)*sin(θ_i))/γ_M5 to kN\nV_pl,Rd = f_y0*A_v/sqrt(3)/γ_M5 to kN\nN_i,Rd = min(N_i,Rd,wandstaaf; N_i,Rd,afschuiving)"
+  },
+  {
+   "id": "en1993-1-5-3-1-shear-lag-verwaarlozen",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Shear lag verwaarlozen in een flens (3.1(1))",
+    "en": "Neglecting shear lag in a flange (3.1(1))"
+   },
+   "bron": "NEN-EN 1993-1-5 3.1(1)",
+   "uitleg": {
+    "nl": "Shear lag speelt geen rol als de uitkragende flensbreedte, of de halve breedte van een inwendig flensdeel, kleiner is dan een vijftigste van de lengte tussen de momentennulpunten.",
+    "en": "Shear lag plays no part if the flange outstand, or half the width of an internal flange part, is less than one fiftieth of the length between points of zero bending moment."
+   },
+   "code": "b_0 = 150 mm\nL_e = 6 m\nverwaarlozen = if(b_0 < L_e/50; 1; 0)"
+  },
+  {
+   "id": "en1993-1-5-3-2-1-effectieve-breedte-shear-lag",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Effectieve breedte voor elastische shear lag (3.1, tabel 3.1)",
+    "en": "Effective width for elastic shear lag (3.1, table 3.1)"
+   },
+   "bron": "NEN-EN 1993-1-5 3.2.1(1) (3.1), tabel 3.1",
+   "uitleg": {
+    "nl": "De meewerkende flensbreedte is β maal b_0, met β afhankelijk van κ = α_0·b_0/L_e en van de plaats: β_1 in het veld, β_2 boven een tussensteunpunt en bij een uitkraging, β_0 bij een eindoplegging. A_sl is de oppervlakte van de langsverstijvingen binnen b_0.",
+    "en": "The effective flange width is β times b_0, with β depending on κ = α_0·b_0/L_e and on the location: β_1 in the span, β_2 over an internal support and for a cantilever, β_0 at an end support. A_sl is the area of the longitudinal stiffeners within b_0."
+   },
+   "code": "b_0 = 1500 mm\nt = 12 mm\nA_sl = 0 mm^2\nL_e = 20 m\nα_0 = sqrt(1 + A_sl/(b_0*t))\nκ = α_0*b_0/L_e\nβ_1 = if(κ ≤ 0.02; 1.0; if(κ ≤ 0.70; 1/(1 + 6.4*κ^2); 1/(5.9*κ)))', veldmoment'\nβ_2 = if(κ ≤ 0.02; 1.0; if(κ ≤ 0.70; 1/(1 + 6.0*(κ - 1/(2500*κ)) + 1.6*κ^2); 1/(8.6*κ)))', steunpuntsmoment'\nβ_0 = min((0.55 + 0.025/κ)*β_1; β_1)', eindoplegging'\nb_eff,veld = β_1*b_0', (3.1)'\nb_eff,steunpunt = β_2*b_0', (3.1)'"
+  },
+  {
+   "id": "en1993-1-5-3-2-2-spanningsverdeling-shear-lag",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Spanningsverdeling over de flensbreedte door shear lag (figuur 3.3)",
+    "en": "Stress distribution across the flange width due to shear lag (figure 3.3)"
+   },
+   "bron": "NEN-EN 1993-1-5 3.2.2(1), figuur 3.3",
+   "uitleg": {
+    "nl": "De langsspanning neemt vanaf het lijf met een vierdemachtskromme af; bij β > 0,20 blijft aan de rand een spanning σ_2 over, bij kleinere β loopt de spanning binnen b_1 = 5·β·b_0 naar nul. σ_1 volgt uit de doorsnede met de effectieve breedte.",
+    "en": "The longitudinal stress falls off from the web along a fourth-power curve; for β > 0.20 a stress σ_2 remains at the edge, for smaller β the stress runs out to zero within b_1 = 5·β·b_0. σ_1 follows from the cross-section with the effective width."
+   },
+   "code": "β = 0.6\nb_0 = 1500 mm\nσ_1 = 200 N/mm^2\ny = 500 mm\nσ_2 = if(β > 0.20; 1.25*(β - 0.20)*σ_1; 0 N/mm^2)\nb_1 = 5*β*b_0\nσ_y = if(β > 0.20; σ_2 + (σ_1 - σ_2)*(1 - y/b_0)^4; if(y < b_1; σ_1*(1 - y/b_1)^4; 0 N/mm^2))"
+  },
+  {
+   "id": "en1993-1-5-3-2-3-belasting-in-het-vlak",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Spanning in het lijf onder een plaatselijke last op de flens (3.2)",
+    "en": "Stress in the web under a local load on the flange (3.2)"
+   },
+   "bron": "NEN-EN 1993-1-5 3.2.3(1) (3.2)",
+   "uitleg": {
+    "nl": "De last spreidt vanaf de flens in het lijf; op afstand z onder de flens geldt een effectieve breedte b_eff. a_st,1 is de over de lengte uitgesmeerde oppervlakte van de direct belaste verstijvingen (nul zonder verstijvingen).",
+    "en": "The load spreads from the flange into the web; at a distance z below the flange an effective width b_eff holds. a_st,1 is the area of the directly loaded stiffeners smeared over the length (zero without stiffeners)."
+   },
+   "code": "F_Ed = 300 kN\ns_s = 100 mm\nt_f = 20 mm\nt_w = 10 mm\na_st,1 = 0 mm\nz = 200 mm\ns_e = s_s + 2*t_f\nn = 0.636*sqrt(1 + 0.878*a_st,1/t_w)\nb_eff = s_e*sqrt(1 + (z/(s_e*n))^2)\nσ_z,Ed = F_Ed/(b_eff*(t_w + a_st,1)) to N/mm^2', (3.2)'"
+  },
+  {
+   "id": "en1993-1-5-nb-3-3-shear-lag-uiterste-grenstoestand",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Effectieve oppervlakte voor shear lag in de uiterste grenstoestand (3.5)",
+    "en": "Effective area for shear lag at the ultimate limit state (3.5)"
+   },
+   "bron": "NEN-EN 1993-1-5 3.3(1) opmerking 3 (3.5), nationale bijlage 3.3(1)",
+   "uitleg": {
+    "nl": "De nationale bijlage kiest de elastisch-plastische methode: de voor plooien effectieve flensoppervlakte wordt vermenigvuldigd met β tot de macht κ, met β en κ uit tabel 3.1, en niet kleiner dan met β zelf.",
+    "en": "The Dutch national annex chooses the elastic-plastic method: the flange area effective for plate buckling is multiplied by β to the power κ, with β and κ from table 3.1, and not less than by β itself."
+   },
+   "code": "A_c,eff = 18000 mm^2\nβ = 0.85\nκ = 0.075\nA_eff = max(A_c,eff*β^κ; A_c,eff*β)', (3.5)'"
+  },
+  {
+   "id": "en1993-1-5-4-4-plooien-inwendig-plaatdeel",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Plooien van een inwendig gedrukt plaatdeel: reductiefactor en effectieve breedte (4.2, tabel 4.1)",
+    "en": "Plate buckling of an internal compression element: reduction factor and effective width (4.2, table 4.1)"
+   },
+   "bron": "NEN-EN 1993-1-5 4.4(1), (2) (4.1), (4.2), tabel 4.1",
+   "uitleg": {
+    "nl": "De plooifactor k_σ volgt uit de spanningsverhouding ψ = σ_2/σ_1 (druk positief, −3 ≤ ψ ≤ 1), de slankheid uit b/t en de reductiefactor ρ uit (4.2); de effectieve breedte wordt over de twee randen verdeeld volgens tabel 4.1.",
+    "en": "The buckling factor k_σ follows from the stress ratio ψ = σ_2/σ_1 (compression positive, −3 ≤ ψ ≤ 1), the slenderness from b/t and the reduction factor ρ from (4.2); the effective width is divided over the two edges according to table 4.1."
+   },
+   "code": "b = 600 mm\nt = 8 mm\nf_y = 355 N/mm^2\nψ = 1.0\nε = sqrt(235 N/mm^2/f_y)\nk_σ = if(ψ > 0; 8.2/(1.05 + ψ); if(ψ > -1; 7.81 - 6.29*ψ + 9.78*ψ^2; 5.98*(1 - ψ)^2))\nλ_p = (b/t)/(28.4*ε*sqrt(k_σ))\nρ = if(λ_p ≤ 0.5 + sqrt(0.085 - 0.055*ψ); 1.0; min((λ_p - 0.055*(3 + ψ))/λ_p^2; 1.0))', (4.2)'\nb_c = if(ψ < 0; b/(1 - ψ); b)\nb_eff = ρ*b_c\nb_e1 = if(ψ < 0; 0.4*b_eff; 2/(5 - ψ)*b_eff)\nb_e2 = b_eff - b_e1"
+  },
+  {
+   "id": "en1993-1-5-4-4-plooien-uitkragend-plaatdeel",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Plooien van een uitkragend gedrukt plaatdeel: reductiefactor en effectieve breedte (4.3, tabel 4.2)",
+    "en": "Plate buckling of an outstand compression element: reduction factor and effective width (4.3, table 4.2)"
+   },
+   "bron": "NEN-EN 1993-1-5 4.4(1), (2) (4.3), tabel 4.2",
+   "uitleg": {
+    "nl": "Voor een aan één rand gesteund plaatdeel hangt k_σ af van de plaats van de grootste drukspanning: aan de vrije rand (−3 ≤ ψ ≤ 1) of aan de gesteunde rand (−1 ≤ ψ ≤ 1); ψ = σ_2/σ_1 met druk positief.",
+    "en": "For a plate supported along one edge k_σ depends on where the largest compressive stress is: at the free edge (−3 ≤ ψ ≤ 1) or at the supported edge (−1 ≤ ψ ≤ 1); ψ = σ_2/σ_1 with compression positive."
+   },
+   "code": "c = 150 mm\nt = 8 mm\nf_y = 355 N/mm^2\nψ = 1.0\ndruk_aan_vrije_rand = 1\nε = sqrt(235 N/mm^2/f_y)\nk_σ,vrij = 0.57 - 0.21*ψ + 0.07*ψ^2\nk_σ,gesteund = if(ψ > 0; 0.578/(ψ + 0.34); 1.7 - 5*ψ + 17.1*ψ^2)\nk_σ = if(druk_aan_vrije_rand == 1; k_σ,vrij; k_σ,gesteund)\nλ_p = (c/t)/(28.4*ε*sqrt(k_σ))\nρ = if(λ_p ≤ 0.748; 1.0; min((λ_p - 0.188)/λ_p^2; 1.0))', (4.3)'\nb_c = if(ψ < 0; c/(1 - ψ); c)\nb_eff = ρ*b_c"
+  },
+  {
+   "id": "en1993-1-5-4-4-gereduceerde-plaatslankheid",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Gereduceerde plaatslankheid bij een spanning onder de vloeigrens (4.4)",
+    "en": "Reduced plate slenderness for a stress below yield (4.4)"
+   },
+   "bron": "NEN-EN 1993-1-5 4.4(4) (4.4)",
+   "uitleg": {
+    "nl": "Is de grootste drukspanning in het plaatdeel lager dan de vloeigrens, dan mag de slankheid met de wortel uit de benuttingsgraad worden verlaagd; de spanning volgt uit de effectieve doorsnede, wat iteratie vraagt.",
+    "en": "If the largest compressive stress in the element is below yield, the slenderness may be reduced by the square root of the utilisation; the stress follows from the effective cross-section, which requires iteration."
+   },
+   "code": "λ_p = 1.63\nσ_com,Ed = 250 N/mm^2\nf_y = 355 N/mm^2\nγ_M0 = 1.0\nλ_p,red = λ_p*sqrt(σ_com,Ed/(f_y/γ_M0))', (4.4)'"
+  },
+  {
+   "id": "en1993-1-5-4-5-1-effectieve-oppervlakte-verstijfde-plaat",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Effectieve gedrukte oppervlakte van een plaat met langsverstijvingen (4.5, 4.6)",
+    "en": "Effective compression area of a plate with longitudinal stiffeners (4.5, 4.6)"
+   },
+   "bron": "NEN-EN 1993-1-5 4.5.1(3), (4) (4.5), (4.6)",
+   "uitleg": {
+    "nl": "Eerst worden de plaatvelden en verstijvingen lokaal gereduceerd (ρ_loc per veld), daarna het geheel met ρ_c voor het plooien van de verstijfde plaat; de randstroken die door een aangrenzende plaat worden gesteund tellen zonder ρ_c mee.",
+    "en": "First the sub-panels and stiffeners are reduced locally (ρ_loc per panel), then the whole with ρ_c for buckling of the stiffened plate; the edge strips supported by an adjacent plate count without ρ_c."
+   },
+   "code": "A_sl,eff = 4800 mm^2\nρ_loc = 0.85\nb_c,loc = 1200 mm\nt = 12 mm\nb_edge,eff = 250 mm\nρ_c = 0.72\nA_c,eff,loc = A_sl,eff + ρ_loc*b_c,loc*t', (4.6)'\nA_c,eff = ρ_c*A_c,eff,loc + b_edge,eff*t', (4.5)'"
+  },
+  {
+   "id": "en1993-1-5-4-5-2-plaatgedrag-verstijfde-plaat",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Plaatslankheid van de equivalente orthotrope plaat (4.7)",
+    "en": "Plate slenderness of the equivalent orthotropic plate (4.7)"
+   },
+   "bron": "NEN-EN 1993-1-5 4.5.2(1), (2) (4.7)",
+   "uitleg": {
+    "nl": "De slankheid volgt uit de kritieke plooispanning van de verstijfde plaat (bijlage A) en de verhouding van effectieve tot bruto gedrukte oppervlakte; ρ volgt daarna uit 4.4(2).",
+    "en": "The slenderness follows from the critical plate buckling stress of the stiffened plate (annex A) and the ratio of effective to gross compression area; ρ then follows from 4.4(2)."
+   },
+   "code": "A_c = 22000 mm^2\nA_c,eff,loc = 17040 mm^2\nσ_cr,p = 260 N/mm^2\nf_y = 355 N/mm^2\nψ = 1.0\nβ_A,c = A_c,eff,loc/A_c\nλ_p = sqrt(β_A,c*f_y/σ_cr,p)', (4.7)'\nρ = if(λ_p ≤ 0.5 + sqrt(0.085 - 0.055*ψ); 1.0; min((λ_p - 0.055*(3 + ψ))/λ_p^2; 1.0))"
+  },
+  {
+   "id": "en1993-1-5-4-5-3-kolomknik-onverstijfde-plaat",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Kolomknikgedrag van een onverstijfde plaat (4.8, 4.10)",
+    "en": "Column-type buckling of an unstiffened plate (4.8, 4.10)"
+   },
+   "bron": "NEN-EN 1993-1-5 4.5.3(2), (4), (5) (4.8), (4.10)",
+   "uitleg": {
+    "nl": "Een korte, brede plaat knikt als een strook zonder steun van de langsranden; de reductiefactor χ_c volgt uit knikkromme a (α = 0,21).",
+    "en": "A short, wide plate buckles like a strip without support from the longitudinal edges; the reduction factor χ_c follows from buckling curve a (α = 0.21)."
+   },
+   "code": "t = 12 mm\na = 500 mm\nE = 210000 N/mm^2\nν = 0.3\nf_y = 355 N/mm^2\nα = 0.21\nσ_cr,c = π^2*E*t^2/(12*(1 - ν^2)*a^2) to N/mm^2', (4.8)'\nλ_c = sqrt(f_y/σ_cr,c)', (4.10)'\nΦ = 0.5*(1 + α*(λ_c - 0.2) + λ_c^2)\nχ_c = min(1/(Φ + sqrt(Φ^2 - λ_c^2)); 1)"
+  },
+  {
+   "id": "en1993-1-5-4-5-3-kolomknik-verstijfde-plaat",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Kolomknikgedrag van een verstijfde plaat (4.9, 4.11, 4.12)",
+    "en": "Column-type buckling of a stiffened plate (4.9, 4.11, 4.12)"
+   },
+   "bron": "NEN-EN 1993-1-5 4.5.3(3), (4), (5) (4.9), (4.11), (4.12)",
+   "uitleg": {
+    "nl": "De verstijving met meewerkende plaat knikt als staaf tussen de dwarsverstijvingen; de imperfectiefactor (0,34 voor gesloten, 0,49 voor open verstijvingen) wordt verhoogd met 0,09/(i/e), met e de grootste afstand van het zwaartepunt van plaat of verstijving tot de neutrale lijn van de staaf.",
+    "en": "The stiffener with participating plate buckles as a column between the transverse stiffeners; the imperfection factor (0.34 for closed, 0.49 for open stiffeners) is increased by 0.09/(i/e), with e the largest distance from the centroid of plate or stiffener to the neutral axis of the column."
+   },
+   "code": "I_sl,1 = 2.4e7 mm^4\nA_sl,1 = 7000 mm^2\nA_sl,1,eff = 6300 mm^2\na = 3000 mm\ne_max = 85 mm\nE = 210000 N/mm^2\nf_y = 355 N/mm^2\nα = 0.49\nσ_cr,sl = π^2*E*I_sl,1/(A_sl,1*a^2) to N/mm^2', (4.9)'\nβ_A,c = A_sl,1,eff/A_sl,1\nλ_c = sqrt(β_A,c*f_y/σ_cr,sl)', (4.11)'\ni = sqrt(I_sl,1/A_sl,1)\nα_e = α + 0.09/(i/e_max)', (4.12)'\nΦ = 0.5*(1 + α_e*(λ_c - 0.2) + λ_c^2)\nχ_c = min(1/(Φ + sqrt(Φ^2 - λ_c^2)); 1)"
+  },
+  {
+   "id": "en1993-1-5-4-5-4-interactie-plooien-en-knik",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Interactie tussen plaatplooien en kolomknik (4.13)",
+    "en": "Interaction between plate buckling and column-type buckling (4.13)"
+   },
+   "bron": "NEN-EN 1993-1-5 4.5.4(1) (4.13)",
+   "uitleg": {
+    "nl": "De uiteindelijke reductiefactor ligt tussen χ_c (zuiver kolomgedrag) en ρ (zuiver plaatgedrag), afhankelijk van de verhouding van de kritieke spanningen.",
+    "en": "The final reduction factor lies between χ_c (pure column behaviour) and ρ (pure plate behaviour), depending on the ratio of the critical stresses."
+   },
+   "code": "ρ = 0.78\nχ_c = 0.55\nσ_cr,p = 260 N/mm^2\nσ_cr,c = 190 N/mm^2\nξ = max(min(σ_cr,p/σ_cr,c - 1; 1); 0)\nρ_c = (ρ - χ_c)*ξ*(2 - ξ) + χ_c', (4.13)'"
+  },
+  {
+   "id": "en1993-1-5-4-6-toetsing-normaalspanningen",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Toetsing van een klasse 4-doorsnede op druk en buiging (4.14, 4.15)",
+    "en": "Check of a class 4 cross-section for compression and bending (4.14, 4.15)"
+   },
+   "bron": "NEN-EN 1993-1-5 4.6(1) (4.14), (4.15)",
+   "uitleg": {
+    "nl": "De effectieve oppervlakte geldt voor zuivere druk en de effectieve weerstandsmomenten voor zuivere buiging; de verschuiving van het zwaartepunt e_N geeft een extra moment.",
+    "en": "The effective area holds for pure compression and the effective section moduli for pure bending; the shift of the centroid e_N gives an additional moment."
+   },
+   "code": "N_Ed = 500 kN\nM_y,Ed = 400 kN*m\nM_z,Ed = 0 kN*m\ne_y,N = 15 mm\ne_z,N = 0 mm\nA_eff = 15000 mm^2\nW_y,eff = 2.6e6 mm^3\nW_z,eff = 4.0e5 mm^3\nf_y = 355 N/mm^2\nγ_M0 = 1.0\nη_1 = N_Ed/(f_y*A_eff/γ_M0) + (M_y,Ed + N_Ed*e_y,N)/(f_y*W_y,eff/γ_M0) + (M_z,Ed + N_Ed*e_z,N)/(f_y*W_z,eff/γ_M0)', (4.15)'"
+  },
+  {
+   "id": "en1993-1-5-5-2-afschuifplooiweerstand",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Afschuifplooiweerstand van een lijf met alleen oplegverstijvingen (5.1, 5.2, 5.5, 5.10, tabel 5.1)",
+    "en": "Shear buckling resistance of a web with support stiffeners only (5.1, 5.2, 5.5, 5.10, table 5.1)"
+   },
+   "bron": "NEN-EN 1993-1-5 5.2(1), 5.3(1), (3), 5.5(1) (5.1), (5.2), (5.5), (5.10), tabel 5.1",
+   "uitleg": {
+    "nl": "De slankheid volgt uit h_w/t; χ_w hangt af van de oplegverstijving (star of vervormbaar) en de totale weerstand is de lijfbijdrage plus de flensbijdrage uit 5.4, begrensd door de plastische dwarskracht met η. In Nederland is η = 1,2 tot en met S460 en 1,0 daarboven.",
+    "en": "The slenderness follows from h_w/t; χ_w depends on the end post (rigid or non-rigid) and the total resistance is the web contribution plus the flange contribution from 5.4, limited by the plastic shear with η. In the Netherlands η = 1.2 up to S460 and 1.0 above."
+   },
+   "code": "V_Ed = 900 kN\nh_w = 1500 mm\nt = 10 mm\nf_yw = 355 N/mm^2\nη = 1.2\nstarre_eindverstijving = 1\nV_bf,Rd = 0 kN\nγ_M1 = 1.0\nε = sqrt(235 N/mm^2/f_yw)\nλ_w = h_w/(86.4*t*ε)', (5.5)'\nχ_w = if(λ_w < 0.83/η; η; if(λ_w < 1.08; 0.83/λ_w; if(starre_eindverstijving == 1; 1.37/(0.7 + λ_w); 0.83/λ_w)))', tabel 5.1'\nV_bw,Rd = χ_w*f_yw*h_w*t/(sqrt(3)*γ_M1) to kN', (5.2)'\nV_b,Rd = min(V_bw,Rd + V_bf,Rd; η*f_yw*h_w*t/(sqrt(3)*γ_M1)) to kN', (5.1)'\nη_3 = V_Ed/V_b,Rd', (5.10)'"
+  },
+  {
+   "id": "en1993-1-5-5-3-slankheid-verstijfd-lijf",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Slankheid voor afschuifplooien van een lijf met dwarsverstijvingen (5.3, 5.4, 5.6, A.5)",
+    "en": "Slenderness for shear buckling of a web with transverse stiffeners (5.3, 5.4, 5.6, A.5)"
+   },
+   "bron": "NEN-EN 1993-1-5 5.3(3) (5.3), (5.4), (5.6); 5.1(2); bijlage A.3(1) (A.5)",
+   "uitleg": {
+    "nl": "Met starre dwarsverstijvingen op afstand a volgt de plooicoëfficiënt k_τ uit de veldverhouding (zonder langsverstijvingen k_τsl = 0); een lijf slanker dan 31·ε·√k_τ/η moet op afschuifplooien worden getoetst.",
+    "en": "With rigid transverse stiffeners at spacing a the buckling coefficient k_τ follows from the panel aspect ratio (without longitudinal stiffeners k_τsl = 0); a web more slender than 31·ε·√k_τ/η must be checked for shear buckling."
+   },
+   "code": "h_w = 1500 mm\nt = 10 mm\na = 2000 mm\nf_yw = 355 N/mm^2\nE = 210000 N/mm^2\nν = 0.3\nη = 1.2\nk_τsl = 0\nε = sqrt(235 N/mm^2/f_yw)\nk_τ = if(a/h_w ≥ 1; 5.34 + 4.00*(h_w/a)^2 + k_τsl; 4.00 + 5.34*(h_w/a)^2 + k_τsl)', (A.5)'\nσ_E = π^2*E*t^2/(12*(1 - ν^2)*h_w^2) to N/mm^2\nτ_cr = k_τ*σ_E', (5.4)'\nλ_w = 0.76*sqrt(f_yw/τ_cr)', (5.3)'\nλ_w,direct = h_w/(37.4*t*ε*sqrt(k_τ))', (5.6)'\ntoetsen = if(h_w/t > 31/η*ε*sqrt(k_τ); 1; 0)"
+  },
+  {
+   "id": "en1993-1-5-5-4-bijdrage-flenzen",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Bijdrage van de flenzen aan de afschuifplooiweerstand (5.8, 5.9)",
+    "en": "Contribution of the flanges to the shear buckling resistance (5.8, 5.9)"
+   },
+   "bron": "NEN-EN 1993-1-5 5.4(1), (2) (5.8), (5.9)",
+   "uitleg": {
+    "nl": "Flenzen die niet volledig voor het moment nodig zijn dragen via trekveldwerking mee; b_f is ten hoogste 15·ε·t_f aan elke kant van het lijf en M_f,Rd is de momentweerstand van alleen de flenzen, verlaagd bij een normaalkracht.",
+    "en": "Flanges not fully needed for the moment contribute through tension field action; b_f is at most 15·ε·t_f on each side of the web and M_f,Rd is the moment resistance of the flanges alone, reduced with an axial force."
+   },
+   "code": "b_f = 300 mm\nt_f = 20 mm\nf_yf = 355 N/mm^2\nf_yw = 355 N/mm^2\nt = 10 mm\nh_w = 1500 mm\na = 2000 mm\nM_Ed = 1500 kN*m\nM_f,k = 3237 kN*m\nN_Ed = 0 kN\nA_f1 = 6000 mm^2\nA_f2 = 6000 mm^2\nγ_M0 = 1.0\nγ_M1 = 1.0\nM_f,Rd = M_f,k/γ_M0*(1 - N_Ed/((A_f1 + A_f2)*f_yf/γ_M0))', (5.9)'\nc = a*(0.25 + 1.6*b_f*t_f^2*f_yf/(t*h_w^2*f_yw))\nV_bf,Rd = if(M_Ed < M_f,Rd; b_f*t_f^2*f_yf/(c*γ_M1)*(1 - (M_Ed/M_f,Rd)^2); 0 kN) to kN', (5.8)'"
+  },
+  {
+   "id": "en1993-1-5-6-dwarsbelasting-type-a-b",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Weerstand van een lijf tegen een dwarsgerichte last, type a en b (6.1 tot 6.10, 6.14)",
+    "en": "Resistance of a web to a transverse force, type a and b (6.1 to 6.10, 6.14)"
+   },
+   "bron": "NEN-EN 1993-1-5 6.2(1), 6.4(1), 6.5(1), (2), 6.6(1) (6.1) tot (6.5), (6.8), (6.9), (6.10), (6.14), figuur 6.1",
+   "uitleg": {
+    "nl": "Voor een last via één flens die door dwarskracht in het lijf wordt opgenomen (type a) of rechtstreeks naar de andere flens gaat (type b): de effectieve belaste lengte l_y volgt uit de starre opleglengte s_s en de flens, de reductiefactor χ_F uit de kritieke last F_cr. m_2 telt alleen mee als de slankheid groter is dan 0,5.",
+    "en": "For a force through one flange resisted by shear in the web (type a) or passing straight to the other flange (type b): the effective loaded length l_y follows from the stiff bearing length s_s and the flange, the reduction factor χ_F from the critical force F_cr. m_2 only counts if the slenderness exceeds 0.5."
+   },
+   "code": "F_Ed = 400 kN\ns_s = 150 mm\nh_w = 1500 mm\nt_w = 10 mm\nb_f = 300 mm\nt_f = 20 mm\na = 2000 mm\nf_yw = 355 N/mm^2\nf_yf = 355 N/mm^2\nE = 210000 N/mm^2\ntype_b = 0\nγ_M1 = 1.0\nk_F = if(type_b == 1; 3.5 + 2*(h_w/a)^2; 6 + 2*(h_w/a)^2)', figuur 6.1'\nF_cr = 0.9*k_F*E*t_w^3/h_w to kN', (6.5)'\nm_1 = f_yf*b_f/(f_yw*t_w)', (6.8)'\nm_2,0 = 0.02*(h_w/t_f)^2', (6.9)'\nl_y,0 = min(s_s + 2*t_f*(1 + sqrt(m_1 + m_2,0)); a)\nλ_F,0 = sqrt(l_y,0*t_w*f_yw/F_cr)\nm_2 = if(λ_F,0 > 0.5; m_2,0; 0)\nl_y = min(s_s + 2*t_f*(1 + sqrt(m_1 + m_2)); a)', (6.10)'\nλ_F = sqrt(l_y*t_w*f_yw/F_cr)', (6.4)'\nχ_F = min(0.5/λ_F; 1.0)', (6.3)'\nL_eff = χ_F*l_y', (6.2)'\nF_Rd = f_yw*L_eff*t_w/γ_M1 to kN', (6.1)'\nη_2 = F_Ed/F_Rd', (6.14)'"
+  },
+  {
+   "id": "en1993-1-5-6-dwarsbelasting-type-c",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Weerstand van een lijf tegen een dwarsgerichte last bij een onverstijfd uiteinde, type c (6.11, 6.12, 6.13)",
+    "en": "Resistance of a web to a transverse force near an unstiffened end, type c (6.11, 6.12, 6.13)"
+   },
+   "bron": "NEN-EN 1993-1-5 6.5(3) (6.11), (6.12), (6.13), figuur 6.1",
+   "uitleg": {
+    "nl": "Bij een last op afstand c van een onverstijfd liggereinde is de belaste lengte de kleinste van twee uitdrukkingen met de lengte l_e, die niet groter is dan s_s + c; daarna volgt de weerstand zoals bij type a.",
+    "en": "For a force at a distance c from an unstiffened beam end the loaded length is the smaller of two expressions with the length l_e, which does not exceed s_s + c; the resistance then follows as for type a."
+   },
+   "code": "s_s = 150 mm\nc = 100 mm\nh_w = 1500 mm\nt_w = 10 mm\nb_f = 300 mm\nt_f = 20 mm\nf_yw = 355 N/mm^2\nf_yf = 355 N/mm^2\nE = 210000 N/mm^2\nγ_M1 = 1.0\nk_F = min(2 + 6*(s_s + c)/h_w; 6)', figuur 6.1'\nF_cr = 0.9*k_F*E*t_w^3/h_w to kN', (6.5)'\nm_1 = f_yf*b_f/(f_yw*t_w)\nm_2 = 0.02*(h_w/t_f)^2', geldt als λ_F > 0,5'\nl_e = min(k_F*E*t_w^2/(2*f_yw*h_w); s_s + c)', (6.13)'\nl_y,1 = l_e + t_f*sqrt(m_1/2 + (l_e/t_f)^2 + m_2)', (6.11)'\nl_y,2 = l_e + t_f*sqrt(m_1 + m_2)', (6.12)'\nl_y = min(l_y,1; l_y,2)\nλ_F = sqrt(l_y*t_w*f_yw/F_cr)\nχ_F = min(0.5/λ_F; 1.0)\nF_Rd = f_yw*χ_F*l_y*t_w/γ_M1 to kN"
+  },
+  {
+   "id": "en1993-1-5-nb-6-4-plooicoefficient-langsverstijfd-lijf",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Plooicoëfficiënt k_F voor een lijf met langsverstijving (6.6, 6.7)",
+    "en": "Buckling coefficient k_F for a web with a longitudinal stiffener (6.6, 6.7)"
+   },
+   "bron": "NEN-EN 1993-1-5 6.4(2) (6.6), (6.7), nationale bijlage 6.4(2)",
+   "uitleg": {
+    "nl": "De nationale bijlage schrijft deze uitdrukking voor bij lijven met langsverstijvingen: de verstijving het dichtst bij de belaste flens verhoogt k_F via haar relatieve stijfheid γ_s. Geldig voor 0,05 ≤ b_1/a ≤ 0,3, b_1/h_w ≤ 0,3 en een last van type a.",
+    "en": "The Dutch national annex prescribes this expression for webs with longitudinal stiffeners: the stiffener closest to the loaded flange raises k_F through its relative stiffness γ_s. Valid for 0.05 ≤ b_1/a ≤ 0.3, b_1/h_w ≤ 0.3 and a type a load."
+   },
+   "code": "h_w = 1500 mm\nt_w = 10 mm\na = 2000 mm\nb_1 = 300 mm\nI_sl,1 = 6.0e6 mm^4\nγ_s = min(10.9*I_sl,1/(h_w*t_w^3); 13*(a/h_w)^3 + 210*(0.3 - b_1/a))', (6.7)'\nk_F = 6 + 2*(h_w/a)^2 + (5.44*b_1/a - 0.21)*sqrt(γ_s)', (6.6)'"
+  },
+  {
+   "id": "en1993-1-5-7-1-interactie-moment-dwarskracht",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Interactie tussen buigend moment en dwarskracht in het lijf (7.1)",
+    "en": "Interaction between bending moment and shear in the web (7.1)"
+   },
+   "bron": "NEN-EN 1993-1-5 7.1(1) (7.1)",
+   "uitleg": {
+    "nl": "Zolang de dwarskracht niet groter is dan de helft van de lijfbijdrage V_bw,Rd hoeft de momentweerstand niet te worden verlaagd; daarboven geldt de interactie, voor momenten groter dan wat de flenzen alleen dragen.",
+    "en": "As long as the shear does not exceed half the web contribution V_bw,Rd the moment resistance need not be reduced; above that the interaction holds, for moments larger than what the flanges alone carry."
+   },
+   "code": "M_Ed = 3800 kN*m\nV_Ed = 1500 kN\nM_pl,Rd = 5200 kN*m\nM_f,Rd = 3237 kN*m\nV_bw,Rd = 2100 kN\nη_1 = M_Ed/M_pl,Rd\nη_3 = V_Ed/V_bw,Rd\nUC = if(η_3 ≤ 0.5; η_1; if(η_1 ≥ M_f,Rd/M_pl,Rd; η_1 + (1 - M_f,Rd/M_pl,Rd)*(2*η_3 - 1)^2; η_1))', (7.1)'"
+  },
+  {
+   "id": "en1993-1-5-7-2-interactie-dwarsbelasting-moment",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Interactie tussen dwarsgerichte last, moment en normaalkracht (7.2)",
+    "en": "Interaction between transverse force, moment and axial force (7.2)"
+   },
+   "bron": "NEN-EN 1993-1-5 7.2(1) (7.2)",
+   "uitleg": {
+    "nl": "Grijpt de geconcentreerde last aan op de gedrukte flens, dan mogen η_2 (dwarslast) en 0,8 maal η_1 (normaalspanningen) samen niet groter zijn dan 1,4.",
+    "en": "If the concentrated force acts on the compression flange, η_2 (transverse force) and 0.8 times η_1 (direct stresses) together may not exceed 1.4."
+   },
+   "code": "η_1 = 0.7\nη_2 = 0.6\nUC = (η_2 + 0.8*η_1)/1.4', (7.2)'"
+  },
+  {
+   "id": "en1993-1-5-8-plooien-door-de-flens",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Plooien van het lijf veroorzaakt door de flens (8.1, 8.2)",
+    "en": "Flange induced buckling of the web (8.1, 8.2)"
+   },
+   "bron": "NEN-EN 1993-1-5 8(1), (2) (8.1), (8.2)",
+   "uitleg": {
+    "nl": "Het lijf mag niet zo slank zijn dat de gedrukte flens erin wegknikt; k = 0,3 bij plastische scharnieren met rotatie, 0,4 bij de plastische en 0,55 bij de elastische momentweerstand. Bij een in aanzicht gekromde ligger met de gedrukte flens aan de holle kant is de grens lager.",
+    "en": "The web must not be so slender that the compression flange buckles into it; k = 0.3 with rotating plastic hinges, 0.4 with the plastic and 0.55 with the elastic moment resistance. For a girder curved in elevation with the compression flange on the concave side the limit is lower."
+   },
+   "code": "h_w = 1500 mm\nt_w = 10 mm\nA_fc = 6000 mm^2\nf_yf = 355 N/mm^2\nE = 210000 N/mm^2\nk = 0.55\nr = 50 m\nA_w = h_w*t_w\ngrens_recht = k*E/f_yf*sqrt(A_w/A_fc)', (8.1)'\ngrens_gekromd = k*E/f_yf*sqrt(A_w/A_fc)/sqrt(1 + h_w*E/(3*r*f_yf))', (8.2)'\nUC = (h_w/t_w)/grens_recht"
+  },
+  {
+   "id": "en1993-1-5-9-1-meewerkende-plaatbreedte-verstijving",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Doorsnede van een verstijving met meewerkende plaat (9.1(2))",
+    "en": "Cross-section of a stiffener with participating plate (9.1(2))"
+   },
+   "bron": "NEN-EN 1993-1-5 9.1(2), figuur 9.1",
+   "uitleg": {
+    "nl": "Bij de toetsing van een verstijving telt aan weerszijden een plaatstrook van 15·ε·t mee, voor zover aanwezig en zonder overlap met de strook van een andere verstijving.",
+    "en": "When checking a stiffener a plate strip of 15·ε·t counts on each side, as far as available and without overlap with the strip of another stiffener."
+   },
+   "code": "t = 10 mm\nt_s = 12 mm\nA_s = 3600 mm^2\nf_y = 355 N/mm^2\nε = sqrt(235 N/mm^2/f_y)\nb_mee = 2*15*ε*t + t_s\nA_st = A_s + b_mee*t"
+  },
+  {
+   "id": "en1993-1-5-9-2-1-dwarsverstijving-traagheidsmoment",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Vereist traagheidsmoment van een dwarsverstijving bij gedrukte plaatvelden (9.1, 9.2)",
+    "en": "Required second moment of area of a transverse stiffener at compressed panels (9.1, 9.2)"
+   },
+   "bron": "NEN-EN 1993-1-5 9.2.1(5), (6), (7) (9.1), (9.2)",
+   "uitleg": {
+    "nl": "Zonder normaalkracht in de verstijving volstaat dit traagheidsmoment om de uitdrijvende krachten van de gedrukte plaatvelden op te nemen, met de imperfectie w_0 = s/300 (s de kleinste van a_1, a_2 en b); als vereenvoudiging mag ook met de gelijkmatige dwarslast q worden gerekend.",
+    "en": "Without axial force in the stiffener this second moment of area suffices to resist the deviation forces of the compressed panels, with the imperfection w_0 = s/300 (s the smallest of a_1, a_2 and b); as a simplification the uniform lateral load q may be used."
+   },
+   "code": "N_Ed = 3000 kN\nb = 1500 mm\na_1 = 2000 mm\na_2 = 2000 mm\nσ_cr,c = 190 N/mm^2\nσ_cr,p = 260 N/mm^2\ne_max = 120 mm\nE = 210000 N/mm^2\nf_y = 355 N/mm^2\nγ_M1 = 1.0\nw_0 = min(a_1; a_2; b)/300\nσ_m = σ_cr,c/σ_cr,p*N_Ed/b*(1/a_1 + 1/a_2) to N/mm^2\nu = max(π^2*E*e_max/(f_y*300*b/γ_M1); 1.0)\nI_st = σ_m/E*(b/π)^4*(1 + w_0*300/b*u) to cm^4', (9.1)'\nw_el = b/300\nq = π/4*σ_m*(w_0 + w_el) to kN/m', (9.2)'\nΔN_st = σ_m*b^2/π^2 to kN"
+  },
+  {
+   "id": "en1993-1-5-9-2-1-torsieknik-verstijving",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Torsieknik van een open verstijving (9.3, 9.4)",
+    "en": "Torsional buckling of an open stiffener (9.3, 9.4)"
+   },
+   "bron": "NEN-EN 1993-1-5 9.2.1(8), (9) (9.3), (9.4)",
+   "uitleg": {
+    "nl": "Een open verstijving kipt niet weg als de verhouding van torsieconstante tot polair traagheidsmoment (om de aansluitrand) groot genoeg is; met welfstijfheid mag in plaats daarvan de kritieke spanning ten minste θ·f_y zijn, met θ = 6 in Nederland.",
+    "en": "An open stiffener does not buckle torsionally if the ratio of torsion constant to polar second moment of area (about the connected edge) is large enough; with warping stiffness the critical stress may instead be at least θ·f_y, with θ = 6 in the Netherlands."
+   },
+   "code": "h_s = 150 mm\nt_s = 15 mm\nf_y = 355 N/mm^2\nE = 210000 N/mm^2\nθ = 6\nσ_cr = 2400 N/mm^2\nI_T = h_s*t_s^3/3\nI_p = h_s^3*t_s/3 + h_s*t_s^3/12\nvoldoet_9_3 = if(I_T/I_p ≥ 5.3*f_y/E; 1; 0)', (9.3)'\nvoldoet_9_4 = if(σ_cr ≥ θ*f_y; 1; 0)', (9.4)'"
+  },
+  {
+   "id": "en1993-1-5-9-2-4-uitsparing-dwarsverstijving",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Dwarskracht in het lijf naast een uitsparing in een dwarsverstijving (9.5)",
+    "en": "Shear force in the web next to a cut-out in a transverse stiffener (9.5)"
+   },
+   "bron": "NEN-EN 1993-1-5 9.2.4(5) (9.5)",
+   "uitleg": {
+    "nl": "Het lijf naast de uitsparing moet deze dwarskracht kunnen opnemen; I_net is het traagheidsmoment van de nettodoorsnede van de verstijving, e_max de afstand van de onderkant van de flensplaat tot de neutrale lijn en b_G de lengte van de verstijving tussen de flenzen.",
+    "en": "The web next to the cut-out must be able to resist this shear force; I_net is the second moment of area of the net section of the stiffener, e_max the distance from the underside of the flange plate to the neutral axis and b_G the length of the stiffener between the flanges."
+   },
+   "code": "I_net = 1.2e7 mm^4\ne_max = 110 mm\nf_yk = 355 N/mm^2\nb_G = 1500 mm\nγ_M0 = 1.0\nV_Ed = I_net/e_max*f_yk/γ_M0*π/b_G to kN', (9.5)'"
+  },
+  {
+   "id": "en1993-1-5-9-3-1-starre-eindverstijving",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Starre verstijving aan de oplegging: minimale doorsnede (9.3.1(3))",
+    "en": "Rigid end post: minimum cross-section (9.3.1(3))"
+   },
+   "bron": "NEN-EN 1993-1-5 9.3.1(3)",
+   "uitleg": {
+    "nl": "De twee dubbelzijdige verstijvingen vormen de flenzen van een korte ligger; elk heeft ten minste de oppervlakte 4·h_w·t²/e nodig, met de hart-op-hartafstand e groter dan 0,1·h_w. Een gewalst profiel als eindverstijving heeft een weerstandsmoment van ten minste 4·h_w·t² nodig.",
+    "en": "The two double-sided stiffeners form the flanges of a short beam; each needs at least the area 4·h_w·t²/e, with the centre-to-centre distance e larger than 0.1·h_w. A rolled section as end post needs a section modulus of at least 4·h_w·t²."
+   },
+   "code": "h_w = 1500 mm\nt = 10 mm\ne_st = 200 mm\nA_min = 4*h_w*t^2/e_st\nW_min = 4*h_w*t^2 to cm^3\nafstand_voldoet = if(e_st > 0.1*h_w; 1; 0)"
+  },
+  {
+   "id": "en1993-1-5-9-3-3-tussenverstijving",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Tussenliggende dwarsverstijving: stijfheid en normaalkracht (9.6)",
+    "en": "Intermediate transverse stiffener: stiffness and axial force (9.6)"
+   },
+   "bron": "NEN-EN 1993-1-5 9.3.3(3) (9.6)",
+   "uitleg": {
+    "nl": "Een dwarsverstijving die als starre steun voor het lijfveld telt heeft dit traagheidsmoment nodig; zij mag worden berekend op een drukkracht gelijk aan de dwarskracht min de bijdrage van het lijf bij de kritieke schuifspanning.",
+    "en": "A transverse stiffener counting as a rigid support for the web panel needs this second moment of area; it may be designed for a compressive force equal to the shear force minus the web contribution at the critical shear stress."
+   },
+   "code": "h_w = 1500 mm\nt = 10 mm\na = 2000 mm\nV_Ed = 1500 kN\nλ_w = 1.6\nf_yw = 355 N/mm^2\nγ_M1 = 1.0\nI_st,min = if(a/h_w < sqrt(2); 1.5*h_w^3*t^3/a^2; 0.75*h_w*t^3) to cm^4', (9.6)'\nN_st = max(V_Ed - 1/λ_w^2*f_yw*h_w*t/(sqrt(3)*γ_M1); 0 kN) to kN"
+  },
+  {
+   "id": "en1993-1-5-9-3-5-las-lijf-flens",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Schuifstroom voor de las tussen lijf en flens (9.3.5)",
+    "en": "Shear flow for the weld between web and flange (9.3.5)"
+   },
+   "bron": "NEN-EN 1993-1-5 9.3.5(1)",
+   "uitleg": {
+    "nl": "Zolang de dwarskracht binnen de lijfbijdrage blijft volstaat de nominale schuifstroom V_Ed/h_w; daarboven (trekveldwerking) wordt de las berekend op de volle schuifsterkte van het lijf met η.",
+    "en": "As long as the shear stays within the web contribution the nominal shear flow V_Ed/h_w suffices; above that (tension field action) the weld is designed for the full shear strength of the web with η."
+   },
+   "code": "V_Ed = 1500 kN\nh_w = 1500 mm\nt = 10 mm\nf_yw = 355 N/mm^2\nχ_w = 0.6\nη = 1.2\nγ_M1 = 1.0\nV_bw,Rd = χ_w*f_yw*h_w*t/(sqrt(3)*γ_M1) to kN\nv_Ed = if(V_Ed ≤ V_bw,Rd; V_Ed/h_w; η*f_yw*t/(sqrt(3)*γ_M1)) to kN/m"
+  },
+  {
+   "id": "en1993-1-5-10-gereduceerde-spanningen",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Methode met gereduceerde spanningen (10.1 tot 10.5)",
+    "en": "Reduced stress method (10.1 to 10.5)"
+   },
+   "bron": "NEN-EN 1993-1-5 10(2), (3), (4), (5) (10.1), (10.2), (10.3), (10.4), (10.5)",
+   "uitleg": {
+    "nl": "Het plaatveld wordt getoetst onder het volledige spanningsveld: α_ult,k volgt uit het vloeicriterium, de slankheid uit α_ult,k en α_cr, en de toets gebruikt de kleinste reductiefactor (10.4) of de afzonderlijke factoren als interpolatie (10.5). In Nederland gelden de grootste druk- en schuifspanningen, en de toets alleen voor de gedrukte delen.",
+    "en": "The panel is checked under the complete stress field: α_ult,k follows from the yield criterion, the slenderness from α_ult,k and α_cr, and the check uses the smallest reduction factor (10.4) or the separate factors as interpolation (10.5). In the Netherlands the largest compressive and shear stresses apply, and the check only for the parts in compression."
+   },
+   "code": "σ_x,Ed = 150 N/mm^2\nσ_z,Ed = 30 N/mm^2\nτ_Ed = 60 N/mm^2\nf_y = 355 N/mm^2\nα_cr = 1.8\nρ_x = 0.75\nρ_z = 0.80\nχ_w = 0.70\nγ_M1 = 1.0\nα_ult,k = 1/sqrt((σ_x,Ed/f_y)^2 + (σ_z,Ed/f_y)^2 - (σ_x,Ed/f_y)*(σ_z,Ed/f_y) + 3*(τ_Ed/f_y)^2)', (10.3)'\nλ_p = sqrt(α_ult,k/α_cr)', (10.2)'\nρ_min = min(ρ_x; ρ_z; χ_w)\nUC_10_1 = 1/(ρ_min*α_ult,k/γ_M1)', (10.1), (10.4)'\nf_d = f_y/γ_M1\nUC_10_5 = (σ_x,Ed/(ρ_x*f_d))^2 + (σ_z,Ed/(ρ_z*f_d))^2 - (σ_x,Ed/(ρ_x*f_d))*(σ_z,Ed/(ρ_z*f_d)) + 3*(τ_Ed/(χ_w*f_d))^2', (10.5)'"
+  },
+  {
+   "id": "en1993-1-5-10-alpha-cr-uit-componenten",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Kritieke vergrotingsfactor uit de afzonderlijke spanningscomponenten (10.6)",
+    "en": "Critical load amplifier from the separate stress components (10.6)"
+   },
+   "bron": "NEN-EN 1993-1-5 10(6) (10.6)",
+   "uitleg": {
+    "nl": "Is α_cr voor het volledige spanningsveld niet beschikbaar, dan volgt hij uit de factoren per component (σ_cr,x/σ_x,Ed, σ_cr,z/σ_z,Ed, τ_cr/τ_Ed) en de spanningsverhoudingen ψ_x en ψ_z.",
+    "en": "If α_cr for the complete stress field is not available, it follows from the factors per component (σ_cr,x/σ_x,Ed, σ_cr,z/σ_z,Ed, τ_cr/τ_Ed) and the stress ratios ψ_x and ψ_z."
+   },
+   "code": "α_cr,x = 2.5\nα_cr,z = 8.0\nα_cr,τ = 4.0\nψ_x = 1.0\nψ_z = 1.0\nA_x = (1 + ψ_x)/(4*α_cr,x)\nA_z = (1 + ψ_z)/(4*α_cr,z)\nr_inv = A_x + A_z + sqrt((A_x + A_z)^2 + (1 - ψ_x)/(2*α_cr,x^2) + (1 - ψ_z)/(2*α_cr,z^2) + 1/α_cr,τ^2)', (10.6)'\nα_cr = 1/r_inv"
+  },
+  {
+   "id": "en1993-1-5-a-1-orthotrope-plaat",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Kritieke plooispanning van een plaat met drie of meer langsverstijvingen (A.1, A.2)",
+    "en": "Critical plate buckling stress of a plate with three or more longitudinal stiffeners (A.1, A.2)"
+   },
+   "bron": "NEN-EN 1993-1-5 bijlage A.1(2) (A.1), (A.2)",
+   "uitleg": {
+    "nl": "De verstijfde plaat wordt als orthotrope plaat behandeld: k_σ,p volgt uit de veldverhouding α = a/b (≥ 0,5), de relatieve buigstijfheid γ en de relatieve oppervlakte δ van de verstijvingen, voor ψ ≥ 0,5; I_sl is het traagheidsmoment van de hele verstijfde plaat. Voor een lijf is b de lijfhoogte.",
+    "en": "The stiffened plate is treated as an orthotropic plate: k_σ,p follows from the aspect ratio α = a/b (≥ 0.5), the relative bending stiffness γ and the relative area δ of the stiffeners, for ψ ≥ 0.5; I_sl is the second moment of area of the whole stiffened plate. For a web b is the web depth."
+   },
+   "code": "a = 4000 mm\nb = 2400 mm\nt = 12 mm\nI_sl = 9.0e7 mm^4\nA_sl = 7200 mm^2\nψ = 1.0\nE = 210000 N/mm^2\nν = 0.3\nσ_E = π^2*E*t^2/(12*(1 - ν^2)*b^2) to N/mm^2\nI_p = b*t^3/(12*(1 - ν^2))\nγ = I_sl/I_p\nδ = A_sl/(b*t)\nα = max(a/b; 0.5)\nk_σ,p = if(α ≤ γ^0.25; 2*((1 + α^2)^2 + γ - 1)/(α^2*(ψ + 1)*(1 + δ)); 4*(1 + sqrt(γ))/((ψ + 1)*(1 + δ)))', (A.2)'\nσ_cr,p = k_σ,p*σ_E', (A.1)'"
+  },
+  {
+   "id": "en1993-1-5-a-2-2-drukstaaf-op-elastische-bedding",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Kritieke spanning van één langsverstijving in de drukzone (A.4)",
+    "en": "Critical stress of a single longitudinal stiffener in the compression zone (A.4)"
+   },
+   "bron": "NEN-EN 1993-1-5 bijlage A.2.2(1) (A.4)",
+   "uitleg": {
+    "nl": "De verstijving met meewerkende plaat wordt beschouwd als drukstaaf op een elastische bedding die de plaat levert; b_1 en b_2 zijn de afstanden tot de langsranden (b = b_1 + b_2) en a_c is de lengte waarboven de staaf in meer golven knikt.",
+    "en": "The stiffener with participating plate is considered as a column on an elastic foundation provided by the plate; b_1 and b_2 are the distances to the longitudinal edges (b = b_1 + b_2) and a_c is the length above which the column buckles in several waves."
+   },
+   "code": "I_sl,1 = 2.4e7 mm^4\nA_sl,1 = 7000 mm^2\nt = 12 mm\nb_1 = 600 mm\nb_2 = 900 mm\na = 3000 mm\nE = 210000 N/mm^2\nν = 0.3\nb = b_1 + b_2\na_c = 4.33*(I_sl,1*b_1^2*b_2^2/(t^3*b))^0.25\nσ_cr,sl,lang = 1.05*E/A_sl,1*sqrt(I_sl,1*t^3*b)/(b_1*b_2) to N/mm^2', a ≥ a_c'\nσ_cr,sl,kort = π^2*E*I_sl,1/(A_sl,1*a^2) + E*t^3*b*a^2/(4*π^2*(1 - ν^2)*A_sl,1*b_1^2*b_2^2) to N/mm^2', a < a_c'\nσ_cr,sl = if(a ≥ a_c; σ_cr,sl,lang; σ_cr,sl,kort)', (A.4)'"
+  },
+  {
+   "id": "en1993-1-5-a-3-plooicoefficient-afschuiving",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Plooicoëfficiënt k_τ voor afschuiving met langsverstijvingen (A.5, A.6)",
+    "en": "Buckling coefficient k_τ for shear with longitudinal stiffeners (A.5, A.6)"
+   },
+   "bron": "NEN-EN 1993-1-5 bijlage A.3(1), (2) (A.5), (A.6); 5.3(4)",
+   "uitleg": {
+    "nl": "Langsverstijvingen verhogen k_τ via k_τsl; voor één of twee langsverstijvingen in een veld met a/h_w < 3 geldt de aparte uitdrukking (A.6). In beide is de voorgeschreven verlaging van het traagheidsmoment van de langsverstijving tot een derde al verwerkt.",
+    "en": "Longitudinal stiffeners raise k_τ through k_τsl; for one or two longitudinal stiffeners in a panel with a/h_w < 3 the separate expression (A.6) holds. Both already include the prescribed reduction of the second moment of area of the longitudinal stiffener to one third."
+   },
+   "code": "h_w = 1500 mm\nt = 10 mm\na = 2000 mm\nI_sl = 6.0e6 mm^4\neen_of_twee_verstijvingen = 1\nα = a/h_w\nk_τsl = max(9*(h_w/a)^2*((I_sl/(t^3*h_w))^3)^0.25; 2.1/t*(I_sl/h_w)^(1/3))\nk_τ,A5 = if(α ≥ 1; 5.34 + 4.00*(h_w/a)^2 + k_τsl; 4.00 + 5.34*(h_w/a)^2 + k_τsl)', (A.5)'\nk_τ,A6 = 4.1 + (6.3 + 0.18*I_sl/(t^3*h_w))/α^2 + 2.2*(I_sl/(t^3*h_w))^(1/3)', (A.6)'\nk_τ = if(een_of_twee_verstijvingen == 1; if(α < 3; k_τ,A6; k_τ,A5); k_τ,A5)"
+  },
+  {
+   "id": "en1993-1-5-b-1-reductiefactor-algemene-kromme",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Reductiefactor volgens de algemene plooikromme van bijlage B (B.1)",
+    "en": "Reduction factor from the general buckling curve of annex B (B.1)"
+   },
+   "bron": "NEN-EN 1993-1-5 bijlage B.1(3) (B.1), tabel B.1",
+   "uitleg": {
+    "nl": "Voor niet-prismatische elementen mag bij de methode met gereduceerde spanningen één kromme worden gebruikt voor ρ_x, ρ_z en χ_w; λ_p0 en α_p komen uit tabel B.1 naar product en plooivorm.",
+    "en": "For non-uniform members one curve may be used with the reduced stress method for ρ_x, ρ_z and χ_w; λ_p0 and α_p come from table B.1 by product and buckling mode."
+   },
+   "code": "α_ult,k = 2.0\nα_cr = 1.8\nλ_p0 = 0.70\nα_p = 0.34\nλ_p = sqrt(α_ult,k/α_cr)\nφ_p = 0.5*(1 + α_p*(λ_p - λ_p0) + λ_p)\nρ = min(1/(φ_p + sqrt(φ_p^2 - λ_p)); 1.0)', (B.1)'"
+  },
+  {
+   "id": "en1993-1-5-d-2-1-geprofileerd-lijf-moment",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Momentweerstand van een ligger met geprofileerd lijf (D.1, D.2, D.3)",
+    "en": "Moment resistance of a girder with corrugated web (D.1, D.2, D.3)"
+   },
+   "bron": "NEN-EN 1993-1-5 bijlage D.2.1(1), (2) (D.1), (D.2), (D.3)",
+   "uitleg": {
+    "nl": "Het lijf draagt geen langsspanning; het moment volgt uit de kleinste flenskracht maal de hartafstand van de flenzen, met de vloeigrens verlaagd voor het dwarsmoment in de flens (f_T = 1 bij een sinusvormig lijf) en voor de gedrukte flens ook met de knikfactor χ uit het vlak.",
+    "en": "The web carries no longitudinal stress; the moment follows from the smallest flange force times the distance between flange centres, with the yield strength reduced for the transverse moment in the flange (f_T = 1 for a sinusoidal web) and for the compression flange also with the out-of-plane buckling factor χ."
+   },
+   "code": "b_1 = 250 mm\nt_1 = 15 mm\nb_2 = 250 mm\nt_2 = 15 mm\nh_w = 1000 mm\nf_yf = 355 N/mm^2\nσ_x,Mz = 40 N/mm^2\nχ = 0.8\nb_uitkraging = 100 mm\na_golf = 380 mm\nγ_M0 = 1.0\nγ_M1 = 1.0\nf_T = 1 - 0.4*sqrt(σ_x,Mz/(f_yf/γ_M0))\nf_yf,r = f_yf*f_T\nz_f = h_w + (t_1 + t_2)/2\nM_y,Rd = min(b_2*t_2*f_yf,r/γ_M0*z_f; b_1*t_1*f_yf,r/γ_M0*z_f; b_1*t_1*χ*f_yf/γ_M1*z_f) to kN*m', (D.1)'\nk_σ = max(0.43 + (b_uitkraging/a_golf)^2; 0.60)', (D.2), (D.3)'"
+  },
+  {
+   "id": "en1993-1-5-d-2-2-geprofileerd-lijf-dwarskracht",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Dwarskrachtweerstand van een trapeziumvormig geprofileerd lijf (D.4 tot D.10)",
+    "en": "Shear resistance of a trapezoidally corrugated web (D.4 to D.10)"
+   },
+   "bron": "NEN-EN 1993-1-5 bijlage D.2.2 (D.4) tot (D.10)",
+   "uitleg": {
+    "nl": "De reductiefactor is de kleinste van lokaal plooien van het breedste vlakke deel (a_max) en algemeen plooien van het geprofileerde lijf als orthotrope plaat; w is de lengte en s de ontvouwde lengte van een halve golf (bij D_z gaat het om het traagheidsmoment I_z van één golf met lengte w).",
+    "en": "The reduction factor is the smaller of local buckling of the widest flat part (a_max) and global buckling of the corrugated web as an orthotropic plate; w is the length and s the developed length of a half wave (for D_z the second moment of area I_z of one corrugation of length w is meant)."
+   },
+   "code": "h_w = 1000 mm\nt_w = 4 mm\na_max = 140 mm\nw = 240 mm\ns_golf = 264 mm\nI_z = 1.1e6 mm^4\nf_yw = 235 N/mm^2\nE = 210000 N/mm^2\nν = 0.3\nγ_M1 = 1.0\nτ_cr,l = 4.83*E*(t_w/a_max)^2 to N/mm^2', (D.7)'\nλ_c,l = sqrt(f_yw/(τ_cr,l*sqrt(3)))', (D.6)'\nχ_c,l = min(1.15/(0.9 + λ_c,l); 1.0)', (D.5)'\nD_x = E*t_w^3/(12*(1 - ν^2))*w/s_golf\nD_z = E*I_z/w\nτ_cr,g = 32.4/(t_w*h_w^2)*(D_x*D_z^3)^0.25 to N/mm^2', (D.10)'\nλ_c,g = sqrt(f_yw/(τ_cr,g*sqrt(3)))', (D.9)'\nχ_c,g = min(1.5/(0.5 + λ_c,g^2); 1.0)', (D.8)'\nχ_c = min(χ_c,l; χ_c,g)\nV_bw,Rd = χ_c*f_yw/(γ_M1*sqrt(3))*h_w*t_w to kN', (D.4)'"
+  },
+  {
+   "id": "en1993-1-5-e-1-reductiefactor-onder-vloeigrens",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Reductiefactor voor plooien bij spanningen onder de vloeigrens (E.1, E.2)",
+    "en": "Reduction factor for plate buckling at stresses below yield (E.1, E.2)"
+   },
+   "bron": "NEN-EN 1993-1-5 bijlage E.1(1) (E.1), (E.2)",
+   "uitleg": {
+    "nl": "Alternatief voor (4.2) en (4.3) met de gereduceerde slankheid uit (4.4): de eerste term is de gewone kromme bij λ_p,red, de tweede een toeslag die verdwijnt als de spanning de vloeigrens bereikt.",
+    "en": "Alternative to (4.2) and (4.3) with the reduced slenderness from (4.4): the first term is the ordinary curve at λ_p,red, the second an addition that vanishes when the stress reaches yield."
+   },
+   "code": "λ_p = 1.63\nλ_p,red = 1.37\nψ = 1.0\nρ_inwendig = min((1 - 0.055*(3 + ψ)/λ_p,red)/λ_p,red + 0.18*(λ_p - λ_p,red)/(λ_p - 0.6); 1.0)', (E.1)'\nρ_uitkragend = min((1 - 0.188/λ_p,red)/λ_p,red + 0.18*(λ_p - λ_p,red)/(λ_p - 0.6); 1.0)', (E.2)'"
+  },
+  {
+   "id": "en1993-1-5-e-2-traagheidsmoment-bruikbaarheid",
+   "groep": "en1993",
+   "naam": {
+    "nl": "Effectief traagheidsmoment in de bruikbaarheidsgrenstoestand (E.3, E.4)",
+    "en": "Effective second moment of area at the serviceability limit state (E.3, E.4)"
+   },
+   "bron": "NEN-EN 1993-1-5 bijlage E.2(1), (2) (E.3), (E.4)",
+   "uitleg": {
+    "nl": "Voor de stijfheid wordt de slankheid verlaagd met de spanning in de bruikbaarheidsgrenstoestand en het traagheidsmoment geïnterpoleerd tussen de bruto en de effectieve doorsnede.",
+    "en": "For the stiffness the slenderness is reduced with the stress at the serviceability limit state and the second moment of area interpolated between the gross and the effective cross-section."
+   },
+   "code": "λ_p = 1.63\nσ_com,Ed,ser = 180 N/mm^2\nσ_gr = 165 N/mm^2\nf_y = 355 N/mm^2\nI_gr = 4.2e9 mm^4\nI_eff,σ = 3.9e9 mm^4\nλ_p,ser = λ_p*sqrt(σ_com,Ed,ser/f_y)', (E.3)'\nI_eff = I_gr - σ_gr/σ_com,Ed,ser*(I_gr - I_eff,σ)', (E.4)'"
+  }
+ ]
+}

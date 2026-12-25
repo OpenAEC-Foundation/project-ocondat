@@ -1,0 +1,673 @@
+{
+ "sources": {
+  "blocks-kei": {
+   "name": "Struyk Verwo Infra, betonstraatstenen",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/126/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "blocks-klinker": {
+   "name": "Struyk Verwo Infra, betonstraatstenen",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/127/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "blocks-dik": {
+   "name": "Struyk Verwo Infra, betonstraatstenen",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/123/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "blocks-waal": {
+   "name": "Struyk Verwo Infra, betonstraatstenen",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/121/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "blocks-groot": {
+   "name": "Struyk Verwo Infra, betonstraatstenen",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/130/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "clay": {
+   "name": "KNB, brochure Straatbaksteen",
+   "url": "https://www.knb-keramiek.nl/media/268301/brochure_straatbaksteen-kwaliteit-ligt-op-straat_gewijzigde-herdruk_maart-2020-lr.pdf#page=13",
+   "read": "2026-12-23"
+  },
+  "tiles-1": {
+   "name": "De Hamer, prijslijst 2026",
+   "url": "https://www.dehamer.nl/hubfs/1.%20De%20Hamer/De%20Hamer%20-%20Downloads/Prijslijst-Website-2026.pdf#page=28",
+   "read": "2026-12-23"
+  },
+  "tiles-2": {
+   "name": "De Hamer, prijslijst 2026",
+   "url": "https://www.dehamer.nl/hubfs/1.%20De%20Hamer/De%20Hamer%20-%20Downloads/Prijslijst-Website-2026.pdf#page=29",
+   "read": "2026-12-23"
+  },
+  "grass": {
+   "name": "Struyk Verwo Infra, grasbetontegels",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/146/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "edging": {
+   "name": "De Hamer, prijslijst 2026",
+   "url": "https://www.dehamer.nl/hubfs/1.%20De%20Hamer/De%20Hamer%20-%20Downloads/Prijslijst-Website-2026.pdf#page=18",
+   "read": "2026-12-23"
+  },
+  "blocks-drive": {
+   "name": "De Hamer, prijslijst 2026",
+   "url": "https://www.dehamer.nl/hubfs/1.%20De%20Hamer/De%20Hamer%20-%20Downloads/Prijslijst-Website-2026.pdf#page=17",
+   "read": "2026-12-23"
+  },
+  "footway": {
+   "name": "De Hamer, prijslijst 2026",
+   "url": "https://www.dehamer.nl/hubfs/1.%20De%20Hamer/De%20Hamer%20-%20Downloads/Prijslijst-Website-2026.pdf#page=20",
+   "read": "2026-12-23"
+  },
+  "rws": {
+   "name": "Benoton, RWS-banden",
+   "url": "https://www.benoton.nl/gww-assortiment/betonbanden/rws-banden/",
+   "read": "2026-12-23"
+  },
+  "lawn-1": {
+   "name": "Struyk Verwo Infra, gazonbanden",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/14/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "lawn-2": {
+   "name": "Struyk Verwo Infra, gazonbanden",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/15/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "lawn-3": {
+   "name": "Struyk Verwo Infra, gazonbanden",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/16/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "cycle-1": {
+   "name": "Struyk Verwo Infra, rijwielpadbanden",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/62/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "cycle-2": {
+   "name": "Struyk Verwo Infra, rijwielpadbanden",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/63/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "cycle-3": {
+   "name": "Struyk Verwo Infra, rijwielpadbanden",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/64/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "cycle-4": {
+   "name": "Struyk Verwo Infra, rijwielpadbanden",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/65/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "guide-1": {
+   "name": "Struyk Verwo Infra, geleidebanden",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/66/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "guide-2": {
+   "name": "Struyk Verwo Infra, geleidebanden",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/67/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "guide-3": {
+   "name": "Struyk Verwo Infra, geleidebanden",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/68/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "guide-4": {
+   "name": "Struyk Verwo Infra, geleidebanden",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/69/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "guide-5": {
+   "name": "Struyk Verwo Infra, geleidebanden",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/70/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "guide-6": {
+   "name": "Struyk Verwo Infra, geleidebanden",
+   "url": "https://struykverwoinfra.nl/productselector-data/productlijnblad/71/productlijnblad.pdf",
+   "read": "2026-12-23"
+  },
+  "anchors": {
+   "name": "Minova, zelfborende ankersystemen",
+   "url": "https://www.minovaglobal.com/wp-content/uploads/2026/01/Minova-Self-Drilling-Systems-Brochure-EN-EME.pdf",
+   "read": "2026-12-23"
+  }
+ },
+ "concreteBlocks": [
+  {
+   "id": "keiformaat",
+   "nl": "Betonstraatsteen keiformaat",
+   "en": "Concrete block, kei format",
+   "joint": 3,
+   "rubble": 250,
+   "sizes": [
+    [
+     200,
+     100,
+     80,
+     ["herringbone", "elbow", "running", "basket"]
+    ],
+    [
+     200,
+     100,
+     100,
+     ["herringbone"]
+    ]
+   ]
+  },
+  {
+   "id": "klinkerformaat",
+   "nl": "Betonstraatsteen klinkerformaat",
+   "en": "Concrete block, klinker format",
+   "joint": 3,
+   "rubble": 250,
+   "sizes": [
+    [
+     210,
+     105,
+     80,
+     ["herringbone", "elbow", "running", "basket"]
+    ],
+    [
+     210,
+     105,
+     100,
+     ["herringbone", "elbow"]
+    ],
+    [
+     210,
+     105,
+     120,
+     ["herringbone"]
+    ]
+   ]
+  },
+  {
+   "id": "dikformaat",
+   "nl": "Betonstraatsteen dikformaat",
+   "en": "Concrete block, dik format",
+   "joint": 3,
+   "rubble": 250,
+   "sizes": [
+    [
+     210,
+     69,
+     80,
+     ["herringbone", "elbow", "running", "basket"]
+    ]
+   ]
+  },
+  {
+   "id": "waalformaat",
+   "nl": "Betonstraatsteen waalformaat",
+   "en": "Concrete block, waal format",
+   "joint": 3,
+   "rubble": 250,
+   "sizes": [
+    [
+     200,
+     50,
+     80,
+     ["herringbone", "elbow", "running", "basket"]
+    ]
+   ]
+  },
+  {
+   "id": "300x150",
+   "nl": "Betonstraatsteen",
+   "en": "Concrete block",
+   "joint": 3,
+   "rubble": 250,
+   "sizes": [
+    [
+     300,
+     150,
+     80,
+     ["running"]
+    ],
+    [
+     300,
+     150,
+     100,
+     ["running"]
+    ]
+   ]
+  }
+ ],
+ "clayPavers": {
+  "preview": "waalformaat-85-elleboog",
+  "formats": [
+   {
+    "id": "waalformaat",
+    "nl": "Straatbaksteen waalformaat",
+    "en": "Clay paver, waal format",
+    "joint": 3,
+    "rubble": 250,
+    "sizes": [
+     [
+      200,
+      48,
+      85,
+      ["herringbone", "elbow", "running", "basket"]
+     ]
+    ]
+   },
+   {
+    "id": "dikformaat",
+    "nl": "Straatbaksteen dikformaat",
+    "en": "Clay paver, dik format",
+    "joint": 3,
+    "rubble": 250,
+    "sizes": [
+     [
+      200,
+      65,
+      85,
+      ["herringbone", "elbow", "running", "basket"]
+     ]
+    ]
+   },
+   {
+    "id": "keiformaat",
+    "nl": "Straatbaksteen keiformaat",
+    "en": "Clay paver, kei format",
+    "joint": 3,
+    "rubble": 250,
+    "sizes": [
+     [
+      200,
+      98,
+      80,
+      ["herringbone", "elbow", "running", "basket"]
+     ]
+    ]
+   }
+  ]
+ },
+ "tiles": [
+  [200, 200, 60],
+  [200, 200, 80],
+  [300, 150, 45],
+  [300, 150, 60],
+  [300, 150, 80],
+  [300, 200, 50],
+  [300, 200, 60],
+  [300, 300, 45],
+  [300, 300, 60],
+  [300, 300, 80],
+  [400, 200, 50],
+  [400, 200, 60],
+  [400, 400, 50],
+  [400, 400, 60],
+  [500, 500, 50],
+  [500, 500, 60],
+  [600, 200, 50],
+  [600, 200, 60],
+  [600, 300, 50],
+  [600, 300, 60],
+  [600, 400, 50],
+  [600, 400, 60],
+  [600, 600, 60]
+ ],
+ "grass": [
+  {
+   "id": "grasbeton-100-40",
+   "size": [600, 400, 100],
+   "open": 40,
+   "openings": [6, 4],
+   "opening": [63, 63]
+  },
+  {
+   "id": "grasbeton-120-40",
+   "size": [600, 400, 120],
+   "open": 40,
+   "openings": [6, 4],
+   "opening": [63, 63]
+  },
+  {
+   "id": "grasbeton-100-70",
+   "size": [600, 400, 100],
+   "open": 70,
+   "openings": [6, 4],
+   "opening": [84, 84]
+  },
+  {
+   "id": "grasbeton-120-70",
+   "size": [600, 400, 120],
+   "open": 70,
+   "openings": [6, 4],
+   "opening": [84, 84]
+  }
+ ],
+ "edging": {
+  "preview": "100x200",
+  "sources": ["edging"],
+  "rows": [
+   {
+    "b": 50,
+    "h": 150,
+    "code": "VH-KANTOPSLUITING_OPSLUITBAND"
+   },
+   {
+    "b": 60,
+    "h": 150,
+    "code": "VH-KANTOPSLUITING_OPSLUITBAND_60X150"
+   },
+   {
+    "b": 60,
+    "h": 200,
+    "code": "VH-KANTOPSLUITING_OPSLUITBAND_60X200"
+   },
+   {
+    "b": 80,
+    "h": 200,
+    "code": "VH-KANTOPSLUITING_OPSLUITBAND_80X200"
+   },
+   {
+    "b": 100,
+    "h": 200,
+    "code": "VH-KANTOPSLUITING_OPSLUITBAND_100X200"
+   },
+   {
+    "b": 100,
+    "h": 300,
+    "code": "VH-KANTOPSLUITING_OPSLUITBAND_100X300"
+   },
+   {
+    "b": 120,
+    "h": 250,
+    "code": "VH-KANTOPSLUITING_OPSLUITBAND_120X250"
+   },
+   {
+    "b": 120,
+    "h": 400,
+    "code": "VH-KANTOPSLUITING_OPSLUITBAND"
+   },
+   {
+    "b": 150,
+    "h": 250,
+    "code": "VH-KANTOPSLUITING_OPSLUITBAND_150X250"
+   },
+   {
+    "b": 150,
+    "h": 400,
+    "code": "VH-KANTOPSLUITING_OPSLUITBAND_150X400"
+   }
+  ],
+  "note": "De afgeronde of afgeschuinde bovenrand is niet getekend: de bron geeft er geen maat voor."
+ },
+ "lawn": {
+  "preview": "100x200",
+  "sources": ["lawn-1", "lawn-2", "lawn-3"],
+  "rows": [
+   {
+    "b": 100,
+    "h": 200,
+    "code": "VH-KANTOPSLUITING_GAZONBAND_100X200"
+   },
+   {
+    "b": 120,
+    "h": 250,
+    "code": "VH-KANTOPSLUITING_GAZONBAND_120X250"
+   },
+   {
+    "b": 150,
+    "h": 400,
+    "code": "VH-KANTOPSLUITING_GAZONBAND_150X400"
+   }
+  ],
+  "note": "De kwartronde bovenrand is niet getekend: de bron geeft er geen maat voor."
+ },
+ "footway": {
+  "preview": "130-150x250",
+  "sources": ["footway"],
+  "rows": [
+   {
+    "b": 150,
+    "h": 160,
+    "bt": 130,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND_130X150",
+    "hz": 100
+   },
+   {
+    "b": 150,
+    "h": 200,
+    "bt": 130,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND_130X150",
+    "hz": 120
+   },
+   {
+    "b": 150,
+    "h": 250,
+    "bt": 130,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND_130X150",
+    "hz": 120
+   },
+   {
+    "b": 150,
+    "h": 250,
+    "bt": 140,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND",
+    "hz": 120
+   },
+   {
+    "b": 200,
+    "h": 160,
+    "bt": 180,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND_180X200",
+    "hz": 100
+   },
+   {
+    "b": 200,
+    "h": 200,
+    "bt": 180,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND_180X200",
+    "hz": 120
+   },
+   {
+    "b": 200,
+    "h": 250,
+    "bt": 180,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND_180X200",
+    "hz": 120
+   },
+   {
+    "b": 200,
+    "h": 300,
+    "bt": 170,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND",
+    "hz": 120
+   },
+   {
+    "b": 200,
+    "h": 300,
+    "bt": 180,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND_180X200",
+    "hz": 120
+   },
+   {
+    "b": 250,
+    "h": 160,
+    "bt": 230,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND",
+    "hz": 100
+   },
+   {
+    "b": 300,
+    "h": 260,
+    "bt": 270,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND",
+    "hz": 120
+   },
+   {
+    "b": 300,
+    "h": 260,
+    "bt": 280,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND_280X300",
+    "hz": 120
+   },
+   {
+    "b": 350,
+    "h": 200,
+    "bt": 330,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND",
+    "hz": 120
+   },
+   {
+    "b": 400,
+    "h": 200,
+    "bt": 380,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND",
+    "hz": 120
+   }
+  ],
+  "note": "De hoogte van het schuine vlak is een aanname; de bron geeft alleen de breedte boven en onder."
+ },
+ "rws": {
+  "preview": "115-225x250",
+  "sources": ["rws"],
+  "rows": [
+   {
+    "b": 225,
+    "h": 160,
+    "bt": 115,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND_RWS_110 220",
+    "hz": 110
+   },
+   {
+    "b": 225,
+    "h": 200,
+    "bt": 115,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND_RWS_110 220",
+    "hz": 110
+   },
+   {
+    "b": 225,
+    "h": 250,
+    "bt": 115,
+    "code": "VH-KANTOPSLUITING_TROTTOIRBAND_RWS_110 220",
+    "hz": 110
+   }
+  ],
+  "note": "Het schuine vlak staat onder 45°. De code van NLCS noemt 110 x 220; de bron 115 x 225."
+ },
+ "cycle": {
+  "preview": "60-120x200",
+  "sources": ["cycle-1", "cycle-2", "cycle-3", "cycle-4"],
+  "rows": [
+   {
+    "b": 80,
+    "h": 200,
+    "bt": 30,
+    "code": "VH-KANTOPSLUITING_RIJWIELPADBAND",
+    "hz": 100
+   },
+   {
+    "b": 120,
+    "h": 200,
+    "bt": 30,
+    "code": "VH-KANTOPSLUITING_RIJWIELPADBAND",
+    "hz": 100
+   },
+   {
+    "b": 120,
+    "h": 200,
+    "bt": 60,
+    "code": "VH-KANTOPSLUITING_RIJWIELPADBAND",
+    "hz": 100
+   },
+   {
+    "b": 120,
+    "h": 250,
+    "bt": 40,
+    "code": "VH-KANTOPSLUITING_RIJWIELPADBAND",
+    "hz": 100
+   }
+  ],
+  "note": "De hoogte van het schuine vlak is een aanname; de bron geeft alleen de breedte boven en onder."
+ },
+ "guide": {
+  "preview": "70-200x250",
+  "sources": ["guide-1", "guide-2", "guide-3", "guide-4", "guide-5", "guide-6"],
+  "rows": [
+   {
+    "b": 150,
+    "h": 200,
+    "bt": 40,
+    "code": "VH-KANTOPSLUITING_GELEIDEBAND",
+    "hz": 100
+   },
+   {
+    "b": 150,
+    "h": 250,
+    "bt": 40,
+    "code": "VH-KANTOPSLUITING_GELEIDEBAND",
+    "hz": 100
+   },
+   {
+    "b": 200,
+    "h": 200,
+    "bt": 50,
+    "code": "VH-KANTOPSLUITING_GELEIDEBAND_50X200",
+    "hz": 100
+   },
+   {
+    "b": 200,
+    "h": 200,
+    "bt": 70,
+    "code": "VH-KANTOPSLUITING_GELEIDEBAND_70X200",
+    "hz": 100
+   },
+   {
+    "b": 200,
+    "h": 250,
+    "bt": 50,
+    "code": "VH-KANTOPSLUITING_GELEIDEBAND_50X200",
+    "hz": 100
+   },
+   {
+    "b": 200,
+    "h": 250,
+    "bt": 70,
+    "code": "VH-KANTOPSLUITING_GELEIDEBAND_70X200",
+    "hz": 100
+   }
+  ],
+  "note": "De hoogte van het schuine vlak is een aanname; de bron geeft alleen de breedte boven en onder."
+ },
+ "anchors": [
+  {
+   "name": "R25N",
+   "d": 24.7,
+   "di": 14.0
+  },
+  {
+   "name": "R32N",
+   "d": 31.3,
+   "di": 18.5
+  },
+  {
+   "name": "R38N",
+   "d": 38.0,
+   "di": 19.0
+  },
+  {
+   "name": "R51N",
+   "d": 50.0,
+   "di": 30.2
+  },
+  {
+   "name": "T76N",
+   "d": 75.4,
+   "di": 51.0
+  },
+  {
+   "name": "T111N",
+   "d": 111.0,
+   "di": 75.5
+  }
+ ]
+}

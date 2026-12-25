@@ -1,0 +1,1180 @@
+{
+ "formulas": [
+  {
+   "id": "en1992-4-4-3-toets-uiterste-grenstoestand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Rekenwaarde van de weerstand en toets",
+    "en": "Design resistance and verification"
+   },
+   "bron": "NEN-EN 1992-4 4.3(1), (2), (4) (4.1), (4.3), 4.4.1(2)",
+   "uitleg": {
+    "nl": "De karakteristieke weerstand gedeeld door γ_M moet minstens gelijk zijn aan de belasting; krachten door verhinderde vervorming tellen mee met γ_ind (nationale bijlage: 1,2 bij betonbreuk, 1,0 bij andere breukvormen).",
+    "en": "The characteristic resistance divided by γ_M must be at least the action; forces from restrained deformation count with γ_ind (Dutch national annex: 1.2 for concrete failure, 1.0 for other modes)."
+   },
+   "code": "E_d,belasting = 20 kN\nQ_ind = 5 kN\nγ_ind = 1.2\nR_k = 60 kN\nγ_M = 1.5\nE_d = E_d,belasting + γ_ind*Q_ind to kN\nR_d = R_k/γ_M to kN', (4.3)'\nUC = E_d/R_d', (4.1)'"
+  },
+  {
+   "id": "en1992-4-tabel-4-1-materiaalfactor-staal",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Materiaalfactor γ_Ms voor staalbreuk",
+    "en": "Partial factor γ_Ms for steel failure"
+   },
+   "bron": "NEN-EN 1992-4 4.4.2.2, tabel 4.1",
+   "uitleg": {
+    "nl": "Materiaalfactoren van bevestigingsmiddelen bij trek en afschuiving voor blijvende en tijdelijke situaties, en bij buitengewone situaties (index a), uit de verhouding f_uk/f_yk; de nationale bijlage neemt tabel 4.1 over.",
+    "en": "Partial factors of fasteners in tension and shear for permanent and transient situations, and for accidental situations (index a), from the ratio f_uk/f_yk; the Dutch national annex adopts table 4.1."
+   },
+   "code": "f_uk = 800 N/mm^2\nf_yk = 640 N/mm^2\nγ_Ms,N = max(1.2*f_uk/f_yk; 1.4)\nγ_Ms,V = if(and(f_uk ≤ 800 N/mm^2; f_yk/f_uk ≤ 0.8); max(f_uk/f_yk; 1.25); 1.5)\nγ_Ms,N,a = max(1.05*f_uk/f_yk; 1.25)\nγ_Ms,V,a = if(and(f_uk ≤ 800 N/mm^2; f_yk/f_uk ≤ 0.8); max(f_uk/f_yk; 1.25); 1.3)"
+  },
+  {
+   "id": "en1992-4-tabel-4-1-materiaalfactor-beton",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Materiaalfactor γ_Mc voor betonbreuk",
+    "en": "Partial factor γ_Mc for concrete failure"
+   },
+   "bron": "NEN-EN 1992-4 4.4.2.2, 4.4.2.3, tabel 4.1",
+   "uitleg": {
+    "nl": "γ_Mc is γ_c maal de installatiefactor γ_inst uit de technische productspecificatie (ETA) en geldt ook voor splijten (γ_Msp) en uittrekken (γ_Mp); γ_c is 1,5 en in buitengewone situaties 1,2. Bij vermoeiing geldt 1,5·γ_inst (nationale bijlage).",
+    "en": "γ_Mc is γ_c times the installation factor γ_inst from the technical product specification (ETA) and also holds for splitting (γ_Msp) and pull-out (γ_Mp); γ_c is 1.5, or 1.2 in accidental situations. For fatigue 1.5·γ_inst applies (Dutch national annex)."
+   },
+   "code": "γ_c = 1.5\nγ_inst = 1.2\nγ_Mc = γ_c*γ_inst\nγ_Msp = γ_Mc\nγ_Mp = γ_Mc\nγ_Mc,fat = 1.5*γ_inst"
+  },
+  {
+   "id": "en1992-4-4-7-ongescheurd-beton",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Toets op ongescheurd beton",
+    "en": "Check for uncracked concrete"
+   },
+   "bron": "NEN-EN 1992-4 4.7(2) (4.4)",
+   "uitleg": {
+    "nl": "Beton mag als ongescheurd worden gerekend als de trekspanning door belasting en verhinderde vervorming in de BGT niet boven σ_adm komt (druk negatief); nationale bijlage: σ_adm = 0. Zonder nadere berekening is σ_R 3 N/mm².",
+    "en": "Concrete may be taken as uncracked if the SLS tensile stress from loads and restrained deformation does not exceed σ_adm (compression negative); Dutch national annex: σ_adm = 0. Without a detailed analysis σ_R is 3 N/mm²."
+   },
+   "code": "σ_L = -4.2 N/mm^2\nσ_R = 3 N/mm^2\nσ_adm = 0 N/mm^2\nσ_tot = σ_L + σ_R\nongescheurd = if(σ_tot ≤ σ_adm; 1; 0)', (4.4)'"
+  },
+  {
+   "id": "en1992-4-6-2-1-ankerkracht-stijve-voetplaat",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Trekkracht in ankers van een stijve voetplaat bij buiging",
+    "en": "Tension in fasteners of a rigid fixture in bending"
+   },
+   "bron": "NEN-EN 1992-4 6.2.1(1), figuur 6.2",
+   "uitleg": {
+    "nl": "Elastische verdeling met vlak blijvende voetplaat: de betondrukzone x volgt uit evenwicht zonder normaalkracht en met één rij getrokken ankers op afstand d van de gedrukte rand (eigen uitwerking van de aannamen).",
+    "en": "Elastic distribution with a plane fixture: the concrete compression zone x follows from equilibrium without normal force and with one row of tensioned fasteners at distance d from the compressed edge (own elaboration of the assumptions)."
+   },
+   "code": "M_Ed = 15 kN*m\nb_fix = 300 mm\nd = 250 mm\nA_s,rij = 314 mm^2\nE_s = 210000 N/mm^2\nE_c = 30000 N/mm^2\nα_E = E_s/E_c\nx = α_E*A_s,rij/b_fix*(sqrt(1 + 2*b_fix*d/(α_E*A_s,rij)) - 1) to mm\nz = d - x/3 to mm\nN_Ed,rij = M_Ed/z to kN\nC_Ed = N_Ed,rij\nσ_c = 2*C_Ed/(b_fix*x) to N/mm^2"
+  },
+  {
+   "id": "en1992-4-6-2-2-ankerkracht-wringing",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Dwarskracht per anker door een wringend moment",
+    "en": "Shear force per fastener from a torsion moment"
+   },
+   "bron": "NEN-EN 1992-4 6.2.2.2, figuur 6.4",
+   "uitleg": {
+    "nl": "Bij een groep van vier ankers waarin alle ankers meedoen werkt het wringend moment als een kracht loodrecht op de straal naar het zwaartepunt; I_p is de som van de gekwadrateerde stralen.",
+    "en": "In a group of four effective fasteners the torsion moment acts as a force perpendicular to the radius from the centroid; I_p is the sum of the squared radii."
+   },
+   "code": "T_Ed = 5 kN*m\ns_1 = 200 mm\ns_2 = 150 mm\nn_anker = 4\nr = sqrt((s_1/2)^2 + (s_2/2)^2) to mm\nI_p = n_anker*r^2 to mm^2\nV_a = T_Ed/I_p*r to kN"
+  },
+  {
+   "id": "en1992-4-6-2-2-2-ver-van-de-rand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Grens voor een bevestiging ver van de rand",
+    "en": "Limit for a fastening far from an edge"
+   },
+   "bron": "NEN-EN 1992-4 6.2.2.2(1)",
+   "uitleg": {
+    "nl": "Bij een randafstand van minstens c_grens doen alle ankers mee op afschuiving; dichter bij de rand en bij belasting loodrecht op de rand telt voor betonrandbreuk alleen de voorste rij.",
+    "en": "With an edge distance of at least c_grens all fasteners take shear; closer to the edge and with load perpendicular to it only the front row counts for concrete edge failure."
+   },
+   "code": "h_ef = 125 mm\nd_nom = 16 mm\nc = 300 mm\nc_grens = max(10*h_ef; 60*d_nom)\nalle_ankers = if(c ≥ c_grens; 1; 0)"
+  },
+  {
+   "id": "en1992-4-6-2-2-3-hefboomsarm",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Buigend moment in een anker bij afschuiving met hefboomsarm",
+    "en": "Bending moment in a fastener with shear load with lever arm"
+   },
+   "bron": "NEN-EN 1992-4 6.2.2.3(3) (6.1), (6.2)",
+   "uitleg": {
+    "nl": "De arm is de afstand e_1 van de dwarskracht tot het beton plus a_3 = 0,5·d_nom (a_3 = 0 bij een moer en ring tegen het beton of een sterke, dunne mortellaag); α_M is 1,0 bij een vrij draaiende en 2,0 bij een volledig ingeklemde voetplaat.",
+    "en": "The arm is the distance e_1 from the shear load to the concrete plus a_3 = 0.5·d_nom (a_3 = 0 with a nut and washer against the concrete or a strong, thin grout layer); α_M is 1.0 for a freely rotating and 2.0 for a fully restrained fixture."
+   },
+   "code": "V_Ed = 5 kN\ne_1 = 40 mm\nd_nom = 16 mm\nα_M = 2.0\na_3 = 0.5*d_nom\nl_a = a_3 + e_1', (6.2)'\nM_Ed = V_Ed*l_a/α_M to N*m', (6.1)'"
+  },
+  {
+   "id": "en1992-4-6-3-2-ankerrail-krachtverdeling",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Verdeling van de trekkracht over de ankers van een ankerrail",
+    "en": "Distribution of tension over the anchors of an anchor channel"
+   },
+   "bron": "NEN-EN 1992-4 6.3.2(1) (6.3), (6.4), (6.5)",
+   "uitleg": {
+    "nl": "Driehoeksverdeling over de invloedslengte l_i aan weerszijden van de last; x_1, x_2 en x_3 zijn de afstanden van de last tot de ankers. De verdeling van een dwarskracht gaat op dezelfde manier (6.3.3).",
+    "en": "Triangular distribution over the influence length l_i on either side of the load; x_1, x_2 and x_3 are the distances from the load to the anchors. A shear force is distributed in the same way (6.3.3)."
+   },
+   "code": "N_Ed,cb = 20 kN\nI_y = 20000 mm^4\ns = 250 mm\nx_1 = 100 mm\nx_2 = 150 mm\nx_3 = 350 mm\nl_i = max(13*(I_y/mm^4)^0.05*(s/mm)^0.5*1 mm; s)', (6.5)'\nA_i,1 = max(1 - x_1/l_i; 0)\nA_i,2 = max(1 - x_2/l_i; 0)\nA_i,3 = max(1 - x_3/l_i; 0)\nk = 1/(A_i,1 + A_i,2 + A_i,3)', (6.4)'\nN_Ed,a,1 = k*A_i,1*N_Ed,cb', (6.3)'\nN_Ed,a,2 = k*A_i,2*N_Ed,cb\nN_Ed,a,3 = k*A_i,3*N_Ed,cb"
+  },
+  {
+   "id": "en1992-4-6-3-2-ankerrail-moment",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Buigend moment in een ankerrail",
+    "en": "Bending moment in an anchor channel"
+   },
+   "bron": "NEN-EN 1992-4 6.3.2(4), tabel 7.4",
+   "uitleg": {
+    "nl": "Moment in de rail als vrij opgelegde ligger tussen twee ankers met een last op afstand a van één anker, getoetst aan de weerstand M_Rk,s,flex uit de technische productspecificatie (ETA); γ_Ms,flex = 1,15.",
+    "en": "Moment in the channel as a simply supported beam between two anchors with a load at distance a from one anchor, checked against the resistance M_Rk,s,flex from the technical product specification (ETA); γ_Ms,flex = 1.15."
+   },
+   "code": "N_Ed,cb = 12 kN\ns = 250 mm\na = 125 mm\nM_Rk,s,flex = 1400 N*m\nγ_Ms,flex = 1.15\nM_Ed,ch = N_Ed,cb*a*(s - a)/s to N*m\nM_Rd,s,flex = M_Rk,s,flex/γ_Ms,flex to N*m\nUC = M_Ed,ch/M_Rd,s,flex"
+  },
+  {
+   "id": "en1992-4-6-4-3-kracht-in-wapening-dwarskracht",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Trekkracht in aanvullende wapening door dwarskracht",
+    "en": "Tension in supplementary reinforcement from shear"
+   },
+   "bron": "NEN-EN 1992-4 6.4.3(1) (6.6)",
+   "uitleg": {
+    "nl": "De dwarskracht naar de rand geeft in de aanvullende wapening een trekkracht die groter is door de afstand e_s tussen wapening en dwarskracht; de arm z is 0,85·d met d hoogstens het kleinste van 2·h_ef en 2·c_1.",
+    "en": "The shear force towards the edge causes a tension force in the supplementary reinforcement, increased by the distance e_s between reinforcement and shear force; the lever arm z is 0.85·d with d at most the smaller of 2·h_ef and 2·c_1."
+   },
+   "code": "V_Ed = 30 kN\ne_s = 50 mm\nd_element = 260 mm\nh_ef = 120 mm\nc_1 = 100 mm\nd_red = min(d_element; 2*h_ef; 2*c_1)\nz = 0.85*d_red to mm\nN_Ed,re = (e_s/z + 1)*V_Ed to kN', (6.6)'"
+  },
+  {
+   "id": "en1992-4-7-2-1-1-staalbreuk-trek",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Staalbreuk van een anker op trek",
+    "en": "Steel failure of a fastener in tension"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.3, tabel 7.1",
+   "uitleg": {
+    "nl": "Toets van het zwaarst belaste anker; N_Rk,s komt uit de technische productspecificatie (ETA) en is hier benaderd met de spanningsdoorsnede maal f_uk. γ_Ms volgens tabel 4.1.",
+    "en": "Check of the most loaded fastener; N_Rk,s comes from the technical product specification (ETA) and is approximated here by the stress area times f_uk. γ_Ms according to table 4.1."
+   },
+   "code": "N_Ed = 40 kN\nA_s = 157 mm^2\nf_uk = 800 N/mm^2\nγ_Ms = 1.5\nN_Rk,s = A_s*f_uk to kN\nN_Rd,s = N_Rk,s/γ_Ms to kN\nUC = N_Ed/N_Rd,s"
+  },
+  {
+   "id": "en1992-4-7-2-1-4-betonkegel-enkel-anker",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Betonkegelweerstand van één anker",
+    "en": "Concrete cone resistance of a single fastener"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.4(2), (3) (7.2), (7.3)",
+   "uitleg": {
+    "nl": "Weerstand zonder invloed van randen of buurankers; k_1 komt uit de technische productspecificatie (ETA) (richtwaarden gescheurd/ongescheurd: 7,7 en 11,0 voor achteraf aangebracht, 8,9 en 12,7 voor ingestorte ankers met kop). f_ck is hoogstens 60 N/mm².",
+    "en": "Resistance without influence of edges or adjacent fasteners; k_1 comes from the technical product specification (ETA) (indicative cracked/uncracked: 7.7 and 11.0 for post-installed, 8.9 and 12.7 for cast-in headed fasteners). f_ck is at most 60 N/mm²."
+   },
+   "code": "k_1 = 7.7\nf_ck = 30 N/mm^2\nh_ef = 100 mm\nf_ck,reken = min(f_ck; 60 N/mm^2)\nN0_Rk,c = k_1*sqrt(f_ck,reken/MPa)*(h_ef/mm)^1.5*1 N to kN', (7.2)'\ns_cr,N = 3*h_ef\nc_cr,N = s_cr,N/2\nA0_c,N = s_cr,N*s_cr,N to mm^2', (7.3)'"
+  },
+  {
+   "id": "en1992-4-7-2-1-4-geprojecteerd-oppervlak",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Geprojecteerd oppervlak van de betonkegel bij een groep van vier",
+    "en": "Projected area of the concrete cone for a group of four"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.4(3) (7.3), figuur 7.4",
+   "uitleg": {
+    "nl": "Groep van vier ankers in een hoek met randafstanden c_1 en c_2; vul voor een afwezige rand een grote waarde in, dan telt 0,5·s_cr,N. Afstanden groter dan s_cr,N geven geen overlap meer en vallen buiten deze formule.",
+    "en": "Group of four fasteners in a corner with edge distances c_1 and c_2; enter a large value for an absent edge, then 0.5·s_cr,N counts. Spacings above s_cr,N no longer overlap and are outside this formula."
+   },
+   "code": "h_ef = 100 mm\nc_1 = 120 mm\nc_2 = 1000 mm\ns_1 = 150 mm\ns_2 = 200 mm\ns_cr,N = 3*h_ef\nc_cr,N = s_cr,N/2\nA_c,N = (min(c_1; c_cr,N) + s_1 + 0.5*s_cr,N)*(min(c_2; c_cr,N) + s_2 + 0.5*s_cr,N) to mm^2\nA0_c,N = s_cr,N^2 to mm^2', (7.3)'\nverhouding = A_c,N/A0_c,N"
+  },
+  {
+   "id": "en1992-4-7-2-1-4-factoren-betonkegel",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Factoren ψ voor rand, wapening en excentriciteit bij de betonkegel",
+    "en": "Factors ψ for edge, reinforcement and eccentricity of the concrete cone"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.4(4), (5), (6) (7.4), (7.5), (7.6)",
+   "uitleg": {
+    "nl": "ψ_s,N brengt de rand in rekening, ψ_re,N dichte wapening bij h_ef < 100 mm (1,0 bij staafafstand ≥ 150 mm, of ≥ 100 mm bij staven tot 10 mm) en ψ_ec,N de excentriciteit e_N; bij twee richtingen gelden beide waarden van ψ_ec,N als product.",
+    "en": "ψ_s,N covers the edge, ψ_re,N dense reinforcement for h_ef < 100 mm (1.0 for bar spacing ≥ 150 mm, or ≥ 100 mm for bars up to 10 mm) and ψ_ec,N the eccentricity e_N; for two directions the product of both ψ_ec,N applies."
+   },
+   "code": "h_ef = 80 mm\nc = 100 mm\ne_N,1 = 20 mm\ne_N,2 = 0 mm\ns_cr,N = 3*h_ef\nc_cr,N = s_cr,N/2\nψ_s,N = min(0.7 + 0.3*c/c_cr,N; 1)', (7.4)'\nψ_re,N = min(0.5 + h_ef/(200 mm); 1)', (7.5)'\nψ_ec,N,1 = min(1/(1 + 2*e_N,1/s_cr,N); 1)', (7.6)'\nψ_ec,N,2 = min(1/(1 + 2*e_N,2/s_cr,N); 1)\nψ_ec,N = ψ_ec,N,1*ψ_ec,N,2"
+  },
+  {
+   "id": "en1992-4-7-2-1-4-factor-drukkracht",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Factor ψ_M,N voor de drukkracht onder de voetplaat",
+    "en": "Factor ψ_M,N for the compression force under the fixture"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.4(7) (7.7)",
+   "uitleg": {
+    "nl": "Bij buiging helpt de drukkracht dicht bij de ankers de betonkegel; de factor is 1 bij een randafstand onder 1,5·h_ef, bij C_Ed/N_Ed < 0,8 en bij z/h_ef ≥ 1,5.",
+    "en": "In bending the compression force close to the fasteners helps the concrete cone; the factor is 1 for an edge distance below 1.5·h_ef, for C_Ed/N_Ed < 0.8 and for z/h_ef ≥ 1.5."
+   },
+   "code": "h_ef = 200 mm\nc = 400 mm\nz = 180 mm\nC_Ed = 60 kN\nN_Ed = 60 kN\nψ_M,N = if(or(c < 1.5*h_ef; C_Ed/N_Ed < 0.8; z/h_ef ≥ 1.5); 1; max(2 - z/(1.5*h_ef); 1))', (7.7)'"
+  },
+  {
+   "id": "en1992-4-7-2-1-4-betonkegel",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Toets op betonkegelbreuk",
+    "en": "Verification of concrete cone failure"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.4(1) (7.1), (7.2), tabel 7.1",
+   "uitleg": {
+    "nl": "Weerstand van een anker of ankergroep als de weerstand van één anker maal de oppervlakteverhouding en de factoren ψ; de factoren volgen uit (7.4) tot en met (7.7).",
+    "en": "Resistance of a fastener or group as the resistance of a single fastener times the area ratio and the factors ψ; the factors follow from (7.4) to (7.7)."
+   },
+   "code": "N_Ed,g = 45 kN\nk_1 = 7.7\nf_ck = 30 N/mm^2\nh_ef = 100 mm\nA_c,N = 210000 mm^2\ns_cr,N = 300 mm\nψ_s,N = 0.94\nψ_re,N = 1.0\nψ_ec,N = 1.0\nψ_M,N = 1.0\nγ_Mc = 1.5\nN0_Rk,c = k_1*sqrt(f_ck/MPa)*(h_ef/mm)^1.5*1 N to kN', (7.2)'\nN_Rk,c = N0_Rk,c*A_c,N/s_cr,N^2*ψ_s,N*ψ_re,N*ψ_ec,N*ψ_M,N to kN', (7.1)'\nN_Rd,c = N_Rk,c/γ_Mc to kN\nUC = N_Ed,g/N_Rd,c"
+  },
+  {
+   "id": "en1992-4-7-2-1-4-smal-element",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Gereduceerde verankeringsdiepte bij drie of meer randen",
+    "en": "Reduced embedment depth with three or more edges"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.4(8) (7.8), (7.9), (7.10)",
+   "uitleg": {
+    "nl": "Liggen drie of meer randen binnen c_cr,N, dan geeft een kleinere rekenwaarde van h_ef een minder conservatieve uitkomst; c_max is de grootste randafstand (≤ c_cr,N) en s_max de grootste ankerafstand (≤ s_cr,N), met s_max = 0 bij één anker.",
+    "en": "With three or more edges within c_cr,N a smaller design value of h_ef gives a less conservative outcome; c_max is the largest edge distance (≤ c_cr,N) and s_max the largest spacing (≤ s_cr,N), with s_max = 0 for a single fastener."
+   },
+   "code": "h_ef = 200 mm\nc_max = 120 mm\ns_max = 210 mm\ns_cr,N = 3*h_ef\nc_cr,N = s_cr,N/2\nh_ef,red = max(c_max/c_cr,N*h_ef; s_max/s_cr,N*h_ef) to mm', (7.8), (7.9)'\ns_cr,N,red = s_cr,N*h_ef,red/h_ef to mm', (7.10)'\nc_cr,N,red = 0.5*s_cr,N,red', (7.10)'"
+  },
+  {
+   "id": "en1992-4-7-2-1-5-uittrekken-kopanker",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Uittrekken van een anker met kop",
+    "en": "Pull-out of a headed fastener"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.5 (7.11), (7.12), tabel 7.1",
+   "uitleg": {
+    "nl": "De betondruk onder de kop begrenst de uittrekweerstand; de kopdiameter telt tot hoogstens 6·t_h + d mee, k_2 is 7,5 in gescheurd en 10,5 in ongescheurd beton.",
+    "en": "The concrete pressure under the head limits the pull-out resistance; the head diameter counts up to 6·t_h + d, k_2 is 7.5 in cracked and 10.5 in uncracked concrete."
+   },
+   "code": "N_Ed = 40 kN\nd = 19 mm\nd_h = 32 mm\nt_h = 10 mm\nf_ck = 30 N/mm^2\nk_2 = 7.5\nγ_Mp = 1.5\nd_h,reken = min(d_h; 6*t_h + d)\nA_h = π/4*(d_h,reken^2 - d^2) to mm^2', (7.12)'\nN_Rk,p = k_2*A_h*f_ck to kN', (7.11)'\nN_Rd,p = N_Rk,p/γ_Mp to kN\nUC = N_Ed/N_Rd,p"
+  },
+  {
+   "id": "en1992-4-7-2-1-6-lijmanker-enkel",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Uittrekweerstand van één lijmanker",
+    "en": "Bond resistance of a single bonded fastener"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.6(2) (7.14), (7.14a), (7.14b)",
+   "uitleg": {
+    "nl": "Aanhechtsterkte maal het manteloppervlak, met ψ_sus voor langdurige belasting; α_sus is het aandeel langdurige belasting en ψ0_sus en τ_Rk komen uit de technische productspecificatie (ETA) (zonder opgave ψ0_sus = 0,6).",
+    "en": "Bond strength times the surface area, with ψ_sus for sustained load; α_sus is the share of sustained load, and ψ0_sus and τ_Rk come from the technical product specification (ETA) (ψ0_sus = 0.6 if not given)."
+   },
+   "code": "τ_Rk = 8.5 N/mm^2\nd = 16 mm\nh_ef = 125 mm\nα_sus = 0.7\nψ0_sus = 0.6\nψ_sus = if(α_sus ≤ ψ0_sus; 1; ψ0_sus + 1 - α_sus)', (7.14a), (7.14b)'\nN0_Rk,p = ψ_sus*τ_Rk*π*d*h_ef to kN', (7.14)'"
+  },
+  {
+   "id": "en1992-4-7-2-1-6-lijmanker-kenmerkende-afstand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Kenmerkende afstanden van lijmankers",
+    "en": "Characteristic spacing of bonded fasteners"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.6(3) (7.15), (7.16)",
+   "uitleg": {
+    "nl": "τ_Rk is hier de aanhechtsterkte in ongescheurd beton C20/25; de afstand is hoogstens 3·h_ef en geldt voor gescheurd en ongescheurd beton. A0_p,N is het referentie-invloedsvlak.",
+    "en": "τ_Rk here is the bond strength in uncracked concrete C20/25; the spacing is at most 3·h_ef and holds for cracked and uncracked concrete. A0_p,N is the reference bond influence area."
+   },
+   "code": "d = 16 mm\nh_ef = 125 mm\nτ_Rk,ucr,20 = 12 N/mm^2\nψ_sus = 1.0\ns_cr,Np = min(7.3*d*sqrt(ψ_sus*τ_Rk,ucr,20/MPa); 3*h_ef) to mm', (7.15)'\nc_cr,Np = s_cr,Np/2 to mm', (7.16)'\nA0_p,N = s_cr,Np*s_cr,Np to mm^2"
+  },
+  {
+   "id": "en1992-4-7-2-1-6-lijmanker-groepsfactor",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Groepsfactor ψ_g,Np van lijmankers",
+    "en": "Group factor ψ_g,Np of bonded fasteners"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.6(4) (7.17), (7.18), (7.19)",
+   "uitleg": {
+    "nl": "Factor voor dicht bij elkaar geplaatste lijmankers; k_3 is 7,7 in gescheurd en 11,0 in ongescheurd beton, s is bij ongelijke afstanden het gemiddelde.",
+    "en": "Factor for closely spaced bonded fasteners; k_3 is 7.7 in cracked and 11.0 in uncracked concrete, s is the mean value for unequal spacings."
+   },
+   "code": "n_anker = 4\ns = 150 mm\ns_cr,Np = 375 mm\nτ_Rk = 6 N/mm^2\nd = 16 mm\nh_ef = 125 mm\nf_ck = 25 N/mm^2\nk_3 = 7.7\nτ_Rk,c = k_3/(π*d/mm)*sqrt(h_ef/mm*f_ck/MPa)*1 MPa to N/mm^2', (7.19)'\nψ0_g,Np = max(sqrt(n_anker) - (sqrt(n_anker) - 1)*(τ_Rk/τ_Rk,c)^1.5; 1)', (7.18)'\nψ_g,Np = max(ψ0_g,Np - sqrt(s/s_cr,Np)*(ψ0_g,Np - 1); 1)', (7.17)'"
+  },
+  {
+   "id": "en1992-4-7-2-1-6-lijmanker-factoren",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Factoren ψ voor rand en excentriciteit van lijmankers",
+    "en": "Factors ψ for edge and eccentricity of bonded fasteners"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.6(5), (6), (7) (7.20), (7.21), 7.2.1.4(5) (7.5)",
+   "uitleg": {
+    "nl": "Zelfde opzet als bij de betonkegel, met de kenmerkende afstanden s_cr,Np en c_cr,Np van het lijmanker; ψ_re,N geldt alleen bij dichte wapening en h_ef < 100 mm.",
+    "en": "Same set-up as for the concrete cone, with the characteristic distances s_cr,Np and c_cr,Np of the bonded fastener; ψ_re,N only applies with dense reinforcement and h_ef < 100 mm."
+   },
+   "code": "s_cr,Np = 375 mm\nc = 120 mm\ne_N = 25 mm\nh_ef = 125 mm\nc_cr,Np = s_cr,Np/2\nψ_s,Np = min(0.7 + 0.3*c/c_cr,Np; 1)', (7.20)'\nψ_re,N = min(0.5 + h_ef/(200 mm); 1)', (7.5)'\nψ_ec,Np = min(1/(1 + 2*e_N/s_cr,Np); 1)', (7.21)'"
+  },
+  {
+   "id": "en1992-4-7-2-1-6-lijmanker-uittrekken-en-beton",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Toets op gecombineerd uittrekken en betonbreuk van lijmankers",
+    "en": "Verification of combined pull-out and concrete failure of bonded fasteners"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.6(1) (7.13), (7.14), tabel 7.1",
+   "uitleg": {
+    "nl": "Weerstand van een lijmanker of groep als de weerstand van één anker maal de verhouding van de invloedsvlakken en de factoren ψ uit (7.17) tot en met (7.21).",
+    "en": "Resistance of a bonded fastener or group as that of a single fastener times the ratio of influence areas and the factors ψ from (7.17) to (7.21)."
+   },
+   "code": "N_Ed,g = 45 kN\nτ_Rk = 6 N/mm^2\nψ_sus = 1.0\nd = 16 mm\nh_ef = 125 mm\nA_p,N = 275000 mm^2\ns_cr,Np = 375 mm\nψ_g,Np = 1.13\nψ_s,Np = 0.9\nψ_re,N = 1.0\nψ_ec,Np = 1.0\nγ_Mp = 1.5\nN0_Rk,p = ψ_sus*τ_Rk*π*d*h_ef to kN', (7.14)'\nN_Rk,p = N0_Rk,p*A_p,N/s_cr,Np^2*ψ_g,Np*ψ_s,Np*ψ_re,N*ψ_ec,Np to kN', (7.13)'\nN_Rd,p = N_Rk,p/γ_Mp to kN\nUC = N_Ed,g/N_Rd,p"
+  },
+  {
+   "id": "en1992-4-7-2-1-7-splijten-nodig",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Is een toets op splijten nodig?",
+    "en": "Is a splitting verification required?"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.7(2) b) 1)",
+   "uitleg": {
+    "nl": "Splijten door belasting hoeft niet te worden getoetst als de randafstand in alle richtingen minstens c_cr,sp is (1,2·c_cr,sp bij een groep) en de dikte minstens de bijbehorende h_min; beide waarden komen uit de technische productspecificatie (ETA).",
+    "en": "Splitting due to loading need not be verified if the edge distance in all directions is at least c_cr,sp (1.2·c_cr,sp for a group) and the thickness at least the corresponding h_min; both values come from the technical product specification (ETA)."
+   },
+   "code": "c = 250 mm\nc_cr,sp = 200 mm\nh = 200 mm\nh_min = 160 mm\nn_anker = 4\nc_nodig = if(n_anker > 1; 1.2*c_cr,sp; c_cr,sp)\ntoets_nodig = if(and(c ≥ c_nodig; h ≥ h_min); 0; 1)"
+  },
+  {
+   "id": "en1992-4-7-2-1-7-splijtwapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Wapening tegen splijten",
+    "en": "Reinforcement against splitting"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.7(2) b) 2) (7.22)",
+   "uitleg": {
+    "nl": "Doorsnede van de wapening die de splijtkracht opneemt; k_4 is 2,0 voor verplaatsingsgestuurde en 1,5 voor momentgestuurde expansieankers (ook gelijmd), 1,0 voor ondersnijdingsankers en betonschroeven en 0,5 voor lijmankers en ankers met kop. f_yk,re is hoogstens 600 N/mm².",
+    "en": "Area of the reinforcement that takes the splitting force; k_4 is 2.0 for deformation-controlled and 1.5 for torque-controlled expansion fasteners (also bonded), 1.0 for undercut fasteners and concrete screws and 0.5 for bonded and headed fasteners. f_yk,re is at most 600 N/mm²."
+   },
+   "code": "ΣN_Ed = 60 kN\nk_4 = 1.5\nf_yk,re = 500 N/mm^2\nγ_Ms,re = 1.15\nΣA_s,re = k_4*ΣN_Ed/(min(f_yk,re; 600 N/mm^2)/γ_Ms,re) to mm^2', (7.22)'"
+  },
+  {
+   "id": "en1992-4-7-2-1-7-factor-elementdikte",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Factor ψ_h,sp voor de elementdikte bij splijten",
+    "en": "Factor ψ_h,sp for the member thickness in splitting"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.7(2) c) (7.24)",
+   "uitleg": {
+    "nl": "Een dikker element dan h_min geeft meer splijtweerstand, begrensd door de randafstand c_1 en door 2; h_min hoort bij de c_cr,sp waarmee wordt gerekend.",
+    "en": "A member thicker than h_min gives more splitting resistance, limited by the edge distance c_1 and by 2; h_min corresponds to the c_cr,sp used."
+   },
+   "code": "h = 250 mm\nh_min = 160 mm\nh_ef = 100 mm\nc_1 = 120 mm\nψ_h,sp,max = min(max(1; ((h_ef + 1.5*c_1)/h_min)^(2/3)); 2)\nψ_h,sp = min((h/h_min)^(2/3); ψ_h,sp,max)', (7.24)'"
+  },
+  {
+   "id": "en1992-4-7-2-1-7-splijten",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Toets op splijten van het beton",
+    "en": "Verification of concrete splitting"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.7(2) c), d) (7.23), tabel 7.1",
+   "uitleg": {
+    "nl": "N0_Rk,sp komt uit de technische productspecificatie (ETA) of is veilig het minimum van de uittrek- en de kegelweerstand van één anker; de factoren volgen uit 7.2.1.4 met c_cr,sp en s_cr,sp in plaats van c_cr,N en s_cr,N.",
+    "en": "N0_Rk,sp comes from the technical product specification (ETA) or is conservatively the minimum of the pull-out and cone resistance of a single fastener; the factors follow from 7.2.1.4 with c_cr,sp and s_cr,sp instead of c_cr,N and s_cr,N."
+   },
+   "code": "N_Ed,g = 40 kN\nN_Rk,p = 35 kN\nN0_Rk,c = 42.2 kN\nc_cr,sp = 200 mm\nA_c,N = 280000 mm^2\nc = 120 mm\nψ_re,N = 1.0\nψ_ec,N = 1.0\nψ_h,sp = 1.35\nγ_Msp = 1.5\nN0_Rk,sp = min(N_Rk,p; N0_Rk,c)\ns_cr,sp = 2*c_cr,sp\nψ_s,N = min(0.7 + 0.3*c/c_cr,sp; 1)', (7.4)'\nN_Rk,sp = N0_Rk,sp*A_c,N/s_cr,sp^2*ψ_s,N*ψ_re,N*ψ_ec,N*ψ_h,sp to kN', (7.23)'\nN_Rd,sp = N_Rk,sp/γ_Msp to kN\nUC = N_Ed,g/N_Rd,sp"
+  },
+  {
+   "id": "en1992-4-7-2-1-8-zijdelings-uitbreken-enkel",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Zijdelings uitbreken van het beton bij één anker met kop",
+    "en": "Concrete blow-out resistance of a single headed fastener"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.8(1), (2), (3) (7.26), (7.27)",
+   "uitleg": {
+    "nl": "Toets nodig als de randafstand c_1 hoogstens 0,5·h_ef is; k_5 is 8,7 in gescheurd en 12,2 in ongescheurd beton en A_h is het dragende oppervlak van de kop.",
+    "en": "Check required if the edge distance c_1 is at most 0.5·h_ef; k_5 is 8.7 in cracked and 12.2 in uncracked concrete and A_h is the bearing area of the head."
+   },
+   "code": "h_ef = 200 mm\nc_1 = 80 mm\nA_h = 520 mm^2\nf_ck = 30 N/mm^2\nk_5 = 8.7\ntoets_nodig = if(c_1 ≤ 0.5*h_ef; 1; 0)\nN0_Rk,cb = k_5*(c_1/mm)*sqrt(A_h/mm^2)*sqrt(f_ck/MPa)*1 N to kN', (7.26)'\nA0_c,Nb = (4*c_1)^2 to mm^2', (7.27)'"
+  },
+  {
+   "id": "en1992-4-7-2-1-8-zijdelings-uitbreken-oppervlak",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Uitbreekoppervlak bij twee ankers langs de rand",
+    "en": "Blow-out area for two fasteners along the edge"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.8(3), figuur 7.8",
+   "uitleg": {
+    "nl": "Twee ankers evenwijdig aan de rand: A_c,Nb,hoek bij een hoek op afstand c_2 en A_c,Nb,dikte bij een elementrand op afstand f van de kop; s_2 is hoogstens 4·c_1, c_2 en f hoogstens 2·c_1.",
+    "en": "Two fasteners parallel to the edge: A_c,Nb,hoek with a corner at distance c_2 and A_c,Nb,dikte with a member face at distance f from the head; s_2 is at most 4·c_1, c_2 and f at most 2·c_1."
+   },
+   "code": "c_1 = 80 mm\nc_2 = 120 mm\ns_2 = 200 mm\nf = 100 mm\nA_c,Nb,hoek = 4*c_1*(min(c_2; 2*c_1) + min(s_2; 4*c_1) + 2*c_1) to mm^2\nA_c,Nb,dikte = (2*c_1 + min(f; 2*c_1))*(4*c_1 + min(s_2; 4*c_1)) to mm^2"
+  },
+  {
+   "id": "en1992-4-7-2-1-8-zijdelings-uitbreken-factoren",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Factoren ψ bij zijdelings uitbreken",
+    "en": "Factors ψ for concrete blow-out"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.8(4), (5), (6) (7.28), (7.29), (7.30)",
+   "uitleg": {
+    "nl": "ψ_s,Nb voor een hoek op afstand c_2, ψ_g,Nb voor een rij van n ankers evenwijdig aan de rand en ψ_ec,Nb voor ongelijke belasting; s_2 telt tot hoogstens 4·c_1.",
+    "en": "ψ_s,Nb for a corner at distance c_2, ψ_g,Nb for a row of n fasteners parallel to the edge and ψ_ec,Nb for unequal loads; s_2 counts up to 4·c_1."
+   },
+   "code": "c_1 = 80 mm\nc_2 = 120 mm\nn_anker = 2\ns_2 = 200 mm\ne_N = 15 mm\nψ_s,Nb = min(0.7 + 0.3*c_2/(2*c_1); 1)', (7.28)'\nψ_g,Nb = max(sqrt(n_anker) + (1 - sqrt(n_anker))*min(s_2; 4*c_1)/(4*c_1); 1)', (7.29)'\nψ_ec,Nb = min(1/(1 + 2*e_N/(4*c_1)); 1)', (7.30)'"
+  },
+  {
+   "id": "en1992-4-7-2-1-8-zijdelings-uitbreken",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Toets op zijdelings uitbreken van het beton",
+    "en": "Verification of concrete blow-out failure"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.8(1) (7.25), (7.26), (7.27), tabel 7.1",
+   "uitleg": {
+    "nl": "Weerstand van de ankers die het dichtst bij de rand liggen; elke rand wordt apart getoetst en de factoren volgen uit (7.28) tot en met (7.30).",
+    "en": "Resistance of the fasteners closest to the edge; every edge is checked separately and the factors follow from (7.28) to (7.30)."
+   },
+   "code": "N_Ed,g = 60 kN\nc_1 = 80 mm\nA_h = 520 mm^2\nf_ck = 30 N/mm^2\nk_5 = 8.7\nA_c,Nb = 153600 mm^2\nψ_s,Nb = 0.925\nψ_g,Nb = 1.16\nψ_ec,Nb = 0.914\nγ_Mc = 1.5\nN0_Rk,cb = k_5*(c_1/mm)*sqrt(A_h/mm^2)*sqrt(f_ck/MPa)*1 N to kN', (7.26)'\nN_Rk,cb = N0_Rk,cb*A_c,Nb/(4*c_1)^2*ψ_s,Nb*ψ_g,Nb*ψ_ec,Nb to kN', (7.25)'\nN_Rd,cb = N_Rk,cb/γ_Mc to kN\nUC = N_Ed,g/N_Rd,cb"
+  },
+  {
+   "id": "en1992-4-7-2-1-9-aanvullende-wapening-trek",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Aanvullende wapening op trek: staal en verankering",
+    "en": "Supplementary reinforcement in tension: steel and anchorage"
+   },
+   "bron": "NEN-EN 1992-4 7.2.1.9 (7.31), (7.32), (7.33), 7.2.1.2(2), tabel 7.1",
+   "uitleg": {
+    "nl": "Weerstand van n_re gelijke staven per anker: vloeien van het staal en verankering over l_1 in de betonkegel; l_1 is minstens 4·φ met haak of lus en 10·φ met rechte staven. f_bd, α_1 en α_2 volgens NEN-EN 1992-1-1.",
+    "en": "Resistance of n_re equal bars per fastener: yielding of the steel and anchorage over l_1 in the concrete cone; l_1 is at least 4·φ with hooks or loops and 10·φ with straight bars. f_bd, α_1 and α_2 according to NEN-EN 1992-1-1."
+   },
+   "code": "N_Ed,re = 45 kN\nn_re = 4\nφ = 12 mm\nl_1 = 100 mm\nf_bd = 3.0 N/mm^2\nα_1 = 0.7\nα_2 = 1.0\nf_yk,re = 500 N/mm^2\nγ_Ms,re = 1.15\nA_s,re = π/4*φ^2 to mm^2\nN_Rk,re = n_re*A_s,re*min(f_yk,re; 600 N/mm^2) to kN', (7.31)'\nN_Rd,re = N_Rk,re/γ_Ms,re to kN\nN0_Rd,a = min(l_1*π*φ*f_bd/(α_1*α_2); A_s,re*min(f_yk,re; 600 N/mm^2)/γ_Ms,re) to kN', (7.33)'\nN_Rd,a = n_re*N0_Rd,a to kN', (7.32)'\nl_1,ok = if(l_1 ≥ 4*φ; 1; 0)\nUC = N_Ed,re/min(N_Rd,re; N_Rd,a)"
+  },
+  {
+   "id": "en1992-4-7-2-2-3-staalbreuk-afschuiving",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Staalbreuk op afschuiving zonder hefboomsarm",
+    "en": "Steel failure in shear without lever arm"
+   },
+   "bron": "NEN-EN 1992-4 7.2.2.3.1(1), (2) (7.34), (7.35), tabel 7.2",
+   "uitleg": {
+    "nl": "Voor een draadstang van koolstofstaal; k_6 is 0,6 bij f_uk ≤ 500 N/mm² en 0,5 tot 1000 N/mm², k_7 is 1 voor één anker en voor een groep uit de technische productspecificatie (ETA) (0,8 bij weinig taai staal). Bij h_ef/d < 5 in beton onder C20/25 geldt nog een factor 0,8.",
+    "en": "For a carbon steel threaded rod; k_6 is 0.6 for f_uk ≤ 500 N/mm² and 0.5 up to 1000 N/mm², k_7 is 1 for a single fastener and from the technical product specification (ETA) for a group (0.8 for less ductile steel). For h_ef/d < 5 in concrete below C20/25 a further factor 0.8 applies."
+   },
+   "code": "V_Ed = 25 kN\nA_s = 157 mm^2\nf_uk = 800 N/mm^2\nk_7 = 1.0\nγ_Ms = 1.25\nk_6 = if(f_uk ≤ 500 N/mm^2; 0.6; 0.5)\nV0_Rk,s = k_6*A_s*f_uk to kN', (7.34)'\nV_Rk,s = k_7*V0_Rk,s', (7.35)'\nV_Rd,s = V_Rk,s/γ_Ms to kN\nUC = V_Ed/V_Rd,s"
+  },
+  {
+   "id": "en1992-4-7-2-2-3-staalbreuk-afschuiving-mortellaag",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Staalbreuk op afschuiving met een mortellaag",
+    "en": "Steel failure in shear with a grout layer"
+   },
+   "bron": "NEN-EN 1992-4 7.2.2.3.1(3) (7.36), 6.2.2.3(2)",
+   "uitleg": {
+    "nl": "Afschuifweerstand per anker in ongescheurd beton bij een mortellaag van hoogstens 40 mm en 5·d, zonder moment of trek op de voetplaat en met minstens twee ankers op meer dan 10·d in de krachtrichting; t_grout in mm.",
+    "en": "Shear resistance per fastener in uncracked concrete with a grout layer of at most 40 mm and 5·d, without moment or tension on the fixture and with at least two fasteners more than 10·d apart in the load direction; t_grout in mm."
+   },
+   "code": "V0_Rk,s = 62.8 kN\nk_7 = 1.0\nd = 16 mm\nt_grout = 30 mm\nγ_Ms = 1.25\nt_grout,max = min(40 mm; 5*d)\ntoepasbaar = if(t_grout ≤ t_grout,max; 1; 0)\nV_Rk,s = (1 - 0.01*t_grout/mm)*k_7*V0_Rk,s', (7.36)'\nV_Rd,s = V_Rk,s/γ_Ms to kN"
+  },
+  {
+   "id": "en1992-4-7-2-2-3-staalbreuk-met-hefboomsarm",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Staalbreuk op afschuiving met hefboomsarm",
+    "en": "Steel failure in shear with lever arm"
+   },
+   "bron": "NEN-EN 1992-4 7.2.2.3.2 (7.37), (7.38), tabel 7.2",
+   "uitleg": {
+    "nl": "Het buigend vermogen van het anker, verminderd door de trekkracht, bepaalt de dwarskracht; α_M en l_a volgen uit 6.2.2.3(3), M0_Rk,s uit de technische productspecificatie (ETA). Alleen voor een trekkracht, niet voor druk.",
+    "en": "The bending resistance of the fastener, reduced by the tension force, governs the shear force; α_M and l_a follow from 6.2.2.3(3), M0_Rk,s from the technical product specification (ETA). Only for a tension force, not for compression."
+   },
+   "code": "V_Ed = 5 kN\nN_Ed = 10 kN\nM0_Rk,s = 266 N*m\nN_Rk,s = 125.6 kN\nγ_Ms,N = 1.5\nγ_Ms,V = 1.25\nα_M = 2.0\nl_a = 48 mm\nN_Rd,s = N_Rk,s/γ_Ms,N to kN\nM_Rk,s = M0_Rk,s*(1 - N_Ed/N_Rd,s) to N*m', (7.38)'\nV_Rk,s,M = α_M*M_Rk,s/l_a to kN', (7.37)'\nV_Rd,s,M = V_Rk,s,M/γ_Ms,V to kN\nUC = V_Ed/V_Rd,s,M"
+  },
+  {
+   "id": "en1992-4-7-2-2-4-achterwaarts-uitbreken",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Toets op achterwaarts uitbreken van het beton",
+    "en": "Verification of concrete pry-out failure"
+   },
+   "bron": "NEN-EN 1992-4 7.2.2.4(2), (3) (7.39a), (7.39b), (7.39c), (7.39d), tabel 7.2",
+   "uitleg": {
+    "nl": "Weerstand als k_8 maal de kegelweerstand; bij lijmankers telt het minimum met de uittrekweerstand N_Rk,p (vul bij andere ankers voor N_Rk,p dezelfde waarde als N_Rk,c in). Met aanvullende wapening (wapening = 1) geldt een factor 0,75.",
+    "en": "Resistance as k_8 times the cone resistance; for bonded fasteners the minimum with the bond resistance N_Rk,p counts (for other fasteners enter N_Rk,p equal to N_Rk,c). With supplementary reinforcement (wapening = 1) a factor 0.75 applies."
+   },
+   "code": "V_Ed,g = 60 kN\nk_8 = 2.0\nN_Rk,c = 80 kN\nN_Rk,p = 75 kN\nwapening = 0\nγ_Mc = 1.5\nV_Rk,cp = if(wapening ≡ 1; 0.75; 1)*k_8*min(N_Rk,c; N_Rk,p) to kN', (7.39a) t/m (7.39d)'\nV_Rd,cp = V_Rk,cp/γ_Mc to kN\nUC = V_Ed,g/V_Rd,cp"
+  },
+  {
+   "id": "en1992-4-7-2-2-4-oppervlak-bij-wringing",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Kegeloppervlak per anker bij dwarskrachten in tegengestelde richting",
+    "en": "Cone area per fastener with shear in opposing directions"
+   },
+   "bron": "NEN-EN 1992-4 7.2.2.4(4), figuur 7.11",
+   "uitleg": {
+    "nl": "Bij wringing wordt het ongunstigste anker getoetst alsof halverwege het buuranker een rand ligt (c = 0,5·s); hier voor een groep van vier ver van de randen.",
+    "en": "With torsion the most unfavourable fastener is checked as if there were an edge halfway to the adjacent fastener (c = 0.5·s); here for a group of four far from edges."
+   },
+   "code": "h_ef = 100 mm\ns_1 = 150 mm\ns_2 = 200 mm\ns_cr,N = 3*h_ef\nA_c,N = (0.5*s_cr,N + min(0.5*s_1; 0.5*s_cr,N))*(0.5*s_cr,N + min(0.5*s_2; 0.5*s_cr,N)) to mm^2\nverhouding = A_c,N/s_cr,N^2"
+  },
+  {
+   "id": "en1992-4-7-2-2-5-krachten-hoek",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Ontbinden van de dwarskracht bij een hoek",
+    "en": "Resolving the shear force at a corner"
+   },
+   "bron": "NEN-EN 1992-4 7.2.2.5(3), figuur 7.12",
+   "uitleg": {
+    "nl": "Bij een bevestiging in een hoek wordt elke rand apart getoetst met de component van de dwarskracht naar die rand; α is de hoek van V_Ed met de normaal op de eerste rand.",
+    "en": "For a fastening at a corner every edge is checked separately with the shear component towards that edge; α is the angle between V_Ed and the normal to the first edge."
+   },
+   "code": "V_Ed = 30 kN\nα = 30 deg\nV_E1 = V_Ed*cos(α) to kN\nV_E2 = V_Ed*sin(α) to kN"
+  },
+  {
+   "id": "en1992-4-7-2-2-5-betonrand-enkel-anker",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Betonrandweerstand van één anker",
+    "en": "Concrete edge resistance of a single fastener"
+   },
+   "bron": "NEN-EN 1992-4 7.2.2.5(6), (7) (7.41), (7.42), (7.43), (7.44)",
+   "uitleg": {
+    "nl": "Beginwaarde voor een dwarskracht loodrecht op de rand; k_9 is 1,7 in gescheurd en 2,4 in ongescheurd beton, l_f is h_ef bij een gelijkmatige schacht met een bovengrens die van d_nom afhangt.",
+    "en": "Initial value for a shear force perpendicular to the edge; k_9 is 1.7 in cracked and 2.4 in uncracked concrete, l_f is h_ef for a uniform shank with an upper limit depending on d_nom."
+   },
+   "code": "k_9 = 1.7\nd_nom = 16 mm\nh_ef = 125 mm\nc_1 = 120 mm\nf_ck = 30 N/mm^2\nl_f = min(h_ef; if(d_nom ≤ 24 mm; 12*d_nom; max(8*d_nom; 300 mm)))\nα = 0.1*(l_f/c_1)^0.5', (7.42)'\nβ = 0.1*(d_nom/c_1)^0.2', (7.43)'\nV0_Rk,c = k_9*(d_nom/mm)^α*(l_f/mm)^β*sqrt(f_ck/MPa)*(c_1/mm)^1.5*1 N to kN', (7.41)'\nA0_c,V = 4.5*c_1^2 to mm^2', (7.44)'"
+  },
+  {
+   "id": "en1992-4-7-2-2-5-geprojecteerd-oppervlak",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Geprojecteerd oppervlak bij betonrandbreuk",
+    "en": "Projected area for concrete edge failure"
+   },
+   "bron": "NEN-EN 1992-4 7.2.2.5(7) (7.44), figuur 7.13, figuur 7.14",
+   "uitleg": {
+    "nl": "Oppervlak voor twee ankers langs de rand met een hoek op afstand c_2; de spreiding is 1,5·c_1 opzij en in de diepte, de ankerafstand telt tot 3·c_1. Vul zonder hoek een grote c_2 in, bij één anker s_2 = 0.",
+    "en": "Area for two fasteners along the edge with a corner at distance c_2; the spread is 1.5·c_1 sideways and in depth, the spacing counts up to 3·c_1. Without a corner enter a large c_2, for a single fastener s_2 = 0."
+   },
+   "code": "c_1 = 120 mm\nc_2 = 150 mm\ns_2 = 200 mm\nh = 160 mm\nA_c,V = (min(c_2; 1.5*c_1) + min(s_2; 3*c_1) + 1.5*c_1)*min(h; 1.5*c_1) to mm^2\nA0_c,V = 4.5*c_1^2 to mm^2', (7.44)'\nverhouding = A_c,V/A0_c,V"
+  },
+  {
+   "id": "en1992-4-7-2-2-5-factoren-betonrand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Factoren ψ bij betonrandbreuk",
+    "en": "Factors ψ for concrete edge failure"
+   },
+   "bron": "NEN-EN 1992-4 7.2.2.5(9), (10), (11), (12) (7.45), (7.46), (7.47), (7.48)",
+   "uitleg": {
+    "nl": "Factoren voor een tweede rand, de elementdikte, de excentriciteit en de richting van de dwarskracht; α_V is de hoek met de normaal op de rand, van 0° tot 90°.",
+    "en": "Factors for a second edge, the member thickness, the eccentricity and the direction of the shear force; α_V is the angle with the normal to the edge, from 0° to 90°."
+   },
+   "code": "c_1 = 120 mm\nc_2 = 150 mm\nh = 160 mm\ne_V = 20 mm\nα_V = 30 deg\nψ_s,V = min(0.7 + 0.3*c_2/(1.5*c_1); 1)', (7.45)'\nψ_h,V = max((1.5*c_1/h)^0.5; 1)', (7.46)'\nψ_ec,V = min(1/(1 + 2*e_V/(3*c_1)); 1)', (7.47)'\nψ_α,V = max(sqrt(1/(cos(α_V)^2 + (0.5*sin(α_V))^2)); 1)', (7.48)'"
+  },
+  {
+   "id": "en1992-4-7-2-2-5-betonrand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Toets op betonrandbreuk",
+    "en": "Verification of concrete edge failure"
+   },
+   "bron": "NEN-EN 1992-4 7.2.2.5(5), (13) (7.40), tabel 7.2",
+   "uitleg": {
+    "nl": "Weerstand van de voorste rij ankers; ψ_re,V is 1,4 in gescheurd beton met randwapening en beugels of net op hoogstens 100 mm en 2·c_1, anders 1,0. V0_Rk,c en de andere factoren volgen uit (7.41) tot en met (7.48).",
+    "en": "Resistance of the front row of fasteners; ψ_re,V is 1.4 in cracked concrete with edge reinforcement and stirrups or mesh at no more than 100 mm and 2·c_1, otherwise 1.0. V0_Rk,c and the other factors follow from (7.41) to (7.48)."
+   },
+   "code": "V_Ed,g = 15 kN\nV0_Rk,c = 22.4 kN\nA_c,V = 84800 mm^2\nc_1 = 120 mm\nψ_s,V = 0.95\nψ_h,V = 1.06\nψ_ec,V = 0.9\nψ_α,V = 1.11\nψ_re,V = 1.0\nγ_Mc = 1.5\nA0_c,V = 4.5*c_1^2 to mm^2', (7.44)'\nV_Rk,c = V0_Rk,c*A_c,V/A0_c,V*ψ_s,V*ψ_h,V*ψ_ec,V*ψ_α,V*ψ_re,V to kN', (7.40)'\nV_Rd,c = V_Rk,c/γ_Mc to kN\nUC = V_Ed,g/V_Rd,c"
+  },
+  {
+   "id": "en1992-4-7-2-2-5-wringing-twee-ankers",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Reductie van de betonrandweerstand bij wringing op twee ankers",
+    "en": "Reduction of the concrete edge resistance with torsion on two fasteners"
+   },
+   "bron": "NEN-EN 1992-4 7.2.2.5(8)",
+   "uitleg": {
+    "nl": "Bij twee ankers met tegengestelde dwarskrachten overlappen de breukvlakken; is de verhouding van de weerstanden groter dan 0,7 en s_2 hoogstens s_crit, dan geldt een factor 0,8. s_crit is 1,5·(h_ef + c_1) als het tweede anker op achterwaarts uitbreken bezwijkt en 1,5·c_1 bij randbreuk.",
+    "en": "With two fasteners with opposite shear forces the breakout bodies overlap; if the ratio of the resistances exceeds 0.7 and s_2 is at most s_crit, a factor 0.8 applies. s_crit is 1.5·(h_ef + c_1) if the second fastener fails by pry-out and 1.5·c_1 for edge failure."
+   },
+   "code": "V_Rk,c = 18 kN\nV_Rk,2 = 22 kN\ns_2 = 200 mm\nh_ef = 100 mm\nc_1 = 120 mm\nachterwaarts = 1\ns_crit = if(achterwaarts ≡ 1; 1.5*h_ef + 1.5*c_1; 1.5*c_1)\nk_T = if(and(V_Rk,c/V_Rk,2 > 0.7; s_2 ≤ s_crit); 0.8; 1)\nV_Rk,c,red = k_T*V_Rk,c"
+  },
+  {
+   "id": "en1992-4-7-2-2-5-smal-dun-element",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Gereduceerde randafstand in een smal en dun element",
+    "en": "Reduced edge distance in a narrow, thin member"
+   },
+   "bron": "NEN-EN 1992-4 7.2.2.5(14) (7.49), (7.50)",
+   "uitleg": {
+    "nl": "Zijn c_2,max en de dikte h beide hoogstens 1,5·c_1, dan mag met een kleinere c_1 worden gerekend voor een minder conservatieve uitkomst; s_2,max is 0 bij één anker.",
+    "en": "If c_2,max and the thickness h are both at most 1.5·c_1, a smaller c_1 may be used for a less conservative outcome; s_2,max is 0 for a single fastener."
+   },
+   "code": "c_1 = 200 mm\nc_2,1 = 150 mm\nc_2,2 = 100 mm\nh = 120 mm\ns_2,max = 100 mm\nc_2,max = max(c_2,1; c_2,2)\ntoepasbaar = if(and(c_2,max ≤ 1.5*c_1; h ≤ 1.5*c_1); 1; 0)\nc_1,red = if(toepasbaar ≡ 1; max(c_2,max/1.5; h/1.5; s_2,max/3); c_1) to mm', (7.49), (7.50)'"
+  },
+  {
+   "id": "en1992-4-7-2-2-6-aanvullende-wapening-afschuiving",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Aanvullende wapening op afschuiving: staal en verankering",
+    "en": "Supplementary reinforcement in shear: steel and anchorage"
+   },
+   "bron": "NEN-EN 1992-4 7.2.2.6.2, 7.2.2.6.3 (7.51), (7.52), (7.53), tabel 7.2",
+   "uitleg": {
+    "nl": "N_Ed,re volgt uit (6.6); k_10 is 1,0 voor oppervlaktewapening en 0,5 voor beugels of lussen om het anker. De verankering in het uitbreeklichaam hoeft alleen bij oppervlaktewapening te worden getoetst.",
+    "en": "N_Ed,re follows from (6.6); k_10 is 1.0 for surface reinforcement and 0.5 for stirrups or loops around the fastener. The anchorage in the breakout body only needs checking for surface reinforcement."
+   },
+   "code": "N_Ed,re = 38.8 kN\nn_re = 2\nφ = 12 mm\nk_10 = 1.0\nl_1 = 130 mm\nf_bd = 3.0 N/mm^2\nα_1 = 0.7\nα_2 = 1.0\nf_yk,re = 500 N/mm^2\nγ_Ms,re = 1.15\nA_s,re = π/4*φ^2 to mm^2\nN_Rk,re = k_10*n_re*A_s,re*min(f_yk,re; 600 N/mm^2) to kN', (7.51)'\nN_Rd,re = N_Rk,re/γ_Ms,re to kN\nN0_Rd,a = min(l_1*π*φ*f_bd/(α_1*α_2); A_s,re*min(f_yk,re; 600 N/mm^2)/γ_Ms,re) to kN', (7.53)'\nN_Rd,a = n_re*N0_Rd,a to kN', (7.52)'\nUC_re = N_Ed,re/N_Rd,re\nUC_a = if(k_10 ≡ 1; N_Ed,re/N_Rd,a; 0)"
+  },
+  {
+   "id": "en1992-4-7-2-3-1-trek-en-afschuiving-staal",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Trek en afschuiving samen: staalbreuk",
+    "en": "Combined tension and shear: steel failure"
+   },
+   "bron": "NEN-EN 1992-4 7.2.3.1 (7.54), tabel 7.3",
+   "uitleg": {
+    "nl": "Kwadratische interactie per anker; niet nodig bij afschuiving met hefboomsarm, omdat de trekkracht daar al in het buigend vermogen zit.",
+    "en": "Quadratic interaction per fastener; not required for shear with lever arm, because the tension force is already included in the bending resistance there."
+   },
+   "code": "N_Ed = 30 kN\nN_Rd,s = 83.7 kN\nV_Ed = 25 kN\nV_Rd,s = 50.2 kN\nUC = (N_Ed/N_Rd,s)^2 + (V_Ed/V_Rd,s)^2', (7.54)'"
+  },
+  {
+   "id": "en1992-4-7-2-3-1-trek-en-afschuiving-beton",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Trek en afschuiving samen: overige breukvormen",
+    "en": "Combined tension and shear: other failure modes"
+   },
+   "bron": "NEN-EN 1992-4 7.2.3.1 (7.55), (7.56), tabel 7.3",
+   "uitleg": {
+    "nl": "Interactie met de hoogste trek- en afschuivingsbenutting van alle breukvormen behalve staal; het is genoeg om aan een van beide formules te voldoen, met elke benutting hoogstens 1.",
+    "en": "Interaction with the highest tension and shear utilisation of all failure modes except steel; it is enough to satisfy one of the two formulas, with each utilisation at most 1."
+   },
+   "code": "β_N = 0.70\nβ_V = 0.45\nUC_a = β_N^1.5 + β_V^1.5', (7.55)'\nUC_b = (β_N + β_V)/1.2', (7.56)'\nUC = max(min(UC_a; UC_b); β_N; β_V)"
+  },
+  {
+   "id": "en1992-4-7-2-3-2-trek-en-afschuiving-wapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Trek en afschuiving samen met wapening in één richting",
+    "en": "Combined tension and shear with reinforcement in one direction"
+   },
+   "bron": "NEN-EN 1992-4 7.2.3.2(2) (7.57)",
+   "uitleg": {
+    "nl": "Geldt als de aanvullende wapening alleen de trekkracht of alleen de dwarskracht opneemt; k_11 komt uit de technische productspecificatie (ETA) en is anders 2/3.",
+    "en": "Applies if the supplementary reinforcement takes only the tension or only the shear; k_11 comes from the technical product specification (ETA) and is otherwise 2/3."
+   },
+   "code": "β_N = 0.40\nβ_V = 0.25\nk_11 = 2/3\nUC = β_N^k_11 + β_V^k_11', (7.57)'"
+  },
+  {
+   "id": "en1992-4-7-4-1-3-ankerrail-staal-trek",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Staalbreuk van een ankerrail op trek",
+    "en": "Steel failure of an anchor channel in tension"
+   },
+   "bron": "NEN-EN 1992-4 7.4.1.3, tabel 7.4",
+   "uitleg": {
+    "nl": "Toets van anker, verbinding anker-rail, railbout en raillip; de weerstanden komen uit de technische productspecificatie (ETA). γ_Ms,ca en γ_Ms,l zijn 1,8 (tabel 4.1).",
+    "en": "Check of anchor, anchor-channel connection, channel bolt and channel lip; the resistances come from the technical product specification (ETA). γ_Ms,ca and γ_Ms,l are 1.8 (table 4.1)."
+   },
+   "code": "N_Ed,a = 12 kN\nN_Ed,cb = 15 kN\nN_Rk,s,a = 40 kN\nN_Rk,s,c = 32 kN\nN_Rk,s = 62.8 kN\nN_Rk,s,l = 32 kN\nγ_Ms,a = 1.5\nγ_Ms,ca = 1.8\nγ_Ms = 1.5\nγ_Ms,l = 1.8\nUC_anker = N_Ed,a/(N_Rk,s,a/γ_Ms,a)\nUC_verbinding = N_Ed,a/(N_Rk,s,c/γ_Ms,ca)\nUC_bout = N_Ed,cb/(N_Rk,s/γ_Ms)\nUC_lip = N_Ed,cb/(N_Rk,s,l/γ_Ms,l)\nUC = max(UC_anker; UC_verbinding; UC_bout; UC_lip)"
+  },
+  {
+   "id": "en1992-4-7-4-1-3-ankerrail-lip-trek",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Weerstand van de raillip op trek",
+    "en": "Resistance of the channel lip in tension"
+   },
+   "bron": "NEN-EN 1992-4 7.4.1.3(2) (7.58), (7.59)",
+   "uitleg": {
+    "nl": "De afstand s_cbo tussen de railbouten vermindert de lipweerstand als die kleiner is dan s_l,N; richtwaarde s_l,N is tweemaal de railbreedte, anders uit de technische productspecificatie (ETA).",
+    "en": "The spacing s_cbo of the channel bolts reduces the lip resistance if it is smaller than s_l,N; the indicative value of s_l,N is twice the channel width, otherwise from the technical product specification (ETA)."
+   },
+   "code": "N0_Rk,s,l = 32 kN\ns_cbo = 80 mm\nb_ch = 50 mm\ns_l,N = 2*b_ch\nψ_l,N = min(0.5*(1 + s_cbo/s_l,N); 1)', (7.59)'\nN_Rk,s,l = N0_Rk,s,l*ψ_l,N', (7.58)'"
+  },
+  {
+   "id": "en1992-4-7-4-1-5-ankerrail-kenmerkende-afstand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Kenmerkende afstanden van een ankerrail bij kegelbreuk",
+    "en": "Characteristic distances of an anchor channel for cone failure"
+   },
+   "bron": "NEN-EN 1992-4 7.4.1.5(1), (4), (5) (7.62), (7.63a)",
+   "uitleg": {
+    "nl": "Geldt voor rails met h_ch/h_ef ≤ 0,4 en b_ch/h_ef ≤ 0,7; bij grotere rails geldt een waarde uit de technische productspecificatie (ETA) die niet kleiner mag zijn.",
+    "en": "Applies to channels with h_ch/h_ef ≤ 0.4 and b_ch/h_ef ≤ 0.7; for larger channels a value from the technical product specification (ETA) applies that may not be smaller."
+   },
+   "code": "h_ef = 105 mm\nh_ch = 30 mm\nb_ch = 50 mm\ntoepasbaar = if(and(h_ch/h_ef ≤ 0.4; b_ch/h_ef ≤ 0.7); 1; 0)\ns_cr,N = max(2*(2.8 - 1.3*h_ef/(180 mm))*h_ef; 3*h_ef) to mm', (7.62)'\nc_cr,N = 0.5*s_cr,N to mm', (7.63a)'"
+  },
+  {
+   "id": "en1992-4-7-4-1-5-ankerrail-factoren-kegel",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Factoren ψ van een ankerrail bij kegelbreuk",
+    "en": "Factors ψ of an anchor channel for cone failure"
+   },
+   "bron": "NEN-EN 1992-4 7.4.1.5(4), (5), (6) (7.61), (7.63), (7.64)",
+   "uitleg": {
+    "nl": "Invloed van twee buurankers met hun trekkracht ten opzichte van het beschouwde anker, van de rand (c_1) en van een hoek (c_2); alleen buurankers binnen s_cr,N tellen mee, en bij twee hoeken geldt het product van beide hoekfactoren.",
+    "en": "Influence of two adjacent anchors with their tension relative to the anchor considered, of the edge (c_1) and of a corner (c_2); only adjacent anchors within s_cr,N count, and for two corners the product of both corner factors applies."
+   },
+   "code": "s_cr,N = 429 mm\nN_0 = 12 kN\nN_1 = 8 kN\nN_2 = 4 kN\ns_1 = 250 mm\ns_2 = 250 mm\nc_1 = 100 mm\nc_2 = 150 mm\nc_cr,N = 0.5*s_cr,N\nψ_ch,s,N = 1/(1 + max(1 - s_1/s_cr,N; 0)^1.5*N_1/N_0 + max(1 - s_2/s_cr,N; 0)^1.5*N_2/N_0)', (7.61)'\nψ_ch,e,N = min((c_1/c_cr,N)^0.5; 1)', (7.63)'\nψ_ch,c,N = min((c_2/c_cr,N)^0.5; 1)', (7.64)'"
+  },
+  {
+   "id": "en1992-4-7-4-1-5-ankerrail-betonkegel",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Toets op betonkegelbreuk van een ankerrail",
+    "en": "Verification of concrete cone failure of an anchor channel"
+   },
+   "bron": "NEN-EN 1992-4 7.4.1.5(2), (3), (7) (7.60), tabel 7.4",
+   "uitleg": {
+    "nl": "Weerstand van één anker van de rail; k_1 komt uit de technische productspecificatie (ETA) en is meestal lager dan voor losse ankers met kop. ψ_re,N volgt uit 7.2.1.4(5).",
+    "en": "Resistance of one anchor of the channel; k_1 comes from the technical product specification (ETA) and is usually lower than for single headed fasteners. ψ_re,N follows from 7.2.1.4(5)."
+   },
+   "code": "N_Ed,a = 12 kN\nk_1 = 8.0\nf_ck = 30 N/mm^2\nh_ef = 105 mm\nψ_ch,s,N = 0.79\nψ_ch,e,N = 0.68\nψ_ch,c,N = 0.84\nψ_re,N = 1.0\nγ_Mc = 1.5\nN0_Rk,c = k_1*sqrt(f_ck/MPa)*(h_ef/mm)^1.5*1 N to kN', (7.2)'\nN_Rk,c = N0_Rk,c*ψ_ch,s,N*ψ_ch,e,N*ψ_ch,c,N*ψ_re,N to kN', (7.60)'\nN_Rd,c = N_Rk,c/γ_Mc to kN\nUC = N_Ed,a/N_Rd,c"
+  },
+  {
+   "id": "en1992-4-7-4-1-6-ankerrail-splijtwapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Wapening tegen splijten bij een ankerrail",
+    "en": "Reinforcement against splitting for an anchor channel"
+   },
+   "bron": "NEN-EN 1992-4 7.4.1.6(2) b) 2) (7.66)",
+   "uitleg": {
+    "nl": "Doorsnede van de wapening bij elk anker die de splijtkracht opneemt en de scheurwijdte beperkt; f_yk,re is hoogstens 600 N/mm².",
+    "en": "Area of the reinforcement at each anchor that takes the splitting force and limits the crack width; f_yk,re is at most 600 N/mm²."
+   },
+   "code": "N_Ed,a = 25 kN\nf_yk,re = 500 N/mm^2\nγ_Ms,re = 1.15\nΣA_s,re = 0.5*N_Ed,a/(min(f_yk,re; 600 N/mm^2)/γ_Ms,re) to mm^2', (7.66)'"
+  },
+  {
+   "id": "en1992-4-7-4-1-6-ankerrail-splijten",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Toets op splijten bij een ankerrail",
+    "en": "Verification of splitting for an anchor channel"
+   },
+   "bron": "NEN-EN 1992-4 7.4.1.6(2) c), d) (7.67), (7.68), tabel 7.4",
+   "uitleg": {
+    "nl": "Weerstand van één anker; de factoren ψ_ch volgen uit 7.4.1.5 met c_cr,sp en s_cr,sp. De toets vervalt bij een randafstand van minstens 1,2·c_cr,sp en een dikte van minstens h_min.",
+    "en": "Resistance of one anchor; the factors ψ_ch follow from 7.4.1.5 with c_cr,sp and s_cr,sp. The check is not needed for an edge distance of at least 1.2·c_cr,sp and a thickness of at least h_min."
+   },
+   "code": "N_Ed,a = 12 kN\nN_Rk,p = 45 kN\nN0_Rk,c = 47.1 kN\nh = 180 mm\nh_min = 130 mm\nh_ef = 105 mm\nc_cr,N = 214 mm\nψ_ch,s,N = 0.75\nψ_ch,c,N = 0.80\nψ_ch,e,N = 0.60\nψ_re,N = 1.0\nγ_Msp = 1.5\nN0_Rk = min(N_Rk,p; N0_Rk,c)\nψ_h,sp = min((h/h_min)^(2/3); min(max(1; ((h_ef + c_cr,N)/h_min)^(2/3)); 2))', (7.68)'\nN_Rk,sp = N0_Rk*ψ_ch,s,N*ψ_ch,c,N*ψ_ch,e,N*ψ_re,N*ψ_h,sp to kN', (7.67)'\nN_Rd,sp = N_Rk,sp/γ_Msp to kN\nUC = N_Ed,a/N_Rd,sp"
+  },
+  {
+   "id": "en1992-4-7-4-1-7-ankerrail-zijdelings-uitbreken",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Zijdelings uitbreken van het beton bij een ankerrail",
+    "en": "Concrete blow-out failure of an anchor channel"
+   },
+   "bron": "NEN-EN 1992-4 7.4.1.7 (7.69), (7.70), (7.71), (7.26)",
+   "uitleg": {
+    "nl": "Nodig bij een randafstand onder 0,5·h_ef; factoren voor buurankers (als (7.61) met s_cr,Nb = 4·c_1), een hoek op afstand c_2 en de afstand f van de ankerkop tot de onderkant van het element (telt als f ≤ 2·c_1).",
+    "en": "Required for an edge distance below 0.5·h_ef; factors for adjacent anchors (as (7.61) with s_cr,Nb = 4·c_1), a corner at distance c_2 and the distance f from the anchor head to the lower face of the member (counts if f ≤ 2·c_1)."
+   },
+   "code": "N_Ed,a = 12 kN\nh_ef = 175 mm\nc_1 = 75 mm\nc_2 = 100 mm\nf = 60 mm\nA_h = 400 mm^2\nf_ck = 30 N/mm^2\nk_5 = 8.7\ns_1 = 250 mm\nN_0 = 12 kN\nN_1 = 8 kN\nγ_Mc = 1.5\nN0_Rk,cb = k_5*(c_1/mm)*sqrt(A_h/mm^2)*sqrt(f_ck/MPa)*1 N to kN', (7.26)'\ns_cr,Nb = 4*c_1\nc_cr,Nb = s_cr,Nb/2\nψ_ch,s,Nb = 1/(1 + max(1 - s_1/s_cr,Nb; 0)^1.5*N_1/N_0)\nψ_ch,c,Nb = min((c_2/c_cr,Nb)^0.5; 1)', (7.70)'\nψ_ch,h,Nb = if(f ≤ 2*c_1; min((h_ef + f)/(4*c_1); (2*c_1 + f)/(4*c_1); 1); 1)', (7.71)'\nN_Rk,cb = N0_Rk,cb*ψ_ch,s,Nb*ψ_ch,c,Nb*ψ_ch,h,Nb to kN', (7.69)'\nN_Rd,cb = N_Rk,cb/γ_Mc to kN\nUC = N_Ed,a/N_Rd,cb"
+  },
+  {
+   "id": "en1992-4-7-4-2-3-ankerrail-staal-afschuiving",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Staalbreuk van een ankerrail op afschuiving",
+    "en": "Steel failure of an anchor channel in shear"
+   },
+   "bron": "NEN-EN 1992-4 7.4.2.3.1 (7.72), (7.73), tabel 7.5",
+   "uitleg": {
+    "nl": "Toets van railbout, anker en verbinding, en van de raillip met de invloed van de boutafstand s_cbo; richtwaarde s_l,V is tweemaal de railbreedte, de weerstanden komen uit de technische productspecificatie (ETA).",
+    "en": "Check of channel bolt, anchor and connection, and of the channel lip with the influence of the bolt spacing s_cbo; the indicative value of s_l,V is twice the channel width, the resistances come from the technical product specification (ETA)."
+   },
+   "code": "V_Ed,cb = 12 kN\nV_Ed,a = 10 kN\nV_Rk,s = 62.8 kN\nV_Rk,s,a = 45 kN\nV_Rk,s,c = 40 kN\nV0_Rk,s,l = 40 kN\ns_cbo = 80 mm\nb_ch = 50 mm\nγ_Ms = 1.25\nγ_Ms,a = 1.5\nγ_Ms,ca = 1.8\nγ_Ms,l = 1.8\ns_l,V = 2*b_ch\nψ_l,V = min(0.5*(1 + s_cbo/s_l,V); 1)', (7.73)'\nV_Rk,s,l = V0_Rk,s,l*ψ_l,V', (7.72)'\nUC_bout = V_Ed,cb/(V_Rk,s/γ_Ms)\nUC_anker = V_Ed,a/(V_Rk,s,a/γ_Ms,a)\nUC_verbinding = V_Ed,a/(V_Rk,s,c/γ_Ms,ca)\nUC_lip = V_Ed,cb/(V_Rk,s,l/γ_Ms,l)\nUC = max(UC_bout; UC_anker; UC_verbinding; UC_lip)"
+  },
+  {
+   "id": "en1992-4-7-4-2-3-railbout-met-hefboomsarm",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Railbout op afschuiving met hefboomsarm",
+    "en": "Channel bolt in shear with lever arm"
+   },
+   "bron": "NEN-EN 1992-4 7.4.2.3.2 (7.74), (7.75), tabel 7.5",
+   "uitleg": {
+    "nl": "Het buigend vermogen van de railbout, verminderd door de trekkracht, bepaalt de dwarskracht; α_M en l_a volgen uit 6.2.2.3, met a_3 = 0 als de moer tegen de rail zit.",
+    "en": "The bending resistance of the channel bolt, reduced by the tension force, governs the shear force; α_M and l_a follow from 6.2.2.3, with a_3 = 0 if the nut is clamped to the channel."
+   },
+   "code": "V_Ed,cb = 6 kN\nN_Ed,cb = 8 kN\nM0_Rk,s = 266 N*m\nN_Rk,s = 125.6 kN\nγ_Ms,N = 1.5\nγ_Ms,V = 1.25\nα_M = 2.0\nl_a = 40 mm\nN_Rd,s = N_Rk,s/γ_Ms,N to kN\nM_Rk,s = M0_Rk,s*(1 - N_Ed,cb/N_Rd,s) to N*m', (7.75)'\nV_Rk,s,M = α_M*M_Rk,s/l_a to kN', (7.74)'\nV_Rd,s,M = V_Rk,s,M/γ_Ms,V to kN\nUC = V_Ed,cb/V_Rd,s,M"
+  },
+  {
+   "id": "en1992-4-7-4-2-4-ankerrail-achterwaarts-uitbreken",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Achterwaarts uitbreken van het beton bij een ankerrail",
+    "en": "Concrete pry-out failure of an anchor channel"
+   },
+   "bron": "NEN-EN 1992-4 7.4.2.4 (7.76a), (7.76b), tabel 7.5",
+   "uitleg": {
+    "nl": "Weerstand van het ongunstigste anker als k_8 maal de kegelweerstand volgens 7.4.1.5 voor de op afschuiving belaste ankers; met aanvullende wapening (wapening = 1) geldt een factor 0,75.",
+    "en": "Resistance of the most unfavourable anchor as k_8 times the cone resistance according to 7.4.1.5 for the anchors loaded in shear; with supplementary reinforcement (wapening = 1) a factor 0.75 applies."
+   },
+   "code": "V_Ed,a = 10 kN\nk_8 = 2.0\nN_Rk,c = 21.2 kN\nwapening = 0\nγ_Mc = 1.5\nV_Rk,cp = if(wapening ≡ 1; 0.75; 1)*k_8*N_Rk,c to kN', (7.76a), (7.76b)'\nV_Rd,cp = V_Rk,cp/γ_Mc to kN\nUC = V_Ed,a/V_Rd,cp"
+  },
+  {
+   "id": "en1992-4-7-4-2-5-ankerrail-factoren-rand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Factoren ψ van een ankerrail bij betonrandbreuk",
+    "en": "Factors ψ of an anchor channel for concrete edge failure"
+   },
+   "bron": "NEN-EN 1992-4 7.4.2.5(3), (4), (5) (7.79), (7.80), (7.81), (7.82), (7.83), (7.84)",
+   "uitleg": {
+    "nl": "Invloed van twee buurankers, een hoek op afstand c_2 en de elementdikte h; de kenmerkende maten gelden voor h_ch/h_ef ≤ 0,4 en b_ch/h_ef ≤ 0,7, anders komen ze uit de technische productspecificatie (ETA) en mogen ze niet kleiner zijn.",
+    "en": "Influence of two adjacent anchors, a corner at distance c_2 and the member thickness h; the characteristic dimensions apply for h_ch/h_ef ≤ 0.4 and b_ch/h_ef ≤ 0.7, otherwise they come from the technical product specification (ETA) and may not be smaller."
+   },
+   "code": "c_1 = 100 mm\nc_2 = 200 mm\nb_ch = 50 mm\nh_ch = 30 mm\nh = 200 mm\nV_0 = 10 kN\nV_1 = 6 kN\nV_2 = 3 kN\ns_1 = 250 mm\ns_2 = 250 mm\ns_cr,V = 4*c_1 + 2*b_ch', (7.80)'\nc_cr,V = 0.5*s_cr,V', (7.82)'\nh_cr,V = 2*c_1 + 2*h_ch', (7.84)'\nψ_ch,s,V = min(1/(1 + max(1 - s_1/s_cr,V; 0)^1.5*V_1/V_0 + max(1 - s_2/s_cr,V; 0)^1.5*V_2/V_0); 1)', (7.79)'\nψ_ch,c,V = min((c_2/c_cr,V)^0.5; 1)', (7.81)'\nψ_ch,h,V = min((h/h_cr,V)^0.5; 1)', (7.83)'"
+  },
+  {
+   "id": "en1992-4-7-4-2-5-ankerrail-betonrand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Toets op betonrandbreuk van een ankerrail",
+    "en": "Verification of concrete edge failure of an anchor channel"
+   },
+   "bron": "NEN-EN 1992-4 7.4.2.5(1), (2), (6), (7) (7.77), (7.78), (7.85), tabel 7.5",
+   "uitleg": {
+    "nl": "Weerstand van één anker; k_12 komt uit de technische productspecificatie (ETA) (richtwaarde 4,5 gescheurd en 6,3 ongescheurd). ψ_ch,90,V is 2,5 bij een last evenwijdig aan de rand en 1 bij een last loodrecht erop; ψ_re,V > 1 mag alleen bij h_ch ≤ 40 mm.",
+    "en": "Resistance of one anchor; k_12 comes from the technical product specification (ETA) (indicative 4.5 cracked and 6.3 uncracked). ψ_ch,90,V is 2.5 for a load parallel to the edge and 1 for a load perpendicular to it; ψ_re,V > 1 is only allowed for h_ch ≤ 40 mm."
+   },
+   "code": "V_Ed,a = 4 kN\nk_12 = 4.5\nf_ck = 30 N/mm^2\nc_1 = 100 mm\nψ_ch,s,V = 0.76\nψ_ch,c,V = 0.89\nψ_ch,h,V = 0.88\nevenwijdig = 0\nψ_re,V = 1.0\nγ_Mc = 1.5\nV0_Rk,c = k_12*sqrt(f_ck/MPa)*(c_1/mm)^(4/3)*1 N to kN', (7.78)'\nψ_ch,90,V = if(evenwijdig ≡ 1; 2.5; 1)', (7.85)'\nV_Rk,c = V0_Rk,c*ψ_ch,s,V*ψ_ch,c,V*ψ_ch,h,V*ψ_ch,90,V*ψ_re,V to kN', (7.77)'\nV_Rd,c = V_Rk,c/γ_Mc to kN\nUC = V_Ed,a/V_Rd,c"
+  },
+  {
+   "id": "en1992-4-7-4-2-5-ankerrail-smal-dun-element",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Gereduceerde randafstand van een ankerrail in een smal en dun element",
+    "en": "Reduced edge distance of an anchor channel in a narrow, thin member"
+   },
+   "bron": "NEN-EN 1992-4 7.4.2.5(8) (7.86)",
+   "uitleg": {
+    "nl": "Is c_2,max hoogstens c_cr,V en de dikte kleiner dan h_cr,V, dan mag met een kleinere c_1 worden gerekend in (7.78), (7.80) en (7.84).",
+    "en": "If c_2,max is at most c_cr,V and the thickness smaller than h_cr,V, a smaller c_1 may be used in (7.78), (7.80) and (7.84)."
+   },
+   "code": "c_1 = 200 mm\nc_2,max = 250 mm\nb_ch = 50 mm\nh = 260 mm\nh_ch = 30 mm\nc_cr,V = 0.5*(4*c_1 + 2*b_ch) to mm\nh_cr,V = 2*c_1 + 2*h_ch\ntoepasbaar = if(and(c_2,max ≤ c_cr,V; h < h_cr,V); 1; 0)\nc_1,red = if(toepasbaar ≡ 1; max((c_2,max - b_ch)/2; (h - 2*h_ch)/2); c_1) to mm', (7.86)'"
+  },
+  {
+   "id": "en1992-4-7-4-3-1-ankerrail-trek-en-afschuiving-staal",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Ankerrail: trek en afschuiving samen op railbout en raillip",
+    "en": "Anchor channel: combined tension and shear on channel bolt and lip"
+   },
+   "bron": "NEN-EN 1992-4 7.4.3.1 (7.87), (7.88), tabel 7.6",
+   "uitleg": {
+    "nl": "Interactie voor de railbout (niet nodig bij afschuiving met hefboomsarm) en voor raillip en buiging van de rail; k_13 is 2,0 als V_Rd,s,l ≤ N_Rd,s,l, anders uit de technische productspecificatie (ETA) of veilig 1,0.",
+    "en": "Interaction for the channel bolt (not required for shear with lever arm) and for lip and bending of the channel; k_13 is 2.0 if V_Rd,s,l ≤ N_Rd,s,l, otherwise from the technical product specification (ETA) or conservatively 1.0."
+   },
+   "code": "N_Ed,cb = 8 kN\nV_Ed,cb = 6 kN\nM_Ed,ch = 500 N*m\nN_Rd,s = 83.7 kN\nV_Rd,s = 50.2 kN\nN_Rd,s,l = 16 kN\nV_Rd,s,l = 20 kN\nM_Rd,s,flex = 1217 N*m\nk_13 = if(V_Rd,s,l ≤ N_Rd,s,l; 2; 1)\nUC_bout = (N_Ed,cb/N_Rd,s)^2 + (V_Ed,cb/V_Rd,s)^2', (7.87)'\nUC_lip = max(N_Ed,cb/N_Rd,s,l; M_Ed,ch/M_Rd,s,flex)^k_13 + (V_Ed,cb/V_Rd,s,l)^k_13', (7.88)'"
+  },
+  {
+   "id": "en1992-4-7-4-3-1-ankerrail-trek-en-afschuiving-beton",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Ankerrail: trek en afschuiving samen bij de overige breukvormen",
+    "en": "Anchor channel: combined tension and shear for the other failure modes"
+   },
+   "bron": "NEN-EN 1992-4 7.4.3.1, 7.4.3.2 (7.90), (7.91), (7.92), tabel 7.6",
+   "uitleg": {
+    "nl": "Interactie met de hoogste trek- en afschuivingsbenutting van de breukvormen buiten staal; met aanvullende wapening voor alleen trek of alleen afschuiving bij de rand (wapening = 1) geldt de lineaire formule (7.92).",
+    "en": "Interaction with the highest tension and shear utilisation of the failure modes other than steel; with supplementary reinforcement at the edge for tension only or shear only (wapening = 1) the linear formula (7.92) applies."
+   },
+   "code": "β_N = 0.60\nβ_V = 0.50\nwapening = 0\nUC_a = β_N^1.5 + β_V^1.5', (7.90)'\nUC_b = (β_N + β_V)/1.2', (7.91)'\nUC_wap = β_N + β_V', (7.92)'\nUC = max(if(wapening ≡ 1; UC_wap; min(UC_a; UC_b)); β_N; β_V)"
+  },
+  {
+   "id": "en1992-4-8-3-1-vermoeiing-trek",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Vermoeiing van ankers op trek",
+    "en": "Fatigue of fasteners in tension"
+   },
+   "bron": "NEN-EN 1992-4 8.3.1, tabel 8.1, 4.4.1(2), 4.4.2.3",
+   "uitleg": {
+    "nl": "Toets van de spanningswisseling voor staal en uittrekken (zwaarst belaste anker, met ψ_F,N uit de technische productspecificatie (ETA); 1 bij één anker) en voor betonbreuk, met de helft van de statische weerstand bij 2·10⁶ wisselingen. Nationale bijlage: γ_F,fat = 1,0, γ_Ms,fat = 1,35 en γ_Mc,fat = 1,5·γ_inst.",
+    "en": "Check of the load range for steel and pull-out (most loaded fastener, with ψ_F,N from the technical product specification (ETA); 1 for a single fastener) and for concrete failure, with half the static resistance at 2·10⁶ cycles. Dutch national annex: γ_F,fat = 1.0, γ_Ms,fat = 1.35 and γ_Mc,fat = 1.5·γ_inst."
+   },
+   "code": "N_Ek,max = 12 kN\nN_Ek,min = 4 kN\nΔN_Ek,g = 30 kN\nΔN_Rk,s = 20 kN\nΔN_Rk,p = 18 kN\nN_Rk,c = 105 kN\nψ_F,N = 0.8\nγ_F,fat = 1.0\nγ_Ms,fat = 1.35\nγ_inst = 1.0\nγ_Mc,fat = 1.5*γ_inst\nΔN_Ek = N_Ek,max - N_Ek,min\nΔN_Rk,c = 0.5*N_Rk,c\nUC_s = γ_F,fat*ΔN_Ek/(ψ_F,N*ΔN_Rk,s/γ_Ms,fat)\nUC_p = γ_F,fat*ΔN_Ek/(ψ_F,N*ΔN_Rk,p/γ_Mc,fat)\nUC_c = γ_F,fat*ΔN_Ek,g/(ΔN_Rk,c/γ_Mc,fat)\nUC = max(UC_s; UC_p; UC_c)"
+  },
+  {
+   "id": "en1992-4-8-3-2-vermoeiing-afschuiving",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Vermoeiing van ankers op afschuiving",
+    "en": "Fatigue of fasteners in shear"
+   },
+   "bron": "NEN-EN 1992-4 8.3.2, tabel 8.2, 4.4.1(2), 4.4.2.3",
+   "uitleg": {
+    "nl": "Toets van de wisseling van de dwarskracht voor staal (ψ_F,V uit de technische productspecificatie (ETA)), achterwaarts uitbreken en betonrandbreuk, waarbij de betonweerstanden bij 2·10⁶ wisselingen de helft van de statische zijn; factoren volgens de nationale bijlage.",
+    "en": "Check of the shear load range for steel (ψ_F,V from the technical product specification (ETA)), pry-out and concrete edge failure, where the concrete resistances at 2·10⁶ cycles are half the static ones; factors according to the Dutch national annex."
+   },
+   "code": "V_Ek,max = 5 kN\nV_Ek,min = -2 kN\nΔV_Ek,g = 14 kN\nΔV_Rk,s = 15 kN\nV_Rk,cp = 160 kN\nV_Rk,c = 60 kN\nψ_F,V = 0.8\nγ_F,fat = 1.0\nγ_Ms,fat = 1.35\nγ_Mc,fat = 1.5\nΔV_Ek = V_Ek,max - V_Ek,min\nUC_s = γ_F,fat*ΔV_Ek/(ψ_F,V*ΔV_Rk,s/γ_Ms,fat)\nUC_cp = γ_F,fat*ΔV_Ek,g/(0.5*V_Rk,cp/γ_Mc,fat)\nUC_c = γ_F,fat*ΔV_Ek,g/(0.5*V_Rk,c/γ_Mc,fat)\nUC = max(UC_s; UC_cp; UC_c)"
+  },
+  {
+   "id": "en1992-4-8-3-3-vermoeiing-interactie",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Vermoeiing: trek en afschuiving samen",
+    "en": "Fatigue: combined tension and shear"
+   },
+   "bron": "NEN-EN 1992-4 8.3.3 (8.1)",
+   "uitleg": {
+    "nl": "Interactie van de hoogste benuttingen bij vermoeiing, apart voor staal en voor de overige breukvormen; de exponenten α_s en α_c komen uit de technische productspecificatie (ETA).",
+    "en": "Interaction of the highest fatigue utilisations, separately for steel and for the other failure modes; the exponents α_s and α_c come from the technical product specification (ETA)."
+   },
+   "code": "β_N,fat,s = 0.65\nβ_V,fat,s = 0.50\nα_s = 1.5\nβ_N,fat,c = 0.55\nβ_V,fat,c = 0.40\nα_c = 1.5\nUC_s = β_N,fat,s^α_s + β_V,fat,s^α_s', (8.1)'\nUC_c = β_N,fat,c^α_c + β_V,fat,c^α_c', (8.1)'"
+  },
+  {
+   "id": "en1992-4-11-verplaatsing-bgt",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Verplaatsing van een anker in de BGT",
+    "en": "Displacement of a fastener at SLS"
+   },
+   "bron": "NEN-EN 1992-4 4.3(1) (4.2), 11(2), (3)",
+   "uitleg": {
+    "nl": "De verplaatsing groeit lineair met de belasting vanaf de waarde uit de technische productspecificatie (ETA) (δ bij N_ref en V_ref); trek- en afschuifcomponent tellen vectorieel op en C_d kiest de constructeur.",
+    "en": "The displacement grows linearly with the load from the value in the technical product specification (ETA) (δ at N_ref and V_ref); the tension and shear components are added as vectors and C_d is chosen by the designer."
+   },
+   "code": "N_Ek = 10 kN\nV_Ek = 8 kN\nN_ref = 16 kN\nδ_N,ref = 0.4 mm\nV_ref = 20 kN\nδ_V,ref = 1.8 mm\nC_d = 2 mm\nδ_N = δ_N,ref*N_Ek/N_ref to mm\nδ_V = δ_V,ref*V_Ek/V_ref to mm\nδ_tot = sqrt(δ_N^2 + δ_V^2) to mm\nUC = δ_tot/C_d', (4.2)'"
+  },
+  {
+   "id": "en1992-4-a-2-2-dwarskracht-geen-extra-toets",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Is een extra dwarskrachttoets van het betonelement nodig?",
+    "en": "Is an extra shear check of the concrete member required?"
+   },
+   "bron": "NEN-EN 1992-4 A.2.2 (A.1), (A.2), (A.3)",
+   "uitleg": {
+    "nl": "Geen extra toets op plaatselijke krachtsinleiding als de dwarskracht hoogstens 80% van de weerstand is, als de trekkracht hoogstens 30 kN is en de groepen ver genoeg uit elkaar liggen, of als h_ef ≥ 0,8·h (extra ophangwapening mag ook). Vul voor V_Rd bij een element met dwarskrachtwapening min(V_Rd,s; V_Rd,max) in.",
+    "en": "No extra check of local load transfer if the shear force is at most 80% of the resistance, if the tension force is at most 30 kN and the groups are far enough apart, or if h_ef ≥ 0.8·h (extra hanger reinforcement is also allowed). For V_Rd in a member with shear reinforcement enter min(V_Rd,s; V_Rd,max)."
+   },
+   "code": "V_Ed = 90 kN\nV_Rd = 100 kN\nN_Ek = 25 kN\na = 1100 mm\nh_ef = 100 mm\nh = 200 mm\nvoorwaarde_a = if(V_Ed ≤ 0.8*V_Rd; 1; 0)', (A.1), (A.2)'\na_min = 200*sqrt(N_Ek/kN)*1 mm', (A.3)'\nvoorwaarde_b = if(and(N_Ek ≤ 30 kN; a ≥ a_min); 1; 0)\nvoorwaarde_d = if(h_ef ≥ 0.8*h; 1; 0)\nextra_toets = if(voorwaarde_a + voorwaarde_b + voorwaarde_d > 0; 0; 1)"
+  },
+  {
+   "id": "en1992-4-a-2-3-dwarskracht-door-ankers",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Dwarskracht in het betonelement door ankerlasten",
+    "en": "Shear force in the concrete member from fastener loads"
+   },
+   "bron": "NEN-EN 1992-4 A.2.3, A.2.4 (A.4), (A.5)",
+   "uitleg": {
+    "nl": "De dwarskracht door de ankerlasten is hoogstens 40% van de weerstand (met dwarskrachtwapening is V_Rd het minimum van V_Rd,s en V_Rd,max); de last spreidt over t_1 bij t_2. Vanaf een trekkracht van 60 kN is ophangwapening of h_ef ≥ 0,8·h verplicht.",
+    "en": "The shear force from the fastener loads is at most 40% of the resistance (with shear reinforcement V_Rd is the minimum of V_Rd,s and V_Rd,max); the load spreads over t_1 by t_2. From a tension force of 60 kN hanger reinforcement or h_ef ≥ 0.8·h is mandatory."
+   },
+   "code": "V_Ed,a = 30 kN\nV_Rd = 100 kN\nN_Ek = 40 kN\nh_ef = 100 mm\ns_t1 = 150 mm\ns_t2 = 200 mm\nt_1 = s_t1 + 2*h_ef\nt_2 = s_t2 + 2*h_ef\nUC = V_Ed,a/(0.4*V_Rd)', (A.4), (A.5)'\nophangwapening = if(N_Ek ≥ 60 kN; 1; 0)"
+  },
+  {
+   "id": "en1992-4-c-3-staalbreuk-maatgevend",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Aardbeving: staalbreuk maatgevend bij een taai anker",
+    "en": "Seismic: steel failure governing for a ductile fastener"
+   },
+   "bron": "NEN-EN 1992-4 C.3(3) b) (C.1), (C.2)",
+   "uitleg": {
+    "nl": "Een taai anker moet eerder op staal bezwijken dan op beton: de staalweerstand is hoogstens 70% van de betonweerstand gedeeld door γ_inst; bij een groep gaat het om de verhouding tot de belasting op het zwaarst belaste anker en op de groep.",
+    "en": "A ductile fastener must fail in steel before concrete: the steel resistance is at most 70% of the concrete resistance divided by γ_inst; for a group the ratio to the action on the most loaded fastener and on the group counts."
+   },
+   "code": "R_k,s,eq = 50 kN\nR_k,conc,eq = 90 kN\nγ_inst = 1.0\nR_k,conc,eq,g = 220 kN\nE_d,h = 30 kN\nE_d,g = 90 kN\nUC_enkel = R_k,s,eq/(0.7*R_k,conc,eq/γ_inst)', (C.1)'\nUC_groep = (R_k,s,eq/E_d,h)/(0.7*R_k,conc,eq,g/(E_d,g*γ_inst))', (C.2)'"
+  },
+  {
+   "id": "en1992-4-c-3-taai-anker",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Aardbeving: eisen aan een taai anker",
+    "en": "Seismic: requirements for a ductile fastener"
+   },
+   "bron": "NEN-EN 1992-4 C.3(3) c)",
+   "uitleg": {
+    "nl": "Het staal is hoogstens van sterkte 800 N/mm² met f_yk/f_uk ≤ 0,8 en minstens 12% rek bij breuk, en het anker heeft een reklengte van minstens 8·d.",
+    "en": "The steel strength is at most 800 N/mm² with f_yk/f_uk ≤ 0.8 and at least 12% rupture elongation, and the fastener has a stretch length of at least 8·d."
+   },
+   "code": "f_uk = 800 N/mm^2\nf_yk = 640 N/mm^2\nA_5 = 0.12\nd = 16 mm\nl_rek = 140 mm\nstaal_ok = if(and(f_uk ≤ 800 N/mm^2; f_yk/f_uk ≤ 0.8; A_5 ≥ 0.12); 1; 0)\nl_rek,min = 8*d\nlengte_ok = if(l_rek ≥ l_rek,min; 1; 0)"
+  },
+  {
+   "id": "en1992-4-c-4-4-horizontale-aardbevingslast",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Aardbeving: horizontale kracht op een niet-constructief element",
+    "en": "Seismic: horizontal force on a non-structural element"
+   },
+   "bron": "NEN-EN 1992-4 C.4.4(1), (2) (C.3), (C.4)",
+   "uitleg": {
+    "nl": "Seismische coëfficiënt S_a uit de grondversnelling α, de bodemfactor S, de hoogte z in het gebouw en de trillingstijden, en de kracht volgens NEN-EN 1998-1 (4.24), die de nationale bijlage overneemt. q_a en, zonder trillingstijden, A_a komen uit tabel C.2.",
+    "en": "Seismic coefficient S_a from the ground acceleration α, the soil factor S, the height z in the building and the vibration periods, and the force according to NEN-EN 1998-1 (4.24), adopted by the Dutch national annex. q_a and, without periods, A_a come from table C.2."
+   },
+   "code": "α = 0.10\nS = 1.5\nz = 9 m\nH = 12 m\nT_a = 0.10 s\nT_1 = 0.40 s\nW_a = 5 kN\nγ_a = 1.0\nq_a = 2.0\nA_a = 3/(1 + (1 - T_a/T_1)^2)', (C.4)'\nS_a = max(α*S*((1 + z/H)*A_a - 0.5); α*S)', (C.3)'\nF_a = S_a*W_a*γ_a/q_a to kN"
+  },
+  {
+   "id": "en1992-4-c-4-4-verticale-aardbevingslast",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Aardbeving: verticale kracht op een niet-constructief element",
+    "en": "Seismic: vertical force on a non-structural element"
+   },
+   "bron": "NEN-EN 1992-4 C.4.4(3) (C.5), (C.6)",
+   "uitleg": {
+    "nl": "α_v is de verhouding van de verticale grondversnelling a_vg tot g; q_a en A_a zijn dezelfde als horizontaal. De nationale bijlage neemt de methode over. Bij a_vg onder 2,5 m/s² en directe oplegging van het eigen gewicht mag de kracht voor het anker vervallen.",
+    "en": "α_v is the ratio of the vertical ground acceleration a_vg to g; q_a and A_a are the same as horizontally. The Dutch national annex adopts the method. For a_vg below 2.5 m/s² and direct bearing of the self-weight the force may be neglected for the fastener."
+   },
+   "code": "a_vg = 2.7 m/s^2\ng_v = 9.81 m/s^2\nA_a = 3.0\nW_a = 5 kN\nγ_a = 1.0\nq_a = 2.0\nα_v = a_vg/g_v\nS_Va = α_v*A_a', (C.6)'\nF_va = S_Va*W_a*γ_a/q_a to kN', (C.5)'"
+  },
+  {
+   "id": "en1992-4-c-5-seismische-weerstand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Aardbeving: weerstand van een bevestiging",
+    "en": "Seismic: resistance of a fastening"
+   },
+   "bron": "NEN-EN 1992-4 C.5(1), (2) (C.7), (C.8)",
+   "uitleg": {
+    "nl": "De basisweerstand wordt verminderd met α_gap voor speling in het gat bij afschuiving (1,0 zonder en 0,5 met speling als de technische productspecificatie (ETA) niets geeft) en α_eq uit tabel C.3 voor scheuren en ongelijke belasting in een groep.",
+    "en": "The basic resistance is reduced by α_gap for hole clearance in shear (1.0 without and 0.5 with clearance if the technical product specification (ETA) gives nothing) and α_eq from table C.3 for cracking and uneven loading in a group."
+   },
+   "code": "E_d = 15 kN\nR0_k,eq = 60 kN\nα_gap = 0.5\nα_eq = 0.85\nγ_M,eq = 1.5\nR_k,eq = α_gap*α_eq*R0_k,eq', (C.8)'\nR_d,eq = R_k,eq/γ_M,eq to kN', (C.7)'\nUC = E_d/R_d,eq"
+  },
+  {
+   "id": "en1992-4-c-5-seismische-interactie",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Aardbeving: trek en afschuiving samen",
+    "en": "Seismic: combined tension and shear"
+   },
+   "bron": "NEN-EN 1992-4 C.5(3) (C.9)",
+   "uitleg": {
+    "nl": "Interactie apart voor staal en voor de overige breukvormen, met de hoogste benuttingen; k_15 is 1 en 2/3 als aanvullende wapening alleen trek of alleen afschuiving opneemt.",
+    "en": "Interaction separately for steel and for the other failure modes, with the highest utilisations; k_15 is 1, or 2/3 if supplementary reinforcement takes only tension or only shear."
+   },
+   "code": "N_Ed = 10 kN\nN_Rd,eq = 25 kN\nV_Ed = 6 kN\nV_Rd,eq = 17 kN\nk_15 = 1\nUC = (N_Ed/N_Rd,eq)^k_15 + (V_Ed/V_Rd,eq)^k_15', (C.9)'"
+  },
+  {
+   "id": "en1992-4-c-6-seismische-verplaatsing",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Aardbeving: rotatie en gereduceerde weerstand bij een verplaatsingseis",
+    "en": "Seismic: rotation and reduced resistance with a displacement limit"
+   },
+   "bron": "NEN-EN 1992-4 C.6(2), (3) (C.10), (C.11a), (C.11b)",
+   "uitleg": {
+    "nl": "De rotatie volgt uit de ankerverplaatsing en de afstand s_max van de buitenste ankerrij tot de overliggende plaatrand; is de verplaatsing uit de technische productspecificatie (ETA) groter dan de eis (vaak ongeveer 3 mm), dan daalt de weerstand in verhouding.",
+    "en": "The rotation follows from the fastener displacement and the distance s_max from the outermost row to the opposite plate edge; if the displacement from the technical product specification (ETA) exceeds the required value (often about 3 mm), the resistance drops proportionally."
+   },
+   "code": "δ_N,eq = 4.5 mm\nδ_N,req = 3 mm\nδ_V,eq = 5 mm\nδ_V,req = 3 mm\ns_max = 250 mm\nN_Rd,eq = 25 kN\nV_Rd,eq = 17 kN\nθ_p = δ_N,eq/s_max', (C.10)'\nN_Rd,eq,red = N_Rd,eq*min(δ_N,req/δ_N,eq; 1)', (C.11a)'\nV_Rd,eq,red = V_Rd,eq*min(δ_V,req/δ_V,eq; 1)', (C.11b)'"
+  },
+  {
+   "id": "en1992-4-d-4-brand-staalbreuk",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Brand: staalbreuk op trek en afschuiving",
+    "en": "Fire: steel failure in tension and shear"
+   },
+   "bron": "NEN-EN 1992-4 D.4.2.1, D.4.3.1 (D.1), (D.6), (D.7), 7.2.2.3.2 (7.37), (7.38)",
+   "uitleg": {
+    "nl": "Weerstand van een onbeschermd anker met de staalsterkte σ_Rk,s,fi uit tabel D.1 (koolstofstaal) of D.2 (roestvast staal), voor trek, afschuiving en afschuiving met hefboomsarm; γ_M,fi = 1,0 volgens de nationale bijlage.",
+    "en": "Resistance of an unprotected fastener with the steel strength σ_Rk,s,fi from table D.1 (carbon steel) or D.2 (stainless steel), for tension, shear and shear with lever arm; γ_M,fi = 1.0 according to the Dutch national annex."
+   },
+   "code": "σ_Rk,s,fi = 15 N/mm^2\nA_s = 157 mm^2\nW_el = 277 mm^3\nN_Ed,fi = 1 kN\nα_M = 2.0\nl_a = 48 mm\nγ_M,fi = 1.0\nN_Rk,s,fi = σ_Rk,s,fi*A_s to kN', (D.1)'\nV_Rk,s,fi = σ_Rk,s,fi*A_s to kN', (D.6)'\nM0_Rk,s,fi = 1.2*W_el*σ_Rk,s,fi to N*m', (D.7)'\nM_Rk,s,fi = M0_Rk,s,fi*(1 - N_Ed,fi/(N_Rk,s,fi/γ_M,fi)) to N*m\nV_Rk,s,M,fi = α_M*M_Rk,s,fi/l_a to kN"
+  },
+  {
+   "id": "en1992-4-d-4-2-2-brand-betonkegel",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Brand: betonkegelweerstand van één anker",
+    "en": "Fire: concrete cone resistance of a single fastener"
+   },
+   "bron": "NEN-EN 1992-4 D.4.2.2 (D.2), (D.3)",
+   "uitleg": {
+    "nl": "Weerstand bij brand tot 90 en van 90 tot 120 minuten, uit de weerstand bij kamertemperatuur in gescheurd beton C20/25; de kenmerkende afstand wordt 4·h_ef (bij een ankerrail minstens 4·h_ef).",
+    "en": "Resistance for fire up to 90 and from 90 to 120 minutes, from the ambient resistance in cracked concrete C20/25; the characteristic spacing becomes 4·h_ef (at least 4·h_ef for an anchor channel)."
+   },
+   "code": "k_1 = 7.7\nh_ef = 100 mm\nN0_Rk,c = k_1*sqrt(20)*(h_ef/mm)^1.5*1 N to kN', (7.2)'\nN0_Rk,c,fi90 = min(h_ef/(200 mm)*N0_Rk,c; N0_Rk,c)', (D.2)'\nN0_Rk,c,fi120 = min(0.8*h_ef/(200 mm)*N0_Rk,c; N0_Rk,c)', (D.3)'\ns_cr,N,fi = 4*h_ef\nc_cr,N,fi = 2*h_ef"
+  },
+  {
+   "id": "en1992-4-d-4-2-3-brand-uittrekken",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Brand: uittrekken van een anker",
+    "en": "Fire: pull-out of a fastener"
+   },
+   "bron": "NEN-EN 1992-4 D.4.2.3 (D.4), (D.5)",
+   "uitleg": {
+    "nl": "Uittrekweerstand van ankers met kop en mechanische ankers als deel van de waarde in gescheurd beton C20/25 bij kamertemperatuur; niet voor lijmankers, die een brandproef nodig hebben.",
+    "en": "Pull-out resistance of headed and mechanical fasteners as a share of the ambient value in cracked concrete C20/25; not for bonded fasteners, which need fire tests."
+   },
+   "code": "N_Rk,p = 20 kN\nN_Rk,p,fi90 = 0.25*N_Rk,p', (D.4)'\nN_Rk,p,fi120 = 0.20*N_Rk,p', (D.5)'"
+  },
+  {
+   "id": "en1992-4-d-4-3-brand-beton-afschuiving",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Brand: achterwaarts uitbreken en betonrandbreuk",
+    "en": "Fire: concrete pry-out and concrete edge failure"
+   },
+   "bron": "NEN-EN 1992-4 D.4.3.2, D.4.3.3 (D.8), (D.9), (D.10), (D.11)",
+   "uitleg": {
+    "nl": "Achterwaarts uitbreken met k_8 maal de kegelweerstand bij brand, en de beginwaarde voor randbreuk als deel van de waarde in gescheurd beton C20/25 bij kamertemperatuur; tot 90 en van 90 tot 120 minuten.",
+    "en": "Pry-out with k_8 times the cone resistance under fire, and the initial value for edge failure as a share of the ambient value in cracked concrete C20/25; up to 90 and from 90 to 120 minutes."
+   },
+   "code": "k_8 = 2.0\nN_Rk,c,fi90 = 17.2 kN\nN_Rk,c,fi120 = 13.8 kN\nV0_Rk,c = 18.3 kN\nV_Rk,cp,fi90 = k_8*N_Rk,c,fi90', (D.8)'\nV_Rk,cp,fi120 = k_8*N_Rk,c,fi120', (D.9)'\nV0_Rk,c,fi90 = 0.25*V0_Rk,c', (D.10)'\nV0_Rk,c,fi120 = 0.20*V0_Rk,c', (D.11)'"
+  },
+  {
+   "id": "en1992-4-g-2-vereenvoudigde-methode-b",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Vereenvoudigde methode B voor achteraf aangebrachte ankers",
+    "en": "Simplified method B for post-installed fasteners"
+   },
+   "bron": "NEN-EN 1992-4 G.2 (G.1), (G.2)",
+   "uitleg": {
+    "nl": "Eén weerstand voor alle krachtrichtingen en breukvormen, verlaagd als de afstanden kleiner zijn dan s_cr en c_cr; F0_Rk en ψ_c komen uit de technische productspecificatie (ETA), A_c en ψ_s volgen uit 7.2.1.4 met s_cr en c_cr. Bij lijmankers wordt F0_Rk nog met ψ_sus vermenigvuldigd.",
+    "en": "One resistance for all load directions and failure modes, reduced if the distances are smaller than s_cr and c_cr; F0_Rk and ψ_c come from the technical product specification (ETA), A_c and ψ_s follow from 7.2.1.4 with s_cr and c_cr. For bonded fasteners F0_Rk is also multiplied by ψ_sus."
+   },
+   "code": "F_Ed = 5 kN\nF0_Rk = 16 kN\nγ_M = 1.5\nn_anker = 2\nA_c = 72000 mm^2\ns_cr = 240 mm\nψ_s = 0.95\nψ_re = 1.0\nψ_c = 1.1\nF0_Rd = F0_Rk/γ_M to kN', (G.1)'\nF_Rd = 1/n_anker*A_c/s_cr^2*ψ_s*ψ_re*ψ_c*F0_Rd to kN', (G.2)'\nUC = F_Ed/F_Rd"
+  },
+  {
+   "id": "en1992-4-g-3-vereenvoudigde-methode-c",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Vereenvoudigde methode C voor achteraf aangebrachte ankers",
+    "en": "Simplified method C for post-installed fasteners"
+   },
+   "bron": "NEN-EN 1992-4 G.3 (G.3)",
+   "uitleg": {
+    "nl": "Eén weerstand per anker voor alle krachtrichtingen en breukvormen, alleen als c ≥ c_cr en s ≥ s_cr; F_Rk, c_cr en s_cr komen uit de technische productspecificatie (ETA) en bij lijmankers geldt nog een factor ψ_sus.",
+    "en": "One resistance per fastener for all load directions and failure modes, only if c ≥ c_cr and s ≥ s_cr; F_Rk, c_cr and s_cr come from the technical product specification (ETA) and for bonded fasteners a factor ψ_sus also applies."
+   },
+   "code": "F_Ed = 6 kN\nF_Rk = 16 kN\nγ_M = 1.5\nc = 150 mm\nc_cr = 120 mm\ns = 250 mm\ns_cr = 240 mm\ntoepasbaar = if(and(c ≥ c_cr; s ≥ s_cr); 1; 0)\nF_Rd = F_Rk/γ_M to kN', (G.3)'\nUC = F_Ed/F_Rd"
+  }
+ ]
+}

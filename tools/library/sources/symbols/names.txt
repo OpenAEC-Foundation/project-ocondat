@@ -1,0 +1,434 @@
+# collection
+# id|Dutch|English. A name under * holds for every collection.
+*
+angle-elevation|Hoekstaal, aanzicht|Angle, elevation
+channel-elevation|U-profiel, aanzicht|Channel, elevation
+hollow-section-elevation|Koker, aanzicht|Hollow section, elevation
+i-beam-elevation|I-profiel, aanzicht|I-section, elevation
+tee-elevation|T-profiel, aanzicht|Tee, elevation
+plate|Plaat|Plate
+flat|Strip|Flat bar
+chs|Buis (CHS)|Circular hollow section (CHS)
+rhs|Rechthoekige koker (RHS)|Rectangular hollow section (RHS)
+shs|Vierkante koker (SHS)|Square hollow section (SHS)
+pfc|PFC-profiel|Parallel flange channel (PFC)
+ub|UB-ligger|Universal beam (UB)
+uc|UC-kolom|Universal column (UC)
+tee|T-profiel|Tee
+l-equal|Hoekstaal, gelijkzijdig|Equal angle
+l-unequal|Hoekstaal, ongelijkzijdig|Unequal angle
+angle-equal|Hoekstaal, gelijkzijdig|Equal angle
+angle-unequal|Hoekstaal, ongelijkzijdig|Unequal angle
+channel|U-profiel|Channel
+i-beam|I-profiel|I-beam
+h-shape-narrow|H-profiel, smalle flens|H-shape, narrow flange
+h-shape-wide|H-profiel, brede flens|H-shape, wide flange
+aisc-steel-shapes
+c-channel|C-profiel|C channel
+hp-shape|HP-profiel|HP shape
+hss-rect|HSS-koker, rechthoekig|HSS, rectangular
+hss-round|HSS-buis, rond|HSS, round
+hss-square|HSS-koker, vierkant|HSS, square
+l-angle-equal|L-profiel, gelijkzijdig|L angle, equal legs
+l-angle-unequal|L-profiel, ongelijkzijdig|L angle, unequal legs
+pipe|Buis|Pipe
+s-shape|S-profiel|S shape
+w-shape|W-profiel|W shape
+wt-tee|WT-profiel|WT tee
+au-steel-sections
+bt-tee|BT-profiel|BT tee
+ea-angle|EA-hoekstaal, gelijkzijdig|EA equal angle
+ua-angle|UA-hoekstaal, ongelijkzijdig|UA unequal angle
+br-steel-shapes
+u-channel|U-profiel|U channel
+w-beam|W-ligger|W beam
+w-column|W-kolom|W column
+en-steel-profiles
+hea|HEA|HEA
+heb|HEB|HEB
+hem|HEM|HEM
+ipe|IPE|IPE
+upn|UPN|UPN
+t-profile|T-profiel|T-section
+gb-steel-shapes
+hm-shape|HM-profiel|HM shape
+hn-shape|HN-profiel|HN shape
+hw-shape|HW-profiel|HW shape
+gost-steel-shapes
+dvutavr-b|I-profiel B (balk)|I-beam B (girder)
+dvutavr-k|I-profiel K (kolom)|I-beam K (column)
+dvutavr-sh|I-profiel Sh (brede flens)|I-beam Sh (wide flange)
+shveller|U-profiel|Channel
+ugolok-equal|Hoekstaal, gelijkzijdig|Equal angle
+ugolok-unequal|Hoekstaal, ongelijkzijdig|Unequal angle
+is-steel-shapes
+isa-equal|ISA-hoekstaal, gelijkzijdig|ISA equal angle
+isa-unequal|ISA-hoekstaal, ongelijkzijdig|ISA unequal angle
+ishb|ISHB-profiel|ISHB section
+ismb|ISMB-profiel|ISMB section
+ismc|ISMC-profiel|ISMC channel
+isnt-tee|ISNT T-profiel|ISNT tee
+jis-steel-shapes
+ct-tee|CT T-profiel|CT tee
+uk-steel-sections
+rsa-equal|RSA-hoekstaal, gelijkzijdig|RSA equal angle
+rsa-unequal|RSA-hoekstaal, ongelijkzijdig|RSA unequal angle
+common-hvac-symbols
+air-handling-unit|Luchtbehandelingskast|Air handling unit
+duct-drop|Kanaal naar beneden|Duct drop
+duct-rise|Kanaal naar boven|Duct rise
+exhaust-fan|Afzuigventilator|Exhaust fan
+fan-coil-unit|Ventilatorconvector|Fan coil unit
+pump|Pomp|Pump
+radiator|Radiator|Radiator
+return-grille|Retourrooster|Return grille
+supply-diffuser|Toevoerrooster|Supply diffuser
+thermostat|Thermostaat|Thermostat
+valve-2way|Tweewegklep|Two-way valve
+common-north-arrows
+north-arrow-circled|Noordpijl in cirkel|North arrow, circled
+north-arrow-classic|Noordpijl, klassiek|North arrow, classic
+north-arrow-quartered|Noordpijl, windroos|North arrow, quartered
+north-arrow-simple|Noordpijl, eenvoudig|North arrow, simple
+de-wall-types
+beton|Beton|Concrete
+brandwand-f30|Brandwerende wand F30|Fire wall F30
+brandwand-f90|Brandwerende wand F90|Fire wall F90
+holzstaenderwand|Houten stijlenwand|Timber stud wall
+mauerwerk|Metselwerk|Masonry
+porenbeton|Cellenbeton|Aerated concrete
+schacht|Schacht|Shaft
+stahlbeton|Gewapend beton|Reinforced concrete
+trockenbauwand|Droogbouwwand|Drywall
+nl-wall-types
+beton|Beton|Concrete
+brandwand-30|Brandwerende wand 30 minuten|Fire wall, 30 minutes
+brandwand-60|Brandwerende wand 60 minuten|Fire wall, 60 minutes
+cellenbeton|Cellenbeton|Aerated concrete
+gewapend-beton|Gewapend beton|Reinforced concrete
+hsb-wand|Houtskeletbouwwand|Timber frame wall
+kalkzandsteen|Kalkzandsteen|Calcium silicate
+leidingschacht|Leidingschacht|Service shaft
+metal-stud|Metalstudwand|Metal stud wall
+metselwerk|Metselwerk|Brickwork
+uk-wall-types
+blockwork|Blokken|Blockwork
+brickwork|Metselwerk|Brickwork
+cavity-wall|Spouwmuur|Cavity wall
+concrete-wall|Betonwand|Concrete wall
+fire-wall-30min|Brandwerende wand 30 minuten|Fire wall, 30 minutes
+fire-wall-60min|Brandwerende wand 60 minuten|Fire wall, 60 minutes
+metal-stud-wall|Metalstudwand|Metal stud wall
+timber-stud-wall|Houten stijlenwand|Timber stud wall
+us-wall-types
+brick-veneer-wall|Wand met gemetseld buitenblad|Brick veneer wall
+cmu-wall|Wand van betonblokken|Concrete masonry (CMU) wall
+concrete-wall|Betonwand|Concrete wall
+fire-wall-1hr|Brandwerende wand 1 uur|Fire wall, 1 hour
+fire-wall-2hr|Brandwerende wand 2 uur|Fire wall, 2 hours
+metal-stud-wall|Metalstudwand|Metal stud wall
+shaft-wall|Schachtwand|Shaft wall
+wood-stud-wall|Houten stijlenwand|Wood stud wall
+nen1414-fire
+aed|AED|AED
+anti-paniekverlichting|Antipaniekverlichting|Anti-panic lighting
+blustoestel|Blustoestel|Fire extinguisher
+brandklep|Brandklep|Fire damper
+brandmeldcentrale|Brandmeldcentrale|Fire alarm control panel
+brandslanghaspel|Brandslanghaspel|Fire hose reel
+brandweeringang|Brandweeringang|Fire service entrance
+brandweerpaneel|Brandweerpaneel|Fire service panel
+co2-blusinstallatie|CO2-blusinstallatie|CO2 extinguishing system
+deurdranger|Deurdranger|Door closer
+droge-blusleiding|Droge blusleiding|Dry riser
+ehbo-post|EHBO-post|First aid post
+flitslicht|Flitslicht|Strobe light
+handbrandmelder|Handbrandmelder|Manual call point
+multisensormelder|Multisensormelder|Multi-sensor detector
+nooddeur|Nooddeur|Emergency door
+noodverlichting|Noodverlichting|Emergency lighting
+ontruimingsalarm|Ontruimingsalarm|Evacuation alarm
+overdrukinstallatie|Overdrukinstallatie|Pressurisation system
+rookklep|Rookklep|Smoke damper
+rookluik|Rookluik|Smoke vent
+rookmelder|Rookmelder|Smoke detector
+rwa-bediening|RWA-bediening|Smoke vent control
+schuimblusinstallatie|Schuimblusinstallatie|Foam extinguishing system
+sirene|Sirene|Siren
+sprinklerinstallatie|Sprinklerinstallatie|Sprinkler system
+sprinklerkop-hangend|Sprinklerkop, hangend|Sprinkler head, pendent
+thermische-melder|Thermische melder|Heat detector
+verzamelplaats|Verzamelplaats|Assembly point
+vlammelder|Vlammelder|Flame detector
+vluchtwegaanduiding|Vluchtwegaanduiding|Escape route sign
+wandhydrant|Wandhydrant|Wall hydrant
+din14034-fire
+automatischer-brandmelder|Automatische brandmelder|Automatic fire detector
+blitzleuchte|Flitslicht|Strobe light
+brandmelderzentrale|Brandmeldcentrale|Fire alarm control panel
+brandschutzklappe|Brandklep|Fire damper
+brandschutztuer|Brandwerende deur|Fire door
+brandwand|Brandmuur|Fire wall
+co2-loeschanlage|CO2-blusinstallatie|CO2 extinguishing system
+einspeisestelle|Voedingspunt blusleiding|Fire service inlet
+feuerloescher|Blustoestel|Fire extinguisher
+feuerwehr-anzeigetableau|Brandweer-informatiepaneel|Fire service display panel
+feuerwehr-bedienfeld|Brandweerbedienpaneel|Fire service control panel
+feuerwehr-schluesseldepot|Sleutelkluis brandweer|Fire service key safe
+feuerwehrzufahrt|Toegangsweg brandweer|Fire service access
+freischaltelement|Vrijschakelelement sleutelkluis|Key safe release switch
+handfeuermelder|Handbrandmelder|Manual call point
+loeschwasserbehaelter|Bluswatertank|Fire water tank
+loeschwasserentnahme|Bluswaterwinplaats|Fire water supply point
+rauchabzug|Rookafvoer|Smoke vent
+rauchmelder|Rookmelder|Smoke detector
+rwa-bedienstelle|RWA-bediening|Smoke vent control
+sammelplatz|Verzamelplaats|Assembly point
+sirene|Sirene|Siren
+sprinkler-geschuetzt|Gebied met sprinklers|Sprinklered area
+sprinklerzentrale|Sprinklercentrale|Sprinkler control room
+steigleitung-nass|Natte stijgleiding|Wet riser
+steigleitung-trocken|Droge stijgleiding|Dry riser
+ueberflurhydrant|Bovengrondse brandkraan|Pillar hydrant
+unterflurhydrant|Ondergrondse brandkraan|Underground hydrant
+waermemelder|Thermische melder|Heat detector
+wandhydrant|Wandhydrant|Wall hydrant
+zuluftoeffnung|Toevoeropening lucht|Air inlet
+nfpa170-fire
+area-of-refuge|Opvanggebied|Area of refuge
+backflow-preventer|Terugstroombeveiliging|Backflow preventer
+beam-detector|Lijnmelder|Beam detector
+duct-smoke-detector|Kanaalrookmelder|Duct smoke detector
+emergency-light|Noodverlichting|Emergency light
+exit-sign|Uitgangsbord|Exit sign
+fire-alarm-bell|Alarmbel|Fire alarm bell
+fire-alarm-control-panel|Brandmeldcentrale|Fire alarm control panel
+fire-alarm-horn|Alarmhoorn|Fire alarm horn
+fire-alarm-speaker|Alarmluidspreker|Fire alarm speaker
+fire-department-connection|Brandweeraansluiting|Fire department connection
+fire-extinguisher-cabinet|Kast met blustoestel|Fire extinguisher cabinet
+fire-extinguisher|Blustoestel|Fire extinguisher
+fire-hose-valve|Afsluiter brandslang|Fire hose valve
+fire-hydrant|Brandkraan|Fire hydrant
+fire-rated-door|Brandwerende deur|Fire-rated door
+fire-smoke-damper|Brand- en rookklep|Fire and smoke damper
+gas-shutoff-valve|Gasafsluiter|Gas shut-off valve
+heat-detector|Thermische melder|Heat detector
+horn-strobe|Hoorn met flitslicht|Horn with strobe
+key-box|Sleutelkastje|Key box
+manual-pull-station|Handbrandmelder|Manual pull station
+post-indicator-valve|Afsluiter met standaanwijzer|Post indicator valve
+remote-annunciator|Nevenpaneel|Remote annunciator
+smoke-detector|Rookmelder|Smoke detector
+sprinkler-pendent|Sprinklerkop, hangend|Sprinkler, pendent
+sprinkler-riser|Sprinklerstijgleiding|Sprinkler riser
+sprinkler-sidewall|Sprinklerkop, wand|Sprinkler, sidewall
+sprinkler-upright|Sprinklerkop, staand|Sprinkler, upright
+standpipe-connection|Aansluiting blusleiding|Standpipe connection
+strobe|Flitslicht|Strobe
+uk-fire-symbols
+aov|Automatische rookafvoer (AOV)|Automatic opening vent (AOV)
+beacon|Flitslicht|Beacon
+beam-detector|Lijnmelder|Beam detector
+dry-riser-inlet|Voeding droge blusleiding|Dry riser inlet
+dry-riser-outlet|Afname droge blusleiding|Dry riser outlet
+emergency-luminaire|Noodverlichtingsarmatuur|Emergency luminaire
+exit-sign|Uitgangsbord|Exit sign
+fire-alarm-panel|Brandmeldpaneel|Fire alarm panel
+fire-blanket|Blusdeken|Fire blanket
+fire-door-fd30|Brandwerende deur FD30|Fire door FD30
+fire-door-fd60|Brandwerende deur FD60|Fire door FD60
+fire-extinguisher|Blustoestel|Fire extinguisher
+fire-hydrant|Brandkraan|Fire hydrant
+foam-inlet|Voeding schuim|Foam inlet
+heat-detector|Thermische melder|Heat detector
+hose-reel|Brandslanghaspel|Hose reel
+manual-call-point|Handbrandmelder|Manual call point
+multi-sensor-detector|Multisensormelder|Multi-sensor detector
+refuge-point|Opvangpunt|Refuge point
+repeater-panel|Nevenpaneel|Repeater panel
+smoke-detector|Rookmelder|Smoke detector
+sounder-beacon|Sirene met flitslicht|Sounder beacon
+sounder|Sirene|Sounder
+sprinkler-head|Sprinklerkop|Sprinkler head
+sprinkler-stop-valve|Afsluiter sprinkler|Sprinkler stop valve
+wet-riser-outlet|Afname natte blusleiding|Wet riser outlet
+iso7010-safety
+escape-aed|Vlucht: AED|Escape: AED
+escape-assembly-point|Vlucht: verzamelplaats|Escape: assembly point
+escape-direction-arrow-45|Vlucht: richtingpijl schuin|Escape: direction arrow, 45°
+escape-direction-arrow|Vlucht: richtingpijl|Escape: direction arrow
+escape-emergency-phone|Vlucht: noodtelefoon|Escape: emergency phone
+escape-exit-left|Vlucht: nooduitgang links|Escape: exit left
+escape-exit-right|Vlucht: nooduitgang rechts|Escape: exit right
+escape-eyewash|Vlucht: oogdouche|Escape: eyewash
+escape-first-aid|Vlucht: eerste hulp|Escape: first aid
+escape-safety-shower|Vlucht: nooddouche|Escape: safety shower
+escape-stretcher|Vlucht: brancard|Escape: stretcher
+fire-alarm-call-point|Brand: handbrandmelder|Fire: alarm call point
+fire-direction-arrow|Brand: richtingpijl|Fire: direction arrow
+fire-emergency-phone|Brand: noodtelefoon|Fire: emergency phone
+fire-equipment|Brand: blusmiddelen|Fire: equipment
+fire-extinguisher|Brand: blustoestel|Fire: extinguisher
+fire-hose-reel|Brand: brandslanghaspel|Fire: hose reel
+fire-ladder|Brand: brandladder|Fire: ladder
+mandatory-disconnect-power|Gebod: spanning uitschakelen|Mandatory: disconnect power
+mandatory-ear-protection|Gebod: gehoorbescherming|Mandatory: ear protection
+mandatory-eye-protection|Gebod: oogbescherming|Mandatory: eye protection
+mandatory-face-mask|Gebod: mondmasker|Mandatory: face mask
+mandatory-general|Gebod: algemeen|Mandatory: general
+mandatory-head-protection|Gebod: helm|Mandatory: head protection
+mandatory-high-visibility|Gebod: signaalkleding|Mandatory: high-visibility clothing
+mandatory-protective-clothing|Gebod: beschermende kleding|Mandatory: protective clothing
+mandatory-protective-gloves|Gebod: handschoenen|Mandatory: protective gloves
+mandatory-refer-to-manual|Gebod: handleiding lezen|Mandatory: refer to manual
+mandatory-safety-footwear|Gebod: veiligheidsschoenen|Mandatory: safety footwear
+mandatory-safety-harness|Gebod: harnasgordel|Mandatory: safety harness
+mandatory-wash-hands|Gebod: handen wassen|Mandatory: wash hands
+prohibition-do-not-touch|Verbod: niet aanraken|Prohibition: do not touch
+prohibition-no-dogs|Verbod: geen honden|Prohibition: no dogs
+prohibition-no-eating-drinking|Verbod: niet eten of drinken|Prohibition: no eating or drinking
+prohibition-no-forklifts|Verbod: geen heftrucks|Prohibition: no forklifts
+prohibition-no-mobile-phones|Verbod: geen mobiele telefoon|Prohibition: no mobile phones
+prohibition-no-open-flame|Verbod: geen open vuur|Prohibition: no open flame
+prohibition-no-pedestrians|Verbod: geen voetgangers|Prohibition: no pedestrians
+prohibition-no-photography|Verbod: niet fotograferen|Prohibition: no photography
+prohibition-no-smoking|Verbod: niet roken|Prohibition: no smoking
+prohibition-no-water-extinguishing|Verbod: niet blussen met water|Prohibition: do not extinguish with water
+warning-biohazard|Waarschuwing: biologisch gevaar|Warning: biohazard
+warning-corrosive|Waarschuwing: bijtende stoffen|Warning: corrosive substances
+warning-electricity|Waarschuwing: elektrische spanning|Warning: electricity
+warning-explosive|Waarschuwing: ontplofbare stoffen|Warning: explosive materials
+warning-fall-hazard|Waarschuwing: valgevaar|Warning: fall hazard
+warning-flammable|Waarschuwing: brandgevaarlijk|Warning: flammable materials
+warning-forklifts|Waarschuwing: heftrucks|Warning: forklifts
+warning-general|Waarschuwing: algemeen gevaar|Warning: general
+warning-hot-surface|Waarschuwing: heet oppervlak|Warning: hot surface
+warning-laser|Waarschuwing: laserstraal|Warning: laser beam
+warning-low-temperature|Waarschuwing: lage temperatuur|Warning: low temperature
+warning-magnetic-field|Waarschuwing: magnetisch veld|Warning: magnetic field
+warning-non-ionising-radiation|Waarschuwing: niet-ioniserende straling|Warning: non-ionising radiation
+warning-radioactive|Waarschuwing: radioactieve stoffen|Warning: radioactive materials
+warning-slippery|Waarschuwing: gladde vloer|Warning: slippery surface
+warning-suspended-load|Waarschuwing: hangende last|Warning: suspended load
+warning-toxic|Waarschuwing: giftige stoffen|Warning: toxic materials
+warning-trip-hazard|Waarschuwing: struikelgevaar|Warning: trip hazard
+iso10628-pid
+centrifugal-pump|Centrifugaalpomp|Centrifugal pump
+column|Kolom (proces)|Column
+compressor|Compressor|Compressor
+control-valve|Regelklep|Control valve
+filter|Filter|Filter
+heat-exchanger|Warmtewisselaar|Heat exchanger
+instrument-indicator|Meetinstrument, aanwijzend|Instrument, indicating
+tank-vertical|Tank, staand|Tank, vertical
+valve-ball|Kogelkraan|Ball valve
+valve-butterfly|Vlinderklep|Butterfly valve
+valve-check|Terugslagklep|Check valve
+valve-gate|Schuifafsluiter|Gate valve
+valve-globe|Klepafsluiter|Globe valve
+vessel-horizontal|Vat, liggend|Vessel, horizontal
+nl-electrical
+beldrukker|Beldrukker|Bell push
+cai-aansluiting|CAI-aansluiting|Cable TV outlet
+data-aansluiting|Data-aansluiting|Data outlet
+dimmer|Dimmer|Dimmer
+krachtaansluiting|Krachtaansluiting|Three-phase outlet
+kruisschakelaar|Kruisschakelaar|Intermediate switch
+lichtpunt-plafond|Lichtpunt, plafond|Light point, ceiling
+lichtpunt-wand|Lichtpunt, wand|Light point, wall
+loze-leiding|Loze leiding|Empty conduit
+meterkast|Meterkast|Meter cupboard
+schakelaar-enkelpolig|Schakelaar, enkelpolig|Switch, single-pole
+schel|Schel|Doorbell
+serieschakelaar|Serieschakelaar|Two-gang switch
+tl-armatuur|TL-armatuur|Fluorescent luminaire
+wcd-dubbel|Wandcontactdoos, dubbel|Socket outlet, double
+wcd-enkel|Wandcontactdoos, enkel|Socket outlet, single
+wcd-randaarde|Wandcontactdoos met randaarde|Socket outlet, earthed
+wcd-spatwaterdicht|Wandcontactdoos, spatwaterdicht|Socket outlet, splashproof
+wisselschakelaar|Wisselschakelaar|Two-way switch
+iec60617-electrical
+data-outlet|Data-aansluiting|Data outlet
+dimmer|Dimmer|Dimmer
+distribution-board|Groepenkast|Distribution board
+doorbell|Deurbel|Doorbell
+fluorescent-luminaire|TL-armatuur|Fluorescent luminaire
+junction-box|Lasdoos|Junction box
+light-point|Lichtpunt|Light point
+motion-detector|Bewegingsmelder|Motion detector
+phone-outlet|Telefoonaansluiting|Phone outlet
+push-button|Drukknop|Push button
+socket-double|Wandcontactdoos, dubbel|Socket, double
+socket-earthed|Wandcontactdoos met aarde|Socket, earthed
+socket-single|Wandcontactdoos, enkel|Socket, single
+spotlight|Spot|Spotlight
+switch-double|Serieschakelaar|Switch, double
+switch-single|Schakelaar, enkelpolig|Switch, single
+switch-two-way|Wisselschakelaar|Two-way switch
+thermostat|Thermostaat|Thermostat
+tv-outlet|TV-aansluiting|TV outlet
+wall-light|Wandlamp|Wall light
+us-electrical
+ceiling-light|Plafondlamp|Ceiling light
+data-outlet|Data-aansluiting|Data outlet
+duplex-receptacle|Wandcontactdoos, dubbel|Duplex receptacle
+floor-receptacle|Vloercontactdoos|Floor receptacle
+fluorescent-fixture|TL-armatuur|Fluorescent fixture
+gfci-receptacle|Wandcontactdoos met aardlek (GFCI)|GFCI receptacle
+junction-box|Lasdoos|Junction box
+panelboard|Groepenkast|Panelboard
+phone-outlet|Telefoonaansluiting|Phone outlet
+quadplex-receptacle|Wandcontactdoos, viervoudig|Quadplex receptacle
+receptacle-240v|Wandcontactdoos 240 V|240 V receptacle
+recessed-downlight|Inbouwspot|Recessed downlight
+switch-dimmer|Dimmer|Dimmer switch
+switch-four-way|Kruisschakelaar|Four-way switch
+switch-three-way|Wisselschakelaar|Three-way switch
+switch|Schakelaar|Switch
+thermostat|Thermostaat|Thermostat
+tv-outlet|TV-aansluiting|TV outlet
+wall-sconce|Wandlamp|Wall sconce
+uk-electrical
+consumer-unit|Groepenkast|Consumer unit
+cooker-point|Aansluiting fornuis|Cooker point
+data-outlet|Data-aansluiting|Data outlet
+fused-connection-unit|Aansluitpunt met zekering|Fused connection unit
+pendant-light|Hanglamp|Pendant light
+shaver-socket|Scheerstopcontact|Shaver socket
+socket-13a-double|Wandcontactdoos 13 A, dubbel|13 A socket, double
+socket-13a-single|Wandcontactdoos 13 A, enkel|13 A socket, single
+switch-1way|Schakelaar, enkelpolig|One-way switch
+switch-2way|Wisselschakelaar|Two-way switch
+switch-intermediate|Kruisschakelaar|Intermediate switch
+switched-socket|Wandcontactdoos met schakelaar|Switched socket
+tv-outlet|TV-aansluiting|TV outlet
+jp-electrical
+aircon-outlet|Wandcontactdoos airconditioning|Air conditioner outlet
+ceiling-light|Plafondlamp|Ceiling light
+distribution-board|Groepenkast|Distribution board
+doorbell|Deurbel|Doorbell
+downlight|Inbouwspot|Downlight
+fluorescent|TL-armatuur|Fluorescent light
+junction-box|Lasdoos|Junction box
+outlet-double|Wandcontactdoos, dubbel|Outlet, double
+outlet-earthed|Wandcontactdoos met aarde|Outlet, earthed
+outlet|Wandcontactdoos|Outlet
+phone-outlet|Telefoonaansluiting|Phone outlet
+switch-3way|Wisselschakelaar|Three-way switch
+switch|Schakelaar|Switch
+tv-outlet|TV-aansluiting|TV outlet
+au-electrical
+ceiling-fan|Plafondventilator|Ceiling fan
+data-outlet|Data-aansluiting|Data outlet
+downlight|Inbouwspot|Downlight
+exhaust-fan|Afzuigventilator|Exhaust fan
+fan-isolator|Werkschakelaar ventilator|Fan isolator
+gpo-double|Wandcontactdoos, dubbel|General purpose outlet, double
+gpo-single|Wandcontactdoos, enkel|General purpose outlet, single
+gpo-weatherproof|Wandcontactdoos, weerbestendig|General purpose outlet, weatherproof
+light-point|Lichtpunt|Light point
+smoke-alarm|Rookmelder|Smoke alarm
+switch-2way|Wisselschakelaar|Two-way switch
+switch|Schakelaar|Switch
+switchboard|Groepenkast|Switchboard

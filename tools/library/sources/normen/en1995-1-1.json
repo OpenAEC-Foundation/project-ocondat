@@ -1,0 +1,1166 @@
+{
+ "formulas": [
+  {
+   "id": "en1995-1-1-2-2-2-verschuivingsmodulus-ugt",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Verschuivingsmodulus in de uiterste grenstoestand K_u (2.1)",
+    "en": "Slip modulus in the ultimate limit state K_u (2.1)"
+   },
+   "bron": "NEN-EN 1995-1-1 2.2.2(2) (2.1)",
+   "uitleg": {
+    "nl": "In de uiterste grenstoestand rekent een verbinding met twee derde van de verschuivingsmodulus K_ser uit 7.1.",
+    "en": "In the ultimate limit state a connection is calculated with two thirds of the slip modulus K_ser of 7.1."
+   },
+   "code": "K_ser = 4490 N/mm\nK_u = 2/3*K_ser', (2.1)'"
+  },
+  {
+   "id": "en1995-1-1-2-3-2-1-kmod-verbinding",
+   "groep": "en1995",
+   "naam": {
+    "nl": "k_mod van een verbinding tussen twee materialen (2.6)",
+    "en": "k_mod of a connection between two materials (2.6)"
+   },
+   "bron": "NEN-EN 1995-1-1 2.3.2.1(2) (2.6)",
+   "uitleg": {
+    "nl": "Verbindt een verbinding twee houtachtige delen met een verschillend gedrag in de tijd, dan geldt het meetkundig gemiddelde van hun modificatiefactoren.",
+    "en": "When a connection joins two timber-based parts with different time-dependent behaviour, the geometric mean of their modification factors applies."
+   },
+   "code": "k_mod,1 = 0.8\nk_mod,2 = 0.65\nk_mod = sqrt(k_mod,1*k_mod,2)', (2.6)'"
+  },
+  {
+   "id": "en1995-1-1-2-3-2-2-stijfheid-eindwaarde-bgt",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Eindwaarden van de stijfheid in de bruikbaarheidsgrenstoestand (2.7 tot 2.9)",
+    "en": "Final stiffness values in the serviceability limit state (2.7 to 2.9)"
+   },
+   "bron": "NEN-EN 1995-1-1 2.3.2.2(1) (2.7), (2.8), (2.9)",
+   "uitleg": {
+    "nl": "Bij delen met verschillend kruipgedrag volgt de vervorming op lange duur uit de gemiddelde stijfheden gedeeld door (1 + k_def); k_def uit tabel 3.2.",
+    "en": "For parts with different creep behaviour the long-term deformation follows from the mean stiffnesses divided by (1 + k_def); k_def from table 3.2."
+   },
+   "code": "E_mean = 11000 N/mm^2\nG_mean = 690 N/mm^2\nK_ser = 4490 N/mm\nk_def = 0.6\nE_mean,fin = E_mean/(1 + k_def)', (2.7)'\nG_mean,fin = G_mean/(1 + k_def)', (2.8)'\nK_ser,fin = K_ser/(1 + k_def)', (2.9)'"
+  },
+  {
+   "id": "en1995-1-1-2-3-2-2-stijfheid-eindwaarde-ugt",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Eindwaarden van de stijfheid in de uiterste grenstoestand (2.10 tot 2.12)",
+    "en": "Final stiffness values in the ultimate limit state (2.10 to 2.12)"
+   },
+   "bron": "NEN-EN 1995-1-1 2.3.2.2(2) (2.10), (2.11), (2.12)",
+   "uitleg": {
+    "nl": "Beïnvloedt de stijfheidsverdeling de krachtsverdeling, dan worden de gemiddelde stijfheden gedeeld door (1 + ψ_2·k_def), met ψ_2 van de belasting die de grootste spanning geeft (1 voor een blijvende belasting).",
+    "en": "When the stiffness distribution affects the force distribution, the mean stiffnesses are divided by (1 + ψ_2·k_def), with ψ_2 of the action causing the largest stress (1 for a permanent action)."
+   },
+   "code": "E_mean = 11000 N/mm^2\nG_mean = 690 N/mm^2\nK_ser = 4490 N/mm\nk_def = 0.6\nψ_2 = 0.3\nE_mean,fin = E_mean/(1 + ψ_2*k_def)', (2.10)'\nG_mean,fin = G_mean/(1 + ψ_2*k_def)', (2.11)'\nK_ser,fin = K_ser/(1 + ψ_2*k_def)', (2.12)'"
+  },
+  {
+   "id": "en1995-1-1-2-3-2-2-kdef-verbinding",
+   "groep": "en1995",
+   "naam": {
+    "nl": "k_def van een verbinding (2.13)",
+    "en": "k_def of a connection (2.13)"
+   },
+   "bron": "NEN-EN 1995-1-1 2.3.2.2(3), (4) (2.13)",
+   "uitleg": {
+    "nl": "Voor een verbinding tussen delen met hetzelfde kruipgedrag wordt k_def verdubbeld; bij twee verschillende materialen geldt tweemaal het meetkundig gemiddelde.",
+    "en": "For a connection between parts with the same creep behaviour k_def is doubled; for two different materials twice the geometric mean applies."
+   },
+   "code": "k_def,1 = 0.6\nk_def,2 = 2.25\nk_def,gelijk = 2*k_def,1\nk_def,ongelijk = 2*sqrt(k_def,1*k_def,2)', (2.13)'"
+  },
+  {
+   "id": "en1995-1-1-2-4-1-rekenwaarde-stijfheid",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Rekenwaarde van de stijfheid E_d en G_d (2.15, 2.16)",
+    "en": "Design value of stiffness E_d and G_d (2.15, 2.16)"
+   },
+   "bron": "NEN-EN 1995-1-1 2.4.1(2) (2.15), (2.16)",
+   "uitleg": {
+    "nl": "De rekenwaarde van een stijfheidseigenschap is de gemiddelde waarde gedeeld door γ_M (tabel 2.3); nodig voor een tweede-ordeberekening.",
+    "en": "The design value of a stiffness property is the mean value divided by γ_M (table 2.3); needed for a second-order analysis."
+   },
+   "code": "E_mean = 11000 N/mm^2\nG_mean = 690 N/mm^2\nγ_M = 1.3\nE_d = E_mean/γ_M', (2.15)'\nG_d = G_mean/γ_M', (2.16)'"
+  },
+  {
+   "id": "en1995-1-1-3-2-houten-heipaal",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Houten heipaal: druk evenwijdig aan de vezel (NB.1, NB.2, NB.6.1)",
+    "en": "Timber foundation pile: compression parallel to the grain (NB.1, NB.2, NB.6.1)"
+   },
+   "bron": "NEN-EN 1995-1-1 3.2(7) (NB.1), (NB.2); 6.1.4(2) (NB.6.1)",
+   "uitleg": {
+    "nl": "Regel van de Nederlandse nationale bijlage: de drukspanning in een houten heipaal blijft onder 9,8 N/mm² bij combinatie (6.10a) en onder 11,5 N/mm² bij (6.10b) van NEN-EN 1990; daarin zit k_sys = 1,1 al. Algemeen geldt onder een stijf bouwwerk met minstens drie palen σ_c,0,d ≤ k_sys·f_c,0,d.",
+    "en": "Rule of the Dutch national annex: the compressive stress in a timber pile stays below 9.8 N/mm² for combination (6.10a) and below 11.5 N/mm² for (6.10b) of EN 1990; k_sys = 1.1 is already included. In general, under a stiff structure with at least three piles, σ_c,0,d ≤ k_sys·f_c,0,d."
+   },
+   "code": "σ_c,0,d,a = 8.5 N/mm^2\nσ_c,0,d,b = 10.2 N/mm^2\nf_c,0,d = 9.6 N/mm^2\nk_sys = 1.1\nUC_a = σ_c,0,d,a/(9.8 N/mm^2)', (NB.1)'\nUC_b = σ_c,0,d,b/(11.5 N/mm^2)', (NB.2)'\nUC_sys = σ_c,0,d,b/(k_sys*f_c,0,d)', (NB.6.1)'"
+  },
+  {
+   "id": "en1995-1-1-3-4-kh-kl-lvl",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Hoogtefactor k_h en lengtefactor k_l voor LVL (3.3, 3.4)",
+    "en": "Depth factor k_h and length factor k_l for LVL (3.3, 3.4)"
+   },
+   "bron": "NEN-EN 1995-1-1 3.4(3), (4) (3.3), (3.4)",
+   "uitleg": {
+    "nl": "Voor LVL is de referentiehoogte bij buiging 300 mm en de referentielengte bij trek 3000 mm; de exponent s voor het volume-effect komt uit de productverklaring.",
+    "en": "For LVL the reference depth in bending is 300 mm and the reference length in tension 3000 mm; the size effect exponent s comes from the product declaration."
+   },
+   "code": "h = 400 mm\nl = 5000 mm\ns_vol = 0.12\nk_h = min((300 mm/h)^s_vol; 1.2)', (3.3)'\nk_l = min((3000 mm/l)^(s_vol/2); 1.1)', (3.4)'"
+  },
+  {
+   "id": "en1995-1-1-5-2-reductie-puntlast-vloerbalk",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Reductiefactor k_r voor een puntlast op een vloer- of dakbalk (NB.5.1)",
+    "en": "Reduction factor k_r for a point load on a floor or roof joist (NB.5.1)"
+   },
+   "bron": "NEN-EN 1995-1-1 5.2(5) (NB.5.1)",
+   "uitleg": {
+    "nl": "Regel van de Nederlandse nationale bijlage: de beplanking spreidt een geconcentreerde last, zodat één balk bij de buigtoets een deel k_r krijgt. a is de balkafstand, EI de buigstijfheid van de beplanking per meter breedte en EI_1 = 50 000 Nm²/m de referentie. Bij ribpanelen van hellende daken spreidt de last over 500/a_r + 1 ribben. Met k_r geldt k_sys = 1,0.",
+    "en": "Rule of the Dutch national annex: the decking spreads a concentrated load, so one joist takes a share k_r in the bending check. a is the joist spacing, EI the bending stiffness of the decking per metre width and EI_1 = 50 000 Nm²/m the reference. In ribbed panels of pitched roofs the load spreads over 500/a_r + 1 ribs. With k_r, k_sys = 1.0 applies."
+   },
+   "code": "a = 0.6 m\na_ref = 1 m\nEI = 4860 N*m\nEI_1 = 50000 N*m\nk_r = min(0.37 + 0.8*a/a_ref - EI/EI_1; 1)', (NB.5.1)'\na_r = 400 mm\nn_rib = 500 mm/a_r + 1"
+  },
+  {
+   "id": "en1995-1-1-5-4-4-imperfecties-raamwerk",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Scheefstand en vooruitbuiging van raamwerken en bogen (5.1, 5.2)",
+    "en": "Sway and bow imperfections of frames and arches (5.1, 5.2)"
+   },
+   "bron": "NEN-EN 1995-1-1 5.4.4(2) (5.1), (5.2)",
+   "uitleg": {
+    "nl": "Voor een tweede-ordeberekening krijgt de constructie een scheefstand φ (in radialen, h de hoogte of staaflengte) en elke staaf tussen de knopen een sinusvormige uitbuiging e_0.",
+    "en": "For a second-order analysis the structure gets a sway φ (in radians, h the height or member length) and every member between nodes a sinusoidal bow e_0."
+   },
+   "code": "h = 8 m\nl = 6 m\nφ = if(h ≤ 5 m; 0.005; 0.005*sqrt(5 m/h))', (5.1)'\ne_0 = 0.0025*l to mm', (5.2)'"
+  },
+  {
+   "id": "en1995-1-1-6-2-5-trek-onder-hoek",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Trek onder een hoek met de vezel: ontbinden (NB.6.2a, NB.6.2b)",
+    "en": "Tension at an angle to the grain: resolving (NB.6.2a, NB.6.2b)"
+   },
+   "bron": "NEN-EN 1995-1-1 6.2.5 (NB.6.2a), (NB.6.2b)",
+   "uitleg": {
+    "nl": "Regel van de Nederlandse nationale bijlage: een trekspanning onder hoek α wordt ontbonden in een deel evenwijdig aan en een deel loodrecht op de vezel; die twee worden daarna samen getoetst (NB.6.3).",
+    "en": "Rule of the Dutch national annex: a tensile stress at angle α is resolved into a part parallel and a part perpendicular to the grain; the two are then checked together (NB.6.3)."
+   },
+   "code": "σ_t,α,d = 2 N/mm^2\nα = 20 deg\nσ_t,0,d = σ_t,α,d*cos(α)^2', (NB.6.2a)'\nσ_t,90,d = σ_t,α,d*sin(α)^2', (NB.6.2b)'"
+  },
+  {
+   "id": "en1995-1-1-6-3-2-knik-twee-assen",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Knik om beide assen met buiging (6.21 tot 6.29)",
+    "en": "Buckling about both axes with bending (6.21 to 6.29)"
+   },
+   "bron": "NEN-EN 1995-1-1 6.3.2 (6.21) tot (6.29)",
+   "uitleg": {
+    "nl": "Relatieve slankheid en knikfactor voor de y-as en de z-as, en de twee toetsen met buiging om beide assen. β_c = 0,2 voor gezaagd hout en 0,1 voor gelamineerd hout en LVL; k_m = 0,7 voor een rechthoekige doorsnede. Bij λ_rel ≤ 0,3 om beide assen gelden (6.19) en (6.20).",
+    "en": "Relative slenderness and buckling factor for the y and z axes, and the two checks with bending about both axes. β_c = 0.2 for solid timber and 0.1 for glulam and LVL; k_m = 0.7 for a rectangular section. For λ_rel ≤ 0.3 about both axes (6.19) and (6.20) apply."
+   },
+   "code": "N_Ed = 60 kN\nM_y,Ed = 1.0 kN*m\nM_z,Ed = 0.3 kN*m\nb = 100 mm\nh = 200 mm\nL_cr,y = 4 m\nL_cr,z = 2.5 m\nf_c,0,k = 21 N/mm^2\nf_m,k = 24 N/mm^2\nE_0,05 = 7400 N/mm^2\nk_mod = 0.8\nγ_M = 1.3\nβ_c = 0.2\nk_m = 0.7\nf_c,0,d = k_mod*f_c,0,k/γ_M\nf_m,d = k_mod*f_m,k/γ_M\nλ_y = L_cr,y*sqrt(12)/h\nλ_z = L_cr,z*sqrt(12)/b\nλ_rel,y = λ_y/π*sqrt(f_c,0,k/E_0,05)', (6.21)'\nλ_rel,z = λ_z/π*sqrt(f_c,0,k/E_0,05)', (6.22)'\nk_y = 0.5*(1 + β_c*(λ_rel,y - 0.3) + λ_rel,y^2)', (6.27)'\nk_z = 0.5*(1 + β_c*(λ_rel,z - 0.3) + λ_rel,z^2)', (6.28)'\nk_c,y = 1/(k_y + sqrt(k_y^2 - λ_rel,y^2))', (6.25)'\nk_c,z = 1/(k_z + sqrt(k_z^2 - λ_rel,z^2))', (6.26)'\nσ_c,0,d = N_Ed/(b*h) to N/mm^2\nσ_m,y,d = M_y,Ed/(b*h^2/6) to N/mm^2\nσ_m,z,d = M_z,Ed/(h*b^2/6) to N/mm^2\nUC_y = σ_c,0,d/(k_c,y*f_c,0,d) + σ_m,y,d/f_m,d + k_m*σ_m,z,d/f_m,d', (6.23)'\nUC_z = σ_c,0,d/(k_c,z*f_c,0,d) + k_m*σ_m,y,d/f_m,d + σ_m,z,d/f_m,d', (6.24)'"
+  },
+  {
+   "id": "en1995-1-1-6-3-3-kritische-buigspanning",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Kritische buigspanning bij kip, algemene doorsnede (6.31)",
+    "en": "Critical bending stress for lateral torsional buckling, general section (6.31)"
+   },
+   "bron": "NEN-EN 1995-1-1 6.3.3(2) (6.31)",
+   "uitleg": {
+    "nl": "Kritische buigspanning uit de klassieke stabiliteitstheorie met de 5 %-stijfheden; G_0,05 mag als E_0,05/16 worden genomen. l_ef volgt uit tabel 6.1. Voor een rechthoek van naaldhout geldt de korte vorm (6.32).",
+    "en": "Critical bending stress from classical stability theory with the 5 % stiffness values; G_0,05 may be taken as E_0,05/16. l_ef follows from table 6.1. For a rectangular softwood section the short form (6.32) applies."
+   },
+   "code": "b = 75 mm\nh = 225 mm\nl_ef = 4 m\nE_0,05 = 7400 N/mm^2\nI_tor = 2.5e7 mm^4\nG_0,05 = E_0,05/16\nI_z = h*b^3/12\nW_y = b*h^2/6\nσ_m,crit = π*sqrt(E_0,05*I_z*G_0,05*I_tor)/(l_ef*W_y) to N/mm^2', (6.31)'"
+  },
+  {
+   "id": "en1995-1-1-6-3-3-kip-met-druk",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Kip met een drukkracht (6.35)",
+    "en": "Lateral torsional buckling with a compressive force (6.35)"
+   },
+   "bron": "NEN-EN 1995-1-1 6.3.3(6) (6.35)",
+   "uitleg": {
+    "nl": "Bij een moment om de sterke as samen met een drukkracht telt de buigterm kwadratisch en de drukterm lineair, met k_crit uit (6.34) en k_c,z uit (6.26).",
+    "en": "For a moment about the strong axis together with a compressive force the bending term counts squared and the compression term linearly, with k_crit from (6.34) and k_c,z from (6.26)."
+   },
+   "code": "σ_m,d = 8 N/mm^2\nf_m,d = 14.77 N/mm^2\nk_crit = 0.9\nσ_c,0,d = 2 N/mm^2\nf_c,0,d = 12.92 N/mm^2\nk_c,z = 0.45\nUC = (σ_m,d/(k_crit*f_m,d))^2 + σ_c,0,d/(k_c,z*f_c,0,d)', (6.35)'"
+  },
+  {
+   "id": "en1995-1-1-6-4-2-taps-eenzijdig",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Ligger met eenzijdig taps verlopende hoogte (6.37 tot 6.40)",
+    "en": "Single tapered beam (6.37 to 6.40)"
+   },
+   "bron": "NEN-EN 1995-1-1 6.4.2 (6.37) tot (6.40)",
+   "uitleg": {
+    "nl": "Aan de schuine rand staat de buigspanning onder een hoek α met de vezel; de buigsterkte wordt daar verlaagd met k_m,α, verschillend voor trek en druk langs de schuine rand. De formules volgen de Engelse tekst van de norm (met wortel), die volgens de aantekening bij de Nederlandse uitgave leidend is.",
+    "en": "At the tapered edge the bending stress acts at an angle α to the grain; the bending strength is reduced there by k_m,α, different for tension and compression along the tapered edge. The formulas follow the English text of the standard (with the square root), which the note in the Dutch edition calls leading."
+   },
+   "code": "M_d = 60 kN*m\nb = 140 mm\nh = 600 mm\nα = 5 deg\nf_m,d = 17.92 N/mm^2\nf_v,d = 2.24 N/mm^2\nf_t,90,d = 0.32 N/mm^2\nf_c,90,d = 1.6 N/mm^2\nσ_m,α,d = 6*M_d/(b*h^2) to N/mm^2', (6.37)'\nk_m,α,t = 1/sqrt(1 + (f_m,d/(0.75*f_v,d)*tan(α))^2 + (f_m,d/f_t,90,d*tan(α)^2)^2)', (6.39)'\nk_m,α,c = 1/sqrt(1 + (f_m,d/(1.5*f_v,d)*tan(α))^2 + (f_m,d/f_c,90,d*tan(α)^2)^2)', (6.40)'\nUC_trek = σ_m,α,d/(k_m,α,t*f_m,d)', (6.38)'\nUC_druk = σ_m,α,d/(k_m,α,c*f_m,d)', (6.38)'"
+  },
+  {
+   "id": "en1995-1-1-6-4-3-topzone-buiging",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Topzone van een zadeldak- of gebogen ligger: buiging (6.41 tot 6.49)",
+    "en": "Apex zone of a pitched cambered or curved beam: bending (6.41 to 6.49)"
+   },
+   "bron": "NEN-EN 1995-1-1 6.4.3(3) tot (5) (6.41) tot (6.49)",
+   "uitleg": {
+    "nl": "Buigspanning in de nok met de vormfactor k_l uit de nokhoek α_ap en de verhouding h_ap/r, getoetst aan k_r·f_m,d. k_r verlaagt de sterkte voor het buigen van de lamellen (dikte t) bij r_in/t < 240; voor een ligger met tweezijdig hoogteverloop is k_r = 1. Alleen voor gelamineerd hout en LVL.",
+    "en": "Bending stress at the apex with the shape factor k_l from the apex angle α_ap and the ratio h_ap/r, checked against k_r·f_m,d. k_r reduces the strength for bending of the laminations (thickness t) when r_in/t < 240; for a double tapered beam k_r = 1. Only for glulam and LVL."
+   },
+   "code": "M_ap,d = 150 kN*m\nb = 160 mm\nh_ap = 1200 mm\nr_in = 15 m\nα_ap = 10 deg\nt = 33 mm\nf_m,d = 17.92 N/mm^2\nk_1 = 1 + 1.4*tan(α_ap) + 5.4*tan(α_ap)^2', (6.44)'\nk_2 = 0.35 - 8*tan(α_ap)', (6.45)'\nk_3 = 0.6 + 8.3*tan(α_ap) - 7.8*tan(α_ap)^2', (6.46)'\nk_4 = 6*tan(α_ap)^2', (6.47)'\nr = r_in + 0.5*h_ap', (6.48)'\nk_l = k_1 + k_2*(h_ap/r) + k_3*(h_ap/r)^2 + k_4*(h_ap/r)^3', (6.43)'\nσ_m,d = k_l*6*M_ap,d/(b*h_ap^2) to N/mm^2', (6.42)'\nk_r = if(r_in/t ≥ 240; 1; 0.76 + 0.001*r_in/t)', (6.49)'\nUC = σ_m,d/(k_r*f_m,d)', (6.41)'"
+  },
+  {
+   "id": "en1995-1-1-6-4-3-topzone-trek-loodrecht",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Topzone: trek loodrecht op de vezel (6.50 tot 6.59)",
+    "en": "Apex zone: tension perpendicular to the grain (6.50 to 6.59)"
+   },
+   "bron": "NEN-EN 1995-1-1 6.4.3(6) tot (8) (6.50) tot (6.54), (6.56) tot (6.59)",
+   "uitleg": {
+    "nl": "Dwarstrek in de nok uit het nokmoment (6.54, voorgeschreven door de Nederlandse nationale bijlage), getoetst aan k_dis·k_vol·f_t,90,d, ook samen met afschuiving. k_dis = 1,4 voor liggers met tweezijdig hoogteverloop en gebogen liggers, 1,7 voor zadeldakliggers; k_vol = (V_0/V)^0,2 voor gelamineerd hout en LVL met V_0 = 0,01 m³ en V hoogstens 2/3 van het liggervolume. Voor f_t,90,d geldt k_mod uit tabel NB.1.",
+    "en": "Tension perpendicular to the grain at the apex from the apex moment (6.54, prescribed by the Dutch national annex), checked against k_dis·k_vol·f_t,90,d, also together with shear. k_dis = 1.4 for double tapered and curved beams, 1.7 for pitched cambered beams; k_vol = (V_0/V)^0.2 for glulam and LVL with V_0 = 0.01 m³ and V at most 2/3 of the beam volume. For f_t,90,d k_mod of table NB.1 applies."
+   },
+   "code": "M_ap,d = 150 kN*m\nb = 160 mm\nh_ap = 1200 mm\nr_in = 15 m\nα_ap = 10 deg\nV_ap = 0.9 m^3\nV_b = 2.5 m^3\nk_dis = 1.7\nf_t,90,d = 0.26 N/mm^2\nτ_d = 0.15 N/mm^2\nf_v,d = 2.24 N/mm^2\nk_5 = 0.2*tan(α_ap)', (6.57)'\nk_6 = 0.25 - 1.5*tan(α_ap) + 2.6*tan(α_ap)^2', (6.58)'\nk_7 = 2.1*tan(α_ap) - 4*tan(α_ap)^2', (6.59)'\nr = r_in + 0.5*h_ap', (6.48)'\nk_p = k_5 + k_6*(h_ap/r) + k_7*(h_ap/r)^2', (6.56)'\nσ_t,90,d = k_p*6*M_ap,d/(b*h_ap^2) to N/mm^2', (6.54)'\nV_0 = 0.01 m^3\nk_vol = (V_0/min(V_ap; 2/3*V_b))^0.2', (6.51)'\nUC_t90 = σ_t,90,d/(k_dis*k_vol*f_t,90,d)', (6.50)'\nUC_combi = τ_d/f_v,d + σ_t,90,d/(k_dis*k_vol*f_t,90,d)', (6.53)'"
+  },
+  {
+   "id": "en1995-1-1-6-4-4-vingerlas-rechte-ligger",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Rechte ligger met een vingerlas over de volle doorsnede (NB.6.4 tot NB.6.10)",
+    "en": "Straight beam with a large finger joint (NB.6.4 to NB.6.10)"
+   },
+   "bron": "NEN-EN 1995-1-1 6.4.4 (NB.6.4) tot (NB.6.10)",
+   "uitleg": {
+    "nl": "Regel van de Nederlandse nationale bijlage: ter plaatse van een vingerlas over de volle doorsnede telt 80 % van de trek- en buigsterkte en 90 % van de druksterkte; trek en buiging worden lineair opgeteld.",
+    "en": "Rule of the Dutch national annex: at a large finger joint 80 % of the tensile and bending strength and 90 % of the compressive strength count; tension and bending are added linearly."
+   },
+   "code": "F_t,0,d = 40 kN\nF_c,0,d = 50 kN\nM_d = 20 kN*m\nb = 140 mm\nh = 400 mm\nf_t,0,d = 12.48 N/mm^2\nf_m,0,d = 17.92 N/mm^2\nf_c,0,d = 16.96 N/mm^2\nσ_t,0,d = F_t,0,d/(b*h) to N/mm^2', (NB.6.5)'\nUC_t = σ_t,0,d/(0.8*f_t,0,d)', (NB.6.4)'\nσ_m,0,d = 6*M_d/(b*h^2) to N/mm^2', (NB.6.7)'\nUC_m = σ_m,0,d/(0.8*f_m,0,d)', (NB.6.6)'\nσ_c,0,d = F_c,0,d/(b*h) to N/mm^2', (NB.6.9)'\nUC_c = σ_c,0,d/(0.9*f_c,0,d)', (NB.6.8)'\nUC_tm = σ_t,0,d/(0.8*f_t,0,d) + σ_m,0,d/(0.8*f_m,0,d)', (NB.6.10)'"
+  },
+  {
+   "id": "en1995-1-1-6-5-2-uitkeping-bij-oplegging",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Ligger met een uitkeping bij de oplegging (6.60 tot 6.63)",
+    "en": "Beam with a notch at the support (6.60 to 6.63)"
+   },
+   "bron": "NEN-EN 1995-1-1 6.5.2 (6.60) tot (6.63)",
+   "uitleg": {
+    "nl": "Schuifspanning op de resthoogte h_ef, getoetst aan k_v·f_v,d. Bij een uitkeping aan de kant van de oplegging volgt k_v uit de helling i van de uitkeping (0 bij een haakse keep), de afstand x van de oplegreactie tot de hoek en α = h_ef/h, met h in mm; k_n = 5 voor gezaagd hout, 6,5 voor gelamineerd hout en 4,5 voor LVL. Bij een uitkeping aan de andere kant is k_v = 1.",
+    "en": "Shear stress on the remaining depth h_ef, checked against k_v·f_v,d. For a notch on the support side k_v follows from the notch inclination i (0 for a square notch), the distance x from the support reaction to the corner and α = h_ef/h, with h in mm; k_n = 5 for solid timber, 6.5 for glulam and 4.5 for LVL. For a notch on the opposite side k_v = 1."
+   },
+   "code": "V_d = 8 kN\nb = 75 mm\nh = 225 mm\nh_ef = 150 mm\nx = 60 mm\ni_k = 0\nk_n = 5\nk_cr = 1.0\nf_v,d = 2.46 N/mm^2\nb_ef = k_cr*b', (6.13a)'\nα = h_ef/h\nh_mm = h/mm\nk_v = min(1; k_n*(1 + 1.1*i_k^1.5/sqrt(h_mm))/(sqrt(h_mm)*(sqrt(α*(1 - α)) + 0.8*x/h*sqrt(1/α - α^2))))', (6.62)'\nτ_d = 1.5*V_d/(b_ef*h_ef) to N/mm^2\nUC = τ_d/(k_v*f_v,d)', (6.60)'"
+  },
+  {
+   "id": "en1995-1-1-6-6-systeemsterkte",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Systeemsterktefactor k_sys",
+    "en": "System strength factor k_sys"
+   },
+   "bron": "NEN-EN 1995-1-1 6.6(2)",
+   "uitleg": {
+    "nl": "Liggen gelijke delen op gelijke afstand en verdeelt een doorgaande beplating of belatting de last naar de buren, dan mag de sterkte met k_sys = 1,1 worden vermenigvuldigd. Voor gelamineerde dekken volgt k_sys uit figuur 6.12.",
+    "en": "When equal members lie at equal spacing and a continuous decking or battens distribute the load to the neighbours, the strength may be multiplied by k_sys = 1.1. For laminated decks k_sys follows from figure 6.12."
+   },
+   "code": "f_m,d = 14.77 N/mm^2\nk_sys = 1.1\nf_m,d,sys = k_sys*f_m,d"
+  },
+  {
+   "id": "en1995-1-1-7-1-kser-stiftvormig",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Verschuivingsmodulus K_ser van stiftvormige verbindingsmiddelen (tabel 7.1, 7.1)",
+    "en": "Slip modulus K_ser of dowel-type fasteners (table 7.1, 7.1)"
+   },
+   "bron": "NEN-EN 1995-1-1 7.1(1) tot (3), tabel 7.1 (7.1)",
+   "uitleg": {
+    "nl": "K_ser per snede per verbindingsmiddel in N/mm, met ρ_m in kg/m³ en d in mm: stiften, bouten, schroeven en voorgeboorde nagels; nagels zonder voorboren; nieten. Bij twee houtsoorten geldt het meetkundig gemiddelde van de dichtheden; voor staal op hout of beton op hout mag K_ser worden verdubbeld. De speling van een boutgat komt er apart bij.",
+    "en": "K_ser per shear plane per fastener in N/mm, with ρ_m in kg/m³ and d in mm: dowels, bolts, screws and predrilled nails; nails without predrilling; staples. For two timbers the geometric mean of the densities applies; for steel-to-timber or concrete-to-timber K_ser may be doubled. The clearance of a bolt hole is added separately."
+   },
+   "code": "ρ_m,1 = 420 kg/m^3\nρ_m,2 = 420 kg/m^3\nd = 12 mm\nρ_m = sqrt(ρ_m,1*ρ_m,2)', (7.1)'\nρ_n = ρ_m/(kg/m^3)\nd_n = d/mm\nK_ser,stift = ρ_n^1.5*d_n/23*1 N/mm\nK_ser,nagel = ρ_n^1.5*d_n^0.8/30*1 N/mm\nK_ser,niet = ρ_n^1.5*d_n^0.8/80*1 N/mm\nK_ser,staal = 2*K_ser,stift"
+  },
+  {
+   "id": "en1995-1-1-7-1-kser-deuvels",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Verschuivingsmodulus K_ser van ringdeuvels, plaatdeuvels en kramplaten (tabel 7.1)",
+    "en": "Slip modulus K_ser of split ring, shear plate and toothed-plate connectors (table 7.1)"
+   },
+   "bron": "NEN-EN 1995-1-1 7.1(1), tabel 7.1",
+   "uitleg": {
+    "nl": "K_ser per snede per deuvel in N/mm, met ρ_m in kg/m³ en de deuveldiameter d_c in mm: ring- en plaatdeuvels en kramplaten C10 en C11 met ρ_m·d_c/2, kramplaten C1 tot en met C9 met 1,5·ρ_m·d_c/4.",
+    "en": "K_ser per shear plane per connector in N/mm, with ρ_m in kg/m³ and the connector diameter d_c in mm: split ring and shear plate connectors and toothed plates C10 and C11 with ρ_m·d_c/2, toothed plates C1 to C9 with 1.5·ρ_m·d_c/4."
+   },
+   "code": "ρ_m = 420 kg/m^3\nd_c = 80 mm\nρ_n = ρ_m/(kg/m^3)\nd_n = d_c/mm\nK_ser,ring = ρ_n*d_n/2*1 N/mm\nK_ser,kramplaat = 1.5*ρ_n*d_n/4*1 N/mm"
+  },
+  {
+   "id": "en1995-1-1-7-1-stuik-ambachtelijke-verbinding",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Stuik in een ambachtelijke verbinding (NB.7.1a, NB.7.1b)",
+    "en": "Compression set in a carpentry joint (NB.7.1a, NB.7.1b)"
+   },
+   "bron": "NEN-EN 1995-1-1 7.1(4), (5) (NB.7.1a), (NB.7.1b)",
+   "uitleg": {
+    "nl": "Regel van de Nederlandse nationale bijlage: de stuik in een tand- of hielverbinding volgt uit de normaalkracht, de draagkracht van de verbinding en een fictieve stuik bij bezwijken van 0,001·h met minstens 1 mm. Voor nagels in kops hout en schuine nageling geldt een elastische verschuiving van 0,8 mm.",
+    "en": "Rule of the Dutch national annex: the set in a step or heel joint follows from the axial force, the resistance of the joint and a notional set at failure of 0.001·h with at least 1 mm. For nails in end grain and slant nailing an elastic slip of 0.8 mm applies."
+   },
+   "code": "N_c,d = 30 kN\nN_c,u,d = 60 kN\nh = 150 mm\nk_def = 0.6\nu_u = max(0.001*h; 1 mm)\nU_d = N_c,u,d/u_u to kN/mm', (NB.7.1b)'\nu_d = N_c,d/U_d*(1 + k_def) to mm', (NB.7.1a)'"
+  },
+  {
+   "id": "en1995-1-1-7-2-netto-doorbuiging",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Netto doorbuiging in de eindtoestand w_net,fin (7.2)",
+    "en": "Net final deflection w_net,fin (7.2)"
+   },
+   "bron": "NEN-EN 1995-1-1 7.2(2) (7.2)",
+   "uitleg": {
+    "nl": "De doorbuiging onder de rechte lijn tussen de opleggingen is de ogenblikkelijke doorbuiging plus de kruip min de zeeg. De grenswaarden staan in de nationale bijlage bij NEN-EN 1990.",
+    "en": "The deflection below the straight line between the supports is the instantaneous deflection plus creep minus the precamber. The limits are in the Dutch national annex to EN 1990."
+   },
+   "code": "w_inst = 12 mm\nw_creep = 5 mm\nw_c = 6 mm\nw_fin = w_inst + w_creep\nw_net,fin = w_fin - w_c', (7.2)'"
+  },
+  {
+   "id": "en1995-1-1-7-3-3-vloertrilling-eisen",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Trillingen van een woningvloer: doorbuiging en impulssnelheid (7.3, 7.4, 7.6, 7.7)",
+    "en": "Vibration of a residential floor: deflection and impulse velocity (7.3, 7.4, 7.6, 7.7)"
+   },
+   "bron": "NEN-EN 1995-1-1 7.3.3(2), (5) (7.3), (7.4), (7.6), (7.7)",
+   "uitleg": {
+    "nl": "Voor een vloer met f_1 > 8 Hz: de doorbuiging onder 1 kN blijft onder a en de snelheid na een eenheidsimpuls onder b^(f_1·ζ − 1). De Nederlandse nationale bijlage stelt a = 1 mm/kN en b = 120; ζ = 0,01. n_40 is het aantal trilvormen onder 40 Hz. m_A in kg/m², afmetingen in m, EI in Nm²/m; v in m/(Ns²).",
+    "en": "For a floor with f_1 > 8 Hz: the deflection under 1 kN stays below a and the velocity after a unit impulse below b^(f_1·ζ − 1). The Dutch national annex sets a = 1 mm/kN and b = 120; ζ = 0.01. n_40 is the number of modes below 40 Hz. m_A in kg/m², dimensions in m, EI in Nm²/m; v in m/(Ns²)."
+   },
+   "code": "l = 4.5 m\nb_vl = 6 m\nm_A = 60 kg/m^2\nEI_l = 1.3e6 N*m\nEI_b = 2.5e4 N*m\nf_1 = 11.4 Hz\nw_1kN = 0.8 mm\nζ = 0.01\na_eis = 1 mm\nb_eis = 120\nUC_w = w_1kN/a_eis', (7.3)'\nn_40 = (((40 Hz/f_1)^2 - 1)*(b_vl/l)^4*EI_l/EI_b)^0.25', (7.7)'\nv = 4*(0.4 + 0.6*n_40)/(m_A*b_vl*l/kg + 200)', (7.6)'\nv_max = b_eis^(f_1*ζ/Hz - 1)', (7.4)'\nUC_v = v/v_max"
+  },
+  {
+   "id": "en1995-1-1-8-1-4-splijten-kracht-onder-hoek",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Splijten bij een kracht onder een hoek met de vezel (8.2 tot 8.5)",
+    "en": "Splitting by a force at an angle to the grain (8.2 to 8.5)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.1.4 (8.2) tot (8.5)",
+   "uitleg": {
+    "nl": "De grootste dwarskracht naast de verbinding blijft onder de splijtsterkte van naaldhout. h_e is de afstand van de belaste rand tot het verste verbindingsmiddel, b de dikte en h de hoogte van het hout, in mm; F_90,Rk in N. Voor metalen hechtplaten geldt w = max((w_pl/100)^0,35; 1), anders w = 1.",
+    "en": "The largest shear force next to the connection stays below the splitting capacity of softwood. h_e is the distance from the loaded edge to the furthest fastener, b the thickness and h the depth of the timber, in mm; F_90,Rk in N. For punched metal plate fasteners w = max((w_pl/100)^0.35; 1), otherwise w = 1."
+   },
+   "code": "F_v,Ed,1 = 6 kN\nF_v,Ed,2 = 4 kN\nb = 75 mm\nh = 225 mm\nh_e = 150 mm\nhechtplaat = 0\nw_pl = 100 mm\nk_mod = 0.8\nγ_M = 1.3\nw = if(hechtplaat ≡ 1; max((w_pl/(100 mm))^0.35; 1); 1)', (8.5)'\nF_90,Rk = 14*(b/mm)*w*sqrt((h_e/mm)/(1 - h_e/h))*1 N to kN', (8.4)'\nF_90,Rd = k_mod*F_90,Rk/γ_M\nF_v,Ed = max(F_v,Ed,1; F_v,Ed,2)', (8.3)'\nUC = F_v,Ed/F_90,Rd', (8.2)'"
+  },
+  {
+   "id": "en1995-1-1-8-1-5-wisselende-kracht",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Verbinding met een wisselende trek- en drukkracht",
+    "en": "Connection with an alternating tensile and compressive force"
+   },
+   "bron": "NEN-EN 1995-1-1 8.1.5(2)",
+   "uitleg": {
+    "nl": "Wisselt een lang- of middellangdurende kracht tussen trek en druk, dan wordt de verbinding berekend op de ene kracht plus de helft van de andere.",
+    "en": "When a long-term or medium-term force alternates between tension and compression, the connection is designed for one force plus half the other."
+   },
+   "code": "F_t,Ed = 10 kN\nF_c,Ed = 6 kN\nF_t,ontwerp = F_t,Ed + 0.5*F_c,Ed\nF_c,ontwerp = F_c,Ed + 0.5*F_t,Ed"
+  },
+  {
+   "id": "en1995-1-1-8-2-2-koordeffect",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Begrenzing van het koordeffect",
+    "en": "Limit on the rope effect"
+   },
+   "bron": "NEN-EN 1995-1-1 8.2.2(2)",
+   "uitleg": {
+    "nl": "De bijdrage F_ax,Rk/4 mag niet groter zijn dan een deel van het Johansen-deel: 15 % voor ronde nagels en nieten, 25 % voor vierkante en geprofileerde nagels en voor bouten, 50 % voor andere nagels, 100 % voor schroeven en 0 % voor stiften. Is F_ax,Rk onbekend, dan is de bijdrage nul.",
+    "en": "The contribution F_ax,Rk/4 may not exceed a share of the Johansen part: 15 % for round nails and staples, 25 % for square and grooved nails and for bolts, 50 % for other nails, 100 % for screws and 0 % for dowels. When F_ax,Rk is unknown the contribution is zero."
+   },
+   "code": "F_Johansen = 5.2 kN\nF_ax,Rk = 8.0 kN\np_koord = 0.25\nF_koord = min(F_ax,Rk/4; p_koord*F_Johansen)\nF_v,Rk = F_Johansen + F_koord"
+  },
+  {
+   "id": "en1995-1-1-8-2-3-staal-hout-enkelsnedig",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Staal-op-hout, enkelsnedig: dunne en dikke staalplaat (8.9, 8.10)",
+    "en": "Steel-to-timber, single shear: thin and thick steel plate (8.9, 8.10)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.2.3(1), (3) (8.9), (8.10)",
+   "uitleg": {
+    "nl": "Draagkracht per snede per stift voor een dunne plaat (dikte ≤ 0,5·d, bezwijkvormen a en b) en een dikke plaat (dikte ≥ d, vormen c, d en e); daartussen lineair interpoleren. t_1 is de houtdikte of hechtlengte. Het koordeffect is begrensd volgens 8.2.2(2).",
+    "en": "Capacity per shear plane per fastener for a thin plate (thickness ≤ 0.5·d, failure modes a and b) and a thick plate (thickness ≥ d, modes c, d and e); linear interpolation in between. t_1 is the timber thickness or penetration depth. The rope effect is limited as in 8.2.2(2)."
+   },
+   "code": "f_h,k = 25.26 N/mm^2\nt_1 = 60 mm\nd = 12 mm\nM_y,Rk = 76745 N*mm\nF_ax,Rk = 0 kN\nt_s = 8 mm\nF_v,Rk,a = 0.4*f_h,k*t_1*d to kN\nF_v,Rk,b = 1.15*sqrt(2*M_y,Rk*f_h,k*d) + F_ax,Rk/4 to kN\nF_v,Rk,dun = min(F_v,Rk,a; F_v,Rk,b)', (8.9)'\nF_v,Rk,c = f_h,k*t_1*d to kN\nF_v,Rk,d = f_h,k*t_1*d*(sqrt(2 + 4*M_y,Rk/(f_h,k*d*t_1^2)) - 1) + F_ax,Rk/4 to kN\nF_v,Rk,e = 2.3*sqrt(M_y,Rk*f_h,k*d) + F_ax,Rk/4 to kN\nF_v,Rk,dik = min(F_v,Rk,c; F_v,Rk,d; F_v,Rk,e)', (8.10)'\nF_v,Rk = if(t_s ≤ 0.5*d; F_v,Rk,dun; if(t_s ≥ d; F_v,Rk,dik; F_v,Rk,dun + (F_v,Rk,dik - F_v,Rk,dun)*(t_s - 0.5*d)/(0.5*d)))"
+  },
+  {
+   "id": "en1995-1-1-8-2-3-staal-hout-staalplaat-midden",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Staal-op-hout, dubbelsnedig met de staalplaat in het midden (8.11)",
+    "en": "Steel-to-timber, double shear with a central steel plate (8.11)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.2.3(3) (8.11)",
+   "uitleg": {
+    "nl": "Draagkracht per snede per stift voor een ingelaten staalplaat van elke dikte, kleinste van de bezwijkvormen f, g en h; t_1 is de dikte van het zijhout.",
+    "en": "Capacity per shear plane per fastener for a slotted-in steel plate of any thickness, smallest of failure modes f, g and h; t_1 is the thickness of the side member."
+   },
+   "code": "f_h,1,k = 25.26 N/mm^2\nt_1 = 60 mm\nd = 12 mm\nM_y,Rk = 76745 N*mm\nF_ax,Rk = 0 kN\nF_v,Rk,f = f_h,1,k*t_1*d to kN\nF_v,Rk,g = f_h,1,k*t_1*d*(sqrt(2 + 4*M_y,Rk/(f_h,1,k*d*t_1^2)) - 1) + F_ax,Rk/4 to kN\nF_v,Rk,h = 2.3*sqrt(M_y,Rk*f_h,1,k*d) + F_ax,Rk/4 to kN\nF_v,Rk = min(F_v,Rk,f; F_v,Rk,g; F_v,Rk,h)', (8.11)'"
+  },
+  {
+   "id": "en1995-1-1-8-2-3-staal-hout-staalplaten-buiten",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Staal-op-hout, dubbelsnedig met staalplaten aan de buitenzijde (8.12, 8.13)",
+    "en": "Steel-to-timber, double shear with outer steel plates (8.12, 8.13)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.2.3(1), (3) (8.12), (8.13)",
+   "uitleg": {
+    "nl": "Draagkracht per snede per stift voor dunne platen (vormen j en k) en dikke platen (vormen l en m), met lineaire interpolatie voor een plaatdikte tussen 0,5·d en d; t_2 is de dikte van het middenhout.",
+    "en": "Capacity per shear plane per fastener for thin plates (modes j and k) and thick plates (modes l and m), with linear interpolation for a plate thickness between 0.5·d and d; t_2 is the thickness of the central timber member."
+   },
+   "code": "f_h,2,k = 25.26 N/mm^2\nt_2 = 90 mm\nd = 12 mm\nM_y,Rk = 76745 N*mm\nF_ax,Rk = 0 kN\nt_s = 8 mm\nF_v,Rk,j = 0.5*f_h,2,k*t_2*d to kN\nF_v,Rk,k = 1.15*sqrt(2*M_y,Rk*f_h,2,k*d) + F_ax,Rk/4 to kN\nF_v,Rk,dun = min(F_v,Rk,j; F_v,Rk,k)', (8.12)'\nF_v,Rk,m = 2.3*sqrt(M_y,Rk*f_h,2,k*d) + F_ax,Rk/4 to kN\nF_v,Rk,dik = min(F_v,Rk,j; F_v,Rk,m)', (8.13)'\nF_v,Rk = if(t_s ≤ 0.5*d; F_v,Rk,dun; if(t_s ≥ d; F_v,Rk,dik; F_v,Rk,dun + (F_v,Rk,dik - F_v,Rk,dun)*(t_s - 0.5*d)/(0.5*d)))"
+  },
+  {
+   "id": "en1995-1-1-8-3-1-1-nagel-voorgeboord-vierkant",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Nagel: stuiksterkte met voorboren en vloeimoment van een vierkante nagel (8.14, 8.16)",
+    "en": "Nail: embedment strength with predrilling and yield moment of a square nail (8.14, 8.16)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.3.1.1(4), (5) (8.14), (8.16)",
+   "uitleg": {
+    "nl": "Voor nagels tot 8 mm in voorgeboorde gaten is f_h,k = 0,082·(1 − 0,01·d)·ρ_k; voor vierkante en geprofileerde nagels is M_y,Rk = 0,45·f_u·d^2,6 (d in mm, ρ_k in kg/m³, f_u minstens 600 N/mm²). Voorboren is nodig bij ρ_k > 500 kg/m³ of d > 6 mm.",
+    "en": "For nails up to 8 mm in predrilled holes f_h,k = 0.082·(1 − 0.01·d)·ρ_k; for square and grooved nails M_y,Rk = 0.45·f_u·d^2.6 (d in mm, ρ_k in kg/m³, f_u at least 600 N/mm²). Predrilling is needed for ρ_k > 500 kg/m³ or d > 6 mm."
+   },
+   "code": "d = 5 mm\nρ_k = 350 kg/m^3\nf_u = 600 N/mm^2\nf_h,k = 0.082*(1 - 0.01*d/mm)*ρ_k/(kg/m^3)*1 N/mm^2', (8.16)'\nM_y,Rk = 0.45*(f_u/MPa)*(d/mm)^2.6*1 N*mm', (8.14)'"
+  },
+  {
+   "id": "en1995-1-1-8-3-1-1-effectief-aantal-nagels",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Effectief aantal nagels in een rij n_ef (8.1, 8.17)",
+    "en": "Effective number of nails in a row n_ef (8.1, 8.17)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.1.2(4), 8.3.1.1(8) (8.1), (8.17), tabel 8.1",
+   "uitleg": {
+    "nl": "Voor een rij van n nagels evenwijdig aan de vezel, niet verspringend geplaatst, geldt n_ef = n^k_ef; k_ef volgt uit tabel 8.1 naar de onderlinge afstand a_1 (1,0 bij a_1 ≥ 14·d, lager bij kleinere afstand). De rij draagt n_ef maal de sterkte van één nagel.",
+    "en": "For a row of n nails parallel to the grain, not staggered, n_ef = n^k_ef; k_ef follows from table 8.1 by the spacing a_1 (1.0 for a_1 ≥ 14·d, lower for smaller spacing). The row carries n_ef times the capacity of one nail."
+   },
+   "code": "n = 5\nk_ef = 0.85\nF_v,Rk = 0.9 kN\nn_ef = n^k_ef', (8.17)'\nF_v,ef,Rk = n_ef*F_v,Rk', (8.1)'"
+  },
+  {
+   "id": "en1995-1-1-8-3-1-2-voorboren-houtdikte",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Kleinste houtdikte zonder voorboren (8.18)",
+    "en": "Smallest timber thickness without predrilling (8.18)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.3.1.2(6), (7) (8.18)",
+   "uitleg": {
+    "nl": "Dunner hout dan t moet worden voorgeboord (d in mm, ρ_k in kg/m³). De Nederlandse nationale bijlage houdt deze formule ook aan voor houtsoorten die gevoelig zijn voor splijten.",
+    "en": "Timber thinner than t must be predrilled (d in mm, ρ_k in kg/m³). The Dutch national annex keeps this formula also for species sensitive to splitting."
+   },
+   "code": "d = 4 mm\nρ_k = 350 kg/m^3\nt_hout = 30 mm\nt_min = max(7*d; (13*d/mm - 30)*ρ_k/(400 kg/m^3)*1 mm)', (8.18)'\nvoorboren = if(t_hout < t_min; 1; 0)"
+  },
+  {
+   "id": "en1995-1-1-8-3-1-2-nagels-in-kops-hout",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Nagels in kops hout: voorwaarden van de nationale bijlage",
+    "en": "Nails in end grain: conditions of the Dutch national annex"
+   },
+   "bron": "NEN-EN 1995-1-1 8.3.1.2(4) NB",
+   "uitleg": {
+    "nl": "Regel van de Nederlandse nationale bijlage: nagels in kops hout mogen dwarskracht dragen als de hechtlengte minstens 12·d is, de nageldiameter hoogstens b/9, de onbelaste randafstand minstens 4,75·d en 19 mm, en de belaste randafstand en onderlinge afstand 8·d en minstens 30 mm. De sterkte volgt 8.2.2 zonder koordeffect.",
+    "en": "Rule of the Dutch national annex: nails in end grain may carry lateral load when the penetration is at least 12·d, the nail diameter at most b/9, the unloaded edge distance at least 4.75·d and 19 mm, and the loaded edge distance and spacing 8·d and at least 30 mm. The capacity follows 8.2.2 without rope effect."
+   },
+   "code": "d = 3.4 mm\nb = 71 mm\nt_2,min = 12*d\nd_max = b/9\na_4,c,min = max(4.75*d; 19 mm)\na_4,t,min = max(8*d; 30 mm)\na_2,min = max(8*d; 30 mm)"
+  },
+  {
+   "id": "en1995-1-1-8-3-1-2-afstanden-nagels",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Kleinste tussen-, eind- en randafstanden van nagels (tabel 8.2)",
+    "en": "Minimum spacings, end and edge distances of nails (table 8.2)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.3.1.2(5), tabel 8.2",
+   "uitleg": {
+    "nl": "Afstanden als veelvoud van d, naar de hoek α tussen kracht en vezel, de dichtheid en wel of niet voorboren (voorgeboord = 1). Voor a_3,t en a_4,t geldt de belaste kant. Bij plaat-op-hout mogen de tussenafstanden met 0,85 en bij staal-op-hout met 0,7 worden vermenigvuldigd.",
+    "en": "Distances as a multiple of d, by the angle α between force and grain, the density and with or without predrilling (voorgeboord = 1). a_3,t and a_4,t apply to the loaded side. For panel-to-timber the spacings may be multiplied by 0.85 and for steel-to-timber by 0.7."
+   },
+   "code": "d = 4 mm\nα = 30 deg\nρ_k = 350 kg/m^3\nvoorgeboord = 0\nca = abs(cos(α))\nsa = abs(sin(α))\nlicht = if(ρ_k ≤ 420 kg/m^3; 1; 0)\ndun = if(d < 5 mm; 1; 0)\na_1 = if(voorgeboord ≡ 1; (4 + ca)*d; if(licht ≡ 1; if(dun ≡ 1; (5 + 5*ca)*d; (5 + 7*ca)*d); (7 + 8*ca)*d))\na_2 = if(voorgeboord ≡ 1; (3 + sa)*d; if(licht ≡ 1; 5*d; 7*d))\na_3,t = if(voorgeboord ≡ 1; (7 + 5*ca)*d; if(licht ≡ 1; (10 + 5*ca)*d; (15 + 5*ca)*d))\na_3,c = if(voorgeboord ≡ 1; 7*d; if(licht ≡ 1; 10*d; 15*d))\na_4,t = if(voorgeboord ≡ 1; if(dun ≡ 1; (3 + 2*sa)*d; (3 + 4*sa)*d); if(licht ≡ 1; if(dun ≡ 1; (5 + 2*sa)*d; (5 + 5*sa)*d); if(dun ≡ 1; (7 + 2*sa)*d; (7 + 5*sa)*d)))\na_4,c = if(voorgeboord ≡ 1; 3*d; if(licht ≡ 1; 5*d; 7*d))"
+  },
+  {
+   "id": "en1995-1-1-8-3-1-3-stuiksterkte-plaat-nagels",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Stuiksterkte van plaatmateriaal bij nagels (8.20 tot 8.22)",
+    "en": "Embedment strength of panels for nails (8.20 to 8.22)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.3.1.3(3) (8.20), (8.21), (8.22)",
+   "uitleg": {
+    "nl": "Voor nagels met een kop van minstens 2·d: multiplex 0,11·ρ_k·d^−0,3, hardboard 30·d^−0,3·t^0,6, spaanplaat en OSB 65·d^−0,7·t^0,1 (d en plaatdikte t in mm, ρ_k in kg/m³, uitkomst in N/mm²).",
+    "en": "For nails with a head of at least 2·d: plywood 0.11·ρ_k·d^−0.3, hardboard 30·d^−0.3·t^0.6, particleboard and OSB 65·d^−0.7·t^0.1 (d and panel thickness t in mm, ρ_k in kg/m³, result in N/mm²)."
+   },
+   "code": "d = 3 mm\nt = 12 mm\nρ_k = 500 kg/m^3\nd_n = d/mm\nt_n = t/mm\nf_h,k,multiplex = 0.11*ρ_k/(kg/m^3)*d_n^(-0.3)*1 N/mm^2', (8.20)'\nf_h,k,hardboard = 30*d_n^(-0.3)*t_n^0.6*1 N/mm^2', (8.21)'\nf_h,k,spaanplaat = 65*d_n^(-0.7)*t_n^0.1*1 N/mm^2', (8.22)'"
+  },
+  {
+   "id": "en1995-1-1-8-3-1-5-stuiksterkte-gipsplaat",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Stuiksterkte van gipskarton- en gipsvezelplaat (NB.8.1, NB.8.2)",
+    "en": "Embedment strength of gypsum plasterboard and gypsum fibreboard (NB.8.1, NB.8.2)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.3.1.5(3), (4) (NB.8.1), (NB.8.2)",
+   "uitleg": {
+    "nl": "Regel van de Nederlandse nationale bijlage voor nagels en schroeven in gipsplaat (d en t in mm); voor gipsvezelplaat is het een bovengrens. Het koordeffect telt niet mee; de tussenafstand is 20·d tot 60·d en hoogstens 150 mm, de onbelaste randafstand minstens 7·d en de belaste 10·d.",
+    "en": "Rule of the Dutch national annex for nails and screws in gypsum boards (d and t in mm); for gypsum fibreboard it is an upper limit. The rope effect does not count; the spacing is 20·d to 60·d and at most 150 mm, the unloaded edge distance at least 7·d and the loaded one 10·d."
+   },
+   "code": "d = 3 mm\nt = 12.5 mm\nd_n = d/mm\nt_n = t/mm\nf_h,k,gipskarton = 3.9*d_n^(-0.6)*t_n^0.7*1 N/mm^2', (NB.8.1)'\nf_h,k,gipsvezel = 7*d_n^(-0.7)*t_n^0.9*1 N/mm^2', (NB.8.2)'\na_1,min = 20*d\na_1,max = min(60*d; 150 mm)\na_4,c,min = 7*d\na_4,t,min = 10*d"
+  },
+  {
+   "id": "en1995-1-1-8-3-2-uittreksterkte-gladde-nagel",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Uittreksterkte van een gladde nagel (8.24 tot 8.26)",
+    "en": "Withdrawal capacity of a smooth nail (8.24 to 8.26)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.3.2(4), (6), (7) (8.24), (8.25), (8.26)",
+   "uitleg": {
+    "nl": "Kleinste van uittrekken aan de puntzijde en doortrekken van de kop, met f_ax,k = 20·10⁻⁶·ρ_k² en f_head,k = 70·10⁻⁶·ρ_k² (ρ_k in kg/m³). De hechtlengte t_pen is minstens 8·d; onder 12·d wordt de uittreksterkte aan de puntzijde vermenigvuldigd met t_pen/(4·d) − 2. Gladde nagels mogen geen blijvende of langdurige trek dragen.",
+    "en": "Smallest of withdrawal at the point side and pull-through of the head, with f_ax,k = 20·10⁻⁶·ρ_k² and f_head,k = 70·10⁻⁶·ρ_k² (ρ_k in kg/m³). The penetration t_pen is at least 8·d; below 12·d the point-side withdrawal strength is multiplied by t_pen/(4·d) − 2. Smooth nails may not carry permanent or long-term tension."
+   },
+   "code": "d = 3.4 mm\nd_h = 7.5 mm\nt_pen = 45 mm\nt = 25 mm\nρ_k = 350 kg/m^3\nρ_n = ρ_k/(kg/m^3)\nf_ax,k = 20e-6*ρ_n^2*1 N/mm^2', (8.25)'\nf_head,k = 70e-6*ρ_n^2*1 N/mm^2', (8.26)'\nk_pen = if(t_pen ≥ 12*d; 1; max(t_pen/(4*d) - 2; 0))\nF_ax,Rk,a = k_pen*f_ax,k*d*t_pen to N\nF_ax,Rk,b = f_ax,k*d*t + f_head,k*d_h^2 to N\nF_ax,Rk = min(F_ax,Rk,a; F_ax,Rk,b)', (8.24)'"
+  },
+  {
+   "id": "en1995-1-1-8-3-2-uittreksterkte-geprofileerde-nagel",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Uittreksterkte van een geprofileerde nagel (8.23)",
+    "en": "Withdrawal capacity of a profiled nail (8.23)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.3.2(4), (7) (8.23)",
+   "uitleg": {
+    "nl": "Kleinste van uittrekken van het geprofileerde deel en doortrekken van de kop; f_ax,k en f_head,k komen uit proeven. De hechtlengte is minstens 6·d; onder 8·d wordt de uittreksterkte vermenigvuldigd met t_pen/(2·d) − 3.",
+    "en": "Smallest of withdrawal of the profiled part and pull-through of the head; f_ax,k and f_head,k come from tests. The penetration is at least 6·d; below 8·d the withdrawal strength is multiplied by t_pen/(2·d) − 3."
+   },
+   "code": "d = 3.4 mm\nd_h = 7.5 mm\nt_pen = 40 mm\nf_ax,k = 6 N/mm^2\nf_head,k = 12 N/mm^2\nk_pen = if(t_pen ≥ 8*d; 1; max(t_pen/(2*d) - 3; 0))\nF_ax,Rk,a = k_pen*f_ax,k*d*t_pen to N\nF_ax,Rk,b = f_head,k*d_h^2 to N\nF_ax,Rk = min(F_ax,Rk,a; F_ax,Rk,b)', (8.23)'"
+  },
+  {
+   "id": "en1995-1-1-8-3-3-axiaal-en-afschuiving",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Verbindingsmiddel op trek en afschuiving samen (8.27, 8.28)",
+    "en": "Fastener loaded axially and laterally together (8.27, 8.28)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.3.3(1), 8.7.3 (8.27), (8.28)",
+   "uitleg": {
+    "nl": "Voor gladde nagels worden de twee benuttingen lineair opgeteld; voor andere nagels en voor schroeven kwadratisch.",
+    "en": "For smooth nails the two utilisations are added linearly; for other nails and for screws quadratically."
+   },
+   "code": "F_ax,Ed = 0.10 kN\nF_ax,Rd = 0.23 kN\nF_v,Ed = 0.30 kN\nF_v,Rd = 0.55 kN\nUC_glad = F_ax,Ed/F_ax,Rd + F_v,Ed/F_v,Rd', (8.27)'\nUC_overig = (F_ax,Ed/F_ax,Rd)^2 + (F_v,Ed/F_v,Rd)^2', (8.28)'"
+  },
+  {
+   "id": "en1995-1-1-8-4-nieten",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Nieten: diameter, vloeimoment, stuiksterkte en sterkte (8.29, NB.8.3)",
+    "en": "Staples: diameter, yield moment, embedment strength and capacity (8.29, NB.8.3)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.4(2), (3), (5), (6), (9), (10) (8.29), (NB.8.3)",
+   "uitleg": {
+    "nl": "De diameter van een rechthoekig nietbeen is de wortel uit het product van de zijden. De Nederlandse nationale bijlage stelt M_y,Rk = 120·d³ per been (draad van minstens 800 N/mm²), f_h,k = 0,12·ρ_k·d^−0,3 en minstens 1,7 mm² doorsnede per been. Een niet draagt per snede zoveel als twee nagels van die diameter, maal 0,7 als de rug een hoek van 30° of minder met de vezel maakt. De rug is minstens 6·d, de hechtlengte 14·d.",
+    "en": "The diameter of a rectangular staple leg is the square root of the product of its sides. The Dutch national annex sets M_y,Rk = 120·d³ per leg (wire of at least 800 N/mm²), f_h,k = 0.12·ρ_k·d^−0.3 and at least 1.7 mm² cross-section per leg. A staple carries per shear plane as much as two nails of that diameter, times 0.7 when the crown makes an angle of 30° or less with the grain. The crown is at least 6·d, the penetration 14·d."
+   },
+   "code": "b_1 = 1.6 mm\nb_2 = 1.4 mm\nρ_k = 350 kg/m^3\nθ = 45 deg\nF_v,Rk,nagel = 0.4 kN\nd = sqrt(b_1*b_2)\nA_been = b_1*b_2\nM_y,Rk = 120*(d/mm)^3*1 N*mm', (8.29)'\nf_h,k = 0.12*ρ_k/(kg/m^3)*(d/mm)^(-0.3)*1 N/mm^2', (NB.8.3)'\nF_v,Rk,niet = if(θ > 30 deg; 2; 2*0.7)*F_v,Rk,nagel\nb_rug,min = 6*d\nt_2,min = 14*d"
+  },
+  {
+   "id": "en1995-1-1-8-4-afstanden-nieten",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Kleinste tussen-, eind- en randafstanden van nieten (tabel 8.3)",
+    "en": "Minimum spacings, end and edge distances of staples (table 8.3)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.4(8), tabel 8.3",
+   "uitleg": {
+    "nl": "Afstanden als veelvoud van d, met α de hoek tussen kracht en vezel en θ de hoek tussen de rug van de niet en de vezel.",
+    "en": "Distances as a multiple of d, with α the angle between force and grain and θ the angle between the staple crown and the grain."
+   },
+   "code": "d = 1.5 mm\nα = 0 deg\nθ = 45 deg\nca = abs(cos(α))\nsa = abs(sin(α))\na_1 = if(θ ≥ 30 deg; (10 + 5*ca)*d; (15 + 5*ca)*d)\na_2 = 15*d\na_3,t = (15 + 5*ca)*d\na_3,c = 15*d\na_4,t = (15 + 5*sa)*d\na_4,c = 10*d"
+  },
+  {
+   "id": "en1995-1-1-8-5-1-1-k90-houtsoort",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Stuiksterkte onder een hoek: k_90 voor naaldhout, LVL en loofhout (8.31, 8.33)",
+    "en": "Embedment strength at an angle: k_90 for softwood, LVL and hardwood (8.31, 8.33)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.5.1.1(2) (8.31), (8.33)",
+   "uitleg": {
+    "nl": "k_90 = 1,35 + 0,015·d voor naaldhout (soort = 1), 1,30 + 0,015·d voor LVL (2) en 0,90 + 0,015·d voor loofhout (3), d in mm; voor bouten tot 30 mm en voor stiften.",
+    "en": "k_90 = 1.35 + 0.015·d for softwood (soort = 1), 1.30 + 0.015·d for LVL (2) and 0.90 + 0.015·d for hardwood (3), d in mm; for bolts up to 30 mm and for dowels."
+   },
+   "code": "d = 16 mm\nsoort = 3\nf_h,0,k = 44.8 N/mm^2\nα = 90 deg\nk_90 = if(soort ≡ 1; 1.35; if(soort ≡ 2; 1.30; 0.90)) + 0.015*d/mm', (8.33)'\nf_h,α,k = f_h,0,k/(k_90*sin(α)^2 + cos(α)^2)', (8.31)'"
+  },
+  {
+   "id": "en1995-1-1-8-5-1-1-afstanden-bouten",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Kleinste tussen-, eind- en randafstanden van bouten (tabel 8.4)",
+    "en": "Minimum spacings, end and edge distances of bolts (table 8.4)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.5.1.1(3), tabel 8.4",
+   "uitleg": {
+    "nl": "Afstanden naar de hoek α tussen kracht en vezel. Het onbelaste eind is (1 + 6·|sin α|)·d met minstens 4·d; het belaste eind 7·d en minstens 80 mm.",
+    "en": "Distances by the angle α between force and grain. The unloaded end is (1 + 6·|sin α|)·d with at least 4·d; the loaded end 7·d and at least 80 mm."
+   },
+   "code": "d = 12 mm\nα = 30 deg\nca = abs(cos(α))\nsa = abs(sin(α))\na_1 = (4 + ca)*d\na_2 = 4*d\na_3,t = max(7*d; 80 mm)\na_3,c = max((1 + 6*sa)*d; 4*d)\na_4,t = max((2 + 2*sa)*d; 3*d)\na_4,c = 3*d"
+  },
+  {
+   "id": "en1995-1-1-8-5-1-1-effectief-aantal-onder-hoek",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Effectief aantal bouten bij een kracht onder een hoek (8.34, 8.35)",
+    "en": "Effective number of bolts for a force at an angle (8.34, 8.35)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.5.1.1(4) (8.34), (8.35)",
+   "uitleg": {
+    "nl": "Evenwijdig aan de vezel geldt (8.34), loodrecht op de vezel telt elk verbindingsmiddel mee; voor een hoek ertussen wordt lineair geïnterpoleerd.",
+    "en": "Parallel to the grain (8.34) applies, perpendicular to the grain every fastener counts; for an angle in between linear interpolation is used."
+   },
+   "code": "n = 4\na_1 = 84 mm\nd = 12 mm\nα = 30 deg\nn_ef,0 = min(n; n^0.9*(a_1/(13*d))^0.25)', (8.34)'\nn_ef,90 = n', (8.35)'\nn_ef,α = n_ef,0 + (n_ef,90 - n_ef,0)*α/(90 deg)"
+  },
+  {
+   "id": "en1995-1-1-8-5-1-2-stuiksterkte-plaat-bouten",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Stuiksterkte van plaatmateriaal bij bouten (8.36, 8.37)",
+    "en": "Embedment strength of panels for bolts (8.36, 8.37)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.5.1.2 (8.36), (8.37)",
+   "uitleg": {
+    "nl": "Multiplex: 0,11·(1 − 0,01·d)·ρ_k; spaanplaat en OSB: 50·d^−0,6·t^0,2 (d en t in mm, ρ_k in kg/m³), voor elke hoek met de vezel van het dekfineer.",
+    "en": "Plywood: 0.11·(1 − 0.01·d)·ρ_k; particleboard and OSB: 50·d^−0.6·t^0.2 (d and t in mm, ρ_k in kg/m³), for any angle to the face grain."
+   },
+   "code": "d = 12 mm\nt = 18 mm\nρ_k = 500 kg/m^3\nf_h,k,multiplex = 0.11*(1 - 0.01*d/mm)*ρ_k/(kg/m^3)*1 N/mm^2', (8.36)'\nf_h,k,spaanplaat = 50*(d/mm)^(-0.6)*(t/mm)^0.2*1 N/mm^2', (8.37)'"
+  },
+  {
+   "id": "en1995-1-1-8-5-2-axiaal-belaste-bout",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Axiaal belaste bout: sterkte van de sluitring",
+    "en": "Axially loaded bolt: capacity of the washer"
+   },
+   "bron": "NEN-EN 1995-1-1 8.5.2(2), (3)",
+   "uitleg": {
+    "nl": "Onder de sluitring mag de druk op het hout 3,0·f_c,90,k zijn, hier op het ringvlak min het gat. Bij een staalplaat telt een ronde ring met een diameter van de kleinste van 12 maal de plaatdikte en 4·d. Daarnaast geldt de treksterkte van de bout.",
+    "en": "Under the washer the bearing stress on the timber may be 3.0·f_c,90,k, here on the washer area minus the hole. With a steel plate a round washer with a diameter of the smaller of 12 times the plate thickness and 4·d counts. The tensile capacity of the bolt applies as well."
+   },
+   "code": "d = 12 mm\nd_ring = 36 mm\nd_gat = 13 mm\nt_s = 6 mm\nf_c,90,k = 2.5 N/mm^2\nA_ring = π/4*(d_ring^2 - d_gat^2)\nF_ax,Rk,ring = 3.0*f_c,90,k*A_ring to kN\nd_plaat = min(12*t_s; 4*d)\nA_plaat = π/4*(d_plaat^2 - d_gat^2)\nF_ax,Rk,plaat = 3.0*f_c,90,k*A_plaat to kN"
+  },
+  {
+   "id": "en1995-1-1-8-6-afstanden-stiften",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Kleinste tussen-, eind- en randafstanden van stiften (tabel 8.5)",
+    "en": "Minimum spacings, end and edge distances of dowels (table 8.5)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.6(3), tabel 8.5",
+   "uitleg": {
+    "nl": "Afstanden naar de hoek α tussen kracht en vezel, voor stiften van 6 tot 30 mm. Het onbelaste eind is a_3,t·|sin α| met minstens 3,5·d en 40 mm.",
+    "en": "Distances by the angle α between force and grain, for dowels of 6 to 30 mm. The unloaded end is a_3,t·|sin α| with at least 3.5·d and 40 mm."
+   },
+   "code": "d = 12 mm\nα = 30 deg\nca = abs(cos(α))\nsa = abs(sin(α))\na_1 = (3 + 2*ca)*d\na_2 = 3*d\na_3,t = max(7*d; 80 mm)\na_3,c = max(a_3,t*sa; 3.5*d; 40 mm)\na_4,t = max((2 + 2*sa)*d; 3*d)\na_4,c = 3*d"
+  },
+  {
+   "id": "en1995-1-1-8-7-1-schroef-effectieve-diameter",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Schroef op afschuiving: effectieve diameter d_ef",
+    "en": "Laterally loaded screw: effective diameter d_ef"
+   },
+   "bron": "NEN-EN 1995-1-1 8.7.1(2) tot (5)",
+   "uitleg": {
+    "nl": "Voor het vloeimoment en de stuiksterkte geldt 1,1 maal de kerndiameter, tenzij de gladde schacht minstens 4·d in het hout aan de puntzijde steekt; dan geldt de schachtdiameter. Bij d_ef > 6 mm gelden de regels voor bouten, anders die voor nagels. Afstanden volgen de buitendiameter.",
+    "en": "For the yield moment and the embedment strength 1.1 times the root diameter applies, unless the smooth shank penetrates at least 4·d into the point-side member; then the shank diameter applies. For d_ef > 6 mm the bolt rules apply, otherwise the nail rules. Spacings follow the outer diameter."
+   },
+   "code": "d_1 = 5.4 mm\nd_ef = 1.1*d_1\nals_bout = if(d_ef > 6 mm; 1; 0)"
+  },
+  {
+   "id": "en1995-1-1-8-7-2-uittreksterkte-schroef-naaldhout",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Uittreksterkte van schroeven in naaldhout (8.38 tot 8.41)",
+    "en": "Withdrawal capacity of screws in softwood (8.38 to 8.41)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.7.2(4), (8) (8.38) tot (8.41)",
+   "uitleg": {
+    "nl": "Voor schroeven met 6 ≤ d ≤ 12 mm en een kerndiameter van 0,6 tot 0,75·d. l_ef is de lengte van de draad in het hout (minstens 6·d), α de hoek tussen schroefas en vezel (minstens 30°); d en l_ef in mm, ρ_k in kg/m³. Een groep telt met n_ef = n^0,9.",
+    "en": "For screws with 6 ≤ d ≤ 12 mm and a root diameter of 0.6 to 0.75·d. l_ef is the threaded length in the timber (at least 6·d), α the angle between screw axis and grain (at least 30°); d and l_ef in mm, ρ_k in kg/m³. A group counts with n_ef = n^0.9."
+   },
+   "code": "d = 8 mm\nl_ef = 80 mm\nρ_k = 350 kg/m^3\nα = 90 deg\nn = 4\nf_ax,k = 0.52*(d/mm)^(-0.5)*(l_ef/mm)^(-0.1)*(ρ_k/(kg/m^3))^0.8*1 N/mm^2', (8.39)'\nk_d = min(d/(8 mm); 1)', (8.40)'\nn_ef = n^0.9', (8.41)'\nF_ax,α,Rk = n_ef*f_ax,k*d*l_ef*k_d/(1.2*cos(α)^2 + sin(α)^2) to kN', (8.38)'"
+  },
+  {
+   "id": "en1995-1-1-8-7-2-uittreksterkte-schroef-algemeen",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Axiaal belaste schroef: uittrekken, doortrekken en trek (8.40a tot 8.40c)",
+    "en": "Axially loaded screw: withdrawal, pull-through and tension (8.40a to 8.40c)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.7.2(5) tot (8) (8.40a), (8.40b), (8.40c), (8.41)",
+   "uitleg": {
+    "nl": "Voor schroeven buiten de grenzen van 8.7.2(4): f_ax,k en f_head,k uit proeven bij de dichtheid ρ_a, omgerekend met (ρ_k/ρ_a)^0,8, en de treksterkte f_tens,k van de schroef. De kleinste van de drie is maatgevend. In de noemer van (8.40a) staat een som, zoals in het Engelse wijzigingsblad.",
+    "en": "For screws outside the limits of 8.7.2(4): f_ax,k and f_head,k from tests at density ρ_a, converted with (ρ_k/ρ_a)^0.8, and the tensile capacity f_tens,k of the screw. The smallest of the three governs. The denominator of (8.40a) holds a sum, as in the English amendment."
+   },
+   "code": "d = 8 mm\nd_h = 15 mm\nl_ef = 80 mm\nρ_k = 380 kg/m^3\nρ_a = 350 kg/m^3\nα = 90 deg\nn = 2\nf_ax,k = 11 N/mm^2\nf_head,k = 12 N/mm^2\nf_tens,k = 20 kN\nn_ef = n^0.9', (8.41)'\nF_ax,α,Rk = n_ef*f_ax,k*d*l_ef/(1.2*cos(α)^2 + sin(α)^2)*(ρ_k/ρ_a)^0.8 to kN', (8.40a)'\nF_head,Rk = n_ef*f_head,k*d_h^2*(ρ_k/ρ_a)^0.8 to kN', (8.40b)'\nF_t,Rk = n_ef*f_tens,k', (8.40c)'\nF_Rk = min(F_ax,α,Rk; F_head,Rk; F_t,Rk)"
+  },
+  {
+   "id": "en1995-1-1-8-7-2-afstanden-axiaal-belaste-schroeven",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Kleinste afstanden van axiaal belaste schroeven (tabel 8.6)",
+    "en": "Minimum distances of axially loaded screws (table 8.6)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.7.2(2), (3), tabel 8.6",
+   "uitleg": {
+    "nl": "Afstanden als veelvoud van de buitendiameter d, bij een houtdikte van minstens 12·d: in een vlak evenwijdig aan de vezel, loodrecht daarop, en de eind- en randafstand van het zwaartepunt van het draaddeel. De hechtlengte is minstens 6·d.",
+    "en": "Distances as a multiple of the outer diameter d, for a timber thickness of at least 12·d: in a plane parallel to the grain, perpendicular to it, and the end and edge distance of the centroid of the threaded part. The penetration is at least 6·d."
+   },
+   "code": "d = 8 mm\na_1 = 7*d\na_2 = 5*d\na_1,CG = 10*d\na_2,CG = 4*d\nt_min = 12*d\nl_ef,min = 6*d"
+  },
+  {
+   "id": "en1995-1-1-8-8-4-hechtplaat-verankeringssterkte",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Metalen hechtplaat: verankeringssterkte (8.42 tot 8.44)",
+    "en": "Punched metal plate fastener: anchorage strength (8.42 to 8.44)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.8.4 (8.42), (8.43), (8.44)",
+   "uitleg": {
+    "nl": "Verankeringssterkte per oppervlak naar de hoek α tussen de hoofdrichting van de plaat en de kracht en de hoek β tussen vezel en kracht. f_a,0,0,k, f_a,90,90,k en de constanten k_1, k_2 (per graad) en α_0 komen uit proeven op het plaattype.",
+    "en": "Anchorage strength per area by the angle α between the main direction of the plate and the force and the angle β between grain and force. f_a,0,0,k, f_a,90,90,k and the constants k_1, k_2 (per degree) and α_0 come from tests on the plate type."
+   },
+   "code": "f_a,0,0,k = 3.0 N/mm^2\nf_a,90,90,k = 1.5 N/mm^2\nk_1 = -0.01 N/mm^2\nk_2 = -0.02 N/mm^2\nα_0 = 30 deg\nα = 40 deg\nβ = 20 deg\nf_a,α,0,k = if(α ≤ α_0; f_a,0,0,k + k_1*α/deg; f_a,0,0,k + k_1*α_0/deg + k_2*(α - α_0)/deg)', (8.44)'\nf_a,sin = f_a,0,0,k - (f_a,0,0,k - f_a,90,90,k)*sin(max(α; β))', (8.43)'\nf_a,α,β,k = if(β ≤ 45 deg; max(f_a,α,0,k - (f_a,α,0,k - f_a,90,90,k)*β/(45 deg); f_a,sin); f_a,sin)', (8.42)'"
+  },
+  {
+   "id": "en1995-1-1-8-8-5-1-hechtplaat-verankeringsspanning",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Metalen hechtplaat: toets van de verankering (8.45 tot 8.52)",
+    "en": "Punched metal plate fastener: anchorage check (8.45 to 8.52)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.8.5.1(1), (2), (5) (8.45), (8.46), (8.48), (8.49), (8.52)",
+   "uitleg": {
+    "nl": "Verankeringsspanning uit de kracht en uit het moment op één plaat, met het weerstandsmoment W_p veilig benaderd uit het meewerkende oppervlak A_ef en zijn grootste hoogte h_ef; de twee benuttingen worden kwadratisch opgeteld.",
+    "en": "Anchorage stress from the force and from the moment on one plate, with the modulus W_p conservatively approximated from the effective area A_ef and its largest height h_ef; the two utilisations are added quadratically."
+   },
+   "code": "F_A,Ed = 8 kN\nM_A,Ed = 0.15 kN*m\nA_ef = 9000 mm^2\nh_ef = 80 mm\nf_a,α,β,d = 1.4 N/mm^2\nf_a,0,0,d = 2.0 N/mm^2\nd_p = sqrt((A_ef/h_ef)^2 + h_ef^2)', (8.49)'\nW_p = A_ef*d_p/4', (8.48)'\nτ_F,d = F_A,Ed/A_ef to N/mm^2', (8.45)'\nτ_M,d = M_A,Ed/W_p to N/mm^2', (8.46)'\nUC = (τ_F,d/f_a,α,β,d)^2 + (τ_M,d/f_a,0,0,d)^2', (8.52)'"
+  },
+  {
+   "id": "en1995-1-1-8-8-5-1-hechtplaat-contactdruk",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Metalen hechtplaat: kracht en moment bij contactdruk (8.50, 8.51)",
+    "en": "Punched metal plate fastener: force and moment with contact pressure (8.50, 8.51)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.8.5.1(4) (8.50), (8.51)",
+   "uitleg": {
+    "nl": "Bij een drukkracht (F_Ed ≤ 0) mag de contactdruk tussen de houten delen meetellen: de plaat wordt dan berekend op F_A,Ed en M_A,Ed. F_Ed en M_Ed gelden voor één plaat, β is de hoek tussen vezel en kracht en h de hoogte van de verbinding.",
+    "en": "For a compressive force (F_Ed ≤ 0) the contact pressure between the timber members may be taken into account: the plate is then designed for F_A,Ed and M_A,Ed. F_Ed and M_Ed apply to one plate, β is the angle between grain and force and h the depth of the joint."
+   },
+   "code": "F_Ed = -20 kN\nM_Ed = 0.4 kN*m\nβ = 10 deg\nh = 120 mm\nF_x = F_Ed*cos(β)/2 + 3*abs(M_Ed)/(2*h) to kN\nF_A,Ed = F_x/abs(F_x)*sqrt(F_x^2 + (F_Ed*sin(β))^2) to kN', (8.50)'\nM_A,Ed = M_Ed/2', (8.51)'"
+  },
+  {
+   "id": "en1995-1-1-8-8-5-2-hechtplaat-plaatsterkte",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Metalen hechtplaat: sterkte van de plaat (8.53 tot 8.60)",
+    "en": "Punched metal plate fastener: plate capacity (8.53 to 8.60)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.8.5.2 (8.53) tot (8.60)",
+   "uitleg": {
+    "nl": "Krachten in de twee hoofdrichtingen van de plaat langs de verbindingslijn (lengte l_pl, hoek γ met de hoofdrichting), met het ongunstige teken voor het moment, getoetst aan de plaatsterkten per breedte uit proeven. γ_0 en k_v zijn plaatconstanten; voor de plaat is k_mod = 1,0. Hier is f_n,90,k gekozen naar het teken van F_y,Ed; de Nederlandse uitgave drukt bij (8.59) F_x,Ed.",
+    "en": "Forces in the two main directions of the plate along the joint line (length l_pl, angle γ with the main direction), with the unfavourable sign for the moment, checked against the plate strengths per width from tests. γ_0 and k_v are plate constants; for the plate k_mod = 1.0. Here f_n,90,k is chosen by the sign of F_y,Ed; the Dutch edition prints F_x,Ed at (8.59)."
+   },
+   "code": "F_Ed = 6 kN\nM_Ed = 0.1 kN*m\nl_pl = 150 mm\nα = 30 deg\nγ = 20 deg\nγ_0 = 10 deg\nk_v = 0.5\nf_t,0,k = 200 N/mm\nf_c,0,k = 120 N/mm\nf_v,0,k = 90 N/mm\nf_t,90,k = 110 N/mm\nf_c,90,k = 70 N/mm\nf_v,90,k = 60 N/mm\nγ_M = 1.25\nF_M,Ed = 2*M_Ed/l_pl to kN\nF_x,Ed = F_Ed*cos(α) + 2*F_M,Ed*sin(γ)', (8.53)'\nF_y,Ed = F_Ed*sin(α) + 2*F_M,Ed*cos(γ)', (8.54)'\nf_n,0,k = if(F_x,Ed > 0 kN; f_t,0,k; f_c,0,k)', (8.58)'\nf_n,90,k = if(F_y,Ed > 0 kN; f_t,90,k; f_c,90,k)', (8.59)'\nk_pl = if(F_x,Ed > 0 kN; 1 + k_v*sin(2*γ); 1)', (8.60)'\nF_x,Rk = max(abs(f_n,0,k*l_pl*sin(γ - γ_0*sin(2*γ))); abs(f_v,0,k*l_pl*cos(γ))) to kN', (8.56)'\nF_y,Rk = max(abs(f_n,90,k*l_pl*cos(γ)); k_pl*f_v,90,k*l_pl*sin(γ)) to kN', (8.57)'\nF_x,Rd = F_x,Rk/γ_M\nF_y,Rd = F_y,Rk/γ_M\nUC = (F_x,Ed/F_x,Rd)^2 + (F_y,Ed/F_y,Rd)^2', (8.55)'"
+  },
+  {
+   "id": "en1995-1-1-8-9-ringdeuvel-plaatdeuvel",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Ring- en plaatdeuvel: sterkte evenwijdig aan de vezel (8.61 tot 8.66)",
+    "en": "Split ring and shear plate connector: capacity parallel to the grain (8.61 to 8.66)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.9(1) tot (7) (8.61) tot (8.66)",
+   "uitleg": {
+    "nl": "Sterkte per deuvel per snede in N, met d_c en de infreesdiepte h_e in mm, voor deuvels tot 200 mm. k_1 voor de houtdikten, k_2 voor een belast eind (k_a = 1,25 bij één deuvel per snede, anders 1,0), k_3 voor de dichtheid en k_4 = 1,0 voor hout op hout of 1,1 voor staal op hout. Bij één deuvel per snede en een onbelast eind vervalt voorwaarde (a).",
+    "en": "Capacity per connector per shear plane in N, with d_c and the embedment depth h_e in mm, for connectors up to 200 mm. k_1 for the member thicknesses, k_2 for a loaded end (k_a = 1.25 for one connector per shear plane, otherwise 1.0), k_3 for the density and k_4 = 1.0 for timber-to-timber or 1.1 for steel-to-timber. For one connector per shear plane and an unloaded end condition (a) lapses."
+   },
+   "code": "d_c = 80 mm\nh_e = 15 mm\nt_1 = 45 mm\nt_2 = 80 mm\nρ_k = 350 kg/m^3\na_3,t = 160 mm\nbelast_eind = 1\nk_a = 1.25\nk_4 = 1.0\nk_1 = min(1; t_1/(3*h_e); t_2/(5*h_e))', (8.62)'\nk_2 = if(belast_eind ≡ 1; min(k_a; a_3,t/(2*d_c)); 1)', (8.63)'\nk_3 = min(1.75; ρ_k/(350 kg/m^3))', (8.65)'\nF_v,0,Rk,a = k_1*k_2*k_3*k_4*35*(d_c/mm)^1.5*1 N to kN\nF_v,0,Rk,b = k_1*k_3*(h_e/mm)*31.5*(d_c/mm)*1 N to kN\nF_v,0,Rk = min(F_v,0,Rk,a; F_v,0,Rk,b)', (8.61)'"
+  },
+  {
+   "id": "en1995-1-1-8-9-deuvel-hoek-en-rij",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Ring- en plaatdeuvel: kracht onder een hoek en meer deuvels in een rij (8.67 tot 8.71)",
+    "en": "Split ring and shear plate connector: force at an angle and several in a row (8.67 to 8.71)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.9(8), (11), (12) (8.67), (8.68), (8.70), (8.71)",
+   "uitleg": {
+    "nl": "Sterkte onder hoek α met k_90 = 1,3 + 0,001·d_c (d_c in mm); het effectieve aantal in een rij evenwijdig aan de vezel; en de sterktefactor k_R,red als de afstand in de vezelrichting met k_s,red (0,5 tot 1,0) wordt verkleind.",
+    "en": "Capacity at angle α with k_90 = 1.3 + 0.001·d_c (d_c in mm); the effective number in a row parallel to the grain; and the capacity factor k_R,red when the spacing along the grain is reduced by k_s,red (0.5 to 1.0)."
+   },
+   "code": "F_v,0,Rk = 25 kN\nd_c = 80 mm\nα = 45 deg\nn = 3\nk_s,red = 0.8\nk_90 = 1.3 + 0.001*d_c/mm', (8.68)'\nF_v,α,Rk = F_v,0,Rk/(k_90*sin(α)^2 + cos(α)^2)', (8.67)'\nk_R,red = 0.2 + 0.8*k_s,red', (8.70)'\nn_ef = 2 + (1 - n/20)*(n - 2)', (8.71)'"
+  },
+  {
+   "id": "en1995-1-1-8-9-afstanden-deuvels",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Kleinste afstanden van ringdeuvels, plaatdeuvels en kramplaten (tabel 8.7 tot 8.9)",
+    "en": "Minimum distances of split ring, shear plate and toothed-plate connectors (tables 8.7 to 8.9)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.9(9), (10), 8.10(7), (8) (8.69), tabel 8.7, 8.8, 8.9",
+   "uitleg": {
+    "nl": "Afstanden als veelvoud van d_c naar de hoek α tussen kracht en vezel. Kramplaten C1 tot en met C9 (kramplaat_c1_c9 = 1) hebben een kleinere a_1, a_3,t en a_3,c dan ring- en plaatdeuvels en kramplaten C10 en C11. Bij verspringende deuvels mogen a_1 en a_2 worden verkleind met k_a1 en k_a2 als k_a1² + k_a2² ≥ 1.",
+    "en": "Distances as a multiple of d_c by the angle α between force and grain. Toothed plates C1 to C9 (kramplaat_c1_c9 = 1) have a smaller a_1, a_3,t and a_3,c than split ring and shear plate connectors and toothed plates C10 and C11. For staggered connectors a_1 and a_2 may be reduced by k_a1 and k_a2 when k_a1² + k_a2² ≥ 1."
+   },
+   "code": "d_c = 80 mm\nα = 30 deg\nkramplaat_c1_c9 = 0\nk_a1 = 0.8\nk_a2 = 0.6\nca = abs(cos(α))\nsa = abs(sin(α))\na_1 = if(kramplaat_c1_c9 ≡ 1; (1.2 + 0.3*ca)*d_c; (1.2 + 0.8*ca)*d_c)\na_2 = 1.2*d_c\na_3,t = if(kramplaat_c1_c9 ≡ 1; 1.5*d_c; 2.0*d_c)\na_3,c = if(kramplaat_c1_c9 ≡ 1; max((0.9 + 0.6*sa)*d_c; 1.2*d_c); max((0.4 + 1.6*sa)*d_c; 1.2*d_c))\na_4,t = (0.6 + 0.2*sa)*d_c\na_4,c = 0.6*d_c\ntoets_verspringend = k_a1^2 + k_a2^2', (8.69)'"
+  },
+  {
+   "id": "en1995-1-1-8-10-kramplaat",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Kramplaat: sterkte per plaat (8.72 tot 8.78)",
+    "en": "Toothed-plate connector: capacity per plate (8.72 to 8.78)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.10(2) tot (6) (8.72) tot (8.78)",
+   "uitleg": {
+    "nl": "Sterkte per kramplaat in N met d_c in mm: 18·k_1·k_2·k_3·d_c^1,5 voor de typen C1 tot en met C9 (type_c10_c11 = 0) en 25·… voor C10 en C11. k_1 voor de houtdikten en de tanddiepte h_e, k_2 voor de afstand tot het belaste eind, k_3 voor de dichtheid. De sterkte van de bout volgens 8.5 komt erbij.",
+    "en": "Capacity per toothed plate in N with d_c in mm: 18·k_1·k_2·k_3·d_c^1.5 for types C1 to C9 (type_c10_c11 = 0) and 25·… for C10 and C11. k_1 for the member thicknesses and the tooth penetration h_e, k_2 for the loaded end distance, k_3 for the density. The capacity of the bolt to 8.5 is added."
+   },
+   "code": "type_c10_c11 = 0\nd_c = 75 mm\nd = 12 mm\nh_e = 10 mm\nt_1 = 45 mm\nt_2 = 80 mm\nρ_k = 350 kg/m^3\na_3,t = 120 mm\nk_1 = min(1; t_1/(3*h_e); t_2/(5*h_e))', (8.73)'\na_3,t,min = if(type_c10_c11 ≡ 0; max(1.1*d_c; 7*d; 80 mm); max(1.5*d_c; 7*d; 80 mm))', (8.75), (8.77)'\nk_2 = if(type_c10_c11 ≡ 0; min(1; a_3,t/(1.5*d_c)); min(1; a_3,t/(2.0*d_c)))', (8.74), (8.76)'\nk_3 = min(1.5; ρ_k/(350 kg/m^3))', (8.78)'\nF_v,Rk = if(type_c10_c11 ≡ 0; 18; 25)*k_1*k_2*k_3*(d_c/mm)^1.5*1 N to kN', (8.72)'"
+  },
+  {
+   "id": "en1995-1-1-8-11-ambachtelijke-verbinding",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Ambachtelijke verbinding: tand of hiel (NB.8.4 tot NB.8.9)",
+    "en": "Carpentry joint: step or heel (NB.8.4 to NB.8.9)"
+   },
+   "bron": "NEN-EN 1995-1-1 8.11 (NB.8.4) tot (NB.8.9)",
+   "uitleg": {
+    "nl": "Regels van de Nederlandse nationale bijlage: de tanddiepte is hoogstens h/4 bij een hoek α tot 50° en h/5 daarboven; het voorvlak van de tand maakt een hoek tussen 90° − α/2 en 90° met het onderdeel. De druk wordt gelijkmatig verdeeld over de tandhoogte en de tandlengte, de afschuiving over 0,8 maal de belaste eindafstand s_amb.",
+    "en": "Rules of the Dutch national annex: the step depth is at most h/4 for an angle α up to 50° and h/5 above; the front face of the step makes an angle between 90° − α/2 and 90° with the member. The compression is spread evenly over the step depth and step length, the shear over 0.8 times the loaded end distance s_amb."
+   },
+   "code": "N_c,d = 25 kN\nα = 40 deg\nb = 71 mm\nh = 196 mm\nt_amb = 40 mm\nl_amb = 160 mm\ns_amb = 250 mm\nf_c,0,d = 12.92 N/mm^2\nf_c,90,d = 1.54 N/mm^2\nf_v,d = 2.46 N/mm^2\nt_amb,max = if(α > 50 deg; h/5; h/4)', (NB.8.4)'\nβ_min = 90 deg - α/2', (NB.8.5)'\nσ_c,0,d = N_c,d*cos(α)/(t_amb*b) to N/mm^2', (NB.8.7)'\nσ_c,90,d = N_c,d*sin(α)/(l_amb*b) to N/mm^2', (NB.8.8)'\nσ_v,d = N_c,d*cos(α)/(0.8*s_amb*b) to N/mm^2', (NB.8.9)'\nUC_c0 = σ_c,0,d/f_c,0,d\nUC_c90 = σ_c,90,d/f_c,90,d\nUC_v = σ_v,d/f_v,d"
+  },
+  {
+   "id": "en1995-1-1-9-1-1-dunne-lijfplaat-flenzen",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Gelijmde ligger met dunne lijfplaten: flenzen (9.1 tot 9.5)",
+    "en": "Glued thin-webbed beam: flanges (9.1 to 9.5)"
+   },
+   "bron": "NEN-EN 1995-1-1 9.1.1(1) tot (3) (9.1) tot (9.5)",
+   "uitleg": {
+    "nl": "De spanning in de uiterste vezel van de flens wordt getoetst aan de buigsterkte, de gemiddelde flensspanning aan de trek- of druksterkte. De drukflens knikt zijwaarts met λ_z = √12·l_c/b, met l_c de afstand tussen de zijdelingse steunen en b de breedte uit figuur 9.1; k_c volgt daarmee uit 6.3.2.",
+    "en": "The stress in the extreme fibre of the flange is checked against the bending strength, the mean flange stress against the tensile or compressive strength. The compression flange buckles sideways with λ_z = √12·l_c/b, with l_c the distance between lateral restraints and b the width of figure 9.1; k_c then follows from 6.3.2."
+   },
+   "code": "σ_f,c,max,d = 9 N/mm^2\nσ_f,t,max,d = 9 N/mm^2\nσ_f,c,d = 7 N/mm^2\nσ_f,t,d = 7 N/mm^2\nf_m,d = 14.77 N/mm^2\nf_c,0,d = 12.92 N/mm^2\nf_t,0,d = 8.92 N/mm^2\nf_c,0,k = 21 N/mm^2\nE_0,05 = 7400 N/mm^2\nβ_c = 0.2\nl_c = 1.5 m\nb = 150 mm\nλ_z = sqrt(12)*l_c/b', (9.5)'\nλ_rel,z = λ_z/π*sqrt(f_c,0,k/E_0,05)', (6.22)'\nk_z = 0.5*(1 + β_c*(λ_rel,z - 0.3) + λ_rel,z^2)', (6.28)'\nk_c = min(1/(k_z + sqrt(k_z^2 - λ_rel,z^2)); 1)', (6.26)'\nUC_c,max = σ_f,c,max,d/f_m,d', (9.1)'\nUC_t,max = σ_f,t,max,d/f_m,d', (9.2)'\nUC_c = σ_f,c,d/(k_c*f_c,0,d)', (9.3)'\nUC_t = σ_f,t,d/f_t,0,d', (9.4)'"
+  },
+  {
+   "id": "en1995-1-1-9-1-1-lijfplaat-plooi",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Gelijmde ligger met dunne lijfplaten: lijfplaat (9.6 tot 9.9)",
+    "en": "Glued thin-webbed beam: web (9.6 to 9.9)"
+   },
+   "bron": "NEN-EN 1995-1-1 9.1.1(4), (7) (9.6) tot (9.9)",
+   "uitleg": {
+    "nl": "Zonder plooiberekening is de vrije lijfhoogte hoogstens 70 maal de lijfdikte en is de dwarskracht per lijfplaat begrensd; boven h_w = 35·b_w telt alleen 35·b_w². De normaalspanningen in de lijfplaat worden getoetst aan de druk- en treksterkte in het vlak van de plaat.",
+    "en": "Without a buckling analysis the clear web depth is at most 70 times the web thickness and the shear force per web is limited; above h_w = 35·b_w only 35·b_w² counts. The axial stresses in the web are checked against the in-plane compressive and tensile strength of the panel."
+   },
+   "code": "F_v,w,Ed = 8 kN\nh_w = 300 mm\nb_w = 10 mm\nh_f,t = 45 mm\nh_f,c = 45 mm\nf_v,0,d = 3.2 N/mm^2\nσ_w,c,d = 6 N/mm^2\nσ_w,t,d = 6 N/mm^2\nf_c,w,d = 9.2 N/mm^2\nf_t,w,d = 8.3 N/mm^2\nslankheid_lijf = h_w/b_w', (9.8)'\nF_v,w,Rd = if(h_w ≤ 35*b_w; b_w*h_w*(1 + 0.5*(h_f,t + h_f,c)/h_w)*f_v,0,d; 35*b_w^2*(1 + 0.5*(h_f,t + h_f,c)/h_w)*f_v,0,d) to kN', (9.9)'\nUC_v = F_v,w,Ed/F_v,w,Rd\nUC_w,c = σ_w,c,d/f_c,w,d', (9.6)'\nUC_w,t = σ_w,t,d/f_t,w,d', (9.7)'"
+  },
+  {
+   "id": "en1995-1-1-9-1-1-lijmvoeg-lijf-flens",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Gelijmde ligger met dunne lijfplaten: lijmvoeg tussen lijf en flens (9.10, 9.11)",
+    "en": "Glued thin-webbed beam: glue line between web and flange (9.10, 9.11)"
+   },
+   "bron": "NEN-EN 1995-1-1 9.1.1(8) (9.10), (9.11)",
+   "uitleg": {
+    "nl": "De gemiddelde schuifspanning in de lijmvoeg wordt getoetst aan de rolschuifsterkte van de lijfplaat; is de flens hoger dan 4·b_ef, dan daalt de sterkte met (4·b_ef/h_f)^0,8. b_ef = b_w voor een doosligger (doos = 1) en b_w/2 voor een I-ligger.",
+    "en": "The mean shear stress in the glue line is checked against the rolling shear strength of the web panel; when the flange is deeper than 4·b_ef the strength drops with (4·b_ef/h_f)^0.8. b_ef = b_w for a box beam (doos = 1) and b_w/2 for an I-beam."
+   },
+   "code": "τ_mean,d = 0.3 N/mm^2\nf_v,90,d = 0.8 N/mm^2\nh_f = 45 mm\nb_w = 10 mm\ndoos = 0\nb_ef = if(doos ≡ 1; b_w; b_w/2)', (9.11)'\nτ_Rd = if(h_f ≤ 4*b_ef; f_v,90,d; f_v,90,d*(4*b_ef/h_f)^0.8)', (9.10)'\nUC = τ_mean,d/τ_Rd"
+  },
+  {
+   "id": "en1995-1-1-9-1-2-dunne-flenzen-meewerkende-breedte",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Gelijmde ligger met dunne flenzen: meewerkende flensbreedte (9.12, 9.13)",
+    "en": "Glued thin-flanged beam: effective flange width (9.12, 9.13)"
+   },
+   "bron": "NEN-EN 1995-1-1 9.1.2(3) tot (5) (9.12), (9.13), tabel 9.1",
+   "uitleg": {
+    "nl": "De meewerkende breedte is begrensd door afschuiving (een deel c_afsch van de overspanning) en, voor de drukflens, door plooien (c_plooi maal de flensdikte); beide factoren staan per plaatmateriaal in tabel 9.1. Een I-vormig deel krijgt b_ef + b_w, een U-vormig randdeel de helft plus b_w. De vrije flensbreedte is hoogstens tweemaal de plooibreedte.",
+    "en": "The effective width is limited by shear lag (a share c_afsch of the span) and, for the compression flange, by plate buckling (c_plooi times the flange thickness); both factors are in table 9.1 per panel material. An I-shaped part gets b_ef + b_w, a U-shaped edge part half of it plus b_w. The clear flange width is at most twice the buckling width."
+   },
+   "code": "l = 5 m\nh_f = 18 mm\nb_w = 45 mm\nb_vrij = 555 mm\nc_afsch = 0.1\nc_plooi = 25\nb_c,ef = min(b_vrij; c_afsch*l; c_plooi*h_f) to mm\nb_t,ef = min(b_vrij; c_afsch*l) to mm\nb_ef,c,I = b_c,ef + b_w', (9.12)'\nb_ef,t,I = b_t,ef + b_w', (9.12)'\nb_ef,c,U = 0.5*b_c,ef + b_w', (9.13)'\nb_ef,t,U = 0.5*b_t,ef + b_w', (9.13)'\nb_vrij,max = 2*c_plooi*h_f"
+  },
+  {
+   "id": "en1995-1-1-9-1-2-dunne-flenzen-lijmvoeg",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Gelijmde ligger met dunne flenzen: lijmvoeg en flensspanning (9.14 tot 9.16)",
+    "en": "Glued thin-flanged beam: glue line and flange stress (9.14 to 9.16)"
+   },
+   "bron": "NEN-EN 1995-1-1 9.1.2(6), (7) (9.14), (9.15), (9.16)",
+   "uitleg": {
+    "nl": "De gemiddelde schuifspanning in de lijmvoeg wordt getoetst aan de rolschuifsterkte van de flensplaat; is het lijf breder dan 8·h_f (4·h_f bij een U-vormig deel), dan daalt de sterkte met (8·h_f/b_w)^0,8 (de Nederlandse uitgave drukt h_f in de noemer, wat de grens niet laat aansluiten). De flensspanningen op de meewerkende breedte worden getoetst aan de druk- en treksterkte van de flens.",
+    "en": "The mean shear stress in the glue line is checked against the rolling shear strength of the flange panel; when the web is wider than 8·h_f (4·h_f for a U-shaped part) the strength drops with (8·h_f/b_w)^0.8 (the Dutch edition prints h_f in the denominator, which does not match the limit). The flange stresses on the effective width are checked against the compressive and tensile strength of the flange."
+   },
+   "code": "τ_mean,d = 0.3 N/mm^2\nf_v,90,d = 0.8 N/mm^2\nh_f = 18 mm\nb_w = 160 mm\nc_vorm = 8\nσ_f,c,d = 5 N/mm^2\nσ_f,t,d = 5 N/mm^2\nf_f,c,d = 9.2 N/mm^2\nf_f,t,d = 8.3 N/mm^2\nτ_Rd = if(b_w ≤ c_vorm*h_f; f_v,90,d; f_v,90,d*(c_vorm*h_f/b_w)^0.8)', (9.14)'\nUC_lijm = τ_mean,d/τ_Rd\nUC_c = σ_f,c,d/f_f,c,d', (9.15)'\nUC_t = σ_f,t,d/f_f,t,d', (9.16)'"
+  },
+  {
+   "id": "en1995-1-1-9-1-3-effectieve-afstand-verbindingsmiddelen",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Effectieve afstand van verbindingsmiddelen in een samengestelde ligger (9.17)",
+    "en": "Effective fastener spacing in a mechanically jointed beam (9.17)"
+   },
+   "bron": "NEN-EN 1995-1-1 9.1.3(3) (9.17)",
+   "uitleg": {
+    "nl": "Loopt de afstand van de verbindingsmiddelen met de dwarskracht mee van s_min tot s_max (hoogstens 4·s_min), dan mag met één effectieve afstand worden gerekend.",
+    "en": "When the fastener spacing follows the shear force from s_min to s_max (at most 4·s_min), one effective spacing may be used."
+   },
+   "code": "s_min = 60 mm\ns_max = 180 mm\ns_ef = 0.75*s_min + 0.25*s_max', (9.17)'\nverhouding = s_max/s_min"
+  },
+  {
+   "id": "en1995-1-1-9-2-1-vakwerk-montagekracht",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Vakwerk: kracht op elke verbinding en buiging onder een kleine puntlast (9.18, 9.19)",
+    "en": "Truss: force on every joint and bending under a small point load (9.18, 9.19)"
+   },
+   "bron": "NEN-EN 1995-1-1 9.2.1(8), 9.2.2(3) (9.18), (9.19)",
+   "uitleg": {
+    "nl": "Elke verbinding draagt een kracht in het vlak van het vakwerk van 1,0 + 0,1·L kN (L de vakwerklengte in m), als korte last in klimaatklasse 2. Bij vakwerken met hechtplaten, een puntlast onder 1,5 kN en normaalspanningen onder 40 % van de sterkte volstaat σ_m,d ≤ 0,75·f_m,d.",
+    "en": "Every joint carries a force in the plane of the truss of 1.0 + 0.1·L kN (L the truss length in m), as a short-term load in service class 2. For trusses with punched metal plates, a point load below 1.5 kN and axial stresses below 40 % of the strength, σ_m,d ≤ 0.75·f_m,d suffices."
+   },
+   "code": "L = 12 m\nσ_m,d = 9 N/mm^2\nf_m,d = 14.77 N/mm^2\nF_r,d = (1.0 + 0.1*L/(1 m))*1 kN', (9.18)'\nUC_m = σ_m,d/(0.75*f_m,d)', (9.19)'"
+  },
+  {
+   "id": "en1995-1-1-9-2-4-2-wandschijf-methode-a",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Wandschijf, methode A (9.20 tot 9.23)",
+    "en": "Wall diaphragm, method A (9.20 to 9.23)"
+   },
+   "bron": "NEN-EN 1995-1-1 9.2.4.2 (9.20) tot (9.23)",
+   "uitleg": {
+    "nl": "Voorgeschreven door de Nederlandse nationale bijlage. Sterkte per wandpaneel uit de sterkte van één verbindingsmiddel, de paneelbreedte b_i (minstens h/4) en de afstand s_v langs de plaatrand; smalle panelen tellen met c_i = b_i/b_0, b_0 = h/2. Langs de plaatranden mag de sterkte van het verbindingsmiddel met 1,2 omhoog. De stijlen krijgen een trek- en drukkracht F·h/b_i; plooien van de plaat blijft buiten beschouwing bij b_net/t ≤ 100.",
+    "en": "Prescribed by the Dutch national annex. Capacity per wall panel from the capacity of one fastener, the panel width b_i (at least h/4) and the spacing s_v along the sheet edge; narrow panels count with c_i = b_i/b_0, b_0 = h/2. Along the sheet edges the fastener capacity may be raised by 1.2. The studs get a tensile and a compressive force F·h/b_i; sheet buckling is disregarded for b_net/t ≤ 100."
+   },
+   "code": "F_v,Rd,stift = 0.45 kN\ns_v = 75 mm\nh = 2.6 m\nb_1 = 1.2 m\nb_2 = 0.9 m\nF_1,v,Ed = 4 kN\nb_net = 555 mm\nt = 12 mm\nF_f,Rd = 1.2*F_v,Rd,stift\nb_0 = h/2\nc_1 = if(b_1 ≥ b_0; 1; b_1/b_0)', (9.22)'\nc_2 = if(b_2 ≥ b_0; 1; b_2/b_0)', (9.22)'\nF_1,v,Rd = F_f,Rd*b_1*c_1/s_v to kN', (9.21)'\nF_2,v,Rd = F_f,Rd*b_2*c_2/s_v to kN', (9.21)'\nF_v,Rd = F_1,v,Rd + F_2,v,Rd', (9.20)'\nF_1,c,Ed = F_1,v,Ed*h/b_1 to kN', (9.23)'\nplooi = b_net/t"
+  },
+  {
+   "id": "en1995-1-1-9-2-4-2-wandschijf-reducties-nb",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Wandschijf: reducties van de nationale bijlage",
+    "en": "Wall diaphragm: reductions of the Dutch national annex"
+   },
+   "bron": "NEN-EN 1995-1-1 9.2.4.2(17), (18) NB",
+   "uitleg": {
+    "nl": "Regels van de Nederlandse nationale bijlage: met één horizontale naad in de beplating en een plaatbreedte onder 0,5·h telt 85 % van de schijfsterkte; bij gipskarton- of gipsvezelplaat op stijlen met een afstand a van 35 maal de plaatdikte of meer wordt de sterkte vermenigvuldigd met 35·t/a.",
+    "en": "Rules of the Dutch national annex: with one horizontal joint in the sheathing and a sheet width below 0.5·h, 85 % of the racking capacity counts; for gypsum boards on studs at a spacing a of 35 times the board thickness or more the capacity is multiplied by 35·t/a."
+   },
+   "code": "F_i,v,Rd = 6.0 kN\nh = 2.6 m\nb_i = 1.2 m\nnaad = 1\nt = 12.5 mm\na_stijl = 600 mm\nk_naad = if(naad ≡ 1; if(b_i < 0.5*h; 0.85; 1); 1)\nk_gips = if(a_stijl ≥ 35*t; 35*t/a_stijl; 1)\nF_i,v,Rd,red = k_naad*k_gips*F_i,v,Rd"
+  },
+  {
+   "id": "en1995-1-1-9-2-4-3-wandschijf-methode-b",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Wandschijf, methode B (9.24 tot 9.33)",
+    "en": "Wall diaphragm, method B (9.24 to 9.33)"
+   },
+   "bron": "NEN-EN 1995-1-1 9.2.4.3.2 (9.24) tot (9.33)",
+   "uitleg": {
+    "nl": "Alternatieve methode; de Nederlandse nationale bijlage schrijft methode A voor. Sterkte van een wand uit de basisafstand s_0 (d in mm, ρ_k in kg/m³, s_0 in m) en factoren voor de wandafmetingen, de verticale last q_i (kN/m), de afstand van de verbindingsmiddelen en beplating aan één of twee zijden (k_n = 1 bij één zijde). Een verticale puntlast op afstand a_F van de lijzijde wordt omgerekend naar q_i.",
+    "en": "Alternative method; the Dutch national annex prescribes method A. Capacity of a wall from the basic spacing s_0 (d in mm, ρ_k in kg/m³, s_0 in m) and factors for the wall dimensions, the vertical load q_i (kN/m), the fastener spacing and sheathing on one or two sides (k_n = 1 for one side). A vertical point load at distance a_F from the leeward corner is converted to q_i."
+   },
+   "code": "F_f,Rd = 0.45 kN\nd = 2.8 mm\nρ_k = 350 kg/m^3\ns_v = 75 mm\nb_i = 3.6 m\nh = 2.4 m\na_F = 2.4 m\nF_i,vert,Ed = 10 kN\nF_i,v,Ed = 15 kN\nk_n = 1.0\nb_net = 555 mm\nt = 12 mm\ns_0 = 9.7*(d/mm)/(ρ_k/(kg/m^3))*1 m', (9.26)'\nk_d = if(b_i/h ≤ 1; b_i/h; if(b_i ≤ 4.8 m; (b_i/h)^0.4; (4.8 m/h)^0.4))', (9.27)'\nq_i = 2*a_F*F_i,vert,Ed/b_i^2 to kN/m', (9.31)'\nq_n = q_i/(kN/m)\nk_i,q = 1 + (0.083*q_n - 0.0008*q_n^2)*(2.4 m/b_i)^0.4', (9.28)'\nk_s = 1/(0.85*s_v/s_0 + 0.57)', (9.29)'\nF_i,v,Rd = F_f,Rd*b_i/s_0*k_d*k_i,q*k_s*k_n to kN', (9.25)'\nF_i,c,Ed = F_i,v,Ed*h/b_i to kN', (9.32)'\nplooi = b_net/t', (9.33)'"
+  },
+  {
+   "id": "en1995-1-1-9-2-4-3-wandschijf-methode-b-kn",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Wandschijf, methode B: beplating aan twee zijden k_n (9.30)",
+    "en": "Wall diaphragm, method B: sheathing on both sides k_n (9.30)"
+   },
+   "bron": "NEN-EN 1995-1-1 9.2.4.3.2(4) (9.30)",
+   "uitleg": {
+    "nl": "Bij beplating aan twee zijden telt de sterkste zijde volledig en de zwakste voor de helft.",
+    "en": "With sheathing on both sides the strongest side counts in full and the weakest for half."
+   },
+   "code": "F_i,v,Rd,max = 9 kN\nF_i,v,Rd,min = 6 kN\nk_n = (F_i,v,Rd,max + 0.5*F_i,v,Rd,min)/F_i,v,Rd,max', (9.30)'"
+  },
+  {
+   "id": "en1995-1-1-9-2-5-2-steun-drukstaaf",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Zijdelingse steun van een drukstaaf of drukzone (9.34 tot 9.36)",
+    "en": "Lateral restraint of a compression member or compression zone (9.34 to 9.36)"
+   },
+   "bron": "NEN-EN 1995-1-1 9.2.5.2 (9.34), (9.35), (9.36)",
+   "uitleg": {
+    "nl": "Elke tussensteun heeft een veerstijfheid van minstens k_s·N_d/a en draagt een kracht N_d/k_f,1 (gezaagd hout) of N_d/k_f,2 (gelamineerd hout en LVL). Voor de drukzone van een rechthoekige ligger is N_d = (1 − k_crit)·M_d/h. De Nederlandse nationale bijlage houdt k_s = 4, k_f,1 = 50 en k_f,2 = 80 aan (tabel 9.2).",
+    "en": "Every intermediate restraint has a spring stiffness of at least k_s·N_d/a and carries a force N_d/k_f,1 (solid timber) or N_d/k_f,2 (glulam and LVL). For the compression zone of a rectangular beam N_d = (1 − k_crit)·M_d/h. The Dutch national annex keeps k_s = 4, k_f,1 = 50 and k_f,2 = 80 (table 9.2)."
+   },
+   "code": "M_d = 40 kN*m\nh = 400 mm\nk_crit = 0.7\na = 2 m\ngelamineerd = 1\nk_s = 4\nk_f,1 = 50\nk_f,2 = 80\nN_d = (1 - k_crit)*M_d/h to kN', (9.36)'\nC_min = k_s*N_d/a to N/mm', (9.34)'\nF_d = if(gelamineerd ≡ 1; N_d/k_f,2; N_d/k_f,1)', (9.35)'"
+  },
+  {
+   "id": "en1995-1-1-9-2-5-3-stabiliteitsverband",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Last op een stabiliteitsverband van liggers of spanten (9.37, 9.38)",
+    "en": "Load on a bracing system of beams or trusses (9.37, 9.38)"
+   },
+   "bron": "NEN-EN 1995-1-1 9.2.5.3 (9.37), (9.38)",
+   "uitleg": {
+    "nl": "Een verband dat n evenwijdige delen steunt, draagt naast de wind een gelijkmatige last q_d, met N_d de gemiddelde drukkracht per deel en l de overspanning van het verband in m. De Nederlandse nationale bijlage houdt k_f,3 = 30 aan; de uitbuiging van het verband blijft onder l/500.",
+    "en": "A bracing system restraining n parallel members carries, besides wind, a uniform load q_d, with N_d the mean compressive force per member and l the span of the bracing in m. The Dutch national annex keeps k_f,3 = 30; the deflection of the bracing stays below l/500."
+   },
+   "code": "n = 6\nN_d = 30 kN\nl = 18 m\nk_f,3 = 30\nk_l = min(1; sqrt(15 m/l))', (9.38)'\nq_d = k_l*n*N_d/(k_f,3*l) to kN/m', (9.37)'\nu_max = l/500 to mm"
+  },
+  {
+   "id": "en1995-1-1-10-2-rechtheid-en-vakwerkafwijking",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Toegestane afwijking van de rechtheid en van vakwerken",
+    "en": "Permitted deviation from straightness and of trusses"
+   },
+   "bron": "NEN-EN 1995-1-1 10.2(1), 10.9.2(3), (4)",
+   "uitleg": {
+    "nl": "De uitbuiging halverwege de steunpunten is hoogstens l/500 voor gelamineerd hout en LVL en l/300 voor gezaagd hout. Voor vakwerken met hechtplaten stelt de Nederlandse nationale bijlage de uitbuiging van een staaf op l/200 en de scheefstand op h/100, beide met een maximum van 50 mm.",
+    "en": "The bow midway between supports is at most l/500 for glulam and LVL and l/300 for solid timber. For trusses with punched metal plates the Dutch national annex sets the bow of a member at l/200 and the out-of-plumb at h/100, both with a maximum of 50 mm."
+   },
+   "code": "l = 6 m\ngelamineerd = 1\nl_staaf = 4 m\nh_vakwerk = 2.5 m\nafwijking_max = if(gelamineerd ≡ 1; l/500; l/300) to mm\na_bow,perm = min(l_staaf/200; 50 mm) to mm\na_dev,perm = min(h_vakwerk/100; 50 mm) to mm"
+  },
+  {
+   "id": "en1995-1-1-10-4-gaten-en-sluitringen",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Gaten en sluitringen voor nagels, bouten en schroeven",
+    "en": "Holes and washers for nails, bolts and screws"
+   },
+   "bron": "NEN-EN 1995-1-1 10.4.2(3), 10.4.3(1), (2), 10.4.5(1)",
+   "uitleg": {
+    "nl": "Een voorgeboord nagelgat is hoogstens 0,8·d; een boutgat in hout hoogstens d + 1 mm, in staal d plus de grootste van 2 mm en 0,1·d. Sluitringen hebben een zijde of diameter van minstens 3·d en een dikte van 0,3·d. Bij schroeven is het gat voor het draaddeel ongeveer 70 % van de schachtdiameter.",
+    "en": "A predrilled nail hole is at most 0.8·d; a bolt hole in timber at most d + 1 mm, in steel d plus the larger of 2 mm and 0.1·d. Washers have a side or diameter of at least 3·d and a thickness of 0.3·d. For screws the hole for the threaded part is about 70 % of the shank diameter."
+   },
+   "code": "d_nagel = 5 mm\nd = 12 mm\nd_schroef = 8 mm\nd_gat,nagel = 0.8*d_nagel\nd_gat,hout = d + 1 mm\nd_gat,staal = d + max(2 mm; 0.1*d)\nd_ring,min = 3*d\nt_ring,min = 0.3*d\nd_gat,draad = 0.7*d_schroef"
+  },
+  {
+   "id": "en1995-1-1-a-blokafschuiving",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Blok- en schijfafschuiving bij een staal-op-houtverbinding (A.1 tot A.7)",
+    "en": "Block shear and plug shear of a steel-to-timber connection (A.1 to A.7)"
+   },
+   "bron": "NEN-EN 1995-1-1 bijlage A (A.1) tot (A.7)",
+   "uitleg": {
+    "nl": "Normatief in Nederland. Sterkte van het houtblok om een groep stiften aan een belast eind: de grootste van trekbreuk van het kopvlak en afschuiving langs de omtrek. Het afschuifvlak hangt af van de bezwijkvorm van de stift (figuur 8.3): modus 1 voor c, f, j/l, k en m (volle dikte); 2 voor a en 3 voor b (dunne plaat); 4 voor e en h en 5 voor d en g (dikke plaat). L_net,t en L_net,v zijn de nettolengten dwars op en langs de vezel.",
+    "en": "Normative in the Netherlands. Capacity of the timber block around a fastener group at a loaded end: the larger of tensile failure of the end face and shear along the perimeter. The shear area depends on the failure mode of the fastener (figure 8.3): modus 1 for c, f, j/l, k and m (full thickness); 2 for a and 3 for b (thin plate); 4 for e and h and 5 for d and g (thick plate). L_net,t and L_net,v are the net lengths across and along the grain."
+   },
+   "code": "f_t,0,k = 14.5 N/mm^2\nf_v,k = 4.0 N/mm^2\nf_h,k = 25.26 N/mm^2\nt_1 = 60 mm\nd = 12 mm\nM_y,Rk = 76745 N*mm\nL_net,t = 90 mm\nL_net,v = 400 mm\nmodus = 5\nt_ef,a = 0.4*t_1', (A.6)'\nt_ef,b = 1.4*sqrt(M_y,Rk/(f_h,k*d)) to mm', (A.6)'\nt_ef,e = 2*sqrt(M_y,Rk/(f_h,k*d)) to mm', (A.7)'\nt_ef,d = t_1*(sqrt(2 + 4*M_y,Rk/(f_h,k*d*t_1^2)) - 1)', (A.7)'\nt_ef = if(modus ≡ 2; t_ef,a; if(modus ≡ 3; t_ef,b; if(modus ≡ 4; t_ef,e; t_ef,d)))\nA_net,t = L_net,t*t_1', (A.2)'\nA_net,v = if(modus ≡ 1; L_net,v*t_1; L_net,v/2*(L_net,t + 2*t_ef))', (A.3)'\nF_bs,Rk = max(1.5*A_net,t*f_t,0,k; 0.7*A_net,v*f_v,k) to kN', (A.1)'"
+  },
+  {
+   "id": "en1995-1-1-b-2-effectieve-buigstijfheid",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Mechanisch verbonden ligger: effectieve buigstijfheid (B.1 tot B.6)",
+    "en": "Mechanically jointed beam: effective bending stiffness (B.1 to B.6)"
+   },
+   "bron": "NEN-EN 1995-1-1 bijlage B.2 (B.1) tot (B.6)",
+   "uitleg": {
+    "nl": "Normatief in Nederland. Ligger uit drie delen (flens 1, lijf 2, flens 3) met verschuifbare verbindingen: γ_i verlaagt het aandeel van een flens naar de verschuivingsmodulus K_i (K_ser voor doorbuiging, K_u voor sterkte), de afstand s_i van de verbindingsmiddelen en de overspanning l. Voor een T-doorsnede is h_3 = 0; bij een doorgaande ligger geldt 0,8 maal de overspanning.",
+    "en": "Normative in the Netherlands. Beam of three parts (flange 1, web 2, flange 3) with slipping joints: γ_i reduces the share of a flange by the slip modulus K_i (K_ser for deflection, K_u for strength), the fastener spacing s_i and the span l. For a T-section h_3 = 0; for a continuous beam 0.8 times the span applies."
+   },
+   "code": "b_1 = 120 mm\nh_1 = 45 mm\nE_1 = 11000 N/mm^2\nb_2 = 45 mm\nh_2 = 220 mm\nE_2 = 11000 N/mm^2\nb_3 = 120 mm\nh_3 = 45 mm\nE_3 = 11000 N/mm^2\nK_1 = 800 N/mm\ns_1 = 100 mm\nK_3 = 800 N/mm\ns_3 = 100 mm\nl = 5 m\nA_1 = b_1*h_1', (B.2)'\nA_2 = b_2*h_2', (B.2)'\nA_3 = b_3*h_3', (B.2)'\nI_1 = b_1*h_1^3/12', (B.3)'\nI_2 = b_2*h_2^3/12', (B.3)'\nI_3 = b_3*h_3^3/12', (B.3)'\nγ_1 = 1/(1 + π^2*E_1*A_1*s_1/(K_1*l^2))', (B.5)'\nγ_2 = 1', (B.4)'\nγ_3 = 1/(1 + π^2*E_3*A_3*s_3/(K_3*l^2))', (B.5)'\na_2 = (γ_1*E_1*A_1*(h_1 + h_2) - γ_3*E_3*A_3*(h_2 + h_3))/(2*(γ_1*E_1*A_1 + γ_2*E_2*A_2 + γ_3*E_3*A_3)) to mm', (B.6)'\na_1 = (h_1 + h_2)/2 - a_2\na_3 = (h_2 + h_3)/2 + a_2\nEI_ef = E_1*I_1 + γ_1*E_1*A_1*a_1^2 + E_2*I_2 + γ_2*E_2*A_2*a_2^2 + E_3*I_3 + γ_3*E_3*A_3*a_3^2 to N*mm^2', (B.1)'"
+  },
+  {
+   "id": "en1995-1-1-b-3-spanningen-en-verbindingsmiddel",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Mechanisch verbonden ligger: spanningen en kracht per verbindingsmiddel (B.7 tot B.10)",
+    "en": "Mechanically jointed beam: stresses and force per fastener (B.7 to B.10)"
+   },
+   "bron": "NEN-EN 1995-1-1 bijlage B.3, B.4, B.5 (B.7) tot (B.10)",
+   "uitleg": {
+    "nl": "Met de effectieve buigstijfheid en de factoren γ uit B.2: de normaalspanning in het zwaartepunt van een flens, de buigspanning in elk deel, de grootste schuifspanning in het lijf (h_na is de afstand van de neutrale lijn tot de rand van het lijf aan de kant van flens 3) en de kracht op een verbindingsmiddel.",
+    "en": "With the effective bending stiffness and the factors γ from B.2: the axial stress at the centroid of a flange, the bending stress in each part, the largest shear stress in the web (h_na is the distance from the neutral axis to the web edge on the side of flange 3) and the force on a fastener."
+   },
+   "code": "M_d = 12 kN*m\nV_d = 10 kN\nEI_ef = 9.9e11 N*mm^2\nγ_1 = 0.254\nγ_3 = 0.254\nE_1 = 11000 N/mm^2\nE_2 = 11000 N/mm^2\nE_3 = 11000 N/mm^2\nA_1 = 5400 mm^2\nA_3 = 5400 mm^2\nh_1 = 45 mm\nh_2 = 220 mm\nb_2 = 45 mm\na_1 = 132.5 mm\na_2 = 0 mm\na_3 = 132.5 mm\ns_1 = 100 mm\nσ_1 = γ_1*E_1*a_1*M_d/EI_ef to N/mm^2', (B.7)'\nσ_m,1 = 0.5*E_1*h_1*M_d/EI_ef to N/mm^2', (B.8)'\nσ_m,2 = 0.5*E_2*h_2*M_d/EI_ef to N/mm^2', (B.8)'\nh_na = h_2/2 + a_2\nτ_2,max = (γ_3*E_3*A_3*a_3 + 0.5*E_2*b_2*h_na^2)*V_d/(b_2*EI_ef) to N/mm^2', (B.9)'\nF_1 = γ_1*E_1*A_1*a_1*s_1*V_d/EI_ef to kN', (B.10)'"
+  },
+  {
+   "id": "en1995-1-1-c-2-mechanisch-verbonden-kolom",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Mechanisch verbonden kolom (C.1 tot C.5)",
+    "en": "Mechanically jointed column (C.1 to C.5)"
+   },
+   "bron": "NEN-EN 1995-1-1 bijlage C.1.2, C.2 (C.1) tot (C.5)",
+   "uitleg": {
+    "nl": "Normatief in Nederland. De effectieve slankheid volgt uit de effectieve buigstijfheid van bijlage B; daarmee k_c volgens 6.3.2 en de druktoets op de totale doorsnede. De verbindingsmiddelen worden berekend op een dwarskracht V_d die van de slankheid afhangt.",
+    "en": "Normative in the Netherlands. The effective slenderness follows from the effective bending stiffness of annex B; with it k_c to 6.3.2 and the compression check on the total section. The fasteners are designed for a shear force V_d that depends on the slenderness."
+   },
+   "code": "F_c,d = 60 kN\nA_tot = 15000 mm^2\nl = 3 m\nEI_ef = 6e11 N*mm^2\nE_mean = 11000 N/mm^2\nf_c,0,k = 21 N/mm^2\nf_c,0,d = 12.92 N/mm^2\nE_0,05 = 7400 N/mm^2\nβ_c = 0.2\nI_ef = EI_ef/E_mean to mm^4', (C.4)'\nλ_ef = l*sqrt(A_tot/I_ef)', (C.3)'\nλ_rel = λ_ef/π*sqrt(f_c,0,k/E_0,05)', (6.22)'\nk_z = 0.5*(1 + β_c*(λ_rel - 0.3) + λ_rel^2)', (6.28)'\nk_c = min(1/(k_z + sqrt(k_z^2 - λ_rel^2)); 1)', (6.26)'\nσ_c,0,d = F_c,d/A_tot to N/mm^2', (C.2)'\nUC = σ_c,0,d/(k_c*f_c,0,d)', (C.1)'\nV_d = if(λ_ef < 30; F_c,d/(120*k_c); if(λ_ef < 60; F_c,d*λ_ef/(3600*k_c); F_c,d/(60*k_c)))', (C.5)'"
+  },
+  {
+   "id": "en1995-1-1-c-3-kolom-met-klossen",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Samengestelde kolom met klossen of koppelplaten (C.6 tot C.13)",
+    "en": "Spaced column with packs or gussets (C.6 to C.13)"
+   },
+   "bron": "NEN-EN 1995-1-1 bijlage C.3 (C.6) tot (C.13)",
+   "uitleg": {
+    "nl": "Normatief in Nederland. Kolom uit twee of drie gelijke staven (dikte h, breedte b, tussenruimte a) met klossen of koppelplaten op afstand l_1. De effectieve slankheid telt de slankheid van de volle doorsnede en die van één staaf (minstens 30) samen met de factor η uit tabel C.1. De klossen krijgen de schuifkracht T_d = V_d·l_1/a_1, met a_1 de hartafstand van de staven en V_d uit (C.5).",
+    "en": "Normative in the Netherlands. Column of two or three equal shafts (thickness h, width b, clear distance a) with packs or gussets at spacing l_1. The effective slenderness combines the slenderness of the full section and that of one shaft (at least 30) with the factor η of table C.1. The packs get the shear force T_d = V_d·l_1/a_1, with a_1 the centre distance of the shafts and V_d from (C.5)."
+   },
+   "code": "F_c,d = 25 kN\nn_st = 2\nb = 140 mm\nh = 45 mm\na = 90 mm\nl = 3 m\nl_1 = 0.9 m\nη = 3\nf_c,0,k = 21 N/mm^2\nf_c,0,d = 12.92 N/mm^2\nE_0,05 = 7400 N/mm^2\nβ_c = 0.2\nA_tot = n_st*b*h', (C.6), (C.8)'\nI_tot = if(n_st ≡ 2; b*((2*h + a)^3 - a^3)/12; b*((3*h + 2*a)^3 - (h + 2*a)^3 + h^3)/12)', (C.7), (C.9)'\nλ = l*sqrt(A_tot/I_tot)', (C.11)'\nλ_1 = max(sqrt(12)*l_1/h; 30)', (C.12)'\nλ_ef = sqrt(λ^2 + η*n_st/2*λ_1^2)', (C.10)'\nλ_rel = λ_ef/π*sqrt(f_c,0,k/E_0,05)', (6.22)'\nk_z = 0.5*(1 + β_c*(λ_rel - 0.3) + λ_rel^2)', (6.28)'\nk_c = min(1/(k_z + sqrt(k_z^2 - λ_rel^2)); 1)', (6.26)'\nσ_c,0,d = F_c,d/A_tot to N/mm^2', (C.2)'\nUC = σ_c,0,d/(k_c*f_c,0,d)', (C.1)'\nV_d = if(λ_ef < 30; F_c,d/(120*k_c); if(λ_ef < 60; F_c,d*λ_ef/(3600*k_c); F_c,d/(60*k_c)))', (C.5)'\na_1 = a + h\nT_d = V_d*l_1/a_1 to kN', (C.13)'"
+  },
+  {
+   "id": "en1995-1-1-c-4-vakwerkkolom",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Vakwerkkolom met gelijmde of genagelde diagonalen (C.14 tot C.19)",
+    "en": "Lattice column with glued or nailed diagonals (C.14 to C.19)"
+   },
+   "bron": "NEN-EN 1995-1-1 bijlage C.4 (C.14) tot (C.19)",
+   "uitleg": {
+    "nl": "Normatief in Nederland. Effectieve slankheid van een kolom met twee flenzen op afstand h en een V- of N-vormig vakwerk: λ_tot = 2·l/h, vergroot met μ. μ volgt bij gelijmde knopen uit de excentriciteit e_v van de aansluiting en bij genagelde knopen uit het aantal nagels n per diagonaal, hun verschuivingsmodulus K_u en de hoek θ van de diagonaal. Kies hieronder de μ van de eigen uitvoering.",
+    "en": "Normative in the Netherlands. Effective slenderness of a column with two flanges at distance h and a V- or N-truss: λ_tot = 2·l/h, increased with μ. For glued joints μ follows from the eccentricity e_v of the joint, for nailed joints from the number of nails n per diagonal, their slip modulus K_u and the angle θ of the diagonal. Choose the μ of the actual design below."
+   },
+   "code": "l = 6 m\nh = 600 mm\nA_f = 5400 mm^2\nI_f = 911250 mm^4\ne_v = 30 mm\nn = 8\nK_u = 600 N/mm\nE_mean = 11000 N/mm^2\nθ = 45 deg\nλ_tot = 2*l/h', (C.15)'\nμ_V,gelijmd = 4*e_v^2*A_f/I_f*(h/l)^2', (C.16)'\nμ_N,gelijmd = e_v^2*A_f/I_f*(h/l)^2', (C.17)'\nμ_V,genageld = 25*h*E_mean*A_f/(l^2*n*K_u*sin(2*θ))', (C.18)'\nμ_N,genageld = 50*h*E_mean*A_f/(l^2*n*K_u*sin(2*θ))', (C.19)'\nμ = μ_V,genageld\nλ_ef = max(λ_tot*sqrt(1 + μ); 1.05*λ_tot)', (C.14)'"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+// Building systems: components that are a whole built-up wall, floor, ceiling or track.
+// Each belongs to one group, by which the library can be filtered.
+export const SYSTEMS = ['timber-frame', 'masonry', 'stud-wall', 'curtain-wall', 'cladding', 'precast', 'floor', 'ceiling', 'track', 'paving', 'retaining', 'roof'];
+
+const FAMILIES = [
+  [/^nl-(hsb-(buiten|binnen)wand|clt-(vloer|wand)-klh)$/, 'timber-frame'],
+  [/^nl-(metselverband|spouwmuur|geveldrager(-anker)?)$/, 'masonry'],
+  [/^nl-(metalstudwand(-gyproc)?|staalframewand)$/, 'stud-wall'],
+  [/^nl-vliesgevel-/, 'curtain-wall'],
+  [/^nl-(gevelbekleding|zweeds-rabat|bevelsiding|rabatdeel|rhombusdeel|gevelplaat-staal|golfplaat-staal|designgevelplaat-staal|binnendoos-staal|sandwichpaneel-gevel|gevelcassette-zeshoek)$/, 'cladding'],
+  [/^nl-sandwichwand-beton$/, 'precast'],
+  [/^nl-houten-balklaag$/, 'floor'],
+  [/^nl-systeemplafond$/, 'ceiling'],
+  [/^nl-ballastspoor$/, 'track'],
+  [/^nl-(dakpannen|felsplaat-zink|roevenbekleding-zink|kouddakplaat-staal|sandwichpaneel-dak)$/, 'roof'],
+  [/^nl-(verharding-|wegprofiel$)/, 'paving'],
+  [/^nl-(damwand-(deksloof|verankerd)|combiwand)$/, 'retaining'],
+];
+
+/** The group of systems a family belongs to; undefined when it is a single part. */
+export const systemOf = (id, category) => FAMILIES.find(([name]) => name.test(id))?.[1] ?? (category === 'floors' && id !== 'nl-vloer' ? 'floor' : undefined);

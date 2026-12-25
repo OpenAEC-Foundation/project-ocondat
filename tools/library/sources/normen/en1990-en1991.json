@@ -1,0 +1,1236 @@
+{
+ "formulas": [
+  {
+   "id": "en1990-6-3-2-rekenwaarde-belastingseffect",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Rekenwaarde van een belastingseffect (6.2a, 6.2b)",
+    "en": "Design value of an effect of actions (6.2a, 6.2b)"
+   },
+   "bron": "NEN-EN 1990 6.3.2 (6.2), (6.2a), (6.2b)",
+   "uitleg": {
+    "nl": "De modelfactor γ_Sd en de belastingsfactor γ_f samen als γ_F, hier voor één belasting met een lineair verband tussen belasting en effect.",
+    "en": "The model factor γ_Sd and the load factor γ_f combined into γ_F, here for a single action with a linear relation between action and effect."
+   },
+   "code": "E_rep = 40 kN*m\nγ_f = 1.36\nγ_Sd = 1.1\nγ_F = γ_Sd*γ_f', (6.2b)'\nE_d = γ_F*E_rep', (6.2a)'"
+  },
+  {
+   "id": "en1990-6-3-4-rekenwaarde-geometrie",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Rekenwaarde van een geometrische grootheid (6.4, 6.5)",
+    "en": "Design value of a geometrical quantity (6.4, 6.5)"
+   },
+   "bron": "NEN-EN 1990 6.3.4 (6.4), (6.5)",
+   "uitleg": {
+    "nl": "De nominale maat geldt als rekenwaarde; telt een afwijking zwaar mee voor de betrouwbaarheid, dan komt Δa erbij (of gaat eraf).",
+    "en": "The nominal dimension is the design value; where a deviation matters for reliability, Δa is added (or subtracted)."
+   },
+   "code": "a_nom = 3000 mm\nΔa = 10 mm\na_d,nom = a_nom', (6.4)'\na_d = a_nom + Δa', (6.5)'"
+  },
+  {
+   "id": "en1990-6-3-5-rekenwaarde-weerstand",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Rekenwaarde van de weerstand uit de karakteristieke weerstand (6.6b, 6.6c)",
+    "en": "Design resistance from the characteristic resistance (6.6b, 6.6c)"
+   },
+   "bron": "NEN-EN 1990 6.3.5 (6.6b), (6.6c)",
+   "uitleg": {
+    "nl": "De materiaalfactor γ_M bevat de modelonzekerheid γ_Rd en de materiaalonzekerheid γ_m; de weerstand van een product van één materiaal volgt dan direct uit R_k.",
+    "en": "The material factor γ_M holds the model uncertainty γ_Rd and the material uncertainty γ_m; the resistance of a product of one material then follows directly from R_k."
+   },
+   "code": "R_k = 150 kN\nγ_m = 1.15\nγ_Rd = 1.0\nγ_M = γ_Rd*γ_m', (6.6b)'\nR_d = R_k/γ_M', (6.6c)'"
+  },
+  {
+   "id": "en1990-6-5-1-toets-bruikbaarheid",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Toets bruikbaarheidsgrenstoestand E_d ≤ C_d (6.13)",
+    "en": "Serviceability check E_d ≤ C_d (6.13)"
+   },
+   "bron": "NEN-EN 1990 6.5.1 (6.13)",
+   "uitleg": {
+    "nl": "Het effect van de belastingen in de bruikbaarheidscombinatie, gedeeld door de grenswaarde van het bruikbaarheidscriterium.",
+    "en": "The effect of actions in the serviceability combination divided by the limiting value of the serviceability criterion."
+   },
+   "code": "E_d = 18 mm\nC_d = 24 mm\nUC = E_d/C_d', (6.13)'"
+  },
+  {
+   "id": "en1990-nb-a1-1-belasting-referentieperiode",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Veranderlijke belasting bij een andere referentieperiode (NB.1)",
+    "en": "Variable action for another reference period (NB.1)"
+   },
+   "bron": "NEN-EN 1990 NB A1.1(2) (NB.1)",
+   "uitleg": {
+    "nl": "Nederlandse regel voor gelijkmatig verdeelde veranderlijke belastingen waarvoor NEN-EN 1991 geen eigen regel geeft, zoals vloerbelasting; ψ_0 uit tabel NB.2 – A1.1. Verlagen mag bij een kortere periode, verhogen moet bij een langere.",
+    "en": "Dutch rule for uniformly distributed variable actions for which EN 1991 gives no rule of its own, such as floor loads; ψ_0 from table NB.2 – A1.1. A shorter period may lower the load, a longer period must raise it."
+   },
+   "code": "F_t0 = 2.5 kN/m^2\nψ_0 = 0.4\nt_ref = 15\nt_0 = 50\nF_t = F_t0*(1 + (1 - ψ_0)/9*ln(t_ref/t_0))', (NB.1)'"
+  },
+  {
+   "id": "en1990-nb-a1-3-waterstand-herhalingstijd",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Rekenwaarde van de (grond)waterstand uit herhalingstijden, methode A (NB.2, NB.3)",
+    "en": "Design (ground)water level from return periods, method A (NB.2, NB.3)"
+   },
+   "bron": "NEN-EN 1990 NB A1.3.1(2) (NB.2), (NB.3), tabel NB.8",
+   "uitleg": {
+    "nl": "Nederlandse regel: logaritmisch interpoleren of extrapoleren tussen twee waterstanden met bekende herhalingstijd (in jaren, T_2 > T_1). De factor f_Td komt uit tabel NB.8 en hangt af van de gevolgklasse en van overheersend of combinatie; hier CC2, overheersend.",
+    "en": "Dutch rule: logarithmic interpolation or extrapolation between two water levels with known return periods (in years, T_2 > T_1). The factor f_Td comes from table NB.8 and depends on the consequence class and on leading or accompanying; here CC2, leading."
+   },
+   "code": "h_1 = -1.20 m\nh_2 = -0.90 m\nT_1 = 10\nT_2 = 100\nT_ref = 50\nf_Td = 265\nT_d = f_Td*T_ref', (NB.3)'\nh_d = h_1 + log10(T_d/T_1)/log10(T_2/T_1)*(h_2 - h_1)', (NB.2)'"
+  },
+  {
+   "id": "en1990-nb-a1-3-waterstand-karakteristiek",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Rekenwaarde van de (grond)waterstand uit de karakteristieke waarde, methode B (NB.4)",
+    "en": "Design (ground)water level from the characteristic value, method B (NB.4)"
+   },
+   "bron": "NEN-EN 1990 NB A1.3.1(2) (NB.4)",
+   "uitleg": {
+    "nl": "Nederlandse regel: de karakteristieke waterstand plus k maal het verschil met de gemiddelde waterstand; voor k geldt de behoudende waarde 1.",
+    "en": "Dutch rule: the characteristic water level plus k times its difference with the mean water level; k takes the conservative value 1."
+   },
+   "code": "h_k = -0.80 m\nh_m = -1.40 m\nk = 1\nh_d = h_k + k*(h_k - h_m)', (NB.4)'"
+  },
+  {
+   "id": "en1990-nb-a1-3-waterbelasting-minimum",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Minimale rekenwaarde van een snedekracht bij overheersende (grond)waterbelasting",
+    "en": "Minimum design value of an internal force with leading (ground)water load"
+   },
+   "bron": "NEN-EN 1990 NB A1.3.1(2) d), tabel NB.9",
+   "uitleg": {
+    "nl": "Nederlandse regel: de snedekracht uit de berekening met karakteristieke waarden maal de factor uit tabel NB.9 (per gevolgklasse; hier CC2) is de ondergrens van de rekenwaarde.",
+    "en": "Dutch rule: the internal force from the calculation with characteristic values times the factor from table NB.9 (per consequence class; here CC2) is the lower bound of the design value."
+   },
+   "code": "E_k = 80 kN*m\nE_d,ber = 88 kN*m\nγ_min = 1.2\nE_d,min = γ_min*E_k\nE_d = max(E_d,ber; E_d,min)"
+  },
+  {
+   "id": "en1990-nb-a1-4-bijkomende-doorbuiging",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Bijkomende doorbuiging w_2 + w_3 van vloeren en daken",
+    "en": "Additional deflection w_2 + w_3 of floors and roofs"
+   },
+   "bron": "NEN-EN 1990 NB A1.4.3(3)",
+   "uitleg": {
+    "nl": "Nederlandse eis aan de doorbuiging na het aanbrengen van afwerking of wanden. De grens is 1/500 van L_rep voor vloeren met scheurgevoelige wanden en 3/1000 voor overige vloeren en intensief gebruikte daken (frequente combinatie), 1/250 voor overige daken (karakteristieke combinatie) en 1/150 voor de rand bij een vloerafscheiding. L_rep is de overspanning of tweemaal de uitkraging.",
+    "en": "Dutch requirement on the deflection after finishes or partitions are placed. The limit is 1/500 of L_rep for floors carrying crack-sensitive partitions and 3/1000 for other floors and intensively used roofs (frequent combination), 1/250 for other roofs (characteristic combination) and 1/150 for the edge at a barrier. L_rep is the span or twice the cantilever length."
+   },
+   "code": "L_rep = 6000 mm\nw_2 = 4 mm\nw_3 = 6 mm\nf_grens = 1/500\nw_bij = w_2 + w_3\nw_grens = f_grens*L_rep\nUC = w_bij/w_grens"
+  },
+  {
+   "id": "en1990-nb-a1-4-doorbuiging-eindtoestand",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Doorbuiging in de eindtoestand w_max met zeeg",
+    "en": "Final deflection w_max with precamber"
+   },
+   "bron": "NEN-EN 1990 NB A1.4.3(2), A1.4.3(4), figuur NB.1 – A1.1",
+   "uitleg": {
+    "nl": "De totale doorbuiging min de zeeg, in de quasi-blijvende combinatie; waar het uiterlijk telt geldt in Nederland de grens L_rep/250.",
+    "en": "The total deflection minus the precamber, in the quasi-permanent combination; where appearance matters the Dutch limit is L_rep/250."
+   },
+   "code": "L_rep = 6000 mm\nw_c = 10 mm\nw_1 = 12 mm\nw_2 = 9 mm\nw_3 = 6 mm\nw_tot = w_1 + w_2 + w_3\nw_max = w_tot - w_c\nw_grens = L_rep/250\nUC = w_max/w_grens"
+  },
+  {
+   "id": "en1990-nb-a1-4-horizontale-verplaatsing",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Horizontale verplaatsing van een gebouw met meer bouwlagen",
+    "en": "Horizontal displacement of a multi-storey building"
+   },
+   "bron": "NEN-EN 1990 NB A1.4.3(7), figuur A1.2",
+   "uitleg": {
+    "nl": "Nederlandse grenzen in de karakteristieke combinatie: h/300 per bouwlaag en h/500 voor het hele gebouw. Voor een gebouw met één bouwlaag geldt h/150 (industrie) of h/300 (overig).",
+    "en": "Dutch limits in the characteristic combination: h/300 per storey and h/500 for the whole building. A single-storey building has h/150 (industrial) or h/300 (other)."
+   },
+   "code": "H_i = 3200 mm\nH_gebouw = 16000 mm\nu_i = 8 mm\nu = 28 mm\nUC_laag = u_i/(H_i/300)\nUC_gebouw = u/(H_gebouw/500)"
+  },
+  {
+   "id": "en1990-nb-a1-4-afschot-plasvorming",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Afschot tegen plasvorming op een dak",
+    "en": "Roof slope against standing water"
+   },
+   "bron": "NEN-EN 1990 NB A1.4.3(8), figuur NB.2",
+   "uitleg": {
+    "nl": "De helling van de doorgebogen lijn bij het lage steunpunt mag niet groter zijn dan het afschot a/L. De hoek 4·w/L geldt voor een parabolische doorbuigingslijn op starre steunpunten (eigen afleiding); met w_max = 0,004·L geeft dat de 1,6 % uit de norm.",
+    "en": "The slope of the deflected line at the low support may not exceed the roof slope a/L. The angle 4·w/L holds for a parabolic deflection line on rigid supports (own derivation); with w_max = 0.004·L it gives the 1.6 % of the standard."
+   },
+   "code": "L_rep = 6000 mm\nw_max = 20 mm\na_hoogte = 100 mm\nθ = 4*w_max/L_rep\nafschot = a_hoogte/L_rep\nUC = θ/afschot"
+  },
+  {
+   "id": "en1990-nb-a1-4-trillingen-vloer",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Vloer waarover gelopen wordt: eigenfrequentie of massa",
+    "en": "Floor that is walked on: natural frequency or mass"
+   },
+   "bron": "NEN-EN 1990 NB A1.4.4(2), opmerking 1",
+   "uitleg": {
+    "nl": "Nederlandse vuistregel: geen hinderlijke trilling door lopen als de eerste eigenfrequentie ten minste 3 Hz is, of als blijvende belasting plus ψ_2 maal de gebruiksbelasting ten minste 5 kN/m² is (bij springen en dansen: 5 Hz). Uitkomst 1 is voldoet.",
+    "en": "Dutch rule of thumb: no annoying vibration from walking if the first natural frequency is at least 3 Hz, or if permanent load plus ψ_2 times the imposed load is at least 5 kN/m² (for jumping and dancing: 5 Hz). Outcome 1 means satisfied."
+   },
+   "code": "f_1 = 2.6 Hz\ng_k = 4.2 kN/m^2\nq_k = 2.5 kN/m^2\nψ_2 = 0.3\np_qb = g_k + ψ_2*q_k\nvoldoet = if(or(f_1 ≥ 3 Hz; p_qb ≥ 5 kN/m^2); 1; 0)"
+  },
+  {
+   "id": "en1990-c5-bezwijkkans",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Bezwijkkans bij een betrouwbaarheidsindex β (C.1)",
+    "en": "Failure probability for a reliability index β (C.1)"
+   },
+   "bron": "NEN-EN 1990 bijlage C, C5 (C.1)",
+   "uitleg": {
+    "nl": "De kans uit de standaardnormale verdeling: P_f = Φ(−β).",
+    "en": "The probability from the standard normal distribution: P_f = Φ(−β)."
+   },
+   "code": "β = 3.8\nP_f = 0.5*(1 + erf((-β)/sqrt(2)))', (C.1)'"
+  },
+  {
+   "id": "en1990-c5-betrouwbaarheidsindex",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Betrouwbaarheidsindex uit weerstand en belastingseffect (C.2c)",
+    "en": "Reliability index from resistance and effect of actions (C.2c)"
+   },
+   "bron": "NEN-EN 1990 bijlage C, C5 (C.2b), (C.2c), (C.1)",
+   "uitleg": {
+    "nl": "Voor g = R − E met normaal verdeelde R en E. De standaardafwijking van g geldt voor onafhankelijke R en E (eigen aanvulling uit de statistiek).",
+    "en": "For g = R − E with normally distributed R and E. The standard deviation of g holds for independent R and E (own addition from statistics)."
+   },
+   "code": "μ_R = 200 kN\nσ_R = 20 kN\nμ_E = 100 kN\nσ_E = 15 kN\nμ_g = μ_R - μ_E', (C.2b)'\nσ_g = sqrt(σ_R^2 + σ_E^2)\nβ = μ_g/σ_g', (C.2c)'\nP_f = 0.5*(1 + erf((-β)/sqrt(2)))', (C.1)'"
+  },
+  {
+   "id": "en1990-c6-index-referentieperiode",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Betrouwbaarheidsindex bij een andere referentieperiode (C.3)",
+    "en": "Reliability index for another reference period (C.3)"
+   },
+   "bron": "NEN-EN 1990 bijlage C, C6 (C.3)",
+   "uitleg": {
+    "nl": "Voor belastingen met onafhankelijke jaarmaxima: Φ(β_n) = Φ(β_1)^n. De terugrekening van de kans naar β_n gebruikt een gangbare benadering van de inverse normale verdeling (fout kleiner dan 0,001), niet uit de norm.",
+    "en": "For actions with independent annual maxima: Φ(β_n) = Φ(β_1)^n. Converting the probability back to β_n uses a common approximation of the inverse normal distribution (error below 0.001), not from the standard."
+   },
+   "code": "β_1 = 4.7\nn_jaar = 50\nΦ_1 = 0.5*(1 + erf((β_1)/sqrt(2)))\nΦ_n = Φ_1^n_jaar', (C.3)'\nP_f,n = 1 - Φ_n\nt_n = sqrt(-2*ln(P_f,n))\nβ_n = t_n - (2.515517 + 0.802853*t_n + 0.010328*t_n^2)/(1 + 1.432788*t_n + 0.189269*t_n^2 + 0.001308*t_n^3)"
+  },
+  {
+   "id": "en1990-c7-kans-rekenwaarde",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Overschrijdingskans van de rekenwaarden van E en R (C.6 tot C.9)",
+    "en": "Exceedance probability of the design values of E and R (C.6 to C.9)"
+   },
+   "bron": "NEN-EN 1990 bijlage C, C7 (C.6a), (C.6b), (C.7), (C.8a), (C.8b), (C.9)",
+   "uitleg": {
+    "nl": "Met de vaste gevoeligheidsfactoren −0,7 (belasting) en 0,8 (weerstand), die gelden als de verhouding σ_E/σ_R tussen 0,16 en 7,6 ligt (uitkomst 1). Voor een belasting die samengaat met de overheersende geldt 0,4 × 0,7.",
+    "en": "With the fixed sensitivity factors −0.7 (action) and 0.8 (resistance), valid when the ratio σ_E/σ_R lies between 0.16 and 7.6 (outcome 1). For an action accompanying the leading one 0.4 × 0.7 applies."
+   },
+   "code": "β = 3.8\nσ_E = 15 kN\nσ_R = 20 kN\nverhouding = σ_E/σ_R\ngeldig = if(and(verhouding > 0.16; verhouding < 7.6); 1; 0)', (C.7)'\nP_E = 0.5*(1 + erf((-0.7*β)/sqrt(2)))', (C.8a)'\nP_R = 0.5*(1 + erf((-0.8*β)/sqrt(2)))', (C.8b)'\nP_E,bij = 0.5*(1 + erf((-0.28*β)/sqrt(2)))', (C.9)'"
+  },
+  {
+   "id": "en1990-c7-rekenwaarde-normaal",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Rekenwaarde van een normaal verdeelde variabele",
+    "en": "Design value of a normally distributed variable"
+   },
+   "bron": "NEN-EN 1990 bijlage C, C7(6), tabel C3",
+   "uitleg": {
+    "nl": "μ − α·β·σ, met α negatief voor een ongunstige belasting (−0,7) en positief voor een weerstand (0,8).",
+    "en": "μ − α·β·σ, with α negative for an unfavourable action (−0.7) and positive for a resistance (0.8)."
+   },
+   "code": "μ = 300 N/mm^2\nσ = 24 N/mm^2\nα = 0.8\nβ = 3.8\nX_d = μ - α*β*σ"
+  },
+  {
+   "id": "en1990-c7-rekenwaarde-lognormaal",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Rekenwaarde van een lognormaal verdeelde variabele",
+    "en": "Design value of a lognormally distributed variable"
+   },
+   "bron": "NEN-EN 1990 bijlage C, C7(6), tabel C3",
+   "uitleg": {
+    "nl": "μ·exp(−α·β·V), geldig voor een variatiecoëfficiënt V = σ/μ kleiner dan 0,2.",
+    "en": "μ·exp(−α·β·V), valid for a coefficient of variation V = σ/μ below 0.2."
+   },
+   "code": "μ = 300 N/mm^2\nσ = 24 N/mm^2\nα = 0.8\nβ = 3.8\nV = σ/μ\nX_d = μ*exp(-α*β*V)"
+  },
+  {
+   "id": "en1990-c7-rekenwaarde-gumbel",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Rekenwaarde van een Gumbel-verdeelde variabele",
+    "en": "Design value of a Gumbel distributed variable"
+   },
+   "bron": "NEN-EN 1990 bijlage C, C7(6), tabel C3",
+   "uitleg": {
+    "nl": "Voor een veranderlijke belasting met gemiddelde μ en standaardafwijking σ over dezelfde referentieperiode als β; α is −0,7 voor de overheersende belasting.",
+    "en": "For a variable action with mean μ and standard deviation σ over the same reference period as β; α is −0.7 for the leading action."
+   },
+   "code": "μ = 1.0 kN/m^2\nσ = 0.2 kN/m^2\nα = -0.7\nβ = 3.8\na_G = pi/(σ*sqrt(6))\nu_G = μ - 0.577/a_G\nX_d = u_G - 1/a_G*ln(-ln(0.5*(1 + erf((-α*β)/sqrt(2)))))"
+  },
+  {
+   "id": "en1990-c8-rekenwaarde-bovengrens",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Bovengrens van de rekenwaarde van een materiaaleigenschap (C.10)",
+    "en": "Upper design value of a material property (C.10)"
+   },
+   "bron": "NEN-EN 1990 bijlage C, C8(3) (C.10)",
+   "uitleg": {
+    "nl": "Voor capaciteitsontwerp, waar een hoge sterkte ongunstig is: de hoge karakteristieke waarde maal een factor γ_fM groter dan 1.",
+    "en": "For capacity design, where a high strength is unfavourable: the upper characteristic value times a factor γ_fM greater than 1."
+   },
+   "code": "X_k,sup = 400 N/mm^2\nη = 1.0\nγ_fM = 1.25\nX_d = η*γ_fM*X_k,sup', (C.10)'"
+  },
+  {
+   "id": "en1990-c10-psi0-normaal",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Combinatiefactor ψ_0 voor twee veranderlijke belastingen, normale verdeling",
+    "en": "Combination factor ψ_0 for two variable actions, normal distribution"
+   },
+   "bron": "NEN-EN 1990 bijlage C, C10, tabel C4",
+   "uitleg": {
+    "nl": "Benadering voor een normaal verdeelde belasting; N_1 is de referentieperiode gedeeld door de langste uitgangsperiode, V de variatiecoëfficiënt van de belasting die samengaat met de overheersende.",
+    "en": "Approximation for a normally distributed action; N_1 is the reference period divided by the longer basic period, V the coefficient of variation of the accompanying action."
+   },
+   "code": "β = 3.8\nV = 0.2\nN_1 = 10\nψ_0 = (1 + (0.28*β - 0.7*ln(N_1))*V)/(1 + 0.7*β*V)"
+  },
+  {
+   "id": "en1990-c10-psi0-gumbel",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Combinatiefactor ψ_0 voor twee veranderlijke belastingen, Gumbel-verdeling",
+    "en": "Combination factor ψ_0 for two variable actions, Gumbel distribution"
+   },
+   "bron": "NEN-EN 1990 bijlage C, C10, tabel C4",
+   "uitleg": {
+    "nl": "Benadering voor een Gumbel-verdeelde belasting; N_1 is de referentieperiode gedeeld door de langste uitgangsperiode, V de variatiecoëfficiënt van de belasting die samengaat met de overheersende.",
+    "en": "Approximation for a Gumbel distributed action; N_1 is the reference period divided by the longer basic period, V the coefficient of variation of the accompanying action."
+   },
+   "code": "β = 3.8\nV = 0.2\nN_1 = 10\nteller = 1 - 0.78*V*(0.58 + ln(-ln(0.5*(1 + erf((0.28*β)/sqrt(2))))) + ln(N_1))\nnoemer = 1 - 0.78*V*(0.58 + ln(-ln(0.5*(1 + erf((0.7*β)/sqrt(2))))))\nψ_0 = teller/noemer"
+  },
+  {
+   "id": "en1990-d7-steekproef",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Gemiddelde, standaardafwijking en variatiecoëfficiënt van proefresultaten (D.2, D.3)",
+    "en": "Mean, standard deviation and coefficient of variation of test results (D.2, D.3)"
+   },
+   "bron": "NEN-EN 1990 bijlage D, D7.2 (D.2), (D.3)",
+   "uitleg": {
+    "nl": "Voor het geval dat de variatiecoëfficiënt niet uit voorkennis bekend is; hier met vijf proeven. Neem V_X dan niet kleiner dan 0,10.",
+    "en": "For the case where the coefficient of variation is not known from prior knowledge; here with five tests. V_X should then not be taken below 0.10."
+   },
+   "code": "x_1 = 31.2 N/mm^2\nx_2 = 28.4 N/mm^2\nx_3 = 35.1 N/mm^2\nx_4 = 30.3 N/mm^2\nx_5 = 33.0 N/mm^2\nn_x = 5\nm_X = (x_1 + x_2 + x_3 + x_4 + x_5)/n_x\ns_X = sqrt(((x_1 - m_X)^2 + (x_2 - m_X)^2 + (x_3 - m_X)^2 + (x_4 - m_X)^2 + (x_5 - m_X)^2)/(n_x - 1))', (D.2)'\nV_X = s_X/m_X', (D.3)'"
+  },
+  {
+   "id": "en1990-d7-rekenwaarde-via-karakteristiek",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Rekenwaarde uit proeven via de karakteristieke waarde, normale verdeling (D.1)",
+    "en": "Design value from tests through the characteristic value, normal distribution (D.1)"
+   },
+   "bron": "NEN-EN 1990 bijlage D, D7.2 (D.1), tabel D1",
+   "uitleg": {
+    "nl": "De 5 %-waarde uit gemiddelde en variatiecoëfficiënt; k_n komt uit tabel D1 en hangt af van het aantal proeven en van V_X bekend of niet bekend (hier 5 proeven, V_X niet bekend).",
+    "en": "The 5 % value from mean and coefficient of variation; k_n comes from table D1 and depends on the number of tests and on V_X known or unknown (here 5 tests, V_X unknown)."
+   },
+   "code": "m_X = 31.6 N/mm^2\nV_X = 0.10\nk_n = 2.33\nη_d = 1.0\nγ_m = 1.3\nX_k = m_X*(1 - k_n*V_X)\nX_d = η_d*X_k/γ_m', (D.1)'"
+  },
+  {
+   "id": "en1990-d7-rekenwaarde-via-karakteristiek-lognormaal",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Rekenwaarde uit proeven via de karakteristieke waarde, lognormale verdeling",
+    "en": "Design value from tests through the characteristic value, lognormal distribution"
+   },
+   "bron": "NEN-EN 1990 bijlage D, D7.2 (D.1), opmerking 2 bij tabel D1",
+   "uitleg": {
+    "nl": "m_y is het gemiddelde van ln(x_i), met x_i hier in N/mm². Is V_X bekend, dan volgt s_y uit V_X; anders is s_y de standaardafwijking van ln(x_i). k_n uit tabel D1 (hier 5 proeven, V_X bekend).",
+    "en": "m_y is the mean of ln(x_i), with x_i here in N/mm². If V_X is known, s_y follows from V_X; otherwise s_y is the standard deviation of ln(x_i). k_n from table D1 (here 5 tests, V_X known)."
+   },
+   "code": "m_y = 3.45\nV_X = 0.10\nk_n = 1.80\nη_d = 1.0\nγ_m = 1.3\ns_y = sqrt(ln(V_X^2 + 1))\nX_k = exp(m_y - k_n*s_y)*1 N/mm^2\nX_d = η_d*X_k/γ_m"
+  },
+  {
+   "id": "en1990-d7-rekenwaarde-direct",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Rekenwaarde rechtstreeks uit proeven, normale verdeling (D.4)",
+    "en": "Design value directly from tests, normal distribution (D.4)"
+   },
+   "bron": "NEN-EN 1990 bijlage D, D7.3 (D.4), tabel D2",
+   "uitleg": {
+    "nl": "Voor de uiterste grenstoestand; k_d,n komt uit tabel D2 (hier 5 proeven, V_X bekend) en η_d moet alle onzekerheden dekken die de proeven niet bevatten.",
+    "en": "For the ultimate limit state; k_d,n comes from table D2 (here 5 tests, V_X known) and η_d has to cover all uncertainties the tests do not contain."
+   },
+   "code": "m_X = 31.6 N/mm^2\nV_X = 0.10\nk_d,n = 3.37\nη_d = 1.0\nX_d = η_d*m_X*(1 - k_d,n*V_X)', (D.4)'"
+  },
+  {
+   "id": "en1990-d7-rekenwaarde-direct-lognormaal",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Rekenwaarde rechtstreeks uit proeven, lognormale verdeling",
+    "en": "Design value directly from tests, lognormal distribution"
+   },
+   "bron": "NEN-EN 1990 bijlage D, D7.3 (D.4), toelichting bij tabel D2",
+   "uitleg": {
+    "nl": "m_y en s_y zijn het gemiddelde en de standaardafwijking van ln(x_i), met x_i hier in N/mm²; k_d,n uit tabel D2.",
+    "en": "m_y and s_y are the mean and standard deviation of ln(x_i), with x_i here in N/mm²; k_d,n from table D2."
+   },
+   "code": "m_y = 3.45\ns_y = 0.10\nk_d,n = 3.37\nη_d = 1.0\nX_d = η_d*exp(m_y - k_d,n*s_y)*1 N/mm^2"
+  },
+  {
+   "id": "en1990-d8-correctiefactor-en-spreiding",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Correctiefactor b en variatiecoëfficiënt V_δ van een weerstandsmodel (D.7 tot D.13)",
+    "en": "Correction factor b and coefficient of variation V_δ of a resistance model (D.7 to D.13)"
+   },
+   "bron": "NEN-EN 1990 bijlage D, D8.2.2.3 en D8.2.2.4 (D.7), (D.9) t/m (D.13)",
+   "uitleg": {
+    "nl": "Stap 3 en 4 van de standaardmethode: de kleinste-kwadratenhelling tussen proefwaarde r_e en rekenwaarde r_t, en de spreiding van de afwijkingen; hier met vier proeven.",
+    "en": "Steps 3 and 4 of the standard method: the least-squares slope between test value r_e and model value r_t, and the scatter of the error terms; here with four tests."
+   },
+   "code": "r_e1 = 105 kN\nr_t1 = 100 kN\nr_e2 = 118 kN\nr_t2 = 110 kN\nr_e3 = 121 kN\nr_t3 = 120 kN\nr_e4 = 140 kN\nr_t4 = 130 kN\nn_proef = 4\nb = (r_e1*r_t1 + r_e2*r_t2 + r_e3*r_t3 + r_e4*r_t4)/(r_t1^2 + r_t2^2 + r_t3^2 + r_t4^2)', (D.7)'\nΔ_1 = ln(r_e1/(b*r_t1))', (D.9), (D.10)'\nΔ_2 = ln(r_e2/(b*r_t2))\nΔ_3 = ln(r_e3/(b*r_t3))\nΔ_4 = ln(r_e4/(b*r_t4))\nΔ_gem = (Δ_1 + Δ_2 + Δ_3 + Δ_4)/n_proef', (D.11)'\ns_Δ2 = ((Δ_1 - Δ_gem)^2 + (Δ_2 - Δ_gem)^2 + (Δ_3 - Δ_gem)^2 + (Δ_4 - Δ_gem)^2)/(n_proef - 1)', (D.12)'\nV_δ = sqrt(exp(s_Δ2) - 1)', (D.13)'"
+  },
+  {
+   "id": "en1990-d8-variatiecoefficient-weerstand",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Variatiecoëfficiënt V_r van een weerstandsfunctie in productvorm (D.14b, D.15)",
+    "en": "Coefficient of variation V_r of a resistance function in product form (D.14b, D.15)"
+   },
+   "bron": "NEN-EN 1990 bijlage D, D8.2.2.7 (D.14b), (D.15a), (D.15b)",
+   "uitleg": {
+    "nl": "Uit de spreiding van het model (V_δ) en van de basisvariabelen (hier twee); de som van de kwadraten is de benadering voor kleine waarden.",
+    "en": "From the scatter of the model (V_δ) and of the basic variables (two here); the sum of squares is the approximation for small values."
+   },
+   "code": "V_δ = 0.08\nV_X1 = 0.07\nV_X2 = 0.04\nV_r,exact = sqrt((V_δ^2 + 1)*(V_X1^2 + 1)*(V_X2^2 + 1) - 1)', (D.14b)'\nV_rt = sqrt(V_X1^2 + V_X2^2)', (D.15b)'\nV_r = sqrt(V_δ^2 + V_rt^2)', (D.15a)'"
+  },
+  {
+   "id": "en1990-d8-karakteristieke-weerstand",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Karakteristieke weerstand uit een beperkt aantal proeven (D.17)",
+    "en": "Characteristic resistance from a limited number of tests (D.17)"
+   },
+   "bron": "NEN-EN 1990 bijlage D, D8.2.2.7 (D.17), (D.18a) t/m (D.19b)",
+   "uitleg": {
+    "nl": "Stap 7 bij minder dan 100 proeven: r_tm is de rekenweerstand bij de gemiddelde waarden van de basisvariabelen, k_n komt uit tabel D1 (V_X niet bekend; hier 10 proeven) en k_inf is 1,64.",
+    "en": "Step 7 with fewer than 100 tests: r_tm is the model resistance at the mean values of the basic variables, k_n comes from table D1 (V_X unknown; here 10 tests) and k_inf is 1.64."
+   },
+   "code": "b = 1.05\nr_tm = 120 kN\nV_δ = 0.08\nV_rt = 0.08\nk_n = 1.92\nk_inf = 1.64\nV_r = sqrt(V_δ^2 + V_rt^2)', (D.15a)'\nQ_rt = sqrt(ln(V_rt^2 + 1))', (D.18a)'\nQ_δ = sqrt(ln(V_δ^2 + 1))', (D.18b)'\nQ = sqrt(ln(V_r^2 + 1))', (D.18c)'\nα_rt = Q_rt/Q', (D.19a)'\nα_δ = Q_δ/Q', (D.19b)'\nr_k = b*r_tm*exp(-k_inf*α_rt*Q_rt - k_n*α_δ*Q_δ - 0.5*Q^2)', (D.17)'"
+  },
+  {
+   "id": "en1990-d8-karakteristieke-weerstand-veel-proeven",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Karakteristieke weerstand uit 100 proeven of meer (D.20)",
+    "en": "Characteristic resistance from 100 tests or more (D.20)"
+   },
+   "bron": "NEN-EN 1990 bijlage D, D8.2.2.7 (D.20)",
+   "uitleg": {
+    "nl": "Bij een groot aantal proeven vervalt het onderscheid tussen model en basisvariabelen en geldt k_inf = 1,64 voor het geheel.",
+    "en": "With a large number of tests the distinction between model and basic variables disappears and k_inf = 1.64 applies to the whole."
+   },
+   "code": "b = 1.05\nr_tm = 120 kN\nV_r = 0.113\nk_inf = 1.64\nQ = sqrt(ln(V_r^2 + 1))', (D.18c)'\nr_k = b*r_tm*exp(-k_inf*Q - 0.5*Q^2)', (D.20)'"
+  },
+  {
+   "id": "en1990-d8-rekenwaarde-weerstand",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Rekenwaarde van de weerstand rechtstreeks uit proeven (D.21, D.22)",
+    "en": "Design resistance directly from tests (D.21, D.22)"
+   },
+   "bron": "NEN-EN 1990 bijlage D, D8.3 (D.21), (D.22), tabel D2",
+   "uitleg": {
+    "nl": "Als de karakteristieke weerstand, maar met de factoren voor de rekenwaarde: k_d,n uit tabel D2 (V_X niet bekend; hier 10 proeven) en k_d,inf = 3,04. De tweede uitkomst geldt bij een groot aantal proeven.",
+    "en": "As the characteristic resistance, but with the factors for the design value: k_d,n from table D2 (V_X unknown; here 10 tests) and k_d,inf = 3.04. The second outcome holds for a large number of tests."
+   },
+   "code": "b = 1.05\nr_tm = 120 kN\nV_δ = 0.08\nV_rt = 0.08\nk_d,n = 4.51\nk_d,inf = 3.04\nV_r = sqrt(V_δ^2 + V_rt^2)\nQ_rt = sqrt(ln(V_rt^2 + 1))\nQ_δ = sqrt(ln(V_δ^2 + 1))\nQ = sqrt(ln(V_r^2 + 1))\nα_rt = Q_rt/Q\nα_δ = Q_δ/Q\nr_d = b*r_tm*exp(-k_d,inf*α_rt*Q_rt - k_d,n*α_δ*Q_δ - 0.5*Q^2)', (D.21)'\nr_d,veel = b*r_tm*exp(-k_d,inf*Q - 0.5*Q^2)', (D.22)'"
+  },
+  {
+   "id": "en1990-d8-voorkennis-een-proef",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Karakteristieke weerstand uit één extra proef met voorkennis (D.23, D.24)",
+    "en": "Characteristic resistance from one further test with prior knowledge (D.23, D.24)"
+   },
+   "bron": "NEN-EN 1990 bijlage D, D8.4 (D.23), (D.24), tabel D3",
+   "uitleg": {
+    "nl": "Als de weerstandsfunctie en een bovengrens van V_r uit eerdere proeven bekend zijn, volgt de karakteristieke waarde uit één proefresultaat maal een verminderingsfactor.",
+    "en": "If the resistance function and an upper bound of V_r are known from earlier tests, the characteristic value follows from one test result times a reduction factor."
+   },
+   "code": "r_e = 140 kN\nV_r = 0.11\nη_k = 0.9*exp(-2.31*V_r - 0.5*V_r^2)', (D.24)'\nr_k = η_k*r_e', (D.23)'"
+  },
+  {
+   "id": "en1990-d8-voorkennis-meer-proeven",
+   "groep": "en1990",
+   "naam": {
+    "nl": "Karakteristieke weerstand uit twee of drie extra proeven met voorkennis (D.25 tot D.27)",
+    "en": "Characteristic resistance from two or three further tests with prior knowledge (D.25 to D.27)"
+   },
+   "bron": "NEN-EN 1990 bijlage D, D8.4 (D.25), (D.26), (D.27), tabel D3",
+   "uitleg": {
+    "nl": "Uit het gemiddelde van de proeven, mits elke uiterste waarde niet meer dan 10 % van dat gemiddelde afwijkt (uitkomst 1).",
+    "en": "From the mean of the tests, provided each extreme value deviates no more than 10 % from that mean (outcome 1)."
+   },
+   "code": "r_em = 138 kN\nr_ee = 129 kN\nV_r = 0.11\nη_k = exp(-2.0*V_r - 0.5*V_r^2)', (D.26)'\nr_k = η_k*r_em', (D.25)'\nvoldoet = if(abs(r_ee - r_em) ≤ 0.10*r_em; 1; 0)', (D.27)'"
+  },
+  {
+   "id": "en1991-1-1-6-3-1-scheidingswanden",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Gelijkwaardige vloerbelasting voor verplaatsbare scheidingswanden",
+    "en": "Equivalent floor load for movable partitions"
+   },
+   "bron": "NEN-EN 1991-1-1 6.3.1.2(8)",
+   "uitleg": {
+    "nl": "Een toeslag op de gebruiksbelasting naar het gewicht van de wand per meter lengte, voor vloeren die de belasting zijdelings kunnen spreiden. Geldt tot 3 kN/m; zwaardere wanden vragen een eigen berekening.",
+    "en": "An addition to the imposed load by the weight of the partition per metre length, for floors that can spread the load sideways. Valid up to 3 kN/m; heavier walls need their own calculation."
+   },
+   "code": "g_wand = 1.5 kN/m\nq_k,vloer = 1.75 kN/m^2\nq_k,wand = if(g_wand ≤ 1.0 kN/m; 0.5 kN/m^2; if(g_wand ≤ 2.0 kN/m; 0.8 kN/m^2; 1.2 kN/m^2))\nq_k = q_k,vloer + q_k,wand"
+  },
+  {
+   "id": "en1991-1-1-nb-6-3-1-meerdere-verdiepingen",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Gebruiksbelasting uit meer verdiepingen op een kolom of wand, Nederlandse regel",
+    "en": "Imposed load from several storeys on a column or wall, Dutch rule"
+   },
+   "bron": "NEN-EN 1991-1-1 6.3.1.2(11), NB opmerking 2",
+   "uitleg": {
+    "nl": "In Nederland telt de extreme waarde op de twee vloeren met het grootste effect en ψ_0 maal de belasting op de overige vloeren (niet voor klasse C5). Dat is voor gelijke vloeren hetzelfde als de factor α_n van (6.2).",
+    "en": "In the Netherlands the extreme value counts on the two floors with the largest effect and ψ_0 times the load on the other floors (not for class C5). For equal floors this equals the factor α_n of (6.2)."
+   },
+   "code": "n_vloer = 5\nψ_0 = 0.4\nq_k = 2.5 kN/m^2\nA_vloer = 30 m^2\nQ_extreem = 2*q_k*A_vloer to kN\nQ_overig = (n_vloer - 2)*ψ_0*q_k*A_vloer to kN\nQ_k,tot = Q_extreem + Q_overig\nα_n = Q_k,tot/(n_vloer*q_k*A_vloer)', (6.2)'"
+  },
+  {
+   "id": "en1991-1-1-nb-6-3-2-bibliotheek-stellingen",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Vloerbelasting in een bibliotheek met stellingen (klasse E1)",
+    "en": "Floor load in a library with shelving (class E1)"
+   },
+   "bron": "NEN-EN 1991-1-1 NB 6.3.2.2(1), tabel NB.2 – 6.4",
+   "uitleg": {
+    "nl": "Nederlandse regel: het gewogen gemiddelde van de boekenlast onder de stellingen en de belasting op de ruimte ertussen; het volumegewicht van boeken is 6 kN/m³ en p_0 is 2,5 kN/m².",
+    "en": "Dutch rule: the weighted mean of the book load under the shelving and the load on the space between; the weight density of books is 6 kN/m³ and p_0 is 2.5 kN/m²."
+   },
+   "code": "A_1 = 20 m^2\nA_2 = 30 m^2\nγ_bk = 6 kN/m^3\nh_stelling = 2.2 m\np_0 = 2.5 kN/m^2\nq_k = (A_1*γ_bk*h_stelling + A_2*p_0)/(A_1 + A_2)"
+  },
+  {
+   "id": "en1991-1-1-6-3-2-vorkheftruck",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Dynamische aslast van een vorkheftruck (6.3)",
+    "en": "Dynamic axle load of a forklift (6.3)"
+   },
+   "bron": "NEN-EN 1991-1-1 6.3.2.3(3) (6.3), 6.3.2.3(7), tabel 6.6",
+   "uitleg": {
+    "nl": "De statische aslast uit tabel 6.6 (hier klasse FL2) maal de dynamische factor: 1,40 voor luchtbanden en 2,00 voor massieve banden. De horizontale last door remmen of optrekken is 30 % van de aslast.",
+    "en": "The static axle load from table 6.6 (here class FL2) times the dynamic factor: 1.40 for pneumatic tyres and 2.00 for solid tyres. The horizontal load from braking or accelerating is 30 % of the axle load."
+   },
+   "code": "Q_k = 40 kN\nφ = 1.40\nQ_k,dyn = φ*Q_k', (6.3)'\nH_k = 0.30*Q_k"
+  },
+  {
+   "id": "en1991-1-1-nb-6-3-4-dak-klasse-h",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Gebruiksbelasting op een niet-toegankelijk dak naar de dakhelling (klasse H)",
+    "en": "Imposed load on a roof not accessible except for maintenance, by roof slope (category H)"
+   },
+   "bron": "NEN-EN 1991-1-1 NB 6.3.4.2(1), tabel NB.4 – 6.10",
+   "uitleg": {
+    "nl": "Nederlandse waarden: 1,0 kN/m² tot 15°, daarna lineair aflopend tot nul bij 20°. De belasting werkt op hoogstens 10 m²; daarnaast gelden de puntlast en de lijnlast uit dezelfde tabel.",
+    "en": "Dutch values: 1.0 kN/m² up to 15°, then falling linearly to zero at 20°. The load acts on at most 10 m²; the point load and line load from the same table apply besides."
+   },
+   "code": "α = 17 deg\nq_k = if(α < 15 deg; 1.0; if(α < 20 deg; 4 - 0.2*α/(1 deg); 0))*1 kN/m^2"
+  },
+  {
+   "id": "en1991-1-1-nb-6-5-stootbelasting-dak-vloer",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Statisch equivalent van de stootbelasting op een dak of vloer",
+    "en": "Static equivalent of the impact load on a roof or floor"
+   },
+   "bron": "NEN-EN 1991-1-1 NB 6.5.2(4)",
+   "uitleg": {
+    "nl": "Nederlandse regel voor een vallende persoon: de botsingsenergie is 0,35 kNm en k is de stijfheid van het dak of de vloer onder een last op 0,2 m × 0,2 m.",
+    "en": "Dutch rule for a falling person: the impact energy is 0.35 kNm and k is the stiffness of the roof or floor under a load on 0.2 m × 0.2 m."
+   },
+   "code": "E_k = 0.35 kN*m\nk = 500 kN/m\nF_st = sqrt(2*E_k*k) to kN"
+  },
+  {
+   "id": "en1991-1-1-b-kering-parkeergarage",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Horizontale kracht op een kering in een parkeergarage",
+    "en": "Horizontal force on a barrier in a car park"
+   },
+   "bron": "NEN-EN 1991-1-1 bijlage B (2), (3), (6), (7)",
+   "uitleg": {
+    "nl": "De bewegingsenergie van het voertuig gedeeld door de vervorming van voertuig en kering, verdeeld over 1,5 m kering. De waarden gelden voor voertuigen tot 2500 kg; langs een op- of afrit geldt de helft, tegenover een lange rechte hellingbaan het dubbele.",
+    "en": "The kinetic energy of the vehicle divided by the deformation of vehicle and barrier, spread over 1.5 m of barrier. The values hold for vehicles up to 2500 kg; along a ramp half applies, opposite a long straight ramp double."
+   },
+   "code": "m_v = 1500 kg\nv = 4.5 m/s\nδ_c = 100 mm\nδ_b = 0 mm\nF = 0.5*m_v*v^2/(δ_c + δ_b) to kN\nF_oprit = 0.5*F\nF_hellingbaan = 2*F"
+  },
+  {
+   "id": "en1991-1-1-nb-b-afscheiding-elastisch",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Stootbelasting op een vloerafscheiding, elastische respons",
+    "en": "Impact load on a barrier, elastic response"
+   },
+   "bron": "NEN-EN 1991-1-1 bijlage NB.B, NB.B.2.3(1)",
+   "uitleg": {
+    "nl": "Nederlandse regel: u is de doorbuiging van de afscheiding onder 1 kN op 0,7 m boven de vloer; C_el is 1000 kN²·mm, of 600 bij de gereduceerde stootbelasting.",
+    "en": "Dutch rule: u is the deflection of the barrier under 1 kN at 0.7 m above the floor; C_el is 1000 kN²·mm, or 600 for the reduced impact load."
+   },
+   "code": "u = 5 mm\nC_el = 1000 kN^2*mm\nF_k = sqrt(C_el/u) to kN"
+  },
+  {
+   "id": "en1991-1-1-nb-b-afscheiding-plastisch",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Stootbelasting op een vloerafscheiding, plastische respons",
+    "en": "Impact load on a barrier, plastic response"
+   },
+   "bron": "NEN-EN 1991-1-1 bijlage NB.B, NB.B.2.3(2)",
+   "uitleg": {
+    "nl": "Nederlandse regel: de doorbuiging op 0,7 m hoogte die de afscheiding zonder bezwijken moet kunnen ondergaan, uit het plastisch moment bij de inklemming. De formule rekent met getalwaarden: M_pl in kNm, u in mm; C_pl is 350, of 210 bij de gereduceerde stootbelasting.",
+    "en": "Dutch rule: the deflection at 0.7 m height the barrier must be able to undergo without failing, from the plastic moment at the fixing. The formula works with numerical values: M_pl in kNm, u in mm; C_pl is 350, or 210 for the reduced impact load."
+   },
+   "code": "M_pl = 2.0 kN*m\nC_pl = 350\nu = sqrt(C_pl/(M_pl/(1 kN*m)))*1 mm"
+  },
+  {
+   "id": "en1991-1-3-5-3-3-zadeldak",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Sneeuwbelasting op een zadeldak, drie gevallen",
+    "en": "Snow load on a pitched roof, three cases"
+   },
+   "bron": "NEN-EN 1991-1-3 5.3.3, tabel 5.2, figuur 5.2",
+   "uitleg": {
+    "nl": "De vormcoëfficiënt μ_2 per dakvlak; geval (i) is de verdeelde belasting, bij (ii) en (iii) ligt op één dakvlak de helft. In Nederland is s_k = 0,7 kN/m² en zijn C_e en C_t gelijk aan 1,0.",
+    "en": "The shape coefficient μ_2 per roof slope; case (i) is the undrifted load, in (ii) and (iii) one slope carries half. In the Netherlands s_k = 0.7 kN/m² and C_e and C_t equal 1.0."
+   },
+   "code": "s_k = 0.7 kN/m^2\nα_1 = 25 deg\nα_2 = 40 deg\nC_e = 1.0\nC_t = 1.0\nμ_2,1 = if(α_1 ≤ 30 deg; 0.8; if(α_1 < 60 deg; 0.8*(60 deg - α_1)/(30 deg); 0))\nμ_2,2 = if(α_2 ≤ 30 deg; 0.8; if(α_2 < 60 deg; 0.8*(60 deg - α_2)/(30 deg); 0))\ns_i,1 = μ_2,1*C_e*C_t*s_k', (5.1)'\ns_i,2 = μ_2,2*C_e*C_t*s_k\ns_ii,1 = 0.5*s_i,1\ns_ii,2 = s_i,2\ns_iii,1 = s_i,1\ns_iii,2 = 0.5*s_i,2"
+  },
+  {
+   "id": "en1991-1-3-5-3-4-meerdere-overspanningen",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Sneeuwophoping in de goot van een dak met meer overspanningen",
+    "en": "Snow drift in the valley of a multi-span roof"
+   },
+   "bron": "NEN-EN 1991-1-3 5.3.4, tabel 5.2, figuur 5.3",
+   "uitleg": {
+    "nl": "Geval (ii): in de goot geldt μ_3 bij de gemiddelde helling van de twee dakvlakken, aflopend naar μ_2 aan de nokken. De tabel geeft μ_3 tot 60°; voor steilere vlakken vraagt de norm bijzondere aandacht.",
+    "en": "Case (ii): in the valley μ_3 applies at the mean slope of the two roof planes, falling to μ_2 at the ridges. The table gives μ_3 up to 60°; steeper planes need special attention according to the standard."
+   },
+   "code": "s_k = 0.7 kN/m^2\nα_1 = 30 deg\nα_2 = 20 deg\nα_gem = (α_1 + α_2)/2\nμ_3 = if(α_gem ≤ 30 deg; 0.8 + 0.8*α_gem/(30 deg); 1.6)\ns_goot = μ_3*s_k', (5.1)'"
+  },
+  {
+   "id": "en1991-1-3-5-3-5-cilinderdak",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Sneeuwbelasting op een cilinderdak (5.4, 5.5)",
+    "en": "Snow load on a cylindrical roof (5.4, 5.5)"
+   },
+   "bron": "NEN-EN 1991-1-3 5.3.5 (5.4), (5.5), figuur 5.5",
+   "uitleg": {
+    "nl": "β is de hoek van de raaklijn aan de boog, h de pijl en b de overspanning. De bovengrens is 2,0. Geval (i) is 0,8 over de hele breedte; geval (ii) is een driehoek met top μ_4 aan de ene en 0,5·μ_4 aan de andere kant.",
+    "en": "β is the angle of the tangent to the arch, h the rise and b the span. The upper limit is 2.0. Case (i) is 0.8 over the full width; case (ii) is a triangle with peak μ_4 on one side and 0.5·μ_4 on the other."
+   },
+   "code": "s_k = 0.7 kN/m^2\nβ = 40 deg\nh = 2.0 m\nb = 20 m\nμ_4 = if(β > 60 deg; 0; min(0.2 + 10*h/b; 2.0))', (5.4), (5.5)'\ns_top = μ_4*s_k\ns_top,2 = 0.5*μ_4*s_k"
+  },
+  {
+   "id": "en1991-1-3-5-3-6-dak-naast-hoger-bouwwerk",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Sneeuwophoping op een dak naast een hoger bouwwerk (5.6 tot 5.9)",
+    "en": "Snow drift on a roof abutting a taller structure (5.6 to 5.9)"
+   },
+   "bron": "NEN-EN 1991-1-3 5.3.6 (5.6) t/m (5.9), figuur 5.6",
+   "uitleg": {
+    "nl": "μ_w komt van de wind, μ_s van sneeuw die van het hogere dak glijdt (nul tot 15° helling). In Nederland ligt μ_w tussen 0,8 en 4 en de stuiflengte tussen 5 en 15 m. Is het lage dak korter dan de stuiflengte, dan volgt de waarde aan de rand uit interpolatie.",
+    "en": "μ_w comes from wind, μ_s from snow sliding off the upper roof (zero up to 15° slope). In the Netherlands μ_w lies between 0.8 and 4 and the drift length between 5 and 15 m. If the lower roof is shorter than the drift length, the value at its edge follows from interpolation."
+   },
+   "code": "s_k = 0.7 kN/m^2\nγ = 2 kN/m^3\nh = 3.0 m\nb_1 = 10 m\nb_2 = 4 m\nμ_s = 0\nμ_1 = 0.8', (5.6)'\nμ_w = min(max(min((b_1 + b_2)/(2*h); γ*h/s_k); 0.8); 4.0)', (5.8)'\nμ_2 = μ_s + μ_w', (5.7)'\nl_s = min(max(2*h; 5 m); 15 m)', (5.9)'\nμ_rand = if(b_2 < l_s; μ_2 - (μ_2 - μ_1)*b_2/l_s; μ_1)\ns_2 = μ_2*s_k\ns_rand = μ_rand*s_k"
+  },
+  {
+   "id": "en1991-1-3-6-2-obstakel",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Sneeuwophoping tegen een uitstekend deel of obstakel (6.1 tot 6.3)",
+    "en": "Snow drift at a projection or obstruction (6.1 to 6.3)"
+   },
+   "bron": "NEN-EN 1991-1-3 6.2(2) (6.1), (6.2), (6.3)",
+   "uitleg": {
+    "nl": "Voor vrijwel vlakke daken: de piek μ_2 volgt uit de hoogte van het obstakel en ligt tussen 0,8 en 2,0; de ophoping loopt over de stuiflengte af naar μ_1 = 0,8.",
+    "en": "For nearly flat roofs: the peak μ_2 follows from the height of the obstruction and lies between 0.8 and 2.0; the drift falls to μ_1 = 0.8 over the drift length."
+   },
+   "code": "s_k = 0.7 kN/m^2\nγ = 2 kN/m^3\nh = 0.6 m\nμ_1 = 0.8\nμ_2 = min(max(γ*h/s_k; 0.8); 2.0)', (6.1), (6.2)'\nl_s = min(max(2*h; 5 m); 15 m)', (6.3)'\ns_2 = μ_2*s_k"
+  },
+  {
+   "id": "en1991-1-3-6-3-overhangende-sneeuw",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Overhangende sneeuw aan een dakrand (6.4)",
+    "en": "Snow overhanging the edge of a roof (6.4)"
+   },
+   "bron": "NEN-EN 1991-1-3 6.3(2) (6.4)",
+   "uitleg": {
+    "nl": "Een lijnlast op de dakrand uit de sneeuwbelasting op het dak en de dikte d van de sneeuwlaag; k = 3/d met d in m, maar niet meer dan d·γ. In Nederland hoeft overhangende sneeuw niet te worden beschouwd.",
+    "en": "A line load on the roof edge from the snow load on the roof and the depth d of the snow layer; k = 3/d with d in m, but no more than d·γ. In the Netherlands overhanging snow need not be considered."
+   },
+   "code": "s_dak = 2.0 kN/m^2\nγ = 3 kN/m^3\nd_sneeuw = 0.67 m\nk = min(3/(d_sneeuw/(1 m)); d_sneeuw*γ/(1 kN/m^2))\ns_e = k*s_dak^2/γ to kN/m', (6.4)'"
+  },
+  {
+   "id": "en1991-1-3-6-4-sneeuwscherm",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Kracht van afschuivende sneeuw op een sneeuwscherm (6.5)",
+    "en": "Force of sliding snow on a snowguard (6.5)"
+   },
+   "bron": "NEN-EN 1991-1-3 6.4(1) (6.5)",
+   "uitleg": {
+    "nl": "Per meter gebouwlengte, zonder wrijving tussen sneeuw en dak; b is de horizontale afstand van het scherm tot het volgende scherm of de nok.",
+    "en": "Per metre length of building, without friction between snow and roof; b is the horizontal distance from the guard to the next guard or the ridge."
+   },
+   "code": "s_dak = 0.56 kN/m^2\nb = 6 m\nα = 35 deg\nF_s = s_dak*b*sin(α) to kN/m', (6.5)'"
+  },
+  {
+   "id": "en1991-1-3-7-2-regenwater-debiet",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Debiet dat de noodafvoeren moeten afvoeren (7.2, 7.3)",
+    "en": "Discharge the emergency outlets must carry (7.2, 7.3)"
+   },
+   "bron": "NEN-EN 1991-1-3 NB 7.2(3) (7.2), (7.3), tabel NB.1",
+   "uitleg": {
+    "nl": "Nederlandse regel: oppervlak van het afvoergebied maal de regenintensiteit, 0,05·10⁻³ m/s bij een referentieperiode van 50 jaar (tabel NB.1). De verdeling over de noodafvoeren is hier gelijk genomen; bij ongelijke afvoeren of waterhoogten moet de som kloppen.",
+    "en": "Dutch rule: area of the drainage zone times the rain intensity, 0.05·10⁻³ m/s for a reference period of 50 years (table NB.1). The discharge is spread evenly over the outlets here; with unequal outlets or water depths the sum has to match."
+   },
+   "code": "A_dak = 600 m^2\ni_r = 0.05e-3 m/s\nn_nd = 4\nQ_a = A_dak*i_r to m^3/s', (7.2)'\nQ_h = Q_a/n_nd', (7.3)'"
+  },
+  {
+   "id": "en1991-1-3-7-2-regenwater-rechte-overlaat",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Waterhoogte bij een rechte noodoverlaat of dakrand (7.4, 7.8)",
+    "en": "Water depth at a straight emergency overflow or roof edge (7.4, 7.8)"
+   },
+   "bron": "NEN-EN 1991-1-3 NB 7.2(5) (7.4), 7.2(7) (7.8)",
+   "uitleg": {
+    "nl": "Nederlandse regel met getalwaarden: debiet in m³/s en breedte in m geven de waterhoogte boven de overlaat in m; daarbij komt de hoogte van de overlaat boven het dakvlak.",
+    "en": "Dutch rule with numerical values: discharge in m³/s and width in m give the water depth above the overflow in m; the height of the overflow above the roof surface is added."
+   },
+   "code": "Q_h = 0.0075 m^3/s\nb = 0.5 m\nh_nd = 30 mm\nd_nd = 0.70*((Q_h/(1 m^3/s))/(b/(1 m)))^(2/3)*1 m to mm', (7.4)'\nd_hw = d_nd + h_nd', (7.8)'"
+  },
+  {
+   "id": "en1991-1-3-7-2-regenwater-ronde-steekafvoer",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Waterhoogte bij een ronde steekafvoer als noodafvoer (7.5 tot 7.8)",
+    "en": "Water depth at a round emergency outlet pipe (7.5 to 7.8)"
+   },
+   "bron": "NEN-EN 1991-1-3 NB 7.2(6) (7.5), (7.6), (7.7), 7.2(7) (7.8)",
+   "uitleg": {
+    "nl": "Nederlandse regel met getalwaarden: de binnenmiddellijn in m geeft het grootste debiet in m³/s en de waterhoogte boven de afvoer in m. UC is het debiet gedeeld door het grootste debiet.",
+    "en": "Dutch rule with numerical values: the inner diameter in m gives the largest discharge in m³/s and the water depth above the outlet in m. UC is the discharge divided by the largest discharge."
+   },
+   "code": "Q_h = 0.0075 m^3/s\nd_i = 0.15 m\nh_nd = 30 mm\nQ_h,u = 2.5*(d_i/(1 m))^(5/2)*1 m^3/s', (7.6)'\nUC = Q_h/Q_h,u', (7.5)'\nd_nd = 0.29*((Q_h/(1 m^3/s))/(d_i/(1 m)))^(2/3)*1 m to mm', (7.7)'\nd_hw = d_nd + h_nd', (7.8)'"
+  },
+  {
+   "id": "en1991-1-3-7-2-regenwater-belasting",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Belasting door regenwater met wateraccumulatie (7.1)",
+    "en": "Rainwater load with ponding (7.1)"
+   },
+   "bron": "NEN-EN 1991-1-3 NB 7.2(1) (7.1), 7.2(2)",
+   "uitleg": {
+    "nl": "Nederlandse regel: de waterhoogte boven het onvervormde dakvlak plus de doorbuiging door het water, maal 10 kN/m³. De doorbuiging wordt berekend met de stijfheid gedeeld door 1,3.",
+    "en": "Dutch rule: the water depth above the undeformed roof surface plus the deflection caused by the water, times 10 kN/m³. The deflection is calculated with the stiffness divided by 1.3."
+   },
+   "code": "d_hw = 70 mm\nd_n = 20 mm\nγ_w = 10 kN/m^3\nEI = 25000 kN*m^2\nr_k = (d_hw + d_n)*γ_w to kN/m^2', (7.1)'\nEI_d = EI/1.3"
+  },
+  {
+   "id": "en1991-1-3-7-2-regenwater-iteratiestap",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Rekenstap van de iteratie voor wateraccumulatie (7.9)",
+    "en": "Step of the iteration for ponding (7.9)"
+   },
+   "bron": "NEN-EN 1991-1-3 NB 7.2(8) (7.9)",
+   "uitleg": {
+    "nl": "Nederlandse regel: de belasting in stap i volgt uit de doorbuiging van de vorige stap; de iteratie is klaar (uitkomst 1) als de belasting per stap minder dan 1 % toeneemt.",
+    "en": "Dutch rule: the load in step i follows from the deflection of the previous step; the iteration is done (outcome 1) when the load grows by less than 1 % per step."
+   },
+   "code": "d_hw = 70 mm\nd_vorig = 19.6 mm\nr_vorig = 0.892 kN/m^2\nγ_w = 10 kN/m^3\nr_i = (d_hw + d_vorig)*γ_w to kN/m^2', (7.9)'\ntoename = (r_i - r_vorig)/r_i\nklaar = if(toename < 0.01; 1; 0)"
+  },
+  {
+   "id": "en1991-1-3-b-2-uitzonderlijk-meerdere-overspanningen",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Uitzonderlijke sneeuwverstuiving in de goot van een dak met meer overspanningen",
+    "en": "Exceptional snow drift in the valley of a multi-span roof"
+   },
+   "bron": "NEN-EN 1991-1-3 bijlage B, B.2(2), figuur B.1",
+   "uitleg": {
+    "nl": "De kleinste van drie waarden; de norm schrijft 2h/s_k met h in m en s_k in kN/m², hier als c_h = 2 kN/m³ maal h. In Nederland hoeft uitzonderlijke sneeuwverstuiving niet te worden beschouwd.",
+    "en": "The least of three values; the standard writes 2h/s_k with h in m and s_k in kN/m², here as c_h = 2 kN/m³ times h. In the Netherlands exceptional snow drift need not be considered."
+   },
+   "code": "s_k = 0.7 kN/m^2\nc_h = 2 kN/m^3\nh = 1.5 m\nb_1 = 6 m\nb_2 = 6 m\nb_3 = 18 m\nl_s1 = b_1\nl_s2 = b_2\nμ_1 = min(c_h*h/s_k; 2*b_3/(l_s1 + l_s2); 5)\ns_goot = μ_1*s_k', (5.3)'"
+  },
+  {
+   "id": "en1991-1-3-b-3-uitzonderlijk-hoger-bouwwerk",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Uitzonderlijke sneeuwverstuiving op een dak naast een hoger bouwwerk",
+    "en": "Exceptional snow drift on a roof abutting a taller structure"
+   },
+   "bron": "NEN-EN 1991-1-3 bijlage B, B.3, tabel B.1, figuur B.2",
+   "uitleg": {
+    "nl": "μ_3 is de kleinste van drie waarden en geldt tot 15° dakhelling aan beide einden van de ophoping; daarboven neemt de coëfficiënt af volgens tabel B.1. De norm schrijft 2h/s_k met h in m; hier c_h = 2 kN/m³ maal h. In Nederland hoeft uitzonderlijke sneeuwverstuiving niet te worden beschouwd.",
+    "en": "μ_3 is the least of three values and applies up to 15° roof slope at both ends of the drift; above that the coefficient falls according to table B.1. The standard writes 2h/s_k with h in m; here c_h = 2 kN/m³ times h. In the Netherlands exceptional snow drift need not be considered."
+   },
+   "code": "s_k = 0.7 kN/m^2\nc_h = 2 kN/m^3\nh = 3.0 m\nb_1 = 10 m\nb_2 = 15 m\nα = 20 deg\nl_s = min(5*h; b_1; 15 m)\nμ_3 = min(c_h*h/s_k; 2*max(b_1; b_2)/l_s; 8)\nμ_1 = if(α ≤ 15 deg; μ_3; if(α ≤ 30 deg; μ_3*(30 deg - α)/(15 deg); 0))\nμ_2 = if(α ≤ 30 deg; μ_3; if(α < 60 deg; μ_3*(60 deg - α)/(30 deg); 0))\ns_1 = μ_1*s_k', (5.3)'\ns_2 = μ_2*s_k"
+  },
+  {
+   "id": "en1991-1-3-b-4-uitzonderlijk-obstakel",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Uitzonderlijke sneeuwverstuiving tegen een obstakel op het dak",
+    "en": "Exceptional snow drift at an obstruction on the roof"
+   },
+   "bron": "NEN-EN 1991-1-3 bijlage B, B.4(2), figuur B.3",
+   "uitleg": {
+    "nl": "Voor obstakels tot 1 m hoog, aan elke kant met de eigen hoogte en dakbreedte; de norm schrijft 2h/s_k met h in m, hier c_h = 2 kN/m³ maal h. Voor een afdak boven een deur geldt daarnaast de grens 2b/l_s. In Nederland hoeft uitzonderlijke sneeuwverstuiving niet te worden beschouwd.",
+    "en": "For obstructions up to 1 m high, on each side with its own height and roof width; the standard writes 2h/s_k with h in m, here c_h = 2 kN/m³ times h. For a canopy over a door the limit 2b/l_s applies as well. In the Netherlands exceptional snow drift need not be considered."
+   },
+   "code": "s_k = 0.7 kN/m^2\nc_h = 2 kN/m^3\nh_1 = 0.8 m\nb_1 = 6 m\nμ_1 = min(c_h*h_1/s_k; 5)\nl_s1 = min(5*h_1; b_1)\ns_1 = μ_1*s_k', (5.3)'"
+  },
+  {
+   "id": "en1991-1-3-b-4-uitzonderlijk-borstwering",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Uitzonderlijke sneeuwverstuiving achter een borstwering",
+    "en": "Exceptional snow drift behind a parapet"
+   },
+   "bron": "NEN-EN 1991-1-3 bijlage B, B.4(4), figuur B.4",
+   "uitleg": {
+    "nl": "De kleinste van drie waarden, met b de grootste van b_1 en b_2; de norm schrijft 2h/s_k met h in m, hier c_h = 2 kN/m³ maal h. In Nederland hoeft uitzonderlijke sneeuwverstuiving niet te worden beschouwd.",
+    "en": "The least of three values, with b the larger of b_1 and b_2; the standard writes 2h/s_k with h in m, here c_h = 2 kN/m³ times h. In the Netherlands exceptional snow drift need not be considered."
+   },
+   "code": "s_k = 0.7 kN/m^2\nc_h = 2 kN/m^3\nh = 1.2 m\nb_1 = 12 m\nb_2 = 8 m\nl_s = min(5*h; b_1; 15 m)\nμ_1 = min(c_h*h/s_k; 2*max(b_1; b_2)/l_s; 8)\ns_1 = μ_1*s_k', (5.3)'"
+  },
+  {
+   "id": "en1991-1-3-c-sneeuw-op-de-grond-kwadratisch",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Sneeuwbelasting op de grond naar hoogte: Alpen, Centraal Oost, Griekenland, Iberisch schiereiland, Middellandse Zee",
+    "en": "Ground snow load by altitude: Alpine, Central East, Greece, Iberian Peninsula, Mediterranean"
+   },
+   "bron": "NEN-EN 1991-1-3 bijlage C, tabel C.1",
+   "uitleg": {
+    "nl": "Z is het zonenummer van de kaart en A de hoogte boven zeeniveau in m. Informatief; voor Nederland geldt overal s_k = 0,7 kN/m².",
+    "en": "Z is the zone number from the map and A the altitude above sea level in m. Informative; for the Netherlands s_k = 0.7 kN/m² applies everywhere."
+   },
+   "code": "Z = 2\nA_zee = 400 m\ns_k,alpen = (0.642*Z + 0.009)*(1 + (A_zee/(728 m))^2)*1 kN/m^2\ns_k,centraal_oost = (0.264*Z - 0.002)*(1 + (A_zee/(256 m))^2)*1 kN/m^2\ns_k,griekenland = (0.420*Z - 0.030)*(1 + (A_zee/(917 m))^2)*1 kN/m^2\ns_k,iberisch = (0.190*Z - 0.095)*(1 + (A_zee/(524 m))^2)*1 kN/m^2\ns_k,middellands = (0.498*Z - 0.209)*(1 + (A_zee/(452 m))^2)*1 kN/m^2"
+  },
+  {
+   "id": "en1991-1-3-c-sneeuw-op-de-grond-lineair",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Sneeuwbelasting op de grond naar hoogte: Centraal West, Zweden en Finland, Verenigd Koninkrijk en Ierland",
+    "en": "Ground snow load by altitude: Central West, Sweden and Finland, United Kingdom and Ireland"
+   },
+   "bron": "NEN-EN 1991-1-3 bijlage C, tabel C.1",
+   "uitleg": {
+    "nl": "Z is het zonenummer van de kaart en A de hoogte boven zeeniveau in m. Informatief; voor Nederland geldt overal s_k = 0,7 kN/m².",
+    "en": "Z is the zone number from the map and A the altitude above sea level in m. Informative; for the Netherlands s_k = 0.7 kN/m² applies everywhere."
+   },
+   "code": "Z = 2\nA_zee = 400 m\ns_k,centraal_west = (0.164*Z - 0.082 + A_zee/(966 m))*1 kN/m^2\ns_k,zweden_finland = (0.790*Z + 0.375 + A_zee/(336 m))*1 kN/m^2\ns_k,vk_ierland = (0.140*Z - 0.1 + A_zee/(501 m))*1 kN/m^2"
+  },
+  {
+   "id": "en1991-1-3-d-herhalingstijd",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Sneeuwbelasting op de grond bij een andere herhalingstijd (D.1)",
+    "en": "Ground snow load for another return period (D.1)"
+   },
+   "bron": "NEN-EN 1991-1-3 bijlage D (D.1), NB tabel NB.2",
+   "uitleg": {
+    "nl": "Uit de Gumbel-verdeling van de jaarmaxima; in Nederland is de variatiecoëfficiënt 0,8, wat bij 15 jaar 0,75·s_k geeft. Niet te gebruiken bij een jaarlijkse overschrijdingskans boven 0,2; voor 1 jaar geldt 0,50·s_k.",
+    "en": "From the Gumbel distribution of the annual maxima; in the Netherlands the coefficient of variation is 0.8, which gives 0.75·s_k at 15 years. Not to be used for an annual probability of exceedance above 0.2; for 1 year 0.50·s_k applies."
+   },
+   "code": "s_k = 0.7 kN/m^2\nV = 0.8\nn_jaar = 15\nP_n = 1/n_jaar\ns_n = s_k*(1 - V*sqrt(6)/pi*(ln(-ln(1 - P_n)) + 0.57722))/(1 + 2.5923*V)', (D.1)'"
+  },
+  {
+   "id": "en1991-1-5-5-2-gelijkmatige-temperatuurcomponent",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Gelijkmatige temperatuurcomponent van een gebouwdeel (5.1)",
+    "en": "Uniform temperature component of a building element (5.1)"
+   },
+   "bron": "NEN-EN 1991-1-5 5.2(5) (5.1), 5.3, tabel 5.1 en 5.2",
+   "uitleg": {
+    "nl": "Voor een element van één laag is de gemiddelde temperatuur het gemiddelde van binnen en buiten. Hier de zomer: buiten T_max plus de toeslag voor zonnestraling. Nederlandse waarden: T_max = 30 °C, T_min = −25 °C, toeslag 20, 30 of 45 K voor een helder, licht gekleurd of donker oppervlak, binnen 17 °C; T_0 is 10 °C als niets anders bekend is. De uitkomst is een temperatuurverschil.",
+    "en": "For a single-layer element the mean temperature is the average of inside and outside. Here summer: outside T_max plus the allowance for solar radiation. Dutch values: T_max = 30 °C, T_min = −25 °C, allowance 20, 30 or 45 K for a bright, light coloured or dark surface, inside 17 °C; T_0 is 10 °C when nothing else is known. The outcome is a temperature difference."
+   },
+   "code": "T_in = 17 degC\nT_max = 30 degC\nT_zon = 30 K\nT_0 = 10 degC\nT_out = T_max + T_zon\nT_gem = (T_in + T_out)/2\nΔT_u = T_gem - T_0', (5.1)'"
+  },
+  {
+   "id": "en1991-1-5-c-lengteverandering",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Vrije lengteverandering door een gelijkmatige temperatuurverandering",
+    "en": "Free change of length from a uniform temperature change"
+   },
+   "bron": "NEN-EN 1991-1-5 5.2(5) (5.1), bijlage C, tabel C.1",
+   "uitleg": {
+    "nl": "De lineaire uitzettingscoëfficiënt komt uit tabel C.1 (hier constructiestaal); de formule zelf is gewone mechanica en staat niet in de norm.",
+    "en": "The coefficient of linear expansion comes from table C.1 (here structural steel); the formula itself is plain mechanics and is not in the standard."
+   },
+   "code": "α_T = 12e-6/K\nΔT_u = 35 K\nL = 40 m\nε_T = α_T*ΔT_u\nΔL = ε_T*L to mm"
+  },
+  {
+   "id": "en1991-1-5-6-1-3-brug-gelijkmatige-component",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Bereik van de gelijkmatige temperatuurcomponent van een brug (6.1, 6.2)",
+    "en": "Range of the uniform bridge temperature component (6.1, 6.2)"
+   },
+   "bron": "NEN-EN 1991-1-5 6.1.3.3(3) (6.1), (6.2)",
+   "uitleg": {
+    "nl": "Verkorting en uitzetting ten opzichte van de aanvangstemperatuur T_0 (10 °C in Nederland). Voor opleggingen en voegen komt er 20 K bij, of 10 K als de temperatuur bij het plaatsen is voorgeschreven. De uitkomsten zijn temperatuurverschillen.",
+    "en": "Contraction and expansion relative to the initial temperature T_0 (10 °C in the Netherlands). For bearings and joints 20 K is added, or 10 K when the temperature at installation is specified. The outcomes are temperature differences."
+   },
+   "code": "T_0 = 10 degC\nT_e,min = -17 degC\nT_e,max = 34 degC\nΔT_N,con = T_0 - T_e,min', (6.1)'\nΔT_N,exp = T_e,max - T_0', (6.2)'\nΔT_N = T_e,max - T_e,min\nΔT_con,oplegging = ΔT_N,con + 20 K\nΔT_exp,oplegging = ΔT_N,exp + 20 K"
+  },
+  {
+   "id": "en1991-1-5-6-1-4-brug-lineair-temperatuurverschil",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Lineair temperatuurverschil over een brugdek met slijtlaagfactor",
+    "en": "Linear temperature difference over a bridge deck with surfacing factor"
+   },
+   "bron": "NEN-EN 1991-1-5 6.1.4.1(1), tabel NB.1 – 6.1 en NB.2 – 6.2",
+   "uitleg": {
+    "nl": "De tabelwaarden gelden voor 50 mm slijtlaag; bij een andere dikte vermenigvuldigen met k_sur uit tabel NB.2 – 6.2. Hier een betonnen plaat met 100 mm slijtlaag.",
+    "en": "The table values hold for 50 mm surfacing; for another thickness multiply by k_sur from table NB.2 – 6.2. Here a concrete slab with 100 mm surfacing."
+   },
+   "code": "ΔT_M,heat,50 = 15 K\nΔT_M,cool,50 = 8 K\nk_sur,heat = 0.7\nk_sur,cool = 1.0\nΔT_M,heat = k_sur,heat*ΔT_M,heat,50\nΔT_M,cool = k_sur,cool*ΔT_M,cool,50"
+  },
+  {
+   "id": "en1991-1-5-6-1-5-brug-gelijktijdigheid",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Gelijktijdig temperatuurverschil en gelijkmatige temperatuurcomponent van een brug (6.3, 6.4)",
+    "en": "Simultaneous temperature difference and uniform temperature component of a bridge (6.3, 6.4)"
+   },
+   "bron": "NEN-EN 1991-1-5 6.1.5(1) (6.3), (6.4)",
+   "uitleg": {
+    "nl": "Twee combinaties waarvan de ongunstigste geldt: het volle temperatuurverschil met 0,35 maal de gelijkmatige component, of 0,75 maal het verschil met de volle gelijkmatige component.",
+    "en": "Two combinations of which the more adverse applies: the full temperature difference with 0.35 times the uniform component, or 0.75 times the difference with the full uniform component."
+   },
+   "code": "ΔT_M = 15 K\nΔT_N = 24 K\nω_N = 0.35\nω_M = 0.75\nΔT_M,a = ΔT_M', (6.3)'\nΔT_N,a = ω_N*ΔT_N\nΔT_M,b = ω_M*ΔT_M', (6.4)'\nΔT_N,b = ΔT_N"
+  },
+  {
+   "id": "en1991-1-5-a-2-luchttemperatuur-overschrijdingskans",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Luchttemperatuur in de schaduw bij een andere jaarlijkse overschrijdingskans (A.1, A.2)",
+    "en": "Shade air temperature for another annual probability of exceedance (A.1, A.2)"
+   },
+   "bron": "NEN-EN 1991-1-5 bijlage A, A.2(2) (A.1), (A.2)",
+   "uitleg": {
+    "nl": "De waarden met kans 0,02 worden omgerekend naar kans p; temperaturen in °C als getal. De coëfficiënten zijn de Nederlandse (gelijk aan de aanbevolen). De formule voor het minimum geldt alleen bij een negatieve T_min.",
+    "en": "The values with probability 0.02 are converted to probability p; temperatures in °C as plain numbers. The coefficients are the Dutch ones (equal to the recommended). The formula for the minimum only holds for a negative T_min."
+   },
+   "code": "T_max = 30\nT_min = -25\np = 0.10\nk_1 = 0.781\nk_2 = 0.056\nk_3 = 0.393\nk_4 = -0.156\nT_max,p = T_max*(k_1 - k_2*ln(-ln(1 - p)))', (A.1)'\nT_min,p = T_min*(k_3 + k_4*ln(-ln(1 - p)))', (A.2)'"
+  },
+  {
+   "id": "en1991-1-5-a-2-coefficienten-k",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Coëfficiënten k_1 tot k_4 uit gemiddelde en standaardafwijking van de jaarextremen (A.3 tot A.8)",
+    "en": "Coefficients k_1 to k_4 from mean and standard deviation of the annual extremes (A.3 to A.8)"
+   },
+   "bron": "NEN-EN 1991-1-5 bijlage A, A.2(2) (A.3) t/m (A.8)",
+   "uitleg": {
+    "nl": "Voor een eigen reeks metingen: m en σ van de jaarlijkse maxima en minima van de luchttemperatuur in de schaduw, in °C als getal, geven de liggings- en schaalparameter van de extreme-waardenverdeling en daarmee de coëfficiënten.",
+    "en": "For an own series of measurements: m and σ of the annual maxima and minima of the shade air temperature, in °C as plain numbers, give the location and scale parameter of the extreme value distribution and with them the coefficients."
+   },
+   "code": "m_max = 31.0\nσ_max = 2.6\nm_min = -11.0\nσ_min = 5.0\nc_max = 1.2825/σ_max\nu_max = m_max - 0.57722/c_max', (A.7)'\nk_1 = u_max*c_max/(u_max*c_max + 3.902)', (A.3)'\nk_2 = 1/(u_max*c_max + 3.902)', (A.4)'\nc_min = 1.2825/σ_min\nu_min = m_min + 0.57722/c_min', (A.8)'\nk_3 = u_min*c_min/(u_min*c_min - 3.902)', (A.5)'\nk_4 = 1/(u_min*c_min - 3.902)', (A.6)'"
+  },
+  {
+   "id": "en1991-1-5-d-temperatuurprofiel",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Temperatuur in een gelaagde doorsnede (D.1 tot D.3)",
+    "en": "Temperature in a layered cross-section (D.1 to D.3)"
+   },
+   "bron": "NEN-EN 1991-1-5 bijlage D (D.1), (D.2), (D.3)",
+   "uitleg": {
+    "nl": "Stationaire warmtestroom zonder koudebruggen, hier twee lagen; R_x loopt van binnen tot het grensvlak tussen de lagen. In gebouwen is R_in 0,10 tot 0,17 en R_out 0,04 m²K/W.",
+    "en": "Steady heat flow without thermal bridges, here two layers; R_x runs from the inside to the interface between the layers. In buildings R_in is 0.10 to 0.17 and R_out 0.04 m²K/W."
+   },
+   "code": "T_in = 17 degC\nT_out = -25 degC\nR_in = 0.13 m^2*K/W\nR_out = 0.04 m^2*K/W\nh_1 = 200 mm\nλ_1 = 1.7 W/(m*K)\nh_2 = 100 mm\nλ_2 = 0.04 W/(m*K)\nR_tot = R_in + h_1/λ_1 + h_2/λ_2 + R_out to m^2*K/W', (D.2)'\nR_x = R_in + h_1/λ_1 to m^2*K/W', (D.3)'\nT_x = T_in - R_x/R_tot*(T_in - T_out)', (D.1)'"
+  },
+  {
+   "id": "en1991-1-7-4-3-2-reductie-doorrijhoogte",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Reductiefactor voor aanrijding van een brugdek naar de doorrijhoogte",
+    "en": "Reduction factor for impact on a bridge deck by clearance height"
+   },
+   "bron": "NEN-EN 1991-1-7 4.3.2(1), tabel NB.2 – 4.2, figuur NB.2 – 4.2",
+   "uitleg": {
+    "nl": "Nederlandse waarden: volle botskracht tot een doorrijhoogte van 4,8 m, lineair aflopend tot nul bij 7,0 m. F_dx is de kracht uit tabel NB.2 – 4.2 (hier een autosnelweg).",
+    "en": "Dutch values: full impact force up to a clearance of 4.8 m, falling linearly to zero at 7.0 m. F_dx is the force from table NB.2 – 4.2 (here a motorway)."
+   },
+   "code": "h = 5.5 m\nh_0 = 4.8 m\nh_1 = 7.0 m\nF_dx = 2000 kN\nr_F = min(max((h_1 - h)/(h_1 - h_0); 0); 1)\nF_d = r_F*F_dx"
+  },
+  {
+   "id": "en1991-1-7-4-4-vorkheftruck",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Botskracht door een vorkheftruck",
+    "en": "Impact force from a forklift truck"
+   },
+   "bron": "NEN-EN 1991-1-7 4.4(1)",
+   "uitleg": {
+    "nl": "Vijf maal de som van het nettogewicht en het hijsgewicht van de geladen truck, horizontaal op 0,75 m boven de vloer.",
+    "en": "Five times the sum of the net weight and the hoisting load of the loaded truck, horizontal at 0.75 m above the floor."
+   },
+   "code": "W_netto = 31 kN\nW_last = 15 kN\nF = 5*(W_netto + W_last)"
+  },
+  {
+   "id": "en1991-1-7-nb-4-5-gekantelde-trein",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Belasting door een gekantelde trein op een ondersteuning langs het spoor",
+    "en": "Load from an overturned train on a support along the track"
+   },
+   "bron": "NEN-EN 1991-1-7 NB 4.5.1.1",
+   "uitleg": {
+    "nl": "Nederlandse regel voor ondersteuningen binnen 5,0 m van de as van het spoor: een lijnlast van 18 kN/m op 3,5 m boven het spoor; bij kolommen een puntlast uit de hart-op-hartafstand, minimaal 100 kN.",
+    "en": "Dutch rule for supports within 5.0 m of the track centre line: a line load of 18 kN/m at 3.5 m above the track; for columns a point load from their spacing, at least 100 kN."
+   },
+   "code": "q_d = 18 kN/m\na_kolom = 4.0 m\nF_d = max(a_kolom*q_d; 100 kN)"
+  },
+  {
+   "id": "en1991-1-7-4-6-wrijving-aanvaring",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Wrijvingskracht bij een zijdelingse aanvaring door een schip (4.1, 4.2)",
+    "en": "Friction force with a lateral ship impact (4.1, 4.2)"
+   },
+   "bron": "NEN-EN 1991-1-7 4.6.2(2) (4.1), 4.6.3(3) (4.2)",
+   "uitleg": {
+    "nl": "Werkt tegelijk met de zijdelingse botskracht; de wrijvingscoëfficiënt is 0,4.",
+    "en": "Acts together with the lateral impact force; the friction coefficient is 0.4."
+   },
+   "code": "F_dy = 2000 kN\nμ = 0.4\nF_R = μ*F_dy', (4.1)'"
+  },
+  {
+   "id": "en1991-1-7-4-7-helikopter",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Noodlandingskracht van een helikopter op een dak (4.3)",
+    "en": "Emergency landing force of a helicopter on a roof (4.3)"
+   },
+   "bron": "NEN-EN 1991-1-7 4.7(1) (4.3)",
+   "uitleg": {
+    "nl": "Verticale statisch equivalente kracht uit de massa in kg, met C = 3 kN·kg^−0,5; werkt op 2 m × 2 m, ook tot 7 m buiten de rand van het platform.",
+    "en": "Vertical equivalent static force from the mass in kg, with C = 3 kN·kg^−0.5; acts on 2 m × 2 m, also up to 7 m beyond the edge of the platform."
+   },
+   "code": "m_heli = 3000 kg\nC_heli = 3 kN\nF_d = C_heli*sqrt(m_heli/(1 kg))', (4.3)'"
+  },
+  {
+   "id": "en1991-1-7-a-5-1-trekbanden-raamwerk",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Horizontale trekbanden in een gebouw met een raamwerk (A.1, A.2)",
+    "en": "Horizontal ties in a framed building (A.1, A.2)"
+   },
+   "bron": "NEN-EN 1991-1-7 bijlage A, A.5.1(3) (A.1), (A.2)",
+   "uitleg": {
+    "nl": "De trekkracht in de buitengewone situatie uit de vloerbelasting op de strook van een trekband; s_t is de afstand tussen de trekbanden, L de lengte en ψ de factor uit de buitengewone combinatie. Minimaal 75 kN.",
+    "en": "The tie force in the accidental situation from the floor load on the strip of a tie; s_t is the tie spacing, L the length and ψ the factor from the accidental combination. At least 75 kN."
+   },
+   "code": "g_k = 3.0 kN/m^2\nq_k = 5.0 kN/m^2\nψ = 0.5\ns_t = 3.0 m\nL = 6.0 m\nT_i = max(0.8*(g_k + ψ*q_k)*s_t*L; 75 kN)', (A.1)'\nT_p = max(0.4*(g_k + ψ*q_k)*s_t*L; 75 kN)', (A.2)'"
+  },
+  {
+   "id": "en1991-1-7-a-5-2-trekbanden-dragende-wanden",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Horizontale trekbanden in een gebouw met dragende wanden (A.3, A.4)",
+    "en": "Horizontal ties in a load-bearing wall building (A.3, A.4)"
+   },
+   "bron": "NEN-EN 1991-1-7 bijlage A, A.5.2(2) (A.3), (A.4)",
+   "uitleg": {
+    "nl": "Per meter breedte. F_t hangt af van het aantal bouwlagen; z is de kleinste van vijf maal de vrije verdiepingshoogte en de grootste afstand tussen de dragende elementen in de richting van de trekband.",
+    "en": "Per metre width. F_t depends on the number of storeys; z is the lesser of five times the clear storey height and the greatest distance between the bearing elements in the direction of the tie."
+   },
+   "code": "n_s = 5\ng_k = 5.0 kN/m^2\nq_k = 1.75 kN/m^2\nψ = 0.3\nH_vrij = 2.7 m\nL_max = 7.2 m\nF_t = min(60; 20 + 4*n_s)*1 kN/m\nz = min(5*H_vrij; L_max)\nT_i = max(F_t; F_t*(g_k + ψ*q_k)/(7.5 kN/m^2)*z/(5 m))', (A.3)'\nT_p = F_t', (A.4)'"
+  },
+  {
+   "id": "en1991-1-7-a-6-verticale-trekband-wand",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Verticale trekband in een dragende wand (A.5)",
+    "en": "Vertical tie in a load-bearing wall (A.5)"
+   },
+   "bron": "NEN-EN 1991-1-7 bijlage A, A.6(3) (A.5)",
+   "uitleg": {
+    "nl": "A is de doorsnede van de wand in bovenaanzicht in mm², hier voor 1 m wand; de uitkomst van de formule is in N en minimaal 100 kN per meter wand. De vrije hoogte mag niet groter zijn dan 20 maal de wanddikte (uitkomst 1).",
+    "en": "A is the plan area of the wall in mm², here for 1 m of wall; the formula gives N and at least 100 kN per metre of wall. The clear height may not exceed 20 times the wall thickness (outcome 1)."
+   },
+   "code": "t_wand = 150 mm\nL_wand = 1000 mm\nH_wand = 2.8 m\nA_wand = t_wand*L_wand\nslank = if(H_wand ≤ 20*t_wand; 1; 0)\nT = max(34*(A_wand/(1 mm^2))/8000*(H_wand/t_wand)^2*1 N; 100 kN/m*L_wand) to kN', (A.5)'"
+  },
+  {
+   "id": "en1991-1-7-c-2-1-harde-stoot",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Dynamische kracht en duur van een harde stoot (C.1, C.2)",
+    "en": "Dynamic force and duration of a hard impact (C.1, C.2)"
+   },
+   "bron": "NEN-EN 1991-1-7 bijlage C, C.2.1(2) (C.1), (C.2)",
+   "uitleg": {
+    "nl": "De constructie is star en het botsende voorwerp vervormt lineair elastisch; k is de stijfheid en m_v de massa van het voorwerp. Bij een zachte stoot op een elastische constructie gelden dezelfde formules met de stijfheid van de constructie.",
+    "en": "The structure is rigid and the colliding object deforms linearly elastically; k is the stiffness and m_v the mass of the object. For a soft impact on an elastic structure the same formulas hold with the stiffness of the structure."
+   },
+   "code": "v_r = 25 m/s\nk = 300 kN/m\nm_v = 30000 kg\nF = v_r*sqrt(k*m_v) to kN', (C.1)'\nΔt = sqrt(m_v/k) to s', (C.2)'"
+  },
+  {
+   "id": "en1991-1-7-c-2-1-prismatisch-voorwerp",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Stijfheid en massa van een prismatisch botsend voorwerp (C.3, C.4)",
+    "en": "Stiffness and mass of a prismatic colliding object (C.3, C.4)"
+   },
+   "bron": "NEN-EN 1991-1-7 bijlage C, C.2.1(2) (C.3), (C.4)",
+   "uitleg": {
+    "nl": "Voor een staafvormig voorwerp met lengte L, doorsnede A, elasticiteitsmodulus E en dichtheid ρ.",
+    "en": "For a bar-shaped object with length L, cross-section A, modulus of elasticity E and density ρ."
+   },
+   "code": "E = 210000 N/mm^2\nA_staaf = 2000 mm^2\nL = 6.0 m\nρ = 7850 kg/m^3\nk = E*A_staaf/L to kN/m', (C.3)'\nm_v = ρ*A_staaf*L to kg', (C.4)'"
+  },
+  {
+   "id": "en1991-1-7-c-2-2-zachte-stoot",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Zachte stoot: bewegingsenergie tegen plastische vervormingscapaciteit (C.5)",
+    "en": "Soft impact: kinetic energy against plastic deformation capacity (C.5)"
+   },
+   "bron": "NEN-EN 1991-1-7 bijlage C, C.2.2(3) (C.5)",
+   "uitleg": {
+    "nl": "Voor een star-plastische constructie: de bewegingsenergie van het voorwerp mag niet groter zijn dan de plastische sterkte maal de verplaatsing die de constructie kan ondergaan.",
+    "en": "For a rigid-plastic structure: the kinetic energy of the object may not exceed the plastic strength times the displacement the structure can undergo."
+   },
+   "code": "m_v = 1500 kg\nv_r = 10 m/s\nF_0 = 250 kN\ny_0 = 0.4 m\nE_kin = 0.5*m_v*v_r^2 to kN*m\nE_cap = F_0*y_0 to kN*m\nUC = E_kin/E_cap', (C.5)'"
+  },
+  {
+   "id": "en1991-1-7-c-3-afwijkend-wegvoertuig",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Botssnelheid en botskracht van een voertuig dat van de weg raakt (C.6, C.7)",
+    "en": "Impact velocity and force of a vehicle leaving the road (C.6, C.7)"
+   },
+   "bron": "NEN-EN 1991-1-7 bijlage C, C.3 (C.6), (C.7), tabel C.2",
+   "uitleg": {
+    "nl": "Het voertuig remt af over de afstand tot de constructie; d is de afstand van het hart van de rijbaan tot de constructie en d_b de remafstand loodrecht op de weg. F_0 en d_b staan ook in tabel C.2 (hier een hoofdweg: 90 km/h, 3 m/s²). Voorbij de remafstand is er geen botsing.",
+    "en": "The vehicle decelerates over the distance to the structure; d is the distance from the centre of the lane to the structure and d_b the braking distance perpendicular to the road. F_0 and d_b are also in table C.2 (here a main road: 90 km/h, 3 m/s²). Beyond the braking distance there is no impact."
+   },
+   "code": "v_0 = 25 m/s\na_rem = 3.0 m/s^2\nφ = 10 deg\nd = 8.0 m\nF_0 = 2400 kN\ns_weg = d/sin(φ)\nd_b = v_0^2/(2*a_rem)*sin(φ)\nv_r = sqrt(max(v_0^2 - 2*a_rem*s_weg; 0 m^2/s^2))', (C.6)'\nF_d = F_0*sqrt(max(1 - d/d_b; 0))', (C.7)'"
+  },
+  {
+   "id": "en1991-1-7-c-4-3-binnenvaartschip",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Dynamische botskracht van een binnenvaartschip (C.8 tot C.10)",
+    "en": "Dynamic impact force of an inland waterway ship (C.8 to C.10)"
+   },
+   "bron": "NEN-EN 1991-1-7 bijlage C, C.4.3 (C.8), (C.9), (C.10)",
+   "uitleg": {
+    "nl": "Uit de vervormingsenergie in MNm: elastisch tot 0,21 MNm, daarboven plastisch. Frontaal is de vervormingsenergie de volle bewegingsenergie, bij een rakelingse zijdelingse aanvaring (hoek kleiner dan 45°) een deel daarvan. De snelheid is 3 m/s plus de stroomsnelheid, in havens 1,5 m/s.",
+    "en": "From the deformation energy in MNm: elastic up to 0.21 MNm, plastic above. Head-on the deformation energy is the full kinetic energy, for a glancing lateral impact (angle below 45°) a part of it. The velocity is 3 m/s plus the flow velocity, in harbours 1.5 m/s."
+   },
+   "code": "m_schip = 3000000 kg\nv_rd = 3.0 m/s\nα = 20 deg\nE_a = 0.5*m_schip*v_rd^2 to MN*m\nE_def,frontaal = E_a\nE_def,zijdelings = E_a*(1 - cos(α))', (C.10)'\nF_dyn,frontaal = if(E_def,frontaal ≤ 0.21 MN*m; 10.95*sqrt(E_def,frontaal/(1 MN*m)); 5.0*sqrt(1 + 0.128*E_def,frontaal/(1 MN*m)))*1 MN', (C.8), (C.9)'\nF_dyn,zijdelings = if(E_def,zijdelings ≤ 0.21 MN*m; 10.95*sqrt(E_def,zijdelings/(1 MN*m)); 5.0*sqrt(1 + 0.128*E_def,zijdelings/(1 MN*m)))*1 MN"
+  },
+  {
+   "id": "en1991-1-7-c-4-3-massa-uit-botskracht",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Massa voor een dynamische berekening bij een gegeven botskracht van een binnenvaartschip",
+    "en": "Mass for a dynamic analysis with a given impact force of an inland waterway ship"
+   },
+   "bron": "NEN-EN 1991-1-7 bijlage C, C.4.3(6), (7)",
+   "uitleg": {
+    "nl": "Bij een botskracht tot 5 MN volgt de massa uit de kracht, de snelheid loodrecht op het aanvaringspunt en de elastische stijfheid van het schip (60 MN/m). Bij een zijdelingse aanvaring telt een derde van de massa van schip en meegevoerd water.",
+    "en": "For an impact force up to 5 MN the mass follows from the force, the velocity normal to the point of impact and the elastic stiffness of the ship (60 MN/m). For a lateral impact a third of the mass of ship and added water counts."
+   },
+   "code": "F_dyn = 4.0 MN\nv_n = 1.0 m/s\nc_schip = 60 MN/m\nm_1 = 1500000 kg\nm_hydr = 600000 kg\nm_ster = (F_dyn/v_n)^2/c_schip to kg\nm_ster,zijdelings = (m_1 + m_hydr)/3"
+  },
+  {
+   "id": "en1991-1-7-c-4-4-zeeschip",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Botskracht, indeuking en botsduur van een zeeschip (C.11 tot C.13)",
+    "en": "Impact force, indentation and duration of a seagoing ship (C.11 to C.13)"
+   },
+   "bron": "NEN-EN 1991-1-7 bijlage C, C.4.4 (C.11), (C.12), (C.13)",
+   "uitleg": {
+    "nl": "Voor koopvaardijschepen van 500 tot 300 000 DWT: de frontale botskracht uit de scheepslengte en de bewegingsenergie, met de referentiekracht 210 MN. m_x is de massa met meegevoerd water; de snelheid is 5 m/s plus de stroomsnelheid, in havens 2,5 m/s.",
+    "en": "For merchant ships of 500 to 300 000 DWT: the bow impact force from the ship length and the kinetic energy, with the reference force 210 MN. m_x is the mass including added water; the velocity is 5 m/s plus the flow velocity, in harbours 2.5 m/s."
+   },
+   "code": "L_pp = 180 m\nm_x = 40000000 kg\nv_r = 5.0 m/s\nF_0 = 210 MN\nE_imp = 0.5*m_x*v_r^2 to MN*m\nL_rel = L_pp/(275 m)\nE_rel = E_imp/(1425 MN*m)\nF_bow = if(E_rel ≥ L_rel^2.6; F_0*L_rel*sqrt(E_rel + (5.0 - L_rel)*L_rel^1.6); 2.24*F_0*sqrt(E_rel*L_rel))', (C.11)'\ns_max = pi*E_imp/(2*F_bow) to m', (C.12)'\nT_0 = 1.67*s_max/v_r to s', (C.13)'"
+  },
+  {
+   "id": "en1991-1-7-d-1-aardgasontploffing",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Equivalente statische druk van een aardgasontploffing (D.1 tot D.3)",
+    "en": "Equivalent static pressure of a natural gas explosion (D.1 to D.3)"
+   },
+   "bron": "NEN-EN 1991-1-7 bijlage D, D.1 (D.1), (D.2), (D.3)",
+   "uitleg": {
+    "nl": "De grootste van twee waarden in kN/m², uit de druk waarbij de ontlastopeningen bezwijken en de verhouding tussen ontlastoppervlak en inhoud; niet meer dan 50 kN/m². Geldig voor één ruimte tot 1000 m³ en een verhouding van 0,05 tot 0,15 per meter (uitkomst 1). In Nederland normatief voor ruimten met gastoestellen.",
+    "en": "The larger of two values in kN/m², from the pressure at which the venting panels fail and the ratio of vent area to volume; no more than 50 kN/m². Valid for a single room up to 1000 m³ and a ratio of 0.05 to 0.15 per metre (outcome 1). Normative in the Netherlands for rooms with gas appliances."
+   },
+   "code": "p_stat = 3.0 kN/m^2\nA_v = 6.0 m^2\nV_ruimte = 60 m^3\nverhouding = A_v/V_ruimte\ngeldig = if(and(verhouding ≥ 0.05/(1 m); verhouding ≤ 0.15/(1 m)); 1; 0)', (D.3)'\np_d,1 = 3 kN/m^2 + p_stat', (D.1)'\np_d,2 = 3 kN/m^2 + p_stat/2 + 0.04/(verhouding*1 m)^2*1 kN/m^2', (D.2)'\np_d = min(max(p_d,1; p_d,2); 50 kN/m^2)"
+  },
+  {
+   "id": "en1991-1-7-d-4-kritische-afstand-gas",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Kritische afstand tussen ontlastoppervlakken in een leiding voor een ander gas dan propaan (D.10)",
+    "en": "Critical distance between venting areas in a duct for a gas other than propane (D.10)"
+   },
+   "bron": "NEN-EN 1991-1-7 bijlage D, D.4.3(3) (D.10)",
+   "uitleg": {
+    "nl": "Uit de kritische afstand voor propaan en de verhouding van de afbrandsnelheden (tabel D.2).",
+    "en": "From the critical distance for propane and the ratio of the burning velocities (table D.2)."
+   },
+   "code": "L_P = 12 m\nS_u,P = 0.46 m/s\nS_u,X = 0.40 m/s\nL_X = L_P*(S_u,P/S_u,X)^2', (D.10)'"
+  }
+ ]
+}
