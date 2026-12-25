@@ -6,7 +6,7 @@
 import { SFB, T, box, cut, node, size, square, upright } from './climate.mjs';
 import { READ } from './import-cranes.mjs';
 import { IFC, type, writeFamilies } from './import-library-parts.mjs';
-import { bars, facing, sideways } from './shapes.mjs';
+import { bar, facing, sideways } from './shapes.mjs';
 
 const STONE = 'kalkzandsteen';
 const [ZINC, RVS] = ['staal-thermisch-verzinkt', 'staal-rvs'];
@@ -113,7 +113,7 @@ const PARTS = [
   make('lijmkoppelstrip', ['lijmkoppelstrip', 'glued connection strip'], ['Dunne roestvaststalen strip in de lijmvoeg, die een aansluitende stabiliteitswand koppelt.', 'Thin stainless steel strip in the glued joint that ties in a stability wall.'], TIE(RVS), SMALL, [box('strip', ['-l / 2', 'l / 2'], ['-b / 2', 'b / 2'], [0, 't'], RVS)],
     [one('lijmkoppelstrip 300 x 22 x 0,75', 'glued connection strip 300 x 22 x 0.75', { l: 300, b: 22, t: 0.75 }, ['koppelstrip', 'wandkoppeling', 'RVS A2'], 'strip-300')], [RANGE], 'RVS A2. Een strip per 650 mm hoogte bij wanden tot en met 150 mm dik, twee bij dikkere wanden. Gaten of ribbels zijn niet getekend.'),
   make('lijmspouwanker', ['lijmspouwanker', 'glued cavity tie'], ['Roestvaststalen spouwanker dat in de lijmvoeg van het binnenblad ligt.', 'Stainless steel cavity tie that lies in the glued joint of the inner leaf.'], TIE(RVS), [SMALL[0], size('d', 'd', 'Diameter', 'Diameter'), size('s1', 's_1', 'Kleinste spouw', 'Smallest cavity'), size('s2', 's_2', 'Grootste spouw', 'Largest cavity')],
-    [bars('anker', 'x', 'd', { at: 0, from: '-l / 2', to: 'l / 2' }, RVS)],
+    [bar('anker', [['-l / 2', 0], ['l / 2', 0]], 'd', RVS)],
     [[280, 4.5, 110], [300, 4.5, 130], [320, 4.5, 150], [340, 6, 170], [360, 6, 190]].map(([l, d, s]) => one(`lijmspouwanker ${l}, spouw ${s}-${s + 20}`, `glued cavity tie ${l}, cavity ${s}-${s + 20}`, { l, d, s1: s, s2: s + 20 }, ['spouwanker', `spouw ${s}`, 'RVS A4', `rond ${d}`], `anker-${l}`)), [RANGE], 'RVS A4. Tot 10 m boven maaiveld vier ankers per m². De platgeslagen einden en de clip voor de isolatie zijn niet getekend.'),
   make('z-anker', ['Z-anker', 'Z tie'], ['Gezet stalen anker om wanden flexibel te koppelen als hun lintvoegen 10 mm verspringen.', 'Folded steel tie for a flexible wall joint where the bed joints are 10 mm apart in height.'], TIE(ZINC), [...SMALL, size('z', 'z', 'Verspringing', 'Offset')],
     [facing('anker', [[['-l / 2', 0], ['t', 0], ['t', 'z'], ['l / 2', 'z'], ['l / 2', 'z + t'], [0, 'z + t'], [0, 't'], ['-l / 2', 't']]], '-b / 2', 'b', ZINC)],
