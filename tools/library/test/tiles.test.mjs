@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { loadLibrary } from '../build.mjs';
+import { resolve } from '../src/engine.mjs';
 import { courseOf } from '../src/layers.mjs';
 import { acrossOf, columnsOn, fit, rowsOn, tiledRoof } from '../src/tiles.mjs';
-import { meshOf } from '../src/geometry.mjs';
+import { meshOf, volumeOf } from '../src/geometry.mjs';
 
-const family = loadLibrary().families.find((f) => f.family.path.endsWith('/dakpannen')).family;
+const library = loadLibrary().families;
+const family = library.find((f) => f.family.path.endsWith('/dakpannen')).family;
 const models = [...family.types.values()].map((type) => ({ id: type.id, tile: type.shape.tile }));
 const products = (name) => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../library/nl/producten/${name}.ifcx`, import.meta.url)), 'utf8')).data[0].attributes['openaec::library::products'].items;
 const area = (loop) => loop.reduce((sum, [x, y], i) => { const [a, b] = loop[(i + 1) % loop.length]; return sum + x * b - a * y; }, 0) / 2;
@@ -54,4 +56,22 @@ test('random bond keeps whole and half bricks and never repeats the course below
   const [a, b] = [0, 1].map((c) => courseOf('wild', c, [220, 62, 10], 4000));
   assert.ok(a.length > 10);
   assert.notDeepEqual(a, b);
+});
+
+test('the loose tiles, verge tiles and ridge tiles are parts of the library of their own', () => {
+  const loose = (id) => library.find((f) => f.family.path.endsWith(`/27-daken/${id}`)).family;
+  const span = (solids, i) => { const all = solids.flatMap((s) => meshOf(s).points.map((p) => p[i])); return Math.max(...all) - Math.min(...all); };
+  const [tile, verge, ridge] = ['keramische-dakpan', 'gevelpan', 'nokvorst-kraag'].map(loose);
+  assert.equal(tile.types.length, models.length);
+  assert.equal(verge.types.length, 2 * models.length);
+  for (const family of [tile, verge, ridge]) for (const type of family.types) {
+    const { solids } = resolve(family, type.path);
+    for (const s of solids) assert.ok(volumeOf(meshOf(s)) > 0, `${type.id}: ${s.id}`);
+    if (family === tile) {
+      assert.ok(Math.abs(span(solids, 0) - type.shape.tile.width) < 3, `${type.id}: width`);
+      assert.ok(Math.abs(span(solids, 1) - type.shape.tile.length) < 1, `${type.id}: length`);
+      assert.ok(solids.some((s) => s.id.startsWith('neus')), `${type.id}: nib`);
+    }
+    if (family === verge) assert.ok(span(solids, 2) > 95, `${type.id}: the side hangs down`);
+  }
 });

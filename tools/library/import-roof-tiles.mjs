@@ -27,7 +27,37 @@ export const roofTiles = () => table('models').map((m) => ({
 
 const whole = (name, symbol, nlName, enName, value, minimum, maximum) => ({ name, symbol, kind: 'integer', unit: '1', role: 'instance', default: { number: value }, minimum, maximum, names: T(nlName, enName) });
 const range = ([a, b]) => (a === b ? nl(a) : `${nl(a)}-${nl(b)}`);
-export const FAMILIES = () => [{
+const SOURCES = [{ name: 'Wienerberger, technische infobladen van de dakpannen', url: `${PAGE}dak/dakpannen.html`, consulted: DATE, use: 'De maten, de speling in latafstand en dekkende breedte en de kleinste dakhelling' }];
+const NOTE = 'De vorm, de sluitingen, de neuzen en de ribben zijn vereenvoudigd en zelf getekend naar de hoofdmaten. Maten zijn nominaal. Merknamen zijn een voorbeeld en geen aanbeveling.';
+const COLOUR = { name: 'kleur', kind: 'choice', unit: '1', role: 'type', choices: COLOURS, names: T('Kleur', 'Colour') };
+const SIZES = [['l', 'l', 'Lengte pan', 'Tile length'], ['b', 'b', 'Breedte pan', 'Tile width'], ['t', 't', 'Dikte van de scherf', 'Thickness of the clay'], ['lmin', 'a_min', 'Kleinste latafstand', 'Smallest batten spacing'], ['lmax', 'a_max', 'Grootste latafstand', 'Largest batten spacing'], ['lat', 'a', 'Latafstand', 'Batten spacing'], ['dekkend', 'b_d', 'Dekkende breedte', 'Cover']].map((p) => size(...p));
+const PITCH = { name: 'dakhelling', symbol: 'α', kind: 'number', unit: 'deg', role: 'fixed', names: T('Kleinste dakhelling', 'Smallest roof pitch') };
+/** The sizes of one tile, the same for a whole tile and a verge tile. */
+const single = ({ tile, pitch }) => ({ l: tile.length, b: tile.width, t: tile.thickness, lmin: tile.lath[0], lmax: tile.lath[1], lat: Math.round((tile.lath[0] + tile.lath[1]) / 2), dekkend: tile.cover, dakhelling: pitch, kleur: COLOURS[0] });
+/** The loose parts of a tiled roof: a tile, its verge tiles and the ridge tiles. */
+const LOOSE = () => {
+  const models = roofTiles();
+  const flat = (form) => ['flat', 'troughs'].includes(form);
+  const ridges = [...new Map(models.map(({ tile }) => [`${tile.ridgeTile.width}-${flat(tile.form)}`, { ...tile.ridgeTile, angular: flat(tile.form) }])).values()].sort((a, b) => a.width - b.width || a.angular - b.angular);
+  const common = { folder: '27-daken', category: 'roofs', lod: 350, classification: [IFC('IfcCovering'), SFB('47.10')], sources: SOURCES, note: NOTE };
+  return [{
+    ...common, id: 'keramische-dakpan', preview: 'ovh-vario', name: ['Dakpan, keramisch', 'Roof tile, clay'],
+    text: ['Losse keramische dakpan met zijsluiting, wel, neuzen achter de panlat, ribben aan de kop en een lip aan de voet.', 'Loose clay roof tile with side lock, cover, nibs behind the batten, ribs at its head and a lip at its foot.'],
+    parameters: [...SIZES, PITCH, COLOUR], nodes: [node('pan', 'roofTile', { lath: 'lat', material: 'kleur' })],
+    types: models.map((m) => ({ id: m.id, name: `Dakpan ${m.name}`, names: T(`Dakpan ${m.name}`, `Roof tile ${m.name}`), aliases: [m.name, 'dakpan', 'Wienerberger', `${m.tile.width}x${m.tile.length}`], values: single(m), shape: { tile: m.tile } })),
+  }, {
+    ...common, id: 'gevelpan', preview: 'ovh-vario-rechts', name: ['Gevelpan, keramisch', 'Verge tile, clay'],
+    text: ['Dakpan voor de rand van het dakvlak, met een zijkant die voor de gevel hangt. Links en rechts zijn gezien vanaf de goot.', 'Tile for the edge of a roof slope, with a side that hangs in front of the wall. Left and right are seen from the eaves.'],
+    parameters: [...SIZES, PITCH, { name: 'kant', kind: 'choice', unit: '1', role: 'fixed', choices: ['links', 'rechts'], names: T('Kant', 'Side') }, COLOUR], nodes: [node('pan', 'roofTile', { lath: 'lat', material: 'kleur', side: 'kant' })],
+    types: models.flatMap((m) => [['links', 'left'], ['rechts', 'right']].map(([kant, hand]) => ({ id: `${m.id}-${kant}`, name: `Gevelpan ${m.name}, ${kant}`, names: T(`Gevelpan ${m.name}, ${kant}`, `Verge tile ${m.name}, ${hand}`), aliases: [m.name, 'gevelpan', 'kantpan', 'Wienerberger', kant], values: { ...single(m), kant }, shape: { tile: m.tile } }))),
+  }, {
+    ...common, id: 'nokvorst-kraag', preview: 'nokvorst-225', name: ['Nokvorst met kraag', 'Ridge tile with collar'],
+    text: ['Keramische vorst op de nok van een pannendak. De kraag valt over de vorige vorst.', 'Clay tile on the ridge of a tiled roof. Its collar lies over the ridge tile before.'],
+    parameters: [size('b', 'b', 'Breedte', 'Width'), size('w', 'l_w', 'Werkende lengte', 'Working length'), COLOUR], nodes: [node('vorst', 'ridgeTile', { material: 'kleur' })],
+    types: ridges.map(({ width, step, angular }) => ({ id: `nokvorst-${width}${angular ? '-hoekig' : ''}`, name: `Nokvorst ${width}${angular ? ', hoekig' : ''}`, names: T(`Nokvorst ${width}${angular ? ', hoekig' : ''}`, `Ridge tile ${width}${angular ? ', angular' : ''}`), aliases: ['nokvorst', 'vorstpan', 'ruitervorst', `${width}`], values: { b: width, w: step, kleur: COLOURS[0] }, shape: { ridgeTile: { width, step, angular } } })),
+  }];
+};
+export const FAMILIES = () => [...LOOSE(), {
   id: 'dakpannen', folder: 'systemen', category: 'systems', lod: 350, preview: 'ovh-vario',
   name: ['Dakpannen op latten', 'Roof tiles on battens'],
   text: ['Pannendak met tengels, panlatten, gevelpannen en nokvorsten. De latafstand en de dekkende breedte kunnen binnen de speling van de pan worden gekozen.', 'Tiled roof with counter battens, battens, verge tiles and ridge tiles. The batten spacing and the cover can be chosen within the play of the tile.'],
@@ -45,7 +75,7 @@ export const FAMILIES = () => [{
     values: { l: tile.length, b: tile.width, lmin: tile.lath[0], lmax: tile.lath[1], dmin: tile.covers[0], dmax: tile.covers[1], lat: Math.round((tile.lath[0] + tile.lath[1]) / 2), dekkend: tile.cover, kleur: COLOURS[0] },
     shape: { tile },
   })),
-  sources: [{ name: 'Wienerberger, technische infobladen van de dakpannen', url: `${PAGE}dak/dakpannen.html`, consulted: DATE, use: 'De maten, de speling in latafstand en dekkende breedte en de kleinste dakhelling' }],
+  sources: SOURCES,
   note: 'De vorm van de pan, de sluitingen en de hulpstukken zijn vereenvoudigd en zelf getekend naar de hoofdmaten. Maten zijn nominaal: leg voor het uitzetten eerst pannen van de partij uit. Panhaken en ondervorst zijn niet getekend. Merknamen zijn een voorbeeld en geen aanbeveling.',
 }];
 
