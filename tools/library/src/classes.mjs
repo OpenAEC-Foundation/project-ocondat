@@ -17,36 +17,36 @@ const ELEMENTS = [
   // Walls, floors, stairs, roofs and structure.
   [/^hsb-buitenwand$/, '21.23.18'], [/^glazenbouwsteen$/, '21.11.61'], [/^sandwichwand-beton$/, '21.21.42'], [/^borstwering-sandwich$/, '21.25.42'], [/^vliesgevel-/, '21.14.20'], [/^metalstudwand/, '22.13'],
   [/^(appartementenvloer|combinatievloer|isolatieplaatvloer|kanaalplaatvloer|ps-isolatievloer|ribbenvloer|siegwartvloer|tt-plaatvloer)$/, '23.21.42'], [/^(massieve-plaatvloer|breedplaatvloer|bollenplaatvloer|leidingplaatvloer|staalplaatbetonvloer)$/, '23.21'],
-  [/^(clt-vloer-klh|houten-balklaag)$/, '23.21.10'], [/^balkonplaat-prefab$/, '23.22.42'], [/^trap-hout$/, '24.10.11'], [/^betontrap$/, '24.11.14'], [/^bordes-beton$/, '24.15.14'], [/^spiltrap$/, '24.13'],
+  [/^(clt-vloer-klh|houten-balklaag)$/, '23.21.10'], [/^balkonplaat-prefab$/, '23.22.42'], [/^(trap-hout|vlizotrap|ruimtebesparende-trap)$/, '24.10.11'], [/^betontrap$/, '24.11.14'], [/^bordes-beton$/, '24.15.14'], [/^spiltrap$/, '24.13'],
   [/^(kapspant|sporenkapelement)$/, '27.22.11'], [/^dakplaat-staal$/, '27.21.12'],
   [/^((kolom|ligger)-(he|ipe|inp|unp|upe|buis|koker|thq|ifb|sfb|hoed)|c-gording|cellenligger|hoedprofiel|hoedligger-gelast|windverband)/, '28.11.21'],
   [/^ligger-gelamineerd-vuren$/, '28.11.11'], [/^(balk-beton|kolom-beton|kolom-beton-rond)$/, '28.11.41'], [/^(kolom-beton-|ligger-beton-|dakligger-beton)/, '28.11.42'],
   // Openings and finishes.
-  [/^raam-vast-reynaers/, '31.21.22'], [/^vast-kozijn$/, '31.21'], [/^deur-buiten-reynaers/, '31.31.22'], [/^schuifpui$/, '31.32.30'], [/^(tourniquetdeur|veiligheidstourniquet)$/, '31.34.30'], [/^(binnendeur-hout|deur-binnen-reynaers)/, '32.31'],
+  [/^raam-vast-reynaers/, '31.21.22'], [/^vast-kozijn$/, '31.21'], [/^raam-rond$/, '31.21'], [/^deur-buiten-reynaers/, '31.31.22'], [/^schuifpui$/, '31.32.30'], [/^(tourniquetdeur|veiligheidstourniquet)$/, '31.34.30'], [/^(binnendeur-hout|deur-binnen-reynaers)/, '32.31'],
   [/^lichtkoepel/, '37.21.11'], [/^lichtstraat$/, '37.21.30'], [/^dakraam-hout$/, '37.22.20'], [/^dakluik$/, '37.22.28'], [/^verhoogde-vloer$/, '43.12.10'], [/^(dakpannen|keramische-dakpan|gevelpan|nokvorst-kraag|felsplaat-zink|roevenbekleding-zink)$/, '47.12'],
   // Heating, water and drainage.
   [/^cv-ketel$/, '51.21'], [/^warmtepomp-buitenunit$/, '51.51'], [/^zonnecollector$/, '51.52'], [/^brandstoftank$/, '51.29'],
   [/^(geberit-pluvia|pluviatrechter|dakafvoer)/, '52.11'], [/^hemelwaterafvoer$/, '52.12'], [/^(geberit-(pe|silent|brandmanchet)|afvoerbuis|bocht-afvoer|dakontluchting)/, '52.2'], [/^vloerput$/, '52.3'],
   [/^watermeter$/, '53.11'], [/^hydrofoor$/, '53.14'], [/^watertank$/, '53.19'], [/^(boiler-staand|close-in-boiler)$/, '53.21'], [/^doorstroomverwarmer$/, '53.23'], [/^geberit-mapress-koper-gas/, '54.11'],
-  [/^(drycooler|koeltoren)$/, '55.2'], [/^radiator$/, '56.11.11'], [/^plintconvector$/, '56.12'], [/^verdeler-vloerverwarming$/, '56.13'], [/^thermostaat$/, '58.11'],
+  [/^(drycooler|koeltoren)$/, '55.2'], [/^(koelmachine-lucht|condensor-lucht|condensing-unit)$/, '55.21'], [/^(inlinepomp|luchtafscheider-tangentieel)$/, '56.10'], [/^radiator$/, '56.11.11'], [/^plintconvector$/, '56.12'], [/^verdeler-vloerverwarming$/, '56.13'], [/^thermostaat$/, '58.11'],
   // Air.
   [/^(raamventilatierooster|duco-(raam|klep))/, '57.11'], [/^(buitenluchtrooster|dakkap)/, '57.1'], [/^(afzuigventiel|dakventilator|mv-box)$/, '57.31'], [/^(wtw-unit|duco-wtw|ventilatie-unit-klaslokaal)$/, '57.52'],
   [/^(luchtbehandelingskast|kanaalbatterij)/, '57.71'], [/^(ventilatorconvector|inductie-unit|luchtgordijn)/, '57.61'],
-  [/^((bocht|broekstuk|eindkap|geluiddemper|kanaal|koppelstuk|kruisstuk|sprong|t-stuk|verloop|volumeregelaar|brandklep|vav-regelaar)-(rechthoekig|rond|spiraal|kanaal)|coulissendemper|deurrooster|inregelklep-rond|inspectierooster|kleppenregister|oplegplenum|overstroomrooster|pcm-element|plafondrooster|rooster-|stikstoffilter|straal|vloerrooster|wandrooster|zakkenfilter)/, '57'],
+  [/^((bocht|broekstuk|eindkap|geluiddemper|kanaal|koppelstuk|kruisstuk|sprong|t-stuk|verloop|volumeregelaar|brandklep|vav-regelaar)-(rechthoekig|rond|spiraal|kanaal|ovaal)|coulissendemper|deurrooster|inregelklep-rond|inspectierooster|kleppenregister|oplegplenum|overstroomrooster|pcm-element|plafondrooster|rooster-|stikstoffilter|straal|vloerrooster|wandrooster|zakkenfilter)/, '57'],
   // Electricity, light, communication, safety and transport.
-  [/^noodstroomaggregaat$/, '61.11.1'], [/^zonnepaneel$/, '61.11.5'], [/^windturbine-klein$/, '61.11.6'], [/^transformator$/, '61.41'], [/^verdeelinrichting$/, '61.51'], [/^((bocht|kruisstuk|t-stuk|verloop)-kabel|bocht-installatiebuis|installatiebuis|kabelgoot|ladderbaan|lasdoos)/, '61.32'],
+  [/^noodstroomaggregaat$/, '61.11.1'], [/^zonnepaneel$/, '61.11.5'], [/^windturbine-klein$/, '61.11.6'], [/^transformator$/, '61.41'], [/^(verdeelinrichting|meterkast)$/, '61.51'], [/^((bocht|kruisstuk|t-stuk|verloop)-kabel|bocht-installatiebuis|installatiebuis|kabelgoot|ladderbaan|lasdoos|sok-installatiebuis|schuifsok-installatiebuis|buiszadel|trekdoos)/, '61.32'],
   [/^(krachtstroomcontactdoos|wandcontactdoos|handendroger)$/, '62.2'], [/^(noodverlichting|vluchtrouteaanduiding)$/, '63.2'], [/^(armatuur-paneel|downlight|hanglamp|lijnarmatuur|plafondlamp|wandlamp|schakelaar)/, '63.11'],
   [/^(camera|domecamera)$/, '64.31'], [/^(codepaneel|kaartlezer)$/, '65.22'], [/^(datapunt|patchkast)$/, '64.41'], [/^intercom$/, '64.22'], [/^deurbel$/, '64.14'], [/^wandklok$/, '64.13'], [/^kleefmagneet$/, '65.12'],
   [/^bewegingsmelder/, '65.21'], [/^(alarmklep-sprinkler|blusdeken|brandblusser|brandkraan|brandslanghaspel|brandweeraansluiting|droge-blusleiding|sprinkler)/, '65.13'], [/^(brandbel|brandmeldcentrale|flitslicht|handbrandmelder|rookmelder|sirene|thermische-melder)$/, '65.11'],
-  [/^liftkooi$/, '66.1'], [/^plateaulift$/, '66.14'], [/^roltrap$/, '66.21'], [/^traplift$/, '66.13'],
+  [/^liftkooi$/, '66.1'], [/^plateaulift$/, '66.14'], [/^dockleveller$/, '66.32'], [/^roltrap$/, '66.21'], [/^traplift$/, '66.13'],
   // Fixed and loose fittings.
   [/^(balie|kleedbank)$/, '72.11'], [/^keuken(boven|hoek|lade|onder)?(kast|blad)/, '73.11'], [/^(afzuigkap|bakplaat|fornuis|friteuse|koel|koffiemachine|kookplaat|magnetron|oven$|vaatwasser|vriezer|wijnkoeler)/, '73.12'],
   [/^(toilet-miva|wastafel-miva|douchezitje|toiletbeugel)$/, '74.12'], [/^(spiegel-|bekersifon|hoekstopkraan)/, '74.13'], [/^(bad|bad-vrijstaand|bidet|douche|douchebak|drinkfontein|fontein|spoeltafel|toilet-|uitstortgootsteen|urinoir|wandcloset|wastafel|wastafel-rond|wastrog|whirlpool)/, '74.11'],
   [/^(bibliotheekstelling|legkast|palletstelling)/, '76.11'], [/^(televisie|smartboard|waterkoeler)$/, '82.22'], [/^ziekenhuisbed$/, '82.21'], [/^picknicktafel$/, '90.71'],
   [/^(bank|barkruk|bijzettafel|boekenkast|archiefkast|bureau|eenpersoonsbed|eettafel|fauteuil|kapstok|kledingkast|kruk|ladekast|nachtkastje|poef|prullenbak|salontafel|scheidingswand-kantoor|stapelbed|stoel|tafel-rond|theaterstoel|tv-meubel|tweepersoonsbed|wachtkamerbank)/, '82.11'],
   // The site of a building.
-  [/^(boom-|heg$|struik$)/, '90.42'], [/^(bouwhek|spijlenhekwerk|staafmathekwerk)$/, '90.32'], [/^afzetpaal/, '90.33'], [/^slagboom$/, '90.34'], [/^pergola$/, '90.45'], [/^keerwand-/, '90.44'], [/^(straatkolk|trottoirkolk)$/, '90.52'],
-  [/^lichtmast/, '90.63'], [/^informatiebord$/, '90.72'], [/^(bloembak|plantenbak-beton|fietsenrek|speeltoestel-glijbaan|klimrek|tafeltennistafel|basketbalpaal|vlaggenmast)$/, '90.71'],
+  [/^(boom-|heg$|struik$)/, '90.42'], [/^(bouwhek|dranghek|spijlenhekwerk|staafmathekwerk)$/, '90.32'], [/^draaipoort$/, '90.34'], [/^parkeervakken$/, '90.41'], [/^afzetpaal/, '90.33'], [/^slagboom$/, '90.34'], [/^pergola$/, '90.45'], [/^(keerwand-|bosch-)/, '90.44'], [/^(straatkolk|trottoirkolk)$/, '90.52'],
+  [/^lichtmast/, '90.63'], [/^informatiebord$/, '90.72'], [/^(bloembak|plantenbak-beton|fietsenrek|fietsbeugel|speeltoestel-glijbaan|klimrek|tafeltennistafel|basketbalpaal|vlaggenmast)$/, '90.71'],
   [/^(verharding-(betonstraatsteen|straatbaksteen))$/, '90.41.11'], [/^(verharding-betontegel|betontegel)$/, '90.41.12'], [/^verharding-asfalt$/, '90.41.13'], [/^(verharding-|stelconplaat|gazonband|opsluitband|trottoirband|rijwielpadband)/, '90.41'],
 ];
 
@@ -57,6 +57,7 @@ const PRODUCTS = [
   [/^(oogbout|scharnieroogbout)$/, 'EC002367'], [/^schroefoog$/, 'EC002368'], [/^u-beugel$/, 'EC002370'], [/^d-sluiting$/, 'EC002371'], [/^draadeind$/, 'EC000028'],
   [/^nylonplug$/, 'EC000089'], [/^slagplug$/, 'EC000097'], [/^hollewandplug$/, 'EC000040'], [/^isolatieplug$/, 'EC004186'], [/^schroefhaak$/, 'EC000092'], [/^schroefduim$/, 'EC002361'],
   [/^stelschroef$/, 'EC002390'], [/^stokschroef$/, 'EC002392'], [/^blindklinknagel$/, 'EC002339'], [/^splitpen$/, 'EC003020'],
+  [/^pomp-gedeeld-huis$/, 'EC004577'], [/^condensor-lucht$/, 'EC003842'], [/^waterontharder$/, 'EC011732'], [/^opslagtank-(staand|liggend)$/, 'EC012339'], [/^inlinepomp$/, 'EC011333'], [/^kanaal-ovaal$/, 'EC011217'], [/^koppelstuk-ovaal$/, 'EC011264'], [/^eindkap-ovaal$/, 'EC011265'], [/^sok-installatiebuis$/, 'EC000939'],
   [/^schuifafsluiter$/, 'EC010163'], [/^klepafsluiter$/, 'EC010120'], [/^vlinderklep$/, 'EC010910'], [/^terugslagklep$/, 'EC011469'],
   [/^terugslagklep-tussenbouw$/, 'EC010596'], [/^veiligheidsventiel$/, 'EC011311'], [/^drukreduceerventiel$/, 'EC010122'], [/^magneetklep$/, 'EC010261'],
   [/^terugstroombeveiliger$/, 'EC004501'], [/^(vuilfilter-y|korffilter)$/, 'EC010151'], [/^luchtafscheider$/, 'EC010260'], [/^manometer$/, 'EC011170'],
