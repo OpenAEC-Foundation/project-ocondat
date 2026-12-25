@@ -9,7 +9,7 @@ const nth = (parts, wanted, group) => { const folder = wanted.split('/')[0]; con
 
 function houseOf(system, kit) {
   const { cores, flat, up, deep, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, WINDOW, AT_NIBS, screw, fixed, bolted, DOWN, LEFT, RIGHT, INSIDE, OUTSIDE, NOTES } = kit;
-  const { MASONRY: OWN, TIES, STRIP, FOOT, DRAINED, ROOFED, LATER, FLOATING, FLOAT, CHOICES, LOWER, CAVITY, FOOTED, weep, brick, slab, floating, foot, slope, flatRoof, tiled, verge, joists, HEAD } = kit.house;
+  const { MASONRY: OWN, TIES, STRIP, FOOT, DRAINED, ROOFED, LATER, FLOATING, FLOAT, CHOICES, LOWER, CAVITY, FOOTED, weep, brick, slab, floating, foot, slope, flatRoof, tiled, verge, joists, HEAD, lowered } = kit.house;
   const H = system === 'hsb';
   const pick = (hsb, clt) => (H ? hsb : clt);
   const SCREED = CHOICES.dekvloer;
@@ -356,12 +356,12 @@ function houseOf(system, kit) {
       const [b, r] = pick([257, -75], [250, -60]);
       const parts = [
         flat('structure', 'staalprofiel/hea200', 650, b), ...floor(100, false).filter((p) => !(p.ref.startsWith('lat/') || p.ref === 'plaat/gips-12-5')), ...floating(0, 700, room() - 7, 'steenwol', true), strip(room() - 7, 700), ...wall(pick(700, 640), 1300, { head: false }), skirting(room(), 790),
-        flat('finish', 'plaat/gips-12-5', 0, 297.5 + r, 1700), flat('timber', 'houten-deel/38x185', 860, 310 + r), flat('board', 'plaat/multiplex-18', 800, 495 + r, 900), foilFlat('dampremmend', 800, 513 + r, 900), ...skin(513 + r, 1300), flat('insulation', 'isolatielaag/pir-160', 970, 513 + r, 730),
+        flat('finish', 'plaat/gips-12-5', 0, 297.5 + r, 1700), ...lowered(310 + r, pick(447, 440), pick('lat/panlat-22', 'lat/tengel-25')), flat('timber', 'houten-deel/38x185', 860, 310 + r), flat('board', 'plaat/multiplex-18', 800, 495 + r, 900), foilFlat('dampremmend', 800, 513 + r, 900), ...skin(513 + r, 1300), flat('insulation', 'isolatielaag/pir-160', 970, 513 + r, 730),
         flat('structure', 'hoeklijn/100x100x10', 1000, 700), brick(1010, 710, 590), ...ties(1050), flat('membrane', 'strook/bitumen-5', 970, 673 + r, 730), up('membrane', 'strook/bitumen-5', 1110, 678 + r, 170 - r), up('membrane', 'strook/lood-2', 1115, 780, 90), flat('membrane', 'strook/lood-2', 1060, 870, 57),
         up('membrane', 'strook/epdm-2', 970, 712, 300), flat('membrane', 'strook/epdm-2', 970, 710, 140), tape(pick(726, 700), pick(700, 640)),
       ];
       return {
-        ...common, id: `aanbouw-${system}-doorbraak`, breaks: ['left', 'right', 'top'], subject: 'roof', frame: [300, 140, 1560, 1240], parts, behind: [joists(898, 310 + r, 802)],
+        ...common, id: `aanbouw-${system}-doorbraak`, breaks: ['left', 'right', 'top'], subject: 'roof', frame: [60, 140, 1560, 1240], parts, behind: [joists(898, 310 + r, 802)],
         text: ['Een stalen ligger vangt vloer en binnenblad op en een hoeklijn het metselwerk; dakisolatie en gevelisolatie sluiten op elkaar aan.', 'A steel beam carries floor and inner leaf and an angle the brickwork; the insulation of roof and facade meets.'],
         levels: [PEIL('dekvloer-1'), UNDER('staalprofiel-1', 'ligger', 'beam'), OVER(nth(parts, 'strook/bitumen'), 'dakbedekking', 'roofing')],
         buildUps: [FACADE(1120), line('dak', ['Dak van de aanbouw', 'Roof of the extension'], [1400, 180], [1400, 700])], choices: THICK, stretch: [{ ...WALL, at: 905 }],

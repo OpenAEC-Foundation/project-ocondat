@@ -153,6 +153,11 @@ export const rowHouses = (kit) => {
   const tiled = (x1, y, battens, last) => [...battens.map((x) => flat('cladding', 'panlat/50x25', x, y + 297)), flat('cladding', 'lat/panlat-22', 0, y + 322, x1, { grain: 'along' }), ...Array.from({ length: Math.ceil(last / 202) + 1 }, (_, i) => flat('cladding', 'dakpan/dwars-202', last - i * 202, y + 344)).reverse()];
   /** The verge above a brick leaf with its outer face at x = 1110: the leaf is closed below the battens and the verge tile hangs in front of it. */
   const verge = (y) => [...tiled(1099, y, [326, 920], 683), flat('cladding', 'dakpan/gevelpan-rechts', 885, y + 344), flat('cladding', 'strook/mortel-20', 1010, y + 300, 100)];
+  /** What a lowered ceiling beside a beam hangs on: battens on rails, one on hangers below the floor and one against the beam. `y` is the top of the board. */
+  const lowered = (y, soffit, batten = 'lat/tengel-25', on = y + Number(batten.split('-').at(-1))) => [
+    flat('finish', batten, 0, y, 650, { grain: 'along' }), flat('finish', 'houten-deel/38x89', 164, on), flat('finish', 'houten-deel/38x89', 612, on),
+    flat('finish', 'wandvlak/stijl', 126, on, 0, { values: { L: 38, d: soffit - on }, mark: ['hanger 38 mm, h.o.h. 600', 'hanger 38 mm, at 600'] }),
+  ];
   /** Joists seen beside the section. */
   const joists = (x, y, L) => beyond('timber', 'houten-deel/38x185', 'left', 'x', x, y, L);
   const ROOFED = ['Pannendak van 40 graden op dakelementen met ribben en glaswol. De elementen, hun verankering en de latafstand volgen uit de berekening en de gekozen pan.', 'Tiled roof of 40 degrees on elements with ribs and glass wool. The elements, their fixing and the batten spacing follow from the calculation and the chosen tile.'];
@@ -306,10 +311,10 @@ export const rowHouses = (kit) => {
       {
         id: 'aanbouw-doorbraak', breaks: ['left', 'right', 'top'], subject: 'roof', own: true, shell: { cast: true },
         text: ['Een stalen ligger vangt vloer en binnenblad op en een hoeklijn het metselwerk; dakisolatie en spouwisolatie sluiten op elkaar aan.', 'A steel beam carries floor and inner leaf and an angle the brickwork; the insulation of roof and cavity meets.'],
-        frame: [300, 200, 1560, 1240],
+        frame: [60, 200, 1560, 1240],
         parts: [
           slab(0, 500, 800), ...cores(800, 500), ...floating(0, 700, 693, 'steenwol', true), up('insulation', 'isolatielaag/steenwol-7', 693, 700, 90), leaf(700, 700, 600), plaster(700, 790, 510), skirting(700, 790), flat('structure', 'staalprofiel/hea200', 650, 310),
-          flat('finish', 'plaat/gips-12-5', 0, 297.5, 1700), flat('timber', 'houten-deel/38x185', 860, 310), flat('board', 'plaat/multiplex-18', 800, 495, 900), foilFlat('dampremmend', 800, 513, 900), wool(800, 513, 787), flat('insulation', 'isolatielaag/pir-160', 970, 513, 730),
+          flat('finish', 'plaat/gips-12-5', 0, 297.5, 1700), ...lowered(310, 500), flat('timber', 'houten-deel/38x185', 860, 310), flat('board', 'plaat/multiplex-18', 800, 495, 900), foilFlat('dampremmend', 800, 513, 900), wool(800, 513, 787), flat('insulation', 'isolatielaag/pir-160', 970, 513, 730),
           flat('structure', 'hoeklijn/100x100x10', 1000, 700), brick(1010, 710, 590), ...ties(1050), flat('membrane', 'strook/bitumen-5', 970, 673, 730), up('membrane', 'strook/bitumen-5', 1110, 678, 170), up('membrane', 'strook/lood-2', 1115, 780, 90), flat('membrane', 'strook/lood-2', 1060, 870, 57),
           up('membrane', 'strook/epdm-2', 970, 712, 300), flat('membrane', 'strook/epdm-2', 970, 710, 140), tape(700, 700),
         ],
@@ -435,7 +440,7 @@ export const rowHouses = (kit) => {
 
   return [
     ...pitched(), ...completing,
-    ...timberHouses({ ...kit, house: { MASONRY, TIES, STRIP, FOOT, DRAINED, ROOFED, LATER, FLOATING, FLOAT, CHOICES, LOWER, CAVITY, FOOTED, weep, brick, slab, floating, foot, slope, flatRoof, tiled, verge, joists, HEAD } }),
+    ...timberHouses({ ...kit, house: { MASONRY, TIES, STRIP, FOOT, DRAINED, ROOFED, LATER, FLOATING, FLOAT, CHOICES, LOWER, CAVITY, FOOTED, weep, brick, slab, floating, foot, slope, flatRoof, tiled, verge, joists, HEAD, lowered } }),
     foundation({ id: 'fundering-ks-langsgevel', d: 100, bearing: false, text: ['Spouwmuur op een funderingsbalk met een geïsoleerde kanaalplaatvloer op nokken. De plaat ligt hier met zijn zijkant langs de gevel; kopoplegging kan ook.', 'Cavity wall on a foundation beam with an insulated hollow-core floor on nibs. The slab lies with its side along the facade here; end bearing is a choice.'] }),
     foundation({ id: 'fundering-ks-kopgevel', d: 120, bearing: true, text: ['Dragende spouwmuur aan het einde van het blok; de geïsoleerde kanaalplaatvloer ligt met nokken op de funderingsbalk.', 'Load-bearing cavity wall at the end of the terrace; the insulated hollow-core floor bears on the foundation beam with nibs.'] }),
     {

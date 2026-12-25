@@ -12,7 +12,7 @@ const families = new Map(library.families.map((f) => [f.family.path, f.family]))
 const placed = library.details.map((d) => d.detail).filter((d) => d.place);
 const housing = placed.filter((d) => SYSTEMS.includes(d.systems[0].system));
 const halls = placed.filter((d) => d.number.startsWith('H-'));
-const renovation = placed.filter((d) => !housing.includes(d) && !halls.includes(d));
+const renovation = placed.filter((d) => !housing.includes(d) && !halls.includes(d) && !d.number.startsWith('R-'));
 const fixed = (detail, system) => Object.fromEntries((detail.systems.find((s) => s.system === system).values ?? []).map((v) => [v.parameter, v.number]));
 const partsIn = (place, system) => {
   const detail = housing.find((d) => d.place === place && d.systems.some((s) => s.system === system));
@@ -75,6 +75,29 @@ test('a renovation shows what is there and what is new, in the kind of its floor
     // What is taken away does not lie over what is new.
     for (const [a, b, c, e] of d.demolished ?? []) assert.ok(a < c && b < e && a >= d.frame[0] && c <= d.frame[2] && b >= d.frame[1] && e <= d.frame[3], `${d.id}: demolition outside the frame`);
   }
+});
+
+test('a restoration shows old and new work, and names the guideline it follows', () => {
+  const restoration = placed.filter((d) => d.number.startsWith('R-'));
+  assert.deepEqual(restoration.map((d) => d.number).sort(), Array.from({ length: 13 }, (_, i) => `R-${String(i + 1).padStart(2, '0')}`));
+  for (const d of restoration) {
+    assert.ok(d.components.some((c) => c.state === 'existing'), `${d.id} shows nothing old`);
+    assert.ok(d.components.some((c) => !c.state), `${d.id} has nothing new`);
+    assert.match(d.provenance.note, /Bron: Stichting ERM, (URL \d{4} .+ \(\d+-\d+-\d{4}\)|pagina )/, d.id);
+    assert.match(JSON.stringify(d.notes), /stichtingerm\.nl/, d.id);
+  }
+});
+
+test('a beam end keeps clear of the wall and its scarf is three times as long as the beam is deep', () => {
+  const find = (id) => library.details.find(({ detail }) => detail.id === id).detail;
+  const d = find('restauratie-balkkop-houtlas');
+  const parts = compose(d, new Map([...library.families].map(({ family }) => [family.path, family])));
+  const box = (match) => { const pts = parts.filter((p) => p.component.type.includes(match)).flatMap((p) => p.profiles.flatMap((q) => q.loops.flat())); return [0, 1].flatMap((k) => [Math.min(...pts.map((q) => q[k])), Math.max(...pts.map((q) => q[k]))]); };
+  const [oldLeft, oldRight, low, high] = box('balk-250-bestaand');
+  const [newLeft, newRight] = box('balk-250-nieuw');
+  assert.ok(oldLeft < newLeft);
+  assert.equal(oldRight - newLeft, 3 * (high - low));
+  assert.ok(box('/baksteen-110')[0] - newRight >= 10, 'no room for air behind the beam end');
 });
 
 test('a detail is built in the material of its system', () => {
