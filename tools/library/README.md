@@ -78,7 +78,7 @@ ifcx-reference validate <nieuwe-map-3d>
 ## Grenzen
 
 - Constraints: afstand, uitlijnen, zichtbaarheid en wel of niet op tekening (`drawn`). Nodes: acht profielvormen, een
-  vrij profiel (`outline`), een vaste vorm per maat (`typeShape`), `extrude`, `prism`, `turn`, `bar`, `horn`, `box`, `plate`, `weld`, `divide` en `boxes`. Geneste families
+  vrij profiel (`outline`), een vaste vorm per maat (`typeShape`, en `typeParts` voor platen met gaten), `extrude`, `prism`, `turn`, `bar`, `horn`, `box`, `plate`, `weld`, `divide` en `boxes`. Geneste families
   zijn er nog niet.
 - Uit een parametrische bron komen formules, referentievlakken, gelabelde maten, gelijke
   verdelingen en rechte schetslijnen mee. Gelabelde hoekmaten en bogen nog niet.
