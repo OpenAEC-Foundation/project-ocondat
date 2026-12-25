@@ -3,7 +3,7 @@
 // our own; the solution and its sizes follow a guideline of Stichting ERM, named with its section.
 const SOURCES = {
   3001: ['Historische houtconstructies', '2.0', '26-01-2026'], 4001: ['Historisch timmerwerk', '2.0', '15-11-2019'], 4003: ['Historisch metselwerk', '1.3', '6-11-2020'], 4006: ['Historisch voegwerk', '2.1', '26-06-2015'],
-  4011: ['Metalen dakbedekkingen en goten', '2.1', '26-11-2021'], 4014: ['Historisch pannendak', '2.1', '10-09-2021'], 4015: ['Beglazing met vlakglas', '1.0', '16-10-2025'],
+  4010: ['Historisch leidak', '2.1', '26-11-2021'], 4011: ['Metalen dakbedekkingen en goten', '2.1', '26-11-2021'], 4014: ['Historisch pannendak', '2.1', '10-09-2021'], 4015: ['Beglazing met vlakglas', '1.0', '16-10-2025'],
 };
 /** What a detail is based on: [number, where in Dutch, where in English]. */
 const basis = (rows) => ['Bron: ', 'Source: '].map((word, k) => `${word}Stichting ERM, ${rows.map(([number, ...where]) => { const [title, version, date] = SOURCES[number]; return `URL ${number} ${title} ${version} (${date}), ${where[k]}`; }).join('; ')}. ${k ? 'The drawing is our own' : 'De tekening is van onszelf'}; ${k ? 'the guideline itself is on' : 'de richtlijn zelf staat op'} stichtingerm.nl.`);
@@ -48,7 +48,7 @@ export function restoration({ flat, up, beyond, line, level, OVER, screw, DOWN }
   /** Places parts on the slope through (x0, y0) on top of the rafters: u runs down, v outwards. */
   const slope = (x0, y0, left = false) => {
     const side = left ? -1 : 1;
-    const put = (group, ref, u, v, L, { s, ...more } = {}) => ({ group, ref, position: [mm(x0 + side * (u * COS + v * SIN)), mm(y0 - u * SIN + v * COS)], values: { ...(L ? { L } : {}), ...(s ? { s: mm(s) } : {}) }, rotation: left ? 40 : 320, ...(left ? { mirror: true } : {}), ...more });
+    const put = (group, ref, u, v, L, { s, tilt = 0, ...more } = {}) => ({ group, ref, position: [mm(x0 + side * (u * COS + v * SIN)), mm(y0 - u * SIN + v * COS)], values: { ...(L ? { L } : {}), ...(s ? { s: mm(s) } : {}) }, rotation: mm(left ? 40 - tilt : 320 + tilt), ...(left ? { mirror: true } : {}), ...more });
     const tiles = (...us) => us.toSorted((a, b) => b - a).flatMap((u) => [put('cladding', 'panlat/45x22', u, 44), put('cladding', 'dakpan/lengte-382', u, 66)]);
     return { put, tiles };
   };
@@ -60,9 +60,42 @@ export function restoration({ flat, up, beyond, line, level, OVER, screw, DOWN }
   const ROOFED = ['Tengels van 22 x 45 mm horen bij een helling boven 30 graden; bij een flauwer dak zijn ze 28 mm dik. De panlatafstand volgt uit de pan. Gebruik de oude pannen opnieuw en vul aan met dezelfde soort.', 'Counter battens of 22 x 45 mm go with a slope above 30 degrees; on a flatter roof they are 28 mm thick. The batten spacing follows from the tile. Use the old tiles again and add the same kind.'];
   const SQUARE = ['De doorsnede staat haaks op het dakvlak.', 'The section is square to the slope.'];
 
+  /* A slate roof: slates of 300 x 200 x 6 on boarding of 28, with rows 105 apart; every third row laps the first by 90. */
+  const [ROW, THICK, SLATE] = [105, 6, 300];
+  const degrees = (t) => (Math.atan(t) * 180) / Math.PI;
+  /**
+   * Rows of slates from the lowest one up, on the slope `r`; each head lies on the boarding at v and each
+   * tail on the row below. `below` is how steep the row under the lowest one leans.
+   */
+  const slated = (r, heads, v, below = THICK / ROW) => heads.reduce(({ rows, t: under }, u) => {
+    const t = (under * (SLATE - ROW) + THICK) / SLATE;
+    return { t, rows: [...rows, r.put('cladding', 'lei/lengte-300', u, v, null, { tilt: degrees(t) }), r.put('connector', 'leinagel/koper-3x32', u + 95, v + 95 * t + THICK, null, { tilt: degrees(t) })] };
+  }, { rows: [], t: below }).rows;
+  /** The same roof cut along the ridge: three layers of slates in bond, from `end` at the right to `start`, `pitch` apart. */
+  const layers = (start, end, y, pitch = THICK) => [0, 1, 2].flatMap((i) => {
+    const out = [];
+    let x = end;
+    const lay = (wide) => { x -= wide; out.push(flat('cladding', `lei/dwars-${wide}`, x, y + i * pitch)); };
+    if (i % 2) lay(100);
+    while (x - 200 > start - 1) lay(200);
+    if (x - 100 > start - 1) lay(100);
+    return out;
+  });
+  const RHENISH = ['Dit is een Maasdekking: rechthoekige leien in halfsteensverband. Een Rijndekking, met geschubde leien, is specialistisch werk en is niet getekend.', 'This is a double-lap covering of rectangular slates in half bond. A covering of scale-shaped slates is specialist work and is not drawn.'];
+  const LAID = ['De maten gelden voor dit voorbeeld: leien van 300 x 200 x 6 mm, een helling van 40 graden, een overlap van 90 mm en dus een rijafstand van (300 - 90) / 2 = 105 mm. De overlap volgt uit de helling, de lengte van het dakvlak en het windgebied. Hij is nooit meer dan een derde van de lengte van de lei.', 'The sizes go with this example: slates of 300 x 200 x 6 mm, a slope of 40 degrees, a lap of 90 mm and so rows (300 - 90) / 2 = 105 mm apart. The lap follows from the slope, the length of the roof and the wind area. It is never more than a third of the length of the slate.'];
+  const BOARDED = ['Leien liggen op dakbeschot van 24 tot 28 mm dik, met delen van minstens 180 mm breed die met drie nagels per spoor vastzitten. Boven 30 graden is een folie niet nodig; komt er toch een, dan moet hij dampopen zijn (Sd kleiner dan 0,2 m).', 'Slates lie on roof boarding 24 to 28 mm thick, with boards at least 180 mm wide that are fixed with three nails per rafter. Above 30 degrees no membrane is needed; if there is one, it has to be breathable (Sd below 0.2 m).'];
+  /* The section square to a valley between two slopes of 40 degrees: each falls by 27 degrees towards it. */
+  const VALLEY = (Math.acos(COS * COS) * 90) / Math.PI;
+  const [VC, VS] = [Math.cos((VALLEY * Math.PI) / 180), Math.sin((VALLEY * Math.PI) / 180)];
+  /** Places parts on a slope beside the valley, whose boarding meets at (x0, y0): u runs up, v outwards. */
+  const besideValley = (x0, y0, left) => (group, ref, u, v, L, { s, tilt = 0, ...more } = {}) => ({ group, ref, position: [mm(x0 + (left ? -1 : 1) * (u * VC - v * VS)), mm(y0 + u * VS + v * VC)], values: { ...(L ? { L } : {}), ...(s ? { s: mm(s) } : {}) }, rotation: mm(left ? 360 - VALLEY + tilt : VALLEY - tilt), ...(left ? { mirror: true } : {}), ...more });
+
   const right = slope(800, 700);
   const mirrored = slope(800, 700, true);
   const eaves = slope(430, 903);
+  /** How steep the short slates at the eaves lean on their batten and lead, and where the boarding of 28 meets at the ridge. */
+  const FOOT = 0.0815;
+  const APEX = mm(700 + 28 / COS);
 
   const made = [
     {
@@ -196,7 +229,7 @@ export function restoration({ flat, up, beyond, line, level, OVER, screw, DOWN }
       text: ['De sporen en het dakbeschot blijven in het zicht. De isolatie ligt erbovenop, met een damprem op het beschot en een dampopen folie aan de koude kant. De pannen gaan terug op nieuwe tengels en panlatten.', 'The rafters and the boarding stay in sight. The insulation lies on top of them, with a vapour barrier on the boarding and a breathable membrane on the cold side. The tiles go back on new counter battens and battens.'],
       parts: [
         ...old([250, 950].map((x) => flat('timber', 'balkdoorsnede/100x100', x, 200)), flat('board', 'plaat/dakbeschot-22', 0, 300, 1340)),
-        flat('foil', 'folie/dampremmend', 0, 322, 1340), flat('insulation', 'isolatielaag/houtvezel-120', 0, 322, 1340), flat('insulation', 'isolatielaag/houtvezel-60', 0, 442, 1340), flat('foil', 'folie/dampopen', 0, 502, 1340),
+        flat('insulation', 'isolatielaag/houtvezel-120', 0, 322, 1340), flat('insulation', 'isolatielaag/houtvezel-60', 0, 442, 1340), flat('foil', 'folie/dampremmend', 0, 322, 1340), flat('foil', 'folie/dampopen', 0, 502, 1340),
         ...tiled(0, 1340, 502, [277, 977], 1098), ...[300, 1000].map((x) => screw('8x300', x, 524, DOWN)),
       ],
       buildUps: [line('hellend-dak', ['Hellend dak', 'Pitched roof'], [505.3, 140], [505.3, 547])],
@@ -247,6 +280,137 @@ export function restoration({ flat, up, beyond, line, level, OVER, screw, DOWN }
         ['Een rand van mortel op de gevel kan ook, als dat bij het gebouw hoort. Neem het profiel van de oude windveer over.', 'A verge of mortar on the gable is possible as well, if that belongs to the building. Copy the profile of the old barge board.'], ROOFED, SQUARE, FIRST,
       ],
       basis: basis([[4014, 'bijlage 4.4 tot en met 4.7', 'annexes 4.4 to 4.7']]),
+    },
+    {
+      id: 'leien-dakvlak', names: ['Leien dak in Maasdekking, aanzicht', 'Slate roof in double lap, elevation'], breaks: ['left', 'right', 'top', 'bottom'], subject: 'roof', frame: [60, 60, 1120, 860],
+      text: ['Aanzicht van een dakvlak met rechthoekige leien, laag voor laag teruggelegd. Elke lei zit met twee nagels vast, net boven de kop van de lei eronder. Een haak kan ook: die zit in de voeg van de rij eronder.', 'Elevation of a roof with rectangular slates, laid back layer by layer. Each slate is fixed with two nails, just above the head of the slate below. A hook is possible as well: it sits in the joint of the row below.'],
+      parts: [
+        ...old([130, 630].map((x) => up('timber', 'balkhout/spoor-100', x, 0, 900)), [1180, 1180, 1180, 680, 180].map((L, j) => flat('board', 'beschotdeel/deel-180', 0, j * 180, L, { grain: 'along' }))),
+        ...[1200, 1100, 800, 700, 400].flatMap((end, n, ends) => {
+          const [tail, from] = [n * ROW - 45, ends[n + 1] ?? 0];
+          const xs = [...(n % 2 ? [[0, 100]] : []), ...Array.from({ length: 6 }, (_, k) => [(n % 2) * 100 + k * 200, 200])].filter(([x, w]) => x + w <= end);
+          return [...xs.map(([x, w]) => flat('cladding', `lei/aanzicht-300x${w}`, x, tail + SLATE)), ...xs.flatMap(([x, w]) => (w === 200 ? [x + 40, x + 160] : [])).filter((x) => x > from && x < 1120).map((x) => flat('connector', 'leinagel/koper-kop-10', x, tail + 205))];
+        }),
+        ...[[500, 465], [900, 255]].map(([x, y]) => flat('connector', 'leihaak/aanzicht-95', x, y)),
+      ],
+      sizes: [{ along: 'y', at: 450, stops: [60, 165, 270, 375], group: 'cladding' }, { along: 'y', at: 840, stops: [165, 255], group: 'cladding' }, { along: 'x', at: 715, stops: [200, 400], group: 'cladding' }],
+      notes: [
+        ['Leien liggen altijd in verband. De zijdelingse overlap is minstens 50 mm en een passtuk is minstens een halve lei breed.', 'Slates always lie in bond. They lap sideways by at least 50 mm, and a cut piece is at least half a slate wide.'],
+        ['Koperen nagels zijn minstens 3 mm dik en 32 mm lang. Haken zijn van roestvast staal AISI 316 en minstens 2,7 mm dik; de haak is zo lang als de overlap plus twee keer de draad. Het aantal per m\u00b2 volgt uit de hoogte van de nok, het windgebied en de vorm van het dak.', 'Copper nails are at least 3 mm thick and 32 mm long. Hooks are of stainless steel AISI 316 and at least 2.7 mm thick; a hook is as long as the lap plus twice the wire. The number per m\u00b2 follows from the height of the ridge, the wind area and the shape of the roof.'],
+        ['Leg reserveleien van dezelfde soort op zolder, ongeveer 50 stuks, zodat een kapotte lei later vervangen kan worden.', 'Keep some 50 spare slates of the same kind in the attic, so that a broken slate can be replaced later.'], LAID, BOARDED, RHENISH, FIRST,
+      ],
+      basis: basis([[4010, 'paragraaf 3.4, 3.7 en 4.1', 'sections 3.4, 3.7 and 4.1']]),
+    },
+    {
+      id: 'leien-dakvoet', names: ['Leien dak, dakvoet met houten bakgoot', 'Slate roof, eaves with a timber box gutter'], breaks: ['left', 'bottom'], subject: 'roof', frame: [445, 0, 1560, 1090],
+      text: ['De onderste rij begint met korte leien op een schuine voetlat. Het voetlood ligt over de lat en hangt in de goot. Zo liggen de leien vlak en loopt het water altijd in de goot.', 'The lowest row starts with short slates on a bevelled tilting batten. The lead lies over the batten and hangs into the gutter. This way the slates lie flat and the water always runs into the gutter.'],
+      parts: [
+        ...old(up('structure', 'steenlaag/baksteen-220', 800, -12.5, 312.5), up('structure', 'steenlaag/baksteen-110', 1020, -31, 125), up('structure', 'steenlaag/baksteen-110', 1020, 156.5, 143.5), up('finish', 'pleisterlaag/kalk-15', 785, -12.5, 312.5)),
+        flat('timber', 'balkhout/eiken-20', 830, 300, 175), flat('timber', 'balkdoorsnede/175x100', 830, 320), { ...flat('timber', 'spoorvoet/spoor-100-40', 850, 420), state: 'existing' }, flat('timber', 'spoorvoet/klos-105x120', 1005, 300),
+        eaves.put('board', 'plaat/leibeschot-28', -210, 0, 1130),
+        flat('timber', 'houtengoot/klos-345x62', 1020, 94), flat('timber', 'houtengoot/bodem-235x25', 1130, 156.5), flat('timber', 'houtengoot/achterschot-25x152', 1130, 181.5), flat('timber', 'houtengoot/gootlijst-60x145', 1365, 140.5), flat('membrane', 'gootbekleding/zink-235-leien', 1130, 156.5),
+        eaves.put('timber', 'leidakhout/voetlat-40x10', 880, 30), eaves.put('membrane', 'leilood/voetlood', 845, 28),
+        eaves.put('cladding', 'lei/lengte-195', 740, 28, null, { tilt: degrees(FOOT) }), eaves.put('connector', 'leinagel/koper-3x32', 825, 28 + 85 * FOOT + THICK, null, { tilt: degrees(FOOT) }),
+        ...slated(eaves, [635, 530, 425, 320, 215, 110, 5, -100, -205], 28, FOOT),
+      ],
+      levels: [level('top', 'balkdoorsnede-1', 'bk. muurplaat', 'top of wall plate', { datum: true })],
+      notes: [
+        ['De voetleien eindigen minstens 30 mm boven de voorkant van de goot en steken ongeveer 10 mm voorbij het beschot. De voetlat is vooraan 10 tot 12 mm dik.', 'The slates at the eaves end at least 30 mm above the front of the gutter and reach about 10 mm past the boarding. The tilting batten is 10 to 12 mm thick at its front.'],
+        ['Voetlood is 25 kg per m\u00b2, in stukken van hooguit een meter die 100 mm overlappen, met een felsrand aan de bovenkant. Sla geen leinagels door het lood.', 'The lead is 25 kg per m\u00b2, in pieces of at most a metre that lap by 100 mm, with a welt at the top. Drive no slate nails through the lead.'],
+        ['Een zwaar leien dak vraagt om ladderhaken (NEN-EN 517) voor het onderhoud. Reken op 20 tot 60 kg per m\u00b2 voor de leien.', 'A slate roof needs ladder hooks (NEN-EN 517) for maintenance. Allow 20 to 60 kg per m\u00b2 for the slates.'], LAID, BOARDED, FIRST,
+      ],
+      basis: basis([[4010, 'paragraaf 3.5.1 en 3.9.1 en bijlage 4', 'sections 3.5.1 and 3.9.1 and annex 4'], [3001, 'bijlage 3-1', 'annex 3-1'], [4011, 'goten', 'gutters']]),
+    },
+    {
+      id: 'leien-nok', names: ['Leien dak, nok met noklood', 'Slate roof, ridge with lead'], breaks: ['left', 'right'], subject: 'roof', frame: [330, 270, 1270, 980],
+      text: ['Het noklood ligt over een houten ruiter met een afgeronde bovenkant en loopt aan beide kanten over de bovenste rij leien. Een latje onder die rij zorgt dat de leien goed aansluiten.', 'The lead of the ridge lies over a timber roll with a rounded top and runs over the top row of slates on both sides. A batten below that row makes the slates lie tight.'],
+      parts: [
+        ...old(flat('timber', 'spoorvoet/nok-100-40', 800, 700), flat('timber', 'spoorvoet/nok-100-40', 800, 700, null, { mirror: true })),
+        ...[mirrored, right].flatMap((r) => [
+          { ...r.put('board', 'plaat/leibeschot-28', 0, 0, 850, { s: -28 * TAN }), state: 'existing' }, ...slated(r, [545, 440, 335, 230, 125], 28),
+          r.put('cladding', 'lei/lengte-270', 50, 28, null, { tilt: degrees(17.15 / 270) }), r.put('connector', 'leinagel/koper-3x32', 115, 28 + 65 * (17.15 / 270) + THICK, null, { tilt: degrees(17.15 / 270) }),
+          r.put('timber', 'leidakhout/noklat-25x8', 20, 28), r.put('cladding', 'lei/lengte-195', 20, 34.75, null, { tilt: degrees(0.05) }), r.put('connector', 'leinagel/koper-3x32', 34, 28 + 13.4, null, { tilt: degrees(0.05) }),
+        ]),
+        flat('timber', 'leidakhout/ruiter-48x78', 800, APEX), flat('membrane', 'leilood/noklood', 800, APEX),
+        ...[0, 1].flatMap((k) => { const [x, side] = [800 + (k ? -1 : 1) * 26.8, k ? 90 : 270]; return [{ ...flat('connector', 'leinagel/rvs-3x32', x, APEX + 22), rotation: side }, { ...flat('membrane', 'leilood/trotseerlood-30', x, APEX + 22), rotation: side }]; }),
+      ],
+      notes: [
+        ['Noklood is minstens 25 kg per m\u00b2, uit een of drie stukken, en hooguit een meter lang. De stukken lappen 100 mm over. Het ligt minstens 50 mm over de leien.', 'The lead of the ridge is at least 25 kg per m\u00b2, in one or three pieces, and at most a metre long. The pieces lap by 100 mm. It lies at least 50 mm over the slates.'],
+        ['Zet het lood opzij in de ruiter vast met roestvaststalen nagels en dek elke nagel af met een loodje. De ruiter zelf houdt minstens 1000 N per meter.', 'Fix the lead to the sides of the roll with stainless steel nails and cover every nail with a small lead patch. The roll itself holds at least 1000 N per metre.'],
+        ['De bovenste rij is ingekort. De bovenste plank van het beschot is een hele plank, zodat de nagels goed houvast hebben. Een hoekkeper krijgt lood op dezelfde manier, van minstens 20 kg per m\u00b2.', 'The top row has been shortened. The top board of the boarding is a full board, so that the nails hold well. A hip is covered with lead in the same way, of at least 20 kg per m\u00b2.'], LAID, BOARDED, FIRST,
+      ],
+      basis: basis([[4010, 'paragraaf 3.9.2 en 3.9.6 en bijlage 4', 'sections 3.9.2 and 3.9.6 and annex 4']]),
+    },
+    {
+      id: 'leien-opgaand-werk', names: ['Leien dak tegen opgaand metselwerk', 'Slate roof against a brick wall'], breaks: ['left', 'top', 'bottom'], subject: 'roof', frame: [140, 100, 1240, 850],
+      text: ['Onder elke rij leien ligt een loodstuk dat tegen de muur omhoog staat. Muurlood in een ingeslepen voeg hangt daar overheen en houdt het water uit de naad.', 'Below every row of slates lies a piece of lead that stands up against the wall. Wall lead in a cut joint hangs over it and keeps the water out of the joint.'],
+      parts: [
+        ...old(up('structure', 'steenlaag/baksteen-330', 820, 0, 877.5), [300, 690].map((x) => flat('timber', 'balkdoorsnede/100x100', x, 200)), flat('board', 'plaat/leibeschot-28', 0, 300, 810)),
+        ...[0, 1, 2].map((i) => flat('membrane', 'leilood/indeklood-100x80', 820 - 2 * i, 328 + 8 * i)), ...layers(8, 808, 330, 8), flat('membrane', 'leilood/muurlood-140', 820, 500), flat('connector', 'loodprop/lood-14', 834, 503),
+      ],
+      notes: [
+        ['Elke rij heeft zijn eigen indeklood: minstens 75 mm onder de lei en 75 mm tegen de muur omhoog, zo lang als de lei. Het ligt 10 mm terug van de onderkant van de lei en is daardoor niet te zien.', 'Every row has its own soaker: at least 75 mm below the slate and 75 mm up the wall, as long as the slate. It lies 10 mm back from the lower edge of the slate and so does not show.'],
+        ['Slijp de voeg 45 tot 50 mm diep in. Het muurlood is 25 kg per m\u00b2, in stukken van een meter die 100 mm overlappen, met een felsrand in de voeg en loodproppen ervoor. Voeg daarna af. Het lood gaat met de helling mee in trappen omhoog.', 'Cut the joint 45 to 50 mm deep. The wall lead is 25 kg per m\u00b2, in pieces of a metre that lap by 100 mm, with a welt in the joint and lead plugs in front. Point it afterwards. The lead steps up with the slope.'],
+        ['Houd het hout minstens 10 mm vrij van de muur.', 'Keep the timber at least 10 mm clear of the wall.'], LAID, SQUARE, FIRST,
+      ],
+      basis: basis([[4010, 'paragraaf 3.9.3 en bijlage 4', 'section 3.9.3 and annex 4']]),
+    },
+    {
+      id: 'leien-dakrand', names: ['Leien dak, dakrand met windveer', 'Slate roof, verge with a barge board'], breaks: ['left', 'bottom'], subject: 'roof', frame: [140, 60, 1330, 700],
+      text: ['Een houten windveer sluit het leien dak af langs de topgevel. Onder elke rij leien ligt een loodstuk dat over de windveer is gezet, zodat het hout droog blijft.', 'A timber barge board closes the slate roof along the gable. Below every row of slates lies a piece of lead that is dressed over the barge board, so that the timber stays dry.'],
+      parts: [
+        ...old(up('structure', 'steenlaag/baksteen-330', 800, 0, 300), up('finish', 'pleisterlaag/kalk-15', 785, 0, 300), [300, 685].map((x) => flat('timber', 'balkdoorsnede/100x100', x, 200)), flat('board', 'plaat/leibeschot-28', 0, 300, 1143)),
+        flat('cladding', 'windveer/veer-22x220', 1143, 172), flat('membrane', 'leilood/windveerloketten', 1143, 328), ...layers(31, 1131, 330, 8),
+      ],
+      notes: [
+        ['De loodstukken over de windveer zijn minstens 25 kg per m\u00b2 en zo lang als de lei. In de doorsnede liggen er drie boven elkaar, een per rij.', 'The lead pieces over the barge board are at least 25 kg per m\u00b2 and as long as the slate. The section shows three of them on top of each other, one per row.'],
+        ['Werk de rand af met een hele of een halve lei, nooit met een smaller passtuk.', 'Finish the edge with a whole or a half slate, never with a narrower piece.'],
+        ['Houd de windveer minstens 10 mm vrij van het metselwerk, zodat hij kan drogen. Neem het profiel van de oude windveer over.', 'Keep the barge board at least 10 mm clear of the brickwork, so that it can dry. Copy the profile of the old barge board.'], LAID, SQUARE, FIRST,
+      ],
+      basis: basis([[4010, 'paragraaf 3.9.4 en bijlage 4', 'section 3.9.4 and annex 4']]),
+    },
+    {
+      id: 'leien-kil', names: ['Leien dak, open kil', 'Slate roof, open valley'], breaks: ['left', 'right'], subject: 'roof', frame: [220, 180, 1180, 720],
+      text: ['Waar twee dakvlakken samenkomen ligt een metalen kilgoot met een felsrand aan beide kanten. Een loodstrook sluit de naad naar het beschot. De leien zijn langs de kil schuin gehakt en laten de goot open.', 'Where two slopes meet lies a metal valley with a welt on both sides. A strip of lead closes the joint towards the boarding. The slates are cut at an angle along the valley and leave the gutter open.'],
+      parts: [
+        ...old(flat('timber', 'leidakhout/kilkeper-120x210', 700, 400)),
+        ...[true, false].flatMap((left) => {
+          const put = besideValley(700, 400, left);
+          const open = 28 * (VS / VC);
+          return [
+            { ...put('board', 'plaat/leibeschot-28', 0, 0, 640, { s: open }), state: 'existing' }, put('membrane', 'leilood/killood-150', open + 55, 28),
+            // This section crosses the rows at an angle: each starts 172 further up and leans by 6 in 172.
+            ...[[330, [250]], [502, [250, 172]], [674, [250, 250]], [846, [250, 250]], [1018, [250, 250]]].flatMap(([head, row]) => row.map((wide, k) => {
+              const u = head - row.slice(0, k + 1).reduce((a, b) => a + b, 0);
+              return put('cladding', `lei/schuin-${wide}`, open + u, 28 + ((head - u) * THICK) / 172, null, { tilt: degrees(THICK / 172) });
+            })),
+          ];
+        }),
+        flat('membrane', 'kilgoot/zink-300', 700, 400 + 28 / VC),
+      ],
+      notes: [
+        ['De kilgoot is van zink, lood of koper, in stukken die 100 mm overlappen. De loodstroken ernaast zijn minstens 150 mm breed, 25 kg per m\u00b2, en liggen minstens 70 mm over de kilgoot.', 'The valley is of zinc, lead or copper, in pieces that lap by 100 mm. The lead strips beside it are at least 150 mm wide, 25 kg per m\u00b2, and lap the valley by at least 70 mm.'],
+        ['Sla geen nagels door de kilgoot. De nagels van de leien zitten naast de felsrand.', 'Drive no nails through the valley. The nails of the slates sit beside the welt.'],
+        ['Een gesloten kil kan ook: dan ligt onder elke rij een loodstuk van minstens 20 kg per m\u00b2 en lopen de leien tegen elkaar aan.', 'A closed valley is possible as well: a piece of lead of at least 20 kg per m\u00b2 then lies below every row, and the slates run up against each other.'],
+        ['De doorsnede staat haaks op de kil. Twee daken van 40 graden lopen daar elk onder 27 graden naar de kil toe.', 'The section is square to the valley. Two roofs of 40 degrees each fall towards it at 27 degrees there.'], LAID, FIRST,
+      ],
+      basis: basis([[4010, 'paragraaf 3.9.5 en bijlage 4', 'section 3.9.5 and annex 4']]),
+    },
+    {
+      id: 'leien-buitenisolatie', names: ['Leien dak, van buitenaf geïsoleerd', 'Slate roof, insulated from the outside'], breaks: ['left', 'right'], subject: 'roof', frame: [100, 120, 1240, 740],
+      text: ['De sporen en het oude beschot blijven in het zicht. De isolatie ligt erbovenop, met een damprem op het beschot en een dampopen folie aan de koude kant. De leien liggen op leilatten met een geventileerde ruimte eronder.', 'The rafters and the old boarding stay in sight. The insulation lies on top of them, with a vapour barrier on the boarding and a breathable membrane on the cold side. The slates lie on battens with a ventilated space below.'],
+      parts: [
+        ...old([250, 950].map((x) => flat('timber', 'balkdoorsnede/100x100', x, 200)), flat('board', 'plaat/leibeschot-28', 0, 300, 1340)),
+        flat('insulation', 'isolatielaag/houtvezel-120', 0, 328, 1340), flat('insulation', 'isolatielaag/houtvezel-60', 0, 448, 1340), flat('foil', 'folie/dampremmend', 0, 328, 1340), flat('foil', 'folie/dampopen', 0, 508, 1340),
+        ...[277, 977].map((x) => flat('cladding', 'panlat/45x22', x, 508)), flat('cladding', 'lat/leilat-28', 0, 530, 1340, { grain: 'along' }), ...layers(0, 1340, 558), ...[300, 1000].map((x) => screw('8x300', x, 530, DOWN)),
+      ],
+      buildUps: [line('hellend-dak', ['Hellend dak', 'Pitched roof'], [595.3, 140], [595.3, 577])],
+      notes: [
+        ['Isoleren van buitenaf is het best voor een leien dak. Het dak wordt er dikker van: kijk vooraf wat dat doet met de goot, de nok, de kil en de aansluiting op de buren.', 'Insulating from the outside is best for a slate roof. It makes the roof thicker: check beforehand what that does to the gutter, the ridge, the valley and the neighbouring roof.'],
+        ['De damprem aan de warme kant heeft een Sd-waarde boven 10 m, de folie aan de koude kant onder 0,2 m. De naden zijn luchtdicht dicht.', 'The vapour barrier on the warm side has an Sd value above 10 m, the membrane on the cold side below 0.2 m. The joints are sealed airtight.'],
+        ['Leilatten zijn minstens 28 x 52 mm en liggen op dezelfde afstand als de rijen, hier 105 mm. De isolatiedikte en de schroeven volgen uit een berekening.', 'Slate battens are at least 28 x 52 mm and lie as far apart as the rows, here 105 mm. The insulation thickness and the screws follow from a calculation.'], LAID, SQUARE, FIRST,
+      ],
+      basis: basis([[4010, 'paragraaf 3.4.6 en 3.10 en bijlage 6', 'sections 3.4.6 and 3.10 and annex 6']]),
     },
   ];
   return made.map(({ id, basis: source, notes, buildUps = [], ...d }, i) => ({ ...d, id: `restauratie-${id}`, place: `restauratie-${id}`, number: `R-${String(i + 1).padStart(2, '0')}`, systems: [{ system: 'monument' }], own: true, buildUps, notes: [...notes, source], source: source[0] }));

@@ -290,7 +290,7 @@ const FAMILIES = [
     ['multiplex-9', 'Multiplex', 'Plywood', 9, 'hout-plaatmateriaal-multiplex'], ['multiplex-18', 'Multiplex', 'Plywood', 18, 'hout-plaatmateriaal-multiplex'],
     ['osb-12', 'OSB', 'OSB', 12, 'hout-plaatmateriaal-osb'], ['gevelhout-18', 'Houten gevelbekleding', 'Timber cladding', 18, 'hout-naald'],
     ['designplint-15', 'Designplint, MDF', 'Design skirting, MDF', 15, 'hout-plaatmateriaal-mdf'], ['plint-15', 'Vezelcementplaat', 'Fibre cement board', 15, 'vezelcement'], ['gevelplaat-6', 'Vezelcement gevelplaat', 'Fibre cement cladding board', 6, 'vezelcement'], ['gevelplaat-8', 'Vezelcement gevelplaat', 'Fibre cement cladding board', 8, 'vezelcement'],
-    ['vloerdelen-22', 'Houten vloerdelen', 'Floorboards', 22, 'hout-naald'], ['vloerdelen-28', 'Brede vloerdelen', 'Wide floorboards', 28, 'hout-naald'], ['dakbeschot-22', 'Dakbeschot met messing en groef', 'Tongued and grooved roof boarding', 22, 'hout-naald'], ['vensterbank-25', 'Houten vensterbank', 'Timber window board', 25, 'hout-naald'], ['betontegel-50', 'Betontegel', 'Concrete paver', 50, 'beton-tpg'],
+    ['vloerdelen-22', 'Houten vloerdelen', 'Floorboards', 22, 'hout-naald'], ['vloerdelen-28', 'Brede vloerdelen', 'Wide floorboards', 28, 'hout-naald'], ['dakbeschot-22', 'Dakbeschot met messing en groef', 'Tongued and grooved roof boarding', 22, 'hout-naald'], ['leibeschot-28', 'Dakbeschot onder leien', 'Roof boarding below slates', 28, 'hout-naald'], ['vensterbank-25', 'Houten vensterbank', 'Timber window board', 25, 'hout-naald'], ['betontegel-50', 'Betontegel', 'Concrete paver', 50, 'beton-tpg'],
   ])),
   bevelled(layered('isolatielaag', 'Isolatielaag', 'Insulation layer', ['Isolatie van één dikte; de lengte is vrij.', 'Insulation of one thickness; its length is free.'], 'IfcCovering', [
     ...[50, 89, 110, 130, 135, 140, 150, 170, 185, 200, 235, 285, 300].map((d) => [`glaswol-${d}`, 'Glaswol', 'Glass wool', d, 'isolatie-glaswol']),
@@ -301,7 +301,7 @@ const FAMILIES = [
     ...XPS.map((d) => [`xps-${d}`, 'XPS', 'XPS', d, 'isolatie-xps']), ...[20, 35, 60, 100, 120, 140, 150, 160, 180, 200, 240, 250, 280, 290, 320, 330].map((d) => [`pir-${d}`, 'PIR', 'PIR', d, 'isolatie-pir']),
   ])),
   // A pitched roof: battens, tiles, gutter and what the roof stands on.
-  layered('lat', 'Tengel en panlat', 'Counter batten and batten', ['Lat in de lengte gezien; de lengte is vrij.', 'Batten seen lengthwise; its length is free.'], 'IfcMember', [['tengel-25', 'Tengel', 'Counter batten', 25, 'hout-vuren-c18'], ['tengel-22', 'Tengel', 'Counter batten', 22, 'hout-vuren-c18'], ['panlat-22', 'Panlat', 'Tile batten', 22, 'hout-vuren-c18']]),
+  layered('lat', 'Tengel en panlat', 'Counter batten and batten', ['Lat in de lengte gezien; de lengte is vrij.', 'Batten seen lengthwise; its length is free.'], 'IfcMember', [['tengel-25', 'Tengel', 'Counter batten', 25, 'hout-vuren-c18'], ['tengel-22', 'Tengel', 'Counter batten', 22, 'hout-vuren-c18'], ['panlat-22', 'Panlat', 'Tile batten', 22, 'hout-vuren-c18'], ['leilat-28', 'Leilat', 'Slate batten', 28, 'hout-vuren-c18']]),
   sections('panlat', 'Panlat en tengel in doorsnede', 'Batten in section', ['Lat', 'Batten'], ['Lat van het pannendak, dwars doorgesneden.', 'Batten of the tiled roof, cut across.'], 'IfcMember', [[45, 22, 'hout-vuren-c18'], [45, 32, 'hout-vuren-c18'], [22, 100, 'hout-vuren-c18'], [50, 22, 'hout-vuren-c18'], [50, 25, 'hout-vuren-c18'], [50, 30, 'hout-vuren-c18'], [50, 37, 'hout-vuren-c18']]),
   shaped('dakpan', 'Dakpan', 'Roof tile', ['Keramische golfpan in doorsnede met zijn neus, sluiting en wel; in de lengte met een latafstand van 312 mm en dwars met een dekkende breedte van 202 mm.', 'Clay pantile in section with its nib, lock and cover; lengthwise for battens 312 mm apart and across for a cover of 202 mm.'], 'IfcCovering', [
     ['lengte-382', 'Dakpan', 'Roof tile', 'keramiek-dakpan', downhill, [rollLine], laid], ['dwars-202', 'Dakpan, dwars', 'Roof tile, across', 'keramiek-dakpan', across, undefined, laid],
@@ -545,6 +545,7 @@ const EN5 = 'NEN-EN 1995-1-2, tabel 3.1';
 const gas = (u, cavity, panes) => Number((cavity / 1000 / (1 / u - 0.17 - panes / 1000)).toFixed(4));
 const MIDDLE = (u, from) => `Afgeleid uit Ug = ${u} W/m2K in het midden van het glas (${from}); de rand van het glas is apart gerekend.`;
 const PROPERTIES = {
+  'natuursteen-lei': [2.2, 'NEN-EN-ISO 10456, tabel 3, leisteen', A1], 'natuursteen-lei-aanzicht': [2.2, 'NEN-EN-ISO 10456, tabel 3, leisteen', A1],
   'hout-eiken': [0.18, ISO, null], 'mortel-kalk': [0.8, 'NEN-EN-ISO 10456, tabel 3, kalk- en zandmortel', A1], epoxymortel: [0.8, 'Aanname: epoxyhars met zand als vulling', null], glasvezel: [0.4, 'Aanname: glasvezel in kunsthars', null], stopverf: [0.8, 'Aanname: krijt in lijnolie', null],
   'isolatie-calciumsilicaat': [0.065, PRODUCT, null], 'isolatie-houtvezel': [0.043, PRODUCT, null],
   'beton-tpg': [2.0, ISO, A1], 'beton-prefab': [2.0, ISO, A1], 'grondstof-zand': [2.0, ISO, null], 'grondstof-klei': [1.5, ISO, null], 'grondstof-split': [0.7, 'Aanname voor droog, los gestort split', null], zandcement: [1.0, ISO, A1], anhydriet: [1.2, 'Aanname, dichtheid 2000 kg/m3', A1], 'mortel-cement': [1.0, ISO, A1],
@@ -572,6 +573,7 @@ const PROPERTIES = {
 };
 /** Density in kg/m3, for the weight of a build-up. Mean values: a calculation of the structure takes those of NEN-EN 1991-1-1 or of the product. */
 const DENSITY = {
+  'natuursteen-lei': 2800, 'natuursteen-lei-aanzicht': 2800,
   'hout-eiken': 700, 'mortel-kalk': 1600, epoxymortel: 1700, glasvezel: 1900, stopverf: 2000, 'isolatie-calciumsilicaat': 240, 'isolatie-houtvezel': 180,
   'kunststof-polycarbonaat': 110,
   'natuursteen-hardsteen': 2600, 'kunststof-pvc-hard': 1390, 'kunststof-polypropeen': 910,
@@ -587,6 +589,8 @@ const DENSITY = {
 const EXTRA = [
   { id: 'isolatie-calciumsilicaat', names: ['calciumsilicaat, capillair actief', 'calcium silicate, capillary active'], category: 'insulation', base: 'isolatie', type: 'calciumsilicaat', pattern: 'NEN47_17_isolatie', colour: [0.93, 0.92, 0.86] },
   { id: 'isolatie-houtvezel', names: ['houtvezelisolatie', 'wood fibre insulation'], category: 'insulation', base: 'isolatie', type: 'houtvezel', pattern: 'NEN47_17_isolatie', colour: [0.82, 0.68, 0.48] },
+  { id: 'natuursteen-lei', names: ['natuursteen, leisteen', 'natural stone, slate'], category: 'stone', base: 'natuursteen', type: 'leisteen', pattern: 'NEN47_9_natuursteen', colour: [0.4, 0.44, 0.52] },
+  { id: 'natuursteen-lei-aanzicht', names: ['natuursteen, leisteen in aanzicht', 'natural stone, slate in elevation'], category: 'stone', base: 'natuursteen', type: 'leisteen', pattern: 'CUSTOM_0_aanzicht', colour: [0.4, 0.44, 0.52] },
   { id: 'epoxymortel', names: ['epoxymortel', 'epoxy mortar'], category: 'other', base: 'epoxymortel', pattern: 'CUSTOM_0_mortel', colour: [0.62, 0.66, 0.58] },
   { id: 'glasvezel', names: ['glasvezel in kunsthars', 'glass fibre in resin'], category: 'plastic', base: 'glasvezel', pattern: 'NEN47_22_kunststof', colour: [0.45, 0.72, 0.62] },
   { id: 'stopverf', names: ['stopverf', 'putty'], category: 'other', base: 'stopverf', pattern: 'CUSTOM_0_mortel', colour: [0.9, 0.87, 0.78] },
