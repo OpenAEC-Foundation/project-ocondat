@@ -12,9 +12,11 @@
   { "id": "klh", "logo": "klh.svg", "name": "KLH", "url": "https://www.klh.at/en/", "families": ["nl-clt-vloer-klh", "nl-clt-wand-klh"], "descriptions": { "nl": "Oostenrijkse fabrikant van kruislaaghout (CLT). In de bibliotheek staan de standaardplaten voor wanden en vloeren, met de opbouw per laag.", "en": "Austrian maker of cross-laminated timber (CLT). The library holds its standard panels for walls and floors, with the build-up per layer." } },
   { "id": "aluplast", "logo": "aluplast.svg", "name": "Aluplast", "url": "https://www.aluplast.net/", "families": [], "descriptions": {"nl": "Duitse fabrikant van kunststof kozijnprofielen. In de bibliotheek staan de systemen IDEAL 4000, 7000 en 8000.", "en": "German maker of plastic window profiles. The library holds the systems IDEAL 4000, 7000 and 8000."}},
   { "id": "berkvens", "logo": "berkvens.png", "name": "Berkvens", "url": "https://berkvens.nl/", "families": [], "descriptions": {"nl": "Nederlandse fabrikant van deuren en kozijnen. In de bibliotheek staat het houten binnenkozijn Berdu RZ 200.", "en": "Dutch maker of doors and frames. The library holds the timber internal frame Berdu RZ 200."}},
+  { "id": "bosch-beton", "name": "Bosch Beton", "url": "https://www.boschbeton.nl/", "families": [], "descriptions": {"nl": "Nederlandse fabrikant van prefab betonnen keerwanden. In de bibliotheek staan de L-, LR-, LA-, T- en U-wanden, de Green Series en de hoekelementen, met de maten, gewichten en grenzen van de productbladen.", "en": "Dutch maker of precast concrete retaining walls. The library holds the L, LR, LA, T and U walls, the Green Series and the corner elements, with the sizes, weights and limits of the product sheets."}},
   { "id": "deceuninck", "logo": "deceuninck.png", "name": "Deceuninck", "url": "https://www.deceuninck.com/", "families": [], "descriptions": {"nl": "Belgische fabrikant van kunststof kozijnprofielen. In de bibliotheek staan Elegant 76 en Eforte 84.", "en": "Belgian maker of plastic window profiles. The library holds Elegant 76 and Eforte 84."}},
   {
     "id": "duco",
+    "logo": "duco.svg",
     "name": "Duco",
     "url": "https://www.duco.eu/",
     "families": [],

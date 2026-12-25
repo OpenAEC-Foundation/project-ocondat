@@ -45,7 +45,7 @@ const ELEMENTS = [
   [/^(bibliotheekstelling|legkast|palletstelling)/, '76.11'], [/^(televisie|smartboard|waterkoeler)$/, '82.22'], [/^ziekenhuisbed$/, '82.21'], [/^picknicktafel$/, '90.71'],
   [/^(bank|barkruk|bijzettafel|boekenkast|archiefkast|bureau|eenpersoonsbed|eettafel|fauteuil|kapstok|kledingkast|kruk|ladekast|nachtkastje|poef|prullenbak|salontafel|scheidingswand-kantoor|stapelbed|stoel|tafel-rond|theaterstoel|tv-meubel|tweepersoonsbed|wachtkamerbank)/, '82.11'],
   // The site of a building.
-  [/^(boom-|heg$|struik$)/, '90.42'], [/^(bouwhek|dranghek|spijlenhekwerk|staafmathekwerk)$/, '90.32'], [/^draaipoort$/, '90.34'], [/^parkeervakken$/, '90.41'], [/^afzetpaal/, '90.33'], [/^slagboom$/, '90.34'], [/^pergola$/, '90.45'], [/^keerwand-/, '90.44'], [/^(straatkolk|trottoirkolk)$/, '90.52'],
+  [/^(boom-|heg$|struik$)/, '90.42'], [/^(bouwhek|dranghek|spijlenhekwerk|staafmathekwerk)$/, '90.32'], [/^draaipoort$/, '90.34'], [/^parkeervakken$/, '90.41'], [/^afzetpaal/, '90.33'], [/^slagboom$/, '90.34'], [/^pergola$/, '90.45'], [/^(keerwand-|bosch-)/, '90.44'], [/^(straatkolk|trottoirkolk)$/, '90.52'],
   [/^lichtmast/, '90.63'], [/^informatiebord$/, '90.72'], [/^(bloembak|plantenbak-beton|fietsenrek|fietsbeugel|speeltoestel-glijbaan|klimrek|tafeltennistafel|basketbalpaal|vlaggenmast)$/, '90.71'],
   [/^(verharding-(betonstraatsteen|straatbaksteen))$/, '90.41.11'], [/^(verharding-betontegel|betontegel)$/, '90.41.12'], [/^verharding-asfalt$/, '90.41.13'], [/^(verharding-|stelconplaat|gazonband|opsluitband|trottoirband|rijwielpadband)/, '90.41'],
 ];
