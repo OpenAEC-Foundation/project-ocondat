@@ -12,7 +12,7 @@ const root = new URL('../../', import.meta.url);
 const VERSION = '1.0.0';
 const DATE = '2026-12-21';
 const T = (nl, en) => [{ language: 'nl', text: nl }, { language: 'en', text: en }];
-const source = JSON.parse(readFileSync(new URL('tools/library/sources/open-pdf-studio/floors.json', root), 'utf8'));
+export const source = JSON.parse(readFileSync(new URL('tools/library/sources/open-pdf-studio/floors.json', root), 'utf8'));
 const round = (v) => Number(v.toFixed(3)) + 0;
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -91,12 +91,12 @@ export function shapeOf({ w, h, paths }) {
   return { regions, ...(lines.length ? { lines } : {}) };
 }
 
-const cut = (regions) => regions.map(({ material, loops }) => ({ material, ...(HATCH[material] ? { hatch: HATCH[material] } : {}), loops }));
-const from3bm = (id, prefix) => own3bm.families[id].map((v) => ({ id: v.id, name: prefix && !v.name.startsWith(prefix) ? `${prefix} ${v.name}` : v.name, aliases: prefix ? [v.name] : [], values: { b: v.b, h: v.h }, shape: { ...(v.lugs ? { lugs: v.lugs, cuts: v.cuts } : {}), regions: cut(v.regions) } }));
+export const cut = (regions) => regions.map(({ material, loops }) => ({ material, ...(HATCH[material] ? { hatch: HATCH[material] } : {}), loops }));
+export const from3bm = (id, prefix) => own3bm.families[id].map((v) => ({ id: v.id, name: prefix && !v.name.startsWith(prefix) ? `${prefix} ${v.name}` : v.name, aliases: prefix ? [v.name] : [], values: { b: v.b, h: v.h }, shape: { ...(v.lugs ? { lugs: v.lugs, cuts: v.cuts } : {}), regions: cut(v.regions) } }));
 const area = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
 /** A plank of precast concrete with lattice girders, and the concrete cast on it. */
-function plank(plate, h, b = 2400) {
+export function plank(plate, h, b = 2400) {
   const [x, y] = [b / 2, h / 2];
   const top = plate - y;
   // Edges bevelled at the bottom and sloping back above it, so that the joint is filled.
@@ -153,10 +153,10 @@ const PERIODS = {
 const DRAWN = 'OpenAEC Library, eigen tekening';
 
 /** Depth of the groove for pipes per depth of the slab, and where the middle of each width lies; the cores in its way are left out. */
-const GROOVE = { 200: { deep: 100, widths: [240] }, 260: { deep: 120, widths: [140, 240, 340, 440] } };
+const GROOVE = { 200: { deep: 100, widths: [140, 240, 340, 440] }, 260: { deep: 120, widths: [140, 240, 340, 440] } };
 const MIDDLE = { 140: 157, 240: 198, 340: 157, 440: 157 };
 /** A hollow core slab with a groove in its top, made from the section of the slab without it. */
-function grooved(h, wide) {
+export function grooved(h, wide) {
   const slab = source.families.find((f) => f.id === 'kanaalplaatvloer').variants.find((v) => v.h === h && !/pasplaat/i.test(v.label));
   const [{ loops: [outline, ...cores] }] = shapeOf(slab).regions;
   const { deep } = GROOVE[h];
@@ -195,8 +195,9 @@ const MORE = [
     types: Object.entries(GROOVE).flatMap(([h, { widths }]) => widths.map((wide) => grooved(Number(h), wide))), preview: 'lp-260-s240', source: 'Open PDF Studio, doorsneden van vloeren', lod: 300,
     sources: [{ name: `Open PDF Studio (uitgave ${source.commit}), js/symbols/data/vbi-vloeren.js`, url: source.url, consulted: source.consulted, use: 'De doorsnede van de kanaalplaat zonder sleuf' },
       { name: 'VBI, productblad Leidingvloer 260', url: `${SHEETS}2024/03/PDB11-015-Leidingvloer_260.pdf`, consulted: '2026-12-24', use: 'De sleufdiepte van 120 en de sleufbreedten bij 260' },
+      { name: 'VBI, productblad Leidingvloer 200 Groen', url: `${SHEETS}2024/03/PDB09-014-Leidingvloer_200_Groen.pdf`, consulted: '2026-12-25', use: 'De sleufbreedten bij 200' },
       { name: 'Officiële publicatie exb-2016-18554, leidingvloer 200', url: 'https://repository.officiele-overheidspublicaties.nl/externebijlagen/exb-2016-18554/currentItem', consulted: '2026-12-24', use: 'De sleufdiepte van 100 bij 200' }],
-    note: 'Getekend zonder leidingen en zonder het beton dat later in de sleuf komt. De plaats van de sleuf, de sleufbreedte bij 200 en de kanalen die bij de sleuf vervallen zijn een voorbeeld; de leverancier bepaalt ze.' },
+    note: 'Getekend zonder leidingen en zonder het beton dat later in de sleuf komt. De plaats van de sleuf en de kanalen die bij de sleuf vervallen zijn een voorbeeld; de leverancier bepaalt ze.' },
   { id: 'massieve-plaatvloer', name: ['Massieve plaatvloer', 'Solid precast slab'], text: ['Prefab betonplaat zonder kanalen.', 'Precast concrete slab without cores.'], types: from3bm('massieveplaatvloer'), lod: 350 },
   { id: 'siegwartvloer', name: ['Siegwartvloer', 'Siegwart floor'], text: ['Holle betonbalken naast elkaar, een vloer die in bestaande gebouwen voorkomt.', 'Hollow concrete beams side by side, a floor found in existing buildings.'], types: from3bm('siegwartvloer'), lod: 300 },
 ];
@@ -250,15 +251,35 @@ function documentOf({ id, name, text, lod, types, preview, period, provenance })
   return { path, document };
 }
 
+/**
+ * Four sizes of the insulated slab miss a part of their section in the source, or hold that of another
+ * size; the part comes from the size that is the same there. `HVU260` is a second `HVU320` by mistake.
+ */
+const MENDED = {
+  'Q200 Randoplegging I': { concrete: 'Q200 Standaard' },
+  'KL200 Randoplegging I': { insulation: 'K200 Randoplegging I' },
+  'Q260 Randoplegging': { insulation: 'K260 Randoplegging' },
+  'TL200 Randoplegging I': { concrete: 'TL200 Standaard', insulation: 'T200 Randoplegging I' },
+};
+const DOUBLE = ['HVU260 Standaard'];
+export function sectionOf(f, v) {
+  const shape = shapeOf(v);
+  const fix = MENDED[v.label];
+  if (!fix) return shape;
+  const part = (kind) => shapeOf(f.variants.find((o) => o.label === (fix[kind] ?? v.label))).regions.find((r) => r.material === MATERIAL[kind[0]]);
+  return { regions: ['concrete', 'insulation'].map(part) };
+}
+
 export function build() {
   const slabs = source.families.map((f) => {
     const { prefix, name, text } = FAMILIES[f.id];
     const hollow = f.id === 'kanaalplaatvloer';
-    const types = f.variants.map((v) => {
+    const types = f.variants.filter((v) => !DOUBLE.includes(v.label)).map((v) => {
       // The hollow core slab is named by its depth alone; the narrow one is the make-up slab.
       const narrow = /pasplaat/i.test(v.label);
       const generic = hollow ? { id: `kp-${v.h}${narrow ? '-pasplaat' : ''}`, name: `${prefix} ${v.h}${narrow ? ' pasplaat' : ''}`, aliases: [`KPV ${v.h}${narrow ? ' pasplaat' : ''}`, `kanaalplaatvloer ${v.h}${narrow ? ' pasplaat' : ''}`] } : null;
-      return { id: slug(v.label), name: `${prefix} ${v.label}`, aliases: [v.label], ...generic, values: { b: v.w, h: v.h }, shape: shapeOf(v) };
+      const label = v.label.replace('Randoplogging', 'Randoplegging');
+      return { id: slug(v.label), name: `${prefix} ${label}`, aliases: [label], ...generic, values: { b: v.w, h: v.h }, shape: sectionOf(f, v) };
     });
     // Two depths that only the other source has.
     if (hollow) types.push(...from3bm('kanaalplaatvloer').map((t) => ({ ...t, aliases: [`KPV ${t.values.h}`, `kanaalplaatvloer ${t.values.h}`] })));
@@ -270,7 +291,7 @@ export function build() {
         { name: `Open PDF Studio (uitgave ${source.commit}), js/symbols/data/vbi-vloeren.js`, url: source.url, consulted: source.consulted, use: 'De doorsneden' },
         ...(hollow ? [{ ...LIBRARY, use: 'De doorsneden van 165 en 265' }] : []),
       ],
-      note: 'Open PDF Studio heeft deze doorsneden omgezet uit de DXF-bibliotheek van een vloerenleverancier. Elke maat heeft een vaste vorm; het component is niet parametrisch. Waar de bron geen materiaal bij een omtrek geeft, staat die als losse lijn in de tekening.',
+      note: `Open PDF Studio heeft deze doorsneden omgezet uit de DXF-bibliotheek van een vloerenleverancier. Elke maat heeft een vaste vorm; het component is niet parametrisch. Waar de bron geen materiaal bij een omtrek geeft, staat die als losse lijn in de tekening.${f.id === 'isolatieplaatvloer' ? ' Bij Q200, KL200, Q260 en TL200 met randoplegging was de doorsnede niet compleet; het ontbrekende deel is overgenomen van de maat die daar gelijk is.' : ''}`,
     } });
   });
   return [...slabs, ...MORE.map(({ id, name, text, lod, types, preview, source: from = '3BM-bibliotheek', rights = 'unknown', sources = [LIBRARY], note }) => documentOf({

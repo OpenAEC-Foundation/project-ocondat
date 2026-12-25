@@ -46,7 +46,7 @@ test('every floor size has a shape that fits its width and depth', () => {
       assert.ok(area > 0 && area <= values.b * values.h, type.name);
     }
   }
-  assert.equal(sizes, 118);
+  assert.equal(sizes, 120);
 });
 
 test('loose pieces that meet end to end become one outline', () => {
