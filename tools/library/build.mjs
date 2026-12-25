@@ -234,7 +234,8 @@ function writeDist(library, derived, target) {
       classification: family.classification,
       ifcTypes,
       ...(suppliers.length ? { suppliers } : {}),
-      types: family.types.map(({ id: typeId, name, aliases, status: typeStatus, classification }) => ({ id: typeId, name, aliases, status: typeStatus, ...(classification.length ? { classification } : {}) })),
+      // With more than one maker in a component, each size names its own.
+      types: family.types.map(({ id: typeId, name, aliases, status: typeStatus, classification, product }) => ({ id: typeId, name, aliases, status: typeStatus, ...(suppliers.length > 1 && product?.manufacturer ? { supplier: product.manufacturer } : {}), ...(classification.length ? { classification } : {}) })),
       files: {
         family: publish(`${base}/family.ifcx`, text),
         '2d': publish(`${base}/2d.ifcx`, derivedText('2d.ifcx')),
@@ -326,7 +327,7 @@ function writeDist(library, derived, target) {
   put('api/v1/index.json', { api: 'v1', countries: editions, schemas });
 
   cpSync(join(here, 'site'), join(target, 'library'), { recursive: true });
-  for (const module of ['formula', 'geometry', 'layers', 'tiles', 'facade', 'paving', 'retaining', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail', 'symbols', 'components', 'thermal', 'load-chart', 'lift-plan']) {
+  for (const module of ['formula', 'geometry', 'layers', 'tiles', 'facade', 'paving', 'retaining', 'sheet-metal', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail', 'symbols', 'components', 'thermal', 'load-chart', 'lift-plan']) {
     // As .js: not every web server knows the .mjs file type.
     put(`core/${module}.js`, readText(join(here, 'src', `${module}.mjs`)).replaceAll(".mjs'", ".js'"));
   }

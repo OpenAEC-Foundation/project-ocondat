@@ -5,6 +5,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { updateCollection } from './src/collection.mjs';
+import { sheetOutline } from './src/sheet-metal.mjs';
 
 const root = new URL('../../', import.meta.url);
 const VERSION = '1.0.0';
@@ -15,16 +16,7 @@ const T = (nl, en) => [{ language: 'nl', text: nl }, { language: 'en', text: en 
 const nl = (v, digits) => v.toFixed(digits).replace('.', ',');
 const round = (v) => Math.round(v * 1000) / 1000;
 
-/** The outline of a sheet of thickness t around its middle line; corners keep the thickness. */
-export function sheetOutline(line, t) {
-  const normals = line.slice(1).map(([x, y], i) => { const [u, v] = line[i]; const l = Math.hypot(x - u, y - v); return [(v - y) / l, (x - u) / l]; });
-  const side = (s) => line.map(([x, y], i) => {
-    const [a, b] = [normals[Math.max(0, i - 1)], normals[Math.min(normals.length - 1, i)]];
-    const k = (s * t) / 2 / (1 + a[0] * b[0] + a[1] * b[1]);
-    return [x + (a[0] + b[0]) * k, y + (a[1] + b[1]) * k];
-  });
-  return [...side(-1), ...side(1).reverse()];
-}
+export { sheetOutline };
 
 const types = SOURCE.decks.flatMap(({ profile, height, cover, line, mass }) => {
   const mid = Math.max(...line.map((p) => p[0])) / 2;
@@ -59,7 +51,7 @@ export const build = () => serialize({
       ],
       'openaec::library::provenance': {
         source: SOURCE.source, rights: 'own',
-        sources: SOURCE.decks.map((d) => ({ name: `SAB-profiel, SAB ${d.profile}`, url: d.url, consulted: DATE, use: 'De doorsnedetekening, de werkende breedte en de massa per m²' })),
+        sources: SOURCE.decks.map((d) => ({ name: `SAB-profiel, SAB ${d.profile}`, url: d.url, consulted: ['35R', '40R', '50R', '85R', '89R', '100R'].includes(d.profile.split('/')[0]) ? '2026-12-25' : DATE, use: 'De doorsnedetekening, de werkende breedte en de massa per m²' })),
         note: 'De vorm is uitgelezen uit de doorsnedetekening van de fabrikant. Massa volgens de fabrikant, voor staal zonder perforatie. Neem draagkracht en overspanning uit de tabellen van de fabrikant.',
       },
       'openaec::parametric::parameters': [

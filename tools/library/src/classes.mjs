@@ -20,7 +20,7 @@ const ELEMENTS = [
   [/^(clt-vloer-klh|houten-balklaag)$/, '23.21.10'], [/^balkonplaat-prefab$/, '23.22.42'], [/^(trap-hout|vlizotrap|ruimtebesparende-trap)$/, '24.10.11'], [/^betontrap$/, '24.11.14'], [/^bordes-beton$/, '24.15.14'], [/^spiltrap$/, '24.13'],
   [/^(kapspant|sporenkapelement)$/, '27.22.11'], [/^dakplaat-staal$/, '27.21.12'],
   [/^((kolom|ligger)-(he|ipe|inp|unp|upe|buis|koker|thq|ifb|sfb|hoed)|c-gording|cellenligger|hoedprofiel|hoedligger-gelast|windverband)/, '28.11.21'],
-  [/^ligger-gelamineerd-vuren$/, '28.11.11'], [/^(balk-beton|kolom-beton|kolom-beton-rond)$/, '28.11.41'], [/^(kolom-beton-|ligger-beton-|dakligger-beton)/, '28.11.42'],
+  [/^ligger-gelamineerd-vuren$/, '28.11.11'], [/^(balk-beton|kolom-beton|kolom-beton-rond|kolom-beton-ovaal)$/, '28.11.41'], [/^(kolom-beton-|ligger-beton-|dakligger-beton)/, '28.11.42'],
   // Openings and finishes.
   [/^raam-vast-reynaers/, '31.21.22'], [/^vast-kozijn$/, '31.21'], [/^raam-rond$/, '31.21'], [/^deur-buiten-reynaers/, '31.31.22'], [/^schuifpui$/, '31.32.30'], [/^(tourniquetdeur|veiligheidstourniquet)$/, '31.34.30'], [/^(binnendeur-hout|deur-binnen-reynaers)/, '32.31'],
   [/^lichtkoepel/, '37.21.11'], [/^lichtstraat$/, '37.21.30'], [/^dakraam-hout$/, '37.22.20'], [/^dakluik$/, '37.22.28'], [/^verhoogde-vloer$/, '43.12.10'], [/^(dakpannen|keramische-dakpan|gevelpan|nokvorst-kraag|felsplaat-zink|roevenbekleding-zink)$/, '47.12'],
