@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:52-afvoer:badafvoer-overloop:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:52-afvoer:badafvoer-overloop:1.0.0","sha256":"ff7d4af33e19c1d91e836b92a953c73d71c9312babb25104e14dc24e8e3d2311"},"openaecOnly":"d40-overloop-op-230-hoogte-450"},
+  "header": {"id":"urn:openaec:library:nl:52-afvoer:badafvoer-overloop:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:52-afvoer:badafvoer-overloop:1.0.0","sha256":"50de053c1c31ed4ef29e0bde8ed86f1e911c2376ae0d36d92371229c7021c920"},"openaecOnly":"d40-overloop-op-230-hoogte-450"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:52-afvoer:badafvoer-overloop:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

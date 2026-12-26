@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:31-kozijnen:kozijn-deur-zijlicht:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:31-kozijnen:kozijn-deur-zijlicht:1.0.0","sha256":"a64aaad18e7e7ae9f0b8cafad3f4464b228306a2b66f36bba178fbd155dcb578"},"openaecOnly":"1000x2700-met-bovenlicht-hout"},
+  "header": {"id":"urn:openaec:library:nl:31-kozijnen:kozijn-deur-zijlicht:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:31-kozijnen:kozijn-deur-zijlicht:1.0.0","sha256":"c784037102d9f00353be4f7d9392c70cd9946423739281ab5647a75f3f80ea5b"},"openaecOnly":"1000x2700-met-bovenlicht-hout"},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:31-kozijnen:kozijn-deur-zijlicht:1.0.0"}],
   "schemas": {},
   "data": [

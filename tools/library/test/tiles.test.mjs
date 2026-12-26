@@ -70,7 +70,8 @@ test('the loose tiles, verge tiles and ridge tiles are parts of the library of t
     if (family === tile) {
       assert.ok(Math.abs(span(solids, 0) - type.shape.tile.width) < 3, `${type.id}: width`);
       assert.ok(Math.abs(span(solids, 1) - type.shape.tile.length) < 1, `${type.id}: length`);
-      assert.ok(solids.some((s) => s.id.startsWith('neus')), `${type.id}: nib`);
+      // The nib is pressed into the tile: it reaches below the top of the batten.
+      assert.ok(Math.min(...solids.flatMap((s) => meshOf(s).points.map((p) => p[2]))) < -8, `${type.id}: nib`);
     }
     if (family === verge) assert.ok(span(solids, 2) > 95, `${type.id}: the side hangs down`);
   }

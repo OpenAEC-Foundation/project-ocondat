@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:62-krachtstroom:bureaucontactdoos:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:62-krachtstroom:bureaucontactdoos:1.0.0","sha256":"d3ee049c4c9550ee0704b168b6a81ee1c15fba5716bba7b5f4fe5d40e5bd96f0"},"openaecOnly":"aluminium-2-1-0"},
+  "header": {"id":"urn:openaec:library:nl:62-krachtstroom:bureaucontactdoos:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:62-krachtstroom:bureaucontactdoos:1.0.0","sha256":"2f27f9cf146d13d68916c0b87b63db2989a0f7c76913dcb9097002734c9b9112"},"openaecOnly":"aluminium-2-1-0"},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:62-krachtstroom:bureaucontactdoos:1.0.0"}],
   "schemas": {},
   "data": [

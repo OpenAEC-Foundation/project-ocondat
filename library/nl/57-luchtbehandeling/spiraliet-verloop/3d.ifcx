@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-verloop:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-verloop:1.0.0","sha256":"66b9b1c3543101d8b9d199a8b4a9ce80255026e224b76556c4d68ce5d19551dc"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-verloop:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-verloop:1.0.0","sha256":"8b8018214cbf6e424a6c0d16b1a6116987b2326a8d00ef41917db56b22da62b4"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-verloop:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-hbs-plate-a4:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-hbs-plate-a4:1.0.0","sha256":"ca679cde15d92b04bbf9a866848ff7475afa8bad1e3f29ec2806f77a1f3f1120"}},
+  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-hbs-plate-a4:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-hbs-plate-a4:1.0.0","sha256":"030ef0df981598e6dea4f40d6e9d95b006dc797a7ee733d57763703db36e9640"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-hbs-plate-a4:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

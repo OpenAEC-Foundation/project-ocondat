@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-t-stuk:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-t-stuk:1.0.0","sha256":"830945d5243e13f91cc911a88895f555e8e81c3b661407d1f4f24e8689053c28"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-t-stuk:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-t-stuk:1.0.0","sha256":"2444efcc9597265d94273ccafef6729f5948e4084ad3bbfe9d501047ea4184e5"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-t-stuk:1.0.0"}],
   "schemas": {},
   "data": [

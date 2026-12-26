@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:64-communicatie:luidsprekercontactdoos:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:64-communicatie:luidsprekercontactdoos:1.0.0","sha256":"eb2374a110a836bebae038d45243a89fa05e7fa58b1f6bc51bc288fd1df052f4"},"openaecOnly":"mono-inbouw-2"},
+  "header": {"id":"urn:openaec:library:nl:64-communicatie:luidsprekercontactdoos:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:64-communicatie:luidsprekercontactdoos:1.0.0","sha256":"8971aff1fae921f8c9a76ff1cf1aa01422a0fe536c2d02af52f97c6e6a1c5fec"},"openaecOnly":"mono-inbouw-2"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:64-communicatie:luidsprekercontactdoos:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

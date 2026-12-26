@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-ventilatiepijp:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-ventilatiepijp:1.0.0","sha256":"76d4615cd379e7dbfdc3dba1d21e92c511c6d9a6c76af371df3b8ca62b373485"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-ventilatiepijp:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-ventilatiepijp:1.0.0","sha256":"f0376bdb9d81f48418a440cb89df2c90220969067155cb84e0f1e295289c51bc"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-ventilatiepijp:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:material-properties:1.0.0"}],
   "schemas": {},
   "data": [

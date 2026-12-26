@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-dakdoorvoer:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-dakdoorvoer:1.0.0","sha256":"59a30b7702c4125ed38c52107f93ba432ff6212797a187e2463357fc2da4cb1e"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-dakdoorvoer:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-dakdoorvoer:1.0.0","sha256":"59169c33d9a62eab9263b09817d3b08fc1afc842ab94a1f78a1f53bb725ce526"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-dakdoorvoer:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:material-properties:1.0.0"}],
   "schemas": {},
   "data": [

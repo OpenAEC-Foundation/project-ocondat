@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-muurdoorvoer:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-muurdoorvoer:1.0.0","sha256":"dcaede929ea5d2bb2b937f4d2f77a8c1089a9a7cc3de1ff714e7a4ca594bc336"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-muurdoorvoer:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-muurdoorvoer:1.0.0","sha256":"f6e10a887f0a6856bae78b32f75f09135200af8e20ee94227552a4a1dc6f7414"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-muurdoorvoer:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

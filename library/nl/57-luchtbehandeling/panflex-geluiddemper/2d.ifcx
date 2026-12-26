@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:panflex-geluiddemper:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:panflex-geluiddemper:1.0.0","sha256":"5dff296609787bc018c85835620a9e23f2a5b8893b0317523931a621cc1e297f"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:panflex-geluiddemper:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:panflex-geluiddemper:1.0.0","sha256":"878ce805c7161ff113bdaf58c1f625110ccec67ba06361de893611a50d66d897"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:panflex-geluiddemper:1.0.0"}],
   "schemas": {},
   "data": [

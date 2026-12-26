@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-safe-bocht:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-safe-bocht:1.0.0","sha256":"6cb430d94f98f1b4124bbb86d86279a61387f21388d5979d215c0c103c47bcb7"},"openaecOnly":"d150-45-graden"},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-safe-bocht:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-safe-bocht:1.0.0","sha256":"3c28221ccffd8e85a8ab95279e10e1ea5a5275fb3ea28149e0b4c0511026c9f5"},"openaecOnly":"d150-45-graden"},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-safe-bocht:1.0.0"}],
   "schemas": {},
   "data": [

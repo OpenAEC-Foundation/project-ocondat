@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-tbs:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-tbs:1.0.0","sha256":"408f41731f21bfdf5750675c48fd0a52731d0d1e7fc35637b3f8f7f5787c18fb"},"openaecOnly":"tbs8200"},
+  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-tbs:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-tbs:1.0.0","sha256":"13df33065b0913d67e4dce6eb4396d42c9bec9d190c3c042a304586f40d05e5e"},"openaecOnly":"tbs8200"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-tbs:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

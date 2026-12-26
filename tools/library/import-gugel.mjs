@@ -469,7 +469,7 @@ const balusters = (paint, h, w, z0 = 0) => BALUSTERS.map(([, , points], i) => {
 });
 const FORM = sort('v', 'v', 'Vorm', 'Form');
 const BALUSTRADES = plate(1, 60, 'Balustraden');
-const RAILING = (ifc = 'IfcRailing') => ['34-balustrades', 'balustrades', '34.1', ifc, 'natuursteen-zandsteen', 350];
+const RAILING = (ifc = 'IfcRailing') => ['34-balustrades', 'stairs', '34.1', ifc, 'natuursteen-zandsteen', 350];
 const PLINTH = mould(0.5, 0, ['v', 0.6], ['cv', 0.3, 0.36], ['v', 0.1]);
 const COPING = mould(0.32, 0, ['v', 0.1], ['cv', 0.25, 0.44], ['s', 0.52], ['v', 0.35], ['l', 0.3, 0.36]);
 ornaments.push(

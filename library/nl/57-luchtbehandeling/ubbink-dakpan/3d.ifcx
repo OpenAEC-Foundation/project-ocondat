@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-dakpan:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-dakpan:1.0.0","sha256":"3df9c48927dbfe5b4ffd4d21b3124be49e7618432244f20660ceb6b8cde1f1ff"},"openaecOnly":"d160-universeel"},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-dakpan:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-dakpan:1.0.0","sha256":"e5ebfd720711a22ab228697f33ce827102ba6d4dafc2b4d9e5f7a2a593acf205"},"openaecOnly":"d160-universeel"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-dakpan:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:material-properties:1.0.0"}],
   "schemas": {},
   "data": [

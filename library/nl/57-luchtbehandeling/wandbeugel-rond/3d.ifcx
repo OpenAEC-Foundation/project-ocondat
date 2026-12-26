@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:wandbeugel-rond:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:wandbeugel-rond:1.0.0","sha256":"0e3f61120b9da0988578c3fc09a4a46f8264b280b5f31388b8f9c66bb3ab8e2d"},"openaecOnly":"d200"},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:wandbeugel-rond:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:wandbeugel-rond:1.0.0","sha256":"c7ea0999863603186d78c478f2512ab356557cb39e25e65dd2313fbda5d3152b"},"openaecOnly":"d200"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:wandbeugel-rond:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:52-afvoer:regenbak-gemetseld:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:52-afvoer:regenbak-gemetseld:1.0.0","sha256":"4670dbe60b9177770809894a708d08d9e4dad8e61f9b009c8deaa719049bb0f3"},"openaecOnly":"regenbak-3000-x-1500-x-1600-7-2-m3"},
+  "header": {"id":"urn:openaec:library:nl:52-afvoer:regenbak-gemetseld:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:52-afvoer:regenbak-gemetseld:1.0.0","sha256":"330e6911bc5f796344756a4798ec09afcd6b11dca838f2ba65c6e05471fa0b5d"},"openaecOnly":"regenbak-3000-x-1500-x-1600-7-2-m3"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:52-afvoer:regenbak-gemetseld:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"},{"uri":"urn:openaec:library:shared:materials:1.0.0"}],
   "schemas": {},
   "data": [

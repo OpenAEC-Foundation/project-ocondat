@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:74-sanitair:onderbouwwastafel:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:onderbouwwastafel:1.0.0","sha256":"5aa97870952e96f7cd3f15aa90801bb525e5492dec036c109163a4686827bfb1"},"openaecOnly":"480x380x170-ovaal"},
+  "header": {"id":"urn:openaec:library:nl:74-sanitair:onderbouwwastafel:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:onderbouwwastafel:1.0.0","sha256":"3e88561f540131f61d875bb972ac04586234b4adba370b60910f7f30a85b15d0"},"openaecOnly":"480x380x170-ovaal"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:74-sanitair:onderbouwwastafel:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

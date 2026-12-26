@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:65-beveiliging:magneetslot:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:65-beveiliging:magneetslot:1.0.0","sha256":"f0e2dfff9f466235fbca1128561f4860d86c28f59bd4012a77761276c51746a4"}},
+  "header": {"id":"urn:openaec:library:nl:65-beveiliging:magneetslot:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:65-beveiliging:magneetslot:1.0.0","sha256":"b6533651d0ec2b8ed8aa2c0d47909ef57a1fefef43ce0bdef0c5377b90ea2be2"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:65-beveiliging:magneetslot:1.0.0"}],
   "schemas": {},
   "data": [

@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:74-sanitair:handendroger-jet:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:handendroger-jet:1.0.0","sha256":"ac886b469028f0f6f6db3a2637dff27e956af26f4e74d9dcff174a5cb5eaa5e7"}},
+  "header": {"id":"urn:openaec:library:nl:74-sanitair:handendroger-jet:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:handendroger-jet:1.0.0","sha256":"823d9542c74e4b25e0c0606f1d47ad8466359adf54b80c0eb5509b24ca415f9d"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:74-sanitair:handendroger-jet:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

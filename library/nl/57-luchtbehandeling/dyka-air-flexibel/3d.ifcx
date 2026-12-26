@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-flexibel:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-flexibel:1.0.0","sha256":"1f1425e7e3d1ecbc34fd9d093d8c959894ad15556a18cb12a57cb75d4e5f8210"},"openaecOnly":"d80-mof-spie-1-m"},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-flexibel:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-flexibel:1.0.0","sha256":"a13111519dddda2245353b67fe9e5486f14b213018efb948a47366d1bcfb83fc"},"openaecOnly":"d80-mof-spie-1-m"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-flexibel:1.0.0"},{"uri":"urn:openaec:library:nl:material-properties:1.0.0"}],
   "schemas": {},
   "data": [

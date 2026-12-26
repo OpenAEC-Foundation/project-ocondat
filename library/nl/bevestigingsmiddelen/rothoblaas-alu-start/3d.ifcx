@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-alu-start:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-alu-start:1.0.0","sha256":"54326a88223d0c235af48843d75e5f49691dd54d3c2abd79d2c85614abe7c2ec"}},
+  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-alu-start:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-alu-start:1.0.0","sha256":"1780b790b7f3b3a444c6474ac2c5487279d723a805834fad19185e79975bf060"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-alu-start:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

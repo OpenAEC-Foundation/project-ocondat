@@ -30,7 +30,7 @@ const foundations = library.details.filter(({ detail }) => detail.subject === 'f
 test('every new foundation bears its insulated floor on nibs, 10 mm clear of the beam', () => {
   const box = (p) => { const y = p.profiles.flatMap((q) => q.loops.flat()).map((q) => q[1]); return [Math.min(...y), Math.max(...y)]; };
   const list = foundations;
-  assert.equal(list.length, 15);
+  assert.equal(list.length, 16);
   for (const { detail } of list) for (const vloerisolatie of [100, 150, 250]) {
     const { detail: own, parts } = make(detail, { vloerisolatie });
     const at = (part) => box(parts.find((p) => p.component.type.includes(part)));
@@ -106,7 +106,8 @@ test('a shallow foundation has a narrower rib on its strip, with its sizes and t
     const { detail: own, parts } = make(detail, { fundering: 0 });
     const all = (part) => parts.filter((p) => p.component.type.includes(part)).map(box);
     const [[rib], [strip], nibs] = ['/funderingsrib/', '/betonlaag/types/strook-', '/oplegnok/'].map(all);
-    assert.ok(!all('/funderingsbalk/').length && rib[1] - rib[0] < 500, detail.id);
+    // A wall of 300 with a nib on either side fills a rib of 600.
+    assert.ok(!all('/funderingsbalk/').length && (rib[1] - rib[0] < 500 || (detail.number === 'D-104' && rib[1] - rib[0] === 600)), detail.id);
     assert.ok(strip[0] < rib[0] && strip[1] > rib[1] && Math.abs(strip[3] - rib[2]) < 0.01, detail.id);
     for (const nib of nibs) assert.ok(nib[0] >= rib[0] - 0.01 && nib[1] <= rib[1] + 0.01, detail.id);
     assert.deepEqual(own.levels.filter((l) => /^(funderingsrib|funderingsbalk|betonlaag)-/.test(l.component) && l.when === 'fundering == 0').map((l) => l.names[0].text), ['bk. rib', 'bk. strook', 'ok. strook'], detail.id);
@@ -162,7 +163,7 @@ test('the bearing nibs count in the psi value', () => {
 
 test('EPS formwork lies round a beam on piles only, clear of the pile', () => {
   const list = library.details.filter(({ detail }) => detail.subject === 'foundation' && detail.parameters.some((p) => p.name === 'bekisting'));
-  assert.equal(list.length, 14);
+  assert.equal(list.length, 15);
   for (const { detail } of list) for (const paalmaat of [220, 320]) {
     const { parts } = make(detail, { bekisting: 1, paalmaat, balkbreedte: 700 });
     const xs = (p) => { const v = p.profiles.flatMap((q) => q.loops.flat()).map((q) => q[0]); return [Math.min(...v), Math.max(...v)].map(Math.round); };

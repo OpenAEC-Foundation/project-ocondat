@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:74-sanitair:badafvoer:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:badafvoer:1.0.0","sha256":"4fb36ee3d85c5f7fd60b0f5d105e1713a856f11826888e933ea5541ed32d1915"},"openaecOnly":"420-met-badvuller"},
+  "header": {"id":"urn:openaec:library:nl:74-sanitair:badafvoer:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:badafvoer:1.0.0","sha256":"3039ff7255e102c4a108439d9fdd28e32bf5ffd259e64c7c656c41b13dc4ed9f"},"openaecOnly":"420-met-badvuller"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:74-sanitair:badafvoer:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

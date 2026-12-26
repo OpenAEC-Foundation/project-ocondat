@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-hb-plus-verdeelkast:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-hb-plus-verdeelkast:1.0.0","sha256":"6f2af5d86669a61cfd4e3e93f8a8f6d14a781211160fce3f0568e49a55110951"},"openaecOnly":"12-x-d92-compleet"},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-hb-plus-verdeelkast:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-hb-plus-verdeelkast:1.0.0","sha256":"590f7c951e8883b2a1a4ba87d95e03bf786510806410870922ccd5746347ace3"},"openaecOnly":"12-x-d92-compleet"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-hb-plus-verdeelkast:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

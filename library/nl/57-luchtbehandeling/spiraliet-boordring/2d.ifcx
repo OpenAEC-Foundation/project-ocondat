@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-boordring:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-boordring:1.0.0","sha256":"b890fc4cf18c0a62d9ccedf7c7020d2733a2fb14e0458186f72181f1e0d42523"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-boordring:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-boordring:1.0.0","sha256":"ac6f59ba01cde2fcf5973d8354a4850127d8e20d1d5567a55257a85ec5f32f93"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-boordring:1.0.0"}],
   "schemas": {},
   "data": [

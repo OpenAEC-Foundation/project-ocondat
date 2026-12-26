@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:61-elektra:kabelklem-driehoek:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:kabelklem-driehoek:1.0.0","sha256":"2fa42cd9aa5b45fc754b7d4763a2c2ea4d80a2abbd175e3378c07872c66cdbb5"}},
+  "header": {"id":"urn:openaec:library:nl:61-elektra:kabelklem-driehoek:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:kabelklem-driehoek:1.0.0","sha256":"a49e13cec85909e9f88116bba0253795d0a78eef52b9f683e91a547b2f5d0cf5"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:61-elektra:kabelklem-driehoek:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

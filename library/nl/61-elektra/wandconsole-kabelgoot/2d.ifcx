@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:61-elektra:wandconsole-kabelgoot:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:wandconsole-kabelgoot:1.0.0","sha256":"e310458d902815ab54d0e6fc6de977eda64fe7ea391c173a916eae6e4369b309"}},
+  "header": {"id":"urn:openaec:library:nl:61-elektra:wandconsole-kabelgoot:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:wandconsole-kabelgoot:1.0.0","sha256":"c6957a6afea363f472697dfe2a417805cdc88ccf4c5a325abc9ceee69e3c71c5"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:61-elektra:wandconsole-kabelgoot:1.0.0"}],
   "schemas": {},
   "data": [

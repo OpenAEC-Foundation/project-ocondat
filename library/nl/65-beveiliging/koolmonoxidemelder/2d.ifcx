@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:65-beveiliging:koolmonoxidemelder:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:65-beveiliging:koolmonoxidemelder:1.0.0","sha256":"675113a4594d13540c765c96f01e095724eaf2031406754466901f6aa401c056"}},
+  "header": {"id":"urn:openaec:library:nl:65-beveiliging:koolmonoxidemelder:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:65-beveiliging:koolmonoxidemelder:1.0.0","sha256":"0926746e876184ab0e11d23ed341e850687b87b766c35237e474495920d32b4b"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:65-beveiliging:koolmonoxidemelder:1.0.0"}],
   "schemas": {},
   "data": [

@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:31-kozijnen:tuinpoortdeur:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:31-kozijnen:tuinpoortdeur:1.0.0","sha256":"5270483e5bb8c5802774a00a5620205f988cbe3bfc496b52a64bed0dd853b9d0"},"openaecOnly":"1000x1900-hardhout"},
+  "header": {"id":"urn:openaec:library:nl:31-kozijnen:tuinpoortdeur:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:31-kozijnen:tuinpoortdeur:1.0.0","sha256":"1304b229a71acb383b1d2bb982a7033c3c88bf7a1d80483c30cc32194133e103"},"openaecOnly":"1000x1900-hardhout"},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:31-kozijnen:tuinpoortdeur:1.0.0"}],
   "schemas": {},
   "data": [

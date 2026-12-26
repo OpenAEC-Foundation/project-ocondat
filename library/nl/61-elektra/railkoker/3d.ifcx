@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:61-elektra:railkoker:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:railkoker:1.0.0","sha256":"1c8c694b307f3f943ed005ec8db4bc48a811fce2be3ef1db8d1c7150a2d6c378"}},
+  "header": {"id":"urn:openaec:library:nl:61-elektra:railkoker:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:railkoker:1.0.0","sha256":"1c3a93b6a45df82657ee3fbf8e2a8a1dab350d42ab7d987de2a33819b4006b69"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:61-elektra:railkoker:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

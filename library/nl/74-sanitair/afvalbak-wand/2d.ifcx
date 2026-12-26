@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:74-sanitair:afvalbak-wand:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:afvalbak-wand:1.0.0","sha256":"bf545b1c74d6b80661e19c9985ee2a172d427873dedaf028811e35ff973b4c3c"}},
+  "header": {"id":"urn:openaec:library:nl:74-sanitair:afvalbak-wand:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:afvalbak-wand:1.0.0","sha256":"7abb7a4b98b0af5144055654557b4f84764670be3239ac96e8fba3a2554d0ab3"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:74-sanitair:afvalbak-wand:1.0.0"}],
   "schemas": {},
   "data": [

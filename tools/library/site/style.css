@@ -282,6 +282,7 @@ main.cad { max-width: 1600px; }
 .tile-action { padding: 0 18px 18px; }
 .tile-action button { min-height: 36px; padding: 4px 12px; font-size: 0.85rem; }
 @media (max-width: 860px) { .buildup-grid { grid-template-columns: 1fr; } .layers li { grid-template-columns: minmax(0, 1fr) 100px 40px 40px 40px; } }
+@media (max-width: 520px) { .layers li { grid-template-columns: minmax(0, 1fr) 44px 44px 44px; padding-bottom: 10px; } .layers li > :first-child { grid-column: 1 / -1; } }
 details.code { margin-top: 18px; }
 details.code summary { cursor: pointer; font-weight: 500; }
 details.code pre { margin: 10px 0 0; background: #1C1917; color: #F4F2EF; padding: 16px 18px; border-radius: 4px; overflow: auto; max-height: 380px; font: 0.8rem/1.5 "JetBrains Mono", ui-monospace, monospace; }

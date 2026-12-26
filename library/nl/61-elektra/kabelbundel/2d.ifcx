@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:61-elektra:kabelbundel:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:kabelbundel:1.0.0","sha256":"b47fc72b2d5e09fb68c1477c0e5749f92c8f4919538883699ec6e9ccf7c4fa1b"}},
+  "header": {"id":"urn:openaec:library:nl:61-elektra:kabelbundel:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:kabelbundel:1.0.0","sha256":"20b95fb2f9e405a3b61c81a94be9c3ed8842da484396f216a24095b696dea1e0"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:61-elektra:kabelbundel:1.0.0"}],
   "schemas": {},
   "data": [

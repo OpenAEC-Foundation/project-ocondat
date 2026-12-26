@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:mg-beugel-schuin-dak:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:mg-beugel-schuin-dak:1.0.0","sha256":"fe68287dad3f211c9abe90b2cbb9dd64f1110c42e23cdaee6f05a3b1393262e8"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:mg-beugel-schuin-dak:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:mg-beugel-schuin-dak:1.0.0","sha256":"8fe8450cbead32a2b2d863b0b9e7e938735a6586807f86cdfd9b06e17987313d"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:mg-beugel-schuin-dak:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

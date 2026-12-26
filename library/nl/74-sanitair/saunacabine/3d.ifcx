@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:74-sanitair:saunacabine:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:saunacabine:1.0.0","sha256":"ae06639d889b89991ac112257276162bb0d4ce34b3ce3dd7ab096f36e5c3cd71"},"openaecOnly":"2300x2000-houten-front"},
+  "header": {"id":"urn:openaec:library:nl:74-sanitair:saunacabine:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:saunacabine:1.0.0","sha256":"9c90af49d4332a6aec36598fa2eabd96c5569a6803b13db126c732d589c7cfaa"},"openaecOnly":"2300x2000-houten-front"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:74-sanitair:saunacabine:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

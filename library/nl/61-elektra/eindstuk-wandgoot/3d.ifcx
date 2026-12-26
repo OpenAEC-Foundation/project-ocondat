@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:61-elektra:eindstuk-wandgoot:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:eindstuk-wandgoot:1.0.0","sha256":"586d27c061a91aa284fd41e8337f17ebb4e0e2c7f8d4d607f51dd1c9962ad48c"}},
+  "header": {"id":"urn:openaec:library:nl:61-elektra:eindstuk-wandgoot:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:eindstuk-wandgoot:1.0.0","sha256":"55193b5a5ed587d1dc4c7afc4fb27b644ddeb823bd6990891d052e096ce5107a"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:61-elektra:eindstuk-wandgoot:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

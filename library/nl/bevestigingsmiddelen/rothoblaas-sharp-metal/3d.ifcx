@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-sharp-metal:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-sharp-metal:1.0.0","sha256":"4f68a7d17a5fd0515a6ec335e2f9e8b963357a9193c19d61b62972a6dfe09c2b"}},
+  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-sharp-metal:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-sharp-metal:1.0.0","sha256":"6757ad07341caa99b3389d4e29de8ca493e9107e73598f6987e4e23c9feef178"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-sharp-metal:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

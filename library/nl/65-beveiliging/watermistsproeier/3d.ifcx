@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:65-beveiliging:watermistsproeier:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:65-beveiliging:watermistsproeier:1.0.0","sha256":"98c7f91db5e10a76984af3d32644bd03d8e8705e0cc3ba321ec357ab34596ed5"},"openaecOnly":"watermistsproeier-compact-141-c-blauw"},
+  "header": {"id":"urn:openaec:library:nl:65-beveiliging:watermistsproeier:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:65-beveiliging:watermistsproeier:1.0.0","sha256":"81a48555a2f6559106dbae697d2e070e59e511ad8d50a378be639ab3c2f05310"},"openaecOnly":"watermistsproeier-compact-141-c-blauw"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:65-beveiliging:watermistsproeier:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

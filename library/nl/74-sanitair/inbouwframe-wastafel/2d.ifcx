@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:74-sanitair:inbouwframe-wastafel:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:inbouwframe-wastafel:1.0.0","sha256":"8fecaf360d4d8112851cd5f0893b4b784fd8d5931050233d3c8bb2b3eb3153ab"},"openaecOnly":"420x980-halfhoog"},
+  "header": {"id":"urn:openaec:library:nl:74-sanitair:inbouwframe-wastafel:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:inbouwframe-wastafel:1.0.0","sha256":"91446bc336523821d9c635b5f0dad8493ae230a48bfc5713e50e0f29d07fedbb"},"openaecOnly":"420x980-halfhoog"},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:74-sanitair:inbouwframe-wastafel:1.0.0"}],
   "schemas": {},
   "data": [

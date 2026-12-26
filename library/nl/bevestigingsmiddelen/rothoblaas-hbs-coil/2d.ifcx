@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-hbs-coil:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-hbs-coil:1.0.0","sha256":"fec71536a39c587944a3dfc2447163af8449892ac1cea3364e4cf153718e8921"},"openaecOnly":"hh10600459"},
+  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-hbs-coil:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-hbs-coil:1.0.0","sha256":"a49ca6eaecf4d7236f105f21e1878b1d653643b42a975e6adaf3074b1531147c"},"openaecOnly":"hh10600459"},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-hbs-coil:1.0.0"}],
   "schemas": {},
   "data": [

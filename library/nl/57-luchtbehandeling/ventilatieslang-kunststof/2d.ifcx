@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:ventilatieslang-kunststof:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:ventilatieslang-kunststof:1.0.0","sha256":"28e6b6e631bce71a4fbc868ffb2ec145f5012a473558fffcc6c43aea798ae353"},"openaecOnly":"d90-hdpeblauw"},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:ventilatieslang-kunststof:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:ventilatieslang-kunststof:1.0.0","sha256":"c52e9918d34a41c5c098661e2341db44ad65eced931307ffd31a96c298ef499e"},"openaecOnly":"d90-hdpeblauw"},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:ventilatieslang-kunststof:1.0.0"}],
   "schemas": {},
   "data": [

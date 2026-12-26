@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-muurrooster:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-muurrooster:1.0.0","sha256":"95b23d804ea67bd89fa2dd73539215e989c666e6cca07daac706d13a3bb15261"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-muurrooster:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-muurrooster:1.0.0","sha256":"b4025122148e7f1edadc7a4a300540bce61a21fadd657796140b744967614129"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-muurrooster:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:material-properties:1.0.0"}],
   "schemas": {},
   "data": [

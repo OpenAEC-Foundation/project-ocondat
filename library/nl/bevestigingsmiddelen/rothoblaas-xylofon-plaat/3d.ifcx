@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-xylofon-plaat:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-xylofon-plaat:1.0.0","sha256":"781e06965fe67aef29eff29b402a03f596599dc5048302099275bd1b80438bdb"}},
+  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-xylofon-plaat:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-xylofon-plaat:1.0.0","sha256":"db4c783e7a4d4c5f017fd2218c86d584958d3bacfae3d30eabd58a5b7f7e2d1e"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-xylofon-plaat:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"}],
   "schemas": {},
   "data": [

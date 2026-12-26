@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:64-communicatie:klok-digitaal:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:64-communicatie:klok-digitaal:1.0.0","sha256":"80c274924fde6731bf27adb8b25d582950fa3255ead235062906e1b40c74542d"}},
+  "header": {"id":"urn:openaec:library:nl:64-communicatie:klok-digitaal:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:64-communicatie:klok-digitaal:1.0.0","sha256":"eabf1d55cc981aeda31b94598992a08cf1cfd1a53f2896eb0e6f71c0242a5786"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:64-communicatie:klok-digitaal:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

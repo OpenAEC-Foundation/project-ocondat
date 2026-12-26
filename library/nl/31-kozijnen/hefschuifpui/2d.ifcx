@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:31-kozijnen:hefschuifpui:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:31-kozijnen:hefschuifpui:1.0.0","sha256":"555063e13195bf68eca6d0c009e3f5ee31b4e6c3beea1bff5c70c222a3918476"},"openaecOnly":"4800x2400-3-delen-hout"},
+  "header": {"id":"urn:openaec:library:nl:31-kozijnen:hefschuifpui:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:31-kozijnen:hefschuifpui:1.0.0","sha256":"f3a0ac5c52626ed8a1b9f5931248c6552b76b860542a4360e17ccf80b4266822"},"openaecOnly":"4800x2400-3-delen-hout"},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:31-kozijnen:hefschuifpui:1.0.0"}],
   "schemas": {},
   "data": [

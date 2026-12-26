@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-spider:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-spider:1.0.0","sha256":"2a0b8b2b4f545ad3053a6fe73833068a3cb006c8e99e03ab08f6f5c80345ff8f"},"openaecOnly":"spi80m"},
+  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-spider:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-spider:1.0.0","sha256":"1e4842ce9b22b72c24a16037f517480a32b27a95ed9a77b7a8d13551358d88d9"},"openaecOnly":"spi80m"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-spider:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

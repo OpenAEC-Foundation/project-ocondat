@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-regelklep:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-regelklep:1.0.0","sha256":"c8f1ef5cb260cedc7bcffecac27f2c21b053953ea5314e588b868bc9b25b1495"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-regelklep:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-regelklep:1.0.0","sha256":"21a0f81f8702fae49d073d86ca1dccb665a24425c16e97a41e6c8673b3eacc89"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-regelklep:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

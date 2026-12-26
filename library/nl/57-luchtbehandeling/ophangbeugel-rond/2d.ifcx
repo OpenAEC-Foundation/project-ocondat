@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:ophangbeugel-rond:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:ophangbeugel-rond:1.0.0","sha256":"85c8ae7b30e9d9a5a4b8c358da2ae173d067bf8edf74d3928605141fc312aed2"},"openaecOnly":"d200"},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:ophangbeugel-rond:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:ophangbeugel-rond:1.0.0","sha256":"fc7b854ec685a9b6225b0b957484d6bce1afe376ac28c6a45fe3443405ed8114"},"openaecOnly":"d200"},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:ophangbeugel-rond:1.0.0"}],
   "schemas": {},
   "data": [

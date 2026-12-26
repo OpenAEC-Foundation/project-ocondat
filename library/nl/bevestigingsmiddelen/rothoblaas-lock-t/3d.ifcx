@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-lock-t:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-lock-t:1.0.0","sha256":"9d5c76b78d3bd20f5b321fe69718e1eba972c303365e9fb2f69c76c4471ff392"},"openaecOnly":"lockt75215"},
+  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-lock-t:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-lock-t:1.0.0","sha256":"9b63de9ae934c366192d50c8dab58f3659720f24e480589b59845692560060cd"},"openaecOnly":"lockt75215"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-lock-t:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

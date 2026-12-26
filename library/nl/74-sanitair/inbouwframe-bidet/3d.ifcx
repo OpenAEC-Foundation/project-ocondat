@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:74-sanitair:inbouwframe-bidet:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:inbouwframe-bidet:1.0.0","sha256":"1dbcf205f59f9674e76e455b0a2490ca9603ae23b7882ece60a030d04d327314"}},
+  "header": {"id":"urn:openaec:library:nl:74-sanitair:inbouwframe-bidet:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:inbouwframe-bidet:1.0.0","sha256":"8ea212cb40baf398102f1168202ea11a9ac3db17c6968f20878b55a5b3165efb"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:74-sanitair:inbouwframe-bidet:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

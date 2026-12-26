@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:31-kozijnen:raam-halfrond:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:31-kozijnen:raam-halfrond:1.0.0","sha256":"43bf21f9a6133e3df6d22d49d308e23614b0cd89c216318bcb64861e87a5959e"}},
+  "header": {"id":"urn:openaec:library:nl:31-kozijnen:raam-halfrond:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:31-kozijnen:raam-halfrond:1.0.0","sha256":"8699c801519a096d4491d12426721ea8b5673a55c121635dd43bfc558474942e"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:31-kozijnen:raam-halfrond:1.0.0"}],
   "schemas": {},
   "data": [

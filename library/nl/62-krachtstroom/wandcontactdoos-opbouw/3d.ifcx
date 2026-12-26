@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:62-krachtstroom:wandcontactdoos-opbouw:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:62-krachtstroom:wandcontactdoos-opbouw:1.0.0","sha256":"835130c6a3a4d57cc9b6f93ca72a3df2a93e1dc6b79f0aab348efec14820ce9d"}},
+  "header": {"id":"urn:openaec:library:nl:62-krachtstroom:wandcontactdoos-opbouw:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:62-krachtstroom:wandcontactdoos-opbouw:1.0.0","sha256":"ab8f7b8eed9d5c311502deb163abd271e534e5cd0e3f3f47f90a9890020a4ec9"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:62-krachtstroom:wandcontactdoos-opbouw:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

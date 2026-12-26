@@ -245,6 +245,14 @@ function plain({ b, l, t, foot = 'recht', rise, nibs = 2, grooves = 0, camber = 
   return [{ id: 'pan', ...skin(xs, vs, top, bottom, () => true, at) }];
 }
 
+/** The flap of a plain verge tile: it hangs over the gable along the part of the tile that stays in sight. */
+function flap({ kind, wide, foot, head }, { b, lath, t }) {
+  const [x0, x1] = kind === 'rechts' ? [wide - t, wide] : [b - wide, b - wide + t]; const [y0, y1] = [2, Math.max(lath - 2, 20)]; const [e, z] = [Math.min(2, t / 5), t * 0.6];
+  // Rings from the lower edge to inside the tile; the lowest one is a little smaller, so that the edge is eased.
+  const ring = (i, low, high) => [[x0 + i, y0 + i, low], [x1 - i, y0 + i, low], [x1 - i, y1 - i, high], [x0 + i, y1 - i, high]];
+  return { id: 'zijkant', ...pile([ring(e, -foot, -head), ring(0, -foot + e, -head + e), ring(0, z, z)]) };
+}
+
 /** Every solid of a tile, from the sizes of its component and what its type says of the shape. */
 export function panOf({ b, l, c, lath, t, h }, { form, ...own }) {
   if (![b, l, c, lath, t].every((v) => v > 0) || c > b || lath > l) throw new Error('A roof tile needs a cover and a batten spacing within its sizes');
@@ -262,7 +270,7 @@ const KINDS = {
 /** The solids of such a tile at a batten spacing, whole, as a verge tile (`side`, `verge`) or without a strip (`cut`). */
 export function panFrom(tile, { lath = (tile.lath[0] + tile.lath[1]) / 2, side = 'geen', verge, cut, ...more } = {}) {
   const { form, width: b, length: l, cover: c, height: h, thickness: t } = tile;
-  if (b - c < 4) return plain({ b, l, t, ...more });
   const edge = verge ?? (side === 'geen' ? undefined : { kind: side, wide: b, foot: 95, head: 70 });
+  if (b - c < 4) return [...plain({ b, l, t, ...more }), ...(edge?.foot ? [flap({ wide: b, ...edge }, { b, lath, t })] : [])];
   return panOf({ b, l, c, lath, t, h }, { ...KINDS[form], ...more, ...(edge ? { verge: edge } : {}), ...(cut ? { cut } : {}) });
 }

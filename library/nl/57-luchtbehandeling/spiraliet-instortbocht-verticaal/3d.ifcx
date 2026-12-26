@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-instortbocht-verticaal:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-instortbocht-verticaal:1.0.0","sha256":"5245ddbf04a468e0b9b4f4e82bea594ea216f9d613a2a93ffa6dc6efd776130c"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-instortbocht-verticaal:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-instortbocht-verticaal:1.0.0","sha256":"a8d7162dc482e192bd74dc50049644d6ef6e6e12aebd79d906ca5cda2d1ecb9a"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-instortbocht-verticaal:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

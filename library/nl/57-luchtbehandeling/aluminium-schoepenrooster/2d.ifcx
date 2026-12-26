@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:aluminium-schoepenrooster:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:aluminium-schoepenrooster:1.0.0","sha256":"21baec70d62845ad9337262da55c449342b0767a26aa9a370f324b190e38de2d"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:aluminium-schoepenrooster:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:aluminium-schoepenrooster:1.0.0","sha256":"c5d52bf837a42d7b522d89410974efab0b578d873f0b660a63e43096ed9e4104"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:aluminium-schoepenrooster:1.0.0"}],
   "schemas": {},
   "data": [

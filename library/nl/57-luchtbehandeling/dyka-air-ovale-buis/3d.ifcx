@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-ovale-buis:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-ovale-buis:1.0.0","sha256":"5bbb5a95fcd48b23cb3a5bb617931cda2311ac26420e97f58ded18d68604851d"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-ovale-buis:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-ovale-buis:1.0.0","sha256":"2adb7b219b2af85d62e81c43454d068314590b5193100947562879d39178dca3"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-ovale-buis:1.0.0"},{"uri":"urn:openaec:library:nl:material-properties:1.0.0"}],
   "schemas": {},
   "data": [

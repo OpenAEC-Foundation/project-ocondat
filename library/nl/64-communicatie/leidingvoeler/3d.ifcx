@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:64-communicatie:leidingvoeler:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:64-communicatie:leidingvoeler:1.0.0","sha256":"8959ec8e0462fa09058d8cc2cecf15f50ee11e1ef50973a73ce385ee8127991d"}},
+  "header": {"id":"urn:openaec:library:nl:64-communicatie:leidingvoeler:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:64-communicatie:leidingvoeler:1.0.0","sha256":"b3282be425bf675a0cac9284c5cbafbbf9ae788fd7c3649931aa6e5f082ee325"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:64-communicatie:leidingvoeler:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

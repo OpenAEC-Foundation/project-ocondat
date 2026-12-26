@@ -3546,4 +3546,6 @@ export const EN = {
   'erachter, ongeveer een tiende zo groot.': 'behind it, about a tenth of the size.',
   'Een maat van een fabrikant heeft bij': 'A size of a manufacturer has under',
   'de fabrikant en het artikel, en als die bekend is de EAN-code.': 'the manufacturer and the article, and the EAN code when it is known.',
+  'Materiaal': 'Material',
+  'Waarde': 'Value',
 };

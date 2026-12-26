@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:74-sanitair:douchegordijn:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:douchegordijn:1.0.0","sha256":"1284173ed997b18be7f1e5d92104c3cc87154192bd967f54a350b76e86b3cd85"},"openaecOnly":"900x900"},
+  "header": {"id":"urn:openaec:library:nl:74-sanitair:douchegordijn:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:douchegordijn:1.0.0","sha256":"0f9d391d08f0b1b50be4060002486d1074a15ea9f01b58ccffbac3cc372b14c7"},"openaecOnly":"900x900"},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:74-sanitair:douchegordijn:1.0.0"}],
   "schemas": {},
   "data": [

@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:panflex-wtw-slangenset:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:panflex-wtw-slangenset:1.0.0","sha256":"5413bfe9370a44aff1fc0e644015b57b96d7cd4d7c5389a8530360b2cd576699"},"openaecOnly":"d150-10-m"},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:panflex-wtw-slangenset:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:panflex-wtw-slangenset:1.0.0","sha256":"1090251403576c524b04eeeeb22f15d4293d6f60e3a4bdb3ff425b0b8ed88670"},"openaecOnly":"d150-10-m"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:panflex-wtw-slangenset:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

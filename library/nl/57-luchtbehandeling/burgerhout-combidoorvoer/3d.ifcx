@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-combidoorvoer:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-combidoorvoer:1.0.0","sha256":"9baff8b1fe8da99748b115e888fbbaa4a5147c1a711a7141dbd5ca980cd9e2f0"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-combidoorvoer:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-combidoorvoer:1.0.0","sha256":"2619be53c187ad649e3ccc88bfc14691e654b8e480a82148ff6970df3778a8ce"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-combidoorvoer:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:material-properties:1.0.0"}],
   "schemas": {},
   "data": [

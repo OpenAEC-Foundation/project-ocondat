@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-lba-strook:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-lba-strook:1.0.0","sha256":"b74b8c74d02febbf76926c520618dbeae26c9b15d042395b27fed6438c9217be"},"openaecOnly":"lba34pla460"},
+  "header": {"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-lba-strook:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-lba-strook:1.0.0","sha256":"0aa8cd59b3e4ba4423e3d2a416f4f9f5ef1f2400a12357842773cf34ee9c257c"},"openaecOnly":"lba34pla460"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:bevestigingsmiddelen:rothoblaas-lba-strook:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

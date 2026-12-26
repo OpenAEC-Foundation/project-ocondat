@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:65-beveiliging:tourniquet-driepoot:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:65-beveiliging:tourniquet-driepoot:1.0.0","sha256":"fbc479fcf7b5c26b7bcfee7da14902880e3b456f1fe94102f9ff247ea21c5fab"}},
+  "header": {"id":"urn:openaec:library:nl:65-beveiliging:tourniquet-driepoot:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:65-beveiliging:tourniquet-driepoot:1.0.0","sha256":"97772df3ed3b29880b03087e283e42ab77e56e239c02e4fff7bbe882750b56e8"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:65-beveiliging:tourniquet-driepoot:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

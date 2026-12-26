@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:74-sanitair:inbouwframe-urinoir:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:inbouwframe-urinoir:1.0.0","sha256":"9791bd3bbfe7b389f3a5b8bf944228c6acf75998849b8422adde0f5f8bb2eae4"},"openaecOnly":"500x1120-standaard"},
+  "header": {"id":"urn:openaec:library:nl:74-sanitair:inbouwframe-urinoir:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:inbouwframe-urinoir:1.0.0","sha256":"034a96f921d89b945e1049a6db04aef276b0d0a6c0f9329d23a068146a4a4125"},"openaecOnly":"500x1120-standaard"},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:74-sanitair:inbouwframe-urinoir:1.0.0"}],
   "schemas": {},
   "data": [

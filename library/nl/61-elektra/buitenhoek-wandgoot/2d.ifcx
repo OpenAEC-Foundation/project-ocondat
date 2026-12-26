@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:61-elektra:buitenhoek-wandgoot:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:buitenhoek-wandgoot:1.0.0","sha256":"53514e89a2c9c3c9c11ef2303098d40d4d1e2016574d9a928572edf67a0f0099"}},
+  "header": {"id":"urn:openaec:library:nl:61-elektra:buitenhoek-wandgoot:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:buitenhoek-wandgoot:1.0.0","sha256":"ae751d782f6b8d7aea46d367d60fdd860e60c525d903909aade8afafb3c230b6"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:61-elektra:buitenhoek-wandgoot:1.0.0"}],
   "schemas": {},
   "data": [

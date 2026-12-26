@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-ovale-mof:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-ovale-mof:1.0.0","sha256":"f20e1e6404feef5c6dfb17ecbe5141ffb2b1c082ed2252149be6125f672307d6"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-ovale-mof:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-ovale-mof:1.0.0","sha256":"c3fb4a87ea8c5b72d840f805fb0a8dee6cc07ef8df013ff4c7127309893a3bd4"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-ovale-mof:1.0.0"},{"uri":"urn:openaec:library:nl:material-properties:1.0.0"}],
   "schemas": {},
   "data": [

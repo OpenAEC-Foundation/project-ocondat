@@ -209,10 +209,13 @@ export const NODE_TYPES = {
     inputs: { material: 'text' },
     run: ({ material }, id, type) => {
       if (!type.shape?.parts?.length) throw new Error(`Node "${id}": this type has no parts`);
+      // Parts of one name are numbered, so that each body has a path of its own in the model.
+      const times = new Map();
+      const numbered = (name) => { const n = (times.get(name) ?? 0) + 1; times.set(name, n); return type.shape.parts.filter((p) => p.id === name).length > 1 ? `${name}-${n}` : name; };
       return { solids: type.shape.parts.map(({ id: name, axis, from, length, loops, aim, move, material: own }) => {
         if (!(length > 0) || ![undefined, 'y', 'z'].includes(axis)) throw new Error(`Node "${id}": part "${name}" has no size`);
         const [outline, ...holes] = loops.map((loop) => loop.map(([x, y, bulge = 0]) => [x, y, bulge]));
-        return { kind: 'extrusion', id: `${id}-${name}`, material: own ?? material, x0: from, length, outline, ...(holes.length ? { holes } : {}), views: true, ...(axis === 'z' ? { axis } : axis ? { quarter: true } : {}), ...(aim ? { aim } : {}), ...(move ? { move } : {}) };
+        return { kind: 'extrusion', id: `${id}-${numbered(name)}`, material: own ?? material, x0: from, length, outline, ...(holes.length ? { holes } : {}), views: true, ...(axis === 'z' ? { axis } : axis ? { quarter: true } : {}), ...(aim ? { aim } : {}), ...(move ? { move } : {}) };
       }) };
     },
   },

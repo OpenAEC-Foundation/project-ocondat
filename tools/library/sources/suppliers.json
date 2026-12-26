@@ -92,6 +92,7 @@
   {"id": "panflex", "name": "Panflex", "url": "https://www.panflex.nl/", "families": [], "descriptions": {"nl": "Maker van buigzame ventilatieslangen en geluiddempers.", "en": "Maker of flexible ventilation hoses and silencers."}},
   {"id": "vent-axia", "name": "Vent-Axia", "url": "https://www.vent-axia.nl/", "families": [], "descriptions": {"nl": "Leverancier van ventilatiesystemen. In de bibliotheek staan de slangen, verdelers en ventielkasten.", "en": "Supplier of ventilation systems. The library holds the hoses, manifolds and valve plenums."}},
   {"id": "burgerhout", "name": "Burgerhout", "url": "https://burgerhout.nl/", "families": [], "descriptions": {"nl": "Maker van kanalen en doorvoeren voor ventilatie en rookgas.", "en": "Maker of ducts and terminals for ventilation and flue gas."}},
+  {"id": "mg", "name": "M&G", "url": "https://burgerhout.com/", "families": [], "descriptions": {"nl": "Maker van beugels en onderdelen voor ventilatie en rookgas. Burgerhout hoort bij dezelfde groep.", "en": "Maker of clamps and parts for ventilation and flue gas. Burgerhout is in the same group."}},
   {"id": "anjo", "name": "Anjo", "url": "https://anjo.nl/", "families": [], "descriptions": {"nl": "Maker van dakdoorvoeren en dakontluchtingen van aluminium.", "en": "Maker of aluminium roof outlets and vents."}}
  ]
 }

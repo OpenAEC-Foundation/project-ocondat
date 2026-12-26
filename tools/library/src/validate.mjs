@@ -41,6 +41,8 @@ export function checkFamily(family, document, materials) {
     check(!names.has(p.name), `parameter ${p.name} occurs twice`);
     names.add(p.name);
     check(UNITS.has(p.unit) || ['boolean', 'choice'].includes(p.kind), `parameter ${p.name} has unknown unit ${p.unit}`);
+    check(['length', 'number', 'integer', 'boolean', 'choice', 'text', 'list'].includes(p.kind), `parameter ${p.name} has unknown kind ${p.kind}`);
+    check(['nl', 'en'].every((language) => p.names?.some((n) => n.language === language && n.text)), `parameter ${p.name} needs a Dutch and an English name`);
   }
   for (const { parameter, expression } of family.formulas) {
     try {

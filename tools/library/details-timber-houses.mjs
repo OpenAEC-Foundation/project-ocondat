@@ -8,9 +8,10 @@ const W = 1600;
 const nth = (parts, wanted, group) => { const folder = wanted.split('/')[0]; const list = parts.filter((p) => p.ref.startsWith(`${folder}/`)); const at = list.findIndex((p) => p.ref.startsWith(wanted) && (!group || p.group === group)); return `${folder}-${at + 1}`; };
 
 function houseOf(system, kit) {
-  const { cores, flat, up, deep, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, WINDOW, AT_NIBS, screw, fixed, bolted, DOWN, LEFT, RIGHT, INSIDE, OUTSIDE, NOTES } = kit;
-  const { MASONRY: OWN, TIES, STRIP, FOOT, DRAINED, ROOFED, LATER, FLOATING, FLOAT, CHOICES, LOWER, CAVITY, FOOTED, weep, brick, slab, floating, foot, slope, flatRoof, tiled, verge, joists, HEAD, lowered } = kit.house;
+  const { cores, flat, up, deep, tape, tapeFlat, foil, foilFlat, across, line, zone, level, OVER, UNDER, PEIL, RAW, GRADE, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, revealFlat, WINDOW, OPENING, tie, AT_NIBS, screw, fixed, bolted, DOWN, LEFT, RIGHT, INSIDE, OUTSIDE, NOTES } = kit;
+  const { MASONRY: OWN, TIES: CAVITY_TIES, STRIP, FOOT, DRAINED, ROOFED, LATER, FLOATING, FLOAT, CHOICES, LOWER, CAVITY, FOOTED, weep, brick, slab, floating, foot, slope, flatRoof, tiled, verge, joists, HEAD, lowered } = kit.house;
   const H = system === 'hsb';
+  const TIES = H ? [`${CAVITY_TIES[0]} In een HSB-wand zitten ze met schroefdraad in de stijlen.`, `${CAVITY_TIES[1]} In a timber-frame wall they are screwed into the studs.`] : CAVITY_TIES;
   const pick = (hsb, clt) => (H ? hsb : clt);
   const SCREED = CHOICES.dekvloer;
   const SPLIT = [60, 60, 80, 100];
@@ -32,7 +33,9 @@ function houseOf(system, kit) {
   ], [up('structure', `clt-paneel/clt-${d}-5s`, 800 - d, y0, y1 - y0), gypsum(room(d), g0, g1 - g0)]));
   /** What runs on in front of the floors. */
   const skin = (y0, y1) => [...pick([up('board', 'plaat/multiplex-9', 961, y0, y1 - y0)], [up('insulation', 'isolatielaag/glaswol-170', 800, y0, y1 - y0)]), foil(OUTSIDE, 970, y0, y1 - y0)];
-  const ties = (...ys) => ys.map((y) => flat('connector', 'spouwanker/rvs-4', pick(955, 750), y, pick(105, 310)));
+  const ties = (...ys) => ys.map((y) => tied(pick(895, 755), y, 0));
+  /** A tie screwed into a stud, or driven into the panel through its insulation. */
+  const tied = (x, y, rotation) => tie(x, y, rotation, pick({ L: 160, disc: 0 }, {}));
   const skirting = (x, y, side = -1) => flat('finish', 'plaat/designplint-15', side < 0 ? x : x + 15, y, 120, { rotation: 90 });
   const strip = (x, y) => up('insulation', 'isolatielaag/steenwol-7', x, y, 90);
 
@@ -182,55 +185,49 @@ function houseOf(system, kit) {
     },
   ];
 
-  /* The opening: the frame stands at the front of the insulation, on a plywood strip. */
-  const packing = (y) => flat('timber', 'plaat/multiplex-18', pick(726, 800), y, pick(268, 194));
-  const jambs = (y, L, stone) => [reveal('gips', room(), 880, y, L), stone, beyond('frame', 'kozijnhout/stijl-67x114', 'left', 'y', 994, y === 618 ? 632 : 200, y === 618 ? 368 : 333, { mirror: true })];
-  const lintel = (window) => [
-    packing(600), ...pick([plate(618), flat('timber', 'houten-deel/38x235', 726, 656), flat('timber', 'houten-deel/38x235', 764, 656), insulated(802, 656, 159), ...wall(891, 1240, { head: false }).filter((p) => !['board', 'finish', 'foil'].includes(p.group)), up('board', 'plaat/osb-12', 714, 600, 640), foil(INSIDE, 726, 618, 622), gypsum(701.5, 587.5, 652.5)],
-      wall(600, 1240, { g0: 587.5 })), ...skin(618, 1240),
-    flat('structure', 'hoeklijn/100x100x10', 1000, 590), brick(1010, 600, 640), up('membrane', 'strook/epdm-2', 970, 618, 300), flat('membrane', 'strook/epdm-2', 970, 616, 30), ...(window ? [WINDOW.less(flat('finish', 'plaat/gips-12-5', bare(), 587.5, 936 - bare())), ...WINDOW.in(tapeFlat(936, 600))] : [flat('finish', 'plaat/gips-12-5', bare(), 587.5, 880 - bare()), tapeFlat(880, 600)]), ...ties(950),
+  /* The opening: a batten in the cavity closes it, and the frame bears on that. */
+  const AROUND = [pick(OPENING.framed, OPENING.cavity), OPENING.strips];
+  const lintel = () => [
+    ...pick([plate(605), flat('timber', 'houten-deel/38x235', 726, 643), flat('timber', 'houten-deel/38x235', 764, 643), insulated(802, 643, 159), ...wall(878, 1240, { head: false }).filter((p) => !['board', 'finish', 'foil'].includes(p.group)), up('board', 'plaat/osb-12', 714, 605, 635), foil(INSIDE, 726, 605, 635), gypsum(701.5, 592.5, 647.5)],
+      wall(600, 1240, { g0: 587.5 })), ...skin(pick(605, 650), 1240), ...OPENING.above(H), WINDOW.less(flat('finish', 'plaat/gips-12-5', bare(), pick(592.5, 587.5), 936 - bare())), ...ties(950),
   ];
   const HEADED = pick(['Boven de opening ligt een dubbele houten latei in het element, met isolatie ervoor.', 'A double timber lintel lies in the element above the opening, with insulation in front.'], ['Het CLT-paneel loopt boven de opening door en werkt als latei.', 'The CLT panel runs on above the opening and works as the lintel.']);
-  const ANGLE = ['De stalen hoeklijn draagt alleen het metselwerk en ligt aan weerszijden van de opening op. Maat en oplegging volgen uit een berekening.', 'The steel angle carries the brickwork only and bears on either side of the opening. Its size and bearing follow from a calculation.'];
-  const headed = (id, text, own, behind, name) => {
-    const window = id.startsWith('kozijn');
-    const parts = [...own, ...lintel(window)];
+  const headed = (id, text, own, name) => {
+    const parts = [...WINDOW.in(own), ...lintel()];
     return {
-      ...common, id, text, least: 110, breaks: ['bottom', 'top'], subject: 'opening', frame: [560, 300, 1240, 1160], parts, behind, ...(window ? { sizes: [WINDOW.size(440)] } : {}),
+      ...common, id, text, least: 110, breaks: ['bottom', 'top'], subject: 'opening', frame: [560, 300, 1240, 1160], parts, behind: WINDOW.behind(room(), [200, pick(392.5, 387.5)], [200, 333], [200, 410]), sizes: [WINDOW.size(440)],
       levels: [level('top', 'kozijnhout-1', ...name, { datum: true }), ...pick([UNDER(nth(parts, 'houten-deel/38x235') === 'houten-deel-1' ? 'houten-deel-2' : `houten-deel-${Number(nth(parts, 'houten-deel/38x235').split('-').pop()) + 1}`, 'latei', 'lintel')], [])],
-      buildUps: [FACADE(1050)], choices: { ...(window ? { negge: WINDOW.choice } : {}), ...THICK }, stretch: [{ ...WALL, at: pick(843, 860) }], notes: [OWN, BUILT, HEADED, ANGLE, TIES, ...(window ? [WINDOW.note] : []), ...STUDS, ...(id.startsWith('voordeur') ? [LATER] : [])],
+      buildUps: [FACADE(1050)], choices: { negge: WINDOW.choice, ...THICK }, stretch: [{ ...WALL, at: pick(843, 860) }], notes: [OWN, BUILT, HEADED, AROUND[0], OPENING.water, OPENING.lintel, WINDOW.note, TIES, ...STUDS, OPENING.source, ...(id.startsWith('voordeur') ? [LATER] : [])],
     };
   };
   const openings = [
     (() => {
       const parts = [
-        ...wall(0, pick(582, 600), { g1: 600, foot: false }), ...skin(0, 582), WINDOW.less(flat('timber', 'plaat/multiplex-18', pick(726, 800), 582, pick(304, 230))), WINDOW.less(flat('finish', 'plaat/multiplex-18', 670, 600, 266)), brick(1010, 0, 570),
-        ...WINDOW.in([flat('frame', 'kozijnhout/onderdorpel-67x114', 936, 600), up('glass', 'isolatieglas/hr-plus-plus-24', 963, 669, 331), up('frame', 'houten-deel/17x21', 942, 667)]), WINDOW.sill(), ...ties(300), ...WINDOW.in(tapeFlat(936, 600)),
+        ...wall(0, pick(595, 600), { foot: false }), ...skin(0, pick(595, 550)), ...OPENING.below(pick(null, 'hout')), WINDOW.less(flat('finish', 'plaat/multiplex-18', 670, pick(595, 600), 261)),
+        ...WINDOW.in([flat('frame', 'kozijnhout/onderdorpel-spouwlat-67x114', 936, 600), up('glass', 'isolatieglas/hr-plus-plus-24', 963, 669, 331), up('frame', 'houten-deel/17x21', 942, 667)]), ...ties(300),
       ];
       return {
         ...common, id: `kozijn-${system}-onderdorpel`, least: 110, breaks: ['bottom', 'top'], subject: 'opening', frame: [560, 60, 1240, 900], parts,
-        text: ['Houten kozijn met een negge van 60 mm, op een multiplex strook die de borstwering en de spouw afdekt.', 'Timber window with an outer reveal of 60 mm, on a plywood strip that covers the wall below and the cavity.'],
-        behind: WINDOW.behind(room(), [618, 382], [632, 368], [600, 400]), sizes: [WINDOW.size(760)], levels: [level('bottom', 'kozijnhout-1', 'ok. kozijn', 'u/s window', { datum: true }), OVER(nth(parts, 'plaat/multiplex-18', 'finish'), 'vensterbank', 'window board')],
-        buildUps: [FACADE(200)], choices: { negge: WINDOW.choice, ...THICK }, stretch: [{ ...WALL, at: pick(843, 860) }], notes: [OWN, BUILT, TIES, WINDOW.note, ...STUDS],
+        text: pick(['Houten kozijn met een negge van 60 mm, deels op het HSB-element en deels op een lat in de spouw.', 'Timber window with an outer reveal of 60 mm, partly on the timber-frame element and partly on a batten in the cavity.'], ['Houten kozijn met een negge van 60 mm op een massieve spouwlat, die met een stalen hoekanker aan het CLT vastzit.', 'Timber window with an outer reveal of 60 mm on a solid cavity batten, held to the CLT by a steel angle bracket.']),
+        behind: WINDOW.behind(room(), [618, 382], [632, 368], [580, 420]), sizes: [WINDOW.size(760)], levels: [level('bottom', 'kozijnhout-1', 'ok. kozijn', 'u/s window', { datum: true }), OVER(nth(parts, 'plaat/multiplex-18', 'finish'), 'vensterbank', 'window board')],
+        buildUps: [FACADE(200)], choices: { negge: WINDOW.choice, ...THICK }, stretch: [{ ...WALL, at: pick(843, 860) }], notes: [OWN, BUILT, ...AROUND, WINDOW.note, TIES, ...STUDS, OPENING.source],
       };
     })(),
-    headed(`kozijn-${system}-bovendorpel`, ['Een stalen hoeklijn draagt het metselwerk, met een waterkering boven het kozijn.', 'A steel angle carries the brickwork, with a damp-proof course above the window.'],
-      WINDOW.in([flat('frame', 'kozijnhout/bovendorpel-67x114', 936, 533), up('glass', 'isolatieglas/hr-plus-plus-24', 963, 200, 348, { values: { L: 348, rand: 1 } }), up('frame', 'houten-deel/17x21', 942, 533)]),
-      WINDOW.behind(room(), [200, 387.5], [200, 333], [200, 390]), ['bk. kozijn', 'top of window']),
-    headed(`voordeur-${system}-bovendorpel`, ['Bovendorpel van de voordeur, met een stalen hoeklijn onder het metselwerk; het deurblad draait naar binnen.', 'Head of the front door, with a steel angle below the brickwork; the leaf opens inwards.'],
-      [flat('frame', 'kozijnhout/bovendorpel-67x114', 880, 533), up('frame', 'deurblad/hout-54', 878, 200, 347)], jambs(200, 387.5, reveal('metselwerk', 994, 1110, 200, 390)), ['bk. kozijn', 'top of frame']),
+    headed(`kozijn-${system}-bovendorpel`, ['Een latei van hoekstaal draagt het metselwerk. De waterkering loopt vanaf de wand over de spouwlat en onder de latei door naar buiten.', 'An angle lintel carries the brickwork. The damp-proof course runs from the wall over the batten and out below the lintel.'],
+      [flat('frame', 'kozijnhout/bovendorpel-spouwlat-67x114', 936, 533), up('glass', 'isolatieglas/hr-plus-plus-24', 963, 200, 348, { values: { L: 348, rand: 1 } }), up('frame', 'houten-deel/17x21', 942, 533)], ['bk. kozijn', 'top of window']),
+    headed(`voordeur-${system}-bovendorpel`, ['Bovendorpel van de voordeur, met dezelfde spouwlat, waterkering en latei als bij een raam. Het deurblad draait naar binnen en sluit tegen de sponning.', 'Head of the front door, with the same batten, damp-proof course and lintel as a window. The leaf opens inwards and closes against the rebate.'],
+      [flat('frame', 'kozijnhout/bovendorpel-deur-67x114', 936, 533), up('frame', 'deurblad/hout-54', 936, 200, 347)], ['bk. kozijn', 'top of frame']),
     {
       ...common, id: `kozijn-${system}-stijl`, plane: 'horizontal', breaks: ['left', 'right'], subject: 'opening', frame: [0, -50, 840, 460],
-      text: ['Horizontale doorsnede over de stijl met een negge van 60 mm; multiplex en PIR sluiten de spouw af.', 'Horizontal section through the jamb with an outer reveal of 60 mm; plywood and PIR close the cavity.'],
+      text: pick(['Horizontale doorsnede over de stijl met een negge van 60 mm. Een lat in de spouw sluit de aansluiting op het HSB-element af.', 'Horizontal section through the jamb with an outer reveal of 60 mm. A batten in the cavity closes the joint with the timber-frame element.'], ['Horizontale doorsnede over de stijl met een negge van 60 mm. Een massieve spouwlat sluit de isolatie af en houdt het kozijn vast.', 'Horizontal section through the jamb with an outer reveal of 60 mm. A solid batten closes the insulation and holds the frame.']),
       parts: [
-        ...WINDOW.jamb(...pick([396, 384], [410])),
         ...pick([
-          flat('timber', 'houten-deel/38x235', 288, 149), flat('timber', 'houten-deel/38x235', 326, 149), flat('insulation', 'isolatielaag/glaswol-235', 364, 149, 536), flat('board', 'plaat/multiplex-9', 288, 140, 612), flat('board', 'plaat/osb-12', 270, 384, 630), foilFlat(INSIDE, 288, 384, 612), flat('finish', 'plaat/gips-12-5', 257.5, 396, 642.5),
-        ], [flat('insulation', 'isolatielaag/glaswol-170', 288, 140, 612), flat('structure', 'clt-paneel/clt-100-5s', 270, 310, 630), flat('finish', 'plaat/gips-12-5', 257.5, 410, 642.5)]),
-        foilFlat(OUTSIDE, 288, 140, 612), ...[450, 750].map((x) => up('connector', 'spouwanker/rvs-4', x, 50, pick(105, 310))),
+          flat('timber', 'houten-deel/38x235', 275, 149), flat('timber', 'houten-deel/38x235', 313, 149), flat('insulation', 'isolatielaag/glaswol-235', 351, 149, 380), flat('timber', 'houten-deel/38x235', 731, 149), flat('insulation', 'isolatielaag/glaswol-235', 769, 149, 131), flat('board', 'plaat/multiplex-9', 275, 140, 625), flat('board', 'plaat/osb-12', 275, 384, 625), foilFlat(INSIDE, 275, 384, 625), flat('finish', 'plaat/gips-12-5', 262.5, 396, 637.5),
+        ], [flat('insulation', 'isolatielaag/glaswol-170', 320, 140, 580), flat('structure', 'clt-paneel/clt-100-5s', 270, 310, 630), flat('finish', 'plaat/gips-12-5', 257.5, 410, 642.5)]),
+        foilFlat(OUTSIDE, pick(275, 320), 140, pick(625, 580)), ...WINDOW.jamb(...pick([262.5, 396], [257.5, 410]), OPENING.beside(pick(null, 'hout'))), ...[pick(332, 450), 750].map((x) => tied(x, pick(215, 355), 270)),
       ],
-      behind: WINDOW.jambBehind(), sizes: [WINDOW.jambSize],
-      buildUps: [line('gevel', ['Gevel', 'Facade'], [600, 500], [600, -80])], choices: { negge: WINDOW.choice, ...THICK }, stretch: [{ ...WALL, axis: 'y', at: pick(320, 260) }], notes: [OWN, BUILT, TIES, WINDOW.note],
+      behind: WINDOW.jambBehind(pick(262.5, 257.5)), sizes: [WINDOW.jambSize],
+      buildUps: [line('gevel', ['Gevel', 'Facade'], [600, 500], [600, -80])], choices: { negge: WINDOW.choice, ...THICK }, stretch: [{ ...WALL, axis: 'y', at: pick(320, 260) }], notes: [OWN, BUILT, ...AROUND, WINDOW.note, TIES, OPENING.source],
     },
   ];
 
@@ -248,7 +245,7 @@ function houseOf(system, kit) {
         ], [
           up('insulation', 'isolatielaag/glaswol-170', 140, 140, 760), flat('insulation', 'isolatielaag/glaswol-170', 310, 140, 590), up('structure', 'clt-paneel/clt-100-5s', 310, 310, 590), flat('structure', 'clt-paneel/clt-100-5s', 410, 310, 490), up('finish', 'plaat/gips-12-5', 410, 410, 490), flat('finish', 'plaat/gips-12-5', 422.5, 410, 477.5), screw('8x240', 310, 360, RIGHT), tape(410, 410),
         ]),
-        foil(OUTSIDE, 140, 140, 760), foilFlat(OUTSIDE, 140, 140, 760), up('connector', 'spouwanker/rvs-4', 560, 50, pick(105, 310)), flat('connector', 'spouwanker/rvs-4', 50, 560, pick(105, 310)),
+        foil(OUTSIDE, 140, 140, 760), foilFlat(OUTSIDE, 140, 140, 760), tied(pick(365, 560), pick(215, 355), 270), tied(pick(215, 355), pick(403, 560), 180),
       ],
       buildUps: [line('gevel', ['Gevel', 'Facade'], [700, 700], [700, -50])],
       heat: {
@@ -264,12 +261,12 @@ function houseOf(system, kit) {
       parts: [
         flat('cladding', 'steenlaag/baksteen-100', 0, 500, 500), up('cladding', 'steenlaag/baksteen-100', 500, 0, 600),
         ...pick([
-          flat('board', 'plaat/multiplex-9', 0, 640, 649), up('board', 'plaat/multiplex-9', 640, 0, 640), flat('insulation', 'isolatielaag/glaswol-235', 0, 649, 611), flat('timber', 'houten-deel/38x235', 611, 649), flat('timber', 'houten-deel/38x235', 649, 649), flat('insulation', 'isolatielaag/glaswol-235', 687, 649, 159), flat('timber', 'houten-deel/38x235', 846, 649),
-          up('insulation', 'isolatielaag/glaswol-235', 649, 0, 611), up('timber', 'houten-deel/38x235', 649, 611), up('board', 'plaat/osb-12', 884, 0, 896), flat('board', 'plaat/osb-12', 0, 884, 884), foil(INSIDE, 884, 0, 884), foilFlat(INSIDE, 0, 884, 884), up('finish', 'plaat/gips-12-5', 896, 0, 908.5), flat('finish', 'plaat/gips-12-5', 0, 896, 896),
+          flat('board', 'plaat/multiplex-9', 0, 640, 649), up('board', 'plaat/multiplex-9', 640, 0, 640), flat('insulation', 'isolatielaag/glaswol-235', 0, 649, 231), flat('timber', 'houten-deel/38x235', 231, 649), flat('insulation', 'isolatielaag/glaswol-235', 269, 649, 342), flat('timber', 'houten-deel/38x235', 611, 649), flat('timber', 'houten-deel/38x235', 649, 649), flat('insulation', 'isolatielaag/glaswol-235', 687, 649, 159), flat('timber', 'houten-deel/38x235', 846, 649),
+          up('insulation', 'isolatielaag/glaswol-235', 649, 0, 231), up('timber', 'houten-deel/38x235', 649, 231), up('insulation', 'isolatielaag/glaswol-235', 649, 269, 342), up('timber', 'houten-deel/38x235', 649, 611), up('board', 'plaat/osb-12', 884, 0, 896), flat('board', 'plaat/osb-12', 0, 884, 884), foil(INSIDE, 884, 0, 884), foilFlat(INSIDE, 0, 884, 884), up('finish', 'plaat/gips-12-5', 896, 0, 908.5), flat('finish', 'plaat/gips-12-5', 0, 896, 896),
         ], [
           flat('insulation', 'isolatielaag/glaswol-170', 0, 640, 640), up('insulation', 'isolatielaag/glaswol-170', 640, 0, 810), flat('structure', 'clt-paneel/clt-100-5s', 0, 810, 910), up('structure', 'clt-paneel/clt-100-5s', 810, 0, 810), flat('finish', 'plaat/gips-12-5', 0, 910, 922.5), up('finish', 'plaat/gips-12-5', 910, 0, 910), screw('8x240', 860, 910, DOWN), tape(910, 810),
         ]),
-        foil(OUTSIDE, 640, 0, 640), foilFlat(OUTSIDE, 0, 640, 640), up('connector', 'spouwanker/rvs-4', 250, 550, pick(105, 310)), flat('connector', 'spouwanker/rvs-4', 550, 250, pick(105, 310)),
+        foil(OUTSIDE, 640, 0, 640), foilFlat(OUTSIDE, 0, 640, 640), tied(250, pick(715, 855), 270), tied(pick(715, 855), 250, 180),
       ],
       buildUps: [line('gevel', ['Gevel', 'Facade'], [350, 980], [350, 440])], choices: THICK, stretch: round(TURN[1]), notes: [OWN, BUILT, TIES, FIXINGS, LATER],
     },
@@ -357,15 +354,14 @@ function houseOf(system, kit) {
       const parts = [
         flat('structure', 'staalprofiel/hea200', 650, b), ...floor(100, false).filter((p) => !(p.ref.startsWith('lat/') || p.ref === 'plaat/gips-12-5')), ...floating(0, 700, room() - 7, 'steenwol', true), strip(room() - 7, 700), ...wall(pick(700, 640), 1300, { head: false }), skirting(room(), 790),
         flat('finish', 'plaat/gips-12-5', 0, 297.5 + r, 1700), ...lowered(310 + r, pick(447, 440), pick('lat/panlat-22', 'lat/tengel-25')), flat('timber', 'houten-deel/38x185', 860, 310 + r), flat('board', 'plaat/multiplex-18', 800, 495 + r, 900), foilFlat('dampremmend', 800, 513 + r, 900), ...skin(513 + r, 1300), flat('insulation', 'isolatielaag/pir-160', 970, 513 + r, 730),
-        flat('structure', 'hoeklijn/100x100x10', 1000, 700), brick(1010, 710, 590), ...ties(1050), flat('membrane', 'strook/bitumen-5', 970, 673 + r, 730), up('membrane', 'strook/bitumen-5', 1110, 678 + r, 170 - r), up('membrane', 'strook/lood-2', 1115, 780, 90), flat('membrane', 'strook/lood-2', 1060, 870, 57),
-        up('membrane', 'strook/epdm-2', 970, 712, 300), flat('membrane', 'strook/epdm-2', 970, 710, 140), tape(pick(726, 700), pick(700, 640)),
+        flat('membrane', 'strook/bitumen-5', 970, 673 + r, 730), ...OPENING.abutment(H, 678 + r), ...ties(1175), tape(pick(726, 700), pick(700, 640)),
       ];
       return {
         ...common, id: `aanbouw-${system}-doorbraak`, breaks: ['left', 'right', 'top'], subject: 'roof', frame: [60, 140, 1560, 1240], parts, behind: [joists(898, 310 + r, 802)],
         text: ['Een stalen ligger vangt vloer en binnenblad op en een hoeklijn het metselwerk; dakisolatie en gevelisolatie sluiten op elkaar aan.', 'A steel beam carries floor and inner leaf and an angle the brickwork; the insulation of roof and facade meets.'],
         levels: [PEIL('dekvloer-1'), UNDER('staalprofiel-1', 'ligger', 'beam'), OVER(nth(parts, 'strook/bitumen'), 'dakbedekking', 'roofing')],
         buildUps: [FACADE(1120), line('dak', ['Dak van de aanbouw', 'Roof of the extension'], [1400, 180], [1400, 700])], choices: THICK, stretch: [{ ...WALL, at: 905 }],
-        notes: [OWN, BUILT, TIES, LATER, ['Ligger, hoeklijn en brandwerende bekleding volgen uit een berekening. Stut de gevel voordat de doorbraak wordt gemaakt.', 'Beam, angle and fire protection follow from a calculation. Prop the facade before the opening is made.']],
+        notes: [OWN, BUILT, OPENING.outlet, TIES, LATER, ['Ligger, hoeklijn en brandwerende bekleding volgen uit een berekening. Stut de gevel voordat de doorbraak wordt gemaakt.', 'Beam, angle and fire protection follow from a calculation. Prop the facade before the opening is made.']],
       };
     })(),
     (() => {

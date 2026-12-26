@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-instort-verloop-haaks:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-instort-verloop-haaks:1.0.0","sha256":"08ec9ee9a6a665f73a2ff5bd75b3dc3cb15faeb3d26e68cf51e40ef91e41e2f3"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-instort-verloop-haaks:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-instort-verloop-haaks:1.0.0","sha256":"0978095596069a4a1b48bf7dfb56ec00954a2a6d775bb10575a2710f6be8704c"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:spiraliet-instort-verloop-haaks:1.0.0"}],
   "schemas": {},
   "data": [

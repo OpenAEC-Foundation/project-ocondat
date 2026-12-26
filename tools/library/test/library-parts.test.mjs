@@ -36,7 +36,10 @@ test('every mesh is closed and faces outwards', () => {
 });
 
 test('a tapered pad has the volume of a cut-off pyramid', () => {
-  near(volume(solidsOf('poer-trapezium', '500-250-650')), (650 / 3) * (500 ** 2 + 250 ** 2 + 500 * 250));
+  // It stands on a plinth of 40 mm with straight sides, and its upper edge is eased a little.
+  const concrete = solidsOf('poer-trapezium', '500-250-650').filter((s) => s.material === 'beton');
+  const wanted = 500 ** 2 * 40 + (610 / 3) * (500 ** 2 + 250 ** 2 + 500 * 250);
+  assert.ok(Math.abs(volume(concrete) / wanted - 1) < 0.02, `${volume(concrete)} is not ${wanted}`);
 });
 
 test('a flight climbs its risers, and its top is level with the landing', () => {
@@ -63,7 +66,8 @@ test('a part that is seen is drawn from the front with its plan below it', () =>
   const front = lines.filter((l) => l.view === 'front').flatMap((l) => l.outline.map((p) => p[1]));
   const plan = lines.filter((l) => !l.view).flatMap((l) => l.outline.map((p) => p[1]));
   assert.ok(front.length && plan.length);
-  near(Math.max(...front) - Math.min(...front), 650);
+  // The pad of 650 mm with the anchor and the levelling plate on it.
+  near(Math.max(...front) - Math.min(...front), 746);
   assert.ok(Math.max(...plan) < Math.min(...front));
 });
 

@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:74-sanitair:dubbele-wastafel:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:dubbele-wastafel:1.0.0","sha256":"5a54a2f984fd2e1507e98aa7fe6e1f33a2fbf4fcc6630cdc38d748e5b14714b1"},"openaecOnly":"1300x460"},
+  "header": {"id":"urn:openaec:library:nl:74-sanitair:dubbele-wastafel:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:dubbele-wastafel:1.0.0","sha256":"7fb0aff170b002d7573f13912880203c34f18c7850a3aaea8563d43a0cd54008"},"openaecOnly":"1300x460"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:74-sanitair:dubbele-wastafel:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

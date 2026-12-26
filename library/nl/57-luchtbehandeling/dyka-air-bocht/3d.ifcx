@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-bocht:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-bocht:1.0.0","sha256":"8814c05e14ccdf95636701f86c696bbabc7ae5757b376208d4fddfe6a1b3da86"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-bocht:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-bocht:1.0.0","sha256":"19d18465a28c7387a7c85b46d4dd5d38e67ece5ef6a74b12747d5682f2cb0b23"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:dyka-air-bocht:1.0.0"},{"uri":"urn:openaec:library:nl:material-properties:1.0.0"}],
   "schemas": {},
   "data": [

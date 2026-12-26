@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:62-krachtstroom:drukknop:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:62-krachtstroom:drukknop:1.0.0","sha256":"2ffae25f4c3e441151bafd64c0670bf1f060300777fd02a72ad23641ca69c12d"}},
+  "header": {"id":"urn:openaec:library:nl:62-krachtstroom:drukknop:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:62-krachtstroom:drukknop:1.0.0","sha256":"e1511d808c82d2fa284891a1b174e20e7fc61a8bc4b46c126124fee66195dc58"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:62-krachtstroom:drukknop:1.0.0"}],
   "schemas": {},
   "data": [

@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:61-elektra:minigoot:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:minigoot:1.0.0","sha256":"772489288344af43167db7c37ba6531d291b6c104dc47d844376de0c8dd5a430"}},
+  "header": {"id":"urn:openaec:library:nl:61-elektra:minigoot:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:minigoot:1.0.0","sha256":"dfa9d071c9abb333826a9473e8392567464aa3ae215a45516901162510db4acf"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:61-elektra:minigoot:1.0.0"}],
   "schemas": {},
   "data": [

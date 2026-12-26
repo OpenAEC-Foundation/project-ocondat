@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-air-excellent-koppelstuk:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-air-excellent-koppelstuk:1.0.0","sha256":"bdd5b539888eb774b0c4e62e2f2a62596efe0065794530c373c8e0d2658814f5"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-air-excellent-koppelstuk:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-air-excellent-koppelstuk:1.0.0","sha256":"4dea83f8cd42b9b7a3e005e89a32b853aa58a61227cc56d9045425c34a6159b5"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-air-excellent-koppelstuk:1.0.0"}],
   "schemas": {},
   "data": [

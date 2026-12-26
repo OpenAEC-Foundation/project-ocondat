@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:61-elektra:instortdoos-vloer:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:instortdoos-vloer:1.0.0","sha256":"5c83ef481b7b89a74da3e7d045efe89d4226d6574321507a6f39f636f6a50273"}},
+  "header": {"id":"urn:openaec:library:nl:61-elektra:instortdoos-vloer:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:instortdoos-vloer:1.0.0","sha256":"20744a5ae32c9261165e576aabc90d2f09f9cae907162c70c40f65c239a68e12"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:61-elektra:instortdoos-vloer:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

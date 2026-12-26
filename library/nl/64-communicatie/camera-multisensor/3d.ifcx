@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:64-communicatie:camera-multisensor:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:64-communicatie:camera-multisensor:1.0.0","sha256":"8824452cf5b13a4378872f651d482ba7976b5d33858d98e54315c756cdb5eaaa"}},
+  "header": {"id":"urn:openaec:library:nl:64-communicatie:camera-multisensor:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:64-communicatie:camera-multisensor:1.0.0","sha256":"c9a23ac6d3daae896ee32ead9d846ec575ded57f8c9a51211258b892b448d4db"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:64-communicatie:camera-multisensor:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

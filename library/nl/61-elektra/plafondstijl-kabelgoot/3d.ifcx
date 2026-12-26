@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:61-elektra:plafondstijl-kabelgoot:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:plafondstijl-kabelgoot:1.0.0","sha256":"4658aed59295d5eb5645413c0fa0c44b24c55742203492e80c57aeade538e600"}},
+  "header": {"id":"urn:openaec:library:nl:61-elektra:plafondstijl-kabelgoot:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:61-elektra:plafondstijl-kabelgoot:1.0.0","sha256":"efb90e13ae3923a5a281215df8230904c402d616c5dc61af811e40c133119baa"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:61-elektra:plafondstijl-kabelgoot:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

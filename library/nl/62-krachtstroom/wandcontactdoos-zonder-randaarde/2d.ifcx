@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:62-krachtstroom:wandcontactdoos-zonder-randaarde:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:62-krachtstroom:wandcontactdoos-zonder-randaarde:1.0.0","sha256":"9addd1af9662f52f1539bf8b8dd634ae635e647e06d2a4decb1468204e0682ea"}},
+  "header": {"id":"urn:openaec:library:nl:62-krachtstroom:wandcontactdoos-zonder-randaarde:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:62-krachtstroom:wandcontactdoos-zonder-randaarde:1.0.0","sha256":"5fac347bf729afea7cf345f4febcdd12d9678938f9e87498b0b4e84b2efbd1c8"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:62-krachtstroom:wandcontactdoos-zonder-randaarde:1.0.0"}],
   "schemas": {},
   "data": [

@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:64-communicatie:deurintercom-paneel:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:64-communicatie:deurintercom-paneel:1.0.0","sha256":"3e2e1468c1e520e53f8f400172b35149f4bb4485e92041741d1da26fcccf42a5"},"openaecOnly":"deurintercom-4-knoppen-met-camera"},
+  "header": {"id":"urn:openaec:library:nl:64-communicatie:deurintercom-paneel:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:64-communicatie:deurintercom-paneel:1.0.0","sha256":"2d55bae4c9268e60b090533306bf25aa4b97de00dfa1474d835e332d702efd33"},"openaecOnly":"deurintercom-4-knoppen-met-camera"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:64-communicatie:deurintercom-paneel:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

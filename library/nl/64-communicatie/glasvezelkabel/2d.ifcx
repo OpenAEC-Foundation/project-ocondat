@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:64-communicatie:glasvezelkabel:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:64-communicatie:glasvezelkabel:1.0.0","sha256":"a57789b7eb625fe92bab4ad015b3ca7d989ef3538d17dd522d865e1898899901"},"openaecOnly":"os2-72"},
+  "header": {"id":"urn:openaec:library:nl:64-communicatie:glasvezelkabel:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:64-communicatie:glasvezelkabel:1.0.0","sha256":"bbbeac0063d0aea6dcc20fec75bb338e8311723a486c17254523e86acb6d96ad"},"openaecOnly":"os2-72"},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:64-communicatie:glasvezelkabel:1.0.0"}],
   "schemas": {},
   "data": [

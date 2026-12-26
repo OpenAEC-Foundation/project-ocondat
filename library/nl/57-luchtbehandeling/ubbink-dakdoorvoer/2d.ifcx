@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-dakdoorvoer:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-dakdoorvoer:1.0.0","sha256":"c5eac59f75006eedbf522ed715fae9534754b6335842eb74351b71959a56c17c"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-dakdoorvoer:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-dakdoorvoer:1.0.0","sha256":"898d68c89fe34855a530c6af3e8b3f95509792e3f87b8380e0809c3771583e1c"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:ubbink-dakdoorvoer:1.0.0"}],
   "schemas": {},
   "data": [

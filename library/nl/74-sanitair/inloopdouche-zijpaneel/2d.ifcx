@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:74-sanitair:inloopdouche-zijpaneel:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:inloopdouche-zijpaneel:1.0.0","sha256":"3288bd310271d86cd32aa624530d90f8ab9ad4918a41c5008283cb3480623977"},"openaecOnly":"900x300-met-roeden"},
+  "header": {"id":"urn:openaec:library:nl:74-sanitair:inloopdouche-zijpaneel:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:74-sanitair:inloopdouche-zijpaneel:1.0.0","sha256":"afd50bb2d2f50acd1f579b55cdf46dfd6a7f3b3748bc4910db1fd010a90f7cfe"},"openaecOnly":"900x300-met-roeden"},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:74-sanitair:inloopdouche-zijpaneel:1.0.0"}],
   "schemas": {},
   "data": [

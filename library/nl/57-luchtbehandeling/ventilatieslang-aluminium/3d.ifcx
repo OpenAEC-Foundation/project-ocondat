@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:ventilatieslang-aluminium:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:ventilatieslang-aluminium:1.0.0","sha256":"d158aaffc015f721b37a9e1a8b44ff3733dff4ce03978d217fab0417d4575444"},"openaecOnly":"d160-aluminium"},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:ventilatieslang-aluminium:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:ventilatieslang-aluminium:1.0.0","sha256":"ced20bcbc439ad5e688fbad45682c387fe150742acfdaa029252f76af8efe7aa"},"openaecOnly":"d160-aluminium"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:ventilatieslang-aluminium:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

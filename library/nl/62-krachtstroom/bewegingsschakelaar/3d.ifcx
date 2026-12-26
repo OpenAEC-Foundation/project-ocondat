@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:62-krachtstroom:bewegingsschakelaar:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:62-krachtstroom:bewegingsschakelaar:1.0.0","sha256":"640c2d771c1f129de640aae5c53e4c3c4de617d6457397de38a2f657b3d01490"}},
+  "header": {"id":"urn:openaec:library:nl:62-krachtstroom:bewegingsschakelaar:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:62-krachtstroom:bewegingsschakelaar:1.0.0","sha256":"376d59631c567d2c31a2923d25c6baeb392574ef339a1ab181f260d947f84d0a"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:62-krachtstroom:bewegingsschakelaar:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

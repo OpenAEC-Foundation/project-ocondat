@@ -5,14 +5,16 @@ import { loadLibrary } from '../build.mjs';
 import { SYSTEMS } from '../housing-places.mjs';
 import { compose, vary } from '../src/detail.mjs';
 import { FLOORS } from '../details-renovation.mjs';
-import { FLOOR_NAMES, SYSTEM_NAMES, wordsOf } from '../src/sheet.mjs';
+import { APARTMENT_SYSTEMS } from '../details-apartments.mjs';
+import { APARTMENT_NAMES, FLOOR_NAMES, SYSTEM_NAMES, axisOf, wordsOf } from '../src/sheet.mjs';
 
 const library = loadLibrary();
 const families = new Map(library.families.map((f) => [f.family.path, f.family]));
 const placed = library.details.map((d) => d.detail).filter((d) => d.place);
 const housing = placed.filter((d) => SYSTEMS.includes(d.systems[0].system));
 const halls = placed.filter((d) => d.number.startsWith('H-'));
-const renovation = placed.filter((d) => !housing.includes(d) && !halls.includes(d) && !d.number.startsWith('R-'));
+const flats = placed.filter((d) => APARTMENT_SYSTEMS.includes(d.systems[0].system));
+const renovation = placed.filter((d) => ![housing, halls, flats].some((list) => list.includes(d)) && !d.number.startsWith('R-'));
 const fixed = (detail, system) => Object.fromEntries((detail.systems.find((s) => s.system === system).values ?? []).map((v) => [v.parameter, v.number]));
 const partsIn = (place, system) => {
   const detail = housing.find((d) => d.place === place && d.systems.some((s) => s.system === system));
@@ -49,6 +51,26 @@ test('a hall is built of what its roof and facade ask for', () => {
     if (d.facade) assert.deepEqual([uses(d, 'sandwichpaneel/types/gevel-'), uses(d, 'binnendoos')], [d.facade === 'sandwich', d.facade === 'binnendoos'], d.id);
     if (d.roof) assert.deepEqual([uses(d, 'dakplaat/types/langs-35') || uses(d, 'dakplaatgolf/types/dwars-35'), uses(d, 'dakplaat/types/langs-106') || uses(d, 'dakplaatgolf/types/dwars-106')], [d.roof === 'hellend', d.roof === 'plat'], d.id);
     if (d.roof === 'plat') assert.ok(!uses(d, 'spantligger/') && !uses(d, 'dakgoot/') && !uses(d, 'gordinglengte/types/c200'), d.id);
+  }
+});
+
+test('an apartment building has details of its own in both building systems', () => {
+  assert.deepEqual([Object.keys(APARTMENT_NAMES.nl), Object.keys(APARTMENT_NAMES.en)], [APARTMENT_SYSTEMS, APARTMENT_SYSTEMS]);
+  assert.deepEqual(APARTMENT_SYSTEMS.map((system) => flats.filter((d) => d.systems[0].system === system).length), [11, 15]);
+  assert.equal(new Set(flats.map((d) => d.number)).size, flats.length);
+  // Every detail belongs to a building, so that the reader can find it.
+  assert.equal(placed.length, library.details.length);
+  assert.deepEqual(flats.filter((d) => d.systems.length > 1 || d.place !== d.id), []);
+});
+
+test('an inner leaf that bears nothing stays clear of the floor above it and has no grid line', () => {
+  for (const d of flats.filter((f) => f.systems[0].system === 'stapelbouw' && f.plane !== 'horizontal')) {
+    const parts = compose(d, families);
+    const loose = parts.filter((p) => p.component.bearing === false);
+    const slab = parts.find((p) => p.component.type.endsWith('/betonlaag/types/breedplaat-60'));
+    // Below the floor ten millimetres stay free; above it the leaf stands on the floor.
+    for (const p of loose) { const [y, top] = [p.component.position[1], p.component.position[1] + p.component.values.L]; assert.ok(top <= slab.component.position[1] - 10 || y >= slab.component.position[1] + 60, `${d.id}: ${p.component.id}`); }
+    assert.equal(axisOf({ ...d, style: 'structural' }, parts) === null, loose.length > 0 || d.number === 'D-208', d.id);
   }
 });
 

@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:textielkanaal-halfrond:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:textielkanaal-halfrond:1.0.0","sha256":"828cf54ef7b9b7f0dfafd1f2509b1a4f066831625cb7d55e7c78868604c2c6d4"},"openaecOnly":"d500-doekgrijs"},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:textielkanaal-halfrond:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:textielkanaal-halfrond:1.0.0","sha256":"530254f7189a0916d46a6bec75653e4b1b72c51257121ffa18554fe2716f76e2"},"openaecOnly":"d500-doekgrijs"},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:textielkanaal-halfrond:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

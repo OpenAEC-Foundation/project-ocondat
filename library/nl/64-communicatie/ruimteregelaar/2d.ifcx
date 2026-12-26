@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:64-communicatie:ruimteregelaar:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:64-communicatie:ruimteregelaar:1.0.0","sha256":"72108d279b973a0372df09a90d8be835fac8cf9ba2ebe38490123d31865cdbc6"}},
+  "header": {"id":"urn:openaec:library:nl:64-communicatie:ruimteregelaar:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:64-communicatie:ruimteregelaar:1.0.0","sha256":"455a8078ea72d690cb63cc67deefad5d5a9d46a4b3798b0ee1f498457c3abe88"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:64-communicatie:ruimteregelaar:1.0.0"}],
   "schemas": {},
   "data": [

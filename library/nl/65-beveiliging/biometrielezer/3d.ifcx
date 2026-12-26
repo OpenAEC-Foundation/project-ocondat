@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:65-beveiliging:biometrielezer:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:65-beveiliging:biometrielezer:1.0.0","sha256":"a9e7148a64b499bdf8f3b4d18e62fa8eb2d8016cc3eb1ff0faac684ae61ec6b0"}},
+  "header": {"id":"urn:openaec:library:nl:65-beveiliging:biometrielezer:1.0.0:3d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:65-beveiliging:biometrielezer:1.0.0","sha256":"85655b5f276d406473dd97f102203d0d8ba99e84e4e4f440c07daca966a02df0"}},
   "imports": [{"uri":"ifc"},{"uri":"usd"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:65-beveiliging:biometrielezer:1.0.0"},{"uri":"urn:openaec:library:nl:common-materials:1.0.0"},{"uri":"urn:openaec:library:nl:materials:1.0.0"}],
   "schemas": {},
   "data": [

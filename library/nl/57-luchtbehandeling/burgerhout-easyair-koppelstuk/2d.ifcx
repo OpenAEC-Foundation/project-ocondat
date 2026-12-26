@@ -1,5 +1,5 @@
 {
-  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-easyair-koppelstuk:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-easyair-koppelstuk:1.0.0","sha256":"7082626a3528f4df8b60c8c2a92072a3fb54632c07b242c4726fccde0ed9c401"}},
+  "header": {"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-easyair-koppelstuk:1.0.0:2d","ifcxVersion":"ifcx_alpha","dataVersion":"1.0.0","author":"OpenAEC Foundation","timestamp":"2026-12-23T00:00:00Z","openaecDerivedFrom":{"id":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-easyair-koppelstuk:1.0.0","sha256":"8bbc8713d8d770cf6386f31be47e81a5abb57fcd9a1da6cf8835d1c0a47b0eca"}},
   "imports": [{"uri":"urn:example:ifccad:0.1.0"},{"uri":"urn:openaec:library:schema:0.1.0"},{"uri":"urn:openaec:library:nl:57-luchtbehandeling:burgerhout-easyair-koppelstuk:1.0.0"}],
   "schemas": {},
   "data": [
