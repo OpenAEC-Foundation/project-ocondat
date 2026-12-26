@@ -1,7 +1,7 @@
 // Puts the library in one project folder for the IFCX Explorer check:
-//   node tools/library/package.mjs <new-folder> <folder-with-ifcx-explorer> [2d|3d|2d-1..2d-4|3d-1..3d-4]
+//   node tools/library/package.mjs <new-folder> <folder-with-ifcx-explorer> [2d|3d|2d-1..2d-6|3d-1..3d-6]
 // A project holds at most 2048 documents. The library has more, so check it in parts:
-// the drawings (2d) and the models (3d), each in quarters (-1 to -4); all hold all the sources.
+// the drawings (2d) and the models (3d), each in sixths (-1 to -6); all hold all the sources.
 // The IFC, USD and IFCCAD schemas come from that checkout; they are not copied
 // into this repository.
 import { createHash } from 'node:crypto';
@@ -12,8 +12,8 @@ import { header, serialize } from './src/ifcx.mjs';
 
 const [target, explorer, part] = process.argv.slice(2);
 if (!target || !explorer) throw new Error('Usage: package.mjs <new-folder> <folder-with-ifcx-explorer>');
-const [, kind, turn] = /^([23]d)(?:-([1-4]))?$/.exec(part ?? '') ?? [];
-if (part && !kind) throw new Error('The part is 2d or 3d, with -1 to -4 for a quarter of it');
+const [, kind, turn] = /^([23]d)(?:-([1-6]))?$/.exec(part ?? '') ?? [];
+if (part && !kind) throw new Error('The part is 2d or 3d, with -1 to -6 for a sixth of it');
 if (existsSync(target)) throw new Error(`${target} already exists`);
 
 const library = loadLibrary();
@@ -23,8 +23,8 @@ const external = readdirSync(schemas).filter((f) => ({ '2d': /^(ifc-core|ifccad)
 const left = { '2d': '/3d.ifcx', '3d': '/2d.ifcx' }[kind];
 const own = kind && `/${kind}.ifcx`;
 let seen = 0;
-// Of the drawings or the models, every fourth one goes in a part.
-const taken = ({ file }) => !turn || !file.endsWith(own) || (seen += 1) % 4 === turn - 1;
+// Of the drawings or the models, every sixth one goes in a part.
+const taken = ({ file }) => !turn || !file.endsWith(own) || (seen += 1) % 6 === turn - 1;
 const files = [...library.sources.map(({ file, text }) => ({ file, content: text })), ...derivedFiles(library), ...external].filter(({ file }) => !left || !file.endsWith(left)).filter(taken);
 const entry = 'urn:openaec:library:package';
 // The manifest covers the exact bytes, also of schemas with other line ends.

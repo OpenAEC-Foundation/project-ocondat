@@ -27,7 +27,7 @@ const WALL = size('tw', 't_w', 'Wanddikte', 'Wall thickness');
 const GULLY = [B, DEPTH, H, WALL, free('tv', 't_v', 'Dikte bodem', 'Base thickness', 100, 20), free('hr', 'h_r', 'Hoogte rand en rooster', 'Height of frame and grating', 100, 30)];
 const pit = [box('bodem', X, ['-l/2', 'l/2'], ['-h', 'tv - h'], CONCRETE), ...ring('wand', 'tw', ['tv - h', '-hr'], CONCRETE)];
 const GULLYNOTE = 'De bodem, de rand en het rooster zijn een voorbeeld. De aansluiting op het riool en het stankscherm zijn niet getekend.';
-const gully = (id, name, text, nodes, title, code) => site(family(id, name, text, '52-afvoer', 'plumbing', 'IfcWasteTerminal', SITE, 300, '600x600x1200', GULLY, [...pit, ...nodes],
+const gully = (id, name, text, nodes, title, code) => site(family(id, name, text, '52-afvoer', 'sewer', 'IfcWasteTerminal', SITE, 300, '600x600x1200', GULLY, [...pit, ...nodes],
   [type(`${title[0]} 600 x 600 x 1200`, `${title[1]} 600 x 600 x 1200`, { b: 600, l: 600, h: 1200, tw: 100 }, ['600x600x1200', 'kolk', 'betonput'])], 'De buitenmaten en de wanddikte', GULLYNOTE, CONCRETE), code);
 
 const WHEEL = (s, i) => node(`wiel-${i}`, 'turn', { section: [['-15', 0], ['-15', 'dw/2'], ['15', 'dw/2'], ['15', 0]], dx: `${s} * (b/2 - 40)`, dy: 'l/2 - dw/2', dz: 'dw/2' }, { material: PLASTIC, ifc: 'IfcBuildingElementPart' });

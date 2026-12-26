@@ -45,9 +45,9 @@ const ELEMENTS = [
   [/^(bibliotheekstelling|legkast|palletstelling)/, '76.11'], [/^(televisie|smartboard|waterkoeler)$/, '82.22'], [/^ziekenhuisbed$/, '82.21'], [/^picknicktafel$/, '90.71'],
   [/^(bank|barkruk|bijzettafel|boekenkast|archiefkast|bureau|eenpersoonsbed|eettafel|fauteuil|kapstok|kledingkast|kruk|ladekast|nachtkastje|poef|prullenbak|salontafel|scheidingswand-kantoor|stapelbed|stoel|tafel-rond|theaterstoel|tv-meubel|tweepersoonsbed|wachtkamerbank)/, '82.11'],
   // The site of a building.
-  [/^(boom-|heg$|struik$)/, '90.42'], [/^(bouwhek|dranghek|spijlenhekwerk|staafmathekwerk)$/, '90.32'], [/^draaipoort$/, '90.34'], [/^parkeervakken$/, '90.41'], [/^afzetpaal/, '90.33'], [/^slagboom$/, '90.34'], [/^pergola$/, '90.45'], [/^(keerwand-|bosch-)/, '90.44'], [/^(straatkolk|trottoirkolk)$/, '90.52'],
+  [/^(stapelmuur|schanskorf)$/, '90.44'], [/^schutting$/, '90.32'], [/^(boombank$|boomrooster$|grijsen-nietje|falco-|haltepaal$|fietskluis|parkeerautomaat)/, '90.71'], [/^(boom|heg$|struik|haag-|leiboom|dakboom|blokboom|knotwilg|fruitboom|buxusbol|zuil-taxus|bosplantsoen|siergras-|riet$|lisdodde|lavendel|zonnehoed|sierui|salie|margriet|varen$|bamboe$|plantvak|bodembedekker|grasveld|klimplant)/, '90.42'], [/^(bouwhek|dranghek|spijlenhekwerk|staafmathekwerk)$/, '90.32'], [/^draaipoort$/, '90.34'], [/^parkeervakken$/, '90.41'], [/^afzetpaal/, '90.33'], [/^slagboom$/, '90.34'], [/^pergola$/, '90.45'], [/^(keerwand-|bosch-)/, '90.44'], [/^(straatkolk|tbs-straatkolk|trottoirkolk|inspectieput-|put-kunststof|infiltratie|uitstroombak|rioolbuis-|drainagebuis|putrand-|lijngoot)/, '90.52'],
   [/^lichtmast/, '90.63'], [/^informatiebord$/, '90.72'], [/^(bloembak|plantenbak-beton|fietsenrek|fietsbeugel|speeltoestel-glijbaan|klimrek|tafeltennistafel|basketbalpaal|vlaggenmast)$/, '90.71'],
-  [/^(verharding-(betonstraatsteen|straatbaksteen))$/, '90.41.11'], [/^(verharding-betontegel|betontegel)$/, '90.41.12'], [/^verharding-asfalt$/, '90.41.13'], [/^(verharding-|stelconplaat|gazonband|opsluitband|trottoirband|rijwielpadband)/, '90.41'],
+  [/^(verharding-(betonstraatsteen|straatbaksteen))$/, '90.41.11'], [/^(verharding-betontegel|betontegel|trottoirtegel|noppentegel|ribbeltegel)$/, '90.41.12'], [/^straatsteen$/, '90.41.11'], [/^verharding-asfalt$/, '90.41.13'], [/^(verharding-|stelconplaat|gazonband|opsluitband|trottoirband|rijwielpadband|struyk-|bochtband|inritblok|molgoot|grasbetontegel|verkeersdrempel)/, '90.41'],
 ];
 
 // ETIM 10.1 (ODC-By), for what is bought as an installation product or a fastener.
@@ -116,3 +116,11 @@ export function classified(document) {
     return family ? { ...n, attributes: { ...n.attributes, 'openaec::library::classification': classify(family.id, n.attributes['openaec::library::classification'] ?? []) } } : n;
   }) };
 }
+
+// Street parts that came in with other sets, by the kind they are shown under.
+const KINDS = [
+  [/^(lichtmast|lichtmast-klassiek|lichtmast-uithouder|paalarmatuur|mast-hout|laadpaal|slagboom|geleiderail|geleidebarrier-beton|varkensrug|wielstop|afzetpaal-(beton|verzinkbaar)|parkeervakken)$/, 'traffic'],
+  [/^(fietsenrek|fietsbeugel|vlaggenmast|informatiebord|picknicktafel|ondergrondse-container|tafeltennistafel|basketbalpaal|klimrek|speeltoestel-glijbaan)$/, 'street'],
+];
+/** The kind a component is shown under: that of its set, unless it is a street part. */
+export const kindOf = (id, kind) => KINDS.find(([name]) => name.test(id))?.[1] ?? kind;

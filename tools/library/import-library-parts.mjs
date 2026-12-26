@@ -6,6 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { updateCollection } from './src/collection.mjs';
 import { nlcsOf } from './src/coding.mjs';
+import { kindOf } from './src/classes.mjs';
 
 const root = new URL('../../', import.meta.url);
 export const VERSION = '1.0.0';
@@ -305,7 +306,7 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
       children: Object.fromEntries(types.map((t) => [t.id, `${path}/types/${t.id}`])),
       attributes: {
         'openaec::label': name[0],
-        'openaec::library::family': { id: `nl-${id}`, version: VERSION, status: 'proof', category, region: 'NL', license: 'CC-BY-4.0', licenseStatus: 'final', lod, ...(material ? { material } : {}), preview },
+        'openaec::library::family': { id: `nl-${id}`, version: VERSION, status: 'proof', category: kindOf(id, category), region: 'NL', license: 'CC-BY-4.0', licenseStatus: 'final', lod, ...(material ? { material } : {}), preview },
         'openaec::library::names': T(...name),
         'openaec::library::descriptions': T(...text),
         // The code of the Dutch CAD standard for civil works, where the whole family has one.

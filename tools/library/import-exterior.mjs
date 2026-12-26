@@ -111,7 +111,7 @@ const hatch = part('vloerluik', ['Vloerluik', 'Floor hatch'], ['Stalen luik in e
 });
 
 // --- Pump pit -------------------------------------------------------------------------------
-const pit = part('pompput', ['Pompput', 'Pump pit'], ['Betonnen put met een of twee dompelpompen, een persleiding en een deksel.', 'Concrete pit with one or two submersible pumps, a rising main and a cover.'], ['52-afvoer', 'plumbing'], 'IfcDistributionChamberElement', '52.1', {
+const pit = part('pompput', ['Pompput', 'Pump pit'], ['Betonnen put met een of twee dompelpompen, een persleiding en een deksel.', 'Concrete pit with one or two submersible pumps, a rising main and a cover.'], ['52-afvoer', 'sewer'], 'IfcDistributionChamberElement', '52.1', {
   material: 'beton-prefab',
   parameters: [size('d', 'd_i', 'Binnendiameter', 'Inside diameter'), wide('h', 'h', 'Diepte', 'Depth', 2000, 1000, 5000), size('tw', 't_w', 'Wanddikte', 'Wall thickness'), wide('hi', 'h_i', 'Diepte van de inlaat', 'Depth of the inlet', 900, 300, 3500), size('dl', 'd_l', 'Diameter persleiding', 'Diameter of the rising main'), flag('dubbel', 'Twee pompen', 'Two pumps')],
   nodes: [

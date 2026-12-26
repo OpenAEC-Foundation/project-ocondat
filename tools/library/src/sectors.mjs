@@ -8,15 +8,16 @@ const INDOORS = ['building', 'mep'];
 
 const KINDS = {
   profiles: BOTH, worldprofiles: BOTH, reinforcement: BOTH, beams: BOTH, columns: BOTH, foundations: BOTH, sheetpiles: BOTH, connections: BOTH, castin: BOTH, site: BOTH,
-  track: INFRA, paving: INFRA, systems: BUILDING, walls: BUILDING, floors: BUILDING, roofs: BUILDING, windows: BUILDING, parts: BUILDING, timber: BUILDING, precast: BUILDING, masonry: BUILDING, stairs: BUILDING, fasteners: BUILDING, furniture: BUILDING,
+  track: INFRA, paving: INFRA, sewer: ['infra', 'mep'], landscape: BOTH, traffic: INFRA, street: BOTH, systems: BUILDING, walls: BUILDING, floors: BUILDING, roofs: BUILDING, windows: BUILDING, parts: BUILDING, timber: BUILDING, precast: BUILDING, masonry: BUILDING, stairs: BUILDING, fasteners: BUILDING, furniture: BUILDING,
   ventilation: MEP, plumbing: MEP, electrical: MEP, services: MEP,
 };
 const FAMILIES = [
   [/^nl-(kelder|hoedligger|funderingsbalk$)/, BUILDING],
-  [/^nl-(betonlaag|ballastlaag|aanvulling|stapelblok|betontegel|stelconplaat)$/, BOTH],
+  [/^nl-(betonlaag|ballastlaag|aanvulling|stapelblok|betontegel|stelconplaat|trottoirtegel|straatsteen|grasbetontegel|traptrede-beton)$/, BOTH],
   [/^nl-(kokerligger-brug|kokerligger-brug-(twee|drie|vier)cellig|brugligger-(koker|i|u|boog|staal)|brugdekplaat|brugleuning-beton|brug-hout|brugpijler-(hamerstuk|v|kolommen|portaal)|brugjuk|landhoofd|brugoplegging-rubber)$/, INFRA],
   [/^nl-(poer-kelk|poer-kelk-opgezet|ligger-beton-i|dakligger-beton-zadel|kolom-beton-consoles|(c|z|sigma)-gording|hoedprofiel|kolomschoen|raatligger|cellenligger)$/, BUILDING],
-  [/^nl-(varkensrug|veiligheidstourniquet)$/, BOTH],
+  [/^nl-(varkensrug|veiligheidstourniquet|wielstop|parkeervakken|drukknopmast)$/, BOTH],
+  [/^nl-(laadpaal|laadpaal-openbaar|compactstation|straatkast|lichtmast-(conisch|arm)|signify-luma|tbs-straatkolk)$/, SECTORS],
   [/^nl-(paalarmatuur|lichtmast-uithouder|lichtmast-klassiek|putdeksel-rond|brandkraan-bovengronds)$/, ['infra', 'mep']],
   [/^nl-(put-beton|straatkolk|trottoirkolk|lichtmast)$/, ['infra', 'mep']],
   [/^nl-(afzetpaal-(beton|verzinkbaar)|rolcontainer|spijlenhekwerk|staafmathekwerk|bouwhek|slagboom|informatiebord|fietsenrek|fiets|auto|bouwkeet|bouwcontainer|toiletcabine-mobiel|rolsteiger|brandstoftank|heg|struik|boom-(loof|naald)|vlaggenmast)$/, BOTH],
