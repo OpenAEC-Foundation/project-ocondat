@@ -227,7 +227,7 @@ function hall({ flat, up, beyond, line, OVER, UNDER, PEIL, level }, i, roofKind,
       const { roof, parts } = eaves(-1700, 4300);
       const plate = mm(under(310) - 445);
       return {
-        scale: 10, breaks: ['left', 'bottom'], subject: 'frame', frame: [-1400, 4650, 560, 6480],
+        scale: 10, breaks: ['left', 'bottom'], subject: 'frame', frame: [-1400, 4650, concrete ? 620 : 560, 6480],
         text: ['De momentvaste knoop van het spant. De ligger is met een kopplaat en bouten aan de kolom verbonden; een vute vergroot de hefboomsarm.', 'The rigid joint of the frame. The beam is connected to the column with an end plate and bolts; a haunch gives the bolts more lever arm.'],
         parts: [
           flat('structure', 'spantkolom/hea300', 0, 4300, mm(EAVES - PURLIN / COS - 4300), { mirror: true }), up('structure', 'staalligger/plaat-20', -310, plate, 890, { mark: ['kopplaat 20 mm', 'end plate 20 mm'] }), beam(310, 2100), flat('structure', 'vute/ipe450-1500x420', -310, mm(under(310)), null, { mirror: true }),
@@ -295,7 +295,7 @@ function hall({ flat, up, beyond, line, OVER, UNDER, PEIL, level }, i, roofKind,
       };
       const { roof, parts } = eaves(-900, 5000);
       return {
-        breaks: ['left', 'bottom'], subject: 'roof', frame: [-620, 5480, 560, 6330],
+        breaks: ['left', 'bottom'], subject: 'roof', frame: [-620, 5480, concrete ? 620 : 560, 6330],
         text: ['Het dak loopt over de gevel heen en watert af in een goot aan de buitenkant. Lekt de goot, dan blijft het water buiten.', 'The roof runs over the facade and drains into a gutter on the outside. If the gutter leaks, the water stays outside.'],
         parts: [...parts, roof.screw(-120)], behind: [],
         levels: [{ ...level('bottom', 'dakgoot-1', 'ok. goot', 'u/s gutter', { datum: true }) }], datumAt: concrete ? 5937 : 5945,
