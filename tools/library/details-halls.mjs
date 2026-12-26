@@ -1,16 +1,20 @@
-// Details for a hall: the twelve places of the demonstration hall, drawn for a steel portal frame.
+// Details for a hall: the places of the demonstration hall, drawn for a steel portal frame. The first
+// twelve are here, the later ones in details-halls-more.mjs.
 // The hall is 18 m wide with frames at 6 m centres, eaves at 6 m and a roof of 6 degrees. Heights are
 // those above the finished floor. In a section across the facade x = 0 is the outer face of the
 // column and the outside lies to the right; in a plan the outside lies below.
 // A place whose detail follows the roof or the facade has one for each: a pitched roof on purlins or a
-// flat roof whose deck spans from frame to frame, and sandwich panels on rails or liner trays on the columns.
+// flat roof whose deck spans from frame to frame; and sandwich panels on rails, liner trays on the columns
+// with a profiled sheet or with ventilated facade boards, or precast concrete sandwich elements.
+import { MORE_PLACES, moreHalls } from './details-halls-more.mjs';
+
 /** The name of a place where a flat roof calls for another one. */
 const FLAT_NAMES = { 'nok-spant': ['Midden van de dakligger', 'Middle of the roof beam'], 'dakrand-langs': ['Dakrand van de lange gevel', 'Roof edge of the long facade'], lichtstraat: ['Lichtstraat in het dak', 'Rooflight in the roof'] };
 const PLACES = [
   ['kolomvoet', 'Fundering met kolomvoet', 'Foundation with column base'], ['plint', 'Gevel op de funderingsbalk', 'Facade on the foundation beam'],
   ['knie', 'Kolom met dakligger', 'Column with roof beam'], ['nok-spant', 'Nok van het spant', 'Ridge of the frame'], ['gording', 'Dak op het spant', 'Roof on the frame'],
   ['dakrand-langs', 'Dakrand met goot', 'Eaves with gutter'], ['dakrand-kop', 'Dakrand van de kopgevel', 'Roof edge of the end wall'], ['gevel-kolom', 'Gevel tegen de kolom', 'Facade against the column'],
-  ['hoek-hal', 'Hoek van de gevel', 'Corner of the facade'], ['overheaddeur', 'Overheaddeur, bovenkant', 'Overhead door, head'], ['windverband', 'Windverband op de kolom', 'Bracing on the column'], ['lichtstraat', 'Lichtstraat in de nok', 'Rooflight along the ridge'],
+  ['hoek-hal', 'Hoek van de gevel', 'Corner of the facade'], ['overheaddeur', 'Overheaddeur, bovenkant', 'Overhead door, head'], ['windverband', 'Windverband op de kolom', 'Bracing on the column'], ['lichtstraat', 'Lichtstraat in de nok', 'Rooflight along the ridge'], ...MORE_PLACES,
 ];
 const RAD = (6 * Math.PI) / 180;
 const [SIN, COS, TAN] = [Math.sin(RAD), Math.cos(RAD), Math.tan(RAD)];
@@ -28,12 +32,17 @@ const [FLAT_WOOL, FLAT_FELT, FLAT_TOP] = [106, 266, 271];
 const PARAPET = 450;
 /** A facade of liner trays: tray, insulation over its lips and the outer sheet. */
 const TRAYS = 226;
+/** A precast sandwich element: how far it stands from the column, and its thickness. */
+const [BETON_IN, BETON] = [40, 290];
+const FACADES = ['sandwich', 'binnendoos', 'gevelplaat', 'beton'];
 /** Which details follow the roof and which the facade. */
-const BY_ROOF = ['knie', 'nok-spant', 'gording', 'dakrand-langs', 'dakrand-kop', 'lichtstraat'];
-const BY_FACADE = ['kolomvoet', 'plint', 'knie', 'dakrand-langs', 'dakrand-kop', 'gevel-kolom', 'hoek-hal', 'overheaddeur'];
+const BY_ROOF = ['knie', 'nok-spant', 'gording', 'dakrand-langs', 'dakrand-kop', 'lichtstraat', 'brandwand'];
+const BY_FACADE = ['kolomvoet', 'plint', 'knie', 'dakrand-langs', 'dakrand-kop', 'gevel-kolom', 'hoek-hal', 'overheaddeur', 'deur-zij', 'raam-onder', 'raam-boven', 'tussenvloer'];
+/** Places that only one roof or facade has. */
+const ONLY = { dakafvoer: { roof: 'plat' }, elementnaad: { facade: 'beton' }, 'hoge-plint': { facade: 'sandwich' } };
 
 export function halls(tools) {
-  return PLACES.flatMap((row, i) => (BY_ROOF.includes(row[0]) ? ['hellend', 'plat'] : [null]).flatMap((roof) => (BY_FACADE.includes(row[0]) ? ['sandwich', 'binnendoos'] : [null]).map((facade) => hall(tools, i, roof, facade))));
+  return PLACES.flatMap((row, i) => (BY_ROOF.includes(row[0]) ? ['hellend', 'plat'] : [ONLY[row[0]]?.roof ?? null]).flatMap((roof) => (BY_FACADE.includes(row[0]) ? FACADES : [ONLY[row[0]]?.facade ?? null]).map((facade) => hall(tools, i, roof, facade))));
 }
 
 function hall({ flat, up, beyond, line, OVER, UNDER, PEIL, level }, i, roofKind, facadeKind) {
@@ -46,10 +55,16 @@ function hall({ flat, up, beyond, line, OVER, UNDER, PEIL, level }, i, roofKind,
   const LAMBDA = ['De Rc-waarde telt de stalen platen en schroeven niet als koudebrug. Reken met de waarde van het gekozen product.', 'The Rc value does not count the steel sheets and screws as thermal bridges. Use the value of the product chosen.'];
 
   // Which hall is drawn: a flat roof or a pitched one, liner trays or sandwich panels.
-  const [isFlat, tray] = [roofKind === 'plat', facadeKind === 'binnendoos'];
+  const [isFlat, boards, concrete] = [roofKind === 'plat', facadeKind === 'gevelplaat', facadeKind === 'beton'];
+  const tray = facadeKind === 'binnendoos' || boards;
   const TRAY = ['Binnendozen liggen van kolom naar kolom en zitten met schroeven op de flens vast; er zijn geen gevelregels nodig. De buitenplaat staat rechtop en zit met afstandsschroeven op de lippen, door de isolatie heen. Hoogten van dozen worden per gevel ingedeeld.', 'Liner trays run level from column to column and are screwed to the flange; no facade rails are needed. The outer sheet stands upright and is fixed to the lips with spacer screws, through the insulation. The heights of the trays are set out per facade.'];
   const TRAY_AIR = ['De binnenplaat van de dozen is de luchtdichte laag: band tussen de dozen onderling en tegen de kolom. Vul de golven van de buitenplaat onder en boven af met ventilerende profielvullers.', 'The inner sheet of the trays is the airtight layer: tape between the trays and against the column. Close the ribs of the outer sheet at the foot and head with ventilating profile fillers.'];
   const TRAY_LAMBDA = ['De lippen van de binnendozen en de schroeven zijn koudebruggen, die de Rc-waarde hier niet meetelt. De echte waarde ligt duidelijk lager; reken met de opgave van de leverancier.', 'The lips of the trays and the screws are thermal bridges that the Rc value here does not count. The real value is clearly lower; use the data of the supplier.'];
+  const BOARDS = ['Binnendozen liggen van kolom naar kolom en zitten op de flens vast. Op hun lippen zitten omegaprofielen, met afstandsschroeven door de isolatie en de dampopen folie heen. Daarop zitten de gevelplaten van 8 mm, met een open spouw van 27 mm erachter.', 'Liner trays run level from column to column and are fixed to the flange. Omega sections are fixed to their lips with spacer screws, through the insulation and the vapour-open foil. They carry the facade boards of 8 mm, with an open cavity of 27 mm behind them.'];
+  const BOARDS_AIR = ['De binnenplaat van de dozen is de luchtdichte laag: band tussen de dozen onderling en tegen de kolom. De folie keert het water dat door de open naden komt. Houd de spouw onder en boven open, met een rooster tegen ongedierte.', 'The inner sheet of the trays is the airtight layer: tape between the trays and against the column. The foil stops the water that passes the open joints. Keep the cavity open at the foot and head, with a grille against vermin.'];
+  const ELEMENT = ['Het element heeft een buitenblad van 70 mm, 120 mm PIR en een binnenblad van 100 mm. Het overspant van kolom naar kolom en staat op het element eronder. Dikte, wapening en hijspunten horen bij de berekening van de leverancier.', 'The element has an outer leaf of 70 mm, 120 mm of PIR and an inner leaf of 100 mm. It spans from column to column and stands on the element below. Thickness, reinforcement and lifting points belong to the calculation of the supplier.'];
+  const ELEMENT_AIR = ['De naden zijn 20 mm. Kit op rugvulling buiten keert het water, kit of band binnen maakt de naad luchtdicht.', 'The joints are 20 mm. Sealant on a backing rod keeps the water out on the outside; sealant or tape on the inside makes the joint airtight.'];
+  const ELEMENT_LAMBDA = ['Langs randen en openingen is het beton dicht, met alleen 20 mm isolatie achter het buitenblad. De Rc-waarde geldt voor het vlak ertussen; reken de randen en de koppelankers apart mee.', 'Along edges and openings the concrete is solid, with only 20 mm of insulation behind the outer leaf. The Rc value holds for the field between; count the edges and the connectors apart.'];
   const FLAT_ROOF = ['De dakplaat van 106 mm overspant 6 meter, van ligger naar ligger, zonder gordingen. Plaatdikte en bevestiging volgen uit de berekening. De isolatie ligt in twee lagen met verspringende naden en is hier als \u00e9\u00e9n laag getekend.', 'The deck of 106 mm spans 6 metres, from beam to beam, without purlins. Sheet thickness and fixing follow from the calculation. The insulation lies in two layers with staggered joints and is drawn here as one layer.'];
   const AIR_FLAT = ['De naden van de dampremmende folie zijn luchtdicht afgeplakt; bij de gevel sluit de folie op de binnenplaat aan.', 'The joints of the vapour-retarding foil are taped airtight; at the facade the foil is joined to the inner sheet.'];
   const FALLS = ['Een plat dak heeft afschot nodig, door afschotisolatie of door de liggers onder een kleine helling te leggen; hier is het vlak getekend. Maak naast de afvoeren noodoverlopen en laat de constructeur wateraccumulatie narekenen.', 'A flat roof needs a fall, by tapered insulation or by setting the beams to a slight slope; it is drawn level here. Provide emergency overflows beside the outlets and have the engineer check for ponding.'];
@@ -81,7 +96,9 @@ function hall({ flat, up, beyond, line, OVER, UNDER, PEIL, level }, i, roofKind,
   const panel = (y, L, x = 120) => up('cladding', 'sandwichpaneel/gevel-130', x, y, L);
   const fixing = (y) => flat('cladding', 'schroef/gevelschroef-6x160', 251, y, null, { rotation: 180 });
   const FACADE = ['Gevel', 'Facade'];
-  const wall = (y) => line('gevel', FACADE, [tray ? 0 : 100, y], [tray ? TRAYS : 251, y]);
+  const wall = (y) => line('gevel', FACADE, [tray ? 0 : concrete ? 30 : 100, y], [concrete ? BETON_IN + BETON + 1 : tray ? TRAYS : 251, y]);
+  /** A precast element standing in the facade: `v` and `k` are the solid concrete at its foot and head. */
+  const element = (y, L, values = {}, x = BETON_IN) => up('structure', 'betonsandwich/s-70-120-100', x, y, L, { values: { L: mm(L), ...values } });
   const cast = (x0, x1, y0, y1, more) => flat('structure', 'aangieting/beton', x0, y0, null, { values: { L: x1 - x0, d: y1 - y0 }, ...more });
   const sand = (x0, x1, y0, y1) => flat('ground', 'aanvulling/zand', x0, y0, null, { values: { L: x1 - x0, d: y1 - y0 } });
   const bolts = (x, ys, size = 'm20x70', head = 13) => ys.map((y) => flat('connector', `schroef/bout-${size}`, x - head, y, null, { mark: [`2x${ys.length} bouten M20-8.8`, `2x${ys.length} bolts M20-8.8`] }));
@@ -92,8 +109,11 @@ function hall({ flat, up, beyond, line, OVER, UNDER, PEIL, level }, i, roofKind,
     up('insulation', 'isolatielaag/steenwol-60', x + 131, foot, head - foot), up('cladding', 'gevelplaat/langs-35', x + 191, foot, head - foot),
     ...Array.from({ length: count }, (_, i) => first + i * 600 + 590).filter((y) => y > foot && y < head).map((y) => flat('cladding', 'schroef/afstandsschroef-6x100', x + 193, y, null, { rotation: 180 })),
   ];
-  const X_IN = tray ? 0 : 120;
-  const FACADE_NOTES = tray ? [TRAY, TRAY_AIR, TRAY_LAMBDA] : [PANEL, AIR, LAMBDA];
+  const X_IN = concrete ? BETON_IN : tray ? 0 : 120;
+  /** The outer face of the facade, and its thickness. */
+  const X_OUT = concrete ? BETON_IN + BETON : tray ? TRAYS : 250;
+  const THICK = X_OUT - X_IN;
+  const FACADE_NOTES = concrete ? [ELEMENT, ELEMENT_AIR, ELEMENT_LAMBDA] : boards ? [BOARDS, BOARDS_AIR, TRAY_LAMBDA] : tray ? [TRAY, TRAY_AIR, TRAY_LAMBDA] : [PANEL, AIR, LAMBDA];
   /** The layers of a flat roof from x0 to x1, on a deck whose underside lies at EAVES. */
   const levelRoof = (x0, x1) => [flat('foil', 'folie/dampremmend', x0, EAVES + 105.8, x1 - x0), flat('insulation', 'isolatielaag/pir-160', x0, EAVES + FLAT_WOOL, x1 - x0), flat('membrane', 'strook/bitumen-5', x0, EAVES + FLAT_FELT, x1 - x0)];
   /** A deck cut across its ribs that ends just before x, with its last trough there. */
@@ -108,33 +128,35 @@ function hall({ flat, up, beyond, line, OVER, UNDER, PEIL, level }, i, roofKind,
     const top = EAVES + PARAPET;
     return [
       ribs(X_IN), flat('structure', 'hoeklijn/100x100x10', X_IN, EAVES, null, { rotation: 180, mark: ['randhoeklijn 100x100x10', 'edge angle 100x100x10'] }), ...levelRoof(from, X_IN),
-      ...(tray ? trays(0, top - 600 * Math.ceil((top - foot) / 600), Math.ceil((top - foot) / 600), foot, top) : [rail(5800), panel(foot, top - foot), fixing(5835), fixing(5950)]), ...crown(X_IN, tray ? TRAYS : 130, EAVES + FLAT_TOP, top),
+      ...(concrete ? [element(foot, top - foot, { k: 100 })] : tray ? trays(0, top - 600 * Math.ceil((top - foot) / 600), Math.ceil((top - foot) / 600), foot, top) : [rail(5800), panel(foot, top - foot), fixing(5835), fixing(5950)]), ...crown(X_IN, THICK, EAVES + FLAT_TOP, top),
     ];
   };
 
   /** The edge of the roof on the long facade: eaves rail, panel, edge timber, roof and gutter. */
   const eaves = (from, foot) => {
     const roof = slope(0, EAVES);
-    const back = tray ? 25 : 0;
+    const back = tray ? 25 : concrete ? -80 : 0;
     const count = Math.ceil((5964 - foot) / 600);
     return {
       roof,
       parts: [
-        ...(tray ? trays(0, 5964 - 600 * count, count, foot, 5964) : [rail(5914), panel(foot, 5962 - foot)]), roof.put('membrane', 'strook/afdichtband-10', X_IN + 1, -10, tray ? 225 : 130),
+        ...(concrete ? [element(foot, 5953 - foot, { k: 100 }), flat('insulation', 'isolatiewig/elementkop-290', 40, 5953), flat('structure', 'hoeklijn/100x100x10', 40, 5985, null, { rotation: 180, mark: ['randhoeklijn 100x100x10', 'edge angle 100x100x10'] })] : tray ? trays(0, 5964 - 600 * count, count, foot, 5964) : [rail(5914), panel(foot, 5962 - foot)]), roof.put('membrane', 'strook/afdichtband-10', X_IN + 1, -10, concrete ? 290 : tray ? 225 : 130),
         ...roof.layers(from, 262 - back, { end: 200 - back, top: 262 - back }), roof.put('timber', 'houten-deel/60x160', 201 - back, WOOL), roof.put('cladding', 'zetwerk/druiprand-hal', 186 - back, FELT + 5),
-        flat('cladding', 'dakgoot/bak-hal-200x170', 284 - back, 5945), ...(tray ? [] : [fixing(5950)]), roof.purlin(-150),
+        flat('cladding', 'dakgoot/bak-hal-200x170', 284 - back, concrete ? 5937 : 5945), ...(tray || concrete ? [] : [fixing(5950)]), roof.purlin(-150),
       ],
     };
   };
   /** The foot of the facade between two frames, on concrete whose top lies at -380. */
-  const plinth = () => [
+  const plinth = () => (concrete ? [flat('membrane', 'strook/mortel-30', 40, -380, BETON), element(-350, 1430, { v: 100 }), up('insulation', 'isolatielaag/eps-20', 20, -350, 350)] : [
     flat('membrane', 'strook/mortel-30', 40, -380, 270), up('cladding', 'betonplint/plint-270', 40, -350, 700),
     ...(tray ? [flat('insulation', 'isolatielaag/pir-20', 20, 350, 170), flat('cladding', 'zetwerk/lekdorpel-binnendoos', 189, 370), up('insulation', 'isolatielaag/eps-20', 20, -350, 700)] : [flat('connector', 'hoeklijn/80x80x8', 120, 350, null, { mirror: true }),
       flat('connector', 'schroef/betonschroef-10x100', 78, 358, null, { rotation: 270 }), flat('insulation', 'isolatielaag/pir-20', 121, 350, 114), flat('cladding', 'zetwerk/lekdorpel-hal', 120, 370), up('insulation', 'isolatielaag/eps-20', 20, -350, 350)]),
-  ];
+  ]);
   /** The first metre of the facade on its plinth. */
-  const start = () => (tray ? trays(0, 372, 2, 390, 1080) : [panel(380, 700)]);
+  const start = () => (concrete ? [] : tray ? trays(0, 372, 2, 390, 1080) : [panel(380, 700)]);
   const GROUND = -70;
+  /** The outer face of the facade at the ground. */
+  const FOOT = concrete ? X_OUT : 310;
   const paving = (from, to) => flat('ground', 'plaat/betontegel-50', from, GROUND, to - from);
   const floor = (from, to) => [flat('structure', 'betonlaag/vloer-200', from, -200, to - from), flat('insulation', 'isolatielaag/eps-150', from, -350, to - from)];
   const mesh = (from, to) => [-168, -40].map((y) => flat('rebar', 'wapeningsstaaf/b500-8', from + 30, y, to - from - 60, { mark: ['# \u00d88-150 onder en boven', '# \u00d88-150 bottom and top'] }));
@@ -151,41 +173,44 @@ function hall({ flat, up, beyond, line, OVER, UNDER, PEIL, level }, i, roofKind,
 
   const LIGHT = [['De opstand is minstens 150 mm hoger dan de dakbedekking. Kies een lichtstraat die doorvalveilig is, of leg er een net onder.', 'The upstand stands at least 150 mm above the roofing. Choose a rooflight that resists a person falling through, or put a net below it.'], ['Condens aan de binnenkant loopt via het voetprofiel naar buiten. Plaat, profiel en tussenspanten geeft de leverancier.', 'Condensation on the inside drains outwards through the base profile. The supplier gives sheet, profile and glazing bars.'], ['Rook- en warmteafvoer kan in de lichtstraat komen; dat hoort bij het brandveiligheidsplan.', 'Smoke and heat vents can be placed in the rooflight; that belongs to the fire safety plan.']];
 
+  /** How much further out the door and its gear stand against a concrete element. */
+  const DOOR = concrete ? BETON_IN : 0;
   const steel = {
+    ...moreHalls({ flat, up, beyond, line, level, OVER, UNDER, PEIL, mm, rail, panel, fixing, trays, element, wall, cast, sand, paving, floor, mesh, dots, bolts, levelRoof, roofScrew, eavesAt: EAVES, tan: TAN, X_IN, X_OUT, DOOR, FACADE, tray, boards, concrete, isFlat, FACADE_NOTES, FROST, SLAB, FIRE, FLAT_ROOF, FALLS, AIR_FLAT, LAMBDA, ROOF, ELEMENT, ELEMENT_AIR, ELEMENT_LAMBDA, PANEL, AIR }),
     kolomvoet: () => {
       const [L, R] = [-1400, 900];
       return {
         scale: 10, breaks: ['left', 'right', 'top'], subject: 'foundation', frame: [-1250, -1320, 750, 700],
-        text: ['De kolom staat met een voetplaat en vier ankers op de poer, onder de vloer. De poer loopt aan de buitenkant door onder de betonplint.', 'The column stands on the pad with a base plate and four anchors, below the floor. The pad runs on outside below the concrete plinth.'],
+        text: concrete ? ['De kolom staat met een voetplaat en vier ankers op de poer, onder de vloer. De poer loopt aan de buitenkant door onder het gevelelement van beton.', 'The column stands on the pad with a base plate and four anchors, below the floor. The pad runs on outside below the concrete facade element.'] : ['De kolom staat met een voetplaat en vier ankers op de poer, onder de vloer. De poer loopt aan de buitenkant door onder de betonplint.', 'The column stands on the pad with a base plate and four anchors, below the floor. The pad runs on outside below the concrete plinth.'],
         parts: [
-          sand(L, R, -1450, -1200), sand(L, -945, -1200, -380), sand(-945, -450, -800, -380), sand(655, R, -1200, GROUND), sand(410, 655, -800, GROUND), sand(310, 410, -380, GROUND), sand(L, -325, -380, -350), paving(310, R),
+          sand(L, R, -1450, -1200), sand(L, -945, -1200, -380), sand(-945, -450, -800, -380), sand(655, R, -1200, GROUND), sand(410, 655, -800, GROUND), sand(FOOT, 410, -380, GROUND), sand(L, -325, -380, -350), paving(FOOT, R),
           ...pad(-450, 860, -145), ...floor(L, -290), ...mesh(L, -290), cast(0, 20, -350, 0), ...plinth(), ...start(), flat('membrane', 'strook/mortel-30', -325, -380, 360), flat('structure', 'staalligger/plaat-20', -325, -350, 360, { mark: ['voetplaat 20 mm', 'base plate 20 mm'] }),
           up('structure', 'staalligger/flens-14', -14, -330, 1400), up('structure', 'staalligger/hea300-lijf', -276, -330, 1400), up('structure', 'staalligger/flens-14', -290, -330, 1400), ...anchors(-220, -70),
         ],
         levels: [PEIL('betonlaag-1'), UNDER('staalligger-1', 'voetplaat', 'base plate'), OVER('poer-1', 'poer', 'pad'), UNDER('poer-2', 'fundering', 'foundation')],
         sizes: [{ along: 'x', at: -1290, stops: [-945, -450, 410, 655], group: 'structure' }, { along: 'y', at: -1010, stops: [-1200, -800, -380], group: 'structure' }],
         buildUps: [line('begane-grondvloer', ['Begane grondvloer', 'Ground floor'], [-700, 20], [-700, -350])],
-        notes: [['Stel de kolom op moeren of stelplaatjes en sabel de voetplaat daarna onder met krimpvrije mortel. Stort de vloer pas als de kolom vaststaat.', 'Level the column on nuts or shims and then pack the base plate with non-shrink mortar. Cast the floor only when the column is fixed.'], FROST, SLAB, ...FACADE_NOTES.slice(tray ? 0 : 2)],
+        notes: [['Stel de kolom op moeren of stelplaatjes en sabel de voetplaat daarna onder met krimpvrije mortel. Stort de vloer pas als de kolom vaststaat.', 'Level the column on nuts or shims and then pack the base plate with non-shrink mortar. Cast the floor only when the column is fixed.'], FROST, SLAB, ...FACADE_NOTES.slice(tray || concrete ? 0 : 2)],
       };
     },
     plint: () => {
       const [L, R] = [-1000, 900];
       return {
         breaks: ['left', 'right', 'top'], subject: 'foundation', frame: [-600, -1070, 560, 640],
-        text: ['Tussen de poeren draagt een funderingsbalk de ge\u00efsoleerde betonplint. De plint vangt stoten en vocht op; daarboven begint de gevel.', 'Between the pads a foundation beam carries the insulated concrete plinth. The plinth takes knocks and damp; the facade starts above it.'],
+        text: concrete ? ['Tussen de poeren draagt een funderingsbalk het gevelelement van beton. Het element begint onder het maaiveld; een aparte plint is niet nodig.', 'Between the pads a foundation beam carries the concrete facade element. The element starts below ground level; a separate plinth is not needed.'] : ['Tussen de poeren draagt een funderingsbalk de ge\u00efsoleerde betonplint. De plint vangt stoten en vocht op; daarboven begint de gevel.', 'Between the pads a foundation beam carries the insulated concrete plinth. The plinth takes knocks and damp; the facade starts above it.'],
         parts: [
-          sand(L, R, -1200, -980), sand(L, -40, -980, -380), sand(410, R, -980, GROUND), sand(310, 410, -380, GROUND), sand(L, 40, -380, -350), paving(310, R),
+          sand(L, R, -1200, -980), sand(L, -40, -980, -380), sand(410, R, -980, GROUND), sand(FOOT, 410, -380, GROUND), sand(L, 40, -380, -350), paving(FOOT, R),
           flat('structure', 'funderingsbalk/450x600', -40, -980), ...floor(L, 20), ...mesh(L, 20), ...plinth(), ...start(),
           flat('rebar', 'beugel/8-380x530', -5, -945, null, { mark: ['bgls \u00d88-200', 'links \u00d88-200'] }), ...[-929, -431].flatMap((y) => dots([11, 185, 359], y, 16, '3\u00d816')),
         ],
-        levels: [PEIL('betonlaag-1'), OVER('betonplint-1', 'plint', 'plinth'), OVER('funderingsbalk-1', 'funderingsbalk', 'foundation beam'), UNDER('funderingsbalk-1', 'funderingsbalk', 'foundation beam')],
+        levels: [PEIL('betonlaag-1'), ...(concrete ? [] : [OVER('betonplint-1', 'plint', 'plinth')]), OVER('funderingsbalk-1', 'funderingsbalk', 'foundation beam'), UNDER('funderingsbalk-1', 'funderingsbalk', 'foundation beam')],
         sizes: [{ along: 'x', at: -1060, stops: [-40, 410], group: 'rebar' }, { along: 'y', at: -100, stops: [-980, -380], group: 'rebar' }],
-        buildUps: [wall(560), line('gevel-plint', ['Betonplint', 'Concrete plinth'], [30, 180], [311, 180]), line('begane-grondvloer', ['Begane grondvloer', 'Ground floor'], [-350, 20], [-350, -350])],
-        notes: [['De plint staat op stelblokjes en is daarna ondersabeld. Zij is met ankers aan de kolommen gekoppeld; die zijn hier niet te zien.', 'The plinth stands on setting blocks and is then packed. Anchors tie it to the columns; they do not show here.'], ['De waterslag heeft afschot naar buiten en een druiprand. Kit of band houdt de naad onder de gevel luchtdicht.', 'The flashing slopes outwards and has a drip. Sealant or tape keeps the joint below the facade airtight.'], FROST, SLAB, ...FACADE_NOTES.filter((n) => n !== AIR)],
+        buildUps: [wall(560), ...(concrete ? [] : [line('gevel-plint', ['Betonplint', 'Concrete plinth'], [30, 180], [311, 180])]), line('begane-grondvloer', ['Begane grondvloer', 'Ground floor'], [-350, 20], [-350, -350])],
+        notes: [...(concrete ? [['Het element staat op stelblokjes en is daarna ondersabeld. De voet is dicht beton: die vangt stoten en vocht op en verdeelt de last van de elementen erboven.', 'The element stands on setting blocks and is then packed. Its foot is solid concrete: it takes knocks and damp and spreads the load of the elements above.']] : [['De plint staat op stelblokjes en is daarna ondersabeld. Zij is met ankers aan de kolommen gekoppeld; die zijn hier niet te zien.', 'The plinth stands on setting blocks and is then packed. Anchors tie it to the columns; they do not show here.'], ['De waterslag heeft afschot naar buiten en een druiprand. Kit of band houdt de naad onder de gevel luchtdicht.', 'The flashing slopes outwards and has a drip. Sealant or tape keeps the joint below the facade airtight.']]), FROST, SLAB, ...FACADE_NOTES.filter((n) => n !== AIR)],
       };
     },
     knie: () => {
-      const KNEE = [['De kopplaat op de kolom en het schot onderin brengen de krachten uit de bovenflens en de vute over. Lassen zijn niet getekend.', 'The cap plate and the lower stiffener in the column take the forces from the top flange and the haunch. Welds are not drawn.'], tray ? ['Een kniesteun naar de binnenflens steunt de ligger en de kolom tegen kip; hij is hier niet getekend.', 'A fly brace to the inner flange holds beam and column against lateral buckling; it is not drawn here.'] : ['Een kniesteun van de gording of gevelregel naar de binnenflens steunt de ligger en de kolom tegen kip; hij is hier niet getekend.', 'A fly brace from the purlin or rail to the inner flange holds beam and column against lateral buckling; it is not drawn here.']];
+      const KNEE = [['De kopplaat op de kolom en het schot onderin brengen de krachten uit de bovenflens en de vute over. Lassen zijn niet getekend.', 'The cap plate and the lower stiffener in the column take the forces from the top flange and the haunch. Welds are not drawn.'], tray || concrete ? ['Een kniesteun naar de binnenflens steunt de ligger en de kolom tegen kip; hij is hier niet getekend.', 'A fly brace to the inner flange holds beam and column against lateral buckling; it is not drawn here.'] : ['Een kniesteun van de gording of gevelregel naar de binnenflens steunt de ligger en de kolom tegen kip; hij is hier niet getekend.', 'A fly brace from the purlin or rail to the inner flange holds beam and column against lateral buckling; it is not drawn here.']];
       if (isFlat) {
         const low = EAVES - IPE;
         return {
@@ -194,7 +219,7 @@ function hall({ flat, up, beyond, line, OVER, UNDER, PEIL, level }, i, roofKind,
           parts: [
             up('structure', 'staalligger/flens-14', -14, 4300, 1680), up('structure', 'staalligger/hea300-lijf', -276, 4300, 1680), up('structure', 'staalligger/flens-14', -290, 4300, 1680), flat('structure', 'staalligger/plaat-20', -290, EAVES - 20, 290, { mark: ['kopplaat kolom 20 mm', 'cap plate 20 mm'] }),
             up('structure', 'staalligger/plaat-20', -310, low - 445, 890, { mark: ['kopplaat 20 mm', 'end plate 20 mm'] }), flat('structure', 'dakligger/ipe450', -2100, low, 1790), flat('structure', 'vute/ipe450-1500x420-vlak', -310, low, null, { mirror: true }),
-            flat('structure', 'staalligger/schot-12', -276, low - 418, 262), ...bolts(-310, [low - 379, low - 109, low + 261, low + 371]), ...flatEdge(-1700, 4300).filter((p) => p.ref !== 'hoeklijn/100x100x10' || !tray), ...(tray ? [] : [rail(4800), fixing(4835)]),
+            flat('structure', 'staalligger/schot-12', -276, low - 418, 262), ...bolts(-310, [low - 379, low - 109, low + 261, low + 371]), ...flatEdge(-1700, 4300).filter((p) => p.ref !== 'hoeklijn/100x100x10' || !tray), ...(tray || concrete ? [] : [rail(4800), fixing(4835)]),
           ],
           buildUps: [], notes: [...KNEE, FLAT_ROOF, FALLS, ...FACADE_NOTES.slice(0, 1), FIRE],
         };
@@ -206,7 +231,7 @@ function hall({ flat, up, beyond, line, OVER, UNDER, PEIL, level }, i, roofKind,
         text: ['De momentvaste knoop van het spant. De ligger is met een kopplaat en bouten aan de kolom verbonden; een vute vergroot de hefboomsarm.', 'The rigid joint of the frame. The beam is connected to the column with an end plate and bolts; a haunch gives the bolts more lever arm.'],
         parts: [
           flat('structure', 'spantkolom/hea300', 0, 4300, mm(EAVES - PURLIN / COS - 4300), { mirror: true }), up('structure', 'staalligger/plaat-20', -310, plate, 890, { mark: ['kopplaat 20 mm', 'end plate 20 mm'] }), beam(310, 2100), flat('structure', 'vute/ipe450-1500x420', -310, mm(under(310)), null, { mirror: true }),
-          flat('structure', 'staalligger/schot-12', -276, mm(under(310) - 418), 262), ...bolts(-310, [5000, 5270, 5640, 5750]), ...parts, ...(tray ? [] : [rail(4800), fixing(4835)]), ...roof.cleat(-150), roof.purlin(-1350), ...roof.cleat(-1350),
+          flat('structure', 'staalligger/schot-12', -276, mm(under(310) - 418), 262), ...bolts(-310, [5000, 5270, 5640, 5750]), ...parts, ...(tray || concrete ? [] : [rail(4800), fixing(4835)]), ...roof.cleat(-150), roof.purlin(-1350), ...roof.cleat(-1350),
         ],
         buildUps: [], notes: [...KNEE, ROOF, ...FACADE_NOTES.slice(0, 1), FIRE],
       };
@@ -273,15 +298,15 @@ function hall({ flat, up, beyond, line, OVER, UNDER, PEIL, level }, i, roofKind,
         breaks: ['left', 'bottom'], subject: 'roof', frame: [-620, 5480, 560, 6330],
         text: ['Het dak loopt over de gevel heen en watert af in een goot aan de buitenkant. Lekt de goot, dan blijft het water buiten.', 'The roof runs over the facade and drains into a gutter on the outside. If the gutter leaks, the water stays outside.'],
         parts: [...parts, roof.screw(-120)], behind: [],
-        levels: [{ ...level('bottom', 'dakgoot-1', 'ok. goot', 'u/s gutter', { datum: true }) }], datumAt: 5945,
+        levels: [{ ...level('bottom', 'dakgoot-1', 'ok. goot', 'u/s gutter', { datum: true }) }], datumAt: concrete ? 5937 : 5945,
         buildUps: [wall(5640), line('hellend-dak', ['Dak', 'Roof'], [-400, 6030], [-400 + 240 * SIN, 6030 + 240 * COS])],
-        notes: [['De goot hangt aan beugels in de randregel en heeft afschot naar de afvoeren. Reken de goot en de afvoeren uit op de neerslag van het hele dakvlak.', 'The gutter hangs on brackets in the edge timber and falls to the outlets. Size the gutter and outlets for the rain on the whole roof.'], ['De randregel is verduurzaamd hout en sluit de isolatie op. ' + (tray ? 'De bovenste binnendoos steunt de rand van de dakplaat.' : 'De bovenste gevelregel steunt het paneel en de rand van de dakplaat.'), 'The edge timber is treated and holds the insulation. ' + (tray ? 'The top liner tray supports the edge of the deck.' : 'The top facade rail supports the panel and the edge of the deck.')], ROOF, ...FACADE_NOTES],
+        notes: [['De goot hangt aan beugels in de randregel en heeft afschot naar de afvoeren. Reken de goot en de afvoeren uit op de neerslag van het hele dakvlak.', 'The gutter hangs on brackets in the edge timber and falls to the outlets. Size the gutter and outlets for the rain on the whole roof.'], ['De randregel is verduurzaamd hout en sluit de isolatie op. ' + (concrete ? 'De randhoeklijn op het gevelelement steunt de rand van de dakplaat.' : tray ? 'De bovenste binnendoos steunt de rand van de dakplaat.' : 'De bovenste gevelregel steunt het paneel en de rand van de dakplaat.'), 'The edge timber is treated and holds the insulation. ' + (concrete ? 'The edge angle on the facade element supports the edge of the deck.' : tray ? 'The top liner tray supports the edge of the deck.' : 'The top facade rail supports the panel and the edge of the deck.')], ROOF, ...FACADE_NOTES],
       };
     },
     'dakrand-kop': () => {
       const Y = isFlat ? EAVES : Math.round(EAVES + 5500 * TAN);
       // The end wall stands 150 mm from the centre of the last frame, plus the depth of its rails.
-      const X = tray ? 150 : 270;
+      const X = concrete ? 150 + BETON_IN : tray ? 150 : 270;
       const top = Y + (isFlat ? PARAPET : 380);
       const felt = Y + (isFlat ? FLAT_FELT : 195.2);
       return {
@@ -289,18 +314,28 @@ function hall({ flat, up, beyond, line, OVER, UNDER, PEIL, level }, i, roofKind,
         text: isFlat ? ['Doorsnede in de lengte van de hal. De dakplaat steekt over het laatste spant uit tot aan de kopgevel, die doorloopt tot boven het dak.', 'Section along the hall. The deck reaches over the last frame up to the end wall, which runs on above the roof.']
           : ['Doorsnede in de lengte van de hal. De gevel loopt door tot boven het dak; de gordingen steken over het laatste spant uit tot aan de gevel.', 'Section along the hall. The facade runs on above the roof; the purlins reach over the last frame up to the facade.'],
         parts: [
-          flat('structure', 'staalprofiel/ipe450', -95, Y - (isFlat ? 0 : PURLIN) - IPE), ...(isFlat ? [] : [flat('structure', 'gordinglengte/c200', -900, Y - PURLIN, X + 790)]), ...(tray ? [] : [flat('structure', 'gording/c120x70', 150, Y - 480, null, { rotation: 270 })]), ...(isFlat && tray ? [] : [flat('connector', 'hoeklijn/100x100x10', X, Y, null, { rotation: 180 })]),
-          ...(tray ? trays(X, top - 1800, 3, Y - 1000, top) : [panel(Y - 1000, top - Y + 1000, X), ...[Y - 515, Y - 50].map((y) => flat('cladding', 'schroef/gevelschroef-6x160', 401, y, null, { rotation: 180 }))]),
+          flat('structure', 'staalprofiel/ipe450', -95, Y - (isFlat ? 0 : PURLIN) - IPE), ...(isFlat ? [] : [flat('structure', 'gordinglengte/c200', -900, Y - PURLIN, X + 790)]), ...(tray || concrete ? [] : [flat('structure', 'gording/c120x70', 150, Y - 480, null, { rotation: 270 })]), ...(isFlat && tray ? [] : [flat('connector', 'hoeklijn/100x100x10', X, Y, null, { rotation: 180 })]),
+          ...(concrete ? [element(Y - 1000, top - Y + 1000, { k: 100 }, X)] : tray ? trays(X, top - 1800, 3, Y - 1000, top) : [panel(Y - 1000, top - Y + 1000, X), ...[Y - 515, Y - 50].map((y) => flat('cladding', 'schroef/gevelschroef-6x160', 401, y, null, { rotation: 180 }))]),
           ...(isFlat ? [flat('structure', 'dakplaat/langs-106', -900, Y, X + 900), ...levelRoof(-900, X), ...[-50, 50].map((x) => flat('connector', 'schroef/plaatschroef-6x30', x, Y + 1, null, { rotation: 270, mark: ['schroef of schietnagel, elk dal', 'screw or shot pin, every trough'] }))]
             : [flat('structure', 'dakplaatgolf/dwars-35', X - 1454, Y), flat('foil', 'folie/dampremmend', -900, Y + 35, X + 900), flat('insulation', 'isolatielaag/pir-160', -900, Y + 35.2, X + 900), flat('membrane', 'strook/bitumen-5', -900, felt, X + 900)]),
-          ...crown(X, tray ? TRAYS : 130, felt + 5, top), flat('cladding', 'schroef/dakschroef-5x200', X - 462, felt + 4, null, { rotation: 270 }),
+          ...crown(X, THICK, felt + 5, top), flat('cladding', 'schroef/dakschroef-5x200', X - 462, felt + 4, null, { rotation: 270 }),
         ],
         levels: [{ ...(isFlat ? level('top', 'staalprofiel-1', 'bk. ligger', 'top of beam', { datum: true }) : level('top', 'gordinglengte-1', 'bk. gording', 'top of purlin', { datum: true })) }, OVER('strook-1', 'dakbedekking', 'roofing'), OVER('muurafdekking-1', 'dakrand', 'roof edge')], datumAt: Y,
-        buildUps: [line('gevel', FACADE, [tray ? X : 250, Y - 250], [X + (tray ? TRAYS : 131), Y - 250]), line('dak', ['Dak', 'Roof'], [-450, Y], [-450, felt + 6])],
-        notes: [...(isFlat ? [] : [['De hoogtematen gelden voor een plek op 5,5 meter uit de lange gevel; de dakrand loopt met de helling mee.', 'The levels hold for a place 5.5 metres from the long facade; the roof edge follows the slope.']]), tray ? ['De kolommen van de kopgevel dragen de binnendozen en steunen boven tegen het laatste spant. Ze liggen buiten deze doorsnede.', 'The columns of the end wall carry the liner trays and lean against the last frame at the top. They lie outside this section.'] : ['De kolommen van de kopgevel dragen de gevelregels en steunen boven tegen het laatste spant. Ze liggen buiten deze doorsnede.', 'The columns of the end wall carry the rails and lean against the last frame at the top. They lie outside this section.'], ...(isFlat ? [FLAT_ROOF, FALLS] : [ROOF]), ...FACADE_NOTES],
+        buildUps: [line('gevel', FACADE, [tray ? X : concrete ? X - 10 : 250, Y - 250], [X + THICK + (tray ? 0 : 1), Y - 250]), line('dak', ['Dak', 'Roof'], [-450, Y], [-450, felt + 6])],
+        notes: [...(isFlat ? [] : [['De hoogtematen gelden voor een plek op 5,5 meter uit de lange gevel; de dakrand loopt met de helling mee.', 'The levels hold for a place 5.5 metres from the long facade; the roof edge follows the slope.']]), concrete ? ['De elementen van de kopgevel zitten vast aan de kolommen van de kopgevel, die boven tegen het laatste spant steunen. Die kolommen liggen buiten deze doorsnede.', 'The elements of the end wall are fixed to the columns of the end wall, which lean against the last frame at the top. Those columns lie outside this section.'] : tray ? ['De kolommen van de kopgevel dragen de binnendozen en steunen boven tegen het laatste spant. Ze liggen buiten deze doorsnede.', 'The columns of the end wall carry the liner trays and lean against the last frame at the top. They lie outside this section.'] : ['De kolommen van de kopgevel dragen de gevelregels en steunen boven tegen het laatste spant. Ze liggen buiten deze doorsnede.', 'The columns of the end wall carry the rails and lean against the last frame at the top. They lie outside this section.'], ...(isFlat ? [FLAT_ROOF, FALLS] : [ROOF]), ...FACADE_NOTES],
       };
     },
-    'gevel-kolom': () => (tray ? {
+    'gevel-kolom': () => (concrete ? {
+      plane: 'horizontal', breaks: ['left', 'right'], subject: 'facade', frame: [-560, -400, 560, 380],
+      text: ['Horizontale doorsnede ter hoogte van de verankering. Twee elementen komen voor de kolom bij elkaar; klemplaten grijpen achter de flens.', 'Horizontal section at the level of the fixings. Two elements meet in front of the column; clamping plates grip behind the flange.'],
+      parts: [
+        flat('structure', 'staalprofiel/hea300', -150, 0), flat('structure', 'betonsandwich/s-70-120-100', -800, -330, 790, { values: { L: 790, k: 100 } }), flat('structure', 'betonsandwich/s-70-120-100', 10, -330, 790, { values: { L: 790, v: 100 } }),
+        flat('membrane', 'kitvoeg/20', 10, -330, null, { rotation: 90 }), ...[-10, 0].map((x) => up('membrane', 'strook/afdichtband-10', x, -80, 40)), up('insulation', 'isolatielaag/pir-20', -10, -290, 210),
+        flat('connector', 'elementanker/klemplaat-m16', 185, -40), flat('connector', 'elementanker/klemplaat-m16', -185, -40, null, { mirror: true }),
+      ],
+      buildUps: [line('gevel', FACADE, [430, -30], [430, -331])],
+      notes: [['De klemplaat houdt het element tegen de kolom, maar laat het in zijn vlak schuiven als het door warmte langer wordt. Het gewicht gaat via de elementen naar de fundering.', 'The clamping plate holds the element against the column but lets it slide in its own plane when it lengthens with heat. The weight goes through the elements to the foundation.'], ...FACADE_NOTES, FIRE],
+    } : tray ? {
       plane: 'horizontal', breaks: ['left', 'right'], subject: 'facade', frame: [-560, -320, 560, 380],
       text: ['Horizontale doorsnede halverwege een binnendoos. De dozen komen op de kolom bij elkaar en zitten daar op de flens vast.', 'Horizontal section halfway up a liner tray. The trays meet on the column and are fixed to its flange there.'],
       parts: [
@@ -319,7 +354,18 @@ function hall({ flat, up, beyond, line, OVER, UNDER, PEIL, level }, i, roofKind,
       buildUps: [line('gevel', FACADE, [430, -120], [430, -251])],
       notes: [['Panelen hebben in werkelijkheid een messing en groef met band; de naad is hier vereenvoudigd getekend.', 'In reality panels have a tongue and groove with tape; the joint is simplified here.'], ['Laat de gevelregel op een kolom kunnen schuiven bij een lange gevel, zodat hij door warmte kan uitzetten.', 'Let the rail slide on a column in a long facade, so that it can expand when it warms up.'], PANEL, AIR, LAMBDA, FIRE],
     }),
-    'hoek-hal': () => (tray ? {
+    'hoek-hal': () => (concrete ? {
+      plane: 'horizontal', breaks: ['right', 'top'], subject: 'corner', frame: [-580, -420, 560, 620],
+      text: ['Horizontale doorsnede over de hoek van de lange gevel en de kopgevel. Alleen het buitenblad van het kopgevelelement loopt door tot de hoek; zo sluit de isolatie bijna aan.', 'Horizontal section through the corner of the long facade and the end wall. Only the outer leaf of the end wall element runs on to the corner, so that the insulation almost meets.'],
+      parts: [
+        flat('structure', 'staalprofiel/hea300', -150, 0), flat('connector', 'hoeklijn/100x100x10', -150, 14, null, { mark: ['hoekstaal 100x100x10 op de kolom', 'angle 100x100x10 on the column'] }),
+        flat('structure', 'betonsandwich/s-70-120-100', -390, -330, 1300), flat('structure', 'betonsandwich/s-70-120-100', -480, -20, null, { values: { L: 1200, t: 310 }, rotation: 270, mirror: true }),
+        up('insulation', 'isolatielaag/pir-20', -410, -290, 250), flat('insulation', 'isolatielaag/pir-20', -410, -40, 186), flat('membrane', 'kitvoeg/20', -390, -330, null, { rotation: 90 }), flat('membrane', 'kitvoeg/20', -190, -20, null, { rotation: 180 }),
+        flat('connector', 'elementanker/klemplaat-m16', 185, -40), flat('connector', 'elementanker/bout-m16', -190, 75, null, { rotation: 270 }),
+      ],
+      buildUps: [line('gevel', FACADE, [400, -30], [400, -331]), line('gevel-kop', ['Kopgevel', 'End wall'], [-180, 480], [-481, 480])],
+      notes: [['Een hoekstaal tussen de flenzen van de hoekkolom draagt de verankering van de kopgevel over. De naad van 20 mm in de hoek is over de hele diepte met isolatie gevuld.', 'An angle between the flanges of the corner column takes the fixings of the end wall. The joint of 20 mm in the corner is filled with insulation over its full depth.'], ...FACADE_NOTES],
+    } : tray ? {
       plane: 'horizontal', breaks: ['right', 'top'], subject: 'corner', frame: [-500, -340, 560, 620],
       text: ['Horizontale doorsnede over de hoek van de lange gevel en de kopgevel. De isolatie loopt om de hoek door; hoekzetwerk verbindt de twee buitenplaten.', 'Horizontal section through the corner of the long facade and the end wall. The insulation runs on round the corner; a corner flashing joins the two outer sheets.'],
       parts: [
@@ -344,15 +390,15 @@ function hall({ flat, up, beyond, line, OVER, UNDER, PEIL, level }, i, roofKind,
     }),
     overheaddeur: () => ({
       breaks: ['bottom', 'top'], subject: 'opening', frame: [-780, 3820, 480, 4960],
-      text: ['Een koker boven de opening draagt de gevel en het loopwerk van de deur. Het deurblad sluit aan de binnenkant tegen de koker aan.', 'A hollow section above the opening carries the facade and the running gear of the door. The leaf closes against it on the inside.'],
+      text: concrete ? ['Het element boven de opening rust op de elementen ernaast en draagt het loopwerk van de deur. Het deurblad sluit aan de binnenkant tegen het beton aan.', 'The element above the opening bears on the elements beside it and carries the running gear of the door. The leaf closes against the concrete on the inside.'] : ['Een koker boven de opening draagt de gevel en het loopwerk van de deur. Het deurblad sluit aan de binnenkant tegen de koker aan.', 'A hollow section above the opening carries the facade and the running gear of the door. The leaf closes against it on the inside.'],
       parts: [
-        flat('structure', 'staalprofiel/koker-120x5', 0, 4320), ...(tray ? [...trays(0, 4440, 2, 4440, 5320).filter((p) => p.ref !== 'gevelplaat/langs-35'), up('insulation', 'isolatielaag/steenwol-70', 121, 4320, 120), up('cladding', 'gevelplaat/langs-35', 191, 4320, 1000), flat('insulation', 'isolatielaag/pir-20', 0, 4300, 225), flat('cladding', 'zetwerk/deurkader-binnendoos', 0, 4298)] : [panel(4320, 1000), flat('insulation', 'isolatielaag/pir-20', 0, 4300, 250), flat('cladding', 'zetwerk/deurkader-hal', 0, 4298), fixing(4400)]),
-        ...[[3500, 498], [4000, 380]].map(([y, L]) => up('finish', 'sandwichpaneel/deur-40', -62, y, L)), up('membrane', 'strook/deurrubber-20', -21, 4335, 40),
-        flat('connector', 'deurloopwerk/looprail', -92, 3550), flat('connector', 'deurloopwerk/looprol', -112, 4345), flat('connector', 'deurloopwerk/looprol', -112, 3995), flat('connector', 'deurloopwerk/torsieveer', -130, 4790),
+        ...(concrete ? [element(4300, 1000, { v: 100 })] : [flat('structure', 'staalprofiel/koker-120x5', 0, 4320)]), ...(concrete ? [] : tray ? [...trays(0, 4440, 2, 4440, 5320).filter((p) => p.ref !== 'gevelplaat/langs-35'), up('insulation', 'isolatielaag/steenwol-70', 121, 4320, 120), up('cladding', 'gevelplaat/langs-35', 191, 4320, 1000), flat('insulation', 'isolatielaag/pir-20', 0, 4300, 225), flat('cladding', 'zetwerk/deurkader-binnendoos', 0, 4298)] : [panel(4320, 1000), flat('insulation', 'isolatielaag/pir-20', 0, 4300, 250), flat('cladding', 'zetwerk/deurkader-hal', 0, 4298), fixing(4400)]),
+        ...[[3500, 498], [4000, 380]].map(([y, L]) => up('finish', 'sandwichpaneel/deur-40', DOOR - 62, y, L)), up('membrane', 'strook/deurrubber-20', DOOR - 21, 4335, 40),
+        flat('connector', 'deurloopwerk/looprail', DOOR - 92, 3550), flat('connector', 'deurloopwerk/looprol', DOOR - 112, 4345), flat('connector', 'deurloopwerk/looprol', DOOR - 112, 3995), flat('connector', 'deurloopwerk/torsieveer', DOOR - 130, 4790),
       ],
-      levels: [{ ...level('bottom', 'zetwerk-1', 'dagmaat deur', 'clear height of door', { datum: true }) }, UNDER('staalprofiel-1', 'koker', 'hollow section')], datumAt: 4298,
+      levels: [concrete ? { ...level('bottom', 'betonsandwich-1', 'dagmaat deur', 'clear height of door', { datum: true }) } : { ...level('bottom', 'zetwerk-1', 'dagmaat deur', 'clear height of door', { datum: true }) }, ...(concrete ? [] : [UNDER('staalprofiel-1', 'koker', 'hollow section')])], datumAt: concrete ? 4300 : 4298,
       buildUps: [wall(4700)],
-      notes: [['De koker zit met kopplaten tussen twee stijlen. Neem de ruimte boven en naast de opening over van de leverancier van de deur.', 'The hollow section is bolted between two posts with end plates. Take the room above and beside the opening from the supplier of the door.'], ['Rail, rollen en torsieveer zijn vereenvoudigd en liggen achter de doorsnede.', 'Track, rollers and torsion spring are simplified and lie behind the section.'], ['Een deur van 40 mm haalt een U-waarde rond 1,0 tot 1,5 W/m\u00b2K, afhankelijk van maat en product.', 'A door of 40 mm reaches a U value of about 1.0 to 1.5 W/m\u00b2K, depending on size and product.'], ...FACADE_NOTES.slice(0, 2)],
+      notes: [concrete ? ['Rond de opening is het beton over 100 mm dicht. Neem de ruimte boven en naast de opening over van de leverancier van de deur en leg de ankers voor de rails vast voordat het element wordt gestort.', 'Round the opening the concrete is solid over 100 mm. Take the room above and beside the opening from the supplier of the door and fix the anchors for the tracks before the element is cast.'] : ['De koker zit met kopplaten tussen twee stijlen. Neem de ruimte boven en naast de opening over van de leverancier van de deur.', 'The hollow section is bolted between two posts with end plates. Take the room above and beside the opening from the supplier of the door.'], ['Rail, rollen en torsieveer zijn vereenvoudigd en liggen achter de doorsnede.', 'Track, rollers and torsion spring are simplified and lie behind the section.'], ['Een deur van 40 mm haalt een U-waarde rond 1,0 tot 1,5 W/m\u00b2K, afhankelijk van maat en product.', 'A door of 40 mm reaches a U value of about 1.0 to 1.5 W/m\u00b2K, depending on size and product.'], ...FACADE_NOTES.slice(0, 2)],
     }),
     windverband: () => {
       const [L, R] = [-1300, 1300];
@@ -411,12 +457,24 @@ function hall({ flat, up, beyond, line, OVER, UNDER, PEIL, level }, i, roofKind,
     },
   };
 
+  /** Facade boards on omega sections where the plain liner tray has its profiled sheet. */
+  const boarded = (p) => {
+    const [x, y] = p.position;
+    if (p.ref === 'gevelplaat/langs-35') { const left = x - 35; const L = p.values.L; return [up('cladding', 'omegaprofiel/langs-27', left, y, L), up('foil', 'folie/dampopen', left, y, L), up('cladding', 'plaat/gevelplaat-8', left + 27, y, L)]; }
+    if (p.ref !== 'gevelplaatgolf/dwars-35') return [p];
+    // Seen from above; at a corner the sheet of the end wall is turned.
+    const [back, L] = [p.mirror ? -1 : 1, 1440];
+    if (p.rotation === 270) { const foot = y - 1449 - 191 + 226; return [up('foil', 'folie/dampopen', x + 34.5, foot, L), up('cladding', 'plaat/gevelplaat-8', x, foot - 35, L), ...[220, 820].map((v) => flat('cladding', 'omegadoorsnede/27', x + 35, foot + v, null, { rotation: 90 }))]; }
+    return [flat('foil', 'folie/dampopen', back > 0 ? x : x - L, y + 34.5, L), flat('cladding', 'plaat/gevelplaat-8', back > 0 ? x : x - L, y, L), ...(p.mirror ? [120, 720, 1320] : [220, 820]).map((v) => flat('cladding', 'omegadoorsnede/27', x + back * v, y + 35, null, { rotation: 180 }))];
+  };
+
   const [place, ...names] = PLACES[i];
   const { notes, datumAt, ...d } = steel[place]();
-  // At 1:10 insulation is only named where it says so itself.
-  if (d.scale === 10) for (const p of d.parts) { const [, kind, size] = /isolatielaag\/([a-z]+)-(\d+)$/.exec(p.ref) ?? []; if (kind) p.mark ??= (kind === 'steenwol' ? ['Steenwol', 'Stone wool'] : [kind.toUpperCase(), kind.toUpperCase()]).map((name) => `${name}, ${size} mm`); }
+  if (boards) d.parts = d.parts.flatMap(boarded);
+  // From 1:10 insulation is only named where it says so itself.
+  if (d.scale >= 10) for (const p of d.parts) { if (p.ref === 'isolatiewig/elementkop-290') p.mark ??= ['Wig van steenwol', 'Stone wool wedge']; const [, kind, size] = /isolatielaag\/([a-z]+)-(\d+)$/.exec(p.ref) ?? []; if (kind) p.mark ??= (kind === 'steenwol' ? ['Steenwol', 'Stone wool'] : [kind.toUpperCase(), kind.toUpperCase()]).map((name) => `${name}, ${size} mm`); }
   return {
-    id: `hal-${place}-staal${isFlat ? '-plat' : ''}${tray ? '-binnendoos' : ''}`, place, number: `H-${String(i + 1).padStart(2, '0')}`, names: (isFlat && FLAT_NAMES[place]) || names, systems: [{ system: 'staal' }], ...(roofKind ? { roof: roofKind } : {}), ...(facadeKind ? { facade: facadeKind } : {}),
+    id: `hal-${place}-staal${isFlat ? '-plat' : ''}${facadeKind && facadeKind !== 'sandwich' && !ONLY[place] ? `-${facadeKind}` : ''}`, place, number: `H-${String(i + 1).padStart(2, '0')}`, names: (isFlat && FLAT_NAMES[place]) || names, systems: [{ system: 'staal' }], ...(roofKind ? { roof: roofKind } : {}), ...(facadeKind ? { facade: facadeKind } : {}),
     own: true, ...d, ...(d.levels && datumAt ? { datumAt } : {}), notes: [OWN, ...notes, SIZES],
   };
 }

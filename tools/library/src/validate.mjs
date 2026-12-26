@@ -93,6 +93,16 @@ export function checkPaths(documents) {
   return problems;
 }
 
+/** Two families with the same ID would overwrite each other in the API. */
+export function checkIds(families) {
+  const seen = new Map();
+  return families.flatMap(({ path, identity: { id } }) => {
+    const other = seen.get(id);
+    seen.set(id, path);
+    return other ? [`${path}: has the same ID as ${other}`] : [];
+  });
+}
+
 /** Rules for the tables of values: every row has a source, and what it points at exists. */
 export function checkValues(documents, materials, details = []) {
   const problems = [];

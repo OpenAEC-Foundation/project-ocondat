@@ -12,7 +12,7 @@ import { quantitiesOf } from './src/quantities.mjs';
 import { sectorsOf } from './src/sectors.mjs';
 import { systemOf } from './src/systems.mjs';
 import { cadNodes, svgOf } from './src/symbols.mjs';
-import { checkFamily, checkPaths, checkProducts, checkValues, checkCodes } from './src/validate.mjs';
+import { checkFamily, checkIds, checkPaths, checkProducts, checkValues, checkCodes } from './src/validate.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const repository = join(here, '..', '..');
@@ -141,6 +141,7 @@ export function problemsOf(library) {
   const families = library.families.map((f) => f.family);
   return [
     ...checkPaths(library.sources),
+    ...checkIds(families),
     ...checkProducts(families),
     ...(library.materialCount === library.materials.size ? [] : ['Two material files use the same material ID']),
     ...library.families.flatMap(({ family, document }) => checkFamily(family, document, library.materials)),

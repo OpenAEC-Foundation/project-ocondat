@@ -33,22 +33,29 @@ test('every place in the house has one detail in every system, under one name an
   assert.deepEqual([Object.keys(SYSTEM_NAMES.nl), Object.keys(SYSTEM_NAMES.en)], [SYSTEMS, SYSTEMS]);
 });
 
-test('the steel hall has one detail at each of its twelve places, for every roof and facade', () => {
+const FACADES = ['sandwich', 'binnendoos', 'gevelplaat', 'beton'];
+/** Places that only one roof or facade has. */
+const ONLY = { dakafvoer: { roof: 'plat' }, elementnaad: { facade: 'beton' }, 'hoge-plint': { facade: 'sandwich' } };
+
+test('the steel hall has one detail at each of its places, for every roof and facade', () => {
   const steel = halls.filter((d) => d.systems.some((s) => s.system === 'staal'));
-  assert.deepEqual(['place', 'number'].map((key) => new Set(steel.map((d) => d[key])).size), [12, 12]);
-  assert.equal(steel.length, 29);
-  assert.equal(new Set(steel.map((d) => `${d.place} ${d.roof} ${d.facade}`)).size, 29);
-  for (const roof of ['hellend', 'plat']) for (const facade of ['sandwich', 'binnendoos']) {
+  assert.deepEqual(['place', 'number'].map((key) => new Set(steel.map((d) => d[key])).size), [25, 25]);
+  assert.equal(steel.length, 77);
+  assert.equal(new Set(steel.map((d) => `${d.place} ${d.roof} ${d.facade}`)).size, 77);
+  const places = [...new Set(steel.map((d) => d.place))];
+  for (const roof of ['hellend', 'plat']) for (const facade of FACADES) {
     const here = steel.filter((d) => (!d.roof || d.roof === roof) && (!d.facade || d.facade === facade));
-    assert.equal(new Set(here.map((d) => d.place)).size, 12);
-    assert.equal(here.length, 12, `${roof}, ${facade}`);
+    const wanted = places.filter((place) => (ONLY[place]?.roof ?? roof) === roof && (ONLY[place]?.facade ?? facade) === facade);
+    assert.deepEqual(here.map((d) => d.place).sort(), wanted.sort(), `${roof}, ${facade}`);
   }
 });
 
 test('a hall is built of what its roof and facade ask for', () => {
   const uses = (d, part) => d.components.some((c) => c.type.includes(`/${part}`));
   for (const d of halls) {
-    if (d.facade) assert.deepEqual([uses(d, 'sandwichpaneel/types/gevel-'), uses(d, 'binnendoos')], [d.facade === 'sandwich', d.facade === 'binnendoos'], d.id);
+    if (d.facade) assert.deepEqual([uses(d, 'sandwichpaneel/types/gevel-'), uses(d, 'binnendoos'), uses(d, 'betonsandwich/')], [d.facade === 'sandwich', ['binnendoos', 'gevelplaat'].includes(d.facade), d.facade === 'beton' || d.place === 'hoge-plint'], d.id);
+    // Boards stand in front of an open cavity, with a foil behind it; a profiled sheet is itself the outer layer.
+    if (d.facade) assert.deepEqual([uses(d, 'plaat/types/gevelplaat-8') && uses(d, 'folie/types/dampopen'), uses(d, 'gevelplaat/types/langs-35') || uses(d, 'gevelplaatgolf/')], [d.facade === 'gevelplaat', d.facade === 'binnendoos'], d.id);
     if (d.roof) assert.deepEqual([uses(d, 'dakplaat/types/langs-35') || uses(d, 'dakplaatgolf/types/dwars-35'), uses(d, 'dakplaat/types/langs-106') || uses(d, 'dakplaatgolf/types/dwars-106')], [d.roof === 'hellend', d.roof === 'plat'], d.id);
     if (d.roof === 'plat') assert.ok(!uses(d, 'spantligger/') && !uses(d, 'dakgoot/') && !uses(d, 'gordinglengte/types/c200'), d.id);
   }

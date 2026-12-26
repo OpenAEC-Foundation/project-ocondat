@@ -4,6 +4,7 @@
 //   node tools/library/import-layers.mjs
 import { restorationParts } from './restoration-parts.mjs';
 import { apartmentParts } from './layers-apartments.mjs';
+import { hallParts } from './layers-halls.mjs';
 import { HEAD, acrossOf, alongOf, ridgeOf, riseOf, vergeOf, rollOf } from './src/tiles.mjs';
 import { roofTiles } from './import-roof-tiles.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -41,9 +42,11 @@ const sections = (folder, nl, en, label, text, ifc, rows) => {
   return { folder, names: [nl, en], text, ifc, types, parameters: [mm('b', 'Breedte', 'Width'), mm('h', 'Hoogte', 'Height'), choice(types)], nodes: [region('doorsnede', [rect(0, 0, 'b', 'h')])] };
 };
 /** Parts with their own outline: [id, Dutch, English, material, loop]. */
+/** The outline of a region runs counter-clockwise, or no model can be made of it. */
+const turnedRight = (piece) => ({ ...piece, loops: piece.loops.map((loop, i) => (i || loop.reduce((sum, [x, y], k) => { const [u, v] = loop[(k + 1) % loop.length]; return sum + x * v - u * y; }, 0) >= 0 ? loop : [...loop].reverse())) });
 const shaped = (folder, nl, en, text, ifc, rows) => {
   // `more.also` are pieces of another material that belong to the same part.
-  const types = rows.map(([id, name, english, material, loop, lines, { also = [], ...more } = {}]) => ({ id, name, english, values: { material }, shape: { regions: [{ material, loops: typeof loop[0][0] === 'number' ? [loop] : loop }, ...also], ...(lines ? { lines } : {}), ...more } }));
+  const types = rows.map(([id, name, english, material, loop, lines, { also = [], ...more } = {}]) => ({ id, name, english, values: { material }, shape: { regions: [{ material, loops: typeof loop[0][0] === 'number' ? [loop] : loop }, ...also].map(turnedRight), ...(lines ? { lines } : {}), ...more } }));
   return { folder, names: [nl, en], text, ifc, types, parameters: [choice(types)], nodes: [{ id: 'vorm', type: 'typeShape@1', inputs: [] }] };
 };
 
@@ -293,6 +296,7 @@ const TRACK = folded([[0, 0], [0, 700], ...arc(-350, 700, 350, 0, 90, 12).slice(
 const FAMILIES = [
   ...restorationParts({ layered, shaped, sections, fill, folded, ccw }),
   ...apartmentParts({ shaped, mm, choice, LENGTH, region, piece, corners, rect }),
+  ...hallParts({ layered, shaped, mm, choice, LENGTH, region, piece, corners, rect, folded, arc }),
   bevelled(layered('plaat', 'Plaat', 'Board', ['Plaat van één materiaal; de lengte is vrij.', 'Board of one material; its length is free.'], 'IfcPlate', [
     ['gips-12-5', 'Gipsplaat', 'Gypsum board', 12.5, 'gips'], ['gips-15', 'Gipsplaat', 'Gypsum board', 15, 'gips'],
     ['multiplex-9', 'Multiplex', 'Plywood', 9, 'hout-plaatmateriaal-multiplex'], ['multiplex-18', 'Multiplex', 'Plywood', 18, 'hout-plaatmateriaal-multiplex'],
@@ -302,7 +306,7 @@ const FAMILIES = [
   ])),
   bevelled(layered('isolatielaag', 'Isolatielaag', 'Insulation layer', ['Isolatie van één dikte; de lengte is vrij.', 'Insulation of one thickness; its length is free.'], 'IfcCovering', [
     ...[50, 89, 110, 130, 135, 140, 150, 170, 185, 200, 235, 285, 300].map((d) => [`glaswol-${d}`, 'Glaswol', 'Glass wool', d, 'isolatie-glaswol']),
-    ...[7, 10, 20, 30, 36, 60, 70, 110, 130, 135, 140, 150, 160, 170, 180, 185, 200, 235, 240, 250, 280, 285, 290, 300, 320, 330].map((d) => [`steenwol-${d}`, 'Steenwol', 'Stone wool', d, 'isolatie-steenwol']),
+    ...[7, 10, 20, 30, 36, 50, 60, 70, 110, 130, 135, 140, 150, 160, 170, 180, 185, 200, 235, 240, 250, 280, 285, 290, 300, 320, 330].map((d) => [`steenwol-${d}`, 'Steenwol', 'Stone wool', d, 'isolatie-steenwol']),
     ...[20, 30, 70, 100, 120, 150, 170, 185, 200, 235, 240, 250, 280, 290, 320, 330].map((d) => [`eps-${d}`, 'EPS', 'EPS', d, 'isolatie-eps']),
     ['calciumsilicaat-50', 'Calciumsilicaatplaat, capillair actief', 'Calcium silicate board, capillary active', 50, 'isolatie-calciumsilicaat'], ...[60, 120].map((d) => [`houtvezel-${d}`, 'Houtvezelplaat', 'Wood fibre board', d, 'isolatie-houtvezel']),
     ...PRODUCTS.flatMap(({ id, names, sizes, material }) => sizes.map((d) => [`${id}-${d}`, ...names, d, material])),
@@ -319,14 +323,14 @@ const FAMILIES = [
   shaped('nokregel', 'Nokregel', 'Ridge plate', ['Regel langs de nok van een dakelement, te lood afgeschuind voor een dak van 40 graden.', 'Plate along the ridge of a roof element, cut plumb for a roof of 40 degrees.'], 'IfcMember', [['38x285-40', 'Nokregel 38 x 285', 'Ridge plate 38 x 285', 'hout-vuren-c18', [[0, 0], [49.6, 0], [-189.5, 285], [-239.1, 285]]]]),
   shaped('dakgoot', 'Dakgoot', 'Gutter', ['Bakgoot van zink in doorsnede.', 'Zinc box gutter in section.'], 'IfcPipeSegment', [['bak-165x110', 'Zinken bakgoot', 'Zinc box gutter', 'metaal-zink', [[0, 0], [150, 0], [150, 98], [163, 98], [163, 85], [165, 85], [165, 100], [148, 100], [148, 2], [2, 2], [2, 110], [0, 110]]], ['bak-hal-200x170', 'Stalen bakgoot 200 x 170', 'Steel box gutter 200 x 170', 'staal-thermisch-verzinkt', folded([[180, 118], [180, 130], [200, 130], [200, 0], [0, 0], [0, 170]], 2)]]),
   shaped('muurplaat', 'Muurplaat', 'Wall plate', ['Houten muurplaat met een schuine bovenkant voor een dak van 40 graden.', 'Timber wall plate, bevelled for a roof of 40 degrees.'], 'IfcMember', [['120x160', 'Muurplaat 120 x 160', 'Wall plate 120 x 160', 'hout-vuren-c18', [[0, 0], [120, 0], [120, 59.3], [0, 160]]]]),
-  shaped('isolatiewig', 'Isolatiewig', 'Insulation wedge', ['Op maat gesneden isolatie waar het dak op de spouw aansluit.', 'Insulation cut to size where the roof meets the cavity.'], 'IfcCovering', [['dakvoet-170', 'Isolatie op maat, steenwol', 'Insulation cut to size, stone wool', 'isolatie-steenwol', [[0, 0], [170, 0], [170, 152.2], [63.8, 25.7], [0, 79.3]]]]),
-  shaped('staalprofiel', 'Staalprofiel', 'Steel section', ['Gewalst staalprofiel in doorsnede, zonder afrondingen.', 'Rolled steel section, without its fillets.'], 'IfcBeam', [['hea200', 'HEA200', 'HEA200', 'staal-s235', [[0, 0], [200, 0], [200, 10], [103.25, 10], [103.25, 180], [200, 180], [200, 190], [0, 190], [0, 180], [96.75, 180], [96.75, 10], [0, 10]]], ['unp200', 'UNP200', 'UNP200', 'staal-s235', [[0, 0], [75, 0], [75, 11.5], [8.5, 11.5], [8.5, 188.5], [75, 188.5], [75, 200], [0, 200]]], ['hea300', 'HEA300', 'HEA300', 'staal-s235', [[0, 0], [300, 0], [300, 14], [154.25, 14], [154.25, 276], [300, 276], [300, 290], [0, 290], [0, 276], [145.75, 276], [145.75, 14], [0, 14]]], ['ipe450', 'IPE450', 'IPE450', 'staal-s235', [[0, 0], [190, 0], [190, 14.6], [99.7, 14.6], [99.7, 435.4], [190, 435.4], [190, 450], [0, 450], [0, 435.4], [90.3, 435.4], [90.3, 14.6], [0, 14.6]]], ['koker-120x5', 'Koker 120 x 120 x 5', 'SHS 120 x 120 x 5', 'staal-s235', [[[0, 0], [120, 0], [120, 120], [0, 120]], [[5, 5], [5, 115], [115, 115], [115, 5]]]]]),
+  shaped('isolatiewig', 'Isolatiewig', 'Insulation wedge', ['Op maat gesneden isolatie waar het dak op de spouw aansluit.', 'Insulation cut to size where the roof meets the cavity.'], 'IfcCovering', [['dakvoet-170', 'Isolatie op maat, steenwol', 'Insulation cut to size, stone wool', 'isolatie-steenwol', [[0, 0], [170, 0], [170, 152.2], [63.8, 25.7], [0, 79.3]]], ['elementkop-290', 'Isolatie op maat, steenwol', 'Insulation cut to size, stone wool', 'isolatie-steenwol', [[0, 0], [290, 0], [290, 2.1], [0, 32.6]]]]),
+  shaped('staalprofiel', 'Staalprofiel', 'Steel section', ['Gewalst staalprofiel in doorsnede, zonder afrondingen.', 'Rolled steel section, without its fillets.'], 'IfcBeam', [['kraanrail-50x30', 'Kraanrail 50 x 30', 'Crane rail 50 x 30', 'staal-s235', [[0, 0], [50, 0], [50, 30], [0, 30]]], ['hea200', 'HEA200', 'HEA200', 'staal-s235', [[0, 0], [200, 0], [200, 10], [103.25, 10], [103.25, 180], [200, 180], [200, 190], [0, 190], [0, 180], [96.75, 180], [96.75, 10], [0, 10]]], ['unp200', 'UNP200', 'UNP200', 'staal-s235', [[0, 0], [75, 0], [75, 11.5], [8.5, 11.5], [8.5, 188.5], [75, 188.5], [75, 200], [0, 200]]], ['hea300', 'HEA300', 'HEA300', 'staal-s235', [[0, 0], [300, 0], [300, 14], [154.25, 14], [154.25, 276], [300, 276], [300, 290], [0, 290], [0, 276], [145.75, 276], [145.75, 14], [0, 14]]], ['ipe450', 'IPE450', 'IPE450', 'staal-s235', [[0, 0], [190, 0], [190, 14.6], [99.7, 14.6], [99.7, 435.4], [190, 435.4], [190, 450], [0, 450], [0, 435.4], [90.3, 435.4], [90.3, 14.6], [0, 14.6]]], ['koker-120x5', 'Koker 120 x 120 x 5', 'SHS 120 x 120 x 5', 'staal-s235', [[[0, 0], [120, 0], [120, 120], [0, 120]], [[5, 5], [5, 115], [115, 115], [115, 5]]]]]),
   layered('dekvloer', 'Dekvloer', 'Screed', ['Dekvloer van één dikte; de lengte is vrij.', 'Screed of one thickness; its length is free.'], 'IfcCovering', [
     ...[50, 60, 70, 80, 90].map((d) => [`zandcement-${d}`, 'Zandcementdekvloer', 'Sand-cement screed', d, 'zandcement']), ['anhydriet-50', 'Anhydrietvloer', 'Anhydrite screed', 50, 'anhydriet'],
   ]),
   layered('betonlaag', 'Betonlaag', 'Concrete layer', ['Vloer, druklaag of wand van beton; de lengte is vrij.', 'Concrete slab, topping or wall; its length is free.'], 'IfcSlab', [
     ...[200, 260, 320].map((d) => [`kanaalplaat-${d}`, 'Kanaalplaatvloer', 'Hollow-core slab', d, 'beton-kanaalplaat']), ...[200, 260, 320].map((d) => [`kanaalplaat-app-${d}`, 'Appartementenvloer', 'Apartment slab', d, d === 320 ? 'beton-appartementenvloer-320' : 'beton-appartementenvloer']), ...[200, 260].map((d) => [`kanaalplaat-leiding-${d}`, 'Leidingplaatvloer', 'Slab with pipe grooves', d, 'beton-leidingplaatvloer']), ['druklaag-50', 'Druklaag', 'Concrete topping', 50, 'beton-tpg'], ...[100, 120, 150].map((d) => [`wand-prefab-${d}`, 'Prefab betonwand', 'Precast concrete wall', d, 'beton-prefab']), ...[50, 60].map((d) => [`breedplaat-${d}`, 'Breedplaat, prefab schil', 'Precast floor plank', d, 'beton-prefab']), ...[140, 200, 260].map((d) => [`druklaag-${d}`, 'Druklaag', 'Concrete topping', d, 'beton-tpg']), ['druklaag-150', 'Druklaag', 'Concrete topping', 150, 'beton-tpg'], ['strook-200', 'Funderingsstrook', 'Strip footing', 200, 'beton-tpg'],
-    ['druklaag-100', 'Druklaag', 'Concrete topping', 100, 'beton-tpg'], ['druklaag-180', 'Druklaag', 'Concrete topping', 180, 'beton-tpg'], ...[200, 260, 320].map((d) => [`vloer-${d}`, 'Betonvloer', 'Concrete slab', d, 'beton-tpg']), ...[100, 120, 150, 180, 200, 250].map((d) => [`wand-gestort-${d}`, 'Betonwand, in het werk gestort', 'Concrete wall, cast in place', d, 'beton-tpg']), ['wand-200', 'Prefab betonwand', 'Precast concrete wall', 200, 'beton-prefab'],
+    ['druklaag-100', 'Druklaag', 'Concrete topping', 100, 'beton-tpg'], ['druklaag-180', 'Druklaag', 'Concrete topping', 180, 'beton-tpg'], ...[200, 260, 320].map((d) => [`vloer-${d}`, 'Betonvloer', 'Concrete slab', d, 'beton-tpg']), ...[100, 120, 150, 180, 200, 250].map((d) => [`wand-gestort-${d}`, 'Betonwand, in het werk gestort', 'Concrete wall, cast in place', d, 'beton-tpg']), ['wand-200', 'Prefab betonwand', 'Precast concrete wall', 200, 'beton-prefab'], ['wandpaneel-200', 'Wandpaneel van cellenbeton', 'Wall panel of aerated concrete', 200, 'cellenbeton'],
   ]),
   layered('ballastlaag', 'Ballastlaag', 'Ballast layer', ['Losse laag die massa geeft aan een lichte vloer; de lengte is vrij.', 'Loose layer that gives mass to a light floor; its length is free.'], 'IfcCovering', [
     ...[60, 80, 100, 120, 150].map((d) => [`split-${d}`, 'Split, los gestort', 'Loose grit', d, 'grondstof-split']),
@@ -352,7 +356,7 @@ const FAMILIES = [
       nodes: [
         region('staaf', [rect(0, 0, 'L - 45', 'd')]), region('golf', [corners([...wave.map((q) => at(q, -2)), ...wave.toReversed().map((q) => at(q, 2))])]),
         piece('plug-onder', [rect(0, -2, 45, 0)], 'kunststof-polypropeen'), piece('plug-boven', [rect(0, 4, 45, 6)], 'kunststof-polypropeen'),
-        region('houtdraad', [corners([[0, 4], ...thread])]),
+        region('houtdraad', [corners([[0, 4], ...thread].reverse())]),
         piece('schotel', [rect('p', -28, 'p + 3', 32)], 'kunststof-polypropeen'), piece('hals', [rect('p + 3', -3, 'p + 12', 7)], 'kunststof-polypropeen'),
       ],
     };
@@ -396,7 +400,7 @@ const FAMILIES = [
   shaped('hoeklijn', 'Hoeklijn', 'Steel angle', ['Stalen hoeklijn als latei onder metselwerk.', 'Steel angle as a lintel below brickwork.'], 'IfcBeam', [...[[100, 12, 6], [90, 11, 5.5]].map(([b, R, r]) => [`latei-${b}x${b}x10`, `Latei van hoekstaal ${b} x ${b} x 10`, `Angle lintel ${b} x ${b} x 10`, 'staal-thermisch-verzinkt', rolled(b, 10, R, r)]), ['100x100x10', 'Hoeklijn 100 x 100 x 10', 'Steel angle 100 x 100 x 10', 'staal-thermisch-verzinkt', [[0, 0], [100, 0], [100, 10], [10, 10], [10, 100], [0, 100]]], ['drager-95x80x8', 'Hoeklijn van een geveldrager 95 x 80 x 8', 'Angle of a brick support 95 x 80 x 8', 'staal-rvs', [[0, 0], [95, 0], [95, 8], [8, 8], [8, 80], [0, 80]]], ['80x80x8', 'Hoeklijn 80 x 80 x 8', 'Steel angle 80 x 80 x 8', 'staal-thermisch-verzinkt', [[0, 0], [80, 0], [80, 8], [8, 8], [8, 80], [0, 80]]], ['gordingsteun', 'Gordingsteun 80 x 150 x 8', 'Purlin cleat 80 x 150 x 8', 'staal-thermisch-verzinkt', [[0, 0], [80, 0], [80, 8], [8, 8], [8, 150], [0, 150]]]]),
   layered('strook', 'Folie, band en voeg', 'Membrane, strip and joint', ['Dunne laag die afdicht, scheidt of vult; de lengte is vrij.', 'Thin layer that seals, separates or fills; its length is free.'], 'IfcCovering', [
     ['epdm-2', 'EPDM-folie', 'EPDM membrane', 2, 'epdm'], ['bitumen-5', 'Bitumen dakbedekking', 'Bitumen roofing', 5, 'bitumen'], ['lood-2', 'Loodslabbe', 'Lead flashing', 2, 'metaal-lood'], ['kalkmortel-10', 'Voeg van kalkmortel', 'Joint of lime mortar', 10, 'mortel-kalk'], ['lijmmortel-5', 'Minerale lijmmortel, vol verlijmd', 'Mineral adhesive mortar, fully bonded', 5, 'mortel-kalk'], ['zwelband-6', 'Afdichtband', 'Sealing strip', 6, 'epdm'],
-    ['luchtdicht-5', 'Luchtdichte band', 'Airtight strip', 5, 'epdm'], ['geluidsband-5', 'Geluidsband', 'Acoustic strip', 5, 'epdm'], ['elastomeer-12', 'Elastomeer oplegband', 'Elastomer bearing strip', 12, 'elastomeer'], ['mortel-10', 'Krimpvrije mortel', 'Non-shrink mortar', 10, 'mortel-cement'], ['mortel-20', 'Krimpvrije mortel', 'Non-shrink mortar', 20, 'mortel-cement'], ['ondervorst-3', 'Ondervorst', 'Ridge roll', 3, 'epdm'], ['mortel-30', 'Ondersabeling, krimpvrije mortel', 'Packing, non-shrink mortar', 30, 'mortel-cement'], ['afdichtband-10', 'Voorgecomprimeerd afdichtband', 'Precompressed sealing tape', 10, 'elastomeer'], ['deurrubber-20', 'Afdichtrubber van de deur', 'Rubber seal of the door', 20, 'epdm'],
+    ['luchtdicht-5', 'Luchtdichte band', 'Airtight strip', 5, 'epdm'], ['geluidsband-5', 'Geluidsband', 'Acoustic strip', 5, 'epdm'], ['elastomeer-12', 'Elastomeer oplegband', 'Elastomer bearing strip', 12, 'elastomeer'], ['mortel-10', 'Krimpvrije mortel', 'Non-shrink mortar', 10, 'mortel-cement'], ['mortel-20', 'Krimpvrije mortel', 'Non-shrink mortar', 20, 'mortel-cement'], ['ondervorst-3', 'Ondervorst', 'Ridge roll', 3, 'epdm'], ['mortel-30', 'Ondersabeling, krimpvrije mortel', 'Packing, non-shrink mortar', 30, 'mortel-cement'], ['afdichtband-10', 'Voorgecomprimeerd afdichtband', 'Precompressed sealing tape', 10, 'elastomeer'], ['stelplaat-20', 'Drukvaste stelplaat', 'Rigid bearing pad', 20, 'kunststof-polypropeen'], ['traanplaat-5', 'Stalen traanplaat', 'Steel chequer plate', 5, 'staal-thermisch-verzinkt'], ['deurrubber-20', 'Afdichtrubber van de deur', 'Rubber seal of the door', 20, 'epdm'],
   ]),
   layered('folie', 'Folie en tape', 'Foil and tape', ['Folie of tape op ware dikte; op een tekening staat zij als gekleurde lijn. De lengte is vrij.', 'Foil or tape at its real thickness; on a drawing it is a coloured line. Its length is free.'], 'IfcCovering', [
     ['dampremmend', 'Dampremmende, luchtdichte folie', 'Vapour-retarding, airtight foil', 0.2, 'folie-dampremmend'], ['dampopen', 'Waterkerende, dampopen folie', 'Water-shedding, vapour-open foil', 0.5, 'folie-dampopen'],
@@ -405,7 +409,7 @@ const FAMILIES = [
   shaped('schroef', 'Schroef', 'Screw', ['Schroef in de lengte: de kop begint bij nul en de punt wijst naar rechts.', 'Screw seen lengthwise: its head starts at zero and its tip points to the right.'], 'IfcMechanicalFastener', [
     ...[[5, 40], [5, 60], [5, 90], [8, 160], [8, 180], [8, 240], [8, 300]].map(([d, l]) => [`houtschroef-${d}x${l}`, `Houtschroef ${d} x ${l}`, `Wood screw ${d} x ${l}`, 'staal-thermisch-verzinkt', screw(d, l)]),
     ...[[10, 100], [8, 70], [6, 50]].map(([d, l]) => [`betonschroef-${d}x${l}`, `Betonschroef ${d} x ${l}`, `Concrete screw ${d} x ${l}`, 'staal-thermisch-verzinkt', screw(d, l)]),
-    ...[[12, 30], [12, 160], [12, 200], [16, 50], [16, 60], [16, 120], [20, 70], [20, 75]].map(([d, l]) => [`bout-m${d}x${l}`, `Bout M${d} x ${l}`, `Bolt M${d} x ${l}`, 'staal-thermisch-verzinkt', bolt(d, l)]),
+    ...[[12, 30], [12, 160], [12, 200], [16, 50], [16, 60], [16, 120], [16, 240], [20, 70], [20, 75]].map(([d, l]) => [`bout-m${d}x${l}`, `Bout M${d} x ${l}`, `Bolt M${d} x ${l}`, 'staal-thermisch-verzinkt', bolt(d, l)]),
     ...[[12, 150], [16, 190]].map(([d, l]) => [`lijmanker-m${d}x${l}`, `Lijmanker M${d} x ${l}`, `Bonded anchor M${d} x ${l}`, 'staal-thermisch-verzinkt', bolt(d, l, true)]),
     ['ankerbout-m24x450', 'Ankerbout M24 x 450', 'Anchor bolt M24 x 450', 'staal-thermisch-verzinkt', bolt(24, 450, true)],
     ['gevelschroef-6x160', 'Zelfborende gevelschroef 6 x 160', 'Self-drilling panel screw 6 x 160', 'staal-thermisch-verzinkt', [[-8, -5], [-2, -5], [-2, -9], [0, -9], [0, -3], [150, -3], [160, 0], [150, 3], [0, 3], [0, 9], [-2, 9], [-2, 5], [-8, 5]]],
@@ -465,6 +469,7 @@ const FAMILIES = [
       { material: 'hout-meranti', loops: [[[71, 79.2], [118, 66.6], [118, 91], [71, 91]]] },
     ] }],
     ['binnen-90x15', 'Hardstenen dorpel van een woningtoegangsdeur 90 x 15', 'Stone sill of an entrance door to a dwelling 90 x 15', 'natuursteen-hardsteen', [[0, 0], [90, 0], [90, 12], [87, 15], [3, 15], [0, 12]]],
+    ['loopdeur-75x20', 'Aluminium dorpel van een loopdeur 75 x 20', 'Aluminium threshold of a personnel door 75 x 20', 'metaal-aluminium', [[0, 0], [30, 0], [30, 20], [6, 20], [0, 14]], undefined, { also: [{ material: 'metaal-aluminium', loops: [[[45, 0], [75, 0], [75, 12], [66, 20], [45, 20]]] }, { material: 'kunststof-pvc-hard', loops: [[[30, 4], [45, 4], [45, 14], [30, 14]]] }] }],
     ['looprail-40x13', 'Aluminium looprail', 'Aluminium rail', 'metaal-aluminium', [[0, 0], [40, 0], [40, 3], [25, 3], [22, 13], [18, 13], [15, 3], [0, 3]]],
   ]),
   layered('trede', 'Traptrede', 'Stair tread', ['Houten traptrede in doorsnede; de lengte is de aantrede met de wel.', 'Timber stair tread in section; its length is the going plus the nosing.'], 'IfcStairFlight', [['vuren-40', 'Traptrede van vuren', 'Spruce stair tread', 40, 'hout-vuren-c18']]),
@@ -487,7 +492,7 @@ const FAMILIES = [
   ]),
   // A steel hall: insulated panels, deck, cold-formed rails and the pieces of a portal frame.
   (() => {
-    const types = [['gevel-130', 'Sandwichpaneel, staal en PIR, 130 mm', 'Sandwich panel, steel and PIR, 130 mm', 130], ['deur-40', 'Deurblad van een sectionaaldeur, 40 mm', 'Leaf of a sectional door, 40 mm', 40]].map(([id, name, english, d]) => ({ id, name, english, values: { d, material: 'isolatie-pir' } }));
+    const types = [['gevel-130', 'Sandwichpaneel, staal en PIR, 130 mm', 'Sandwich panel, steel and PIR, 130 mm', 130], ['deur-40', 'Deurblad van een sectionaaldeur, 40 mm', 'Leaf of a sectional door, 40 mm', 40], ['loopdeur-60', 'Stalen deurblad, geïsoleerd, 60 mm', 'Steel door leaf, insulated, 60 mm', 60]].map(([id, name, english, d]) => ({ id, name, english, values: { d, material: 'isolatie-pir' } }));
     return {
       folder: 'sandwichpaneel', names: ['Stalen sandwichpaneel', 'Steel sandwich panel'], ifc: 'IfcPlate', types,
       text: ['Twee stalen platen van 0,6 mm met een kern van PIR; de lengte is vrij.', 'Two steel sheets of 0.6 mm with a core of PIR; its length is free.'],
@@ -574,22 +579,30 @@ const FAMILIES = [
   shaped('lichtstraatprofiel', 'Voetprofiel van de lichtstraat', 'Base profile of the rooflight', ['Aluminium profiel dat de lichtplaat op de opstand houdt, vereenvoudigd.', 'Aluminium profile that holds the sheet on the upstand, simplified.'], 'IfcMember', [['voet-80', 'Voetprofiel, aluminium', 'Base profile, aluminium', 'metaal-aluminium', folded([[0, 34], [0, 0], [80, 0], [80, -30]], 3)]]),
   shaped('deurloopwerk', 'Loopwerk van een sectionaaldeur', 'Running gear of a sectional door', ['Looprail, rol en torsieveer van een sectionaaldeur, vereenvoudigd.', 'Track, roller and torsion spring of a sectional door, simplified.'], 'IfcDiscreteAccessory', [
     ['looprail', 'Looprail', 'Track', 'staal-aanzicht', TRACK],
+    ['looprail-dwars', 'Looprail met rol, dwars', 'Track with roller, across', 'staal-thermisch-verzinkt', folded([[30, 16], [30, 0], [0, 0], [0, 56], [30, 56], [30, 40]], 2.5), undefined, { also: [{ material: 'kunststof-polypropeen', loops: [[[6, 6], [18, 6], [18, 50], [6, 50]]] }, { material: 'staal-s235', loops: [[[18, 23], [90, 23], [90, 33], [18, 33]]] }, { material: 'staal-thermisch-verzinkt', loops: [[[70, 0], [90, 0], [90, 23], [84, 23], [84, 6], [70, 6]]] }] }],
+    ['onderrubber', 'Onderprofiel met rubber', 'Bottom profile with rubber', 'epdm', [[4, 0], [36, 0], [40, 6], [38, 16], [2, 16], [0, 6]], undefined, { also: [{ material: 'metaal-aluminium', loops: [[[0, 16], [40, 16], [40, 25], [0, 25]]] }] }],
     ['looprol', 'Looprol met beugel', 'Roller with bracket', 'staal-thermisch-verzinkt', [...arc(0, 0, 22, 14, 346, 24), [38, -5.3], [38, -25], [44, -25], [44, 25], [38, 25], [38, 5.3]]],
     ['torsieveer', 'Torsieveer op de as', 'Torsion spring on its shaft', 'staal-aanzicht', [arc(0, 0, 65, 0, 345, 24), arc(0, 0, 13, 345, 0, 24)]],
   ]),
+  (() => {
+    const types = [{ id: 'afdekhoek', name: 'Zetwerk, afdekhoek', english: 'Folded cover angle', values: { material: 'staal-thermisch-verzinkt' } }];
+    return { folder: 'zetprofiel', names: ['Zetwerk met vrije breedte', 'Folded sheet metal of free width'], ifc: 'IfcCovering', types, text: ['Gezette staalplaat van 2 mm die een rand afdekt, met een zijde van 40 mm naar beneden; de breedte is vrij.', 'Folded steel sheet of 2 mm that covers an edge, with a side of 40 mm downwards; its width is free.'], parameters: [choice(types), LENGTH], nodes: [region('kap', [corners([[0, -40], [2, -40], [2, 0], ['L', 0], ['L', 2], [0, 2]])])] };
+  })(),
   shaped('zetwerk', 'Zetwerk', 'Folded sheet metal', ['Gezet aluminium of staal in doorsnede.', 'Folded aluminium or steel in section.'], 'IfcCovering', [
     ['lekdorpel-hal', 'Waterslag op de plint', 'Sill flashing on the plinth', 'staal-thermisch-verzinkt', folded([[0, 60], [0, 0], [130, 0], [215, -14], [215, -60]], 2)],
+    ['lekdorpel-beton', 'Waterslag op het betonelement', 'Sill flashing on the concrete element', 'staal-thermisch-verzinkt', folded([[0, 60], [0, 0], [130, 0], [237, -17], [237, -63]], 2)],
+    ['randkist-420', 'Randbekisting van staalplaat', 'Edge formwork of sheet steel', 'staal-thermisch-verzinkt', folded([[-60, 0], [0, 0], [0, 418]], 2)],
     ['lekdorpel-binnendoos', 'Waterslag op de plint', 'Sill flashing on the plinth', 'staal-thermisch-verzinkt', folded([[0, 60], [0, 8], [135, -8], [135, -54]], 2)],
-    ['deurkader-binnendoos', 'Zetwerk om de deuropening', 'Flashing round the door opening', 'staal-thermisch-verzinkt', folded([[-2, 42], [-2, 0], [227, 0], [227, 82]], 2)],
+    ['deurkader-binnendoos', 'Zetwerk om de opening', 'Flashing round the opening', 'staal-thermisch-verzinkt', folded([[-2, 42], [-2, 0], [227, 0], [227, 82]], 2)],
     ['opstand-vlak', 'Stalen opstand, 2 mm', 'Steel upstand, 2 mm', 'staal-thermisch-verzinkt', folded([[80, 0], [0, 0], [0, 320], [60, 320]], 2)],
-    ['deurkader-hal', 'Zetwerk om de deuropening', 'Flashing round the door opening', 'staal-thermisch-verzinkt', folded([[-2, 42], [-2, 0], [252, 0], [252, 82]], 2)],
+    ['deurkader-hal', 'Zetwerk om de opening', 'Flashing round the opening', 'staal-thermisch-verzinkt', folded([[-2, 42], [-2, 0], [252, 0], [252, 82]], 2)],
     ['hoekprofiel-hal', 'Hoekzetwerk', 'Corner flashing', 'staal-thermisch-verzinkt', folded([[180, 2], [0, 2], [0, 180]].map(([x, y]) => [x - 2, y - 4]), 2)],
     ['druiprand-hal', 'Druiprand naar de goot', 'Drip edge to the gutter', 'staal-thermisch-verzinkt', folded([[78, -70], [78, 0], [0, 0]], 2)],
     ['nokplaat-hal', 'Nokplaat onder de isolatie', 'Ridge plate below the insulation', 'staal-thermisch-verzinkt', folded([[150, -15.77], [0, 0], [-150, -15.77]], 1)],
     ['opstand-hal', 'Stalen opstand, 2 mm', 'Steel upstand, 2 mm', 'staal-thermisch-verzinkt', folded([[80, -8.41], [0, 0], [0, 320], [60, 320]], 2)],
     ['druiplijst-20x45', 'Druiplijst 20 x 45', 'Drip edge 20 x 45', 'metaal-aluminium', [[18, 0], [20, 0], [20, 21], [2, 26], [2, 45], [0, 45], [0, 24], [18, 19]]],
     ...[338, 348, 358, 368, 378, 388, 398, 408, 418, 428, 438, 448, 458, 468, 478].map((h) => [`gevelband-150x${h}`, `Gevelband 150 x ${h}`, `Facade band 150 x ${h}`, 'metaal-aluminium', [[0, 0], [2, 0], [2, 23], [150, 20], [150, 22], [2, 25], [2, h - 47], [150, h - 44], [150, h - 42], [2, h - 45], [2, h], [0, h]]]),
-    ...[99, 108, 118, 128, 129, 158, 159, 164].map((b) => [`waterslag-${b}x71`, `Waterslag ${b} x 71`, `Sill flashing ${b} x 71`, 'metaal-aluminium', [[0, 47], [b - 2, 32], [b - 2, 0], [b, 0], [b, 34], [2, 49], [2, 71], [0, 71]]]),
+    ...[80, 99, 108, 118, 128, 129, 158, 159, 164].map((b) => [`waterslag-${b}x71`, `Waterslag ${b} x 71`, `Sill flashing ${b} x 71`, 'metaal-aluminium', [[0, 47], [b - 2, 32], [b - 2, 0], [b, 0], [b, 34], [2, 49], [2, 71], [0, 71]]]),
     // The back stays at one height; the front drops 15 degrees.
     ...[108, 118, 128, 158].map((b) => { const r = Number(((b - 4) * Math.tan(Math.PI / 12)).toFixed(1)); return [`waterslag-${b}`, `Waterslag ${b}, 15 graden`, `Sill flashing ${b}, 15 degrees`, 'metaal-aluminium', [[0, 47], [b - 2, 47 - r], [b - 2, 15 - r], [b, 15 - r], [b, 49 - r], [2, 49], [2, 71], [0, 71]]]; }),
     ['afdekprofiel-28x45', 'Afdekprofiel 28 x 45', 'Cover flashing 28 x 45', 'metaal-aluminium', [[0, 43], [26, 43], [26, 0], [28, 0], [28, 45], [0, 45]]],
