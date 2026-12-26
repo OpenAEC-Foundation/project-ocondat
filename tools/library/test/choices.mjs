@@ -1,9 +1,10 @@
-// Draws every choice of every detail with its texts. Fitting in the texts takes a
+// Draws every choice of every detail with its texts, and builds it in space. Fitting in the texts takes a
 // while, so the choices are dealt out over test files that can run side by side.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { loadLibrary } from '../build.mjs';
-import { behindOf, compose, vary } from '../src/detail.mjs';
+import { behindOf, compose, solidsOf, vary } from '../src/detail.mjs';
+import { meshOf } from '../src/geometry.mjs';
 import { textsOf, textWords } from '../src/sheet.mjs';
 
 const HANDS = 12;
@@ -17,6 +18,7 @@ export function dealt(hand) {
       const own = vary(detail, { [name]: value });
       const parts = compose(own, families);
       assert.doesNotThrow(() => textsOf(own, parts, { behind: behindOf(own, families, parts), words, shown: (part) => part.component.group !== 'rebar' }), `${detail.id}: ${name} = ${value}`);
+      for (const solid of solidsOf(own, parts, { opened: true })) assert.doesNotThrow(() => meshOf(solid), `${detail.id}: ${name} = ${value}, ${solid.id}`);
     }
   });
 }

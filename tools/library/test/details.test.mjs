@@ -3,7 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadLibrary, problemsOf } from '../build.mjs';
-import { buildUp, checkDetail, compose, fireOf, groundFloorU, heatOf, readDetail } from '../src/detail.mjs';
+import { buildUp, checkDetail, compose, fireOf, groundFloorU, heatOf, readDetail, solidsOf } from '../src/detail.mjs';
+import { meshOf } from '../src/geometry.mjs';
 import { build as buildDetails } from '../import-details.mjs';
 import { build as buildLayers, properties } from '../import-layers.mjs';
 
@@ -20,12 +21,16 @@ test('details, parts and properties are the ones their scripts write', () => {
 });
 
 test('a detail holds references only, no shapes', () => {
-  assert.equal(library.details.length, 174);
+  assert.equal(library.details.length, 185);
   for (const { document, detail } of library.details) {
     for (const node of document.data.slice(1)) assert.match(Object.keys(node.attributes).join(), /^openaec::detail::(component|behind)$/, node.path);
     assert.doesNotMatch(JSON.stringify(document.data), /ifccad::|"loops"|"vertices"|"outline"/);
     assert.deepEqual(checkDetail(detail, families, library.properties), []);
   }
+});
+
+test('every detail can be shown in space, whole and opened up', () => {
+  for (const { detail } of library.details) for (const opened of [true, false]) for (const solid of solidsOf(detail, compose(detail, families), { opened })) assert.doesNotThrow(() => meshOf(solid), `${detail.id}: ${solid.id}`);
 });
 
 test('a loose part or a broken link is reported', () => {
