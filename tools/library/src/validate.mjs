@@ -1,11 +1,14 @@
 // Library rules that a general IFCX loader does not know. Returns a list of
 // messages; an empty list means that everything is in order.
+import { TEXTURES } from './texture.mjs';
 import { references } from './formula.mjs';
 import { NODE_TYPES, resolve } from './engine.mjs';
 import { DOUBLES } from './materials.mjs';
 import { nlsfbUri } from './classes.mjs';
 
-const UNITS = new Set(['mm', 'deg', '%', 'kg', 'm', 'mm2', 'm2', 'm3', 'kg/m', 'kg/m2', 'kg/m3', 'cm2/m', 'cm3/m', 'cm4/m', 'kN/m', '1']);
+const UNITS = new Set(['mm', 'deg', '%', 'kg', 'm', 'mm2', 'm2', 'm3', 'kg/m', 'kg/m2', 'kg/m3', 'cm2/m', 'cm3/m', 'cm4/m', 'kN/m', '1',
+  // Of installations: flow, content, power, current, pressure and time.
+  'cm2', 'm3/h', 'l', 't', 'W', 'kW', 'Wp', 'kVA', 'kvar', 'kWh', 'MWh', 'A', 'mA', 'Ah', 'kV', 'bar', 'Pa', 'Nm', '°C', 'h']);
 
 export function checkFamily(family, document, materials) {
   const problems = [];
@@ -29,7 +32,7 @@ export function checkFamily(family, document, materials) {
   }
   for (const { system, code, uri } of family.classification) {
     if (system === 'NL-SfB 2005' && code) check(/^\d\d(\.\d{1,2})?$/.test(code) && uri === nlsfbUri(code), `NL-SfB ${code} has another form or link`);
-    if (system === 'STABU-Element') check(/^\d\d(\.\d{1,2}(\.\d{1,2})?)?$/.test(code), `STABU ${code} has another form`);
+    if (system === 'STABU-Element') check(/^\d\d?(\.\d{1,2}(\.\d{1,2})?)?$/.test(code), `STABU ${code} has another form`);
     if (system === 'ETIM 10.1') check(/^EC\d{6}$/.test(code), `ETIM ${code} has another form`);
   }
   for (const [, one, two] of JSON.stringify(document.data).matchAll(/"material","text":"([^"]+)"|"material":"([^"]+)"/g)) check(!DOUBLES.has(one ?? two), `material ${one ?? two} has a Dutch name in the library`);
@@ -57,7 +60,10 @@ export function checkFamily(family, document, materials) {
     check(type.path === `${family.path}/types/${type.id}`, `type ${type.id} has another path`);
     check(!ids.has(type.id), `type ${type.id} occurs twice`);
     ids.add(type.id);
-    try { resolve(family, type.path); } catch (error) { check(false, `${type.id}: ${error.message}`); }
+    try {
+      const { solids = [], profile = [] } = resolve(family, type.path);
+      for (const name of new Set([...solids, ...profile].map((p) => p.material).filter(Boolean))) check(materials.has(name), `${type.id}: unknown material ${name}`);
+    } catch (error) { check(false, `${type.id}: ${error.message}`); }
   }
   return problems;
 }
@@ -78,6 +84,19 @@ export function checkProducts(families) {
     if (!other) return [`${type.path}: ${relation} ${target} does not exist`];
     return other.links.some((l) => l.relation === back[relation] && l.target === type.path) ? [] : [`${target}: does not point back at ${type.path}`];
   }));
+}
+
+/** An EAN has 8, 12, 13 or 14 digits, of which the last one checks the others, and belongs to one article. */
+export function checkEans(families) {
+  const seen = new Map();
+  return families.flatMap((f) => f.types).filter((t) => t.product?.ean).flatMap(({ path, product: { ean, manufacturer, article } }) => {
+    const digits = [...ean].map(Number); const last = digits.pop();
+    const sum = digits.reverse().reduce((s, d, i) => s + d * (i % 2 ? 1 : 3), 0);
+    if (!/^(\d{8}|\d{12,14})$/.test(ean) || (10 - (sum % 10)) % 10 !== last) return [`${path}: ${ean} is not a valid EAN`];
+    const whose = `${manufacturer} ${article}`; const other = seen.get(ean);
+    seen.set(ean, whose);
+    return other && other !== whose ? [`${path}: EAN ${ean} already belongs to ${other}`] : [];
+  });
 }
 
 /** Paths must be unique over all source documents. */
@@ -119,6 +138,21 @@ export function checkValues(documents, materials, details = []) {
     if (!['to-verify', 'verified'].includes(row.status)) problems.push(`${path}: unknown status`);
     if (row.material && !materials.has(row.material)) problems.push(`${path}: unknown material ${row.material}`);
     if (!(row.amount > 0) || !row.values.some((v) => v.module === 'A1-A3') || !row.values.every((v) => Number.isFinite(v.value))) problems.push(`${path}: a value is missing`);
+  }
+  // What a material looks like, and which rows of the tables belong to it.
+  const looks = rows('openaec::material::render'); const standard = new Set(looks.filter(({ row }) => row.standard).map(({ row }) => row.material)); const ids = new Set();
+  for (const { path, row } of looks) {
+    if (!materials.has(row.material)) problems.push(`${path}: unknown material ${row.material}`);
+    if (ids.has(row.id)) problems.push(`${path}: is there twice`); ids.add(row.id);
+    if (!TEXTURES[row.texture]) problems.push(`${path}: unknown texture ${row.texture}`);
+    if (![...row.colour, row.roughness, row.metallic, row.opacity].every((v) => v >= 0 && v <= 1) || row.colour.length !== 3) problems.push(`${path}: a value lies outside 0 to 1`);
+  }
+  if (looks.length) for (const id of materials.keys()) if (!standard.has(id) && !/^(lucht|onbekend)|verborgen/.test(id)) problems.push(`material ${id}: has no render material`);
+  const rowIds = (attribute) => new Set(rows(attribute).map(({ row }) => row.id)); const tables = { physical: rowIds('openaec::material::physical'), environment: rowIds('openaec::material::environment'), grades: rowIds('openaec::material::grade') };
+  for (const { path, row } of rows('openaec::material::facts')) {
+    if (!materials.has(row.material)) problems.push(`${path}: unknown material ${row.material}`);
+    for (const [key, known] of Object.entries(tables)) for (const id of row[key]) if (!known.has(id)) problems.push(`${path}: no row ${id}`);
+    if ((row.specificHeat || row.emissivity || row.density) && !row.source) problems.push(`${path}: has no source`);
   }
   const window = new Set(rows('openaec::window::value').map(({ row }) => `${row.kind}/${row.id}`));
   for (const { path, window: w } of details) if (w) for (const key of [`glazing/${w.glazing}`, `spacer/${w.spacer}`, ...w.joints.map((j) => `joint/${j}`)]) if (!window.has(key)) problems.push(`${path}: ${key} is not in the library`);

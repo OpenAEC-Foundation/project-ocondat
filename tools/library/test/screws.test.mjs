@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { writes } from '../src/replaced.mjs';
 import { FAMILIES, build } from '../import-screws.mjs';
 import { build as elements } from '../import-elements.mjs';
 import { BLOCKS } from '../import-symbols.mjs';
@@ -15,7 +16,7 @@ const family = (id) => readFamily(JSON.parse(build().find((f) => f.path.endsWith
 const near = (a, b, part) => assert.ok(Math.abs(a / b - 1) < part, `${a} is not ${b}`);
 
 test('the files are what the script makes', () => {
-  for (const { path, document } of build()) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
+  for (const { path, document } of build()) if (writes(path.split('/').at(-1))) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
 });
 
 test('a screw weighs between a rod of its core and a rod of its thread', () => {

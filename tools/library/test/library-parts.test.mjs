@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { writes } from '../src/replaced.mjs';
 import { FAMILIES, build } from '../import-library-parts.mjs';
 import { readFamily, resolve } from '../src/engine.mjs';
 import { drawingOf } from '../src/views.mjs';
@@ -14,7 +15,7 @@ const extent = (solids, i) => { const all = solids.flatMap((s) => meshOf(s).poin
 const near = (a, b, part = 1e-6) => assert.ok(Math.abs(a / b - 1) < part, `${a} is not ${b}`);
 
 test('the files are what the script makes', () => {
-  for (const { path, document } of build()) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
+  for (const { path, document } of build()) if (writes(path.split('/').at(-1))) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
 });
 
 test('every mesh is closed and faces outwards', () => {

@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { writes } from '../src/replaced.mjs';
 import { BASEMENTS, build } from '../import-vandenberg.mjs';
 import { readFamily, resolve } from '../src/engine.mjs';
 import { meshOf, volumeOf } from '../src/geometry.mjs';
@@ -11,7 +12,7 @@ const made = build().map(({ path, document }) => ({ path, document, family: read
 
 test('all 556 sizes are there, and the files are what the script makes', () => {
   assert.deepEqual(made.map((m) => m.family.types.length), [142, 142, 136, 136]);
-  for (const { path, document } of made) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
+  for (const { path, document } of made) if (writes(path.split('/').at(-1))) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
 });
 
 test('mass and volume inside of the list follow from the sizes', () => {

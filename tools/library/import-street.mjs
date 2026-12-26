@@ -17,14 +17,14 @@ const PLASTIC = 'kunststof';
 const WOOD = 'hout';
 const GLASS = 'glas';
 const own = { name: 'OpenAEC Foundation', consulted: READ, use: 'De vorm en de aangenomen maten' };
-const web = (name, url, use) => ({ name, url, consulted: READ, use });
+export const web = (name, url, use) => ({ name, url, consulted: READ, use });
 const part = (folder, category) => (id, name, text, ifc, code, options) => ({
   id, name, text, folder, category, lod: 300, material: ZINC, classification: [IFC(ifc), NLSFB(REASON), nlcs(code)], preview: options.types[0].id, ...options, sources: [...(options.sources ?? []), own], nodes: options.nodes.flat(9),
 });
-const traffic = part('verkeer', 'traffic');
+export const traffic = part('verkeer', 'traffic');
 const street = part('straatmeubilair', 'street');
 const pave = part('verharding', 'paving');
-const made = (manufacturer, article, t) => ({ ...t, product: { manufacturer, article } });
+export const made = (manufacturer, article, t) => ({ ...t, product: { manufacturer, article } });
 const B = size('b', 'b', 'Breedte', 'Width');
 const L = size('l', 'l', 'Lengte', 'Length');
 const DP = size('l', 'l', 'Diepte', 'Depth');
@@ -205,12 +205,12 @@ const ROADSIDE = [
 const LUMA = (kind) => web(`Signify, Luma ${kind}`, 'https://www.signify.com/nl-nl/prof/armaturen-voor-buitenverlichting/weg-en-straatverlichting/signify-luma-gen2/910925868406_EU/product', 'De lengte, de breedte, de hoogte en de mastdiameter');
 const COLUMNS = [web('Megamast, konische aluminium lichtmasten', 'https://www.megamast.de/aluminiummaste/konisch-erdmontage/', 'De diameters en de lengte in de grond'), web('Alfa, konische lichtmast 4,0 m', 'https://alfa-lichtmasten.de/pdf/LV-TEXTE/LV-TEXT_LMK%20(konische%20Bauform),%20HDPE-Erdst%C3%BCck/Konischer_Lichtmast_aus_Aluminium_LPH%204,0m_D=114-76_HDPE-Erdst%C3%BCck.pdf', 'De wanddikte en het luik van 4 m')];
 /** A flat LED luminaire that points along +x, its spigot at x = 0. */
-const lamp = (id, l, b, h, x = '0', z = '0') => [
+export const lamp = (id, l, b, h, x = '0', z = '0') => [
   upright(`${id}-huis`, [[[0, -0.28], [0.16, -0.32], [0.32, -0.5], [0.94, -0.5], [1, -0.4], [1, 0.4], [0.94, 0.5], [0.32, 0.5], [0.16, 0.32], [0, 0.28]].map(([u, v]) => [`${x} + ${u} * (${l})`, `${v} * (${b})`])], `${z} - 0.2 * (${h})`, `0.45 * (${h})`, ALU),
   box(`${id}-ribben`, [`${x} + 0.4 * (${l})`, `${x} + 0.85 * (${l})`], [`-0.36 * (${b})`, `0.36 * (${b})`], [`${z} + 0.25 * (${h})`, `${z} + 0.45 * (${h})`], ALU),
   box(`${id}-glas`, [`${x} + 0.36 * (${l})`, `${x} + 0.93 * (${l})`], [`-0.4 * (${b})`, `0.4 * (${b})`], [`${z} - 0.24 * (${h})`, `${z} - 0.2 * (${h})`], GLASS),
 ];
-const LAMPED = { 'lamp-huis': ANTHRACITE, 'lamp-ribben': ANTHRACITE, 'lamp-glas': [0.98, 0.96, 0.84, 0.1], luik: GREY };
+export const LAMPED = { 'lamp-huis': ANTHRACITE, 'lamp-ribben': ANTHRACITE, 'lamp-glas': [0.98, 0.96, 0.84, 0.1], luik: GREY };
 const COLUMN = [H, size('db', 'd_b', 'Diameter onder', 'Diameter at the foot'), size('dt', 'd_t', 'Diameter boven', 'Diameter at the top'), size('g', 'g', 'Onder maaiveld', 'Below ground')];
 const conical = [post('mast', [['-g', 0], ['-g', 'db / 2'], [0, 'db / 2'], ['h', 'dt / 2'], ['h', 0]], ALU), box('luik', [-42, 42], ['-db / 2 - 2', '-0.4 * db'], [600, 1000], ALU)];
 const ROWS = [[6000, 120, 1000], [4000, 114, 800], [5000, 114, 800], [7000, 135, 1000], [8000, 145, 1200], [10000, 175, 1500]];

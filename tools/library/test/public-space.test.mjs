@@ -4,13 +4,14 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { documentOf } from '../import-library-parts.mjs';
 import { FAMILIES as LANDSCAPE } from '../import-landscape.mjs';
+import { FAMILIES as LIGHTING } from '../import-lighting.mjs';
 import { FAMILIES as SEWER } from '../import-sewer.mjs';
 import { FAMILIES as STREET } from '../import-street.mjs';
 import { readFamily, resolve } from '../src/engine.mjs';
 import { meshOf, solidVolume } from '../src/geometry.mjs';
 import { kindOf } from '../src/classes.mjs';
 
-const ALL = [...LANDSCAPE, ...SEWER, ...STREET];
+const ALL = [...LANDSCAPE, ...SEWER, ...STREET, ...LIGHTING];
 const shape = (id, type, values) => {
   const family = readFamily(JSON.parse(documentOf(ALL.find((f) => f.id === id)).document));
   return resolve(family, (family.types.find((t) => t.path.endsWith(`/${type}`)) ?? family.types[0]).path, values).solids;
@@ -71,4 +72,14 @@ test('the overview does not fetch every component at once', () => {
   assert.ok(overview.length > 1000);
   assert.doesNotMatch(overview, /Promise\.all\(families/);
   assert.equal(overview.match(/loadFamily\(/g).length, 1, 'only the picture of a tile fetches its component');
+});
+
+test('a street luminaire has the length, width and height that its maker states', () => {
+  for (const id of ['clearway', 'iridium', 'lumistreet', 'digistreet', 'aluroad']) {
+    const luminaire = LIGHTING.find((f) => f.id === `signify-${id}`);
+    for (const t of luminaire.types) {
+      const [x, y, z] = box(shape(luminaire.id, t.id)).map(([a, b]) => b - a);
+      for (const [made, stated] of [[x, t.values.l], [y, t.values.b], [z, t.values.h]]) assert.ok(Math.abs(made - stated) < 1, `${id} ${t.id}: ${made} against ${stated}`);
+    }
+  }
 });

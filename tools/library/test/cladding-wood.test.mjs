@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { writes } from '../src/replaced.mjs';
 import { documentOf } from '../import-library-parts.mjs';
 import { FAMILIES as CLADDING } from '../import-cladding.mjs';
 import { FAMILIES as WOOD } from '../import-wood.mjs';
@@ -17,7 +18,7 @@ const inside = ([x, y], ring) => ring.reduce((yes, [ax, ay], i) => { const [bx, 
 
 test('the files are what the scripts make', () => {
   assert.equal(made.size, ALL.length);
-  for (const { path, document } of made.values()) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
+  for (const { path, document } of made.values()) if (writes(path.split('/').at(-1))) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
 });
 
 test('every type has closed shapes that face outwards', () => {

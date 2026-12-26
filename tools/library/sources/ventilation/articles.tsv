@@ -1,0 +1,516 @@
+component	maker	article	ean	sizes
+aluminium-schoepenrooster	Burgerhout	400450525	8712798002877	bc=25 hc=20
+aluminium-schoepenrooster	Burgerhout	400450528	8712798002884	bc=25 hc=25
+aluminium-schoepenrooster	Burgerhout	400450531	8712798002891	bc=25 hc=30
+aluminium-schoepenrooster	Burgerhout	400450534	8712798002907	bc=25 hc=35
+aluminium-schoepenrooster	Burgerhout	400450537	8712798002914	bc=25 hc=40
+aluminium-schoepenrooster	Burgerhout	400450540	8712798002983	bc=50 hc=30
+aluminium-schoepenrooster	Burgerhout	400450546	8712798003027	bc=50 hc=50
+aluminium-schoepenrooster	Nedco	629.003.07	8713512011557	bc=16 hc=16
+anjo-bovenkap	Anjo	00143128	3434550841887	d=110 dmax=125
+anjo-bovenkap	Anjo	00143129	3434550841894	d=150 dmax=160
+anjo-bovenkap	Anjo	00159433	8717496550200	d=50 dmax=60
+anjo-bovenkap	Anjo	00159434	8717496550217	d=70 dmax=80
+anjo-bovenkap	Anjo	00159435	8717496550224	d=90 dmax=100
+anjo-dakontluchting	Anjo			d=110 dmax=125 wand=dubbelwandige
+anjo-dakontluchting	Anjo			d=110 dmax=125 wand=enkelwandige
+anjo-dakontluchting	Anjo			d=50 dmax=60 wand=enkelwandige
+anjo-dakontluchting	Anjo			d=70 dmax=80 wand=enkelwandige
+anjo-dakontluchting	Anjo			d=70 dmax=80 wand=enkelwandige
+anjo-dakontluchting	Anjo			d=90 dmax=100 wand=enkelwandige
+anjo-dakontluchting	Anjo			d=90 dmax=100 wand=enkelwandige
+anjo-plakplaat	Anjo	00013809	3434550611183	d=110 dmax=125 wand=dubbelwandige
+anjo-plakplaat	Anjo	00013810	3434550611206	d=150 dmax=160 wand=dubbelwandige
+anjo-plakplaat	Anjo	00013813	3434550611220	d=50 dmax=60 wand=dubbelwandige
+anjo-plakplaat	Anjo	00013814	3434550611213	d=70 dmax=80 wand=dubbelwandige
+anjo-plakplaat	Anjo	00013815	3434550611190	d=90 dmax=100 wand=dubbelwandige
+anjo-plakplaat	Anjo	00143155	3434550841962	d=110 dmax=125 wand=enkelwandige
+anjo-plakplaat	Anjo	00143158	3434550841993	d=70 dmax=80 wand=enkelwandige
+anjo-plakplaat	Anjo	00143159	3434550842006	d=90 dmax=100 wand=enkelwandige
+burgerhout-beugel	Burgerhout	400470459	8712798510426	d=125 dmax=180
+burgerhout-combidoorvoer	Burgerhout	400480800	8712798544056	d=250 soort=verticaal
+burgerhout-combidoorvoer	Burgerhout	400480802	8712798544278	d=250 soort=horizontaal
+burgerhout-dakdoorvoer	Burgerhout	400452673	8712798013590	d=150 soort=aluminium
+burgerhout-dakdoorvoer	Burgerhout	400453090	8712463024708	d=110 soort=riool
+burgerhout-dakdoorvoer	Burgerhout	400453092	8712463024661	d=100 soort=PP
+burgerhout-dakdoorvoer	Burgerhout	400453102	8717496554413	d=125 soort=Megavent
+burgerhout-dakdoorvoer	Burgerhout	400480632	8712798542939	d=160 soort=EasyAir
+burgerhout-dakdoorvoer	Burgerhout	400480821	8712798545596	d=250 soort=Elytra
+burgerhout-easyair-adapter	Burgerhout	400480569	8712798532619	d=150 d2=160
+burgerhout-easyair-bocht	Burgerhout	400480494	8712798526175	a=90 d=160 soort=EPP
+burgerhout-easyair-bocht	Burgerhout	400480496	8712798526199	a=45 d=160 soort=EPP
+burgerhout-easyair-bocht	Burgerhout	400480552	8712798530936	a=45 d=125 soort=EPS
+burgerhout-easyair-bocht	Burgerhout	400480553	8712798530943	a=90 d=125 soort=EPS
+burgerhout-easyair-bocht	Burgerhout	400480562	8712798530981	a=45 d=160 soort=EPS
+burgerhout-easyair-bocht	Burgerhout	400480563	8712798530998	a=90 d=160 soort=EPS
+burgerhout-easyair-bocht	Burgerhout	400480854	8712798545473	a=90 d=250 soort=EPS
+burgerhout-easyair-buis	Burgerhout	400480492	8712798526144	d=160 soort=EPP
+burgerhout-easyair-buis	Burgerhout	400480550	8712798530912	d=125 soort=EPS
+burgerhout-easyair-buis	Burgerhout	400480560	8712798530967	d=160 soort=EPS
+burgerhout-easyair-buis	Burgerhout	400480852	8712798545442	dn=250 soort=EPS
+burgerhout-easyair-koppelstuk	Burgerhout	400480554	8712798530950	d=125
+burgerhout-easyair-koppelstuk	Burgerhout	400480564	8712798531001	d=160
+burgerhout-easyair-koppelstuk	Burgerhout	400480857	8712798545916	d=250 iso=met_isolatie
+burgerhout-easyair-koppelstuk	Burgerhout	400480858	8712798545466	d=250
+burgerhout-hb-plus-koppelstuk	Burgerhout	400470405	8712798030559	d=92
+burgerhout-hb-plus-plenum	Burgerhout	400470446	8712798035653	b=400 h=110 l=200
+burgerhout-hb-plus-plenum	Burgerhout	400480610	8712798526304	b=300 h=150 l=300
+burgerhout-hb-plus-slang	Burgerhout	400470400	8712798030566	Lm=50 d=92 kleur=blauw
+burgerhout-hb-plus-slang	Burgerhout	400470401	8712798031037	Lm=50 d=92 kleur=rood
+burgerhout-hb-plus-ventielstuk	Burgerhout	400470406	8712798030573	d2=92 n=1
+burgerhout-hb-plus-ventielstuk	Burgerhout	400480616	8712798529930	d2=92 lang=verlengd n=1
+burgerhout-hb-plus-verdeelkast	Burgerhout	400470407	8712798030542	d2=92 deel=compleet n=12
+burgerhout-hb-plus-verdeelkast	Burgerhout	400470422	8712798035608	d2=92 deel=onderdeel maat=450 n=12
+burgerhout-hb-plus-verdeelkast	Burgerhout	400470423	8712798030726	d2=92 deel=onderdeel maat=350 n=12
+burgerhout-hb-plus-verdeelkast	Burgerhout	400470424	8712798030733	d2=92 deel=bovendeel n=12
+burgerhout-isolatieband	Burgerhout	400480859	8712798545909	d=250
+burgerhout-kruiskap	Burgerhout	400453309	8712798014061	d=150
+burgerhout-manchet	Burgerhout	400480815	8712798544162	d=250
+burgerhout-muurdoorvoer	Burgerhout	400452720	8712798025166	d=150 soort=gewoon
+burgerhout-muurdoorvoer	Burgerhout	400452721	8712798033864	d=180 soort=gewoon
+burgerhout-muurdoorvoer	Burgerhout	400480831	8712798545374	d=250 soort=elytra
+burgerhout-muurrooster	Burgerhout	400480602	8712798525963	d=125
+burgerhout-muurrooster	Burgerhout	400480606	8712798526007	d=160
+burgerhout-verloop	Burgerhout	400453114	8717496554499	d=125 d2=100
+burgerhout-verloop	Burgerhout	400453117	8717496554505	d=125 d2=110
+dyka-air-bocht	Dyka	20042251	8716936121673	a=45 d=125
+dyka-air-bocht	Dyka	20042252	8716936121680	a=45 d=125 n=2x
+dyka-air-bocht	Dyka	20042253	8716936121697	a=90 d=125 n=2x
+dyka-air-bocht	Dyka	20042257	8716936121734	a=45 d=80
+dyka-air-bocht	Dyka	20042258	8716936121741	a=45 d=80 n=2x
+dyka-air-bocht	Dyka	20044293	8716936124308	a=45 d=160 n=1_x
+dyka-air-bocht	Dyka	20044294	8716936124315	a=45 d=160 n=2_x
+dyka-air-bocht	Dyka	20044295	8716936124322	a=90 d=160 n=2_x
+dyka-air-bocht	Dyka	20049523	8716936135762	a=90 d=125
+dyka-air-bocht	Dyka	20049524	8716936135779	a=90 d=160
+dyka-air-bocht	Dyka	20056944	8716936157078	a=90 d=80
+dyka-air-bocht	Dyka	20056945	8716936157085	a=90 d=80 n=2_x
+dyka-air-buis	Dyka	20042248	8716936121659	Lm=5.5 d=125 t=2.5
+dyka-air-buis	Dyka	20042255	8716936121710	Lm=4 d=80 t=1.5
+dyka-air-buis	Dyka	20044291	8716936124285	Lm=5.5 d=160 t=2.5
+dyka-air-eindstuk	Dyka	20048483	8716936132143	H=0 d=80 d2=125
+dyka-air-eindstuk	Dyka	20048484	8716936132150	H=50 d=80 d2=125
+dyka-air-eindstuk	Dyka	20048485	8716936132167	H=70 d=80 d2=125
+dyka-air-eindstuk	Dyka	20048486	8716936132174	H=100 d=80 d2=125
+dyka-air-flexibel	Dyka	20054367	8716936153124	Lm=1 d=80 soort=mof/spie
+dyka-air-flexibel	Dyka	20054368	8716936153131	Lm=1 d=80 soort=2_x_mof
+dyka-air-inzetring	Dyka	20042260	8716936121765	d=125 d2=80 soort=inzet
+dyka-air-mof	Dyka	20042250	8716936121666	d=125 rand=2x_lijmmof soort=steekmof
+dyka-air-mof	Dyka	20042256	8716936121727	d=80 rand=2x_lijmmof soort=steekmof
+dyka-air-mof	Dyka	20044292	8716936124292	d=160 rand=2_x_lijmmof soort=Steekmof
+dyka-air-mof	Dyka	20058173	8716936157757	d=80 rand=2_x_manchetmof soort=Steekmof
+dyka-air-mof	Dyka	20058174	8716936157740	d=125 rand=2_x_manchetmof soort=Steekmof
+dyka-air-mof	Dyka	20058176	8716936157733	d=160 rand=2_x_manchetmof soort=Steekmof
+dyka-air-mof	Dyka	20058177	8716936157726	d=80 rand=2_x_manchetmof soort=Overschuifmof
+dyka-air-mof	Dyka	20058178	8716936157719	d=125 rand=2_x_manchetmof soort=Overschuifmof
+dyka-air-mof	Dyka	20058179	8716936157702	d=160 rand=2_x_manchetmof soort=Overschuifmof
+dyka-air-ovaal-dubbel-verloop	Dyka	20050593	8716936144887	b=235 d=80
+dyka-air-ovaal-eindstuk	Dyka	20042439	8716936121826	H=50 b=195 d=125
+dyka-air-ovaal-eindstuk	Dyka	20042440	8716936121833	H=50 b=195 d=125
+dyka-air-ovaal-eindstuk	Dyka	20042441	8716936121840	H=100 b=195 d=125
+dyka-air-ovaal-eindstuk	Dyka	20048121	8716936129747	H=50 b=195 d=125
+dyka-air-ovaal-eindstuk	Dyka	20048122	8716936129754	H=70 b=195 d=125
+dyka-air-ovaal-eindstuk	Dyka	20048123	8716936129761	H=100 b=195 d=125
+dyka-air-ovaal-eindstuk	Dyka	20055320	8716936153209	H=50 b=235 d=160
+dyka-air-ovaal-eindstuk	Dyka	20055321	8716936153216	H=70 b=235 d=160
+dyka-air-ovaal-eindstuk	Dyka	20055322	8716936153223	H=100 b=235 d=160
+dyka-air-ovaal-eindstuk	Dyka	20055327	8716936153278	H=50 b=235 d=125
+dyka-air-ovaal-eindstuk	Dyka	20055328	8716936153285	H=70 b=235 d=125
+dyka-air-ovaal-eindstuk	Dyka	20055329	8716936153292	H=100 b=235 d=125
+dyka-air-ovaal-rond-verloop	Dyka	20048400	8716936131467	b=235 d=160 ex=excentrisch
+dyka-air-ovaal-rond-verloop	Dyka	20048413	8716936131689	b=195 d=80
+dyka-air-ovaal-rond-verloop	Dyka	20051140	8716936148076	b=195 d=125
+dyka-air-ovaal-rond-verloop	Dyka	20059153	8716936158792	b=235 d=160
+dyka-air-ovaal-t-stuk	Dyka	20049724	8716936137612	b=195
+dyka-air-ovaal-t-stuk	Dyka	20051137	8716936148045	b=235
+dyka-air-ovaal-t-stuk	Dyka	20056958	8716936157177	b=235 b2=195
+dyka-air-ovaal-t-stuk-rond	Dyka	20049725	8716936137605	b=195 d=80
+dyka-air-ovaal-t-stuk-rond	Dyka	20049726	8716936138671	b=195 d=125
+dyka-air-ovaal-t-stuk-rond	Dyka	20056959	8716936157184	b=235 d=125
+dyka-air-ovaal-t-stuk-rond	Dyka	20056960	8716936157191	b=235 d=80
+dyka-air-ovaal-uitloop	Dyka	20042272	8716936121932	H=50 b=195 d=125 staal=1
+dyka-air-ovaal-uitloop	Dyka	20047629	8713281116446	H=70 b=195 d=125
+dyka-air-ovaal-uitloop	Dyka	20050594	8716936144894	H=50 b=195 d=125
+dyka-air-ovaal-uitloop	Dyka	20050595	8716936144900	H=70 b=195 d=125
+dyka-air-ovaal-uitloop	Dyka	20050596	8716936144917	H=100 b=195 d=125
+dyka-air-ovaal-uitloop	Dyka	20053763	8716936151007	H=50 b=235 d=125 onder=Onder
+dyka-air-ovaal-uitloop	Dyka	20053764	8716936151014	H=70 b=235 d=125 onder=Onder
+dyka-air-ovaal-uitloop	Dyka	20053765	8716936151427	H=100 b=235 d=125 onder=Onder
+dyka-air-ovaal-uitloop	Dyka	20058478	8716936158327	H=50 b=235 d=160
+dyka-air-ovaal-uitloop	Dyka	20058479	8716936158334	H=70 b=235 d=160
+dyka-air-ovaal-uitloop	Dyka	20058480	8716936158341	H=100 b=235 d=160
+dyka-air-ovaal-verloop	Dyka	20051141	8716936148083	b=235 b2=195
+dyka-air-ovale-bocht	Dyka	20042267	8716936121895	a=45 b=195
+dyka-air-ovale-bocht	Dyka	20042268	8716936121888	a=45 b=195 n=2x
+dyka-air-ovale-bocht	Dyka	20048351	8716936131054	a=90 b=195 n=2x
+dyka-air-ovale-bocht	Dyka	20050597	8716936144924	a=45 b=235 n=1_x
+dyka-air-ovale-bocht	Dyka	20050598	8716936144931	a=45 b=235 n=2_x
+dyka-air-ovale-bocht	Dyka	20056972	8716936159072	a=22.5 b=235
+dyka-air-ovale-bocht	Dyka	20056973	8716936158365	a=22.5 b=235 n=2_x
+dyka-air-ovale-bocht-verticaal	Dyka	20055317	8716936153179	a=90 b=195 n=2_x
+dyka-air-ovale-bocht-verticaal	Dyka	20055318	8716936153186	a=90 b=235 n=2_x
+dyka-air-ovale-bocht-verticaal	Dyka	20059162	8716936158754	a=90 b=195
+dyka-air-ovale-bocht-verticaal	Dyka	20059163	8716936158747	a=90 b=235
+dyka-air-ovale-buis	Dyka	20042308	8716936121789	Lm=5 b=195 t=2.5
+dyka-air-ovale-dop	Dyka	20048339	8716936131016	b=195 h=80 soort=Dop_Spie
+dyka-air-ovale-dop	Dyka	20048341	8716936131023	b=235 h=80 soort=Dop_Spie
+dyka-air-ovale-dop	Dyka	20050955	8716936147345	b=195 h=80 soort=speciedeksel
+dyka-air-ovale-dop	Dyka	20050956	8716936147352	b=235 h=80 soort=speciedeksel
+dyka-air-ovale-mof	Dyka	20051138	8716936148052	b=195 rand=2x_lijmmof soort=Steekmof
+dyka-air-ovale-mof	Dyka	20051139	8716936148069	b=195 rand=2_x_lijmmof soort=overschuifmof
+dyka-air-ovale-mof	Dyka	20056947	8716936157160	b=195 rand=2_x_manchetmof soort=Steekmof
+dyka-air-ovale-mof	Dyka	20056948	8716936157153	b=235 rand=2_x_manchetmof soort=Steekmof
+dyka-air-ovale-mof	Dyka	20056949	8716936157146	b=195 rand=2_x_lijmmof soort=Overschuifmof
+dyka-air-ovale-mof	Dyka	20056950	8716936157139	b=235 rand=2_x_lijmmof soort=Overschuifmof
+dyka-air-ovale-mof	Dyka	20056951	8716936157122	b=195 rand=manchetmof/lijmmof soort=Steekmof
+dyka-air-ovale-mof	Dyka	20056952	8716936157115	b=235 rand=manchetmof/lijmmof soort=Steekmof
+dyka-air-ovale-mof	Dyka	20058481	8716936158822	b=235 rand=2_x_lijmmof soort=Steekmof
+dyka-air-ovale-mof	Dyka	20058482	8716936158815	b=235 rand=2_x_lijmmof soort=Overschuifmof
+dyka-air-ovale-sprong	Dyka	20050531	8716936144696	b=235
+dyka-air-rond-ovaal-t-stuk	Dyka	20046531	8716936126685	b=195 d=125 h=80
+dyka-air-steunbus	Dyka	20056953	8716936157108	b=195
+dyka-air-steunbus	Dyka	20056954	8716936157092	b=235
+dyka-air-t-stuk	Dyka	20042254	8716936121703	a=90 d=125
+dyka-air-t-stuk	Dyka	20042259	8716936121758	a=45 d=80
+dyka-air-t-stuk	Dyka	20044298	8716936124339	a=45 d=160
+dyka-air-t-stuk	Dyka	20044299	8716936124346	a=90 d=160
+dyka-air-t-stuk	Dyka	20044301	8716936124353	a=90 d=160 d2=125
+dyka-air-t-stuk	Dyka	20058551	8716936157696	a=45 d=125
+dyka-air-verloop	Dyka	20048363	8716936131078	d=160 d2=125 soort=centrisch
+dyka-air-verloop	Dyka	20055319	8716936153193	d=125 d2=80 soort=centrisch
+dyka-air-verloop-excentrisch	Dyka	20044302	8716936124360	d=160 d2=125 soort=excentrisch
+epp-instort-eindstuk	Spiraliet	XRKE70170125	8719311115137	b=170 d=125 h=70
+epp-instort-eindstuk	Spiraliet	XRKE70170150	8719311115144	b=170 d=150 h=70
+epp-instort-eindstuk	Spiraliet	XRKE80170125	8719311115151	b=170 d=125 h=80
+lindab-bocht	Lindab	SBKMU08090	7319662220590	d=80
+lindab-bocht	Lindab	SBKMU10090	7319662220613	d=100
+lindab-bocht	Lindab	SBKMU12590	7319662220637	d=125
+lindab-bocht	Lindab	SBKMU16090	7319662220651	d=160
+lindab-bocht-kort	Lindab	SBKU08090	7319662222105	d=80
+lindab-bocht-kort	Lindab	SBKU10090	7319662222112	d=100
+lindab-bocht-kort	Lindab	SBKU12590	7319662222129	d=125
+lindab-bocht-kort	Lindab	SBKU16090	7319662220576	d=160
+luchtverdeelkast-ring	Burgerhout	400470408	8712798030580	d2=92 soort=aansluitstuk
+luchtverdeelkast-ring	Burgerhout	400470409	8712798030597	d2=92 soort=restrictiering
+luchtverdeelkast-ring	Ubbink	0188563	8713645213491	d2=75 soort=afdekkap
+luchtverdeelkast-ring	Ubbink	0188564	8713645213507	d2=75 soort=restrictiering
+mg-beugel-schuin-dak	M&G	400453420	8712798014399	d=125 dmax=131
+nedco-afdekplaat	Nedco	658.019.00	8713512004061	b=110 h=54
+nedco-afdekplaat	Nedco	658.068.00	8713512004078	b=204 h=60
+nedco-beugel	Nedco	658.017.00	8713512004092	b=110 h=54
+nedco-beugel	Nedco	658.067.00	8713512004108	b=204 h=60
+nedco-beugel	Nedco	658.079.00	8713512033672	b=220 h=90
+nedco-bocht	Nedco	658.010.00	8713512003767	a=90 b=110 h=54
+nedco-bocht	Nedco	658.022.00	8713512044104	a=45 b=110 h=54
+nedco-bocht	Nedco	658.061.00	8713512004665	a=90 b=204 h=60
+nedco-bocht	Nedco	658.062.00	8713512004658	a=45 b=204 h=60
+nedco-bocht	Nedco	658.075.00	8713512008755	a=90 b=220 h=90
+nedco-bocht-verticaal	Nedco	658.011.00	8713512003774	a=90 b=110 h=54
+nedco-bocht-verticaal	Nedco	658.063.00	8713512004672	a=90 b=204 h=60
+nedco-bocht-verticaal	Nedco	658.076.00	8713512008762	a=90 b=220 h=90
+nedco-eindkap	Nedco	658.016.00	8713512003705	b=110 h=54
+nedco-kanaal	Nedco	658.001.00	8713512003668	L=1000 b=110 h=54
+nedco-kanaal	Nedco	658.002.00	8713512003682	L=1500 b=110 h=54
+nedco-kanaal	Nedco	658.003.00	8713512048003	L=100 b=110 h=54
+nedco-kanaal	Nedco	658.005.00	8713512048027	L=500 b=110 h=54
+nedco-kanaal	Nedco	658.053.00	8713512004573	L=1000 b=204 h=60
+nedco-kanaal	Nedco	658.054.00	8713512004597	L=1500 b=204 h=60
+nedco-kanaal	Nedco	658.071.00	8713512008700	L=1000 b=220 h=90
+nedco-kanaal	Nedco	658.072.00S	8713512059405	L=1500 b=220 h=90
+nedco-overgang-haaks	Nedco	658.008.00	8713512003743	b=110 d=100 h=54 soort=inwendig
+nedco-overgang-haaks	Nedco	658.009.00	8713512003750	b=110 d=100 h=54 soort=uitwendig
+nedco-overgang-haaks	Nedco	658.020.00	8713512004375	b=110 d=100 h=54 soort=telescoop
+nedco-overgang-haaks	Nedco	658.058.00	8713512004634	b=204 d=125 h=60 soort=uitwendig
+nedco-overgang-haaks	Nedco	658.060.00	8713512004788	b=204 d=150 h=60 soort=uitwendig
+nedco-overgang-haaks	Nedco	658.069.00	8713512004382	b=204 d=125 h=60 soort=telescoop
+nedco-overgang-haaks	Nedco	658.070.00	8713512048058	b=204 d=150 h=60
+nedco-overgang-haaks	Nedco	658.074.00	8713512008724	b=220 d=150 h=90
+nedco-overgang-recht	Nedco	658.014.00	8713512003798	b=110 d=100 h=54
+nedco-overgang-recht	Nedco	658.015.00	8713512003811	b=110 d=100 h=54 soort=kort
+nedco-overgang-recht	Nedco	658.065.00	8713512004689	b=204 d=125 h=60
+nedco-overgang-recht	Nedco	658.078.00	8713512008779	b=220 d=150 h=90
+nedco-rond-t-stuk	Nedco	660.029.00	8713512031029	d=125
+nedco-ronde-bocht	Nedco	660.027.00	8713512016002	a=90 d=125
+nedco-ronde-bocht	Nedco	660.028.00	8713512016019	a=45 d=125
+nedco-ronde-buis	Nedco	660.019.00	8713512004283	L=1000 d=125
+nedco-ronde-verbinder	Nedco	660.026.00	8713512004733	d=125
+nedco-t-stuk	Nedco	658.012.00	8713512004269	b=110 h=54
+nedco-t-stuk	Nedco	658.064.00S	8713512009806	b=204 h=60
+nedco-t-stuk	Nedco	658.077.00	8713512049345	b=220 h=90
+nedco-t-stuk-rond	Nedco	658.013.00	8713512044111	b=110 d=100 h=54
+nedco-verbinder	Nedco	658.006.00	8713512003712	b=110 h=54
+nedco-verbinder	Nedco	658.055.00	8713512004610	b=204 h=60
+nedco-verbinder	Nedco	658.073.00	8713512008717	b=220 h=90
+nedco-verloop	Nedco	658.021.00	8713512003828	b=110 b2=204 h=54 h2=60
+panflex-doekslang	Panflex	300.110.10.01	8718552300111	Lm=10 d=110 soort=vinyl
+panflex-doekslang	Panflex	300.125.10.01	8718552300142	Lm=10 d=125 soort=vinyl
+panflex-geluiddemper	Panflex	381.125.05.01	8718552310486	L=500 d=125
+panflex-geluiddemper	Panflex	381.125.10.01	8718552310523	L=1000 d=125
+panflex-geluiddemper	Panflex	381.150.05.01	8718552310578	L=500 d=150
+panflex-geluiddemper	Panflex	381.150.10.01	8718552310615	L=1000 d=150
+panflex-slang	Panflex	350.100.10.01	8718552306465	d=100 soort=aluminium
+panflex-slang	Panflex	350.125.10.01	8718552306502	d=125 soort=aluminium
+panflex-slang	Panflex	350.150.10.01	8718552306588	d=150 soort=aluminium
+panflex-slang	Panflex	350.160.10.01	8718552306625	Lm=10 d=160 soort=laminaat
+panflex-slang	Panflex	350.200.10.01	8718552306694	d=200 soort=aluminium
+panflex-wtw-slangenset	Panflex	309.150.00.02	8718552316716	Lm=10 d=150
+panflex-wtw-slangenset	Panflex	309.160.00.02	8718552316723	Lm=10 d=160
+panflex-wtw-slangenset	Panflex	309.180.00.02	8718552316730	Lm=10 d=180
+rvent-flexibele-slang	R-vent	XFF080	8719311055174	Lm=10 d=80 lagen=2
+rvent-flexibele-slang	R-vent	XFF100	8719311055181	Lm=10 d=100 lagen=2
+rvent-flexibele-slang	R-vent	XFF125	8719311055198	Lm=10 d=127 lagen=2
+rvent-flexibele-slang	R-vent	XFF133	8719311055204	Lm=10 d=133 lagen=2
+rvent-flexibele-slang	R-vent	XFF150	8719311055211	Lm=10 d=150 lagen=2
+rvent-flexibele-slang	R-vent	XFF160	8719311055228	Lm=10 d=160 lagen=2
+rvent-flexibele-slang	R-vent	XFF180	8719311055235	Lm=10 d=180 lagen=2
+rvent-flexibele-slang	R-vent	XFF200	8719311055242	Lm=10 d=200 lagen=2
+rvent-flexibele-slang	R-vent	XFF224	8719311055259	Lm=10 d=224 lagen=2
+rvent-flexibele-slang	R-vent	XFF250	8719311055266	Lm=10 d=250 lagen=2
+rvent-flexibele-slang	R-vent	XFF280	8719311055273	Lm=10 d=280 lagen=2
+rvent-flexibele-slang	R-vent	XFF300	8719311055280	Lm=10 d=300 lagen=2
+rvent-flexibele-slang	R-vent	XFF315	8719311055297	Lm=10 d=315 lagen=2
+rvent-flexibele-slang	R-vent	XFF355	8719311055303	Lm=10 d=355 lagen=2
+rvent-flexibele-slang	R-vent	XFF400	8719311055310	Lm=10 d=400 lagen=2
+rvent-flexibele-slang	R-vent	XFF450	8719311055327	Lm=10 d=450 lagen=2
+rvent-flexibele-slang	R-vent	XFF500	8719311055334	Lm=10 d=500 lagen=2
+rvent-flexibele-slang	R-vent	XP125	8719311056942	Lm=6 d=125 lagen=1
+rvent-geisoleerde-bocht	R-vent	ISBDS16045	8719311117100	a=45 d=160
+rvent-geisoleerde-bocht	R-vent	ISBDS16090	8719311117117	a=90 d=160
+rvent-geisoleerde-bocht	R-vent	ISBDS18045	8719311117124	a=45 d=180
+rvent-geisoleerde-bocht	R-vent	ISBDS18090	8719311117131	a=90 d=180
+rvent-geisoleerde-bocht	R-vent	ISBDS20045	8719311117148	a=45 d=200
+rvent-geisoleerde-bocht	R-vent	ISBDS20090	8719311117155	a=90 d=200
+rvent-geisoleerde-buis	R-vent	ISSPB016005200	8719311120018	Lm=2 d=160
+rvent-geisoleerde-buis	R-vent	ISSPB018005200	8719311120032	Lm=2 d=180
+rvent-geisoleerde-buis	R-vent	ISSPB020005200	8719311121909	Lm=2 d=200
+rvent-zadelstuk	R-vent	SPSDS125125	8719311031000	d=125
+rvent-zadelstuk	R-vent	SPSDS150150	8719311031024	d=150
+rvent-zadelstuk-vlak	R-vent	SILDS0100	8719311006923	d=100
+rvent-zadelstuk-vlak	R-vent	SILDS0125	8719311006930	d=125
+rvent-zadelstuk-vlak	R-vent	SILDS0150	8719311006954	d=150
+rvent-zadelstuk-vlak	R-vent	SILDS0200	8719311006985	d=200
+rvent-zadelstuk-vlak	R-vent	SILDS0250	8719311007005	d=250
+rvent-zadelstuk-vlak	R-vent	SILDS0300	8719311007029	d=300
+rvent-zadelstuk-vlak	R-vent	SILDS0315	8719311007036	d=315
+spiraliet-bocht	Spiraliet	SBD010045		a=45 d=100
+spiraliet-bocht	Spiraliet	SBD010090		a=90 d=100
+spiraliet-bocht	Spiraliet	SBD012545		a=45 d=125
+spiraliet-bocht	Spiraliet	SBD012590		a=90 d=125
+spiraliet-bocht	Spiraliet	SBD015045		a=45 d=150
+spiraliet-bocht	Spiraliet	SBD015090		a=90 d=150
+spiraliet-bocht	Spiraliet	SBD020045		a=45 d=200
+spiraliet-bocht	Spiraliet	SBD020090		a=90 d=200
+spiraliet-bocht	Spiraliet	SBD025045	8719311004363	a=45 d=250
+spiraliet-boordring	Spiraliet	SILD0100	8719311007128	d=100 veren=0
+spiraliet-boordring	Spiraliet	SILD0125	8719311007135	d=125 veren=0
+spiraliet-boordring	Spiraliet	SILD0150	8719311007142	d=150 veren=0
+spiraliet-boordring	Spiraliet	SILDL100	8719311006862	d=100 veren=1
+spiraliet-boordring	Spiraliet	SILDL125	8719311006879	d=125 veren=1
+spiraliet-boordring	Spiraliet	SILDL150	8719311006886	d=150 veren=1
+spiraliet-flexibel-aansluitstuk	Spiraliet	DRATMFU1001000		L=1000 d=100
+spiraliet-flexibel-aansluitstuk	Spiraliet	DRATMFU100500		L=500 d=100
+spiraliet-flexibel-aansluitstuk	Spiraliet	DRATMFU1251000		L=1000 d=125
+spiraliet-flexibel-aansluitstuk	Spiraliet	DRATMFU125500		L=500 d=125
+spiraliet-instort-deksel	Spiraliet	SRKD70170	8719311037170	b=170 h=70
+spiraliet-instort-deksel	Spiraliet	SRKD80220	8719311037231	b=220 h=80
+spiraliet-instort-manchet	Spiraliet	SRKNPD70170	8719311037668	b=170 h=70
+spiraliet-instort-manchet	Spiraliet	SRKNPD80220	8719311037736	b=220 h=80
+spiraliet-instort-ring	Spiraliet	SRKFB100065	8719311037316	d=100
+spiraliet-instort-ring	Spiraliet	SRKFB125065	8719311037378	d=125
+spiraliet-instort-t-stuk	Spiraliet	SRKTS7017090	8719311037927	b=170 h=70
+spiraliet-instort-t-stuk	Spiraliet	SRKTS8022090	8719311037958	b=220 h=80
+spiraliet-instort-verloop	Spiraliet	SRKV70170125	8719311038122	b=170 d=125 h=70
+spiraliet-instort-verloop	Spiraliet	SRKV80220150	8719311038191	b=220 d=150 h=80
+spiraliet-instort-verloop-haaks	Spiraliet	SLH70170125	8719311008118	b=170 d=125 h=70
+spiraliet-instort-verloop-haaks	Spiraliet	SLH80220150	8719311008279	b=220 d=150 h=80
+spiraliet-instort-verloop-plat	Spiraliet	SRKV8022070170	8719311038207	b=220 b2=170 h=80 h2=70
+spiraliet-instortbocht	Spiraliet	SRKB7017045	8719311036968	a=45 b=170 h=70
+spiraliet-instortbocht	Spiraliet	SRKB7017090	8719311036982	a=90 b=170 h=70
+spiraliet-instortbocht	Spiraliet	SRKB8022045	8719311037118	a=45 b=220 h=80
+spiraliet-instortbocht	Spiraliet	SRKB8022090	8719311037132	a=90 b=220 h=80
+spiraliet-instortbocht-verticaal	Spiraliet	SRKBV7017090	8719311036883	a=90 b=170 h=70
+spiraliet-instortkanaal	Spiraliet	SRK70170300	8719311038245	Lm=3 b=170 h=70
+spiraliet-instortkanaal	Spiraliet	SRK80220300	8719311038306	Lm=3 b=220 h=80
+spiraliet-mof	Spiraliet	SMFD0100	8719311008309	d=100
+spiraliet-mof	Spiraliet	SMFD0125	8719311008323	d=125
+spiraliet-mof	Spiraliet	SMFD0150	8719311008330	d=150
+spiraliet-mof	Spiraliet	SMFD0200	8719311008361	d=200
+spiraliet-mof	Spiraliet	SMFD0250	8719311008385	d=250
+spiraliet-mof	Spiraliet	SMFD0300	8719311008408	d=300
+spiraliet-mof	Spiraliet	SMFD0315	8719311008415	d=315
+spiraliet-nippel	Spiraliet	SNPD0100	8719311012078	d=100
+spiraliet-nippel	Spiraliet	SNPD0125	8719311012085	d=125
+spiraliet-nippel	Spiraliet	SNPD0150	8719311012092	d=150
+spiraliet-nippel	Spiraliet	SNPD0200	8719311012122	d=200
+spiraliet-nippel	Spiraliet	SNPD0250	8719311012146	d=250
+spiraliet-nippel	Spiraliet	SNPD0300	8719311012160	d=300
+spiraliet-nippel	Spiraliet	SNPD0315	8719311012177	d=315
+spiraliet-regelklep	Spiraliet	SDRDS0125	8719311005339	d=125 safe=1
+spiraliet-regelklep	Spiraliet	SDSK100	8719311006138	d=100 safe=0
+spiraliet-regelklep	Spiraliet	SDSK125	8719311006145	d=125 safe=0
+spiraliet-regelklep	Spiraliet	SDSK150	8719311006152	d=150 safe=0
+spiraliet-regelklep	Spiraliet	SDSK200	8719311006183	d=200 safe=0
+spiraliet-regelklep	Spiraliet	SDSK250	8719311006206	d=250 safe=0
+spiraliet-regelklep	Spiraliet	SDSK300	8719311006220	d=300 safe=0
+spiraliet-regelklep	Spiraliet	SDSK315	8719311006237	d=315 safe=0
+spiraliet-safe-bocht	Spiraliet	SBDS010045	8719311003410	a=45 d=100
+spiraliet-safe-bocht	Spiraliet	SBDS010090	8719311003434	a=90 d=100
+spiraliet-safe-bocht	Spiraliet	SBDS012545	8719311003465	a=45 d=125
+spiraliet-safe-bocht	Spiraliet	SBDS012590	8719311003489	a=90 d=125
+spiraliet-safe-bocht	Spiraliet	SBDS015045	8719311003564	a=45 d=150
+spiraliet-safe-bocht	Spiraliet	SBDS015090	8719311003588	a=90 d=150
+spiraliet-safe-bocht	Spiraliet	SBDS016045	8719311003618	a=45 d=160
+spiraliet-safe-bocht	Spiraliet	SBDS016090	8719311003632	a=90 d=160
+spiraliet-safe-bocht	Spiraliet	SBDS020045	8719311003717	a=45 d=200
+spiraliet-safe-bocht	Spiraliet	SBDS020090	8719311003731	a=90 d=200
+spiraliet-safe-bocht	Spiraliet	SBDS025045	8719311003816	a=45 d=250
+spiraliet-safe-bocht	Spiraliet	SBDS025090	8719311003830	a=90 d=250
+spiraliet-safe-bocht	Spiraliet	SBDS030045	8719311003915	a=45 d=300
+spiraliet-safe-bocht	Spiraliet	SBDS030090	8719311003939	a=90 d=300
+spiraliet-safe-bocht	Spiraliet	SBDS031545	8719311003960	a=45 d=315
+spiraliet-safe-bocht	Spiraliet	SBDS031590	8719311003984	a=90 d=315
+spiraliet-safe-nippel	Spiraliet	SNPDS0100	8719311011866	d=100
+spiraliet-safe-nippel	Spiraliet	SNPDS0125	8719311011873	d=125
+spiraliet-safe-nippel	Spiraliet	SNPDS0150	8719311011897	d=150
+spiraliet-safe-nippel	Spiraliet	SNPDS0160	8719311011903	d=160
+spiraliet-safe-nippel	Spiraliet	SNPDS0200	8719311011927	d=200
+spiraliet-safe-nippel	Spiraliet	SNPDS0250	8719311011941	d=250
+spiraliet-safe-nippel	Spiraliet	SNPDS0300	8719311011965	d=300
+spiraliet-safe-nippel	Spiraliet	SNPDS0315	8719311011972	d=315
+spiraliet-safe-t-stuk	Spiraliet	ST2DS01000100	8719311050360	a=45 d=100
+spiraliet-safe-t-stuk	Spiraliet	ST2DS01250125	8719311050391	a=45 d=125
+spiraliet-safe-t-stuk	Spiraliet	ST2DS01500150	8719311050483	a=45 d=150
+spiraliet-safe-t-stuk	Spiraliet	ST2DS01600160	8719311050544	a=45 d=160
+spiraliet-safe-t-stuk	Spiraliet	ST2DS02500250	8719311050889	a=45 d=250
+spiraliet-safe-t-stuk	Spiraliet	STCDS02000200	8719311043072	a=90 d=200
+spiraliet-safe-t-stuk	Spiraliet	STCPDS100100	8719311045434	a=90 d=100
+spiraliet-safe-t-stuk	Spiraliet	STCPDS125125	8719311045465	a=90 d=125
+spiraliet-safe-t-stuk	Spiraliet	STCPDS150150	8719311045557	a=90 d=150
+spiraliet-safe-t-stuk	Spiraliet	STCPDS160160	8719311045618	a=90 d=160
+spiraliet-safe-verloop	Spiraliet	SRCDS01250100	8719311033677	d=125 d2=100
+spiraliet-safe-verloop	Spiraliet	SRCDS01500100	8719311033684	d=150 d2=100
+spiraliet-safe-verloop	Spiraliet	SRCDS01500125	8719311033691	d=150 d2=125
+spiraliet-safe-verloop	Spiraliet	SRCDS01600150	8719311033745	d=160 d2=150
+spiraliet-safe-verloop	Spiraliet	SRCDS02000125	8719311033806	d=200 d2=125
+spiraliet-safe-verloop	Spiraliet	SRCDS02500200	8719311033929	d=250 d2=200
+spiraliet-segmentbocht	Spiraliet	SBD025090	8719311004387	a=90 d=250
+spiraliet-segmentbocht	Spiraliet	SBD030045	8719311004462	a=45 d=300
+spiraliet-segmentbocht	Spiraliet	SBD030090	8719311004479	a=90 d=300
+spiraliet-segmentbocht	Spiraliet	SBD031545	8719311004509	a=45 d=315
+spiraliet-segmentbocht	Spiraliet	SBD031590	8719311004523	a=90 d=315
+spiraliet-spiraalbuis	Spiraliet	SSPB0100040200	8719311039549	Lm=2 d=100
+spiraliet-spiraalbuis	Spiraliet	SSPB0100040300	8719311039556	Lm=3 d=100
+spiraliet-spiraalbuis	Spiraliet	SSPB0125040200	8719311039679	Lm=2 d=125
+spiraliet-spiraalbuis	Spiraliet	SSPB0125040300	8719311039686	Lm=3 d=125
+spiraliet-spiraalbuis	Spiraliet	SSPB0150040300	8719311039853	Lm=3 d=150
+spiraliet-spiraalbuis	Spiraliet	SSPB0160050300	8719311039945	Lm=3 d=160
+spiraliet-spiraalbuis	Spiraliet	SSPB0200050300	8719311040088	Lm=3 d=200
+spiraliet-spiraalbuis	Spiraliet	SSPB0250050300	8719311040248	Lm=3 d=250
+spiraliet-spiraalbuis	Spiraliet	SSPB0300060300	8719311040408	Lm=3 d=300
+spiraliet-spiraalbuis	Spiraliet	SSPB0315060300	8719311040484	Lm=3 d=315
+spiraliet-t-stuk	Spiraliet	ST2D01000100		a=45 d=100
+spiraliet-t-stuk	Spiraliet	ST2D01250125		a=45 d=125
+spiraliet-t-stuk	Spiraliet	STCPD100100	8719311046776	a=90 d=100
+spiraliet-t-stuk	Spiraliet	STCPD125125	8719311046806	a=90 d=125
+spiraliet-t-stuk	Spiraliet	STCPD150150	8719311046844	a=90 d=150
+spiraliet-t-stuk	Spiraliet	STCPD200200		a=90 d=200
+spiraliet-t-stuk	Spiraliet	STCPD250250		a=90 d=250
+spiraliet-t-stuk	Spiraliet	STCPD300300		a=90 d=300
+spiraliet-t-stuk	Spiraliet	STCPD315315		a=90 d=315
+spiraliet-terugslagklep	Spiraliet	1018000924		d=80
+spiraliet-terugslagklep	Spiraliet	1018000934		d=400
+spiraliet-terugslagklep	Spiraliet	1018092100		d=180
+spiraliet-terugslagklep	Spiraliet	5416603800	8413893180414	d=355
+spiraliet-verloop	Spiraliet	SRCD01250100		d=125 d2=100
+spiraliet-verloop	Spiraliet	SRCD01500100		d=150 d2=100
+spiraliet-verloop	Spiraliet	SRCD01500125		d=150 d2=125
+spiraliet-verloop	Spiraliet	SRCD02000100		d=200 d2=100
+spiraliet-verloop	Spiraliet	SRCD02000125		d=200 d2=125
+spiraliet-verloop	Spiraliet	SRCD02000150		d=200 d2=150
+spiraliet-verloop	Spiraliet	SRCD02500125		d=250 d2=125
+spiraliet-verloop	Spiraliet	SRCD02500150		d=250 d2=150
+spiraliet-verloop	Spiraliet	SRCD02500200		d=250 d2=200
+spiraliet-verloop	Spiraliet	SRCD03000200		d=300 d2=200
+spiraliet-verloop	Spiraliet	SRCD03000250		d=300 d2=250
+spiraliet-verloop	Spiraliet	SRCD03150200		d=315 d2=200
+spiraliet-verloop	Spiraliet	SRCD03150250		d=315 d2=250
+spiraliet-verloop	Spiraliet	SRCLD02500100		d=250 d2=100
+spiraliet-verloop	Spiraliet	SRCLD03000150		d=300 d2=150
+spiraliet-verloop	Spiraliet	SRCLD03150300	8719311035909	d=315 d2=300
+ubbink-aerfoam-bocht	Ubbink	0188272	8713645123042	a=45 d=150
+ubbink-aerfoam-bocht	Ubbink	0188273	8713645123059	a=90 d=150
+ubbink-aerfoam-bocht	Ubbink	0188282	8713645123097	a=45 d=180
+ubbink-aerfoam-bocht	Ubbink	0188283	8713645123103	a=90 d=180
+ubbink-aerfoam-buis	Ubbink	0188205	8713645203393	L=2000 d=150
+ubbink-aerfoam-buis	Ubbink	0188206	8713645203409	L=2000 d=180
+ubbink-aerfoam-koppelstuk	Ubbink	0188275	8713645123066	d=150
+ubbink-aerfoam-koppelstuk	Ubbink	0188285	8713645123110	d=180
+ubbink-air-excellent-afdekkap	Ubbink	0188155	8713645194752	serie=55
+ubbink-air-excellent-afdekkap	Ubbink	0188305	8713645175034	serie=35
+ubbink-air-excellent-afdekkap	Ubbink	0188381	8713645204567	serie=48c
+ubbink-air-excellent-beugel	Ubbink	0188567	8713645214214	d=75
+ubbink-air-excellent-koppelstuk	Ubbink	0188383	8713645204819	serie=48c soort=verbindingsstuk
+ubbink-air-excellent-koppelstuk	Ubbink	0188389	8713645205007	serie=35 soort=verloop
+ubbink-air-excellent-koppelstuk	Ubbink	0188553	8713645213484	serie=48c soort=adapter
+ubbink-air-excellent-koppelstuk	Ubbink	0188692	8713645239712	serie=48c soort=Adapter
+ubbink-air-excellent-ring	Ubbink	0188152	8713645194721	serie=55 soort=afdichtring
+ubbink-air-excellent-ring	Ubbink	0188302	8713645175003	serie=35 soort=afdichtring
+ubbink-air-excellent-ring	Ubbink	0188329	8713645213774	serie=48c soort=afdichtring
+ubbink-air-excellent-ring	Ubbink	0188330	8713645213781	serie=48c soort=klikring
+ubbink-air-excellent-slang	Ubbink	0188370	4049193013424	Lm=20 serie=35
+ubbink-air-excellent-slang	Ubbink	0188372	4049193015350	Lm=20 serie=55
+ubbink-air-excellent-slang	Ubbink	0188373	4049193015558	Lm=30 serie=55
+ubbink-air-excellent-slang	Ubbink	0188662	4049193055738	Lm=50 serie=48c
+ubbink-air-excellent-ventielstuk	Ubbink	0188150	8713645194714	a=90 serie=55
+ubbink-air-excellent-ventielstuk	Ubbink	0188164	8713645194691	a=180 serie=55
+ubbink-air-excellent-ventielstuk	Ubbink	0188300	8713645174990	a=90 serie=35
+ubbink-air-excellent-ventielstuk	Ubbink	0188310	8713645204994	a=180 serie=35
+ubbink-air-excellent-ventielstuk	Ubbink	0188380	8713645204550	a=90 serie=48c
+ubbink-air-excellent-verdeelkast	Ubbink	0188652	8713645217178	n=8
+ubbink-dakdoorvoer	Ubbink	0169850	8713645050096	d=150 soort=Aerfoam
+ubbink-dakdoorvoer	Ubbink	0169885	8713645239514	d=150 soort=Ventus
+ubbink-dakdoorvoer	Ubbink	0172090	8713645241227	d=100 soort=Valetis
+ubbink-dakdoorvoer	Ubbink	0189026	8713645203355	L=1190 d=125 soort=Multivent_SV
+ubbink-dakdoorvoer	Ubbink	0189282	8711465024464	L=1325 d=166 soort=Multivent
+ubbink-dakpan	Ubbink	0130005	8713645061856	d=110 pan=sneldek
+ubbink-dakpan	Ubbink	0130012	8713645121192	d=110 pan=universeel
+ubbink-dakpan	Ubbink	0130042	8711465031783	d=110 pan=sneldek
+ubbink-dakpan	Ubbink	0170033	8711465026024	d=131 pan=ovh
+ubbink-dakpan	Ubbink	0170071	8711465026055	d=131 pan=sneldek
+ubbink-dakpan	Ubbink	0170129	8711465026109	d=131 pan=tdn18
+ubbink-dakpan	Ubbink	0172068	8713645124476	d=160 pan=universeel
+ubbink-plakplaat	Ubbink	0148371	8711465030632	d=166 soort=scharnierkap
+ubbink-plakplaat	Ubbink	0169927	8711465030007	d=167
+ubbink-plakplaat	Ubbink	0171941	8713645012582	d=166 soort=lood
+ubbink-trechterverloop	Ubbink	0530226	8713645014456	
+ubbink-ventiel	Ubbink	0188049	8716236473090	d=125 m=metaal soort=afvoer
+ubbink-ventiel	Ubbink	0188050	8716236473144	d=125 m=metaal soort=toevoer
+ubbink-ventiel	Ubbink	0188053	8713645219516	d=125 soort=toe_en_afvoer
+ubbink-ventilatiepijp	Ubbink	0169510	8713645222073	L=1020 d=131
+ubbink-ventilatiepijp	Ubbink	0169675	8713645123776	L=700 d=110
+ubbink-ventilatiepijp	Ubbink	0169685	8713645123912	L=700 d=131
+ubbink-verloop	Ubbink	0542027	8713645211121	d=125 d2=100
+ubbink-verloop	Ubbink	0542426	8713645117942	d=166 d2=150
+ubbink-vloerrooster	Ubbink	0188308	8713645175058	soort=adapter
+ubbink-vloerrooster	Ubbink	0188316	8713645175119	soort=wit
+ubbink-vloerrooster	Ubbink	0188317	8713645175126	soort=RVS
+vent-axia-bocht	Vent-Axia	8000000138	8719956560460	d=90
+vent-axia-instortverdeler	Vent-Axia	8000000121	8719956560293	d=125 d2=90 n=6
+vent-axia-instortverdeler	Vent-Axia	8000000122	8719956560309	d=160 d2=90 n=6
+vent-axia-instortverdeler	Vent-Axia	8000000123	8719956560316	d=180 d2=90 n=6
+vent-axia-instortverdeler	Vent-Axia	8000000124	8719956560323	d=125 d2=90 n=12
+vent-axia-instortverdeler	Vent-Axia	8000000125	8719956560330	d=160 d2=90 n=12
+vent-axia-instortverdeler	Vent-Axia	8000000126	8719956560347	d=180 d2=90 n=12
+vent-axia-instortverdeler	Vent-Axia	8000000127	8719956560354	d=125 d2=90 n=4
+vent-axia-instortverdeler	Vent-Axia	8000000128	8719956560361	d=160 d2=90 n=4
+vent-axia-instortverdeler	Vent-Axia	8000000129	8719956560378	d=180 d2=90 n=4
+vent-axia-instortverdeler	Vent-Axia	8000000130	8719956560385	d=125 d2=90 n=8
+vent-axia-instortverdeler	Vent-Axia	8000000131	8719956560392	d=160 d2=90 n=8
+vent-axia-instortverdeler	Vent-Axia	8000000132	8719956560408	d=180 d2=90 n=8
+vent-axia-slang	Vent-Axia	8000000080	8719956560064	Lm=50 d=90 di=78
+vent-axia-slanggeleider	Vent-Axia	8000000135	8719956560439	d=90
+vent-axia-tuit	Vent-Axia	8000000505	8719956560521	d=125
+vent-axia-tuit	Vent-Axia	8000000507	8719956560545	d=180
+vent-axia-ventielcollector	Vent-Axia	8000000081	8719956560071	d=125 d2=90 n=1
+vent-axia-ventielcollector	Vent-Axia	8000000082	8719956560088	d=125 d2=90 n=2
+vent-axia-verloop	Vent-Axia	8000000084	8719956560101	d=125 d2=90 n=2

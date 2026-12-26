@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { writes } from '../src/replaced.mjs';
 import { documentOf } from '../import-library-parts.mjs';
 import { FAMILIES as ENVELOPE } from '../import-envelope.mjs';
 import { FAMILIES as INTERIOR } from '../import-interior.mjs';
@@ -18,7 +19,7 @@ const volume = (solid) => volumeOf(meshOf(solid));
 
 test('the files are what the scripts make', () => {
   assert.equal(made.size, ALL.length);
-  for (const { path, document } of made.values()) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
+  for (const { path, document } of made.values()) if (writes(path.split('/').at(-1))) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
 });
 
 test('every size, and the smallest and a large choice, has closed shapes that face outwards', () => {

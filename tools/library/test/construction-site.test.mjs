@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { writes } from '../src/replaced.mjs';
 import { documentOf } from '../import-library-parts.mjs';
 import { FAMILIES as CRANES } from '../import-cranes.mjs';
 import { FAMILIES as LIFTS } from '../import-lifts.mjs';
@@ -18,7 +19,7 @@ const near = (a, b, slack, what) => assert.ok(Math.abs(a - b) <= slack, `${what}
 
 test('the files are what the scripts make', () => {
   assert.equal(made.size, ALL.length);
-  for (const { path, document } of made.values()) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
+  for (const { path, document } of made.values()) if (writes(path.split('/').at(-1))) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
 });
 
 test('every component has closed shapes that face outwards', () => {
