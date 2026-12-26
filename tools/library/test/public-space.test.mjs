@@ -1,5 +1,6 @@
 // The landscape, the sewers and the street: what stands and lies in public space.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { documentOf } from '../import-library-parts.mjs';
 import { FAMILIES as LANDSCAPE } from '../import-landscape.mjs';
@@ -62,4 +63,12 @@ test('street parts of other sets are shown under the street', () => {
   assert.equal(kindOf('lichtmast', 'electrical'), 'traffic');
   assert.equal(kindOf('fietsenrek', 'site'), 'street');
   assert.equal(kindOf('bank', 'furniture'), 'furniture');
+});
+
+test('the overview does not fetch every component at once', () => {
+  const app = readFileSync(new URL('../site/app.js', import.meta.url), 'utf8');
+  const overview = app.slice(app.indexOf('async function overview('), app.indexOf('function explain('));
+  assert.ok(overview.length > 1000);
+  assert.doesNotMatch(overview, /Promise\.all\(families/);
+  assert.equal(overview.match(/loadFamily\(/g).length, 1, 'only the picture of a tile fetches its component');
 });

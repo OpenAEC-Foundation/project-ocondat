@@ -234,6 +234,7 @@ function writeDist(library, derived, target) {
       licenseStatus,
       historic,
       ...(lod ? { lod } : {}),
+      ...(family.period ? { period: family.period } : {}),
       names: Object.fromEntries(family.names.map((n) => [n.language, n.text])),
       descriptions: Object.fromEntries(family.descriptions.map((n) => [n.language, n.text])),
       classification: family.classification,
