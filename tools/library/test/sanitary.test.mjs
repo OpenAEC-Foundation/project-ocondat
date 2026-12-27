@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { writes } from '../src/replaced.mjs';
 import { PRODUCTS, build as geberit } from '../import-geberit.mjs';
 import { SANITARY, build } from '../import-sanitary.mjs';
 import { EN } from '../site/en.js';
@@ -15,7 +16,7 @@ const near = (a, b, most = 0.5) => assert.ok(Math.abs(a - b) <= most, `${a} is n
 const named = (solids, id) => solids.filter((s) => s.id === id);
 
 test('the files are what the script makes', () => {
-  for (const { path, document } of made.values()) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
+  for (const { path, document } of made.values()) if (writes(path.split('/').at(-1))) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
 });
 
 test('every size has a closed shape that faces outwards, and a preview', () => {

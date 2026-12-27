@@ -1,6 +1,8 @@
 // Which class of the element systems a component belongs to. NL-SfB 2005 and STABU-Element
 // share their first four digits; STABU-Element adds two for the material or the kind.
 // Only codes stand here: the names belong to their owners and are behind the links.
+import { CODES } from './element-codes.mjs';
+
 const NLSFB = 'https://identifier.buildingsmart.org/uri/nlsfb/nlsfb2005/2.2/class/';
 const ETIM = 'https://identifier.buildingsmart.org/uri/etim/etim/10.1/class/';
 /** The list of STABU-Element that Bonsai publishes. It is the edition of 1991, which has no newer one in this form. */
@@ -11,12 +13,13 @@ export const nlsfbUri = (code) => `${NLSFB}${/^\d\d$/.test(code) ? `${code}.` : 
 
 // The first rule that fits an ID: the most precise code that holds for every size.
 const ELEMENTS = [
+  [/^gb-paal(houder|verankering)/, '28.11.11'],
   // Ground, foundations and piles.
   [/^kelder/, '28.31.43'], [/^damwand-(hout|houten-planken)$/, '11.15.21'], [/^damwand-beton$/, '11.15.24'], [/^(damwand|combiwand)/, '11.15.22'], [/^groutanker/, '17.13.11'],
   [/^vorstrand-prefab$/, '16.12.42'], [/^mortelschroefpaal$/, '17.12.10'], [/^houten-paal$/, '17.21.11'], [/^heipaal-/, '17.21.12'], [/^(stalen-buispaal-voetplaat|stalen-h-paal)$/, '17.21.13'], [/^vibropaal$/, '17.22'],
   // Walls, floors, stairs, roofs and structure.
   [/^hsb-buitenwand$/, '21.23.18'], [/^glazenbouwsteen$/, '21.11.61'], [/^sandwichwand-beton$/, '21.21.42'], [/^borstwering-sandwich$/, '21.25.42'], [/^vliesgevel-/, '21.14.20'], [/^metalstudwand/, '22.13'],
-  [/^(appartementenvloer|combinatievloer|isolatieplaatvloer|kanaalplaatvloer|ps-isolatievloer|ribbenvloer|siegwartvloer|tt-plaatvloer)$/, '23.21.42'], [/^(massieve-plaatvloer|breedplaatvloer|bollenplaatvloer|leidingplaatvloer|staalplaatbetonvloer)$/, '23.21'],
+  [/^(appartementenvloer|combinatievloer|isolatieplaatvloer|kanaalplaatvloer|ps-isolatievloer|ribbenvloer|siegwartvloer|tt-plaatvloer|(vbi|van-nieuwpoort)-.*)$/, '23.21.42'], [/^(massieve-plaatvloer|breedplaatvloer|bollenplaatvloer|leidingplaatvloer|staalplaatbetonvloer)$/, '23.21'],
   [/^(clt-vloer-klh|houten-balklaag)$/, '23.21.10'], [/^balkonplaat-prefab$/, '23.22.42'], [/^(trap-hout|vlizotrap|ruimtebesparende-trap)$/, '24.10.11'], [/^betontrap$/, '24.11.14'], [/^bordes-beton$/, '24.15.14'], [/^spiltrap$/, '24.13'],
   [/^(kapspant|sporenkapelement)$/, '27.22.11'], [/^dakplaat-staal$/, '27.21.12'],
   [/^((kolom|ligger)-(he|ipe|inp|unp|upe|buis|koker|thq|ifb|sfb|hoed)|c-gording|cellenligger|hoedprofiel|hoedligger-gelast|windverband)/, '28.11.21'],
@@ -50,6 +53,56 @@ const ELEMENTS = [
   [/^(verharding-(betonstraatsteen|straatbaksteen))$/, '90.41.11'], [/^(verharding-betontegel|betontegel|trottoirtegel|noppentegel|ribbeltegel)$/, '90.41.12'], [/^straatsteen$/, '90.41.11'], [/^verharding-asfalt$/, '90.41.13'], [/^(verharding-|stelconplaat|gazonband|opsluitband|trottoirband|rijwielpadband|struyk-|bochtband|inritblok|molgoot|grasbetontegel|verkeersdrempel)/, '90.41'],
 ];
 
+// What can sit in more than one place of a building: the code of the place it is used in most.
+const USUAL = [
+  [/^gipsplaatschroef/, '22.13.17'], [/^(kozijnschroef|gb-(kozijn|raam|dorpel|neusijzer|puisteun|sluitplaat|kikkerplaat|vloerkozijn|instortbovendorpel)|waterslag|vensterbank$|raamdorpel-beton|glaslat|neuslat|profiel-)/, '31.2'],
+  [/^vlonderschroef$/, '90.41'], [/^isolatieplug|^gb-eps-plug/, '21.2'],
+  [/^(schroef-torx|houtdraadbout|tellerkopschroef|nagel|kram|slotbout|stokschroef|raveelijzer|gb-(gripankernagel|ringnagel|z1|slagschroefnagel|sherpa|clt|gripanker|hoekanker|xl-hoek|xs-hoek|heavy|koppel|verbindingsplaat|spijkerplaat|multinailplaat|kramplaat)|heco-|rothoblaas-)/, '28.11.11'],
+  [/^(balkschoen|gb-(balk|raveel|i-ligger|regel|vloer|plank)|balk-vuren)/, '23.21.10'],
+  [/^gb-(truss|gording|nokgording|ruitersteun|dak|goot|bandpan|draadpan|muurplaat|lijmmuurplaat|schoot|stormanker|opwaai|bintanker|f-anker|haakanker|j-anker)/, '27.22.11'],
+  [/^gb-hsb|^clt-wand/, '21.23.18'], [/^gb-(kantplank|montage-hoeklijn|pijpdrager|tussenanker|schopplank)/, '28.1'], [/^gb-z-anker-tbv-leuning/, '34.2'], [/^(tandverbinding|hielverbinding|pen-gatverbinding|halfhoutverbinding)$/, '28.12.11'],
+  [/^centraaldoos-instort$/, '61.32'], [/^aardpunt$/, '61.21'], [/^mantelbuis-wand$/, '21.21'], [/^(spouwankerrail|metselsteen|stalen-latei|geveldrager|latei-|gb-(instortanker|kozijnwandanker|lijmkozijnanker|kimblok|muurankers?))/, '21.12'],
+  [/^(voegenband|waterkeringsplaat|injectieslang|zwelband)/, '16.1'], [/^(schoeck-isokorf|koudebrugonderbreking)/, '23.22.41'],
+  [/^(kogelkopanker|hijs|schroefhuls|wapeningskoppeling|stiftdeuvel|instortplaat|ponsdeuvel|schuifdeuvel|ankerrail|hamerkopbout-ankerrail|centerpenhuls|vellingkantlat|muurkraag|sparingsblok|afstandhouder|gb-(elementrubber|hijsogen|rb-|betonkader|matrand|dorpelijzer|instort))/, '28.2'],
+  [/^vloer$/, '23.21'], [/^wand$/, '21.21'], [/^afdekband/, '41.1'], [/^vloerdeel-vuren$/, '43.22'], [/^(achterhout|boeideel|multiplexplaat|constructieplaat-hout|spaanplaat)$/, '27.22.11'],
+  [/^(plint|koplat|gibolat|hoeklat|mdf-plaat)/, '42.12'], [/^(vlonderplank|onderligger-hardhout)$/, '90.41'], [/^tuinpaal/, '90.32'],
+  [/^(vuren|sls-vuren|rondhout)/, '28.11.11'],
+];
+
+// NL-SfB is made for buildings; for a civil work or a street this is the code that comes closest.
+const NEAR = [
+  [/^brugdekplaat$/, '23.21.42'], [/^brugleuning/, '34.12.40'], [/^landhoofd$|^stapelblok$/, '90.44.11'], [/^brug-hout$/, '28.21'], [/^(brug|kokerligger-brug)/, '28.11'],
+  [/^put-beton$|^duiker-/, '90.52'], [/^wegprofiel$/, '90.41.13'], [/^(rws-band|geleideband|traptrede-beton|vlonder$|draaicirkel-)/, '90.41'], [/^zwerfkei$/, '90.74'], [/^vijver$/, '90.43.10'], [/^bomenrij$/, '90.42.10'],
+  [/^hellingbaan$/, '24.2'], [/^heftruck$/, '66.37'], [/^(ondergrondse-container|rolcontainer)$/, '90.71.10'], [/^(abri|fietsoverkapping)$/, '90.22.10'], [/^wielstop$/, '90.71.20'],
+  [/^(geluidsscherm|geleiderail|geleidebarrier|varkensrug)/, '90.33'], [/^(verkeersbord|straatnaambord|flespaal|verkeerszuil|bewegwijzering)/, '90.72'],
+  [/^(swarco-|verkeerslicht|drukknopmast|straatkast)/, '90.6'], [/^signify-/, '90.63.1'], [/^laadpaal/, '90.62'], [/^compactstation$/, '90.61.1'],
+];
+
+// Equipment and provisions of the building site: only STABU has codes for them.
+const SITE = [
+  [/^(telescoopkraan|vouwkraan|snelopbouwkraan|torenkraan|schaarhoogwerker|knikarmhoogwerker|transportplatform|personenlift-bouw|betonmixer|trekker-oplegger|graafmachine|wiellader)/, '0.21'],
+  [/^(bouwkeet|toiletcabine-mobiel|bouwcontainer)$/, '0.12'], [/^(afzetkegel|schrikhek|bebakeningsschild|step-barrier)$/, '0.14.40'], [/^(betondriehoek|metselprofiel|wig-hout)$/, '0.22'],
+  [/^(gevelsteiger|steiger|rolsteiger|ibc-container)/, '0.2'],
+];
+
+// The parts that details are drawn with, likewise by the place they are used in most.
+const DETAIL_PARTS = [
+  [/^(dakpan|nokregel|panlat|lei$|leinagel|leihaak|leidakhout|beschotdeel|nokmortel|leilood|loodloket|loodprop)/, '47.12'], [/^(dakgoot|houtengoot|gootbekleding|gootbeugel|haakbeugel|kilgoot)$/, '52.12'], [/^(ballastlaag|tegeldrager-doorsnede)$/, '47.1'],
+  [/^(muurplaat|gording|gordinglengte|windveer)$/, '27.22.11'], [/^dakplaat/, '27.21.12'], [/^(dakraam|lichtplaat|lichtstraatprofiel)$/, '37.2'], [/^(gevelplaat|binnendoos|gevelregel|sandwichpaneel|zetwerk|isolatie|folie$|wandvlak$|lat$|plaat$)/, '21.1'],
+  [/^(spantkolom|spantligger|dakligger|staalligger|staalprofiel|hoeklijn|strook|schetsplaat-gaffel|trekstang|vute|lasbout|beugel|hoekanker)$/, '28.11.21'], [/^poer$/, '16.13.41'], [/^funderings/, '16.12.41'], [/^heipaal$/, '17.21.12'],
+  [/^(stootvoeg|metselwerkvlak|buitenschil|steenlaag|spouwanker|muurafdekking|latei|scheur|oplegnok|aangieting)$/, '21.12'], [/^(kozijnhout|raamhout|raamdorpel|vensterglas|isolatieglas|dagkant|waterslag|vensterbank)/, '31.2'], [/^(deurblad|drempel|deurloopwerk)$/, '31.3'],
+  [/^trede$/, '24.1'], [/^(balkdrager|oplegblok|balkhout|balkdoorsnede|houtlas|toognagel|epoxymortel|glasvezelstaaf|schieteranker)$/, '23.21.10'], [/^(clt-paneel|houten-deel|schroef|plaatmateriaal|spoorvoet)$/, '28.11.11'],
+  [/^dekvloer$/, '43.21.11'], [/^(betonlaag|vulblok|kanaal|wapenings)/, '23.21.41'], [/^(grondvloer|kruipruimte|opvulling)/, '13.2'], [/^pleisterlaag$/, '42.11'], [/^plint$/, '42.12'], [/^betonplint$/, '43.20.70'], [/^stootvoeg$/, '21.12'],
+  [/^aanvulling$/, '11.12.20'], [/^bekisting$/, '0.2'],
+];
+
+// Where nothing above fits, the usual place of its kind.
+const KIND = { profiles: '28.11.21', worldprofiles: '28.11.21', beams: '28.11', columns: '28.11', connections: '28.1', fasteners: '28.11.21', castin: '28.2', reinforcement: '28.2', masonry: '21.12', timber: '28.11.11', windows: '31.2', floors: '23.21', walls: '21.21', precast: '28.2', parts: '28.1' };
+/** Codes of four digits that STABU does not have, with the group it does have. */
+const WIDER = { '17.12': '17.1', '74.11': '74.1', '74.12': '74.1', '53.23': '53.2' };
+const PLACE = 'Meest gebruikelijke code; neem die van het element waarin je het toepast.';
+const CLOSEST = 'NL-SfB is voor gebouwen gemaakt; dit is de code die het dichtst in de buurt komt.';
+
 // ETIM 10.1 (ODC-By), for what is bought as an installation product or a fastener.
 const PRODUCTS = [
   [/^(slotbout|flensbout|bolkopbout|verzonken-binnenzeskantbout)$/, 'EC003861'], [/^(zeskantmoer|lage-moer|borgmoer|dopmoer|flensmoer)$/, 'EC003863'], [/^(sluitring|carrosseriering|volgring-hout|volgplaat)$/, 'EC000098'],
@@ -63,7 +116,7 @@ const PRODUCTS = [
   [/^terugstroombeveiliger$/, 'EC004501'], [/^(vuilfilter-y|korffilter)$/, 'EC010151'], [/^luchtafscheider$/, 'EC010260'], [/^manometer$/, 'EC011170'],
   [/^thermometer$/, 'EC010059'], [/^thermostaat$/, 'EC010927'], [/^expansievat$/, 'EC010958'], [/^verdeler-vloerverwarming$/, 'EC010292'],
   [/^warmtewisselaar-buizen$/, 'EC011736'], [/^warmtepomp-buitenunit$/, 'EC012035'], [/^radiator$/, 'EC011022'], [/^zonnepaneel$/, 'EC001746'],
-  [/^wtw-unit$/, 'EC011285'], [/^(bocht-rechthoekig|bocht-rechthoekig-schoepen)$/, 'EC010056'], [/^bocht-rond$/, 'EC010121'], [/^kanaal-rechthoekig$/, 'EC010137'],
+  [/^wtw-unit$/, 'EC011285'], [/^(bocht-rechthoekig|bocht-rechthoekig-schoepen)$/, 'EC010056'], [/^(bocht-rond|(spiraliet-(safe-|segment)?|lindab-|rvent-geisoleerde-|nedco-ronde-|dyka-air-)bocht(-kort)?)$/, 'EC010121'], [/^kanaal-rechthoekig$/, 'EC010137'],
   [/^sprong-rechthoekig$/, 'EC010203'], [/^kruisstuk-rond$/, 'EC010051'], [/^(brandklep-kanaal|brandklep-rechthoekig)$/, 'EC010352'], [/^(brandklep-kanaal-rond|brandklep-rond)$/, 'EC010354'],
   [/^geluiddemper-rechthoekig$/, 'EC010346'], [/^luchtgordijn$/, 'EC010007'], [/^(overstroomrooster-(brandwerend|regelbaar))$/, 'EC010230'], [/^buitenluchtrooster$/, 'EC010275'],
   [/^(plafondrooster-geperforeerd|wandrooster-geperforeerd)$/, 'EC010156'], [/^vloerrooster-rond$/, 'EC010634'], [/^ladderbaan$/, 'EC000854'], [/^kabelgoot$/, 'EC000047'],
@@ -92,28 +145,45 @@ const PRODUCTS = [
 
 const find = (rules, id) => rules.find(([test]) => test.test(id))?.[1];
 const four = (code) => code.split('.').slice(0, 2).join('.');
+/** The code of an element, and why it is that one where another could hold as well. */
+function elementOf(id, category, isPart) {
+  const own = isPart ? null : CODES[id] ?? find(ELEMENTS, id);
+  if (own) return { code: own };
+  const near = isPart ? null : find(NEAR, id);
+  if (near) return { code: near, reason: CLOSEST };
+  const site = isPart ? null : find(SITE, id);
+  if (site) return { code: site };
+  const usual = isPart ? find(DETAIL_PARTS, id) : find(USUAL, id) ?? KIND[category];
+  return usual ? { code: usual, reason: PLACE } : {};
+}
 /** The classification of a component with its codes made complete and its links made right. */
-export function classify(fullId, classification) {
+export function classify(fullId, classification, { category, isPart = false } = {}) {
   const id = fullId.replace(/^nl-/, '');
-  const element = find(ELEMENTS, id);
+  const given = classification.find((c) => c.system === 'NL-SfB 2005');
+  const found = elementOf(id, category, isPart);
+  // A code of its own goes before the usual one of its kind.
+  const { code: element, reason } = found.reason && given?.code && !given.reason ? {} : found;
+  // Equipment of the site has a group with one digit, which NL-SfB does not have here.
+  const site = /^\d\./.test(element ?? '');
   const kept = classification.filter((c) => !['STABU-Element', 'ETIM 10.1'].includes(c.system)).map((c) => {
     if (c.system !== 'NL-SfB 2005') return c;
-    const code = element ? four(element) : c.code;
-    return code ? { system: c.system, code, uri: nlsfbUri(code) } : c;
+    const code = site ? null : element ? four(element) : c.code;
+    return code ? { system: c.system, code, uri: nlsfbUri(code), ...(reason ? { reason } : {}) } : c;
   });
   const own = kept.find((c) => c.system === 'NL-SfB 2005')?.code;
-  const product = find(PRODUCTS, id);
+  const stabu = element ?? own;
+  const product = isPart ? null : find(PRODUCTS, id);
   return [...kept,
-    ...(own ? [{ system: 'STABU-Element', code: element ?? own, uri: STABU }] : []),
+    ...(stabu ? [{ system: 'STABU-Element', code: WIDER[stabu] ?? stabu, uri: STABU, ...(reason ? { reason } : {}) }] : []),
     ...(product ? [{ system: 'ETIM 10.1', code: product, uri: `${ETIM}${product}` }] : [])];
 }
 /** The same component document with its codes; another document stays as it is. */
 export function classified(document) {
-  // The parts of details have their own coding.
+  // The parts of details are kept with the details; the build adds their codes to the overview.
   if (!document.data.some((n) => n.attributes?.['openaec::library::family'] && !n.path.includes('/detailonderdelen/'))) return document;
   return { ...document, data: document.data.map((n) => {
     const family = n.attributes?.['openaec::library::family'];
-    return family ? { ...n, attributes: { ...n.attributes, 'openaec::library::classification': classify(family.id, n.attributes['openaec::library::classification'] ?? []) } } : n;
+    return family ? { ...n, attributes: { ...n.attributes, 'openaec::library::classification': classify(family.id, n.attributes['openaec::library::classification'] ?? [], family) } } : n;
   }) };
 }
 

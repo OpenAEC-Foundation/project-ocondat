@@ -2,6 +2,8 @@
 // pads, a basement box, concrete columns and beams, stairs, railings, masonry
 // units, fasteners, trims, a lift car and solar panels. Only sizes were read.
 //   node tools/library/import-library-parts.mjs
+import { writes } from './src/replaced.mjs';
+import { ranged } from './more-sizes.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { updateCollection } from './src/collection.mjs';
@@ -293,9 +295,14 @@ const SERVICES = [
 export const FAMILIES = [...FOUNDATIONS, ...STRUCTURE, ...STAIRS, ...MASONRY, ...FASTENERS, ...FINISHES, ...SERVICES];
 
 const valueOf = ([parameter, v]) => ({ parameter, ...(typeof v === 'number' ? { number: v } : typeof v === 'boolean' ? { boolean: v } : { text: v }) });
+/** A number without a unit is a count; a component without a class of its own says why. */
+const united = (p) => (['number', 'integer'].includes(p.kind) && p.unit === undefined ? { ...p, unit: '1' } : p);
+const reasoned = (c) => (c.system === 'NL-SfB 2005' && !c.code && !c.reason ? { ...c, reason: 'Hangt af van de plaats van het onderdeel in het gebouw.' } : c);
 /** Colours of parts as red, green, blue and, if wanted, how much they shine; all from 0 to 1. */
 const finishes = (colours) => Object.entries(colours).map(([part, [r, g, b, shine]]) => ({ part, colour: [r, g, b], ...(shine === undefined ? {} : { shine }) }));
-export function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types, sources, note, colours, formulas = [], constraints = [], loadChart }) {
+export function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types: own, sources, note: said, colours, formulas = [], constraints = [], loadChart }) {
+  const types = ranged(id, own);
+  const note = types.length > own.length ? [said, 'De andere maten zijn een eigen maatreeks.'].filter(Boolean).join(' ') : said;
   const path = `/library/nl/${folder}/${id}`;
   return { path, document: serialize({
     header: header(`urn:openaec${path.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
@@ -310,17 +317,18 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
         'openaec::library::names': T(...name),
         'openaec::library::descriptions': T(...text),
         // The code of the Dutch CAD standard for civil works, where the whole family has one.
-        'openaec::library::classification': [...classification, ...(nlcsOf(`nl-${id}`) ? [nlcsOf(`nl-${id}`)] : [])],
+        'openaec::library::classification': [...classification.map(reasoned), ...(nlcsOf(`nl-${id}`) ? [nlcsOf(`nl-${id}`)] : [])],
         'openaec::library::provenance': { source: sources[0].name, rights: 'own', sources, note },
         ...(colours ? { 'openaec::library::appearance': finishes(colours) } : {}),
-        'openaec::parametric::parameters': parameters,
+        'openaec::parametric::parameters': parameters.map(united),
         'openaec::parametric::formulas': formulas,
         'openaec::parametric::constraints': constraints,
         ...(loadChart ? { 'openaec::library::loadChart': loadChart } : {}),
         'openaec::nodes': { version: '0.1', nodes },
       },
-    }, ...types.map((t) => ({
+    }, ...types.flatMap((t) => [{
       path: `${path}/types/${t.id}`,
+      ...(t.packages?.length ? { children: Object.fromEntries(t.packages.map((p) => [p.id, `${path}/types/${t.id}/packages/${p.id}`])) } : {}),
       attributes: {
         'openaec::label': t.name,
         'openaec::library::names': t.names,
@@ -330,7 +338,14 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
         ...(t.product ? { 'openaec::library::product': t.product } : {}),
         ...(t.colours ? { 'openaec::library::appearance': finishes(t.colours) } : {}),
       },
-    }))],
+    }, ...(t.packages ?? []).map((p) => ({
+      path: `${path}/types/${t.id}/packages/${p.id}`,
+      attributes: {
+        'openaec::label': p.name[0],
+        'openaec::library::names': T(...p.name),
+        'openaec::library::package': { unit: p.unit, quantity: p.quantity, contains: `${path}/types/${t.id}`, source: p.source.name, url: p.source.url, consulted: p.source.consulted },
+      },
+    }))])],
   }) };
 }
 export const build = () => FAMILIES.map(documentOf);
@@ -338,7 +353,8 @@ export { BARS, CAGE, EXAMPLE, PILE, PLATE, STRANDS, TOE, cage, disc, family, hea
 export { B, D, H, IFC, L, LONG, NLSFB, PLACE, RECT, ROUND, SFB, T, along, box, count, free, node, size, turnUp, type };
 
 /** Write families to their folders and list them in the collection. */
-export function writeFamilies(families) {
+export function writeFamilies(all) {
+  const families = all.filter((f) => writes(f.id));
   const made = families.map(documentOf);
   for (const { path, document } of made) {
     const url = new URL(`library/${path.replace('/library/', '')}/family.ifcx`, root);

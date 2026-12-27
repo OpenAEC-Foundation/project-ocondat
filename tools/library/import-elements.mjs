@@ -2,6 +2,8 @@
 // lintels, sills and copings, stud walls, a concrete sandwich wall, foundation
 // beams, boards, pits and a paving slab. Sizes of precast parts are the maker's.
 //   node tools/library/import-elements.mjs
+import { writes } from './src/replaced.mjs';
+import { ranged } from './more-sizes.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { updateCollection } from './src/collection.mjs';
@@ -198,7 +200,9 @@ export const FAMILIES = [
 ];
 
 const valueOf = ([parameter, v]) => ({ parameter, ...(typeof v === 'number' ? { number: v } : { text: v }) });
-function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types, sources, note }) {
+function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types: own, sources, note: said }) {
+  const types = ranged(id, own);
+  const note = types.length > own.length ? [said, 'De andere maten zijn een eigen maatreeks.'].filter(Boolean).join(' ') : said;
   const path = `/library/nl/${folder}/${id}`;
   return { path, document: serialize({
     header: header(`urn:openaec${path.replaceAll('/', ':')}:${VERSION}`, VERSION, DATE),
@@ -234,7 +238,7 @@ function documentOf({ id, name, text, folder, category, material, lod, preview, 
 export const build = () => FAMILIES.map(documentOf);
 
 if (process.argv[1]?.replaceAll('\\', '/').endsWith('import-elements.mjs')) {
-  const made = build();
+  const made = build().filter((f) => writes(f.path.split('/').at(-1)));
   for (const { path, document } of made) {
     const url = new URL(`library/${path.replace('/library/', '')}/family.ifcx`, root);
     mkdirSync(new URL('.', url), { recursive: true });

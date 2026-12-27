@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { writes } from '../src/replaced.mjs';
 import { FAMILIES as INFRA } from '../import-infra.mjs';
 import { FAMILIES as PILES } from '../import-piles.mjs';
 import { FAMILIES as YARD } from '../import-yard.mjs';
@@ -19,7 +20,7 @@ const type = (f, id) => f.types.find((t) => t.id === id).path;
 const near = (a, b, part, what) => assert.ok(Math.abs(a / b - 1) < part, `${what ?? ''} ${a} is not ${b}`);
 
 test('the files are what the scripts make', () => {
-  for (const { path, document } of made) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
+  for (const { path, document } of made) if (writes(path.split('/').at(-1))) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
 });
 
 test('every size can be made and drawn', () => {

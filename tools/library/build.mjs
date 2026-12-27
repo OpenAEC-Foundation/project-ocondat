@@ -3,16 +3,19 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { gzipSync } from 'node:zlib';
+import { classify } from './src/classes.mjs';
+import { maker, prepare } from './src/derive.mjs';
 import { readFamily, resolve } from './src/engine.mjs';
 import { behindOf, castPieces, checkDetail, compose, familiesOf, familyPath, hiddenOf, jointsOf, readDetail } from './src/detail.mjs';
 import { besidePiles, breakLines, cutLine, cutOff, frameOf, measuresOf, textsOf, textWords, wordsOf } from './src/sheet.mjs';
 import { sectionStyle } from './src/hatch.mjs';
-import { IFCCAD_ID, SCHEMA_ID, detailDrawing, header, readMaterials, representations, serialize, sha256 } from './src/ifcx.mjs';
+import { IFCCAD_ID, SCHEMA_ID, detailDrawing, header, onlySize, readMaterials, serialize, sha256 } from './src/ifcx.mjs';
 import { quantitiesOf } from './src/quantities.mjs';
 import { sectorsOf } from './src/sectors.mjs';
 import { systemOf } from './src/systems.mjs';
 import { cadNodes, svgOf } from './src/symbols.mjs';
-import { checkFamily, checkIds, checkPaths, checkProducts, checkValues, checkCodes } from './src/validate.mjs';
+import { checkEans, checkFamily, checkIds, checkPaths, checkProducts, checkValues, checkCodes } from './src/validate.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const repository = join(here, '..', '..');
@@ -46,7 +49,7 @@ export function loadLibrary(root = join(repository, 'library')) {
     hatches: new Map(sources.flatMap((s) => s.document.data).filter((n) => n.attributes?.['openaec::library::hatch']).map((n) => [n.attributes['openaec::library::hatch'].key, n.attributes['openaec::library::hatch']])),
     properties,
     // Tables of values: strength, heat, products of makers and windows.
-    valueSources: ['quantity', 'grade', 'physical', 'product', 'environment'].flatMap((k) => holding(`openaec::material::${k}`)).concat(holding('openaec::window::value'), holding('openaec::junction::default')),
+    valueSources: ['quantity', 'grade', 'physical', 'product', 'environment', 'render', 'facts'].flatMap((k) => holding(`openaec::material::${k}`)).concat(holding('openaec::window::value'), holding('openaec::junction::default')),
     details: holding('openaec::detail').map((s) => ({ ...s, detail: readDetail(s.document) })),
     viewSource: holding('openaec::detail::view')[0],
     symbolSets: holding('openaec::library::symbolset').map(readSymbols),
@@ -131,9 +134,10 @@ export function derivedFiles(library) {
       data: cadNodes(`${path}/2d`, names.nl, own.map((s) => ({ ...s, name: s.names.nl }))),
     }),
   }));
-  return details.concat(symbols, library.families.flatMap(({ file, text, document, family }) => {
-    const made = representations(family, document, text, library.materials, library.materialSource.document.header.id, library.hatches);
-    return Object.entries(made).map(([name, content]) => ({ file: `${dirname(file)}/${name}`, content }));
+  const documentsOf = maker(library);
+  return details.concat(symbols, library.families.flatMap((source) => {
+    const { file } = source;
+    return Object.entries(documentsOf(source)).map(([name, content]) => ({ file: `${dirname(file)}/${name}`, content }));
   }));
 }
 
@@ -143,6 +147,7 @@ export function problemsOf(library) {
     ...checkPaths(library.sources),
     ...checkIds(families),
     ...checkProducts(families),
+    ...checkEans(families),
     ...(library.materialCount === library.materials.size ? [] : ['Two material files use the same material ID']),
     ...library.families.flatMap(({ family, document }) => checkFamily(family, document, library.materials)),
     ...[...library.properties.keys()].filter((id) => !library.materials.has(id)).map((id) => `Properties of an unknown material ${id}`),
@@ -166,10 +171,17 @@ const DENSITY = 7850;
 const round = (value, digits) => Math.round(value * 10 ** digits) / 10 ** digits;
 
 function writeDist(library, derived, target) {
+  const contentOf = new Map(derived.map((d) => [d.file, d.content]));
   const put = (path, content) => {
     const full = join(target, 'library', path);
     mkdirSync(dirname(full), { recursive: true });
     writeFileSync(full, typeof content === 'string' ? content : `${JSON.stringify(content, null, 2)}\n`);
+  };
+  // A list of everything is written without spaces, with a packed copy beside it for the pages.
+  const putList = (path, content) => {
+    const text = `${JSON.stringify(content)}\n`;
+    put(path, text);
+    writeFileSync(join(target, 'library', `${path}.gz`), gzipSync(text, { level: 9 }));
   };
   const publish = (url, content) => {
     put(`api/v1/${url}`, content);
@@ -190,7 +202,7 @@ function writeDist(library, derived, target) {
     const base = `symbols/${key}/${document.header.dataVersion}`;
     return {
       id: key, names, group, rank, ...(standard ? { standard } : {}), ...(country ? { country } : {}), ...(groups ? { groups: groups.map((g) => ({ ...g, samples: symbols.filter((s) => s.group === g.key).slice(0, 4).map((s) => svgOf(s)) })) } : {}), license, source,
-      files: { symbols: publish(`${base}/symbols.ifcx`, text), '2d': publish(`${base}/2d.ifcx`, derived.find((d) => d.file === `${dirname(file)}/2d.ifcx`).content) },
+      files: { symbols: publish(`${base}/symbols.ifcx`, text), '2d': publish(`${base}/2d.ifcx`, contentOf.get(`${dirname(file)}/2d.ifcx`)) },
       samples: symbols.slice(0, 4).map((s) => svgOf(s)),
       symbols: symbols.map((s) => ({ id: s.key, names: s.names, ...(s.group ? { group: s.group } : {}), ...(s.template ? { template: s.template } : {}) })),
     };
@@ -215,8 +227,10 @@ function writeDist(library, derived, target) {
   const items = new Map(library.families.map(({ file, text, family }) => {
     const { id, version, category, status, license, licenseStatus, historic = false, lod } = family.identity;
     const base = `families/${id}/${version}`;
-    const derivedText = (name) => derived.find((d) => d.file === `${dirname(file)}/${name}`)?.content;
+    const derivedText = (name) => contentOf.get(`${dirname(file)}/${name}`);
     const model = derivedText('3d.ifcx');
+    // A document that would grow too large holds the example size only, and says which one that is.
+    const made = (name, content) => ({ ...publish(`${base}/${name}`, content), ...(onlySize(content) ? { only: onlySize(content) } : {}) });
     // IFC classes to search on: the class of the whole, then those of its parts.
     const ifcTypes = [...new Set([
       family.classification.find((c) => c.system === 'IFC 4.3')?.code,
@@ -238,15 +252,15 @@ function writeDist(library, derived, target) {
       ...(family.period ? { period: family.period } : {}),
       names: Object.fromEntries(family.names.map((n) => [n.language, n.text])),
       descriptions: Object.fromEntries(family.descriptions.map((n) => [n.language, n.text])),
-      classification: family.classification,
+      classification: classify(id, family.classification, { category, isPart: family.path.includes('/detailonderdelen/') }),
       ifcTypes,
       ...(suppliers.length ? { suppliers } : {}),
       // With more than one maker in a component, each size names its own.
       types: family.types.map(({ id: typeId, name, aliases, status: typeStatus, classification, product }) => ({ id: typeId, name, aliases, status: typeStatus, ...(suppliers.length > 1 && product?.manufacturer ? { supplier: product.manufacturer } : {}), ...(classification.length ? { classification } : {}) })),
       files: {
         family: publish(`${base}/family.ifcx`, text),
-        '2d': publish(`${base}/2d.ifcx`, derivedText('2d.ifcx')),
-        ...(model ? { '3d': publish(`${base}/3d.ifcx`, model) } : {}),
+        '2d': made('2d.ifcx', derivedText('2d.ifcx')),
+        ...(model ? { '3d': made('3d.ifcx', model) } : {}),
       },
     };
     put(`api/v1/families/${id}/index.json`, { id, latest: version, versions: [{ version, files: item.files }] });
@@ -290,7 +304,7 @@ function writeDist(library, derived, target) {
       descriptions: Object.fromEntries(detail.descriptions.map((n) => [n.language, n.text])),
       families: familiesOf(detail.source),
       uses: [...new Set([...detail.source.components, ...detail.source.behind].map((c) => c.type))],
-      files: { detail: publish(`${base}/detail.ifcx`, text), '2d': publish(`${base}/2d.ifcx`, derived.find((d) => d.file === `${dirname(file)}/2d.ifcx`).content) },
+      files: { detail: publish(`${base}/detail.ifcx`, text), '2d': publish(`${base}/2d.ifcx`, contentOf.get(`${dirname(file)}/2d.ifcx`)) },
     };
   });
   const views = library.viewSource && publish(`details/views/${library.viewSource.document.header.dataVersion}/views.ifcx`, library.viewSource.text);
@@ -314,12 +328,12 @@ function writeDist(library, derived, target) {
       texts,
       suppliers: known.map(({ id, name, url, logo, descriptions }) => ({ id, name, url, ...(logo ? { logo: `logos/${logo}` } : {}), descriptions })),
     };
-    put(`api/v1/${code}/${edition}/index.json`, list);
-    put(`api/v1/${code}/index.json`, list);
+    putList(`api/v1/${code}/${edition}/index.json`, list);
+    putList(`api/v1/${code}/index.json`, list);
     // One row per connection, with its weight and the objects of suppliers.
     put(`api/v1/${code}/connections.json`, schedule);
     // Search index: every name and other name of every size.
-    put(`api/v1/${code}/search.json`, list.families.flatMap((f) => f.types.map((t) => ({
+    putList(`api/v1/${code}/search.json`, list.families.flatMap((f) => f.types.map((t) => ({
       name: t.name,
       aliases: t.aliases,
       family: f.id,
@@ -334,7 +348,7 @@ function writeDist(library, derived, target) {
   put('api/v1/index.json', { api: 'v1', countries: editions, schemas });
 
   cpSync(join(here, 'site'), join(target, 'library'), { recursive: true });
-  for (const module of ['formula', 'geometry', 'layers', 'tiles', 'facade', 'paving', 'plants', 'retaining', 'sheet-metal', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail', 'symbols', 'components', 'thermal', 'load-chart', 'lift-plan']) {
+  for (const module of ['formula', 'geometry', 'layers', 'tiles', 'pan', 'facade', 'paving', 'plants', 'retaining', 'sheet-metal', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail', 'symbols', 'components', 'thermal', 'load-chart', 'lift-plan', 'ifccad', 'export', 'level', 'battens', 'texture', 'material-files', 'zip']) {
     // As .js: not every web server knows the .mjs file type.
     put(`core/${module}.js`, readText(join(here, 'src', `${module}.mjs`)).replaceAll(".mjs'", ".js'"));
   }
@@ -344,10 +358,11 @@ function writeDist(library, derived, target) {
   put('core/open-pdf-studio/LICENSE.txt', readText(join(vendor, 'LICENSE.md')));
 }
 
-export function build({ check = false } = {}) {
+export async function build({ check = false } = {}) {
   const library = loadLibrary();
   const problems = problemsOf(library);
   if (problems.length) return { problems, stale: [] };
+  await prepare(library);
   const derived = derivedFiles(library);
   if (check) return { problems, stale: staleFiles(library, derived) };
   for (const { file, content } of derived) writeFileSync(join(library.root, file), content);
@@ -360,7 +375,7 @@ export function build({ check = false } = {}) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const result = build({ check: process.argv.includes('--check') });
+  const result = await build({ check: process.argv.includes('--check') });
   for (const problem of result.problems) console.error(problem);
   for (const file of result.stale) console.error(`${file}: does not match its source; run the build`);
   if (result.problems.length || result.stale.length) process.exitCode = 1;

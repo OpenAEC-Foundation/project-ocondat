@@ -5,6 +5,7 @@ import { readFamily, resolve } from '../src/engine.mjs';
 import { drawingOf } from '../src/views.mjs';
 import { meshOf, solidVolume, volumeOf } from '../src/geometry.mjs';
 import { build } from '../import-frames.mjs';
+import { writes } from '../src/replaced.mjs';
 
 const families = build().map(({ document }) => readFamily(JSON.parse(document)));
 const family = (id) => families.find((f) => f.identity.id === `nl-${id}`);
@@ -12,7 +13,7 @@ const box = (solids) => [0, 1, 2].map((i) => { const v = solids.flatMap((s) => m
 const near = (a, b, slack = 1e-6) => assert.ok(Math.abs(a - b) < slack, `${a} is not ${b}`);
 
 test('the files in the library are the ones the script makes', () => {
-  for (const { path, document } of build()) assert.equal(readFileSync(new URL(`../../..${path}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document, path);
+  for (const { path, document } of build()) if (writes(path.split('/').at(-1))) assert.equal(readFileSync(new URL(`../../..${path}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document, path);
 });
 
 test('every part is closed and faces outwards', () => {

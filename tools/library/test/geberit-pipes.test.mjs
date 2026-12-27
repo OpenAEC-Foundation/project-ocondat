@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { writes } from '../src/replaced.mjs';
 import { PIPES, build } from '../import-geberit-pipes.mjs';
 import { NODE_TYPES, readFamily, resolve } from '../src/engine.mjs';
 import { viewOf } from '../src/views.mjs';
@@ -13,7 +14,7 @@ const extent = (solids, i) => { const all = solids.flatMap((s) => meshOf(s).poin
 const reach = (solids, i, low, high, slack = 0.5) => { const [a, b] = extent(solids, i); assert.ok(Math.abs(a - low) <= slack && Math.abs(b - high) <= slack, `${a}..${b} is not ${low}..${high}`); };
 
 test('the files are what the script makes', () => {
-  for (const { path, document } of made.values()) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
+  for (const { path, document } of made.values()) if (writes(path.split('/').at(-1))) assert.equal(readFileSync(new URL(`../../../${path.slice(1)}/family.ifcx`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), document);
 });
 
 test('every size has closed shapes that face outwards, and a preview', () => {
