@@ -18,7 +18,7 @@ function keep(name, kind, content) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
-export function downloads({ el, tr, number, solidsOf, materials, drawing, drawn, about }) {
+export function downloads({ el, tr, number, solidsOf, materials, drawing, drawn, about, flat = false }) {
   const message = el('p', { class: 'small', role: 'status' });
   const figures = (value) => number(value, Number.isInteger(value) ? 0 : 1);
   const fileName = (part) => {
@@ -67,7 +67,8 @@ export function downloads({ el, tr, number, solidsOf, materials, drawing, drawn,
   }, text);
   return el('section', { class: 'downloads', 'aria-label': tr('Downloaden') },
     el('h2', {}, 'Downloaden'),
-    ...Object.entries(files).map(([name, list]) => el('div', { class: 'choices', role: 'group', 'aria-label': name === '2D' ? tr('2D-tekening') : tr('3D-model') }, el('span', {}, name === '2D' ? '2D-tekening' : '3D-model'), ...list.map(button))),
+    // A sign for a drawing has no model.
+    ...Object.entries(files).filter(([name]) => !flat || name === '2D').map(([name, list]) => el('div', { class: 'choices', role: 'group', 'aria-label': name === '2D' ? tr('2D-tekening') : tr('3D-model') }, el('span', {}, name === '2D' ? '2D-tekening' : '3D-model'), ...list.map(button))),
     el('p', { class: 'small' }, 'Met de maten die je hebt ingevuld.'), message,
     el('p', { class: 'small' }, el('a', { href: 'dwg-notices.txt' }, 'Software achter de DWG-bestanden')));
 }

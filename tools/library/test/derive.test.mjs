@@ -10,7 +10,7 @@ const fresh = ({ family, document, text }) => representations(family, document, 
 
 test('a kept drawing and model are the same as new ones', () => {
   const documents = maker(library);
-  for (const id of ['nl-vast-kozijn', 'nl-tuile-du-nord', 'hea', 'nl-paalsymbool-rond-kruis']) {
+  for (const id of ['nl-vast-kozijn', 'nl-tuile-du-nord', 'hea', 'nl-paalsymbool']) {
     documents(of(id));
     assert.deepEqual(documents(of(id)), fresh(of(id)), id);
   }

@@ -26,12 +26,17 @@ export function lugPlaces({ length: lug, pitch }, length) {
   return Array.from({ length: count + 1 }, (_, i) => { const x = ((length - lug) * i) / count; return [x, x + lug]; });
 }
 
+/** Whether a component is only a sign on a drawing: all black areas and nothing with a body. */
+export const flatOnly = ({ solids, profiles }) => !solids.length && profiles.length > 0 && profiles.every((p) => p.solid);
+
 /**
  * The solids of a component. One that is only a cross-section is drawn out over
  * `length`: a wall stands up, anything else lies along x.
  */
 export function bodyOf({ solids, profiles, values }, family, length = BODY_LENGTH) {
   if (solids.length) return solids;
+  // A sign on a drawing, all in black: it has no body.
+  if (flatOnly({ solids, profiles })) return [];
   const up = stands(family);
   const balls = profiles.filter((p) => p.ball).map((p) => p.ball);
   if (balls.length) {
