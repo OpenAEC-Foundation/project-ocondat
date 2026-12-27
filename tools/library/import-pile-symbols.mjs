@@ -64,7 +64,7 @@ const SHAPES = [
 
 // One component: the shape and the filling are choices, and every size of both shapes is a type.
 const named = ([nl, en]) => T(nl, en);
-const choice = (name, symbol, names, rows) => ({ name, symbol, kind: 'choice', role: 'type', choices: rows.map(([value]) => value), choiceNames: rows.map(([value, words]) => ({ value, names: named(words) })), names: T(...names) });
+const choice = (name, symbol, names, rows) => ({ name, symbol, kind: 'choice', unit: '1', role: 'type', choices: rows.map(([value]) => value), choiceNames: rows.map(([value, words]) => ({ value, names: named(words) })), names: T(...names) });
 const SHAPE = choice('vorm', 'vorm', ['Vorm', 'Shape'], SHAPES);
 const FILLING = choice('vulling', 'vulling', ['Vulling', 'Filling'], FILLINGS);
 const SIZE = { ...B, name: 'b', names: T('Breedte of diameter', 'Width or diameter') };

@@ -36,7 +36,7 @@ test('the pile symbol is one component, square and round with the same fillings,
   assert.deepEqual(kinds('rond'), kinds('vierkant'));
   for (const type of family.types) {
     const drawn = resolve(family, type.path);
-    assert.ok(flatOnly(drawn), type.id);
+    assert.ok(flatOnly(family, drawn), type.id);
     const across = drawn.profiles.flatMap((p) => p.loops.flat().map(([x]) => x));
     assert.ok(Math.max(...across) >= drawn.values.b / 2 - 1, type.id);
   }

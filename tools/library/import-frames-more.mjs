@@ -172,7 +172,7 @@ const PROFILES = [
 // Members are struts, so that the drawing shows the front with a horizontal section under it. What
 // turns open is made twice: at its place, and in a turned pose for when the angle is not 0.
 const PAINT = { glass: GLASS, steel: RVS, dark: STEEL, rubber: RUBBER, spacer: ALU, stone: 'natuursteen-hardsteen', wood: 'hout-eiken', white: 'hout-plaatmateriaal-mdf', panel: 'hout-plaatmateriaal-multiplex', zinc: 'staal-thermisch-verzinkt', brass: 'metaal-messing', plaster: 'generiek', net: ALU };
-const COLOUR = { steel: [0.78, 0.8, 0.82, 0.2], dark: [0.1, 0.1, 0.11, 0.45], rubber: [0.06, 0.06, 0.065, 0.85], spacer: [0.55, 0.57, 0.6, 0.4], stone: [0.3, 0.31, 0.33, 0.7], white: [0.93, 0.93, 0.92, 0.45], wood: [0.66, 0.49, 0.3, 0.6], zinc: [0.68, 0.7, 0.71, 0.45], brass: [0.78, 0.6, 0.27, 0.3], plaster: [0.88, 0.87, 0.84, 0.9], net: [0.4, 0.42, 0.44, 0.5] };
+const COLOUR = { steel: [0.78, 0.8, 0.82, 0.8], dark: [0.1, 0.1, 0.11, 0.55], rubber: [0.06, 0.06, 0.065, 0.15], spacer: [0.55, 0.57, 0.6, 0.6], stone: [0.3, 0.31, 0.33, 0.3], white: [0.93, 0.93, 0.92, 0.55], wood: [0.66, 0.49, 0.3, 0.4], zinc: [0.68, 0.7, 0.71, 0.55], brass: [0.78, 0.6, 0.27, 0.7], plaster: [0.88, 0.87, 0.84, 0.1], net: [0.4, 0.42, 0.44, 0.5] };
 const wrap = (v) => { const s = String(v); return /[-+<>=]/.test(s.slice(1)) || s[0] === '-' ? `(${s})` : s; };
 const sum = (...v) => v.filter((x) => String(x) !== '0').map(wrap).join(' + ') || '0';
 const less = (a, ...v) => [wrap(a), ...v.filter((x) => String(x) !== '0').map(wrap)].join(' - ');

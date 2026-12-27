@@ -309,7 +309,7 @@ async function overview(list, chosen, system = '') {
         const first = previewOf(family);
         const shown = resolve(family, first.path);
         // A sign for a drawing has no body: that stays a drawing.
-        const onPaper = flat || flatOnly(shown);
+        const onPaper = flat || flatOnly(family, shown);
         const picture = onPaper ? drawing(hatchParts(shown, family, materials, hatches), { dimensions: false, axes: item.category.endsWith('profiles'), style: sectionStyle(family, shown.values, materials, hatches) }) : el('canvas', { 'aria-hidden': 'true' });
         if (!onPaper) inTurn(photo, () => photo(picture, shortBody(family, first), materials));
         thumb.classList.toggle('model', !onPaper);
@@ -533,7 +533,7 @@ async function component(list, id, typeId, current) {
     cutOpen(!slices.hidden);
   } }, 'Doorsnijden');
   const canvas = el('canvas', { tabindex: '0', role: 'img', 'aria-label': `3D-model van ${name} ${type.name}. Draai met de pijltjestoetsen, zoom met plus en min.` });
-  const model = flatOnly(first) ? null : el('div', { class: 'view' }, canvas, el('p', { class: 'hint' }, 'Sleep om te draaien, scrol om te zoomen'), long,
+  const model = flatOnly(family, first) ? null : el('div', { class: 'view' }, canvas, el('p', { class: 'hint' }, 'Sleep om te draaien, scrol om te zoomen'), long,
     slices, knife,
     el('div', { class: 'zoom' },
       el('button', { type: 'button', 'aria-label': 'Inzoomen', onclick: () => space?.zoomBy(1.4) }, '+'),
@@ -546,7 +546,7 @@ async function component(list, id, typeId, current) {
   let view = 'section';
   let shownNow = null;
   const paper = el('div', { class: 'paper' });
-  const views = choice('Tekening', [['section', first.profiles.some((p) => p.plain) ? 'Aanzicht' : upright ? 'Plattegrond' : seen ? 'Aanzicht' : SECTION[item.category] ?? 'Doorsnede'], ['top', 'Bovenaanzicht'], ['front', 'Vooraanzicht'], ['side', 'Zijaanzicht']].slice(0, flatOnly(first) ? 1 : 4), view, (value) => { view = value; draw(); });
+  const views = choice('Tekening', [['section', flatOnly(family, first) ? 'Symbool' : first.profiles.some((p) => p.plain) ? 'Aanzicht' : upright ? 'Plattegrond' : seen ? 'Aanzicht' : SECTION[item.category] ?? 'Doorsnede'], ['top', 'Bovenaanzicht'], ['front', 'Vooraanzicht'], ['side', 'Zijaanzicht']].slice(0, flatOnly(family, first) ? 1 : 4), view, (value) => { view = value; draw(); });
   const sheet = el('div', { class: 'view sheet' }, views, paper);
   const message = el('p', { class: 'message', role: 'status' });
   const computed = el('dl');
@@ -733,7 +733,7 @@ async function component(list, id, typeId, current) {
       cutting,
       layers,
       detail,
-      downloads({ el, tr, number, flat: flatOnly(first), solidsOf: () => shownNow.solids, materials, drawn: () => shownNow.result.drawn !== false,
+      downloads({ el, tr, number, flat: flatOnly(family, first), solidsOf: () => shownNow.solids, materials, drawn: () => shownNow.result.drawn !== false,
         drawing: () => ({ result: hatchParts(shownNow.result, family, materials, hatches), style: sectionStyle(family, shownNow.whole.values, materials, hatches) }),
         about: () => ({ id: item.id, path: type.path, name: type.name, version: family.identity.version, values: shownNow.whole.values, changed: editable.some((p) => shownNow.whole.values[p.name] !== standard[p.name]), level: detail && level < family.identity.lod ? level : null }) }),
       el('div', { class: 'opens' },

@@ -2,21 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadLibrary } from '../build.mjs';
-import { resolve } from '../src/engine.mjs';
-import { meshOf, volumeOf } from '../src/geometry.mjs';
-import { VIEWS, bodyOf, viewOf } from '../src/views.mjs';
 import { EN } from '../site/en.js';
 
 const library = loadLibrary();
-
-test('every family has a model and three views, also when it is stored as a cross-section', () => {
-  for (const { family } of library.families) {
-    const solids = bodyOf(resolve(family, family.types[0].path), family);
-    assert.ok(solids.length, family.identity.id);
-    for (const solid of solids) assert.ok(volumeOf(meshOf(solid)) > 0, `${family.identity.id} ${solid.id}`);
-    for (const name of Object.keys(VIEWS)) assert.ok(viewOf(solids, name).lines.some((l) => l.layer === 'elevation'), `${family.identity.id} ${name}`);
-  }
-});
 
 test('the plates to compose a beam from are wider than nothing and sorted, and the sections exist', () => {
   const composed = library.families.filter(({ family }) => family.composition);

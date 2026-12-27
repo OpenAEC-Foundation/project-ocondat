@@ -12,12 +12,12 @@ import { bar, facing, knob, loft, plate, post, ring, sideways, soft, upright } f
 
 // --- Paints of this file: a material and the colour that this product usually has. ------------------
 const MINE = {
-  pvc: ['kunststof-pvc-hard', 0.58, 0.6, 0.62, 0.4], pp: ['kunststof-polypropeen', 0.74, 0.76, 0.77, 0.45], pe: ['kunststof-pe', 0.13, 0.13, 0.14, 0.5], gietgrijs: ['staal-gietijzer', 0.29, 0.3, 0.31, 0.6], quiet: ['kunststof-polypropeen', 0.2, 0.27, 0.36, 0.5],
-  smeltijzer: ['staal-gietijzer', 0.45, 0.17, 0.12, 0.6], plastic: ['kunststof', 0.93, 0.93, 0.92, 0.35], darkplastic: ['kunststof', 0.13, 0.135, 0.14, 0.55], inox: ['staal-rvs', 0.78, 0.8, 0.82, 0.25], foil: ['epdm', 0.2, 0.2, 0.21, 0.8], lead: ['metaal-lood', 0.38, 0.4, 0.43, 0.6], crate: ['kunststof-polypropeen', 0.12, 0.3, 0.22, 0.6],
+  pvc: ['kunststof-pvc-hard', 0.58, 0.6, 0.62, 0.6], pp: ['kunststof-polypropeen', 0.74, 0.76, 0.77, 0.55], pe: ['kunststof-pe', 0.13, 0.13, 0.14, 0.5], gietgrijs: ['staal-gietijzer', 0.29, 0.3, 0.31, 0.4], quiet: ['kunststof-polypropeen', 0.2, 0.27, 0.36, 0.5],
+  smeltijzer: ['staal-gietijzer', 0.45, 0.17, 0.12, 0.4], plastic: ['kunststof', 0.93, 0.93, 0.92, 0.65], darkplastic: ['kunststof', 0.13, 0.135, 0.14, 0.45], inox: ['staal-rvs', 0.78, 0.8, 0.82, 0.75], foil: ['epdm', 0.2, 0.2, 0.21, 0.2], lead: ['metaal-lood', 0.38, 0.4, 0.43, 0.4], crate: ['kunststof-polypropeen', 0.12, 0.3, 0.22, 0.4],
 };
 const METALS = {
-  zink: ['metaal-zink', [0.62, 0.66, 0.69, 0.4], 'zink', 'zinc'], koper: ['metaal-koper', [0.72, 0.4, 0.26, 0.35], 'koper', 'copper'], alu: ['metaal-aluminium', [0.24, 0.26, 0.28, 0.4], 'aluminium', 'aluminium'],
-  staal: ['staal-thermisch-verzinkt', [0.7, 0.72, 0.73, 0.4], 'verzinkt staal', 'galvanised steel'], rvs: ['staal-rvs', [0.79, 0.81, 0.83, 0.22], 'rvs', 'stainless steel'], pvc: ['kunststof-pvc-hard', [0.52, 0.54, 0.56, 0.4], 'pvc grijs', 'PVC grey'], aluwit: ['metaal-aluminium', [0.92, 0.92, 0.91, 0.35], 'wit', 'white'], zwart: ['metaal-messing', [0.07, 0.07, 0.075, 0.5], 'mat zwart', 'matt black'], wit: ['kunststof-pvc-hard', [0.93, 0.93, 0.92, 0.35], 'pvc wit', 'PVC white'],
+  zink: ['metaal-zink', [0.62, 0.66, 0.69, 0.6], 'zink', 'zinc'], koper: ['metaal-koper', [0.72, 0.4, 0.26, 0.65], 'koper', 'copper'], alu: ['metaal-aluminium', [0.24, 0.26, 0.28, 0.6], 'aluminium', 'aluminium'],
+  staal: ['staal-thermisch-verzinkt', [0.7, 0.72, 0.73, 0.6], 'verzinkt staal', 'galvanised steel'], rvs: ['staal-rvs', [0.79, 0.81, 0.83, 0.78], 'rvs', 'stainless steel'], pvc: ['kunststof-pvc-hard', [0.52, 0.54, 0.56, 0.6], 'pvc grijs', 'PVC grey'], aluwit: ['metaal-aluminium', [0.92, 0.92, 0.91, 0.65], 'wit', 'white'], zwart: ['metaal-messing', [0.07, 0.07, 0.075, 0.5], 'mat zwart', 'matt black'], wit: ['kunststof-pvc-hard', [0.93, 0.93, 0.92, 0.65], 'pvc wit', 'PVC white'],
 };
 const OPENING = 'De opening in de goot boven de uitloop is niet uitgespaard.';
 

@@ -41,10 +41,10 @@ const SMALL = pick('200x200 300x200 400x300 500x300 600x400 800x500');
 const rects = (nl, en, list, values = () => ({}), [tailNl, tailEn, tailId] = [], words = []) => list.map(([b, h]) => type(`${nl} ${b} x ${h}${tailNl ? `, ${tailNl}` : ''}`, `${en} ${b} x ${h}${tailEn ? `, ${tailEn}` : ''}`, { ...own(b, h), ...values(b, h) }, [`${b}x${h}`, `${b}/${h}`, ...words], `${b}x${h}${tailId ? `-${tailId}` : ''}`));
 const metals = (nl, en, list, values, words = []) => [[RVS, ['rvs', 'stainless steel', 'rvs'], ['roestvast staal', 'inox']], [ALU, ['aluminium', 'aluminium', 'alu'], ['alu']]].flatMap(([material, tail, more]) => rects(nl, en, list, (b, h) => ({ ...values?.(b, h), material }), tail, [...words, ...more]));
 
-/** Paints that only ducts need: material, colour and roughness. */
+/** Paints that only ducts need: material, colour and how much it shines. */
 const PAINTS = {
-  crease: ['staal-thermisch-verzinkt', 0.45, 0.47, 0.5, 0.5], wool: ['isolatie-steenwol', 0.79, 0.72, 0.45, 0.95], foil: ['metaal-aluminium', 0.72, 0.74, 0.77, 0.25], tape: ['metaal-aluminium', 0.6, 0.62, 0.66, 0.3], fleece: ['isolatie-glaswol', 0.2, 0.2, 0.21, 0.95],
-  foam: ['isolatie-pir', 0.93, 0.82, 0.5, 0.9], board: ['isolatie-calciumsilicaat', 0.86, 0.84, 0.78, 0.85], canvas: ['textiel', 0.24, 0.26, 0.29, 0.8],
+  crease: ['staal-thermisch-verzinkt', 0.45, 0.47, 0.5, 0.5], wool: ['isolatie-steenwol', 0.79, 0.72, 0.45, 0.05], foil: ['metaal-aluminium', 0.72, 0.74, 0.77, 0.75], tape: ['metaal-aluminium', 0.6, 0.62, 0.66, 0.7], fleece: ['isolatie-glaswol', 0.2, 0.2, 0.21, 0.05],
+  foam: ['isolatie-pir', 0.93, 0.82, 0.5, 0.1], board: ['isolatie-calciumsilicaat', 0.86, 0.84, 0.78, 0.15], canvas: ['textiel', 0.24, 0.26, 0.29, 0.2],
 };
 const METAL = madeOf([ZINC, RVS, ALU]);
 /** A component whose parts of material "=" take the metal of the type. */

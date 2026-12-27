@@ -11,8 +11,8 @@ import { facing, knob, loft, post, ring, sideways, upright } from './shapes.mjs'
 
 // --- Stone, texts and types ----------------------------------------------------------------------
 const PAINTS = {
-  sand: ['natuursteen-zandsteen', 0.82, 0.76, 0.64, 0.85], lime: ['natuursteen-kalksteen', 0.89, 0.86, 0.79, 0.8], blue: ['natuursteen-hardsteen', 0.5, 0.52, 0.54, 0.65], marble: ['natuursteen', 0.92, 0.91, 0.89, 0.45], shade: ['natuursteen-zandsteen', 0.67, 0.6, 0.49, 0.9],
-  brick: ['metselwerk-baksteen', 0.58, 0.3, 0.22, 0.9], plaster: ['gips', 0.93, 0.92, 0.89, 0.8], copper: ['metaal-koper', 0.42, 0.62, 0.54, 0.55], iron: ['staal-gietijzer', 0.12, 0.12, 0.13, 0.5], gilt: ['metaal-messing', 0.8, 0.62, 0.25, 0.3], glass: ['glas', 0.2, 0.27, 0.31, 0.1], oak: ['hout-eiken', 0.36, 0.24, 0.15, 0.6],
+  sand: ['natuursteen-zandsteen', 0.82, 0.76, 0.64, 0.15], lime: ['natuursteen-kalksteen', 0.89, 0.86, 0.79, 0.2], blue: ['natuursteen-hardsteen', 0.5, 0.52, 0.54, 0.35], marble: ['natuursteen', 0.92, 0.91, 0.89, 0.55], shade: ['natuursteen-zandsteen', 0.67, 0.6, 0.49, 0.1],
+  brick: ['metselwerk-baksteen', 0.58, 0.3, 0.22, 0.1], plaster: ['gips', 0.93, 0.92, 0.89, 0.2], copper: ['metaal-koper', 0.42, 0.62, 0.54, 0.45], iron: ['staal-gietijzer', 0.12, 0.12, 0.13, 0.5], gilt: ['metaal-messing', 0.8, 0.62, 0.25, 0.7], glass: ['glas', 0.2, 0.27, 0.31, 0.9], oak: ['hout-eiken', 0.36, 0.24, 0.15, 0.4],
 };
 /** What the texts say in English: filled where a sentence is written. */
 const SAID = {};
@@ -524,7 +524,7 @@ ornaments.push(
 );
 
 // --- Stonework -----------------------------------------------------------------------------------------
-PAINTS.joint = ['mortel-cement', 0.78, 0.76, 0.71, 0.95];
+PAINTS.joint = ['mortel-cement', 0.78, 0.76, 0.71, 0.05];
 const SPAN = size('L', 'L', 'Dagmaat', 'Clear width');
 const RING = size('h', 'h', 'Hoogte van de boog', 'Depth of the arch');
 const DEPTH = (value = 200) => wide('t', 't', 'Diepte', 'Depth', value, 60, 1000);
