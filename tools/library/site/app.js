@@ -17,6 +17,7 @@ import { quantitiesOf } from './core/quantities.js';
 import { levelsOf, shownAt } from './core/level.js';
 import { downloads } from './downloads.js';
 import { battenSpacing } from './battens.js';
+import { ruleOf } from './core/assembly.js';
 import { swatch } from './swatch.js';
 import { icon } from './icons.js';
 
@@ -240,6 +241,7 @@ async function home(list) {
       { href: '#/leverancier', mark: 'suppliers', title: 'Fabrikanten / leveranciers', text: 'Per fabrikant of leverancier alle producten bij elkaar.', counted: 'suppliers' },
     ]),
     group('Gereedschap', [
+      { href: 'system-editor/', mark: 'systems', title: 'Systeemeditor', text: 'Kies een vloer, wand, plafond of dak, geef de maten en zie meteen het resultaat. Ook met gebogen wanden en ronde hoeken.', facts: [`${list.families.filter((f) => ruleOf(f.id)).length} systemen`, 'IFCX, DWG en PDF'] },
       { href: 'lift-plan/', mark: 'site', title: 'Hijsplan', text: 'Teken in plattegrond waar de kraan staat en wat die op elke afstand draagt.', facts: ['op schaal', 'PDF, SVG en IFCX'] },
       { href: 'cad/', mark: 'cad', title: 'IFCCAD-viewer', text: 'Bekijk een 2D-tekening in IFCCAD, uit de bibliotheek of van je eigen computer.', facts: ['in de browser'] },
       { href: 'api/', mark: 'api', title: 'API', text: 'Hoe een programma de bibliotheek ophaalt.', facts: [`uitgave ${list.edition}`] },
@@ -402,6 +404,7 @@ async function overview(list, chosen, system = '') {
     el('p', { class: 'intro' }, 'Kies een onderdeel, bekijk maten, tekening en model, en download het als IFCX, DWG, PDF, SVG of voor SketchUp.'),
     sectorBar(switched),
     systems,
+    el('p', { class: 'to-editor' }, el('a', { href: 'system-editor/' }, 'Systeemeditor'), el('span', { class: 'small' }, 'Kies een systeem, geef de maten en zie meteen het resultaat.')),
     el('div', { class: 'search' }, el('label', {}, el('span', {}, 'Zoeken op naam, maat, code of IFC-type'), search), el('label', {}, el('span', {}, 'Soort'), kind), el('label', {}, el('span', {}, 'IFC-type'), ifc)),
     el('div', { class: 'found-row' }, found, modes),
     items,
@@ -725,6 +728,7 @@ async function component(list, id, typeId, current) {
     el('h1', {}, name),
     el('p', { class: 'intro' }, named(family.descriptions)),
     ...[formBar(list, item, type)].filter(Boolean),
+    ruleOf(item.id) && first.drawn !== false ? el('p', { class: 'to-editor' }, el('a', { href: `system-editor/#/${item.id}/${type.path}` }, 'Open in de systeemeditor'), el('span', { class: 'small' }, 'Vul er een eigen wand, vloer, plafond of dak mee.')) : '',
     el('div', { class: 'bench' }, el('div', {}, el('div', { class: model ? 'views' : 'views single' }, model, sheet),
       cutting,
       layers,
