@@ -5,6 +5,7 @@
 import { restorationParts } from './restoration-parts.mjs';
 import { apartmentParts } from './layers-apartments.mjs';
 import { hallParts } from './layers-halls.mjs';
+import { openingParts } from './layers-openings.mjs';
 import { HEAD, acrossOf, alongOf, ridgeOf, riseOf, vergeOf, rollOf } from './src/tiles.mjs';
 import { roofTiles } from './import-roof-tiles.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -49,9 +50,6 @@ const shaped = (folder, nl, en, text, ifc, rows) => {
   const types = rows.map(([id, name, english, material, loop, lines, { also = [], ...more } = {}]) => ({ id, name, english, values: { material }, shape: { regions: [{ material, loops: typeof loop[0][0] === 'number' ? [loop] : loop }, ...also].map(turnedRight), ...(lines ? { lines } : {}), ...more } }));
   return { folder, names: [nl, en], text, ifc, types, parameters: [choice(types)], nodes: [{ id: 'vorm', type: 'typeShape@1', inputs: [] }] };
 };
-
-/** Airtight seals or draught strips of rubber in a piece of joinery. */
-const sealed = (...loops) => ({ also: loops.map((loop) => ({ material: 'epdm', loops: [loop] })) });
 
 /** Fill has no thickness of its own: both sizes belong to the place. */
 const fill = (folder, names, text, ifc, rows) => {
@@ -295,6 +293,7 @@ const TRACK = folded([[0, 0], [0, 700], ...arc(-350, 700, 350, 0, 90, 12).slice(
 
 const FAMILIES = [
   ...restorationParts({ layered, shaped, sections, fill, folded, ccw }),
+  ...openingParts({ shaped, fill, mm, choice, LENGTH, region, corners, folded }),
   ...apartmentParts({ shaped, mm, choice, LENGTH, region, piece, corners, rect }),
   ...hallParts({ layered, shaped, mm, choice, LENGTH, region, piece, corners, rect, folded, arc }),
   bevelled(layered('plaat', 'Plaat', 'Board', ['Plaat van één materiaal; de lengte is vrij.', 'Board of one material; its length is free.'], 'IfcPlate', [
@@ -449,7 +448,7 @@ const FAMILIES = [
     ['stijl-spouwlat-67x114', 'Kozijnstijl 67 x 114 voor een spouwlat', 'Frame jamb 67 x 114 for a cavity batten', 'hout-meranti', [[0, 0], [67, 0], [67, 88], [62, 88], [62, 98], [67, 98], [67, 114], [17, 114], [17, 61], [0, 61]]],
     ['onderdorpel-spouwlat-67x114', 'Onderdorpel 67 x 114 voor een spouwlat', 'Frame sill 67 x 114 for a cavity batten', 'hout-meranti', [[0, 0], [14, 0], [14, 5], [24, 5], [24, 0], [90, 0], [90, 14], [98.5, 14], [102, 0], [114, 0], [114, 45], [57, 54.5], [57, 67], [0, 67]]],
     ['bovendorpel-spouwlat-67x114', 'Bovendorpel 67 x 114 voor een spouwlat', 'Frame head 67 x 114 for a cavity batten', 'hout-meranti', [[0, 17], [53, 17], [53, 7], [67, 7], [67, 0], [95, 0], [95, 5], [101, 5], [102, 0], [114, 0], [114, 67], [24, 67], [24, 62], [14, 62], [14, 67], [0, 67]]],
-    ['bovendorpel-deur-67x114', 'Bovendorpel 67 x 114 van een deurkozijn', 'Door frame head 67 x 114', 'hout-meranti', [[0, 17], [58, 17], [58, 0], [95, 0], [95, 5], [101, 5], [102, 0], [114, 0], [114, 67], [24, 67], [24, 62], [14, 62], [14, 67], [0, 67]], undefined, sealed([[54, 4], [58, 4], [58, 12], [54, 12]])],
+    ['bovendorpel-deur-67x114', 'Bovendorpel 67 x 114 van een deurkozijn', 'Door frame head 67 x 114', 'hout-meranti', [[0, 17], [58, 17], [58, 0], [95, 0], [95, 5], [101, 5], [102, 0], [114, 0], [114, 67], [24, 67], [24, 62], [14, 62], [14, 67], [0, 67]]],
     ['weldorpel-40x48', 'Weldorpel op een deur', 'Weather bar on a door', 'hout-meranti', [[0, 0], [22, 0], [22, 5], [28, 5], [28, 0], [40, 0], [40, 12], [12, 48], [0, 48]]],
     // Bottom rails of a sliding door: the sliding leaf runs on a rail, the fixed one stands on the sill.
     ['schuifdeel-56x190', 'Onderregel schuifdeel 56 x 190', 'Bottom rail of a sliding leaf 56 x 190', 'hout-meranti', [[0, 0], [18, 0], [18, 62], [38, 62], [38, 0], [56, 0], [56, 190], [40, 190], [40, 172], [16, 172], [16, 190], [0, 190]], undefined, { also: [{ material: 'staal-aanzicht', loops: [[[21, 5], [35, 5], [35, 56], [21, 56]]] }, ...[[6, 11], [45, 50]].map(([a, b]) => ({ material: 'epdm', loops: [[[a, -6], [b, -6], [b, 0], [a, 0]]] }))] }],
@@ -462,8 +461,8 @@ const FAMILIES = [
   ]),
   layered('deurblad', 'Deurblad', 'Door leaf', ['Houten deurblad van één dikte; de lengte is vrij.', 'Timber door leaf of one thickness; its length is free.'], 'IfcDoor', [['hout-54', 'Houten deurblad', 'Timber door leaf', 54, 'hout-meranti']]),
   shaped('drempel', 'Onderdorpel van een deur', 'Door threshold', ['Doorsnede van de dorpel onder een deur of schuifpui, met afschot naar buiten.', 'Section of the threshold below a door or sliding door, sloping outwards.'], 'IfcMember', [
-    // Low-relief sills of a certified type, with a groove for the airtight seal below.
-    ['deur-114x85', 'Laagreliëfdorpel van een deur 114 x 85', 'Low-relief sill of a door 114 x 85', 'kunststof-pvc-hard', [[0, 0], [14, 0], [14, 5], [24, 5], [24, 0], [114, 0], [114, 69], [70, 81], [70, 85], [58, 85], [58, 75], [0, 75]], undefined, sealed([[54, 77], [58, 77], [58, 83], [54, 83]])],
+    // Low-relief sills of a certified type, with a groove for the airtight seal below. The upstand of a door sill holds the draught seal.
+    ['deur-114x85', 'Laagreliëfdorpel van een deur 114 x 85', 'Low-relief sill of a door 114 x 85', 'kunststof-pvc-hard', [[0, 0], [14, 0], [14, 5], [24, 5], [24, 0], [114, 0], [114, 69], [70, 81], [70, 85], [58, 85], [58, 82.5], [63, 82.5], [63, 79.5], [58, 79.5], [58, 75], [0, 75]]],
     // Inside lies the rail in its recess, outside a filler carries the fixed leaf on the slope.
     ['schuifpui-122x85', 'Laagreliëfdorpel van een schuifpui 122 x 85', 'Low-relief sill of a sliding door 122 x 85', 'kunststof-pvc-hard', [[0, 0], [14, 0], [14, 5], [24, 5], [24, 0], [122, 0], [122, 65.5], [68, 80], [68, 85], [48, 85], [48, 82], [8, 82], [8, 85], [0, 85]], undefined, { also: [
       { material: 'hout-meranti', loops: [[[71, 79.2], [118, 66.6], [118, 91], [71, 91]]] },

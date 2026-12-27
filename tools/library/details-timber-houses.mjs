@@ -195,9 +195,9 @@ function houseOf(system, kit) {
   const headed = (id, text, own, name) => {
     const parts = [...WINDOW.in(own), ...lintel()];
     return {
-      ...common, id, text, least: 110, breaks: ['bottom', 'top'], subject: 'opening', frame: [560, 300, 1240, 1160], parts, behind: WINDOW.behind(room(), [200, pick(392.5, 387.5)], [200, 333], [200, 410]), sizes: [WINDOW.size(440)],
+      ...common, id, text, least: 110, breaks: ['bottom', 'top'], subject: 'opening', frame: [560, 300, 1240, 1160], parts, behind: OPENING.seen(WINDOW.behind(room(), [200, pick(392.5, 387.5)], [200, 333], [200, 410])), sizes: [WINDOW.size(440), ...OPENING.sizes],
       levels: [level('top', 'kozijnhout-1', ...name, { datum: true }), ...pick([UNDER(nth(parts, 'houten-deel/38x235') === 'houten-deel-1' ? 'houten-deel-2' : `houten-deel-${Number(nth(parts, 'houten-deel/38x235').split('-').pop()) + 1}`, 'latei', 'lintel')], [])],
-      buildUps: [FACADE(1050)], choices: { negge: WINDOW.choice, ...THICK }, stretch: [{ ...WALL, at: pick(843, 860) }], notes: [OWN, BUILT, HEADED, AROUND[0], OPENING.water, OPENING.lintel, WINDOW.note, TIES, ...STUDS, OPENING.source, ...(id.startsWith('voordeur') ? [LATER] : [])],
+      buildUps: [FACADE(1050)], choices: { negge: WINDOW.choice, ...THICK }, stretch: [{ ...WALL, at: pick(843, 860) }], notes: [OWN, BUILT, ...(id.startsWith('voordeur') ? [OPENING.door.note, OPENING.door.size] : []), HEADED, AROUND[0], OPENING.water, OPENING.steel, OPENING.other, OPENING.move, WINDOW.note, TIES, ...STUDS, OPENING.source, ...(id.startsWith('voordeur') ? [LATER] : [])],
     };
   };
   const openings = [
@@ -208,18 +208,18 @@ function houseOf(system, kit) {
       ];
       return {
         ...common, id: `kozijn-${system}-onderdorpel`, least: 110, breaks: ['bottom', 'top'], subject: 'opening', frame: [560, 60, 1240, 900], parts,
-        text: pick(['Houten kozijn met een negge van 60 mm, deels op het HSB-element en deels op een lat in de spouw.', 'Timber window with an outer reveal of 60 mm, partly on the timber-frame element and partly on a batten in the cavity.'], ['Houten kozijn met een negge van 60 mm op een massieve spouwlat, die met een stalen hoekanker aan het CLT vastzit.', 'Timber window with an outer reveal of 60 mm on a solid cavity batten, held to the CLT by a steel angle bracket.']),
+        text: pick(['Houten kozijn met een vrij te kiezen negge, deels op het HSB-element en deels op een lat in de spouw.', 'Timber window with an outer reveal of any depth, partly on the timber-frame element and partly on a batten in the cavity.'], ['Houten kozijn met een vrij te kiezen negge op een massieve spouwlat, die met een stalen hoekanker aan het CLT vastzit.', 'Timber window with an outer reveal of any depth on a solid cavity batten, held to the CLT by a steel angle bracket.']),
         behind: WINDOW.behind(room(), [618, 382], [632, 368], [580, 420]), sizes: [WINDOW.size(760)], levels: [level('bottom', 'kozijnhout-1', 'ok. kozijn', 'u/s window', { datum: true }), OVER(nth(parts, 'plaat/multiplex-18', 'finish'), 'vensterbank', 'window board')],
         buildUps: [FACADE(200)], choices: { negge: WINDOW.choice, ...THICK }, stretch: [{ ...WALL, at: pick(843, 860) }], notes: [OWN, BUILT, ...AROUND, WINDOW.note, TIES, ...STUDS, OPENING.source],
       };
     })(),
-    headed(`kozijn-${system}-bovendorpel`, ['Een latei van hoekstaal draagt het metselwerk. De waterkering loopt vanaf de wand over de spouwlat en onder de latei door naar buiten.', 'An angle lintel carries the brickwork. The damp-proof course runs from the wall over the batten and out below the lintel.'],
+    headed(`kozijn-${system}-bovendorpel`, ['Een Catnic-latei draagt het metselwerk; een rollaag, Murfor of natuursteen kan ook. De waterkering loopt vanaf de wand over de spouwlat en onder de latei door naar buiten.', 'A Catnic lintel carries the brickwork; a soldier course, Murfor or natural stone is possible too. The damp-proof course runs from the wall over the batten and out below the lintel.'],
       [flat('frame', 'kozijnhout/bovendorpel-spouwlat-67x114', 936, 533), up('glass', 'isolatieglas/hr-plus-plus-24', 963, 200, 348, { values: { L: 348, rand: 1 } }), up('frame', 'houten-deel/17x21', 942, 533)], ['bk. kozijn', 'top of window']),
-    headed(`voordeur-${system}-bovendorpel`, ['Bovendorpel van de voordeur, met dezelfde spouwlat, waterkering en latei als bij een raam. Het deurblad draait naar binnen en sluit tegen de sponning.', 'Head of the front door, with the same batten, damp-proof course and lintel as a window. The leaf opens inwards and closes against the rebate.'],
-      [flat('frame', 'kozijnhout/bovendorpel-deur-67x114', 936, 533), up('frame', 'deurblad/hout-54', 936, 200, 347)], ['bk. kozijn', 'top of frame']),
+    headed(`voordeur-${system}-bovendorpel`, ['Bovendorpel van de voordeur, met dezelfde spouwlat, waterkering en latei als bij een raam. Het deurblad draait naar binnen en heeft een dubbele kierdichting: in de sponning en onder de opdek.', 'Head of the front door, with the same batten, damp-proof course and lintel as a window. The leaf opens inwards and has two seals: in the rebate and below its lip.'],
+      OPENING.door.head(), ['bk. kozijn', 'top of frame']),
     {
       ...common, id: `kozijn-${system}-stijl`, plane: 'horizontal', breaks: ['left', 'right'], subject: 'opening', frame: [0, -50, 840, 460],
-      text: pick(['Horizontale doorsnede over de stijl met een negge van 60 mm. Een lat in de spouw sluit de aansluiting op het HSB-element af.', 'Horizontal section through the jamb with an outer reveal of 60 mm. A batten in the cavity closes the joint with the timber-frame element.'], ['Horizontale doorsnede over de stijl met een negge van 60 mm. Een massieve spouwlat sluit de isolatie af en houdt het kozijn vast.', 'Horizontal section through the jamb with an outer reveal of 60 mm. A solid batten closes the insulation and holds the frame.']),
+      text: pick(['Horizontale doorsnede over de stijl, met een vrij te kiezen negge. Een lat in de spouw sluit de aansluiting op het HSB-element af.', 'Horizontal section through the jamb, with an outer reveal of any depth. A batten in the cavity closes the joint with the timber-frame element.'], ['Horizontale doorsnede over de stijl, met een vrij te kiezen negge. Een massieve spouwlat sluit de isolatie af en houdt het kozijn vast.', 'Horizontal section through the jamb, with an outer reveal of any depth. A solid batten closes the insulation and holds the frame.']),
       parts: [
         ...pick([
           flat('timber', 'houten-deel/38x235', 275, 149), flat('timber', 'houten-deel/38x235', 313, 149), flat('insulation', 'isolatielaag/glaswol-235', 351, 149, 380), flat('timber', 'houten-deel/38x235', 731, 149), flat('insulation', 'isolatielaag/glaswol-235', 769, 149, 131), flat('board', 'plaat/multiplex-9', 275, 140, 625), flat('board', 'plaat/osb-12', 275, 384, 625), foilFlat(INSIDE, 275, 384, 625), flat('finish', 'plaat/gips-12-5', 262.5, 396, 637.5),
