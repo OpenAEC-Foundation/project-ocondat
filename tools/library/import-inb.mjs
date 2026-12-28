@@ -28,6 +28,15 @@ const write = (file, text) => {
 const provenance = (note) => ({ source: SOURCE, sourceSha256, rights: 'licensed', note });
 
 // --- materials
+/**
+ * What the library sets differently from the source. In drawings sand-lime brick is the lighter grey and
+ * precast concrete the darker one; the source has them the other way round.
+ */
+const [LIGHT, DARK] = [[0.502, 0.502, 0.502], [0.318, 0.318, 0.318]];
+const OWN = {
+  kalkzandsteen: { colour: LIGHT }, 'kalkzandsteen-cs12': { colour: LIGHT }, 'beton-prefab': { colour: DARK },
+  'hout-plaatmateriaal-multiplex': { pattern: 'NEN47_14a_triplex' }, gips: { pattern: 'NEN47_16_bekledingsplaat' },
+};
 const seen = new Set();
 const materials = sheets.materials.filter((m) => {
   const id = slug(m.IfcElementType);
@@ -51,6 +60,7 @@ const materials = sheets.materials.filter((m) => {
       ...(m.WikiDataLink ? { wikidata: m.WikiDataLink } : {}),
       colour: [r, g, b].map((v) => Math.round(v * 1000) / 1000),
       opacity: 1 - (Number(m.Transparancy) || 0) / 100,
+      ...OWN[slug(m.IfcElementType)],
     },
   };
 });

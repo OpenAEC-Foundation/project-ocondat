@@ -10,6 +10,7 @@ import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { updateCollection } from './src/collection.mjs';
 import { nlcsOf } from './src/coding.mjs';
 import { kindOf } from './src/classes.mjs';
+import { CATNIC } from './layers-openings.mjs';
 
 const root = new URL('../../', import.meta.url);
 export const VERSION = '1.0.0';
@@ -227,6 +228,22 @@ const MASONRY = [
   family('stalen-latei', ['Stalen latei', 'Steel lintel'], ['Hoekvormige latei die het metselwerk boven een opening draagt.', 'Angle that carries the masonry above an opening.'], '21-wanden', 'masonry', 'IfcBeam', PLACE, 200, '90x120x3', [B, H, size('t', 't', 'Dikte', 'Thickness'), LONG(300)],
     [node('doorsnede', 'outline', { loops: [['-b/2', '-h/2'], ['b/2', '-h/2'], ['b/2', 't - h/2'], ['t - b/2', 't - h/2'], ['t - b/2', 'h/2'], ['-b/2', 'h/2']] }), along('latei', 'staal-thermisch-verzinkt')],
     [[90, 3], [120, 3], [150, 3], [175, 4], [200, 4]].map(([h, t]) => type(`Stalen latei 90 x ${h} x ${t}`, `Steel lintel 90 x ${h} x ${t}`, { b: 90, h, t }, [`90x${h}x${t}`, `STL 90x${h}x${t}`, `STL90x${h}x${t}`])), 'Breedte, hoogte en dikte', 'De hoekvorm met scherpe hoeken is een aanname. Neem de draagkracht en de oplegging van de leverancier.', 'staal-thermisch-verzinkt'),
+  // An outline lies round its own middle: the back at the left, the drip at the lower right.
+  { ...family('catnic-latei', ['Catnic-latei voor het buitenblad', 'Catnic lintel for the outer leaf'], ['Latei van gezet en thermisch verzinkt staal onder halfsteens metselwerk, met een hoge rug in de spouw en een druiprand aan de voorkant.', 'Lintel of pressed and hot-dip galvanised steel below half-brick masonry, with a high back in the cavity and a drip at the front.'], '21-wanden', 'masonry', 'IfcBeam', '21.12', 300, 'pg-91',
+    [B, H, size('t', 't', 'Dikte', 'Thickness'), size('o', 'o', 'Grootste opening', 'Largest opening'), LONG(1300)],
+    [node('doorsnede', 'outline', { loops: [['-b/2', '-h/2'], ['b/2 - 17', '-h/2'], ['b/2', '-h/2 - 2.5'], ['b/2', 't - h/2 - 2.5'], ['b/2 - 17', 't - h/2'], ['t - b/2', 't - h/2'], ['t - b/2', 'h/2'], ['-b/2', 'h/2']] }), along('latei', 'staal-thermisch-verzinkt')],
+    CATNIC.map(([h, o]) => type(`Catnic PG-${h}/3, opening tot ${o}`, `Catnic PG-${h}/3, opening up to ${o}`, { b: 91, h, t: 3, o }, [`PG-${h}/3`, `PG ${h}`, 'Catnic'], `pg-${h}`)), '', 'De lengte is de opening met aan weerszijden ten minste 150 mm oplegging. De opening per type is die van de leverancier; controleer haar voor het metselwerk en de belasting van je project.', 'staal-thermisch-verzinkt'),
+  sources: [source('Leveranciersblad PG-lateien, verzinkt assortiment, maart 2022', 'https://d1hg7qb8v7wj0r.cloudfront.net/m/56d27738add1aa99/original/Scaldex-PG-lateien-verzinkt-assortiment.pdf', 'De breedte, hoogte en dikte en de grootste opening per type')] },
+  { ...family('natuurstenen-latei', ['Natuurstenen latei', 'Natural stone lintel'], ['Latei van natuursteen in het gevelvlak, zo hoog als een aantal lagen van het metselwerk, met een waterhol onderin.', 'Lintel of natural stone in the plane of the facade, as high as a number of courses of the brickwork, with a drip groove below.'], '21-wanden', 'masonry', 'IfcBeam', '21.12', 300, '100x175', [B, H, LONG(1300)],
+    [node('doorsnede', 'outline', { loops: [['-b/2', '-h/2'], ['b/2 - 20', '-h/2'], ['b/2 - 20', '6 - h/2'], ['b/2 - 12', '6 - h/2'], ['b/2 - 12', '-h/2'], ['b/2', '-h/2'], ['b/2', 'h/2'], ['-b/2', 'h/2']] }), along('latei', 'natuursteen-hardsteen')],
+    [[112.5, 2], [175, 3], [237.5, 4]].map(([h, n]) => type(`Hardstenen latei 100 x ${nl(h)}, ${n} lagen`, `Bluestone lintel 100 x ${h}, ${n} courses`, { b: 100, h }, [`100x${h}`], `100x${slug(h)}`)), 'De hoogte in lagen van 62,5 mm', 'De maten zijn een voorbeeld. Hoogte en oplegging volgen uit een berekening.', 'natuursteen-hardsteen'),
+  sources: [{ name: 'Eigen voorbeeld', consulted: DATE, use: 'De hoogte in lagen van 62,5 mm en het waterhol' }] },
+  // The wire is drawn as a flat strip as thick as it is.
+  { ...family('lateihaak', ['Lateihaak', 'Lintel hook'], ['V-vormige haak van roestvast draad die in een stootvoeg aan de lintvoegwapening hangt en de laag of rollaag eronder vasthoudt.', 'V-shaped hook of stainless steel wire that hangs on the bed joint reinforcement in a head joint and holds the course or soldier course below.'], '21-wanden', 'masonry', 'IfcDiscreteAccessory', '21.12', 200, 'h40',
+    [H, size('b', 'b', 'Breedte boven', 'Width at the top'), D],
+    [node('doorsnede', 'outline', { loops: [[-2, '-h/2'], [2, '-h/2'], ['b/2 - 4', 'h/2 - d'], ['b/2', 'h/2 - d'], ['b/2', 'h/2'], ['b/2 - 7', 'h/2'], [0, '3 * d - h/2'], ['7 - b/2', 'h/2'], ['-b/2', 'h/2'], ['-b/2', 'h/2 - d'], ['4 - b/2', 'h/2 - d']] }), along('haak', 'staal-rvs', 'd')],
+    [[40, 51], [85, 51], [150, 54], [170, 54], [270, 57]].map(([h, b]) => type(`Lateihaak ${h} mm`, `Lintel hook ${h} mm`, { h, b, d: 2 }, [`lateihaak ${h}`, 'Murfor-haak'], `h${h}`)), '', 'De breedte per hoogte is bij benadering: het blad noemt 51 tot 57 mm. De draad is als platte strip getekend.', 'staal-rvs'),
+  sources: [source('KOMO-certificaat IKB1239/23, Murfor-lintvoegwapening', 'https://d1hg7qb8v7wj0r.cloudfront.net/m/141c5b928163ba2f/original/Murfor-KOMO-Certificaat.pdf', 'De hoogten, de draad van 2 mm en de breedte van 51 tot 57 mm')] },
 ];
 
 const FIX = 'bevestigingsmiddelen';

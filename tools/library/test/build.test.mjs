@@ -30,6 +30,7 @@ test('derived files name the hash of their source and go stale with it', () => {
 test('line ends do not change a hash', () => assert.equal(sha256('a\r\nb'), sha256('a\nb')));
 
 test('missing rights and unknown families are reported', () => {
+  assert.match(change((l) => { l.families[0].family.identity.id = l.families[1].family.identity.id; }), /has the same ID as/);
   assert.match(change((l) => { l.families[0].family.provenance.rights = ''; }), /source or rights are missing/);
   const listed = (l) => l.collections[0].node.attributes['openaec::library::collection'].families;
   assert.match(change((l) => { listed(l)[0].version = '9.9.9'; }), /does not exist/);
@@ -44,7 +45,7 @@ test('library text can only enter the page as text', () => {
 
 test('all content is CC BY 4.0', () => {
   const families = loadLibrary().families.map((f) => f.family);
-  assert.equal(families.length, 3437);
+  assert.equal(families.length, 3463);
   assert.equal(new Set(families.map((f) => f.identity.id)).size, families.length, 'an id is used twice');
   assert.ok(families.every((f) => f.identity.license === 'CC-BY-4.0' && f.identity.licenseStatus === 'final'));
   const hea = (l) => l.families.find((f) => f.family.identity.id === 'hea').family.identity;

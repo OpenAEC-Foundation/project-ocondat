@@ -334,10 +334,10 @@ export const rowHouses = (kit) => {
   const completing = [
     entrance({
       id: 'fundering-ks-voordeur', front: 936,
-      text: ['De voordeur staat op een laagreliëfdorpel, die binnen op een stelregel aan de vloerrand ligt en buiten op het metselwerk.', 'The front door stands on a low-relief sill, which lies on a setting rail at the floor edge inside and on the brickwork outside.'],
-      sill: [flat('frame', 'drempel/deur-114x85', 936, 880), up('frame', 'deurblad/hout-54', 936, 961, 700), flat('frame', 'kozijnhout/weldorpel-40x48', 990, 971)],
+      text: ['De voordeur staat op een laagreliëfdorpel, die binnen op een stelregel aan de vloerrand ligt en buiten op het metselwerk. De deur heeft een dubbele kierdichting.', 'The front door stands on a low-relief sill, which lies on a setting rail at the floor edge inside and on the brickwork outside. The door has two seals.'],
+      sill: OPENING.door.sill(880, 700),
       behind: [reveal('gips', 700, 936, 950, 570), reveal('metselwerk', 1050, 1110, 946, 574), beyond('frame', 'kozijnhout/stijl-67x114', 'left', 'y', 1050, 965, 700, { mirror: true })],
-      notes: [['Het kozijn staat op neuten, zodat het kopshout van de stijlen boven de dorpel begint. De weldorpel houdt slagregen uit de naad.', 'The jambs stand on blocks, so that their end grain starts above the sill. The weather bar keeps driving rain out of the joint.']],
+      notes: [OPENING.door.note, OPENING.door.size, ['Het kozijn staat op neuten, zodat het kopshout van de stijlen boven de dorpel begint. De weldorpel houdt slagregen uit de naad.', 'The jambs stand on blocks, so that their end grain starts above the sill. The weather bar keeps driving rain out of the joint.']],
     }),
     {
       id: 'fundering-aanbouw-woning', breaks: ['left', 'right', 'bottom'], subject: 'foundation', own: true, bearing: false,
@@ -376,16 +376,16 @@ export const rowHouses = (kit) => {
     },
     {
       id: 'voordeur-ks-bovendorpel', least: 110, breaks: ['bottom', 'top'], subject: 'opening', own: true,
-      text: ['Bovendorpel van de voordeur, met dezelfde spouwlat, waterkering en latei als bij een raam. Het deurblad draait naar binnen en sluit tegen de sponning.', 'Head of the front door, with the same batten, damp-proof course and lintel as a window. The leaf opens inwards and closes against the rebate.'],
+      text: ['Bovendorpel van de voordeur, met dezelfde spouwlat, waterkering en latei als bij een raam. Het deurblad draait naar binnen en heeft een dubbele kierdichting: in de sponning en onder de opdek.', 'Head of the front door, with the same batten, damp-proof course and lintel as a window. The leaf opens inwards and has two seals: in the rebate and below its lip.'],
       frame: [560, 300, 1240, 1160],
       parts: [
         { ...flat('structure', 'latei/100x140', 700, 600), when: 'binnenblad < 2' }, { ...up('structure', 'betonlaag/wand-prefab-100', 700, 600, 140), when: 'binnenblad == 3' }, { ...up('structure', 'betonlaag/wand-gestort-100', 700, 600, 140), when: CAST }, leaf(700, 740, 500), plaster(700, 587.5, 652.5), wool(800, 650, 590), ...OPENING.above(),
-        ...WINDOW.in([flat('frame', 'kozijnhout/bovendorpel-deur-67x114', 936, 533), up('frame', 'deurblad/hout-54', 936, 200, 347)]), WINDOW.less(flat('finish', 'plaat/gips-12-5', 700, 587.5, 236)), ...ties(950),
+        ...WINDOW.in(OPENING.door.head()), WINDOW.less(flat('finish', 'plaat/gips-12-5', 700, 587.5, 236)), ...ties(950),
       ],
-      behind: WINDOW.behind(700, [200, 387.5], [200, 333], [200, 410]), sizes: [WINDOW.size(440)],
+      behind: OPENING.seen(WINDOW.behind(700, [200, 387.5], [200, 333], [200, 410])), sizes: [WINDOW.size(440), ...OPENING.sizes],
       levels: [level('top', 'kozijnhout-1', 'bk. kozijn', 'top of frame', { datum: true }), OVER('latei-1', 'latei', 'lintel')],
       buildUps: [FACADE(1050)], shell: { cast: true }, choices: { negge: WINDOW.choice, wanddikte: [100], spouwisolatie: CHOICES.spouwisolatie }, stretch: [LEAF(), CAVITY(860)],
-      notes: [MASONRY, SHELLS, OPENING.cavity, OPENING.water, OPENING.lintel, WINDOW.note, TIES, OPENING.source, LATER],
+      notes: [MASONRY, SHELLS, OPENING.door.note, OPENING.door.size, OPENING.cavity, OPENING.water, OPENING.steel, OPENING.other, OPENING.move, WINDOW.note, TIES, OPENING.source, LATER],
     },
     {
       id: 'gevelhoek-aanbouw', plane: 'horizontal', breaks: ['left', 'bottom'], subject: 'corner', own: true,
@@ -496,7 +496,7 @@ export const rowHouses = (kit) => {
     },
     {
       id: 'kozijn-ks-onderdorpel', least: 110, breaks: ['bottom', 'top'], subject: 'opening', own: true,
-      text: ['Houten kozijn met een negge van 60 mm op een massieve spouwlat, die met een stalen hoekanker aan het binnenblad vastzit.', 'Timber window with an outer reveal of 60 mm on a solid cavity batten, held to the inner leaf by a steel angle bracket.'],
+      text: ['Houten kozijn met een vrij te kiezen negge op een massieve spouwlat, die met een stalen hoekanker aan het binnenblad vastzit.', 'Timber window with an outer reveal of any depth on a solid cavity batten, held to the inner leaf by a steel angle bracket.'],
       frame: [560, 60, 1240, 900],
       parts: [
         leaf(700, 0, 600), plaster(700, 0, 600), wool(800, 0, 550), ...OPENING.below('steen'), WINDOW.less(flat('finish', 'plaat/multiplex-18', 670, 600, 261)),
@@ -510,21 +510,21 @@ export const rowHouses = (kit) => {
     },
     {
       id: 'kozijn-ks-bovendorpel', least: 110, breaks: ['bottom', 'top'], subject: 'opening', own: true,
-      text: ['Een latei van hoekstaal draagt het metselwerk. De waterkering loopt vanaf het binnenblad over de spouwlat en onder de latei door naar buiten. Een gemetseld binnenblad ligt op een betonlatei.', 'An angle lintel carries the brickwork. The damp-proof course runs from the inner leaf over the batten and out below the lintel. An inner leaf of blockwork bears on a concrete lintel.'],
+      text: ['Een Catnic-latei draagt het metselwerk; een rollaag, Murfor of natuursteen kan ook. De waterkering loopt vanaf het binnenblad over de spouwlat en onder de latei door naar buiten. Een gemetseld binnenblad ligt op een betonlatei.', 'A Catnic lintel carries the brickwork; a soldier course, Murfor or natural stone is possible too. The damp-proof course runs from the inner leaf over the batten and out below the lintel. An inner leaf of blockwork bears on a concrete lintel.'],
       frame: [560, 300, 1240, 1160],
       parts: [
         { ...flat('structure', 'latei/100x140', 700, 600), when: 'binnenblad < 2' }, { ...up('structure', 'betonlaag/wand-prefab-100', 700, 600, 140), when: 'binnenblad == 3' }, { ...up('structure', 'betonlaag/wand-gestort-100', 700, 600, 140), when: CAST }, leaf(700, 740, 500), plaster(700, 587.5, 652.5), wool(800, 650, 590), ...OPENING.above(),
         ...WINDOW.in([flat('frame', 'kozijnhout/bovendorpel-spouwlat-67x114', 936, 533), up('glass', 'isolatieglas/hr-plus-plus-24', 963, 200, 348, { values: { L: 348, rand: 1 } }), up('frame', 'houten-deel/17x21', 942, 533)]),
         WINDOW.less(flat('finish', 'plaat/gips-12-5', 700, 587.5, 236)), ...ties(950),
       ],
-      behind: WINDOW.behind(700, [200, 387.5], [200, 333], [200, 410]), sizes: [WINDOW.size(440)],
+      behind: OPENING.seen(WINDOW.behind(700, [200, 387.5], [200, 333], [200, 410])), sizes: [WINDOW.size(440), ...OPENING.sizes],
       levels: [level('top', 'kozijnhout-1', 'bk. kozijn', 'top of window', { datum: true }), OVER('latei-1', 'latei', 'lintel')],
       buildUps: [FACADE(1050)], shell: { cast: true }, choices: { negge: WINDOW.choice, wanddikte: [100], spouwisolatie: CHOICES.spouwisolatie }, stretch: [LEAF(), CAVITY(860)],
-      notes: [MASONRY, SHELLS, OPENING.cavity, OPENING.water, OPENING.lintel, WINDOW.note, TIES, OPENING.source],
+      notes: [MASONRY, SHELLS, OPENING.cavity, OPENING.water, OPENING.steel, OPENING.other, OPENING.move, WINDOW.note, TIES, OPENING.source],
     },
     {
       id: 'kozijn-ks-stijl', plane: 'horizontal', breaks: ['left', 'right'], subject: 'opening', own: true,
-      text: ['Horizontale doorsnede over de stijl met een negge van 60 mm. Een massieve spouwlat sluit de isolatie af en houdt het kozijn vast.', 'Horizontal section through the jamb with an outer reveal of 60 mm. A solid batten closes the insulation and holds the frame.'],
+      text: ['Horizontale doorsnede over de stijl, met een vrij te kiezen negge. Een massieve spouwlat sluit de isolatie af en houdt het kozijn vast.', 'Horizontal section through the jamb, with an outer reveal of any depth. A solid batten closes the insulation and holds the frame.'],
       frame: [0, -50, 840, 460],
       parts: [
         flat('insulation', 'isolatielaag/glaswol-170', 320, 140, 580), ...WINDOW.jamb(257.5, 410, OPENING.beside('steen')),

@@ -61,6 +61,13 @@ test('lines behind the section follow from the type, and stop at the parts that 
   for (const b of seen['vloer-tussen-kozijnen']) for (const [p, q] of b.lines) assert.ok(p[0] === q[0] && Math.abs(q[1] - p[1]) >= 4);
 });
 
+test('a gutter stands wholly on the sheet, with its outer side', () => {
+  for (const { detail, all } of details) for (const part of all.filter((p) => /\/dakgoot\//.test(p.component.type))) for (const [x, y] of part.profiles.flatMap((p) => p.loops.flat())) {
+    const [x0, y0, x1, y1] = detail.frame;
+    assert.ok(x > x0 && x < x1 && y > y0 && y < y1, `${detail.id}: ${part.component.id} runs out of the drawing`);
+  }
+});
+
 test('break lines lie along the cut edges and nothing is left beyond them', () => {
   for (const { detail, all } of details) {
     const lines = breakLines(detail, all);
@@ -76,9 +83,9 @@ test('break lines lie along the cut edges and nothing is left beyond them', () =
   }
 });
 
-test('every detail stands at 1:5, or a large one of a hall at 1:10, on a sheet that holds it, and the title block says what it is', () => {
+test('every detail stands at 1:5, or a large one of a hall at 1:10 and its loading dock at 1:20, on a sheet that holds it, and the title block says what it is', () => {
   for (const { detail, all } of details) {
-    assert.ok(detail.scale === 5 || (detail.scale === 10 && detail.number.startsWith('H-')), detail.id);
+    assert.ok(detail.scale === 5 || (detail.scale === 10 && detail.number.startsWith('H-')) || (detail.scale === 20 && detail.place === 'laadkuil'), detail.id);
     const sheet = frameOf(detail, all, wordsOf(detail, 'Bouwkundig'));
     const { frame, block } = sheet;
     const [x0, y0, x1, y1] = detail.frame;
@@ -89,7 +96,7 @@ test('every detail stands at 1:5, or a large one of a hall at 1:10, on a sheet t
     assert.equal(sheet.logo.name, 'OpenAEC Foundation');
   }
   // One number per place; the same place in another building system, or in a hall with another roof or facade, is another detail.
-  const own = details.map(({ detail }) => `${detail.number} ${detail.systems?.map((s) => s.system).join('+') ?? ''}${/^hal-/.test(detail.id) ? detail.id.match(/(-plat)?(-binnendoos)?$/)[0] : ''}`);
+  const own = details.map(({ detail }) => `${detail.number} ${detail.systems?.map((s) => s.system).join('+') ?? ''}${/^hal-/.test(detail.id) ? detail.id.match(/(-plat)?(-binnendoos|-gevelplaat|-beton)?$/)[0] : ''}`);
   assert.equal(new Set(own).size, details.length);
 });
 

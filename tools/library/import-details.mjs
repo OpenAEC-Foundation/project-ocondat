@@ -4,7 +4,7 @@
 import { restoration } from './details-restoration.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { readFamily, resolve } from './src/engine.mjs';
-import { references } from './src/formula.mjs';
+import { evaluate, references } from './src/formula.mjs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { DETAIL_SCHEMA_ID, build as buildLayers } from './import-layers.mjs';
 import { compose, readDetail } from './src/detail.mjs';
@@ -13,6 +13,7 @@ import { placeOf } from './housing-places.mjs';
 import { halls } from './details-halls.mjs';
 import { APART, renovation } from './details-renovation.mjs';
 import { apartments } from './details-apartments.mjs';
+import { CATNIC } from './layers-openings.mjs';
 
 const root = new URL('../../', import.meta.url);
 const VERSION = '1.5.0';
@@ -104,17 +105,19 @@ const jamb = (x, y, length, bead = true) => [...reveals(x, y, length), beyond('f
 const DEEPER = '(negge - 60)';
 const shift = (row, ...moves) => ({ ...row, formulas: [...(row.formulas ?? []), ...moves.map(([at, sign]) => { const [key, k] = at.split('.'); return { at, expression: `${row[key]?.[k] ?? row[key]} ${sign} ${DEEPER}` }; })] });
 const WINDOW = {
-  choice: [60, 60, 70, 80, 110],
+  /** Sizes that are common. In between, any depth goes at which the frame stands beside the brickwork or behind it. */
+  choice: [60, 50, 60, 70, 75, 80, 110],
+  range: (framed) => [{ min: 30, max: 80 }, { min: 110, max: framed ? 110 : 120 }],
   /** What stands between the inner room and the frame: `in` moves along x, `less` becomes shorter. */
   in: (rows) => [rows].flat().map((r) => shift(r, ['position.0', '-'])),
   less: (row) => shift(row, ['values.L', '-']),
   up: (rows) => [rows].flat().map((r) => shift(r, ['position.1', '+'])),
-  sill: () => ({ ...shift(flat('cladding', 'zetwerk/waterslag-108', 1032, 541), ['position.0', '-']), typeBy: 'zetwerk/waterslag-{48 + negge}' }),
+  sill: () => shift(flat('cladding', 'waterslag-doorsnede/aluminium-2', 1032, 541, null, { values: { b: 108 } }), ['position.0', '-'], ['values.b', '+']),
   /** The brickwork below a window ends under the sill flashing, which comes lower with a deeper reveal. */
   parapet: () => up('cladding', 'steenlaag/baksteen-100', 1010, 0, 560, { formulas: [{ at: 'values.L', expression: `560 - 0.268 * ${DEEPER}` }] }),
   /** What shows of the opening above or below: reveal inside from x, frame, and reveal of the brickwork over [y, length]. */
   behind: (x, [y, L], [y1, L1], [y2, L2]) => [shift(reveal('gips', x, 936, y, L), ['values.d', '-']), shift(reveal('metselwerk', 1050, 1110, y2, L2), ['position.0', '-'], ['values.d', '+']), shift(beyond('frame', 'kozijnhout/stijl-67x114', 'left', 'y', 1050, y1, L1, { mirror: true }), ['position.0', '-'])],
-  size: (at) => ({ along: 'x', at, stops: [1050, 1110], group: 'frame', free: { anchor: 1050, stops: ['1110 - negge', '1110'] } }),
+  size: (at) => ({ along: 'x', at, stops: [1050, 1110], group: 'frame', parameter: 'negge', free: { anchor: 1050, stops: ['1110 - negge', '1110'] } }),
   /**
    * The jamb, in a horizontal section: glass, bead, frame, brickwork and what `closes` the cavity.
    * `x` is the face of the reveal inside, `lining` the inner face of the wall.
@@ -122,13 +125,13 @@ const WINDOW = {
   jamb: (x, lining, closes) => [
     ...WINDOW.up([flat('glass', 'isolatieglas/hr-plus-plus-24', 0, 123, 218, { values: { L: 218, rand: 1 } }), flat('frame', 'houten-deel/17x21', 203, 147), flat('frame', 'kozijnhout/stijl-spouwlat-67x114', 203, 60)]),
     ...closes, flat('cladding', 'steenlaag/baksteen-100', 280, 0, 620, { formulas: [{ at: 'position.0', expression: '280 - if(negge > 100, 30, 0)' }, { at: 'values.L', expression: '620 + if(negge > 100, 30, 0)' }] }),
-    { ...shift(up('membrane', 'strook/afdichtband-10', 270, 62, 38), ['position.1', '+'], ['values.L', '-']), when: 'negge < 100' }, flat('membrane', 'strook/afdichtband-10', 250, 100, 20, { when: 'negge > 100' }),
+    { ...shift(up('membrane', 'strook/afdichtband-10', 270, 62, 38), ['position.1', '+'], ['values.L', '-']), when: 'negge < 100' }, flat('membrane', 'voegband/schuimband', 250, 100, null, { values: { L: 20, d: 10 }, when: 'negge > 100', formulas: [{ at: 'values.d', expression: 'max(1, negge - 100)' }] }),
     shift(up('finish', 'plaat/gips-12-5', x, 174, lining - 174), ['position.1', '+'], ['values.L', '-']),
   ],
   jambBehind: (x) => [shift(revealFlat('vensterbank', 0, x, 174, 440), ['position.1', '+'], ['values.d', '-']), shift(beyond('frame', 'kozijnhout/onderdorpel-67x114', 'top', 'x', 0, 174, 233, { mirror: true }), ['position.1', '+']),
     { ...shift(revealFlat('aluminium', 0, 270, -30, 60), ['values.d', '+']), formulas: [{ at: 'values.d', expression: `90 + ${DEEPER}` }, { at: 'length', expression: '270 - if(negge > 100, 20, 0)' }] }],
-  jambSize: { along: 'y', at: 130, stops: [0, 60], group: 'frame', free: { anchor: 0, stops: ['0', 'negge'] } },
-  note: ['De negge is te kiezen; 50 tot 75 mm is gangbaar. Tot 80 mm staat het kozijn naast het metselwerk met een voeg van 10 mm en voorgecomprimeerd band; bij 110 mm staat het erachter. Bevestiging en speling volgen uit het gekozen kozijn.', 'The depth of the reveal can be chosen; 50 to 75 mm is common. Up to 80 mm the frame stands beside the brickwork with a joint of 10 mm and precompressed tape; at 110 mm it stands behind it. Fixings and tolerances follow from the chosen window.'],
+  jambSize: { along: 'y', at: 130, stops: [0, 60], group: 'frame', parameter: 'negge', free: { anchor: 0, stops: ['0', 'negge'] } },
+  note: ['De negge is vrij in te vullen; 50 tot 75 mm is gangbaar. Tot 80 mm staat het kozijn naast het metselwerk met een voeg van 10 mm en voorgecomprimeerd band; vanaf 110 mm staat het erachter. Bevestiging en speling volgen uit het gekozen kozijn.', 'Any depth of the reveal can be filled in; 50 to 75 mm is common. Up to 80 mm the frame stands beside the brickwork with a joint of 10 mm and precompressed tape; from 110 mm on it stands behind it. Fixings and tolerances follow from the chosen window.'],
 };
 /**
  * What closes the cavity round a frame. In a wall with its insulation from x = 800 on the inner leaf a batten runs all
@@ -142,20 +145,81 @@ const ANCHORED = { hol: (x, y, rotation) => flat('connector', 'schroef/betonschr
 /** The damp-proof course above a frame, that shortens with a deeper reveal. */
 const course = (x, y, values) => shift(flat('membrane', 'waterkering/epdm-2', x, y, null, { values: { ...values, n: 20 } }), ['values.b', '-']);
 const LINTEL_JOINT = ['open stootvoeg boven de latei, h.o.h. ca. 1000 mm', 'open head joint above the lintel, at about 1000 mm'];
+/**
+ * What carries the outer leaf above an opening, with its underside `latei_hoogte` above the frame. A pressed
+ * lintel of 3 lies below the first course or a soldier course. With reinforcement in the bed joints the masonry
+ * carries itself, and the course below hangs on hooks. A stone lintel takes three courses.
+ */
+const LINTELS = [['Catnic-latei', 'Catnic lintel'], ['Rollaag op Catnic-latei', 'Soldier course on a Catnic lintel'], ['Murfor in de lintvoegen', 'Murfor in the bed joints'], ['Rollaag met Murfor en lateihaken', 'Soldier course with Murfor and hooks'], ['Natuursteen, hardsteen 100 x 175', 'Natural stone, bluestone 100 x 175']];
+const [STEEL_LINTEL, REINFORCED, SOLDIER] = ['latei_buitenblad < 2', 'if(latei_buitenblad == 2, 3, latei_buitenblad) == 3', 'if(latei_buitenblad == 1, 3, latei_buitenblad) == 3'];
+const HUNG_AT = '600 + latei_hoogte';
+/** Where the soldier course starts, and the brickwork in stretcher bond. */
+const SOLDIER_AT = `${HUNG_AT} + if(latei_buitenblad == 1, 3, 0)`;
+const BOND_AT = `${HUNG_AT} + if(latei_buitenblad == 0, 3, if(latei_buitenblad == 1, 225.5, if(latei_buitenblad == 3, 222.5, if(latei_buitenblad == 4, 187.5, 0))))`;
+/** The middle of the first reinforced joint: above the course that hangs. */
+const JOINT_AT = `${HUNG_AT} + if(latei_buitenblad == 3, 216.25, 56.25)`;
+const at = (row, moves) => ({ ...row, formulas: Object.entries(moves).map(([key, expression]) => ({ at: key, expression })) });
+const lintel = () => [
+  at(flat('structure', 'lateiprofiel/catnic-pg-91', 1007, 610, null, { when: STEEL_LINTEL, typeBy: 'lateiprofiel/catnic-pg-{latei_rug}' }), { 'position.0': '1019 - latei_terug', 'position.1': HUNG_AT }),
+  at(up('cladding', 'steenlaag/rollaag-100', 1010, 613, 222.5, { when: SOLDIER }), { 'position.1': SOLDIER_AT }),
+  at(flat('cladding', 'natuursteenlatei/hardsteen-100x175', 1010, 610, null, { when: 'latei_buitenblad == 4' }), { 'position.1': HUNG_AT }),
+  at(up('cladding', 'steenlaag/baksteen-100', 1010, 613, 627), { 'position.1': BOND_AT, 'values.L': `1240 - (${BOND_AT})` }), at(up('core', 'stootvoeg/open-100', 1010, 613, 50, { mark: LINTEL_JOINT, when: 'stootvoegen == 1' }), { 'position.1': BOND_AT }),
+  // Drawn on top of the brickwork.
+  ...[0, 62.5].map((more) => at(flat('connector', 'lintvoegwapening-doorsnede/murfor-rnd-s-50', 1035, 666.25 + more, null, { when: REINFORCED }), { 'position.1': `${JOINT_AT} + ${more}` })),
+  at(flat('connector', 'lateihaak-doorsnede/v-40', 1033, 666.25, null, { when: REINFORCED, typeBy: 'lateihaak-doorsnede/v-40', variants: [{ when: 'latei_buitenblad == 3', typeBy: 'lateihaak-doorsnede/v-150' }] }), { 'position.1': JOINT_AT }),
+  // Set higher, the lintel leaves the head of the frame in sight.
+  at(up('cladding', 'plaat/gevelplaat-8', 1036, 602, 20, { when: 'latei_hoogte > 20', mark: ['afdekstrook tussen kozijn en latei', 'cover strip between frame and lintel'] }), { 'position.0': '1104 - negge', 'values.L': 'max(1, latei_hoogte - 2)' }),
+];
+/** The choices that go with it. Its underside can lie lower than the head of a frame that stands behind the brickwork. */
+function lintelOf(rows) {
+  if (!rows.some((r) => r.typeBy === 'lateiprofiel/catnic-pg-{latei_rug}')) return [];
+  const framed = rows.some((r) => r.ref === 'spouwlat/vuren-46');
+  return [
+    { name: 'latei_buitenblad', names: T('Latei in het buitenblad', 'Lintel in the outer leaf'), default: 0, choices: LINTELS.map(([nl, en], value) => ({ value, names: T(nl, en) })) },
+    { name: 'latei_rug', names: T('Hoogte van de Catnic-latei', 'Height of the Catnic lintel'), default: 91, unit: 'mm', choices: CATNIC.map(([value, span]) => ({ value, names: T(`${value} mm, opening tot ${span} mm`, `${value} mm, opening up to ${span} mm`), when: STEEL_LINTEL })) },
+    { name: 'latei_hoogte', names: T('Onderkant latei boven het kozijn', 'Underside of the lintel above the frame'), default: 10, unit: 'mm', range: [{ min: 5, max: 60, when: 'negge < 100' }, { min: -40, max: 10, when: 'negge > 100' }], choices: [[-30, 'negge > 100'], [5], [10], ...[15, 20, 30, 40, 60].map((v) => [v, 'negge < 100'])].map(([value, when]) => ({ value, names: inMm(value), ...(when ? { when } : {}) })) },
+    { name: 'latei_terug', names: T('Latei terug van het gevelvlak', 'Lintel set back from the face'), default: 12, unit: 'mm', range: [{ min: 12, max: framed ? 18 : 25, when: STEEL_LINTEL }], choices: (framed ? [12, 15, 18] : [12, 15, 20, 25]).map((value) => ({ value, names: inMm(value), when: STEEL_LINTEL })) },
+  ];
+}
+/** Its two sizes in the drawing: the height above the frame, outside the facade, and the set-back below its front edge. */
+const LINTEL_SIZES = [
+  { along: 'y', at: 1140, stops: [600, 610], group: 'cladding', parameter: 'latei_hoogte', free: { anchor: 1110, at: '1140', stops: [[`min(600, ${HUNG_AT})`, 0], [`max(600, ${HUNG_AT})`, 0]] } },
+  { along: 'x', at: 560, stops: [1098, 1110], group: 'structure', parameter: 'latei_terug', when: STEEL_LINTEL, free: { anchor: 1110, stops: ['1110 - latei_terug', '1110'] } },
+];
+/** The reveal of the brickwork above the glass ends below the lintel. */
+const belowLintel = (rows) => rows.map((r) => (r.ref === 'dagkant/metselwerk' ? { ...r, formulas: [...(r.formulas ?? []), { at: 'length', expression: `${r.length} + latei_hoogte - 10` }] } : r));
+/**
+ * A front door that opens inwards, with two seals all round: one in the rebate and one below the lip of the
+ * leaf, inside. At the sill the first one stands in the upstand and a drop seal is the second. The outer face of
+ * the leaf lies at x = 990, that of the frame at 1050.
+ */
+const FIRST_SEAL = ['1e kierdichting: tochtprofiel in de sponning', 'first seal, in the rebate'];
+const SECOND_SEAL = ['2e kierdichting: tochtprofiel onder de opdek', 'second seal, below the lip'];
+const DOOR = {
+  head: () => [flat('frame', 'kozijnhout/bovendorpel-deur-67x114', 936, 533), up('frame', 'opdekdeur/hout-72', 918, 200, 347), flat('seal', 'tochtprofiel-doorsnede/kader-4', 990, 540, null, { mark: FIRST_SEAL }), flat('seal', 'tochtprofiel-doorsnede/kader-4', 932, 555.5, null, { mark: SECOND_SEAL })],
+  /** `y` is the underside of the sill. */
+  sill: (y, L) => [
+    flat('frame', 'drempel/deur-114x85', 936, y), up('frame', 'opdekdeur/hout-72', 918, y + 79, L), flat('frame', 'kozijnhout/weldorpel-40x48', 990, y + 91),
+    flat('seal', 'tochtprofiel-doorsnede/kader-4', 994, y + 81, null, { rotation: 180, mark: ['1e kierdichting: tochtprofiel in de dorpel', 'first seal, in the sill'] }), flat('seal', 'valdorpel/alu-14x30', 941, y + 79, null, { mark: ['2e kierdichting: valdorpel in het deurblad', 'second seal: drop seal in the leaf'] }),
+  ],
+  note: ['De deur heeft een dubbele kierdichting. Het eerste tochtprofiel ligt in de sponning en keert wind en regen, het tweede ligt binnen onder de opdek en maakt de deur luchtdicht. Laat beide rondom doorlopen met dichte hoeken, ook achter scharnieren en sluitkommen. Onder de deur ligt het eerste profiel in de dorpel; het tweede is een valdorpel, die zakt als de deur sluit en in de hoeken op het profiel onder de opdek aansluit. De valdorpel is geen waterkering: daarvoor zorgen de weldorpel en de opstand van de dorpel.', 'The door has two seals. The first one lies in the rebate and stops wind and rain, the second one lies inside below the lip of the leaf and makes the door airtight. Let both run on all round with closed corners, also behind hinges and strikes. Below the door the first seal lies in the sill; the second is a drop seal, that comes down when the door closes and meets the seal below the lip in the corners. The drop seal does not keep out water: the weather bar and the upstand of the sill do.'],
+  size: ['Het deurblad is 72 mm dik: 54 mm in de sponning, 4 mm voor de dichting en een opdek van 14 mm. De leverancier van de deur geeft de profielen, de speling en de sluitdruk.', 'The leaf is 72 mm thick: 54 mm in the rebate, 4 mm for the seal and a lip of 14 mm. The supplier of the door gives the seals, the clearances and the closing force.'],
+};
 const OPENING = {
-  /** Above: the steel angle with the brickwork on it from y = 620, the damp-proof course and the batten, with the frame up to y = 600. */
+  /** Above: the lintel with the brickwork on it, the damp-proof course and the batten, with the frame up to y = 600. */
   above: (framed) => [
     ...(framed ? [
-      flat('timber', 'spouwlat/vuren-46', 970, 600, null, { values: { L: 27, s: 5 } }), fixed('5x60', 997, 623, LEFT), ...WINDOW.in(flat('seal', 'strook/afdichtband-10', 950, 595, 10)), course(970, 646, { L: 27, h: 160, s: 5, v: 41, b: 53 }), flat('structure', 'hoeklijn/latei-90x90x10', 999, 610),
+      flat('timber', 'spouwlat/vuren-46', 970, 600, null, { values: { L: 27, s: 5 } }), fixed('5x60', 997, 623, LEFT), ...WINDOW.in(flat('seal', 'strook/afdichtband-10', 950, 595, 10)), course(970, 646, { L: 27, h: 160, s: 5, v: 41, b: 53 }),
     ] : [
-      flat('timber', 'spouwlat/vuren-50', 805, 600, null, { values: { L: 175, s: 10 } }), up('seal', 'strook/luchtdicht-5', 800, 605, 40), ...WINDOW.in(flat('seal', 'strook/luchtdicht-5', 950, 595, 10)), course(800, 650, { L: 180, h: 180, s: 10, v: 40, b: 70 }), flat('structure', 'hoeklijn/latei-100x100x10', 992, 610),
+      flat('timber', 'spouwlat/vuren-50', 805, 600, null, { values: { L: 175, s: 10 } }), up('seal', 'strook/luchtdicht-5', 800, 605, 40), ...WINDOW.in(flat('seal', 'strook/luchtdicht-5', 950, 595, 10)), course(800, 650, { L: 180, h: 180, s: 10, v: 40, b: 70 }),
     ]),
-    up('cladding', 'steenlaag/baksteen-100', 1010, 620, 620), up('core', 'stootvoeg/open-100', 1010, 620, 50, { mark: LINTEL_JOINT, when: 'stootvoegen == 1' }),
+    ...lintel(),
   ],
   /** Below: the frame stands on y = 600. `kind` is what the bracket is fixed to. */
   below: (kind) => [
     ...(kind ? [
-      flat('timber', 'spouwlat/vuren-50', 805, 550, 175), up('seal', 'strook/luchtdicht-5', 800, 555, 40), ...WINDOW.in(flat('seal', 'strook/luchtdicht-5', 950, 600, 10)), up('membrane', 'strook/epdm-2', 980, 450, 150),
+      // Clear of the back of the flashing, which lies further in with a reveal of more than 110.
+      flat('timber', 'spouwlat/vuren-50', 805, 550, 175, { formulas: [{ at: 'values.L', expression: '175 - max(0, negge - 110)' }] }), up('seal', 'strook/luchtdicht-5', 800, 555, 40), ...WINDOW.in(flat('seal', 'strook/luchtdicht-5', 950, 600, 10)), up('membrane', 'strook/epdm-2', 980, 450, 150, { formulas: [{ at: 'position.0', expression: '980 - max(0, negge - 110)' }] }),
       flat('connector', 'hoekanker/70x70x3', 870, 550, null, { rotation: 180 }), ANCHORED[kind](803, 505, LEFT), fixed('5x40', 845, 547, UPWARD),
     ] : [flat('timber', 'spouwlat/vuren-46', 970, 554, 27), fixed('5x60', 997, 576, LEFT), ...WINDOW.in(flat('seal', 'strook/afdichtband-10', 950, 595, 10)), up('membrane', 'strook/epdm-2', 997, 450, 150)]), WINDOW.parapet(), WINDOW.sill(),
   ],
@@ -166,16 +230,19 @@ const OPENING = {
   ] : [up('timber', 'spouwlat/vuren-46', 270, 113, 27), fixed('5x60', 293, 113, UPWARD), ...WINDOW.up(up('seal', 'strook/afdichtband-10', 265, 148, 10)), flat('membrane', 'strook/epdm-2', 270, 111, 130)]),
   /** Above a roof against the wall: the lintel with the brickwork from y = 710, and the damp-proof course that comes out above the flashing at y = 885. `foot` is the top of the roofing. */
   abutment: (framed, foot) => [
-    flat('structure', `hoeklijn/latei-${framed ? '90x90x10' : '100x100x10'}`, framed ? 999 : 992, 700), up('cladding', 'steenlaag/baksteen-100', 1010, 710, 590), up('core', 'stootvoeg/open-100', 1010, 897.5, 50, { mark: ['open stootvoeg boven de waterkering, h.o.h. ca. 1000 mm', 'open head joint above the damp-proof course, at about 1000 mm'], when: 'stootvoegen == 1' }),
+    flat('structure', 'lateiprofiel/catnic-pg-91', 1007, 707), up('cladding', 'steenlaag/baksteen-100', 1010, 710, 590), up('core', 'stootvoeg/open-100', 1010, 897.5, 50, { mark: ['open stootvoeg boven de waterkering, h.o.h. ca. 1000 mm', 'open head joint above the damp-proof course, at about 1000 mm'], when: 'stootvoegen == 1' }),
     flat('membrane', 'waterkering/spouw-2', ...(framed ? [970, 902, null, { values: { L: 40, h: 150, s: 15, v: 0, b: 98, n: 0 } }] : [800, 947, null, { values: { L: 210, h: 150, s: 60, v: 0, b: 98, n: 0 } }])),
-    up('board', 'plaat/multiplex-18', 1092, foot, 710 - foot), up('membrane', 'strook/bitumen-5', 1110, foot, 868 - foot), up('membrane', 'strook/lood-2', 1115, 770, 117), flat('membrane', 'strook/lood-2', 1060, 885, 55),
+    up('board', 'plaat/multiplex-18', 1092, foot, 703 - foot), up('membrane', 'strook/bitumen-5', 1110, foot, 868 - foot), up('membrane', 'strook/lood-2', 1115, 770, 117), flat('membrane', 'strook/lood-2', 1060, 885, 55),
   ],
   outlet: ['Boven het dak loopt een waterkering uit één stuk van het binnenblad schuin naar buiten, naar de lintvoeg boven de loodslabbe. Open stootvoegen in de laag erboven voeren het spouwwater af op het dak. De slabbe ligt ten minste 150 mm boven de dakbedekking.', 'Above the roof a damp-proof course in one piece slopes from the inner leaf outwards, to the bed joint above the lead flashing. Open head joints in the course above it drain the cavity onto the roof. The flashing lies at least 150 mm above the roofing.'],
   cavity: ['Rondom het kozijn staat een massieve spouwlat, 10 mm dieper dan de isolatie en 5 mm vrij van het binnenblad, met een luchtdichte band ertussen. Stalen hoekankers houden hem vast, ook naast en boven de opening. Het kozijn sluit met een afdichting op de lat aan.', 'A solid batten runs all round the frame, 10 mm deeper than the insulation and 5 mm clear of the inner leaf, with an airtight strip between them. Steel angle brackets hold it, beside and above the opening too. The frame meets the batten with a seal.'],
   framed: ['In de spouw staat rondom het kozijn een lat tegen de beplating. Het kozijn sluit met een afdichting op het HSB-element aan.', 'In the cavity a batten runs all round the frame, against the sheathing. The frame meets the timber-frame element with a seal.'],
   strips: ['Naast en onder het kozijn hangt een waterkerende strook van ten minste 80 en 100 mm in de spouw, vrij van isolatie en metselwerk.', 'Beside and below the frame a water-repelling strip of at least 80 and 100 mm hangs into the cavity, clear of insulation and brickwork.'],
   water: ['De waterkering is één stuk: ten minste 150 mm omhoog tegen het binnenblad, achter de isolatie langs, over de spouwlat, onder de latei door en met een druiprand voor het kozijn langs. Naast de opening steekt hij aan beide kanten 100 mm over.', 'The damp-proof course is one piece: at least 150 mm up the inner leaf, behind the insulation, over the batten, below the lintel and with a drip in front of the frame. It runs on 100 mm past the opening on both sides.'],
-  lintel: ['De latei is gewalst hoekstaal, thermisch verzinkt en gecoat. Hij ligt 10 mm vrij van het kozijn, ongeveer 20 mm terug van het gevelvlak en aan weerszijden ten minste 100 mm op. Maat en oplegging volgen uit een berekening.', 'The lintel is a rolled steel angle, hot-dip galvanised and coated. It lies 10 mm clear of the frame, about 20 mm back from the face, and bears at least 100 mm on either side. Its size and bearing follow from a calculation.'],
+  steel: ['De latei is een Catnic-profiel van 3 mm gezet, thermisch verzinkt staal, eventueel gecoat. Type PG-91 gaat tot een opening van 1600 mm; een hogere rug gaat verder: 125 mm tot 2050, 150 mm tot 2500 en 215 mm tot 3300 mm (leveranciersblad van maart 2022). De rug staat strak tegen de spouwzijde van het metselwerk en de druiprand ligt 12 mm terug van het gevelvlak. Leg de latei aan weerszijden ten minste 150 mm op en ondersteun haar tot het metselwerk is verhard. Maat en oplegging volgen uit een berekening.', 'The lintel is a Catnic profile of 3 mm pressed, hot-dip galvanised steel, coated if wanted. Type PG-91 goes up to an opening of 1600 mm; a higher back goes further: 125 mm up to 2050, 150 mm up to 2500 and 215 mm up to 3300 mm (sheet of the supplier, March 2022). Its back stands tight against the cavity side of the brickwork and its drip lies 12 mm back from the face. Let it bear at least 150 mm on either side and prop it until the masonry has hardened. Its size and bearing follow from a calculation.'],
+  other: ['Je kunt ook een andere latei kiezen. Met Murfor in de lintvoegen draagt het metselwerk zichzelf: roestvast, 50 mm breed, met ten minste 15 mm mortel tot het voegvlak en ten minste 250 mm voorbij de opening. De onderste laag hangt dan met een haak in elke stootvoeg, een rollaag met een haak in elke derde voeg. Houd het metselwerk gestempeld tot het sterk genoeg is. Een rollaag kan ook op de Catnic-latei staan. Een hardstenen latei draagt als balk; haar hoogte en een oplegging van 150 mm zijn een voorbeeld. Aantal lagen, maten en oplegging volgen altijd uit een berekening.', 'Another lintel can be chosen as well. With Murfor in the bed joints the masonry carries itself: stainless steel, 50 mm wide, with at least 15 mm of mortar to the face of the joint and at least 250 mm past the opening. The lowest course then hangs on a hook in every head joint, a soldier course on a hook in every third joint. Keep the masonry propped until it is strong enough. A soldier course can also stand on the Catnic lintel. A bluestone lintel works as a beam; its height and a bearing of 150 mm are an example. Number of layers, sizes and bearing always follow from a calculation.'],
+  move: ['De latei is te verschuiven: vul de hoogte boven het kozijn en de afstand tot het gevelvlak in, of sleep haar in de tekening. Het metselwerk schuift mee. Hoger dan 20 mm boven het kozijn komt er een afdekstrook onder; staat het kozijn achter het metselwerk, dan kan de latei ook lager dan de bovenkant van het kozijn. Ligt een Catnic-latei verder dan 12 mm terug, dan staat haar rug los van het metselwerk: laat dat door de leverancier beoordelen.', 'The lintel can be moved: fill in its height above the frame and its distance to the face, or drag it in the drawing. The brickwork moves along. More than 20 mm above the frame a cover strip fills the gap; when the frame stands behind the brickwork the lintel can also lie lower than the top of the frame. When a Catnic lintel is set back more than 12 mm, its back stands clear of the brickwork: have that checked by the supplier.'],
+  sizes: LINTEL_SIZES, seen: belowLintel, door: DOOR,
   source: ['Uitgangspunt voor de aansluiting: principedetails van KVT 2010, katern 11.', 'Starting point for the connection: principle details of KVT 2010, part 11.'],
 };
 /**
@@ -463,7 +530,7 @@ const EPS = [150, 100, 150, 200, 250];
  * layer at one place along an axis: what lies beyond moves along, what lies across
  * becomes longer or gets a thicker type.
  */
-const FIXED = new Set(['schroef', 'hoekanker', 'kozijnhout', 'gevelregel', 'isolatieglas', 'heipaal', 'wapeningsdoorsnede', 'wapeningsstaaf', 'haakbeugel']);
+const FIXED = new Set(['opdekdeur', 'schroef', 'hoekanker', 'kozijnhout', 'gevelregel', 'isolatieglas', 'heipaal', 'wapeningsdoorsnede', 'wapeningsstaaf', 'haakbeugel']);
 /** Parts that hang on one edge, at their own position: they move along with it, and only follow a thickness in height. */
 const HUNG = new Set(['kanaal', 'vulblok']);
 /** Parts with a height of their own, that only move along with their place. */
@@ -985,7 +1052,7 @@ const DETAILS = [
   ...renovation({ flat, up, cores, beyond, line, level, OVER, UNDER, PEIL }),
   ...restoration({ flat, up, beyond, line, level, OVER, screw, DOWN }),
   ...halls({ flat, up, beyond, line, level, OVER, UNDER, PEIL }),
-  ...apartments({ flat, up, cores, tape, tie, line, zone, level, OVER, UNDER, PEIL, RAW, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, ANCHORED, NOTES: { NIBS, FORMWORK, REBAR } }),
+  ...apartments({ flat, up, cores, tape, tie, line, zone, level, OVER, UNDER, PEIL, RAW, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, ANCHORED, DOOR, NOTES: { NIBS, FORMWORK, REBAR } }),
 ]
   // The older apartment details are the ones without a place of their own.
   .map((d) => (d.place ? d : { ...d, place: d.id, systems: [{ system: 'houtbouw' }] }));
@@ -994,7 +1061,7 @@ const state = (full, faint = []) => ({ full, faint });
 const VIEWS = [
   { id: 'bouwkundig', names: ['Bouwkundig', 'Architectural engineering'], text: ['Alle lagen en onderdelen.', 'All layers and parts.'], paint: 'hatch', ...state(['structure', 'core', 'pile', 'nib', 'timber', 'board', 'insulation', 'finish', 'cladding', 'membrane', 'foil', 'seal', 'connector', 'frame', 'glass', 'ground']) },
   { id: 'hsb', names: ['HSB-technisch', 'Timber frame'], text: ['CLT, stijlen, regels, platen, isolatie en folies, met de schroeven en ankers die ze verbinden.', 'CLT, studs, rails, boards, insulation and foils, with the screws and brackets that connect them.'], paint: 'hatch', ...state(['structure', 'timber', 'board', 'insulation', 'connector', 'membrane', 'foil', 'seal'], ['pile', 'nib', 'finish', 'cladding', 'frame', 'glass', 'ground']) },
-  { id: 'constructief', names: ['Constructief', 'Structural'], text: ['Alleen wat draagt of belast, met de wapening en peilmaten. Getekend volgens de les Constructietekeningen van de Academy.', 'Only what bears or loads, with the reinforcement and levels. Drawn by the rules of the Academy lesson on structural drawings.'], paint: 'hatch', scale: 20, style: 'structural', leaveOut: ['tegeldrager-doorsnede', 'spouwanker', 'stootvoeg', 'strook', 'zetwerk', 'spouwlat', 'waterkering', 'dakgoot', 'houtengoot', 'dakpan', 'gevelregel', 'lat', 'panlat', 'plaat', 'sandwichpaneel', 'gevelplaat', 'gevelplaatgolf', 'muurafdekking', 'deurloopwerk', 'cladding/schroef', 'cladding/houten-deel', 'dagkant', 'lei', 'leinagel', 'leihaak', 'leidakhout'], ...state(['structure', 'core', 'pile', 'nib', 'timber', 'connector', 'rebar', 'cladding']) },
+  { id: 'constructief', names: ['Constructief', 'Structural'], text: ['Alleen wat draagt of belast, met de wapening en peilmaten. Getekend volgens de les Constructietekeningen van de Academy.', 'Only what bears or loads, with the reinforcement and levels. Drawn by the rules of the Academy lesson on structural drawings.'], paint: 'hatch', scale: 20, style: 'structural', leaveOut: ['tegeldrager-doorsnede', 'spouwanker', 'stootvoeg', 'strook', 'zetwerk', 'waterslag-doorsnede', 'voegband', 'spouwlat', 'waterkering', 'dakgoot', 'houtengoot', 'dakpan', 'gevelregel', 'lat', 'panlat', 'plaat', 'sandwichpaneel', 'gevelplaat', 'gevelplaatgolf', 'muurafdekking', 'deurloopwerk', 'cladding/schroef', 'cladding/houten-deel', 'dagkant', 'lei', 'leinagel', 'leihaak', 'leidakhout'], ...state(['structure', 'core', 'pile', 'nib', 'timber', 'connector', 'rebar', 'cladding']) },
   { id: 'architectonisch', names: ['Architectonisch', 'Architectural'], text: ['Wat je ziet: afwerking, gevel en kozijn. De rest is één vlak.', 'What shows: finishes, cladding and frame. The rest is one area.'], paint: 'plain', ...state(['finish', 'cladding', 'frame', 'glass'], ['structure', 'core', 'pile', 'nib', 'timber', 'board', 'insulation', 'membrane', 'ground']) },
   { id: 'luchtdicht', names: ['Luchtdichtheid', 'Air tightness'], text: ['Alles wat lucht en wind tegenhoudt. De rest is licht getekend.', 'Everything that stops air and wind. The rest is drawn lightly.'], paint: 'air', ...state(['foil', 'seal', 'membrane'], ['structure', 'core', 'pile', 'nib', 'timber', 'board', 'insulation', 'finish', 'cladding', 'connector', 'frame', 'glass', 'ground']) },
   { id: 'warmte', names: ['Warmte', 'Heat'], text: ['Temperatuur in het detail, met lijnen per 2 graden.', 'Temperature in the detail, with lines every 2 degrees.'], paint: 'temperature', ...state(['structure', 'timber', 'board', 'insulation', 'finish', 'membrane', 'frame', 'glass', 'ground'], ['cladding', 'connector', 'pile', 'nib']) },
@@ -1065,6 +1132,22 @@ function sortsOf(place, rows, shell, levels) {
   return [SORTS(shell?.cast)];
 }
 
+/**
+ * The parts that can be dragged to change a parameter with a range, with the way they go when it grows. Brickwork
+ * and plaster only move along, so that a drag on them still moves the drawing.
+ */
+const HELD = new Set(['frame', 'glass', 'structure', 'connector']);
+function gripsOf(parameter, rows, parameters) {
+  const scope = Object.fromEntries(parameters.map((p) => [p.name, p.default]));
+  return rows.filter((r) => HELD.has(r.group) || /^(natuursteenlatei|steenlaag\/rollaag)/.test(r.ref)).flatMap((r) => ['x', 'y'].flatMap((along, k) => {
+    const row = r.formulas?.find((f) => f.at === `position.${k}` && references(f.expression).includes(parameter.name));
+    if (!row) return [];
+    const by = (more) => evaluate(row.expression, (name) => scope[name] + (name === parameter.name ? more : 0));
+    const sign = Math.sign(by(1) - by(0));
+    return sign ? [{ component: r.id, along, sign }] : [];
+  }));
+}
+
 function detail(whole) {
   const given = whole.made ? whole : withFloors(whole);
   // First as it stands, to see where its parts lie; then with what follows from its thicknesses.
@@ -1101,10 +1184,13 @@ function write({ made, floors, choices = {}, stretch, shell, beam, own: mine, be
   // The other ground floors come with their own insulation.
   if (floors) for (const p of materials.vloerisolatie ?? []) for (const c of p.choices) if (c.value !== p.default) c.when = and(c.when, 'grondvloer == 0');
   if (sorts.length && choices.vloer) materials.vloer = [{ ...sizeOf(['vloer', choices.vloer]) }].map((p) => ({ ...p, choices: p.choices.map((c) => (c.value === 320 ? { ...c, when: 'vloersoort != 2' } : c)) }));
-  const extras = [...(shells.binnenblad ?? []), ...glass, ...(beam ? beamOf({ choices, floors, ...beam, wall: Boolean(choices.wanddikte && shell?.cast), grown: (stretch ?? []).filter((s) => s.axis === 'x' && s.by !== 'balkpeil' && s.at < (beam.right ?? Infinity) && s.at > 0).map((s) => `(${s.by} - ${choices[s.by][0]})`) }) : [])];
+  const extras = [...(shells.binnenblad ?? []), ...glass, ...lintelOf(rows), ...(beam ? beamOf({ choices, floors, ...beam, wall: Boolean(choices.wanddikte && shell?.cast), grown: (stretch ?? []).filter((s) => s.axis === 'x' && s.by !== 'balkpeil' && s.at < (beam.right ?? Infinity) && s.at > 0).map((s) => `(${s.by} - ${choices[s.by][0]})`) }) : [])];
   const parameters = [...PARAMETERS.slice(0, 4).map((p) => (p.name === 'overspanning' ? { ...p, default: bearing ? 0 : 1 } : p)), ...(floors ? [FLOORS] : []), ...(shells.binnenblad ?? []), ...sorts, ...Object.entries(choices).sort(([a], [b]) => (b === 'wanddikte') - (a === 'wanddikte')).flatMap((c) => materials[c[0]] ?? [sizeOf(c)]), ...extras.filter((p) => !(shells.binnenblad ?? []).includes(p)), ...PARAMETERS.slice(4)];
+  const framed = rows.some((r) => r.ref === 'spouwlat/vuren-46');
+  for (const p of parameters) if (p.name === 'negge') p.range = WINDOW.range(framed);
   const named = new Set([...rows, ...beyondRows].flatMap((r) => [...(r.when ? references(r.when) : []), ...(r.formulas ?? []).flatMap((f) => references(f.expression))]));
   const own = parameters.filter((p) => named.has(p.name) || (p.name === 'paaltype' && named.has('paalmaat')) || choices[p.name] || extras.includes(p) || sorts.includes(p) || Object.values(materials).flat().includes(p));
+  for (const p of own) if (p.range) p.grips = gripsOf(p, rows, own);
   const used = [...new Set([...rows, ...beyondRows].flatMap((r) => [r.ref, ...(r.variants ?? []).map((v) => v.typeBy)]).map((ref) => families.get(ref.split('/')[0])))];
   /** The path of a type that is worked out from the choices. */
   const pathBy = (typeBy) => { const [folder, ...rest] = typeBy.split('/'); return `${families.get(folder).path}/types/${rest.join('/')}`; };
