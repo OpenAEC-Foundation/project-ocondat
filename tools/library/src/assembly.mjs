@@ -33,7 +33,7 @@ export const RULES = [
   [/^nl-(hsb-(buiten|binnen)wand|staalframewand|gevelbekleding|spouwmuur|metselverband)$/, wall(own('L', 'h'))],
   [/^nl-metalstudwand(-gyproc)?$/, wall(elements((v, wide) => wide))],
   [/^nl-clt-wand-klh$/, wall({ sizes: (L) => ({ b: L / up(L / 3500) }), again: (v, L) => L / up(L / 3500) })],
-  [/^nl-vliesgevel-/, wall({ sizes: (L, W) => ({ n: up(L / 1500), m: up(W / 1500), bx: L / up(L / 1500), hz: W / up(W / 1500) }), modules: () => [1500, 1500] })],
+  [/^nl-vliesgevel-(?!deur$|raam$)/, wall({ sizes: (L, W) => ({ n: up(L / 1500), m: up(W / 1500), bx: L / up(L / 1500), hz: W / up(W / 1500) }), modules: () => [1500, 1500] })],
   [/^nl-(zweeds-rabat|bevelsiding|rabatdeel|rhombusdeel)$/, wall(boards)],
   [/^nl-sandwichpaneel-gevel$/, wall({ ...boards, longest: 12000, turn: ([x, y, z]) => [x, -z, y] })],
   // Floors.

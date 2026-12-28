@@ -17,5 +17,7 @@ const FAMILIES = [
   [/^nl-(damwand-(deksloof|verankerd)|combiwand)$/, 'retaining'],
 ];
 
+// Floors by category that are no build-up of a floor.
+const LOOSE = /^nl-(vloer|dilatatieprofiel-vloer|vloerovergangsprofiel|entresolvloer)$/;
 /** The group of systems a family belongs to; undefined when it is a single part. */
-export const systemOf = (id, category) => FAMILIES.find(([name]) => name.test(id))?.[1] ?? (category === 'floors' && id !== 'nl-vloer' ? 'floor' : undefined);
+export const systemOf = (id, category) => FAMILIES.find(([name]) => name.test(id))?.[1] ?? (category === 'floors' && !LOOSE.test(id) ? 'floor' : undefined);
