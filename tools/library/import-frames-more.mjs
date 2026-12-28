@@ -170,7 +170,7 @@ const PROFILES = [
 
 // --- A kit for frames ------------------------------------------------------------------------------------
 // Members are struts, so that the drawing shows the front with a horizontal section under it. What
-// turns open is made twice: at its place, and in a turned pose for when the angle is not 0.
+// turns open stands in a pose of its own, on the line of its hinges.
 const PAINT = { glass: GLASS, steel: RVS, dark: STEEL, rubber: RUBBER, spacer: ALU, stone: 'natuursteen-hardsteen', wood: 'hout-eiken', white: 'hout-plaatmateriaal-mdf', panel: 'hout-plaatmateriaal-multiplex', zinc: 'staal-thermisch-verzinkt', brass: 'metaal-messing', plaster: 'generiek', net: ALU };
 const COLOUR = { steel: [0.78, 0.8, 0.82, 0.8], dark: [0.1, 0.1, 0.11, 0.55], rubber: [0.06, 0.06, 0.065, 0.15], spacer: [0.55, 0.57, 0.6, 0.6], stone: [0.3, 0.31, 0.33, 0.3], white: [0.93, 0.93, 0.92, 0.55], wood: [0.66, 0.49, 0.3, 0.4], zinc: [0.68, 0.7, 0.71, 0.55], brass: [0.78, 0.6, 0.27, 0.7], plaster: [0.88, 0.87, 0.84, 0.1], net: [0.4, 0.42, 0.44, 0.5] };
 const wrap = (v) => { const s = String(v); return /[-+<>=]/.test(s.slice(1)) || s[0] === '-' ? `(${s})` : s; };
@@ -342,14 +342,13 @@ function doorHandle(K, [x, z], y0, y1, way, { plate = false, cylinder = true, kn
  * middle, `hand` tells whether the hinges are at the right, `turn` is +1 for a leaf that goes to +y.
  */
 function turning(K, { x, z, w, pivot, hand = 'rechts', into = 1, angle = 'open' }, build) {
-  K.when(`${angle} == 0`, () => build({ x, y: '0', z }));
   const s = `if(${hand}, -1, 1)`;
-  K.when(`${angle} > 0`, () => K.pose({ dx: `${wrap(x)} - ${s} * ${half(w)}`, dy: pivot, swing: `${into} * ${s} * ${angle}` }, () => build({ x: `${s} * ${half(w)}`, y: neg(pivot), z })));
+  K.pose({ dx: `${wrap(x)} - ${s} * ${half(w)}`, dy: pivot, swing: `${into} * ${s} * ${angle}` }, () => build({ x: `${s} * ${half(w)}`, y: neg(pivot), z }));
 }
 /** A leaf that tips round a level line: `z` its foot, `axis` the height of the line, `sign` -1 when the top goes to +y. */
 function tipping(K, { x, z, axis, pivot, sign, angle = 'open' }, build) {
-  K.when(`${angle} == 0`, () => build({ x, y: '0', z }));
-  K.when(`${angle} > 0`, () => K.pose({ lean: `${sign} * ${angle}`, swing: 90, dx: x, dy: pivot, dz: axis }, () => K.pose({ swing: -90 }, () => build({ x: '0', y: neg(pivot), z: less(z, axis) }))));
+  // On the hinge line x lies across the leaf, so that the leaf turns round y; then back again.
+  K.pose({ swing: 90, dx: x, dy: pivot, dz: axis }, () => K.pose({ lean: `${sign} * ${angle}` }, () => K.pose({ swing: -90 }, () => build({ x: '0', y: neg(pivot), z: less(z, axis) }))));
 }
 
 // --- Materials of a frame ----------------------------------------------------------------------------------
@@ -459,7 +458,7 @@ WINDOWS.push(
   light('kozijn-taatsraam', ['Kozijn met taatsraam', 'Frame with vertical pivot window'], ['Raam dat om een staande as draait, in het midden of dichter bij een kant.', 'Window that pivots on an upright axis, in the middle or closer to one side.'], false,
     (K) => { plainFrame(K); const y = ['d / 2 - t / 2', 'd / 2 + t / 2']; const e = 'bw * (as / 100 - 0.5)';
       const leafOf = (o) => { sash(K, o, 'bw', 'hw', { y, lip: '0' }); windowHandle(K, [`${o.x} + bw / 2 - q / 2`, `${o.z} + hw / 2`], sum(o.y, y[1])); for (const z of ['-3', 'hw - 1']) K.strut('taats', 'z', roundAt(0, sum(o.y, 'd / 2'), 16), { at: `${o.x} + ${e}`, from: sum(o.z, z), to: sum(o.z, z, 4) }, 'steel'); };
-      K.when('open == 0', () => leafOf({ x: '0', y: '0', z: 'p + 4' })); K.when('open > 0', () => K.pose({ dx: e, dy: 'd / 2', swing: 'open' }, () => leafOf({ x: neg(e), y: '0 - d / 2', z: 'p + 4' })));
+      K.pose({ dx: e, dy: 'd / 2', swing: 'open' }, () => leafOf({ x: neg(e), y: '0 - d / 2', z: 'p + 4' }));
       for (const s of [-1, 1]) K.strut('aanslaglat', 'z', s < 0 ? flat(14, 'd / 2 + t / 2 + 2', 'd / 2 + t / 2 + 18') : flat(14, 'd / 2 - t / 2 - 18', 'd / 2 - t / 2 - 2'), { side: -s, at: `${s} * (b / 2 - p)`, from: 'p', to: 'h - p' }, 'material'); },
     systems(['Taatsraam', 'Vertical pivot window'], [[600, 1200], [800, 1400], [900, 1500], [1000, 1000], [1000, 1800], [1000, 2100], [1200, 1500], [1200, 2100]], ['pivotraam', 'draairaam op taats'], Q), { more: [ANGLE(90), { ...wide('as', 'a', 'Plaats van de as', 'Place of the axis', 50, 25, 75), kind: 'number', unit: '%' }] }),
 );
@@ -472,10 +471,12 @@ WINDOWS.push(
     (K) => { plainFrame(K); const up = 'min(open, hw - q - 60)';
       const [a, c] = [['28', '28 + t'], ['38 + t', '38 + 2 * t']];
       sash(K, { x: '0', y: '0', z: 'h - p - 4 - hw' }, 'bw', 'hw', { y: a, lip: '0' });
-      sash(K, { x: '0', y: '0', z: `p + 4 + ${up}` }, 'bw', 'hw', { y: c, lip: '0' });
+      K.pose({ dz: up }, () => {
+        sash(K, { x: '0', y: '0', z: 'p + 4' }, 'bw', 'hw', { y: c, lip: '0' });
+        for (const s of [-1, 1]) K.strut('raamlichter', 'x', [['p + 4 + q / 2 - 6', '38 + 2 * t'], ['p + 4 + q / 2 + 6', '38 + 2 * t'], ['p + 4 + q / 2 + 14', '62 + 2 * t'], ['p + 4 + q / 2 + 6', '62 + 2 * t']], { at: 0, from: `${s} * bw / 4 - 35`, to: `${s} * bw / 4 + 35` }, 'steel');
+      });
       for (const [s, at] of [[1, '-b / 2 + p'], [-1, 'b / 2 - p']]) for (const [y0, y1] of [['8', '26'], ['30 + t', '36 + t'], ['40 + 2 * t', 'd']]) K.strut('geleidelat', 'z', flat(14, y0, y1), { side: s, at, from: 'p', to: 'h - p' }, 'material');
       K.strut('roede', 'z', [[-12, '28'], [12, '28'], [12, '42'], [-12, '42']], { at: '-(bw / 2 - q) + (bw - 2 * q) / nr', from: 'h - p - 4 - hw + q', to: 'h - p - 4 - q', count: 'nr - 1', step: '(bw - 2 * q) / nr' }, 'material');
-      for (const s of [-1, 1]) K.strut('raamlichter', 'x', [[`p + 4 + ${up} + q / 2 - 6`, '38 + 2 * t'], [`p + 4 + ${up} + q / 2 + 6`, '38 + 2 * t'], [`p + 4 + ${up} + q / 2 + 14`, '62 + 2 * t'], [`p + 4 + ${up} + q / 2 + 6`, '62 + 2 * t']], { at: 0, from: `${s} * bw / 4 - 35`, to: `${s} * bw / 4 + 35` }, 'steel');
       K.box('sluiting', [-26, 26], ['28 + t', '38 + 2 * t'], ['h - p - 4 - hw + q', 'h - p - 4 - hw + q + 12'], 'steel'); },
     systems(['Schuifraam', 'Sliding sash window'], [[700, 1400], [800, 1600], [900, 1600], [900, 1800], [1000, 1800], [1000, 2000], [1100, 2100], [1200, 1800], [1200, 2200], [1200, 2400]].map(([b, h], i) => [b, h, { nr: i % 2 ? 2 : 1 }]), ['schuifvenster', 'hefraam', 'Amsterdams schuifraam'], { keys: ['q'], over: { hout: { d: 175, q: 54 }, kunststof: { d: 205, q: 60, t: 66 }, aluminium: { d: 195, q: 45, t: 66 } } }),
     { formulas: [R, { parameter: 'bw', expression: 'b - 2 * p - 8' }, { parameter: 'hw', expression: '(h - 2 * p - 8 + q) / 2' }] }),
@@ -483,9 +484,9 @@ WINDOWS.push(
     [WIDE(1800, 1000, 4000), HIGH(1200, 500, 2400), { ...wide('open', 's', 'Opening', 'Opening', 0, 0, 90), kind: 'number', unit: '%' }, ...RECIPE, ...LEAF, ...BW],
     (K) => { plainFrame(K); const to = 'open / 100 * (bw - q)';
       sash(K, { x: '-b / 2 + p + 4 + bw / 2', y: '0', z: 'p + 8' }, 'bw', 'hw', { y: ['20', '20 + t'], lip: '0' });
-      sash(K, { x: `b / 2 - p - 4 - bw / 2 - ${to}`, y: '0', z: 'p + 8' }, 'bw', 'hw', { y: ['30 + t', '30 + 2 * t'], lip: '0' });
+      K.pose({ dx: `0 - ${to}` }, () => { sash(K, { x: 'b / 2 - p - 4 - bw / 2', y: '0', z: 'p + 8' }, 'bw', 'hw', { y: ['30 + t', '30 + 2 * t'], lip: '0' }); K.box('schuifgreep', ['b / 2 - p - 4 - q / 2 - 12', 'b / 2 - p - 4 - q / 2 + 12'], ['30 + 2 * t', '44 + 2 * t'], ['p + 8 + hw / 2 - 80', 'p + 8 + hw / 2 + 80'], 'steel'); });
       for (const y of ['20 + t / 2', '30 + t * 1.5']) K.strut('looprail', 'x', [['p', `${y} - 5`], ['p + 7', `${y} - 5`], ['p + 7', `${y} + 5`], ['p', `${y} + 5`]], { at: 0, from: '-b / 2 + p', to: 'b / 2 - p' }, 'steel');
-      K.box('schuifgreep', [`b / 2 - p - 4 - q / 2 - 12 - ${to}`, `b / 2 - p - 4 - q / 2 + 12 - ${to}`], ['30 + 2 * t', '44 + 2 * t'], ['p + 8 + hw / 2 - 80', 'p + 8 + hw / 2 + 80'], 'steel'); },
+    },
     systems(['Horizontaal schuifraam', 'Horizontal sliding window'], [[1200, 900], [1500, 1000], [1500, 1200], [1800, 1200], [1800, 1500], [2100, 1200], [2400, 1200], [2400, 1500], [3000, 1500]], ['schuifvenster', 'schuivend raam'], { keys: ['q'], over: { hout: { d: 160 }, kunststof: { d: 190, q: 66, t: 66 }, aluminium: { d: 180, q: 45, t: 66 } } }),
     { formulas: [R, { parameter: 'bw', expression: '(b - 2 * p - 8 + q) / 2' }, { parameter: 'hw', expression: 'h - 2 * p - 16' }] }),
   win('kozijn-stolpraam', ['Kozijn met stolpraam', 'Frame with double casement window'], ['Twee draairamen die in het midden op elkaar sluiten, zonder vaste stijl.', 'Two side-hung sashes that close onto each other, without a fixed mullion.'],
@@ -528,7 +529,7 @@ function panelLeaf(K, o, w, h, [y0, y1], rows, { qs = 110, qt = 110, qb = 190, q
     if (kind === 'glas') { if (single) K.pane('ruit', cell, span(0), y('-3', 3), high(0), 14); else { K.pane('ruit', cell, span(0), y('-12', '-8'), high(0), 14); K.pane('ruit', cell, span(0), y(8, 12), high(0), 14); } }
     else if (kind === 'rooster') range(slats || 8).forEach((k) => K.strut('lamel', 'x', at([[0, sum(c, 4)], [6, sum(c, 4)], [`${Number((0.9 / (slats || 8)).toFixed(4))} * ${wrap(ch)}`, less(e, 4)], [`${Number((0.9 / (slats || 8)).toFixed(4))} * ${wrap(ch)} - 6`, less(e, 4)]]), { at: `${z} + ${k} * ${wrap(ch)} / ${slats || 8}`, from: span(0)[0], to: span(0)[1] }, paint));
     else { K.pane('paneel', cell, span(0), y('-8', 8), high(0), 0, paint); K.pane('paneelveld', cell, span(45), y('-14', 14), high(45), 0, paint); }
-    if (kind !== 'rooster') { const inner = kind === 'glas' ? (single ? 3 : 12) : 8; for (const s of [-1, 1]) K.ring('kaderlat', cell, cw, ch, 0, s < 0 ? [[0, sum(c, 2)], [6, sum(c, 2)], [15, `${mid} - ${inner + 4}`], [15, `${mid} - ${inner}`], [0, `${mid} - ${inner}`]] : [[0, `${mid} + ${inner}`], [15, `${mid} + ${inner}`], [15, `${mid} + ${inner + 4}`], [6, less(e, 2)], [0, less(e, 2)]], paint, { mitre: true }); }
+    if (kind !== 'rooster') { const inner = kind === 'glas' ? (single ? 3 : 12) : 8; for (const s of [-1, 1]) K.ring('kaderlat', { ...cell, y: o.y }, cw, ch, 0, s < 0 ? [[0, sum(c, 2)], [6, sum(c, 2)], [15, `${mid} - ${inner + 4}`], [15, `${mid} - ${inner}`], [0, `${mid} - ${inner}`]] : [[0, `${mid} + ${inner}`], [15, `${mid} + ${inner}`], [15, `${mid} + ${inner + 4}`], [6, less(e, 2)], [0, less(e, 2)]], paint, { mitre: true }); }
   });
 }
 const G = 'glas'; const P = 'paneel';
@@ -607,9 +608,9 @@ const SLIDING = [
   door('hefschuifpui', ['Hefschuifpui', 'Lift and slide door'], ['Pui met twee tot vier glazen delen, waarvan er een of twee opzij schuiven.', 'Screen with two to four glazed parts, one or two of which slide aside.'],
     [WIDE(3000, 1800, 8000), HIGH(2400, 1900, 3000), whole('n', 'n', 'Aantal delen', 'Number of parts', 2, 2, 4), { ...wide('open', 's', 'Opening', 'Opening', 0, 0, 95), kind: 'number', unit: '%' }, wide('hb', 'h_b', 'Hoogte onderregel', 'Height of the bottom rail', 120, 80, 400), ...RECIPE, ...LEAF, ...DW],
     (K) => { plainFrame(K, { door: true }); const to = 'open / 100 * (bw - q)';
-      for (const n of [2, 3, 4]) K.when(`n == ${n}`, () => PLANS[n].forEach((way, i) => { const x = `(-b / 2 + p + 4 + bw / 2 + ${i} * (bw - ${n === 4 && i > 1 ? 'q * (1 - 1 / ' + i + ')' : 'q'})${way ? ` + ${way} * ${to}` : ''})`; const y = way ? ['26 + t', '26 + 2 * t'] : ['16', '16 + t'];
-        slab(K, { x, y: '0', z: way ? '30' : '22' }, y, { qb: 'hb', spacer: n === 2 });
-        if (way) { const gx = `${x} + ${-way} * (bw / 2 - q / 2)`; K.box('greepplaat', [`${gx} - 18`, `${gx} + 18`], [y[1], sum(y[1], 10)], [950, 1190], 'steel'); K.strut('schuifgreep', 'z', roundAt(0, sum(y[1], 50), 11), { at: gx, from: 960, to: 1180 }, 'steel'); for (const z of [985, 1155]) K.knob('greephals', [[sum(y[1], 10), 0], [sum(y[1], 10), 7], [sum(y[1], 50), 7], [sum(y[1], 50), 0]], [gx, z], 'steel'); } }));
+      for (const n of [2, 3, 4]) K.when(`n == ${n}`, () => PLANS[n].forEach((way, i) => { const x = `(-b / 2 + p + 4 + bw / 2 + ${i} * (bw - ${n === 4 && i > 1 ? 'q * (1 - 1 / ' + i + ')' : 'q'}))`; const y = way ? ['26 + t', '26 + 2 * t'] : ['16', '16 + t'];
+        const part = () => { slab(K, { x, y: '0', z: way ? '30' : '22' }, y, { qb: 'hb', spacer: n === 2 });
+        if (way) { const gx = `${x} + ${-way} * (bw / 2 - q / 2)`; K.box('greepplaat', [`${gx} - 18`, `${gx} + 18`], [y[1], sum(y[1], 10)], [950, 1190], 'steel'); K.strut('schuifgreep', 'z', roundAt(0, sum(y[1], 50), 11), { at: gx, from: 960, to: 1180 }, 'steel'); for (const z of [985, 1155]) K.knob('greephals', [[sum(y[1], 10), 0], [sum(y[1], 10), 7], [sum(y[1], 50), 7], [sum(y[1], 50), 0]], [gx, z], 'steel'); } }; if (way) K.pose({ dx: `${way} * ${to}` }, part); else part(); }));
       K.strut('looprail', 'x', [[20, '26 + 1.5 * t - 14'], [23, '26 + 1.5 * t - 14'], [23, '26 + 1.5 * t - 4'], [30, '26 + 1.5 * t - 3'], [30, '26 + 1.5 * t + 3'], [23, '26 + 1.5 * t + 4'], [23, '26 + 1.5 * t + 14'], [20, '26 + 1.5 * t + 14']], { at: 0, from: '-b / 2 + p', to: 'b / 2 - p' }, 'zinc'); },
     systems(['Hefschuifpui', 'Lift and slide door'], [[2000, 2300, 2], [2500, 2300, 2], [3000, 2400, 2], [3500, 2400, 2], [4000, 2500, 2], [4000, 2400, 3], [4800, 2400, 3], [5000, 2400, 4], [6000, 2500, 4]].map(([b, h, n]) => [b, h, { n }, [`${n} delen`, `${n} parts`]]), ['schuifpui', 'schuifdeur', 'terrasdeur', 'HS-portaal'], { keys: ['q'], over: { hout: { d: 184, q: 92, t: 67 }, kunststof: { d: 204, q: 98 }, aluminium: { d: 180, q: 72 } } }),
     { code: '31.32', formulas: [R, { parameter: 'bw', expression: 'if(n == 4, (b - 2 * p - 8 + 2 * q - 4) / 4, (b - 2 * p - 8 + (n - 1) * q) / n)' }, { parameter: 'hw', expression: 'h - p - 34' }], note: 'In de tekening staat de pui van buiten gezien.' }),
@@ -691,21 +692,24 @@ const INSIDE = [
     { dark: true, code: '32.3', material: STEEL, preview: '1800x2400-1x4-zijlicht', formulas: [{ parameter: 'zx', expression: 'if(zij, max(b - 3 * p - dx, 150), 0)' }, { parameter: 'bw', expression: 'if(zij, b - 3 * p - max(b - 3 * p - dx, 150), b - 2 * p) - 6' }, { parameter: 'hw', expression: 'h - p - 9' }] }),
   door('schuifdeur-wandrail', ['Schuifdeur aan een wandrail', 'Sliding door on a wall rail'], ['Deur die met twee hangers en wielen aan een stalen rail voor de wand langs schuift.', 'Door that slides past the wall on a steel rail, with two hangers and wheels.'],
     [wide('bw', 'b_d', 'Breedte deurblad', 'Leaf width', 930, 600, 1500), wide('hw', 'h_d', 'Hoogte deurblad', 'Leaf height', 2150, 1900, 2800), { ...wide('open', 's', 'Opening', 'Opening', 0, 0, 100), kind: 'number', unit: '%' }, choice('blad', 'Materiaal deurblad', 'Leaf material', ['hout-eiken', PINE, MDF, STEEL]), { ...whole('model', 'm', 'Model (1 planken met Z, 2 panelen, 3 glas met roeden)', 'Model (1 planks with a Z, 2 panels, 3 glass with bars)', 1, 1, 3) }, FIX('t', 't', 'Dikte deurblad', 'Leaf thickness')],
-    (K) => { const x = '(bw * (open / 100 - 0.5))'; const o = { x, y: '0', z: '12' }; const y = ['0', 't']; const span = [`${x} - bw / 2`, `${x} + bw / 2`]; const top = '12 + hw';
+    (K) => { const x = '(bw * -0.5)'; const o = { x, y: '0', z: '12' }; const y = ['0', 't']; const span = [`${x} - bw / 2`, `${x} + bw / 2`]; const top = '12 + hw';
+      K.pose({ dx: 'bw * open / 100' }, () => {
       K.when('model == 1', () => { K.strut('plank', 'z', [[1.5, 't * 0.4'], ['bw / 6 - 1.5', 't * 0.4'], ['bw / 6 - 1.5', 't'], [1.5, 't']], { at: span[0], from: 12, to: top, count: 6, step: 'bw / 6' }, 'blad'); for (const [a, s] of [['12', 1], [top, -1], ['12 + hw / 2 - 60', 1]]) K.strut('regel', 'x', flat(120, 0, 't * 0.4'), { side: s, at: a, from: span[0], to: span[1] }, 'blad'); for (const z of ['132', '72 + hw / 2']) K.nodesOf(facing(`schoor-${z.length}`, [[[`${span[0]}`, z], [`${span[0]} + 130`, z], [span[1], `${z} + hw / 2 - 180`], [`${span[1]} - 130`, `${z} + hw / 2 - 180`]]], 0, 't * 0.4', 'hout-eiken').map((n) => ({ ...n, inputs: n.inputs.map((i) => (i.name === 'material' ? { name: 'material', expression: 'blad' } : i)) }))); });
       K.when('model == 2', () => panelLeaf(K, o, 'bw', 'hw', y, [{ f: 0.45, n: 2, kind: P }, { f: 0.55, n: 2, kind: P }], { paint: 'blad' })); K.when('model == 3', () => panelLeaf(K, o, 'bw', 'hw', y, range(4).map(() => ({ f: 0.25, kind: G })), { paint: 'blad', qs: 90, qt: 90, qb: 120, qm: 45, single: true }));
+      });
       K.strut('rail', 'x', flat(1, 0, 1).map((_, i) => [[-20, 20, 20, -20][i], ['8', '8', '16', '16'][i]]), { at: `${top} + 75`, from: '-bw * 1 + 0', to: 'bw' }, 'dark');
       K.nodesOf(range(5).map((i) => knob(`afstandhouder-${i + 1}`, [[16, 0], [16, 11], ['t + 25', 11], ['t + 25', 0]], STEEL, { dx: `-bw + 60 + ${i} * (2 * bw - 120) / 4`, dz: `${top} + 75` })));
-      for (const s of [-1, 1]) { const c = `${x} + ${s} * (bw / 2 - 110)`; K.box('hanger', [`${c} - 20`, `${c} + 20`], ['-6', '-0.5'], [`${top} - 260`, `${top} + 145`], 'dark'); K.knob('wiel', [[-0.4, 0], [-0.4, 42], [6, 42], [9, 35], [15, 35], [18, 42], [22, 42], [22, 0]], [c, `${top} + 130`], 'dark'); for (const z of [-60, -200]) K.knob('bout', [[-14, 0], [-14, 9], [-6.2, 11], [-6.2, 0]], [c, `${top} + ${z}`], 'steel'); K.box('eindstop', [`${s} * (bw - 30) - 14`, `${s} * (bw - 30) + 14`], [0, 24], [`${top} + 96`, `${top} + 122`], 'dark'); }
-      K.strut('greep', 'z', roundAt(0, -48, 10), { at: `${span[0]} + 70`, from: 900, to: 1200 }, 'dark'); for (const z of [925, 1175]) K.knob('greephals', [[-48, 0], [-48, 7], ['t * 0.4 - 0.5', 7], ['t * 0.4 - 0.5', 0]], [`${span[0]} + 70`, z], 'dark');
+      K.pose({ dx: 'bw * open / 100' }, () => { for (const s of [-1, 1]) { const c = `${x} + ${s} * (bw / 2 - 110)`; K.box('hanger', [`${c} - 20`, `${c} + 20`], ['-6', '-0.5'], [`${top} - 260`, `${top} + 145`], 'dark'); K.knob('wiel', [[-0.4, 0], [-0.4, 42], [6, 42], [9, 35], [15, 35], [18, 42], [22, 42], [22, 0]], [c, `${top} + 130`], 'dark'); for (const z of [-60, -200]) K.knob('bout', [[-14, 0], [-14, 9], [-6.2, 11], [-6.2, 0]], [c, `${top} + ${z}`], 'steel'); }
+      K.strut('greep', 'z', roundAt(0, -48, 10), { at: `${span[0]} + 70`, from: 900, to: 1200 }, 'dark'); for (const z of [925, 1175]) K.knob('greephals', [[-48, 0], [-48, 7], ['t * 0.4 - 0.5', 7], ['t * 0.4 - 0.5', 0]], [`${span[0]} + 70`, z], 'dark'); });
+      for (const s of [-1, 1]) K.box('eindstop', [`${s} * (bw - 30) - 14`, `${s} * (bw - 30) + 14`], [0, 24], [`${top} + 96`, `${top} + 122`], 'dark');
       K.box('vloergeleider', [-25, 25], [3, 't - 3'], [0, 8], 'dark'); },
     [['planken', 'planks', 1, 'hout-eiken'], ['panelen', 'panels', 2, MDF], ['glas', 'glass', 3, STEEL], ['grenen planken', 'pine planks', 1, PINE]].flatMap(([a, e, model, blad]) => [[830, 2100], [930, 2150], [1030, 2300]].map(([bw, hw]) => type(`Schuifdeur ${a} ${bw} x ${hw}`, `Sliding door, ${e}, ${bw} x ${hw}`, { bw, hw, model, blad, t: 40 }, [`${bw}x${hw}`, 'loftdeur', 'barndeur', 'schuurdeur', 'schuifdeursysteem'], slug(`${bw}x${hw}-${a}`)))),
     { code: '32.3', material: 'hout-eiken', preview: '930x2150-planken' }),
   door('schuifdeur-in-wand', ['Schuifdeur in de wand', 'Pocket door'], ['Deur die in een metalen casco in de wand schuift; het casco is als keuze zichtbaar.', 'Door that slides into a metal casing within the wall; the casing can be shown.'],
     [wide('bw', 'b_d', 'Breedte deurblad', 'Leaf width', 930, 600, 1300), wide('hw', 'h_d', 'Hoogte deurblad', 'Leaf height', 2115, 1900, 2800), wide('w', 'w', 'Wanddikte', 'Wall thickness', 100, 90, 200), { ...wide('open', 's', 'Opening', 'Opening', 40, 0, 95), kind: 'number', unit: '%' }, yes('casco', 'casco', 'Casco tonen', 'Show the casing'), no('dubbel', 'dubbel', 'Twee deuren', 'Two doors'), MODEL([0, 1, 4]), choice('blad', 'Materiaal deurblad', 'Leaf material', [MDF, PINE, 'hout-eiken']), FIX('t', 't', 'Dikte deurblad', 'Leaf thickness')],
     (K) => { const y = ['w / 2 - t / 2', 'w / 2 + t / 2']; const go = 'open / 100 * bw';
-      const leaf = (s) => { const o = { x: s > 0 ? `(${go})` : `(0 - bw - 4 - ${go})`, y: '0', z: '8' }; modelLeaf(K, o, 'bw', 'hw', y, [0, 1, 4], { paint: 'blad', single: true, slim: true }); const x = s > 0 ? `${o.x} - bw / 2 + 45` : `${o.x} + bw / 2 - 45`; for (const f of [['w / 2 - t / 2 - 1.5', 'w / 2 - t / 2'], ['w / 2 + t / 2', 'w / 2 + t / 2 + 1.5']]) K.box('komgreep', [`${x} - 20`, `${x} + 20`], f, [975, 1125], 'steel'); };
-      leaf(1); K.when('dubbel', () => leaf(-1));
+      const leaf = (s) => { const o = { x: s > 0 ? '0' : '(0 - bw - 4)', y: '0', z: '8' }; modelLeaf(K, o, 'bw', 'hw', y, [0, 1, 4], { paint: 'blad', single: true, slim: true }); const x = s > 0 ? `${o.x} - bw / 2 + 45` : `${o.x} + bw / 2 - 45`; for (const f of [['w / 2 - t / 2 - 1.5', 'w / 2 - t / 2'], ['w / 2 + t / 2', 'w / 2 + t / 2 + 1.5']]) K.box('komgreep', [`${x} - 20`, `${x} + 20`], f, [975, 1125], 'steel'); };
+      K.pose({ dx: go }, () => leaf(1)); K.when('dubbel', () => K.pose({ dx: `0 - ${go}` }, () => leaf(-1)));
       const near = 'if(dubbel, 0 - 5 * bw / 2 - 44, 0 - bw / 2)';
       const pocket = (s, edge) => { const at = (v) => `${edge} + ${s} * (${v})`; for (const f of [[0, 'w / 2 - t / 2 - 8'], ['w / 2 + t / 2 + 8', 'w']]) { K.strut('stijl', 'z', [[0, f[0]], [18, f[0]], [18, f[1]], [0, f[1]]], { side: s, at: edge, from: 0, to: 'hw + 14' }, 'white'); K.when('casco', () => { K.strut('casco', 'z', [[0, f[0]], [40, f[0]], [40, f[1]], [0, f[1]]], { side: s, at: at('20 + bw * 0.25'), from: 10, to: 'hw + 14', count: 3, step: `${s} * bw * 0.25` }, 'zinc'); K.strut('regel', 'x', [[0, f[0]], [18, f[0]], [18, `${f[0]} + 2`], [0, `${f[0]} + 2`]].map(([u, v]) => [u, f[0] ? `${v} + w / 2 - t / 2 - 10` : v]), { at: 300, from: s > 0 ? sum(edge, 18) : at('bw + 40'), to: s > 0 ? at('bw + 40') : less(edge, 18), count: 4, step: '(hw - 500) / 3' }, 'zinc'); }); }
         K.when('casco', () => K.strut('achterstijl', 'z', [[0, 0], [30, 0], [30, 'w'], [0, 'w']], { side: s, at: at('bw + 40'), from: 0, to: 'hw + 74' }, 'zinc')); };

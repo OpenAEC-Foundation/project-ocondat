@@ -31,11 +31,14 @@ test('every joint moves its body as it says', () => {
     assert.deepEqual(motionProblems(family), [], family.identity.id);
     const made = new Map();
     for (const joint of family.motion.joints.filter((j) => j.pose)) {
-      const values = joint.needs ? { [joint.needs]: true } : {};
-      // A body can belong to some of the types only, such as the third and fourth leaf of a lift door.
-      const { path } = family.types.find((type) => holds(family, type.path, values).has(joint.pose)) ?? family.types[0];
+      // A body can belong to some of the types only, such as the third and fourth leaf of a lift door, or
+      // to one side of a choice, such as doors that open outwards.
+      const flags = family.parameters.filter((p) => p.kind === 'boolean' && p.role === 'instance');
+      const ways = [{}, ...flags.flatMap((p) => [{ [p.name]: true }, { [p.name]: false }])].filter((way) => !joint.needs || way[joint.needs]);
+      const at = ways.flatMap((values) => family.types.map(({ path }) => ({ values, path })));
+      const { values, path } = at.find((one) => holds(family, one.path, one.values).has(joint.pose)) ?? { values: ways[0], path: family.types[0].path };
       // Joints that move together share the same positions.
-      const key = `${path} ${joint.parameter} ${joint.needs}`;
+      const key = `${path} ${joint.parameter} ${JSON.stringify(values)}`;
       if (!made.has(key)) made.set(key, positionsOf(family, path, joint.parameter, values, 2));
       assert.equal(movesAsSaid(family, path, joint, values, 2, made.get(key)), null, `${family.identity.id}, ${joint.id}`);
     }
