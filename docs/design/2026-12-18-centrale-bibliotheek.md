@@ -151,6 +151,19 @@ overnemen of zelf iets bouwen dat dezelfde testuitkomsten geeft.
   Gelijk verdelen en herhalen gaan via nodes. Geneste families komen later. Een
   onbekende constraint of node is een fout, geen stille overslag.
 
+### Bewegen
+
+Een component mag bewegen: een kraan zwenkt, een deur gaat open. Het attribuut `openaec::library::motion`
+noemt de gewrichten. Elk gewricht hoort bij een parameter van de component (`parameter`) en draait of
+schuift (`kind`: `rotate` of `slide`) langs een as (`axis`). Er is dus één beschrijving: wie de parameter
+invult, krijgt de vorm in die stand, ook in de tekening en in elk bestand om te downloaden.
+
+Noemt een gewricht ook een stand (`pose`), dan beweegt alles in die stand als één star lichaam. Zo'n gewricht
+gaat mee in het IFCX-model, in de woorden van UsdPhysics: `PhysicsRevoluteJoint` voor draaien, in graden, en
+`PhysicsPrismaticJoint` voor schuiven, in meters, met de grenzen erbij. Een kabel of een cilinder tussen twee
+lichamen staat als verbinding (`links`) in het bestand. `test/motion.test.mjs` controleert voor elke
+component of de delen echt zo bewegen als het gewricht zegt.
+
 ## Identiteit
 
 | Wat | Vorm | Voorbeeld |
@@ -573,8 +586,10 @@ niet afzonderlijk bevestigd en kunnen worden teruggedraaid.
   onder 60 graden gearceerd; de bron tekent haar onder 45.
 - Stalen liggers en kolommen (`nl/28-draagconstructie/ligger-*` en `kolom-*`) zijn
   de staalprofielen met een lengte: IfcBeam en IfcColumn, NL-SfB 28.11 (uit bSDD) en
-  STABU 25.31. De STABU-code komt uit openbare bestekken en is niet nagekeken in de
-  catalogus van STABU. Liggers: HEA, HEB, HEM, IPE, INP, UNP, UPE en kokers;
+  hoofdstuk 25 van STABU. Dat zijn twee verschillende indelingen: NL-SfB deelt een
+  gebouw in naar element, STABU een bestek naar soort werk. Van STABU staat er alleen
+  het hoofdstuk; de catalogus zelf is niet geraadpleegd (`src/stabu.mjs`).
+  Liggers: HEA, HEB, HEM, IPE, INP, UNP, UPE en kokers;
   kolommen: HEA, HEB, HEM, IPE, kokers en buizen. Een koker of buis blijft in 3D hol.
 - Het overzicht is een raster van tegels per soort, elk met haar tekening op
   millimeterpapier. Een familie kan met `preview` de maat noemen waarmee zij wordt

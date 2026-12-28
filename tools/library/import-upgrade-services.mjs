@@ -24,7 +24,7 @@ function published(folder, id, mine) {
   const own = sizes.slice(0, sizes.length - (SIZES[id]?.length ?? 0)).map((n) => n.attributes).filter((t) => !mine.types.some((m) => m.id === t['openaec::library::type'].id));
   return {
     id, folder, category: family.category, material: family.material, lod: family.lod, preview: family.preview, name: text('openaec::library::names'), text: text('openaec::library::descriptions'),
-    classification: a['openaec::library::classification'].filter((c) => !['STABU-Element', 'ETIM 10.1', 'NLCS'].includes(c.system)), sources: a['openaec::library::provenance'].sources,
+    classification: a['openaec::library::classification'].filter((c) => !['STABU2', 'ETIM 10.1', 'NLCS'].includes(c.system)), sources: a['openaec::library::provenance'].sources,
     parameters: a['openaec::parametric::parameters'].filter((p) => !mine.parameters.some((m) => m.name === p.name)),
     formulas: a['openaec::parametric::formulas'].filter((f) => !mine.formulas.some((m) => m.parameter === f.parameter)),
     types: own.map((t) => ({ id: t['openaec::library::type'].id, name: t['openaec::label'], names: t['openaec::library::names'], aliases: t['openaec::library::type'].aliases, values: Object.fromEntries(t['openaec::library::type'].values.map((v) => [v.parameter, v.number ?? v.boolean ?? v.text])) })),

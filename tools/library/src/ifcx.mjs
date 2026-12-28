@@ -8,6 +8,8 @@ import { HATCH_SCALE, IFCCAD_ID, SCHEMA_ID, drawingNodes } from './ifccad.mjs';
 import { bodyOf } from './views.mjs';
 import { harmonise, modelLook } from './materials.mjs';
 import { classified } from './classes.mjs';
+import { bodyNodes, motionOf } from './motion.mjs';
+import { surfaceOf } from '../site/surface.js';
 
 export { HATCH_SCALE, IFCCAD_ID, SCHEMA_ID };
 
@@ -42,19 +44,17 @@ export function detailDrawing(detail, profiles, text, extra = []) {
   });
 }
 
-function modelNodes(typePath, name, result, materials, ifc, weighed) {
+function modelNodes(typePath, name, result, materials, ifc, weighed, motion) {
   const solids = result.body ?? result.solids;
   const root = `${typePath}/3d`;
-  const parts = solids.map((solid) => {
+  const about = (solid) => {
     const material = materials.get(solid.material);
     if (!material) throw new Error(`Unknown material "${solid.material}" in ${typePath}`);
-    const { points, faces } = meshOf(solid);
     const look = modelLook(material);
+    const render = solid.finish?.render;
     return {
-      path: `${root}/${solid.id}`,
-      attributes: {
         'openaec::label': `${name} ${solid.id}`,
-        'openaec::links': [{ relation: 'depicts', target: typePath }, { relation: 'material', target: material.path }],
+        'openaec::links': [{ relation: 'depicts', target: typePath }, { relation: 'material', target: material.path }, ...(render ? [{ relation: 'render', target: `/library/nl/render-materials/${render}` }] : [])],
         ...(solid.part ? {
           'bsi::ifc::class': { code: solid.part.ifc, uri: `${IFC_CLASS}${solid.part.ifc}` },
           'openaec::library::part': {
@@ -64,15 +64,18 @@ function modelNodes(typePath, name, result, materials, ifc, weighed) {
         } : {}),
         ...(solid.phase ? { 'openaec::library::phase': solid.phase } : {}),
         'bsi::ifc::presentation::diffuseColor': solid.phase?.demolished ? DEMOLISHED : solid.finish?.colour ?? look.colour,
-        'bsi::ifc::presentation::opacity': look.opacity,
-        'usd::usdgeom::mesh': { faceVertexIndices: faces.flat(), points: points.map((p) => p.map((v) => tidy(v / 1000, 7))) },
-      },
+        'bsi::ifc::presentation::opacity': render ? surfaceOf(solid.material, material, solid.finish).opacity : look.opacity,
     };
+  };
+  const tree = motion && bodyNodes(root, solids, motion, about);
+  const parts = tree ? tree.nodes : solids.map((solid) => {
+    const { points, faces } = meshOf(solid);
+    return { path: `${root}/${solid.id}`, attributes: { ...about(solid), 'usd::usdgeom::mesh': { faceVertexIndices: faces.flat(), points: points.map((p) => p.map((v) => tidy(v / 1000, 7))) } } };
   });
   return [
     // The type object: an element placed in a model inherits this node, and with it the class and the body.
     { path: typePath, children: { body: root }, attributes: ifc ? { 'bsi::ifc::class': { code: ifc.code, uri: ifc.uri } } : {} },
-    { path: root, children: Object.fromEntries(solids.map((s, i) => [s.id, parts[i].path])), attributes: { 'openaec::label': `${name} 3D`, ...(weighed ? { 'openaec::library::quantity': { mass: tidy(quantitiesOf(weighed, result, materials).mass, 3), unit: 'kg' } } : {}) } },
+    { path: root, children: tree ? tree.children : Object.fromEntries(solids.map((s, i) => [s.id, parts[i].path])), attributes: { 'openaec::label': `${name} 3D`, ...(weighed ? { 'openaec::library::quantity': { mass: tidy(quantitiesOf(weighed, result, materials).mass, 3), unit: 'kg' } } : {}) } },
     ...parts,
   ];
 }
@@ -113,7 +116,7 @@ export function representations(family, familyDocument, familyText, materials, m
   if (bar || BODIES.has(family.identity.category) || results.some(({ result }) => result.profiles.some((p) => p.across))) for (const { result } of results) result.body = bodyOf(result, family);
   if (results.some(({ result }) => result.solids.length || result.body?.length)) {
     const used = [...new Set(results.flatMap(({ result }) => (result.body ?? result.solids).map((s) => materials.get(s.material)?.document ?? materialsId)))].sort();
-    made['3d.ifcx'] = derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, ...used), (path, name, result) => modelNodes(path, name, result, materials, ifc, family.identity.category === 'connections' && family));
+    made['3d.ifcx'] = derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, ...used), (path, name, result) => modelNodes(path, name, result, materials, ifc, family.identity.category === 'connections' && family, motionOf(family, path, {})));
   }
   return made;
 }

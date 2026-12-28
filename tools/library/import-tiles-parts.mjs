@@ -11,7 +11,7 @@ import { COLOURS, roofTiles } from './import-roof-tiles.mjs';
 import { rods } from './machines.mjs';
 import { both, can, dressed, range } from './paints.mjs';
 import { facing, loft, post, prism, ring, sideways, upright } from './shapes.mjs';
-import { cutAt, looseTile, piecesOf } from './src/tiles.mjs';
+import { looseTile, piecesOf } from './src/tiles.mjs';
 
 const RAD = Math.PI / 180;
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -40,6 +40,8 @@ const SRC = {
   extra: source('Wienerberger, brochure technische hulpstukken', `${WB}Technische%20hulpstukken_NL.pdf`, say('De maten van ondervorsten, vogelschermen, panhaken en ruiters', 'The sizes of ridge rolls, bird combs, tile clips and ridge batten holders')),
   bmi: source('BMI Monier, technische documentatie Sneldek', 'https://andrecelis.be/andrecelis_nl/amfile/file/download/file/291/product/252429', PIECES),
   nelskamp: source('Nelskamp, overzicht van vormpannen en toebehoren', 'https://www.leinweber-baucentrum.de/upload/rm/20/16/2016270-zubehoer-1.pdf', PIECES),
+  sheets: { ...source('Wienerberger, technische fiches van de Koramic dakpannen met de gevelpannen', 'https://www.wienerberger.nl/producten/dak/dakpannen.html', say('Breedte van de gevelpannen, diepte van de zijkant en vorm van de overlap', 'Width of the verge tiles, depth of the side and shape of the overlap')), consulted: '2026-12-28' },
+  jacobi: { ...source('Jacobi Tonwerke, tekeningen van de gevelpannen', 'https://www.jacobi-dakpannen.nl/service/downloads-mediatheek/', say('Breedte van de gevelpannen, diepte van de zijkant en overstek', 'Width of the verge tiles, depth of the side and overhang')), consulted: '2026-12-28' },
   own: { name: 'OpenAEC', consulted: READ, use: say('Eigen maten als voorbeeld', 'Our own sizes as an example') },
 };
 const SHAPE = say('De vorm, de sluitingen en de ribben zijn vereenvoudigd en zelf getekend naar de hoofdmaten.', 'The shape, the locks and the ribs are simplified and drawn by us after the main sizes.');
@@ -50,6 +52,7 @@ const NOTE = `${SHAPE} ${BRANDS} ${REST}`;
 
 // --- The tiles the pieces belong to ------------------------------------------------------------
 const KOR = 'Wienerberger';
+const JACOBI = 'Jacobi';
 const known = Object.fromEntries(roofTiles().map((m) => [m.id, { ...m, maker: KOR, words: ['Koramic'] }]));
 const other = (id, name, maker, form, [width, len, cover, height, thickness], lath, pitch, verge, words = [], more = {}) => ({ id, name, maker, pitch, words, tile: { form, width, length: len, cover, covers: [cover, cover], lath, height, thickness, ridge: 40, eaves: 300, verge, ridgeTile: { width: 225, step: 322 } }, ...more });
 const M = {
@@ -59,6 +62,13 @@ const M = {
   romane: other('romane-1-2', 'Romane 1.2', KOR, 'roll', [297, 463, 237, 66, 12], [347, 372], 25, [200, 230], ['Koramic', 'Romaanse pan']),
   sneldek: other('sneldek', 'Sneldek', 'BMI Monier', 'double', [332, 420, 300, 48, 12], [295, 345], 17.5, [300, 298], ['Monier', 'betonpan', 'betondakpan'], { colour: 'beton' }),
   nelskamp: other('nelskamp-255x439', 'Nelskamp 255 x 439', 'Nelskamp', 'troughs', [255, 439, 215, 40, 12], [356, 380], 25, [217, 180], ['Falzziegel']),
+  madura: known.madura, maduramax: known.maduramax, modula: known.modula, ovhvario: known['ovh-vario'], domino: known.domino,
+  vlaams: other('vlaamse-pan-401', 'Vlaamse Pan 401', KOR, 'wave', [248, 368, 201, 62, 14], [300, 300], 25, [201, 170], ['Koramic', 'Pottelbergse Vlaamse Pan'], { pressed: { form: 'soft', shape: {} } }),
+  ovhflex: other('ovh-2-7-flex', 'OVH 2.7 flex', JACOBI, 'wave', [256, 441, 211, 62, 11], [323, 350], 22, [217, 185], ['opnieuw verbeterde holle pan'], { pressed: { shape: { p: 1.3 } } }),
+  w6v: other('w6v', 'W6v', JACOBI, 'roll', [275, 440, 218.5, 70, 12], [333, 361], 22, [235, 200], ['Romanische Ziegel'], { pressed: { shape: { w: 59 } } }),
+  z5: other('z5-variwell', 'Z5 variwell', JACOBI, 'wave', [276, 450, 217, 68, 14], [338, 358], 22, [247, 217], ['Hohlfalzziegel'], { pressed: { shape: { p: 1.4 } } }),
+  j160: other('j160', 'J160', JACOBI, 'flat', [290, 445, 234, 28, 14], [334, 364], 22, [267, 210], ['getrapte dakpan'], { pressed: { form: 'knots', raised: 0, shape: { knots: [[0, 1], [0.2, 1], [0.26, 0], [0.7, 0], [0.745, 1], [1.5, 1]] } } }),
+  stylist: other('stylist', 'Stylist', JACOBI, 'flat', [270, 420, 231, 31, 12], [336, 356], 25, [155, 180], ['vlakpan']),
 };
 for (const [k, words] of Object.entries({ tdn18: ['Stormpan Vario 18'], tdn44: ['Stormpan 44'], tdn993: ['Stormpan 993'], holle: ['Oude Pottelbergse Pan 451'], leipan: ['Tegelpan 301'], standard: ['Standard'] })) M[k].words = [...M[k].words, ...words];
 const FLAT = new Set(['flat', 'troughs']);
@@ -72,7 +82,7 @@ const valuesOf = (m, more = {}) => ({ l: m.tile.length, b: m.tile.width, h: m.ti
 /** The type of a piece that belongs to a tile. */
 const piece = ([nl, en], m, { word, article, values = {}, shape, aliases = [], id = '' }) => ({
   ...type(`${nl} ${m.name}${word ? `, ${word[0]}` : ''}`, `${en} ${m.name}${word ? `, ${word[1]}` : ''}`, valuesOf(m, values), [m.name, m.maker, ...m.words, ...aliases, ...(article ? [article] : [])], `${m.id}${id && `-${id}`}`),
-  shape: { tile: m.tile, ...shape, ...(m.colour === 'beton' && !shape?.parts ? { piece: { headLock: false, ...shape?.piece } } : {}) }, ...(article ? { product: { manufacturer: m.maker, article } } : {}),
+  shape: { tile: m.tile, ...shape, ...((m.pressed || m.colour === 'beton') && !shape?.parts ? { piece: { ...m.pressed, ...(m.colour === 'beton' ? { headLock: false } : {}), ...shape?.piece } } : {}) }, ...(article ? { product: { manufacturer: m.maker, article } } : {}),
 });
 
 // --- Drawing -----------------------------------------------------------------------------------
@@ -95,110 +105,54 @@ const max = (loop) => Math.max(...loop.map((p) => p[0]));
 const up = (id, loop, y0, y1, lean = 0, at) => ({ id, from: r2(y0), length: r2(y1 - y0), loops: [loop.map(([x, z]) => [r2(-x), r2(z)]).reverse()], aim: [lean, 90], ...(at ? { move: at.map(r2) } : {}) });
 /** An outline over y and z drawn out across. */
 const side = (id, loop, x0, x1) => ({ id, from: r2(x0), length: r2(x1 - x0), loops: [loop.map((p) => p.map(r2))] });
-const mirrored = (loop, xc) => loop.map(([x, z]) => [2 * xc - x, z]).reverse();
-const moved = (loop, dx) => loop.map(([x, z]) => [x + dx, z]);
 /** The loose tile as parts of a type, each with its outline over x and z. */
 const loose = (tile, lath, more) => looseTile(tile, lath, more).map((s) => ({ name: s.id, loop: s.outline.map(([x, z]) => [-x, z]).reverse(), y0: s.x0, y1: s.x0 + s.length }));
 const drawn = (list) => list.map(({ name, loop, y0, y1 }) => up(name, loop, y0, y1));
 
-/**
- * The section of a tile in loops that run over its whole length, that lie over the next tile and
- * that lie below the previous one. `cut` leaves out a strip, for a narrower tile; `kind` is a tile
- * with a roll on both sides (dubbel) or a verge tile (links, rechts), `wide` its whole width.
- */
-function profile(tile, { kind, cut, wide: W, drop = 60 } = {}) {
-  const lath = tile.lath[1];
-  const parts = loose(tile, lath, kind === 'rechts' ? { side: kind, drop } : kind === 'links' && FLAT.has(tile.form) ? { side: kind, drop } : {});
+/** A flat tile in parts, with its nibs and the ribs at its head and foot. */
+function straight(tile) {
+  const [L, lath] = [tile.length, lathOf({ tile })]; const parts = loose(tile, tile.lath[1]);
   const of = (...names) => parts.filter((p) => names.includes(p.name)).map((p) => p.loop);
-  if (kind === 'dubbel' || (kind === 'links' && !FLAT.has(tile.form))) {
-    const xc = tile.width - W / 2;
-    const half = cutAt(piecesOf(tile).body, xc, Infinity);
-    const lid = piecesOf(tile).cover;
-    const flange = kind === 'links' ? loose(tile, lath, { side: 'rechts', drop }).find((p) => p.name === 'wel').loop : lid;
-    return { all: [half, mirrored(half, xc), ...(kind === 'links' ? [mirrored(flange, xc)] : [])], foot: [lid, ...(kind === 'links' ? [] : [mirrored(lid, xc)])], head: [], lost: -Infinity };
-  }
-  const squeezed = (loops) => (cut ? loops.flatMap((loop) => { const [a, b] = cut; return [min(loop) < a - 0.01 ? cutAt(loop, -1e4, a) : null, max(loop) > b + 0.01 ? moved(cutAt(loop, b, 1e4), a - b) : null].filter((l) => l?.length > 2); }) : loops);
-  const round = kind === 'rechts' && !FLAT.has(tile.form);
-  return { all: squeezed([...of('pan', 'rand', 'zijkant'), ...(round ? of('wel') : [])]), foot: squeezed(round ? [] : of('wel')), head: squeezed(of('sluiting')) };
+  const all = of('pan', 'rand', 'zijkant'); const [low, high] = [Math.min(...all.map(min)), Math.max(...all.map(max))];
+  const extra = loose(tile, lath).filter((p) => /^(neus|rib)/.test(p.name) && min(p.loop) > low + 3 && max(p.loop) < high - 3);
+  const middle = (low + high) / 2;
+  const nibs = extra.some((p) => p.name.startsWith('neus')) ? extra : [...extra, { name: 'neus-1', loop: [[middle - 18, -16], [middle + 18, -16], [middle + 18, 3], [middle - 18, 3]], y0: L - 24, y1: L - 10 }];
+  return [...all.map((l, i) => up(`pan-${i + 1}`, l, 0, L)), ...of('wel').map((l, i) => up(`wel-${i + 1}`, l, 0, lath)), ...of('sluiting').map((l, i) => up(`sluiting-${i + 1}`, l, L - lath, L)), ...drawn(nibs)];
 }
-/** A flat tile with such a section, with its nibs and the ribs at its head and foot. */
-function straight(tile, options = {}) {
-  const { kind, cut, wide: W } = options;
-  const section = profile(tile, options);
-  const [L, lath] = [tile.length, lathOf({ tile })];
-  const shift = kind === 'dubbel' || (kind === 'links' && !FLAT.has(tile.form)) ? tile.width - W / 2 : 0;
-  const [low, high] = [Math.min(...section.all.map(min)), Math.max(...section.all.map(max))];
-  const extra = loose(tile, lath).filter((p) => /^(neus|rib)/.test(p.name)).map((p) => (cut && min(p.loop) > cut[1] - 40 ? { ...p, loop: moved(p.loop, cut[0] - cut[1]) } : p))
-    .filter((p) => (cut ? !(max(p.loop) > cut[0] - 4 && min(p.loop) < cut[0] + 4) : true) && min(p.loop) > Math.max(low, shift ? -1e4 : low) + 3 && max(p.loop) < high - 3);
-  const nibs = extra.some((p) => p.name.startsWith('neus')) ? extra : [...extra, { name: 'neus-1', loop: (([a, b]) => [[a - 18, -16], [a + 18, -16], [a + 18, 3], [a - 18, 3]])([(low + high) / 2]), y0: L - 24, y1: L - 10 }];
-  return [
-    ...section.all.map((l, i) => up(`pan-${i + 1}`, l, 0, L)), ...section.foot.map((l, i) => up(`wel-${i + 1}`, l, 0, lath)), ...section.head.map((l, i) => up(`sluiting-${i + 1}`, l, L - lath, L)), ...drawn(nibs),
-  ];
-}
-/**
- * A tile that is bent across the slope, convex on top. `path` starts at the foot: a length, or a
- * bend as [angle, radius]. It lies flat where the angle is 0, so `start` is the lean of the foot.
- */
-function bent(section, path, { start = 0, height, lock = 0, lid = Infinity, flange }) {
-  const out = [];
-  const line = [[0, 0]];
-  let [y, z, lean, done] = [0, 0, start, 0];
-  const total = path.reduce((s, p) => s + (Array.isArray(p) ? 0 : p), 0);
-  const add = (from, to, k, lockFrom = total - done <= lock ? from : to) => {
-    const loops = [...section.all.map((l) => ['pan', l, from]), ...(done < lid ? section.foot.map((l) => ['wel', l, from]) : []), ...(lockFrom < to - 1 ? section.head.map((l) => ['sluiting', l, lockFrom]) : [])];
-    loops.forEach(([n, l, y0], i) => out.push(up(`${n}-${k}-${i + 1}`, l, y0, to, lean, [0, y, z])));
-  };
-  const walk = (d) => { y += d * Math.cos(lean * RAD); z += d * Math.sin(lean * RAD); line.push([y, z]); };
-  path.forEach((p, k) => {
-    if (!Array.isArray(p)) {
-      // The lock begins part of the way.
-      add(0, p, `${k + 1}`, Math.max(0, Math.min(p, total - done - lock))); walk(p); done += p;
-      return;
-    }
-    const [turn, radius] = p;
-    const n = Math.max(3, Math.ceil(turn / 9));
-    const step = turn / n;
-    for (let i = 0; i < n; i += 1) {
-      lean -= step / 2;
-      const chord = 2 * radius * Math.sin((step * RAD) / 2);
-      const outer = 2 * (radius + height) * Math.tan((step * RAD) / 2) + 0.4;
-      add((chord - outer) / 2, (chord + outer) / 2, `${k + 1}-${i + 1}`);
-      walk(chord);
-      lean -= step / 2;
-    }
-  });
-  if (!flange) return out;
-  // The side of a verge tile is one flat plate that follows the bend.
-  const [x0, x1, deep] = flange;
-  const below = ([a, b], to) => [a + deep * Math.sin(to * RAD), b - deep * Math.cos(to * RAD)];
-  const [end] = [line.at(-1)];
-  const [first, last] = [below(line[0], start), below(end, lean)];
-  const way = [[Math.cos(start * RAD), Math.sin(start * RAD)], [Math.cos(lean * RAD), Math.sin(lean * RAD)]];
-  // Where the lower edges of both legs meet, measured along the first and back along the last.
-  const det = way[0][0] * way[1][1] - way[0][1] * way[1][0];
-  const [dy, dz] = [last[0] - first[0], last[1] - first[1]];
-  const [u, v] = [(dy * way[1][1] - dz * way[1][0]) / det, (dy * way[0][1] - dz * way[0][0]) / det];
-  const corner = [first[0] + u * way[0][0], first[1] + u * way[0][1]];
-  const loop = v < -1 ? [...line, last, corner, first] : null;
-  const plate = (outline) => ({ ...side('zijkant', outline.filter((p, i, all) => i === 0 || Math.hypot(p[0] - all[i - 1][0], p[1] - all[i - 1][1]) > 0.5).reverse(), x0, x1), move: [0, 0, 0] });
-  if (loop) return [...out, plate(loop)];
-  // A last leg that is shorter than the side is deep: the plate stops at its end.
-  const foot = (([a, b]) => { const k = (a - first[0]) * way[0][0] + (b - first[1]) * way[0][1]; return [first[0] + k * way[0][0], first[1] + k * way[0][1]]; })(end);
-  const above = (end[0] - foot[0]) * -way[0][1] + (end[1] - foot[1]) * way[0][0];
-  return [...out, plate(above > 1 ? [...line, foot, first] : [...line.filter((q) => (q[0] - first[0]) * -way[0][1] + (q[1] - first[1]) * way[0][0] > 1), foot, first])];
-}
-/** Where the side of a verge tile stands: its two faces and its depth. */
-const flangeOf = (m, v, s, deep = 60) => { if (v !== 'links' && v !== 'rechts') return undefined; const xs = s.all.flat().map((p) => p[0]); const t = m.tile.thickness; const [a, b] = [Math.min(...xs), Math.max(...xs)]; return v === 'links' ? [a, a + t, deep] : [b - t, b, deep]; };
 const vergeWords = { links: ['links', 'left'], rechts: ['rechts', 'right'] };
 
+/**
+ * The verge tiles of a model: the width on the left and on the right, how deep the side hangs below the battens at the foot
+ * and at the head, the article on the left (the right one is ten higher) and how the side is made, see sideOf in pan.mjs:
+ * askew over its whole length, straight with a step below the next tile (trap), or set back below an overhang. `part` is for a
+ * tile with two rolls or troughs of which the verge tile has one.
+ * The sheets give the depth at the head; the depth at the foot is read from the drawing by scale, to about 5 mm.
+ */
+const EDGE = {
+  tdn18: [258, 255, 92, 65, 7080], tdn44: [232, 225, 91, 70, 7080, { style: 'trap', notch: 60 }], tdn993: [259, 252, 90, 70, 7080, { style: 'trap', notch: 77 }], opalys: [258, 245, 97, 75, 7080, { splay: 5, part: 0.5 }],
+  holle: [285, 245, 86, 65, 7080, { style: 'trap', notch: 84, splay: 6 }], vlaams: [248, 248, 93, 65, 7080, { style: 'trap', notch: 70 }], ovhvario: [292, 256, 81, 60, 7080, { style: 'trap', notch: 82, splay: 4 }],
+  madura: [310, 300, 104, 70, 7080], maduramax: [311, 303, 101, 67, 7080, { style: 'trap', notch: 142, splay: 5 }], modula: [199, 195, 109, 70, 7080, { style: 'trap', notch: 150, splay: 4, part: 0.5 }],
+  alegra: [313, 273, 114, 70, 7080], jura: [313, 313, 115, 70, 7080, { crown: 36 }], mega: [175, 176, 108, 67, 7080, { crown: 36, part: 0.5 }], standard: [248, 250, 106, 68, 7080, { crown: 34 }],
+  vauban: [199, 234, 104, 85, 7080], datura: [210, 253, 89, 50, 7080], domino: [257, 257, 83, 50, 7081, { overhang: 56, rib: 0, start: 0.38 }],
+  nelskamp: [238, 242, 110, 85, 0, { crown: 43, thick: 16 }], sneldek: [330, 332, 116, 82, 0, { style: 'trap', notch: 125, round: 0, crown: 32 }],
+  ovhflex: [292, 260, 78, 55, 0, { overhang: 75, rib: 26 }], w6v: [310, 275, 83, 53, 0, { overhang: 75, rib: 12 }], z5: [307, 276, 70, 40, 0, { overhang: 60, rib: 14 }], j160: [317, 260, 75, 36, 0, { overhang: 50, rib: 0 }], stylist: [233, 258, 86, 50, 0, { overhang: 78, rib: 16 }],
+};
+/** The side of a verge tile of a model, as its type tells it to the press. */
+const edgeOf = (k, kind) => ({ kind, ...EDGE[k][5] });
+const SIDE_NOTE = [
+  say('Links en rechts zijn gezien vanaf de goot. De diepte van de zijkant is gemeten vanaf de bovenkant van de panlatten.', 'Left and right are seen from the eaves. The depth of the side is measured from the top of the battens.'),
+  say('Er zijn drie uitvoeringen. Bij de schuine rand loopt de zijkant naar de kop toe naar binnen; bij de rand met inkeping springt hij onder de volgende pan een scherfdikte terug; bij de rand met overstek staat hij terug onder de pan. Zo valt de zijkant van elke pan buiten langs die van de pan eronder.', 'There are three kinds. With the askew edge the side runs inward towards the head; with the notched edge it steps back by the thickness of the clay below the next tile; with the overhanging edge it stands back below the tile. So the side of every tile falls outside that of the tile below.'),
+  say('De fabrikant geeft de breedte en bij de meeste modellen de diepte aan de kop. De diepte aan de voet, de inkeping en bij Jacobi ook de diepte aan de kop zijn van de tekening afgelezen, op ongeveer 5 mm.', 'The maker gives the width and for most models the depth at the head. The depth at the foot, the notch and for Jacobi the depth at the head too are read from the drawing, to about 5 mm.'),
+  say('Bij Nelskamp zijn de diepte en de dikte van de zijkant en de schuine rand aangenomen, passend bij het opgegeven gewicht.', 'For Nelskamp the depth and the thickness of the side and the askew edge are assumed, to go with the stated weight.'),
+  say('De twee schroefgaten en de afronding van de randen zijn eigen voorbeelden.', 'The two screw holes and the rounding of the edges are our own examples.'),
+].join(' ');
 const TILES = [
   comp(ROOF(), 'gevelpan-taps', ['Gevelpan met tapse zijkant', 'Verge tile with tapered side'], ['Gevelpan of kantpan waarvan de zijkant naar de voet toe dieper wordt, zodat hij over de pan eronder valt. Links en rechts zijn gezien vanaf de goot.', 'Verge tile whose side gets deeper towards its foot, so that it falls over the tile below. Left and right are seen from the eaves.'],
-    [...PAN, size('zv', 'z_v', 'Zijkant onder de panlatten aan de voet', 'Side below the battens at the foot'), size('zk', 'z_k', 'Zijkant onder de panlatten aan de kop', 'Side below the battens at the head'), size('bt', 'b_t', 'Breedte gevelpan', 'Width of the verge tile')], [VERGE],
-    [['tdn18', 258, 255, 65, 7080], ['tdn44', 232, 225, 70, 7080], ['holle', 285, 245, 65, 7080], ['alegra', 313, 273, 70, 7080], ['jura', 313, 313, 70, 7080], ['vauban', 199, 234, 85, 7080], ['datura', 210, 253, 80, 7080], ['mega', 175, 176, 67, 7080], ['standard', 248, 250, 65, 7080], ['nelskamp', 238, 242, 85, 0], ['sneldek', 330, 332, 116, 0]].flatMap(([k, left, right, foot, art]) => Object.entries(vergeWords).map(([kind, word], i) => {
+    [...PAN, size('zv', 'z_v', 'Zijkant onder de panlatten aan de voet', 'Side below the battens at the foot'), size('zk', 'z_k', 'Zijkant onder de panlatten aan de kop', 'Side below the battens at the head'), size('bt', 'b_t', 'Breedte gevelpan', 'Width of the verge tile'), size('zi', 'z_i', 'Buitenrand tot binnenkant zijkant', 'Outer edge to inner face of the side')], [VERGE],
+    Object.entries(EDGE).flatMap(([k, [left, right, zv, zk, art, more]]) => Object.entries(vergeWords).map(([kind, word], i) => {
       const bt = i ? right : left;
-      const head = Math.round(foot * 0.7);
-      return piece(['Gevelpan', 'Verge tile'], M[k], { word, id: kind, article: art ? String(art + 10 * i) : undefined, values: { zv: foot, zk: head, bt }, aliases: ['kantpan', 'randpan', kind === 'links' ? 'linker gevelpan' : 'rechter gevelpan'], shape: { piece: { verge: { kind } } } });
-    })), { sources: [SRC.wb, SRC.stormpan, SRC.datura, SRC.mega, SRC.standard, SRC.alegra, SRC.jura, SRC.nelskamp, SRC.bmi], preview: 'tuile-du-nord-18-links' }),
+      return piece(['Gevelpan', 'Verge tile'], M[k], { word, id: kind, article: art ? String(art + 10 * i) : undefined, values: { zv, zk, bt, zi: more?.overhang ?? more?.thick ?? M[k].tile.thickness }, aliases: ['kantpan', 'randpan', kind === 'links' ? 'linker gevelpan' : 'rechter gevelpan', ...(more?.overhang ? ['gevelpan met overstek', 'Ortgangziegel'] : [])], shape: { piece: { verge: edgeOf(k, kind) } } });
+    })), { note: `${NOTE} ${SIDE_NOTE}`, sources: [SRC.sheets, SRC.wb, SRC.stormpan, SRC.datura, SRC.mega, SRC.standard, SRC.alegra, SRC.jura, SRC.nelskamp, SRC.bmi, SRC.jacobi], preview: 'tuile-du-nord-18-links' }),
 
   comp(ROOF(), 'halve-pan', ['Halve pan', 'Half tile'], ['Dakpan van een halve breedte, om een dakvlak op maat te krijgen of voor een dak in verband.', 'Tile of half the width, to make a slope fit or for a roof laid in bond.'], PAN, [TILE],
     [['sneldek', 182, 150, 0], ['mega', 177, 132, 8010], ['standard', 138, 107, 8010], ['datura', 146, 106, 8010], ['nelskamp', 146, 107, 0], ['opalys', 239, 202, 8010], ['jura', 175, 132, 0], ['vauban', 118, 84, 0]].map(([k, b, dekkend, art]) => {
@@ -236,15 +190,14 @@ const TILES = [
 
 // --- Bent tiles --------------------------------------------------------------------------------
 const VARIANT = { gewoon: ['', '', {}], links: ['links', 'left', { kind: 'links' }], rechts: ['rechts', 'right', { kind: 'rechts' }], half: ['halve', 'half', {}], driekwart: ['driekwart', 'three-quarter', {}], dubbel: ['dubbele wel', 'double roll', { kind: 'dubbel' }] };
-/** The section of a variant of a bent tile, with its width and its cover. */
-function varied(m, v, b, dekkend) {
-  const { tile } = m;
-  const s = tile.cover - (dekkend ?? tile.cover);
-  const options = { ...VARIANT[v][2], wide: b, drop: 3, ...(v === 'half' ? { cut: [tile.cover - s, tile.cover] } : v === 'driekwart' ? { cut: [0.36 * tile.cover, 0.36 * tile.cover + s] } : {}) };
-  return profile(tile, options);
+/** A bent tile of a variant, pressed like the tile it belongs to: its bend, its side and the strip that is left out. */
+function pressedBend(k, v, b, dekkend, bend) {
+  const { tile } = M[k]; const s = tile.cover - dekkend;
+  if (v === 'half') return { bend, nibs: 1, cut: [tile.cover - s, tile.cover] };
+  if (v === 'driekwart') return { bend, nibs: 1, cut: [0.36 * tile.cover, 0.36 * tile.cover + s].map(Math.round), ...(tile.form === 'roll' ? { shape: { dish: 0 } } : {}) };
+  if (v === 'dubbel') return { bend, verge: { kind: v, wide: b } };
+  return v === 'gewoon' ? { bend } : { bend, verge: { ...edgeOf(k, v), notch: undefined, wide: b, foot: EDGE[k][2], head: EDGE[k][3] } };
 }
-/** The nibs behind the batten at the head of a tile that ends at y. */
-const nibs = (section, y) => { const [a, b] = [Math.min(...section.all.map(min)), Math.max(...section.all.map(max))]; return [0.3, 0.7].map((k, i) => { const x = a + (b - a) * k; return up(`neus-${i + 1}`, [[x - 16, -16], [x + 16, -16], [x + 16, 3], [x - 16, 3]], y - 24, y - 10); }); };
 const wordOf = (v, more = []) => { const [nl, en] = VARIANT[v]; const all = [nl, more[0]].filter(Boolean).join(', '); return all ? [all, [en, more[1]].filter(Boolean).join(', ')] : undefined; };
 const KNIK = [['tdn18', 'gewoon', 255, 225, 225, 100, 135, 70, 8200], ['tdn18', 'links', 258, 225, 225, 100, 135, 70, 7280], ['tdn18', 'rechts', 255, 225, 225, 100, 135, 70, 7290], ['tdn18', 'driekwart', 198, 170, 225, 100, 135, 70, 8230],
   ['tdn44', 'gewoon', 221, 195, 200, 95, 135, 70, 8200], ['tdn44', 'links', 232, 195, 200, 95, 135, 70, 7280], ['tdn44', 'rechts', 225, 195, 200, 95, 135, 70, 7290], ['tdn44', 'driekwart', 174, 148, 200, 95, 135, 70, 8230], ['tdn44', 'dubbel', 237, 195, 200, 95, 135, 70, 8250],
@@ -254,32 +207,22 @@ const HAAK = [['tdn44', 'gewoon', 221, 195, 300, 50, 70, 40, 8500], ['tdn44', 'd
   ['datura', 'gewoon', 251, 211, 360, 120, 70, 10, 8500], ['datura', 'links', 210, 211, 360, 120, 70, 10, 7580], ['datura', 'rechts', 253, 211, 360, 120, 70, 10, 7590], ['leipan', 'gewoon', 170, 170, 185, 110, 70, 10, 8510], ['leipan', 'gewoon', 170, 170, 190, 105, 90, 10, 8520],
   ['sneldek', 'gewoon', 332, 300, 400, 95, 90, 8, 0], ['sneldek', 'links', 330, 300, 400, 95, 90, 8, 0], ['sneldek', 'rechts', 332, 300, 400, 95, 90, 8, 0], ['sneldek', 'half', 182, 150, 400, 95, 90, 8, 0], ['nelskamp', 'gewoon', 255, 215, 400, 95, 90, 10, 0], ['nelskamp', 'half', 146, 107, 400, 95, 90, 10, 0], ['nelskamp', 'links', 238, 215, 400, 95, 90, 10, 0], ['nelskamp', 'rechts', 242, 180, 400, 95, 90, 10, 0]];
 const SEEN = { gewoon: 'gewoon', links: 'links', rechts: 'rechts', half: 'half', driekwart: 'driekwart', dubbel: 'dubbel' };
+const BEND_NOTE = `${NOTE} ${say('Bij de linker en de rechter pan is de zijkant zo diep aangenomen als bij de gevelpan van hetzelfde model.', 'For the left and the right tile the side is assumed to be as deep as that of the verge tile of the same model.')}`;
 const BENT = [
   comp(ROOF(), 'knikpan', ['Knikpan', 'Mansard tile'], ['Geknikte dakpan voor de overgang van een flauw naar een steil dakvlak, zoals bij een mansardekap.', 'Bent tile for the change from a shallow to a steep slope, as on a mansard roof.'],
-    [...PAN, size('lb', 'l_b', 'Lengte boven de knik', 'Length above the bend'), size('lo', 'l_o', 'Lengte onder de knik', 'Length below the bend'), deg('hoek', 'beta', 'Hoek tussen de dakvlakken', 'Angle between the slopes')], [PARTS()],
+    [...PAN, size('lb', 'l_b', 'Lengte boven de knik', 'Length above the bend'), size('lo', 'l_o', 'Lengte onder de knik', 'Length below the bend'), deg('hoek', 'beta', 'Hoek tussen de dakvlakken', 'Angle between the slopes')], [TILE],
     KNIK.map(([k, v, b, dekkend, lb, lo, hoek, R, art]) => {
-      const m = M[k];
-      const s = varied(m, v, b, dekkend);
-      const turn = 180 - hoek;
-      const half = R * Math.tan((turn / 2) * RAD);
-      const parts = bent(s, [Math.max(10, lo - half), [turn, R], lb - half], { start: turn, height: m.tile.height, lock: lb + lo - 90, flange: flangeOf(m, v, s) });
-      const end = parts.filter((p) => p.id.startsWith('pan-3')).at(-1);
-      const y = end.move[1] + end.length;
       // The straight part above the bend lies flat on the battens.
-      const lift = -end.move[2];
-      const laid = parts.map((p) => ({ ...p, move: [p.move[0], p.move[1], r2(p.move[2] + lift)] }));
-      return piece(['Knikpan', 'Mansard tile'], m, { word: wordOf(v), id: v === 'gewoon' ? '' : SEEN[v], article: art ? String(art) : undefined, values: { b, dekkend, lb, lo, hoek, l: lb + lo }, aliases: ['mansardepan', `knikpan ${hoek} graden`, ...(v === 'links' || v === 'rechts' ? ['gevelknikpan'] : [])], shape: { parts: [...laid, ...nibs(s, y)] } });
-    }), { sources: [SRC.wb, SRC.stormpan, SRC.datura, SRC.tegelpan, SRC.bmi], preview: 'tuile-du-nord-18' }),
+      const bend = { above: lb, below: lo, angle: hoek, radius: R, flat: 'kop' };
+      return piece(['Knikpan', 'Mansard tile'], M[k], { word: wordOf(v), id: v === 'gewoon' ? '' : SEEN[v], article: art ? String(art) : undefined, values: { b, dekkend, lb, lo, hoek, l: lb + lo }, aliases: ['mansardepan', `knikpan ${hoek} graden`, ...(v === 'links' || v === 'rechts' ? ['gevelknikpan'] : [])], shape: { piece: pressedBend(k, v, b, dekkend, bend) } });
+    }), { note: BEND_NOTE, sources: [SRC.wb, SRC.stormpan, SRC.datura, SRC.tegelpan, SRC.bmi], preview: 'tuile-du-nord-18' }),
 
   comp(ROOF(), 'chaperonpan', ['Chaperonpan', 'Mono-ridge tile'], ['Bovenste dakpan van een lessenaarsdak, met een omgezette rand die voor de achterkant van het dak hangt.', 'Top tile of a mono-pitch roof, with an edge that turns down over the back of the roof.'],
-    [...PAN, size('lb', 'l_b', 'Lengte op het dakvlak', 'Length on the slope'), size('lo', 'l_o', 'Omgezette rand', 'Turned-down edge'), deg('hoek', 'beta', 'Hoek van de rand', 'Angle of the edge')], [PARTS()],
+    [...PAN, size('lb', 'l_b', 'Lengte op het dakvlak', 'Length on the slope'), size('lo', 'l_o', 'Omgezette rand', 'Turned-down edge'), deg('hoek', 'beta', 'Hoek van de rand', 'Angle of the edge')], [TILE],
     HAAK.map(([k, v, b, dekkend, lb, lo, hoek, R, art]) => {
-      const m = M[k];
-      const s = varied(m, v, b, dekkend);
-      const turn = 180 - hoek;
-      const half = R * Math.tan((turn / 2) * RAD);
-      return piece(['Chaperonpan', 'Mono-ridge tile'], m, { word: wordOf(v, k === 'leipan' ? [`${hoek}°`, `${hoek}°`] : []), id: [v === 'gewoon' ? '' : SEEN[v], k === 'leipan' ? hoek : ''].filter(Boolean).join('-'), article: art ? String(art) : undefined, values: { b, dekkend, lb, lo, hoek, l: lb }, aliases: ['haakvorst', 'lessenaarspan', `chaperonpan ${hoek} graden`, ...(v === 'links' || v === 'rechts' ? ['chaperongevelpan'] : [])], shape: { parts: bent(s, [lb - Math.min(half, lb - 60), [turn, R], Math.max(12, lo - half)], { height: m.tile.height, lock: lb + lo - 90, lid: m.tile.lath[0] - 40, flange: flangeOf(m, v, s) }) } });
-    }), { sources: [SRC.wb, SRC.stormpan, SRC.datura, SRC.tegelpan, SRC.bmi, SRC.nelskamp], preview: 'sneldek' }),
+      const bend = { above: lb, below: lo, angle: hoek, radius: R, flat: 'voet' };
+      return piece(['Chaperonpan', 'Mono-ridge tile'], M[k], { word: wordOf(v, k === 'leipan' ? [`${hoek}°`, `${hoek}°`] : []), id: [v === 'gewoon' ? '' : SEEN[v], k === 'leipan' ? hoek : ''].filter(Boolean).join('-'), article: art ? String(art) : undefined, values: { b, dekkend, lb, lo, hoek, l: lb }, aliases: ['haakvorst', 'lessenaarspan', `chaperonpan ${hoek} graden`, ...(v === 'links' || v === 'rechts' ? ['chaperongevelpan'] : [])], shape: { piece: pressedBend(k, v, b, dekkend, bend) } });
+    }), { note: BEND_NOTE, sources: [SRC.wb, SRC.stormpan, SRC.datura, SRC.tegelpan, SRC.bmi, SRC.nelskamp], preview: 'sneldek' }),
 ];
 
 // --- Pieces for the eaves and the ridge, and loose verge plates --------------------------------

@@ -5,6 +5,8 @@ import { references } from './formula.mjs';
 import { NODE_TYPES, resolve } from './engine.mjs';
 import { DOUBLES } from './materials.mjs';
 import { nlsfbUri } from './classes.mjs';
+import { CHAPTERS } from './stabu.mjs';
+import { motionProblems } from './motion.mjs';
 
 const UNITS = new Set(['mm', 'deg', '%', 'kg', 'm', 'mm2', 'm2', 'm3', 'kg/m', 'kg/m2', 'kg/m3', 'cm2/m', 'cm3/m', 'cm4/m', 'kN/m', '1',
   // Of installations: flow, content, power, current, pressure and time.
@@ -30,9 +32,10 @@ export function checkFamily(family, document, materials) {
     check(found && (bsdd || found.reason), `${system} needs a bSDD URI or a reason`);
     check(!found?.uri || found.uri.startsWith('https://'), `${system} link must use https`);
   }
+  for (const text of motionProblems(family)) check(false, text);
   for (const { system, code, uri } of family.classification) {
     if (system === 'NL-SfB 2005' && code) check(/^\d\d(\.\d{1,2})?$/.test(code) && uri === nlsfbUri(code), `NL-SfB ${code} has another form or link`);
-    if (system === 'STABU-Element') check(/^\d\d?(\.\d{1,2}(\.\d{1,2})?)?$/.test(code), `STABU ${code} has another form`);
+    if (system === 'STABU2') check(code in CHAPTERS, `STABU has no chapter ${code} here`);
     if (system === 'ETIM 10.1') check(/^EC\d{6}$/.test(code), `ETIM ${code} has another form`);
   }
   for (const [, one, two] of JSON.stringify(document.data).matchAll(/"material","text":"([^"]+)"|"material":"([^"]+)"/g)) check(!DOUBLES.has(one ?? two), `material ${one ?? two} has a Dutch name in the library`);

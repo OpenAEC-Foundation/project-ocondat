@@ -1,12 +1,12 @@
-// Which class of the element systems a component belongs to. NL-SfB 2005 and STABU-Element
-// share their first four digits; STABU-Element adds two for the material or the kind.
-// Only codes stand here: the names belong to their owners and are behind the links.
+// Which class of the element systems a component belongs to, and under which chapter of STABU its work
+// is described. The element codes below have the four digits of NL-SfB, with where it is known two more
+// for the material; those two only serve to find the chapter. Only codes stand here: the names belong
+// to their owners and are behind the links.
 import { CODES } from './element-codes.mjs';
+import { CHAPTERS, STABU_SOURCE, chapterOf } from './stabu.mjs';
 
 const NLSFB = 'https://identifier.buildingsmart.org/uri/nlsfb/nlsfb2005/2.2/class/';
 const ETIM = 'https://identifier.buildingsmart.org/uri/etim/etim/10.1/class/';
-/** The list of STABU-Element that Bonsai publishes. It is the edition of 1991, which has no newer one in this form. */
-const STABU = 'https://github.com/IfcOpenShell/IfcOpenShell/blob/v0.9.0/src/bonsai/bonsai/bim/data/classifications/STABU-Element%20(6%20Cijfers).ifc';
 
 /** bSDD writes a group of two digits with a point behind it. */
 export const nlsfbUri = (code) => `${NLSFB}${/^\d\d$/.test(code) ? `${code}.` : code}`;
@@ -78,7 +78,7 @@ const NEAR = [
   [/^(swarco-|verkeerslicht|drukknopmast|straatkast)/, '90.6'], [/^signify-/, '90.63.1'], [/^laadpaal/, '90.62'], [/^compactstation$/, '90.61.1'],
 ];
 
-// Equipment and provisions of the building site: only STABU has codes for them.
+// Equipment and provisions of the building site: NL-SfB has no codes for them here.
 const SITE = [
   [/^(telescoopkraan|vouwkraan|snelopbouwkraan|torenkraan|schaarhoogwerker|knikarmhoogwerker|transportplatform|personenlift-bouw|betonmixer|trekker-oplegger|graafmachine|wiellader)/, '0.21'],
   [/^(bouwkeet|toiletcabine-mobiel|bouwcontainer)$/, '0.12'], [/^(afzetkegel|schrikhek|bebakeningsschild|step-barrier)$/, '0.14.40'], [/^(betondriehoek|metselprofiel|wig-hout)$/, '0.22'],
@@ -98,8 +98,6 @@ const DETAIL_PARTS = [
 
 // Where nothing above fits, the usual place of its kind.
 const KIND = { profiles: '28.11.21', worldprofiles: '28.11.21', beams: '28.11', columns: '28.11', connections: '28.1', fasteners: '28.11.21', castin: '28.2', reinforcement: '28.2', masonry: '21.12', timber: '28.11.11', windows: '31.2', floors: '23.21', walls: '21.21', precast: '28.2', parts: '28.1' };
-/** Codes of four digits that STABU does not have, with the group it does have. */
-const WIDER = { '17.12': '17.1', '74.11': '74.1', '74.12': '74.1', '53.23': '53.2' };
 const PLACE = 'Meest gebruikelijke code; neem die van het element waarin je het toepast.';
 const CLOSEST = 'NL-SfB is voor gebouwen gemaakt; dit is de code die het dichtst in de buurt komt.';
 
@@ -165,16 +163,17 @@ export function classify(fullId, classification, { category, isPart = false } = 
   const { code: element, reason } = found.reason && given?.code && !given.reason ? {} : found;
   // Equipment of the site has a group with one digit, which NL-SfB does not have here.
   const site = /^\d\./.test(element ?? '');
-  const kept = classification.filter((c) => !['STABU-Element', 'ETIM 10.1'].includes(c.system)).map((c) => {
+  const kept = classification.filter((c) => !['STABU-Element', 'STABU2', 'ETIM 10.1'].includes(c.system)).map((c) => {
     if (c.system !== 'NL-SfB 2005') return c;
     const code = site ? null : element ? four(element) : c.code;
     return code ? { system: c.system, code, uri: nlsfbUri(code), ...(reason ? { reason } : {}) } : c;
   });
   const own = kept.find((c) => c.system === 'NL-SfB 2005')?.code;
-  const stabu = element ?? own;
+  // The chapter follows from the element as it is known best; what stands loose, like a car, has none.
+  const chapter = element || own ? chapterOf(id, element ?? own, category) : null;
   const product = isPart ? null : find(PRODUCTS, id);
   return [...kept,
-    ...(stabu ? [{ system: 'STABU-Element', code: WIDER[stabu] ?? stabu, uri: STABU, ...(reason ? { reason } : {}) }] : []),
+    ...(chapter ? [{ system: 'STABU2', code: chapter, uri: STABU_SOURCE, reason: `Hoofdstuk over ${CHAPTERS[chapter][0]}.` }] : []),
     ...(product ? [{ system: 'ETIM 10.1', code: product, uri: `${ETIM}${product}` }] : [])];
 }
 /** The same component document with its codes; another document stays as it is. */

@@ -78,8 +78,8 @@ test('a lower level of detail draws less in the same room', () => {
 
 test('a component that can sit anywhere has the code of its usual place, with the reason', () => {
   const codes = classify('nl-schroef-torx', [{ system: 'NL-SfB 2005', reason: 'x' }], { category: 'fasteners' });
-  assert.deepEqual(codes.map((c) => [c.system, c.code, Boolean(c.reason)]).slice(0, 2), [['NL-SfB 2005', '28.11', true], ['STABU-Element', '28.11.11', true]]);
+  assert.deepEqual(codes.map((c) => [c.system, c.code, Boolean(c.reason)]).slice(0, 2), [['NL-SfB 2005', '28.11', true], ['STABU2', '24', true]]);
   const crane = classify('nl-telescoopkraan-50t', [{ system: 'NL-SfB 2005', reason: 'x' }], { category: 'site' });
-  assert.deepEqual(crane.map((c) => c.code), [undefined, '0.21']);
-  assert.equal(classify('nl-bekisting', [{ system: 'NL-SfB 2005', reason: 'x' }], { category: 'parts', isPart: true })[1].code, '0.2');
+  assert.deepEqual(crane.map((c) => c.code), [undefined, '05']);
+  assert.equal(classify('nl-bekisting', [{ system: 'NL-SfB 2005', reason: 'x' }], { category: 'parts', isPart: true })[1].code, '05');
 });

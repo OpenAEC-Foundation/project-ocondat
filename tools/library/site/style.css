@@ -132,6 +132,13 @@ dd .usual { display: block; }
 .downloads p:empty { display: none; }
 .phase { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; }
 .phase p { margin: 0; }
+.motion { margin: 12px 0 0; padding: 10px 14px 12px; border: 1px solid var(--line); background: #FFF; }
+.motion legend { padding: 0 6px; font-weight: 600; }
+.handle { display: grid; grid-template-columns: minmax(110px, 190px) 1fr 84px 96px; align-items: center; gap: 4px 12px; font-size: 0.9rem; }
+.handle input { width: 100%; min-width: 0; min-height: 36px; padding: 0; accent-color: var(--forge); }
+.handle output { text-align: right; font-variant-numeric: tabular-nums; }
+.handle button { min-height: 36px; padding: 2px 10px; }
+@media (max-width: 560px) { .handle { grid-template-columns: 1fr auto auto; } .handle input { grid-column: 1 / -1; grid-row: 2; } }
 svg .demolished { fill: #F6C87A; stroke: var(--amber-text); }
 svg .insulation { fill: #F6E7C3; stroke: #8A6410; }
 svg .hatch { fill: none; stroke: var(--ink); stroke-width: 0.6; }

@@ -3,6 +3,7 @@
 // units, fasteners, trims, a lift car and solar panels. Only sizes were read.
 //   node tools/library/import-library-parts.mjs
 import { writes } from './src/replaced.mjs';
+import { movementOf } from './src/movements.mjs';
 import { ranged } from './more-sizes.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
@@ -299,8 +300,8 @@ const valueOf = ([parameter, v]) => ({ parameter, ...(typeof v === 'number' ? { 
 const united = (p) => (['number', 'integer'].includes(p.kind) && p.unit === undefined ? { ...p, unit: '1' } : p);
 const reasoned = (c) => (c.system === 'NL-SfB 2005' && !c.code && !c.reason ? { ...c, reason: 'Hangt af van de plaats van het onderdeel in het gebouw.' } : c);
 /** Colours of parts as red, green, blue and, if wanted, how much they shine; all from 0 to 1. */
-const finishes = (colours) => Object.entries(colours).map(([part, [r, g, b, shine]]) => ({ part, colour: [r, g, b], ...(shine === undefined ? {} : { shine }) }));
-export function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types: own, sources, note: said, colours, formulas = [], constraints = [], loadChart }) {
+const finishes = (colours) => Object.entries(colours).map(([part, [r, g, b, shine, render]]) => ({ part, colour: [r, g, b], ...(shine === undefined ? {} : { shine }), ...(render ? { render } : {}) }));
+export function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types: own, sources, note: said, colours, formulas = [], constraints = [], loadChart, motion = movementOf(id) }) {
   const types = ranged(id, own);
   const note = types.length > own.length ? [said, 'De andere maten zijn een eigen maatreeks.'].filter(Boolean).join(' ') : said;
   const path = `/library/nl/${folder}/${id}`;
@@ -324,6 +325,7 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
         'openaec::parametric::formulas': formulas,
         'openaec::parametric::constraints': constraints,
         ...(loadChart ? { 'openaec::library::loadChart': loadChart } : {}),
+        ...(motion ? { 'openaec::library::motion': motion } : {}),
         'openaec::nodes': { version: '0.1', nodes },
       },
     }, ...types.flatMap((t) => [{

@@ -19,7 +19,7 @@ test('the beam and column families are the ones in the library', () => {
 test('a beam is its section drawn out along x, with the assembly codes of a steel frame', () => {
   const beam = family('nl/28-draagconstructie/ligger-hea');
   const section = family('shared/profiles/hea');
-  assert.deepEqual(beam.classification.map((c) => [c.system, c.code]), [['IFC 4.3', 'IfcBeam'], ['NL-SfB 2005', '28.11'], ['STABU2', '25.31'], ['STABU-Element', '28.11.21']]);
+  assert.deepEqual(beam.classification.map((c) => [c.system, c.code]), [['IFC 4.3', 'IfcBeam'], ['NL-SfB 2005', '28.11'], ['STABU2', '25']]);
   assert.equal(beam.identity.material, 'staal');
   const type = beam.types.find((t) => t.id === 'hea-200');
   assert.equal(type.name, 'Ligger HEA 200');

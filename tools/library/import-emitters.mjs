@@ -480,7 +480,7 @@ const CONTROLS = [
 ];
 
 export const FAMILIES = tidy([...PANELS, ...TUBED, ...CONVECTORS, ...FLOORS, ...MANIFOLD, ...RADIANT, ...HALL, ...BEAMS, ...SPLIT, ...CONTROLS]);
-/** The codes of NL-SfB and STABU-Element that are sure; the others keep the code of their kind. */
+/** The codes of NL-SfB that are sure; the others keep the code of their kind. */
 export const CODES = {
   paneelradiator: '56.11.11', 'paneelradiator-vlak': '56.11.11', plintradiator: '56.11.11', 'paneelradiator-verticaal': '56.11.11', kolomradiator: '56.11', ledenradiator: '56.11', buisradiator: '56.11', 'badkamerradiator-elektrisch': null, laagtemperatuurradiator: '56.11',
   vloerconvector: '56.12', 'convector-vrijstaand': '56.12', wandconvector: '56.12',

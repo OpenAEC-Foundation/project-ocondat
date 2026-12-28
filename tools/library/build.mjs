@@ -347,7 +347,7 @@ function writeDist(library, derived, target) {
   put('api/v1/index.json', { api: 'v1', countries: editions, schemas });
 
   cpSync(join(here, 'site'), join(target, 'library'), { recursive: true });
-  for (const module of ['formula', 'geometry', 'layers', 'tiles', 'pan', 'facade', 'paving', 'plants', 'retaining', 'sheet-metal', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail', 'symbols', 'components', 'thermal', 'load-chart', 'lift-plan', 'ifccad', 'export', 'level', 'cutting', 'assembly', 'suite-type', 'system-file', 'battens', 'texture', 'material-files', 'zip']) {
+  for (const module of ['formula', 'geometry', 'layers', 'tiles', 'pan', 'facade', 'paving', 'plants', 'retaining', 'sheet-metal', 'profiles', 'hatch', 'engine', 'quantities', 'views', 'heat', 'sheet', 'detail', 'symbols', 'components', 'thermal', 'load-chart', 'motion', 'lift-plan', 'ifccad', 'export', 'dxf', 'ifc-step', 'model-ifcx', 'level', 'contour', 'cutting', 'openings', 'assembly', 'suite-type', 'system-file', 'battens', 'texture', 'material-files', 'zip']) {
     // As .js: not every web server knows the .mjs file type.
     put(`core/${module}.js`, readText(join(here, 'src', `${module}.mjs`)).replaceAll(".mjs'", ".js'"));
   }

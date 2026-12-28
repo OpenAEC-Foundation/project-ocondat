@@ -13,7 +13,6 @@ const T = (nl, en) => [{ language: 'nl', text: nl }, { language: 'en', text: en 
 const IFC = (code) => ({ system: 'IFC 4.3', code, uri: `https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/${code}` });
 // The assembly codes of a steel column or beam in a frame.
 const NLSFB = { system: 'NL-SfB 2005', code: '28.11', uri: 'https://identifier.buildingsmart.org/uri/nlsfb/nlsfb2005/2.2/class/28.11' };
-const STABU = { system: 'STABU2', code: '25.31', reason: 'Hoofdstuk 25 metaalconstructiewerk, paragraaf skelet, zoals openbare bestekken in de STABU-systematiek die nummeren; niet nagekeken in de catalogus van STABU.' };
 
 const ROLES = {
   beam: { folder: 'ligger', nl: 'Stalen ligger', en: 'Steel beam', type: 'Ligger', ifc: 'IfcBeam', category: 'beams', node: 'extrude@1', length: 500, text: ['als ligger, met een lengte', 'as a beam, with a length'] },
@@ -21,8 +20,8 @@ const ROLES = {
 };
 /** Which series become which members. */
 export const MEMBERS = {
-  beam: ['hea', 'heb', 'hem', 'ipe', 'inp', 'unp', 'upe', 'koker-warm', 'koker-koud'],
-  column: ['hea', 'heb', 'hem', 'ipe', 'koker-warm', 'koker-koud', 'buis'],
+  beam: ['hea', 'heb', 'hem', 'ipe', 'ipe-a', 'ipe-o', 'inp', 'unp', 'upe', 'koker-warm', 'koker-koud'],
+  column: ['hea', 'heb', 'hem', 'ipe', 'ipe-a', 'ipe-o', 'koker-warm', 'koker-koud', 'buis'],
 };
 
 function member(role, series) {
@@ -46,7 +45,7 @@ function member(role, series) {
         'openaec::library::family': { id: `nl-${r.folder}-${series}`, version: VERSION, status: 'proof', category: r.category, region: 'NL', license: 'CC-BY-4.0', licenseStatus: 'final', lod: 300, material: 'steel', ...(profile.identity.preview ? { preview: profile.identity.preview } : {}) },
         'openaec::library::names': T(`${r.nl} ${name(profile.names, 'nl')}`, `${r.en} ${name(profile.names, 'en')}`),
         'openaec::library::descriptions': T(`${name(profile.descriptions, 'nl').replace(/\.$/, '')}, ${r.text[0]}.`, `${name(profile.descriptions, 'en').replace(/\.$/, '')}, ${r.text[1]}.`),
-        'openaec::library::classification': [IFC(r.ifc), NLSFB, STABU],
+        'openaec::library::classification': [IFC(r.ifc), NLSFB],
         'openaec::library::provenance': {
           source: `OpenAEC Library, staalprofiel ${name(profile.names, 'nl')}`,
           sourceSha256: sha256(text),

@@ -42,8 +42,10 @@ test('a component gets the codes of the systems that know it', () => {
   const codes = (id, own = []) => Object.fromEntries(classify(id, own).map((c) => [c.system, c.code]));
   assert.deepEqual(codes('nl-zeskantmoer'), { 'ETIM 10.1': 'EC003863' });
   const floor = codes('nl-kanaalplaatvloer', [{ system: 'NL-SfB 2005', code: '23' }]);
-  assert.equal(floor['STABU-Element'], '23.21.42');
-  assert.ok(floor['STABU-Element'].startsWith(floor['NL-SfB 2005'].slice(0, 2)));
+  assert.deepEqual([floor['NL-SfB 2005'], floor.STABU2], ['23.21', '23']);
+  // STABU divides by kind of work and NL-SfB by building element: a wall of brick is another number in each.
+  const wall = codes('nl-calduran-wand', [{ system: 'NL-SfB 2005', code: '21.11' }]);
+  assert.deepEqual([wall['NL-SfB 2005'], wall.STABU2], ['21.11', '22']);
 });
 
 test('no component uses a second name for a material', () => {

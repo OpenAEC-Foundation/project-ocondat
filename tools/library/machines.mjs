@@ -4,11 +4,14 @@
 import { node } from './import-library-parts.mjs';
 import { facing, sideways, upright } from './shapes.mjs';
 
-const PAINTS = {
-  yellow: ['staal', 0.95, 0.68, 0.04, 0.68], orange: ['staal', 0.93, 0.38, 0.05, 0.65], red: ['staal', 0.72, 0.09, 0.07, 0.65], blue: ['staal', 0.08, 0.25, 0.5, 0.65], white: ['staal', 0.9, 0.91, 0.9, 0.65], green: ['staal', 0.18, 0.42, 0.24, 0.6],
-  grey: ['staal', 0.36, 0.38, 0.4, 0.55], light: ['staal', 0.66, 0.68, 0.7, 0.6], dark: ['staal', 0.13, 0.14, 0.15, 0.45], chrome: ['staal-rvs', 0.82, 0.84, 0.86, 0.85], zinc: ['staal-thermisch-verzinkt', 0.7, 0.72, 0.73, 0.6],
-  rubber: ['epdm', 0.05, 0.05, 0.055, 0.15], hose: ['epdm', 0.07, 0.07, 0.075, 0.4], pane: ['glas', 0.1, 0.16, 0.2, 0.92], lamp: ['glas', 0.95, 0.95, 0.9, 0.88], amber: ['generiek', 0.96, 0.45, 0.03, 0.8], signal: ['generiek', 0.75, 0.04, 0.04, 0.75],
-  rope: ['staal', 0.3, 0.3, 0.31, 0.5], ballast: ['beton-prefab', 0.55, 0.55, 0.53, 0.15], plate: ['metaal-aluminium', 0.93, 0.7, 0.05, 0.6], alu: ['metaal-aluminium', 0.75, 0.77, 0.79, 0.65], wood: ['hout-plaatmateriaal-multiplex', 0.42, 0.27, 0.16, 0.4], timber: ['hout-vuren', 0.78, 0.6, 0.38, 0.3],
+export const PAINTS = {
+  yellow: ['staal', 0.95, 0.68, 0.04, 0.68, 'lak-machinegeel'], orange: ['staal', 0.93, 0.38, 0.05, 0.65, 'lak-oranje'], red: ['staal', 0.72, 0.09, 0.07, 0.65, 'lak-signaalrood'], blue: ['staal', 0.08, 0.25, 0.5, 0.65, 'lak-donkerblauw'], white: ['staal', 0.9, 0.91, 0.9, 0.65, 'lak-wit'], green: ['staal', 0.18, 0.42, 0.24, 0.6, 'lak-donkergroen'],
+  grey: ['staal', 0.36, 0.38, 0.4, 0.55, 'lak-middengrijs'], light: ['staal', 0.66, 0.68, 0.7, 0.6, 'lak-lichtgrijs'], dark: ['staal', 0.13, 0.14, 0.15, 0.45, 'lak-zwart'], chrome: ['staal-rvs', 0.82, 0.84, 0.86, 0.85, 'chroom'], zinc: ['staal-thermisch-verzinkt', 0.7, 0.72, 0.73, 0.6, 'staal-thermisch-verzinkt'],
+  rubber: ['epdm', 0.05, 0.05, 0.055, 0.15, 'rubber'], hose: ['epdm', 0.07, 0.07, 0.075, 0.4, 'rubber'], pane: ['glas', 0.1, 0.16, 0.2, 0.92], lamp: ['glas', 0.95, 0.95, 0.9, 0.88, 'lampglas-helder'], amber: ['generiek', 0.96, 0.45, 0.03, 0.8, 'lampglas-amber'], signal: ['generiek', 0.75, 0.04, 0.04, 0.75, 'lampglas-rood'],
+  rope: ['staal', 0.3, 0.3, 0.31, 0.5, 'staalkabel'], ballast: ['beton-prefab', 0.55, 0.55, 0.53, 0.15, 'beton-prefab'], plate: ['metaal-aluminium', 0.93, 0.7, 0.05, 0.6, 'aluminium-geanodiseerd'], alu: ['metaal-aluminium', 0.75, 0.77, 0.79, 0.65, 'aluminium-geanodiseerd'], wood: ['hout-plaatmateriaal-multiplex', 0.42, 0.27, 0.16, 0.4, 'hout-plaatmateriaal-multiplex'], timber: ['hout-vuren', 0.78, 0.6, 0.38, 0.3, 'hout-vuren'],
+  // Glass that shows what is behind it, a seat, tread plate, stripes that warn, counterweight and planks.
+  glass: ['glas', 0.2, 0.27, 0.3, 1, 'glas-grijs'], seat: ['textiel', 0.16, 0.17, 0.19, 0.08, 'textiel'], tread: ['staal', 0.42, 0.44, 0.46, 0.4, 'tranenplaat-staal'], warn: ['staal', 0.95, 0.74, 0.04, 0.35, 'waarschuwing-geel-zwart'], hazard: ['staal', 0.78, 0.06, 0.05, 0.35, 'waarschuwing-rood-wit'],
+  weight: ['staal', 0.2, 0.21, 0.22, 0.45, 'lak-antraciet'], plank: ['hout-loof', 0.45, 0.31, 0.2, 0.2, 'hout-loof'],
 };
 const SHAPELESS = ['outline@1', 'circle@1', 'rectangle@1', 'place@1', 'pose@1'];
 

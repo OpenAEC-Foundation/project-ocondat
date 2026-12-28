@@ -1,7 +1,7 @@
 // Library page: overview and one page per component. Text from the library only
 // enters the page as text, never as HTML.
 import { readPacked } from './packed.js';
-import { readFamily, resolve } from './core/engine.js';
+import { rangeOf, readFamily, resolve } from './core/engine.js';
 import { drawing } from './drawing.js';
 import { cover, hasCover, inTurn, studio } from './covers.js';
 import { viewer } from './viewer.js';
@@ -12,6 +12,8 @@ import { BODY_LENGTH, bodyOf, flatOnly, stands } from './core/views.js';
 import { composerOf } from './composer.js';
 import { forModel, withoutShapes } from './core/load-chart.js';
 import { loadChart } from './load-chart.js';
+import { motionOf } from './core/motion.js';
+import { motionPanel } from './motion.js';
 import { hatchParts, sectionStyle } from './core/hatch.js';
 import { quantitiesOf } from './core/quantities.js';
 import { levelsOf, shownAt } from './core/level.js';
@@ -586,15 +588,17 @@ async function component(list, id, typeId, current) {
   let level = family.identity.lod;
   const detail = levels.length < 2 ? null : el('div', { class: 'phase' }, choice('Detailniveau', levels.map((l) => [l, `LOD ${l}`]), level, (value) => { level = value; show(shownNow.whole); }),
     el('p', { class: 'small' }, 'Dit niveau geldt ook voor de download.'));
-  function show(whole) {
+  function show(whole, moving = false) {
     // A part that is there for a later phase stays in the files; only the picture changes.
     const phased = after ? whole.solids.filter((s) => !s.phase?.demolished) : whole.solids;
     const result = { ...whole, solids: detail ? shownAt(phased, level) : phased };
     const body = bodyOf(result, family, reach);
     shownNow = { whole, result, solids: body };
-    draw();
-    space?.show(stepped ? opened(body) : body, materials);
+    // While something moves only the model follows; the drawing waits until it stands still.
+    if (!moving) draw();
+    space?.show(stepped ? opened(body) : body, materials, { moving: moving || parked });
   }
+  let parked = false;
   function draw() {
     const { result, solids } = shownNow;
     const label = `${tr('Tekening van')} ${name} ${type.name}`;
@@ -609,6 +613,17 @@ async function component(list, id, typeId, current) {
       for (const [key, value] of Object.entries(values)) { const input = inputs.get(key); if (input.type === 'checkbox') input.checked = Boolean(value); else input.value = String(value); }
       update();
     } });
+  const motion = flatOnly(family, first) ? null : motionPanel({ el, tr, number, family, range: (parameter, values) => rangeOf(family, type.path, values, parameter), labelOf: (p) => plainLabel(p),
+    move: (values) => {
+      for (const [key, value] of Object.entries(values)) { const input = inputs.get(key); if (input.type === 'checkbox') input.checked = Boolean(value); else input.value = String(value); }
+      let result;
+      try { result = resolve(family, type.path, read()); } catch { return; }
+      parked = true;
+      show(result, true);
+      chart?.show(result.values);
+      motion.show(result.values);
+    },
+    settle: () => { parked = true; update(); parked = false; } });
   function update() {
     for (const input of inputs.values()) input.removeAttribute('aria-invalid');
     let result;
@@ -629,6 +644,7 @@ async function component(list, id, typeId, current) {
     message.textContent = tr(changed ? 'Je bekijkt aangepaste maten.' : 'Je bekijkt de standaardmaten.');
     show(result);
     chart?.show(result.values);
+    motion?.show(result.values);
     // Profiles: area and mass per metre follow from the shape itself.
     const surface = area ? result.profiles.reduce((sum, p) => sum + p.area, 0) : 0;
     const shape = surface ? [
@@ -731,11 +747,12 @@ async function component(list, id, typeId, current) {
     ruleOf(item.id) && first.drawn !== false ? el('p', { class: 'to-editor' }, el('a', { href: `system-editor/#/${item.id}/${type.path}` }, 'Open in de systeemeditor'), el('span', { class: 'small' }, 'Vul er een eigen wand, vloer, plafond of dak mee.')) : '',
     el('div', { class: 'bench' }, el('div', {}, el('div', { class: model ? 'views' : 'views single' }, model, sheet),
       cutting,
+      motion?.form,
       layers,
       detail,
-      downloads({ el, tr, number, flat: flatOnly(family, first), solidsOf: () => shownNow.solids, materials, drawn: () => shownNow.result.drawn !== false,
+      downloads({ el, tr, number, flat: flatOnly(family, first), moving: () => motionOf(family, type.path, read()), solidsOf: () => shownNow.solids, materials, drawn: () => shownNow.result.drawn !== false,
         drawing: () => ({ result: hatchParts(shownNow.result, family, materials, hatches), style: sectionStyle(family, shownNow.whole.values, materials, hatches) }),
-        about: () => ({ id: item.id, path: type.path, name: type.name, version: family.identity.version, values: shownNow.whole.values, changed: editable.some((p) => shownNow.whole.values[p.name] !== standard[p.name]), level: detail && level < family.identity.lod ? level : null }) }),
+        about: () => ({ id: item.id, path: type.path, name: type.name, version: family.identity.version, values: shownNow.whole.values, classification: [...item.classification, ...type.classification], sizes: family.parameters.map((p) => ({ name: p.name, title: plainLabel(p), unit: p.unit })), changed: editable.some((p) => shownNow.whole.values[p.name] !== standard[p.name]), level: detail && level < family.identity.lod ? level : null }) }),
       el('div', { class: 'opens' },
         // Not connected yet: the programs cannot take over a component from a page so far.
         ...['Open BIM Suite Modeler', 'Open CAD Studio'].map((program) => el('button', { type: 'button', disabled: true }, `Open in ${program}`)),
