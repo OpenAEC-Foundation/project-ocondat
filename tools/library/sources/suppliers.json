@@ -65,6 +65,16 @@
   {"id": "swarco", "logo": "swarco.png", "name": "Swarco", "url": "https://www.swarco.com/", "families": [], "descriptions": {"nl": "Maker van verkeerstechniek. In de bibliotheek staat de verkeerslantaarn CILANE met een tot drie lampen.", "en": "Maker of traffic technology. The library holds the signal head CILANE with one to three lamps."}},
   {"id": "tbs", "logo": "tbs.svg", "name": "TBS", "url": "https://www.tbs.nl/", "families": [], "descriptions": {"nl": "Leverancier van kolken en putafdekkingen. In de bibliotheek staan twee straatkolken.", "en": "Supplier of gullies and manhole covers. The library holds two road gullies."}},
   {"id": "heco", "name": "HECO", "url": "https://www.heco-schrauben.com/", "families": [], "descriptions": {"nl": "Maker van schroeven en ankers. In de bibliotheek staan de schroeven voor hout, beton en gevelhout.", "en": "Maker of screws and anchors. The library holds the screws for timber, concrete and cladding."}},
+  {
+    "id": "storax",
+    "name": "Storax",
+    "url": "https://www.storax.nl/",
+    "families": [],
+    "descriptions": {
+      "nl": "Nederlandse leverancier van bouwproducten in aluminium en staal. In de bibliotheek staan lamellenwanden, roosters, zonwering, trafodeuren, vloer- en dakluiken, ladders, balustrades, entreematten en gevelprofielen.",
+      "en": "Dutch supplier of building products in aluminium and steel. The library holds louvre walls, grilles, solar shading, transformer room doors, floor and roof hatches, ladders, balustrades, entrance mats and facade sections."
+    }
+  },
   {"id": "inteco", "name": "Inteco", "url": "https://www.inteco.nl/", "families": [], "descriptions": {"nl": "Leverancier van klimaatplafonds. In de bibliotheek staan plafondpanelen en eilanden die koelen en verwarmen.", "en": "Supplier of climate ceilings. The library holds ceiling panels and rafts that cool and heat."}},
   {"id": "rothoblaas", "name": "Rothoblaas", "url": "https://www.rothoblaas.com/", "families": [], "descriptions": {"nl": "Leverancier van bevestiging voor houtbouw. In de bibliotheek staan schroeven, hoekankers en platen voor kruislaaghout.", "en": "Supplier of fixings for timber construction. The library holds screws, angle brackets and plates for cross-laminated timber."}},
   {"id": "wienerberger", "name": "Wienerberger", "url": "https://www.wienerberger.nl/", "families": [], "descriptions": {"nl": "Maker van bakstenen en dakpannen, ook onder de naam Koramic. In de bibliotheek staan de keramische dakpannen met hun hulpstukken.", "en": "Maker of bricks and roof tiles, also under the name Koramic. The library holds the clay roof tiles with their special tiles."}},

@@ -7,7 +7,7 @@ const FAMILIES = [
   [/^nl-(metselverband|spouwmuur(-baksteen)?|muur-staand-verband|geveldrager(-anker)?|spekband-metselwerk)$/, 'masonry'],
   [/^nl-(metalstudwand(-gyproc)?|staalframewand|systeemwand-glas)$/, 'stud-wall'],
   [/^nl-vliesgevel-/, 'curtain-wall'],
-  [/^nl-(gevelbekleding|zweeds-rabat|bevelsiding|rabatdeel|rhombusdeel|gevelplaat-staal|golfplaat-staal|designgevelplaat-staal|binnendoos-staal|sandwichpaneel-gevel|gevelcassette-(zeshoek|composiet)|gevelisolatie-stucwerk)$/, 'cladding'],
+  [/^nl-(gevelbekleding|zweeds-rabat|bevelsiding|rabatdeel|rhombusdeel|gevelplaat-staal|golfplaat-staal|designgevelplaat-staal|binnendoos-staal|sandwichpaneel-gevel|gevelcassette-(zeshoek|composiet)|gevelisolatie-stucwerk|storax-(lamellenwand(-akoestisch)?|gevelprofiel))$/, 'cladding'],
   [/^nl-sandwichwand-beton$/, 'precast'],
   [/^nl-houten-balklaag$/, 'floor'],
   [/^nl-(systeemplafond$|plafond-(mineraal|houten|houtwol|metaal|lamellen|open|strek|vilt|kunststof|gips|bandraster$|spanfolie|cleanroom|klimaat)|inteco-|plafondeiland-|plafondbaffle$)/, 'ceiling'],
@@ -18,6 +18,6 @@ const FAMILIES = [
 ];
 
 // Floors by category that are no build-up of a floor.
-const LOOSE = /^nl-(vloer|dilatatieprofiel-vloer|vloerovergangsprofiel|entresolvloer)$/;
+const LOOSE = /^nl-(vloer|vloerluik|dilatatieprofiel-vloer|vloerovergangsprofiel|entresolvloer|storax-(vloerluik-[a-z]+|kruipluik-geisoleerd))$/;
 /** The group of systems a family belongs to; undefined when it is a single part. */
 export const systemOf = (id, category) => FAMILIES.find(([name]) => name.test(id))?.[1] ?? (category === 'floors' && !LOOSE.test(id) ? 'floor' : undefined);

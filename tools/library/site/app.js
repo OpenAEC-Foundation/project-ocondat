@@ -35,7 +35,7 @@ const divisionOf = (item) => DIVISIONS[item.category]?.find(([, code]) => item.i
 const FRAME_PARTS = /\/(kozijnhout|isolatieglas)$/;
 const ORDER = Object.keys(CATEGORIES);
 const rank = (item) => (ORDER.includes(kindOf(item)) ? ORDER.indexOf(kindOf(item)) : ORDER.length) * 2 + (item.historic ? 1 : 0);
-const UNITS = { mm2: 'mm²', m2: 'm²', m3: 'm³', 'kg/m2': 'kg/m²', 'kg/m3': 'kg/m³', 'cm2/m': 'cm²/m', 'cm3/m': 'cm³/m', 'cm4/m': 'cm⁴/m', cm2: 'cm²', 'm3/h': 'm³/h', 1: '' };
+const UNITS = { mm2: 'mm²', m2: 'm²', m3: 'm³', 'kg/m2': 'kg/m²', 'kg/m3': 'kg/m³', 'cm2/m': 'cm²/m', 'cm3/m': 'cm³/m', 'cm4/m': 'cm⁴/m', cm2: 'cm²', 'm3/h': 'm³/h', 'm2K/W': 'm²·K/W', 1: '' };
 const DENSITY = 7850;
 const app = document.getElementById('app');
 
@@ -190,6 +190,7 @@ async function home(list) {
   app.replaceChildren(
     el('h1', {}, 'OpenAEC Library'),
     el('p', { class: 'intro' }, 'De open bibliotheek voor de bouw, nu met onderdelen voor Nederland. Elk onderdeel is te downloaden als IFCX, IFC, DWG, DXF, PDF, SVG en voor SketchUp.'),
+    SUBMIT(),
     sectorBar(recount),
     systems,
     front,
@@ -241,6 +242,7 @@ async function home(list) {
     ]),
     group('Fabrikanten / leveranciers', [
       { href: '#/leverancier', mark: 'suppliers', title: 'Fabrikanten / leveranciers', text: 'Per fabrikant of leverancier alle producten bij elkaar.', counted: 'suppliers' },
+      { href: 'submit/', mark: 'suppliers', title: 'Producten aanleveren', text: 'Voor fabrikanten en leveranciers: vraag om je producten en 3D-modellen op te nemen.', facts: ['gratis'] },
     ]),
     group('Gereedschap', [
       { href: 'system-editor/', mark: 'systems', picture: 'editor', title: 'Systeemeditor', text: 'Kies een vloer, wand, plafond of dak, geef de maten en zie meteen het resultaat. Ook met gebogen wanden en ronde hoeken.', facts: [`${list.families.filter((f) => ruleOf(f.id)).length} systemen`, 'IFCX, DWG en PDF'] },
@@ -777,7 +779,7 @@ async function component(list, id, typeId, current) {
         item.files['2d'].only && item.files['2d'].only !== type.id ? null : el('p', {}, el('a', { href: `cad/?file=${encodeURIComponent(`../${API}${item.files['2d'].url}`)}&drawing=${encodeURIComponent(`/types/${type.id}/`)}` }, 'Open de 2D-tekening in de IFCCAD-viewer'))),
       el('section', {}, el('h2', {}, 'Herkomst'),
         el('dl', { class: 'origin' },
-          el('dt', {}, 'Versie'), el('dd', {}, `${family.identity.version} (proef)`),
+          el('dt', {}, 'Versie'), el('dd', {}, family.identity.version),
           ...(family.identity.lod ? [el('dt', {}, 'Detailniveau'), el('dd', {}, `LOD ${family.identity.lod}`)] : []),
           ...(item.suppliers?.length ? [el('dt', {}, 'Fabrikant / leverancier'), el('dd', {}, ...item.suppliers.flatMap((n, i) => [i ? ', ' : null, supplierLink(list, n)]))] : []),
           el('dt', {}, 'Bron'), el('dd', {}, provenance.source),
@@ -826,6 +828,9 @@ async function supplierPage(list, id) {
 const siteOf = ({ url }) => link(url, new URL(url).hostname.replace(/^www\./, ''));
 const LOGOS = 'Logo’s en merknamen zijn van de fabrikanten zelf en vallen niet onder CC BY 4.0.';
 
+/** The way in for a maker that wants its products in the library. */
+const SUBMIT = () => el('p', { class: 'submit-line' }, el('span', {}, 'Fabrikant of leverancier?'), el('a', { class: 'button', href: 'submit/' }, 'Producten aanleveren'));
+
 /** How many sizes of a component come from this supplier. */
 const sizesOf = (item, name) => item.types.filter((t) => !t.supplier || t.supplier === name).length;
 /** The suppliers with something in the ticked fields. */
@@ -844,6 +849,7 @@ function suppliersPage(list) {
     el('a', { class: 'back', href: '#/' }, 'Naar het begin'),
     el('h1', {}, 'Fabrikanten / leveranciers'),
     el('p', { class: 'intro' }, 'Fabrikanten en leveranciers van wie producten in de bibliotheek staan.'),
+    SUBMIT(),
     sectorBar(fill),
     makers,
     el('p', { class: 'small intro' }, LOGOS),

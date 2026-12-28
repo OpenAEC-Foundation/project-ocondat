@@ -1,14 +1,16 @@
-// Nuts, bolts, cast-in items and the products of Duco: closed bodies, codes and one name per material.
+// Nuts, bolts, cast-in items and the products of Duco and Storax: closed bodies, codes and one name per material.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { readFamily, resolve } from '../src/engine.mjs';
+import { NODE_TYPES, readFamily, resolve } from '../src/engine.mjs';
 import { meshOf } from '../src/geometry.mjs';
 import { classify } from '../src/classes.mjs';
 import { DOUBLES } from '../src/materials.mjs';
 import { FAMILIES as FASTENERS } from '../import-fasteners.mjs';
 import { FAMILIES as CAST_IN } from '../import-cast-in.mjs';
 import { FAMILIES as DUCO } from '../import-duco.mjs';
+import { FAMILIES as LOUVRES } from '../import-storax.mjs';
+import { FAMILIES as HATCHES } from '../import-storax-building.mjs';
 
 const root = new URL('../../../library/nl/', import.meta.url);
 const read = (f) => readFamily(JSON.parse(readFileSync(new URL(`${f.folder}/${f.id}/family.ifcx`, root))));
@@ -25,7 +27,7 @@ test('a hexagon nut has its width across the flats and rounded corners', () => {
 });
 
 test('the first size of every new component has closed solids', () => {
-  for (const f of [...FASTENERS, ...CAST_IN, ...DUCO]) {
+  for (const f of [...FASTENERS, ...CAST_IN, ...DUCO, ...LOUVRES, ...HATCHES]) {
     const family = read(f);
     const { solids } = resolve(family, `${family.path}/types/${family.types[0].id}`);
     assert.ok(solids.length > 0, f.id);
@@ -53,4 +55,15 @@ test('no component uses a second name for a material', () => {
     let text; try { text = readFileSync(new URL(`${folder}/${id}/family.ifcx`, root), 'utf8'); } catch { continue; }
     for (const [, name] of text.matchAll(/"material": ?"([^"]+)"/g)) assert.ok(!DOUBLES.has(name), `${id}: ${name}`);
   }
+});
+
+test('a drawn section turns and moves, and a type without that section is refused', () => {
+  const family = read(LOUVRES.find((f) => f.id === 'storax-lamellenwand'));
+  const type = family.types[0];
+  const run = NODE_TYPES['typeProfile@1'].run;
+  const [name, loops] = [type.shape.profiles[0].name, type.shape.profiles[0].loops];
+  const [[y, z]] = loops[0];
+  const [[at]] = run({ name, angle: 90, dy: 10, dz: 5 }, 'n', type).profile;
+  assert.ok(Math.abs(at[0] - (10 - z)) < 1e-9 && Math.abs(at[1] - (5 + y)) < 1e-9);
+  assert.throws(() => run({ name: 'x' }, 'n', type), /no section "x"/);
 });

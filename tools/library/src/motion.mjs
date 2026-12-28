@@ -167,7 +167,7 @@ export function bodyNodes(root, solids, { joints = [], links = [] }, about) {
     } else {
       nodes.push({ path: `${path}/shape`, attributes: { ...about(solid), ...mesh } });
       places.forEach((place, i) => {
-        nodes.push({ path: `${path}/${i + 1}`, inherits: { shape: `${path}/shape` }, attributes: { 'usd::xformop': transformOf(place) } });
+        nodes.push({ path: `${path}/${i + 1}`, children: { shape: `${path}/shape` }, attributes: { 'usd::xformop': transformOf(place) } });
         children.get(body)[`${solid.id}-at-${i + 1}`] = `${path}/${i + 1}`;
       });
     }

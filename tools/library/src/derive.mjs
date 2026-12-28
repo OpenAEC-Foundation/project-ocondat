@@ -24,7 +24,8 @@ function keep(folder, key, made) {
     if (made[name] === undefined) continue;
     const path = join(folder, `${key}.${name}`);
     writeFileSync(`${path}.${process.pid}`, made[name]);
-    renameSync(`${path}.${process.pid}`, path);
+    // Two processes can make the same result at once, and Windows refuses to replace a file that is being read.
+    try { renameSync(`${path}.${process.pid}`, path); } catch (e) { rmSync(`${path}.${process.pid}`, { force: true }); if (!existsSync(path)) throw e; }
   }
 }
 

@@ -10,7 +10,9 @@ import { motionProblems } from './motion.mjs';
 
 const UNITS = new Set(['mm', 'deg', '%', 'kg', 'm', 'mm2', 'm2', 'm3', 'kg/m', 'kg/m2', 'kg/m3', 'cm2/m', 'cm3/m', 'cm4/m', 'kN/m', '1',
   // Of installations: flow, content, power, current, pressure and time.
-  'cm2', 'm3/h', 'l', 't', 'W', 'kW', 'Wp', 'kVA', 'kvar', 'kWh', 'MWh', 'A', 'mA', 'Ah', 'kV', 'bar', 'Pa', 'Nm', '°C', 'h']);
+  'cm2', 'm3/h', 'l', 't', 'W', 'kW', 'Wp', 'kVA', 'kvar', 'kWh', 'MWh', 'A', 'mA', 'Ah', 'kV', 'bar', 'Pa', 'Nm', '°C', 'h', 'min',
+  // Of insulation: thermal resistance.
+  'm2K/W']);
 
 export function checkFamily(family, document, materials) {
   const problems = [];

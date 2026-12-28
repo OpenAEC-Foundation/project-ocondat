@@ -75,12 +75,13 @@ test('the tree of nodes that leaves the library is the same model, and its joint
   const { nodes, children } = bodyNodes('/crane', solids, motionOf(family, path, set), (solid) => ({ id: solid.id }));
   const byPath = new Map([...nodes, { path: '/crane', children }].map((n) => [n.path, n]));
   assert.equal(byPath.size, nodes.length + 1, 'every path is there once');
+  assert.ok(nodes.every((n) => !n.inherits), 'a shape that is used again is a child of each place');
   // A viewer multiplies a row of four with the matrix of the node, then with that of the node above it.
   const times = ([x, y, z], m) => [0, 1, 2].map((k) => x * m[0][k] + y * m[1][k] + z * m[2][k] + m[3][k]);
   const found = new Map();
   const walk = (node, above) => {
     const matrices = [node.attributes?.['usd::xformop']?.transform, ...above].filter(Boolean);
-    const from = node.inherits ? byPath.get(node.inherits.shape) : node;
+    const from = node;
     const mesh = from.attributes?.['usd::usdgeom::mesh'];
     if (mesh) found.set(from.attributes.id, [...(found.get(from.attributes.id) ?? []), ...mesh.points.map((p) => matrices.reduce(times, p))]);
     for (const child of Object.values(node.children ?? {})) walk(byPath.get(child), matrices);

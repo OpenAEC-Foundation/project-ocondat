@@ -202,6 +202,18 @@ export const NODE_TYPES = {
       };
     },
   },
+  // One of the sections that a type carries under a name, turned over `angle` degrees and then moved: a
+  // blade, its holder and its carrier are drawn out and repeated each in their own way.
+  'typeProfile@1': {
+    inputs: { name: 'text' },
+    optional: numbers('angle', 'dy', 'dz'),
+    run: ({ name, angle = 0, dy = 0, dz = 0 }, id, type) => {
+      const loops = type.shape?.profiles?.find((p) => p.name === name)?.loops;
+      if (!loops) throw new Error(`Node "${id}": this type has no section "${name}"`);
+      const [c, s] = [Math.cos((angle * Math.PI) / 180), Math.sin((angle * Math.PI) / 180)];
+      return { profile: loops.map((loop) => loop.map(([y, z]) => [y * c - z * s + dy, y * s + z * c + dz, 0])) };
+    },
+  },
   // The plates that a type carries, as a folded or punched article has them: each a thickness over an
   // outline with holes, lying (axis z, outline in x and y), upright (axis y, outline in -x and z) or
   // sideways (no axis, outline in y and z), and turned and moved where it slopes.

@@ -13,7 +13,7 @@ export const PAINTS = {
   glass: ['glas', 0.2, 0.27, 0.3, 1, 'glas-grijs'], seat: ['textiel', 0.16, 0.17, 0.19, 0.08, 'textiel'], tread: ['staal', 0.42, 0.44, 0.46, 0.4, 'tranenplaat-staal'], warn: ['staal', 0.95, 0.74, 0.04, 0.35, 'waarschuwing-geel-zwart'], hazard: ['staal', 0.78, 0.06, 0.05, 0.35, 'waarschuwing-rood-wit'],
   weight: ['staal', 0.2, 0.21, 0.22, 0.45, 'lak-antraciet'], plank: ['hout-loof', 0.45, 0.31, 0.2, 0.2, 'hout-loof'],
 };
-const SHAPELESS = ['outline@1', 'circle@1', 'rectangle@1', 'place@1', 'pose@1'];
+const SHAPELESS = ['outline@1', 'typeProfile@1', 'circle@1', 'rectangle@1', 'place@1', 'pose@1'];
 
 const shorter = (n) => String(Math.abs(n) < 1 && Math.abs(n) >= 0.0001 ? Number(n.toPrecision(4)) : Math.round(n * 100) / 100);
 /** A formula without the noise of worked-out numbers; a factor below one keeps four digits, for it is often times a large size. */

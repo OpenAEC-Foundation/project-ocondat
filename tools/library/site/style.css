@@ -553,3 +553,7 @@ button.node:focus-visible, .linklike:focus-visible { outline: 2px solid #D97706;
 .battens svg { display: block; width: 100%; height: auto; background: var(--sheet); }
 .to-editor { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 14px 0 18px; }
 .to-editor a { font-weight: 600; }
+
+.submit-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 18px 0 22px; }
+.submit-line .button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; font-weight: 600; font-size: 0.95rem; color: #FFF; text-decoration: none; background: var(--forge); border: 2px solid var(--forge); border-radius: 4px; }
+.submit-line .button:hover { background: var(--amber-text); border-color: var(--amber-text); }

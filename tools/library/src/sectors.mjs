@@ -22,7 +22,7 @@ const FAMILIES = [
   [/^nl-(put-beton|straatkolk|trottoirkolk|lichtmast|flens(bocht|-t-stuk|verloop|-y-stuk|kruisstuk|voetbocht))$/, ['infra', 'mep']],
   [/^nl-(afzetpaal-(beton|verzinkbaar)|rolcontainer|spijlenhekwerk|staafmathekwerk|gaashekwerk|rampaal-staal|fietser|wielklem-fiets|bouwhek|slagboom|informatiebord|fietsenrek|fiets|auto|bouwkeet|bouwcontainer|toiletcabine-mobiel|rolsteiger|brandstoftank|heg|struik|boom-(loof|naald)|vlaggenmast)$/, BOTH],
   [/^nl-(bout-moer|doorsteekanker|chemisch-anker|betonschroef|zeskantmoer|(lage|borg|dop|flens|vleugel|verbindings|oog)moer|sluitring|carrosseriering|veerring|draadeind|slotbout|flensbout|bolkopbout|verzonken-binnenzeskantbout|stelschroef|stokschroef|hamerkopbout|oogbout|scharnieroogbout|u-beugel|inslaganker|keilhulsanker|spanwartel|d-sluiting|mantelbuis-wand|muurkraag|sparingsblok|aardpunt)$/, SECTORS],
-  [/^nl-(centraaldoos-instort|rookgasdoorvoer|leidingdoorvoer-dak|toegangspoort-klapdeur|zuurkast|duco-(raamrooster-(glas|brandwerend|kozijn)|gevelrooster|lamellenwand|deurrooster|doorvent))$/, INDOORS],
+  [/^nl-(centraaldoos-instort|rookgasdoorvoer|leidingdoorvoer-dak|toegangspoort-klapdeur|zuurkast|duco-(raamrooster-(glas|brandwerend|kozijn)|gevelrooster|lamellenwand|deurrooster|doorvent)|storax-(lamel|lamelhouder|draagprofiel|lamellenwand|lamellenwand-akoestisch|(muur|kozijn|deur)?rooster(-[a-z]+)?|muurrooster-[a-z]+|dakkap))$/, INDOORS],
   [/^nl-(liftkooi|liftdeur|roltrap|plateaulift|traplift)$/, INDOORS],
 ];
 // Sanitary ware and kitchen equipment are chosen by the architect and connected by the installer.

@@ -1101,6 +1101,40 @@
         }
        }
       },
+      "profiles": {
+        "dataType": "Array",
+        "optional": true,
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "name": {
+                  "dataType": "String"
+                },
+                "loops": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "value": {
+                      "dataType": "Array",
+                      "arrayRestrictions": {
+                        "value": {
+                          "dataType": "Array",
+                          "arrayRestrictions": {
+                            "value": {
+                              "dataType": "Real"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "regions": {
        "dataType": "Array",
        "optional": true,
