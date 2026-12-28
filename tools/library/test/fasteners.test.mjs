@@ -11,6 +11,7 @@ import { FAMILIES as CAST_IN } from '../import-cast-in.mjs';
 import { FAMILIES as DUCO } from '../import-duco.mjs';
 import { FAMILIES as LOUVRES } from '../import-storax.mjs';
 import { FAMILIES as HATCHES } from '../import-storax-building.mjs';
+import { FAMILIES as CRANES } from '../import-abus.mjs';
 
 const root = new URL('../../../library/nl/', import.meta.url);
 const read = (f) => readFamily(JSON.parse(readFileSync(new URL(`${f.folder}/${f.id}/family.ifcx`, root))));
@@ -27,7 +28,7 @@ test('a hexagon nut has its width across the flats and rounded corners', () => {
 });
 
 test('the first size of every new component has closed solids', () => {
-  for (const f of [...FASTENERS, ...CAST_IN, ...DUCO, ...LOUVRES, ...HATCHES]) {
+  for (const f of [...FASTENERS, ...CAST_IN, ...DUCO, ...LOUVRES, ...HATCHES, ...CRANES]) {
     const family = read(f);
     const { solids } = resolve(family, `${family.path}/types/${family.types[0].id}`);
     assert.ok(solids.length > 0, f.id);

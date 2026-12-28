@@ -12,6 +12,7 @@ const KINDS = {
   ventilation: MEP, plumbing: MEP, electrical: MEP, services: MEP,
 };
 const FAMILIES = [
+  [/^nl-(abus-|bovenloopkraan$|zwenkkraan$)/, INDOORS],
   [/^nl-(kelder|hoedligger|funderingsbalk$)/, BUILDING],
   [/^nl-(betonlaag|ballastlaag|aanvulling|stapelblok|betontegel|stelconplaat|trottoirtegel|straatsteen|grasbetontegel|traptrede-beton)$/, BOTH],
   [/^nl-(kokerligger-brug|kokerligger-brug-(twee|drie|vier)cellig|brugligger-(koker|i|u|boog|staal)|brugdekplaat|brugleuning-beton|brug-hout|brugpijler-(hamerstuk|v|kolommen|portaal)|brugjuk|landhoofd|brugoplegging-rubber)$/, INFRA],

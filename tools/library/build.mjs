@@ -14,6 +14,7 @@ import { IFCCAD_ID, SCHEMA_ID, detailDrawing, header, onlySize, readMaterials, s
 import { quantitiesOf } from './src/quantities.mjs';
 import { sectorsOf } from './src/sectors.mjs';
 import { systemOf } from './src/systems.mjs';
+import { GROUPS, SECTOR_GROUPS, groupOf } from './src/groups.mjs';
 import { cadNodes, svgOf } from './src/symbols.mjs';
 import { checkEans, checkFamily, checkIds, checkPaths, checkProducts, checkValues, checkCodes } from './src/validate.mjs';
 
@@ -237,12 +238,14 @@ function writeDist(library, derived, target) {
       ...resolve(family, family.types[0].path).solids.map((s) => s.part?.ifc),
     ].filter(Boolean))];
     const suppliers = [...new Set([...family.types.map((t) => t.product?.manufacturer).filter(Boolean), ...known.filter((s) => s.families.includes(id)).map((s) => s.name)])];
+    const classification = classify(id, family.classification, { category, isPart: family.path.includes('/detailonderdelen/') });
     const item = {
       id,
       path: family.path,
       version,
       category,
       sectors: sectorsOf(id, category, ifcTypes[0]),
+      group: groupOf(id, category, ifcTypes[0], classification.find((c) => c.system.startsWith('NL-SfB'))?.code),
       ...(systemOf(id, category) ? { system: systemOf(id, category) } : {}),
       status,
       license,
@@ -252,7 +255,7 @@ function writeDist(library, derived, target) {
       ...(family.period ? { period: family.period } : {}),
       names: Object.fromEntries(family.names.map((n) => [n.language, n.text])),
       descriptions: Object.fromEntries(family.descriptions.map((n) => [n.language, n.text])),
-      classification: classify(id, family.classification, { category, isPart: family.path.includes('/detailonderdelen/') }),
+      classification,
       ifcTypes,
       ...(suppliers.length ? { suppliers } : {}),
       // With more than one maker in a component, each size names its own.
@@ -322,6 +325,9 @@ function writeDist(library, derived, target) {
       materialValues,
       ...(details.length ? { details, detailViews: views } : {}),
       standards,
+      // The parts of a building and the installations, to filter by; each component has one.
+      groups: GROUPS,
+      sectors: Object.entries(SECTOR_GROUPS).map(([sector, { main, more }]) => ({ code: sector, groups: main, moreGroups: more })),
       codeLists,
       products,
       symbols,
@@ -339,6 +345,7 @@ function writeDist(library, derived, target) {
       family: f.id,
       category: f.category,
       sectors: f.sectors,
+      group: f.group,
       ...(f.system ? { system: f.system } : {}),
       ifc: f.ifcTypes,
       url: `families/${f.id}/${f.version}/types/${t.id}.json`,

@@ -1,4 +1,5 @@
 import { SECTORS, sectorsOf } from '../src/sectors.mjs';
+import { GROUPS, SECTOR_GROUPS, groupOf } from '../src/groups.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -45,7 +46,7 @@ test('library text can only enter the page as text', () => {
 
 test('all content is CC BY 4.0', () => {
   const families = loadLibrary().families.map((f) => f.family);
-  assert.equal(families.length, 3649);
+  assert.equal(families.length, 3662);
   assert.equal(new Set(families.map((f) => f.identity.id)).size, families.length, 'an id is used twice');
   assert.ok(families.every((f) => f.identity.license === 'CC-BY-4.0' && f.identity.licenseStatus === 'final'));
   const hea = (l) => l.families.find((f) => f.family.identity.id === 'hea').family.identity;
@@ -58,6 +59,25 @@ test('every family has a field of work, and an exception names a real family', (
   const of = new Map(families.map((f) => [f.identity.id, sectorsOf(f.identity.id, f.identity.category, f.classification.find((c) => c.system === 'IFC 4.3')?.code)]));
   assert.deepEqual([...of].filter(([, s]) => !s.length || s.some((one) => !SECTORS.includes(one))), []);
   for (const [id, wanted] of Object.entries({ hea: 'building infra', 'nl-kanaalplaatvloer': 'building', 'nl-put-beton': 'infra mep', 'nl-heipaal-vierkant': 'building infra', 'nl-kelderbak': 'building', 'nl-geberit-pe-bocht': 'mep', 'nl-wastafel': 'building mep', 'nl-bout-moer': 'building infra mep', 'nl-vaatwasser': 'building mep', 'nl-stoel': 'building', 'nl-liftkooi': 'building mep' })) assert.equal(of.get(id)?.join(' '), wanted, id);
+});
+
+test('every component has a part of the building, and the filters show it in each of its fields of work', () => {
+  const codes = GROUPS.map((g) => g.code);
+  const shown = (sector) => [...SECTOR_GROUPS[sector].main, ...SECTOR_GROUPS[sector].more];
+  assert.deepEqual(Object.keys(SECTOR_GROUPS), SECTORS);
+  for (const sector of SECTORS) { assert.equal(new Set(shown(sector)).size, shown(sector).length, sector); assert.ok(shown(sector).every((g) => codes.includes(g)), sector); }
+  const used = new Set();
+  const lost = new Set();
+  const of = new Map();
+  for (const { family: { identity: { id, category }, classification } } of loadLibrary().families) {
+    const code = (system) => classification.find((c) => c.system.startsWith(system))?.code;
+    const group = groupOf(id, category, code('IFC'), code('NL-SfB'));
+    of.set(id, group);
+    for (const sector of sectorsOf(id, category, code('IFC'))) { used.add(`${sector} ${group}`); if (!shown(sector).includes(group)) lost.add(`${id}: ${sector} ${group}`); }
+  }
+  assert.deepEqual([...lost], []);
+  assert.deepEqual(SECTORS.flatMap((s) => shown(s).map((g) => `${s} ${g}`)).filter((pair) => !used.has(pair)), [], 'a filter without components');
+  for (const [id, wanted] of Object.entries({ hea: 'structure', 'nl-kanaalplaatvloer': 'floor', 'nl-put-beton': 'sewer', 'nl-heipaal-vierkant': 'foundation', 'nl-wastafel': 'sanitary', 'nl-abus-bovenloopkraan-enkelligger': 'transport' })) assert.equal(of.get(id), wanted, id);
 });
 
 test('the API has a search index and one endpoint per size', async () => {
