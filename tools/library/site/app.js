@@ -188,8 +188,8 @@ async function home(list) {
   };
   const front = el('div', { class: 'hero-picture' });
   app.replaceChildren(
-    el('h1', {}, 'Bibliotheek voor de bouw'),
-    el('p', { class: 'intro' }, 'Kies waar je heen wilt. Alles is open. Elk onderdeel is te downloaden als IFCX, DWG, PDF, SVG en voor SketchUp.'),
+    el('h1', {}, 'OpenAEC Library'),
+    el('p', { class: 'intro' }, 'De open bibliotheek voor de bouw, nu met onderdelen voor Nederland. Elk onderdeel is te downloaden als IFCX, IFC, DWG, DXF, PDF, SVG en voor SketchUp.'),
     sectorBar(recount),
     systems,
     front,
@@ -256,7 +256,7 @@ async function home(list) {
     ]),
   );
   recount();
-  document.title = 'Library | OpenAEC';
+  document.title = 'OpenAEC Library';
   // A picture is made when its tile comes into sight.
   const solidsOf = async (id) => { const family = await loadFamily(list.families.find((f) => f.id === id)); return shortBody(family, previewOf(family)); };
   const about = { list, materials, hatches, solidsOf };
@@ -413,7 +413,7 @@ async function overview(list, chosen, system = '') {
     el('p', { class: 'small intro' }, `Uitgave ${list.edition}. `, el('a', { href: `${API}index.json` }, 'API voor programma’s')),
   );
   pictures();
-  document.title = 'Library | OpenAEC';
+  document.title = 'OpenAEC Library';
 }
 
 function explain(error, family) {

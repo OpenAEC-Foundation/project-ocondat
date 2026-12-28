@@ -21,14 +21,30 @@ const STYLE = `<link rel="stylesheet" href="/shared/style.css?v=${version('style
 const target = join(website, 'library');
 rmSync(target, { recursive: true, force: true });
 cpSync(source, target, { recursive: true });
-for (const page of ['index.html', join('api', 'index.html'), join('cad', 'index.html'), join('standards', 'index.html'), join('symbols', 'index.html'), join('materials', 'index.html'), join('generator', 'index.html'), join('values', 'index.html'), join('co2', 'index.html'), join('techniques', 'index.html'), join('specifications', 'index.html'), join('norms', 'index.html'), join('connections', 'index.html')]) {
-  const file = join(target, page);
+const attr = (text) => text.replace(/&(?!amp;)/g, '&amp;').replace(/"/g, '&quot;');
+/** What a search engine and a shared link need: the address of the page itself, its title and its description. */
+const headOf = (html, address) => {
+  const title = attr(html.match(/<title>(.*?)<\/title>/)[1]);
+  const text = html.match(/<meta name="description" content="([^"]*)">/)[1];
+  return [
+    `<link rel="canonical" href="${address}">`,
+    '<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly site overview">',
+    '<link rel="alternate" type="application/json" href="/api/tools.json" title="Machine-readable tools catalog">',
+    '<meta property="og:type" content="website">', '<meta property="og:site_name" content="OpenAEC Foundation">',
+    `<meta property="og:title" content="${title}">`, `<meta property="og:description" content="${text}">`, `<meta property="og:url" content="${address}">`,
+    '<meta name="twitter:card" content="summary">', `<meta name="twitter:title" content="${title}">`, `<meta name="twitter:description" content="${text}">`,
+  ].map((line) => `\n  ${line}`).join('');
+};
+const PAGES = ['', 'api', 'cad', 'codes', 'co2', 'connections', 'generator', 'lift-plan', 'materials', 'norms', 'specifications', 'standards', 'symbols', 'system-editor', 'techniques', 'values'];
+for (const page of PAGES) {
+  const file = join(target, page, 'index.html');
   const html = readFileSync(file, 'utf8');
   const patched = html
     .replace(/<header class="bar">[\s\S]*?<\/header>/, NAV)
     .replace(/(<link rel="stylesheet" href="(?:\.\.\/)?style\.css">)/, `${STYLE}$1`)
-    .replace('<body>', '<body class="website">');
-  if (patched === html) throw new Error(`${page}: nothing to replace`);
+    .replace(/<body(?: class="([^"]*)")?>/, (_, own) => `<body class="${own ? `${own} ` : ''}website">`)
+    .replace(/<meta name="description" content="[^"]*">/, (line) => `${line}${headOf(html, `https://open-aec.com/library/${page ? `${page}/` : ''}`)}`);
+  for (const needed of ['id="shared-nav"', '/shared/style.css', 'website">', 'rel="canonical"']) if (!patched.includes(needed)) throw new Error(`${page || 'index'}: ${needed} is missing`);
   writeFileSync(file, patched);
 }
 console.log(`Library copied to ${target}`);

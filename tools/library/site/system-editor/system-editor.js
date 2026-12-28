@@ -485,7 +485,7 @@ async function start() {
       if (p.kind === 'boolean') state.values[p.name] = given === 'true';
       else if (p.kind === 'choice') { if (p.choices.includes(given)) state.values[p.name] = given; } else if (Number.isFinite(Number(given))) state.values[p.name] = Number(given);
     }
-    document.title = `${named(family.names)} | ${tr('Systeemeditor')} | OpenAEC`;
+    document.title = `${named(family.names)} | ${tr('Systeemeditor')} | OpenAEC Library`;
     made = null;
     state.hole = null;
     showViews();
