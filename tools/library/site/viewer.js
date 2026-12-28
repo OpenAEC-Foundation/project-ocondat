@@ -320,7 +320,7 @@ export function viewer(canvas, size = [0, 0], from = start.turn) {
   }
 
   /** Where a point of the model lies on the canvas, in its pixels. */
-  const spot = (point) => {
+  const place = (point) => {
     const [width, height] = [canvas.clientWidth, canvas.clientHeight];
     const [px, py, pz] = point.map((v, i) => v - centre[i]);
     const [ca, sa, cb, sb] = [Math.cos(turn[0]), Math.sin(turn[0]), Math.cos(turn[1]), Math.sin(turn[1])];
@@ -522,7 +522,7 @@ export function viewer(canvas, size = [0, 0], from = start.turn) {
     else reset();
   });
   new ResizeObserver(draw).observe(canvas);
-  return { show, zoomBy, reset, section, inside, extent, at, place: spot, follow, rotate, turnTo, camera, aim };
+  return { show, zoomBy, reset, section, inside, extent, at, place, follow, rotate, turnTo, camera, aim };
 }
 
 /** Pictures of models: one hidden viewer draws them all, since a page can hold only a few. */
