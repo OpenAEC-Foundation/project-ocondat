@@ -203,7 +203,7 @@ dl.origin dd { text-align: left; }
 
 /* Inside the website: the shared stylesheet sets its own type and spacing. */
 body.website { background: var(--ground); }
-body.website main { padding-top: clamp(28px, 5vw, 56px); }
+body.website main { width: 100%; min-width: 0; padding-top: clamp(28px, 5vw, 56px); }
 body.website h1, body.website h2 { color: var(--ink); }
 body.website p { max-width: none; }
 body.website .intro { max-width: 62ch; }
@@ -493,6 +493,8 @@ button.node:focus-visible, .linklike:focus-visible { outline: 2px solid #D97706;
 .maker:not(.tile) .result { position: sticky; top: 12px; }
 .maker:not(.tile) .plate .mark { height: min(400px, 52vh); }
 .values { display: grid; gap: 12px; margin-top: 16px; }
+/* A page of values is no wider than the screen; its tables scroll. */
+main.values { grid-template-columns: minmax(0, 1fr); }
 .values label { display: grid; gap: 4px; font-size: 0.88rem; font-weight: 500; }
 .values label small { color: #5C5C66; font-weight: 400; }
 .values input:not([type="checkbox"]), .values select { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; font: inherit; background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; }
@@ -557,3 +559,4 @@ button.node:focus-visible, .linklike:focus-visible { outline: 2px solid #D97706;
 .submit-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 18px 0 22px; }
 .submit-line .button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; font-weight: 600; font-size: 0.95rem; color: #FFF; text-decoration: none; background: var(--forge); border: 2px solid var(--forge); border-radius: 4px; }
 .submit-line .button:hover { background: var(--amber-text); border-color: var(--amber-text); }
+@media (max-width: 640px) { .formula-card .reference, .sources a { white-space: normal; overflow-wrap: anywhere; } }
