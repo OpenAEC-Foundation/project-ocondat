@@ -28,3 +28,12 @@ test('mistakes are errors', () => {
   const wrong = ['1/0', 'nope', 'a.constructor', 'constructor(1)', 'toString(1)', '2 +', '(1', '1 2', 'sqrt(-1)', 'if(1,2,3)', 'min()', '', '"a"'];
   for (const text of wrong) assert.throws(() => evaluate(text, () => undefined), /Formula/, text);
 });
+
+test('a choice is compared with text between quotes', () => {
+  const look = (name) => ({ vorm: 'rond' })[name];
+  assert.equal(evaluate("if(vorm == 'rond', 1, 2)", look), 1);
+  assert.equal(evaluate("vorm != 'rond'", look), false);
+  assert.deepEqual(references("vorm == 'rond'"), ['vorm']);
+  assert.throws(() => evaluate("'rond' + 1"), /needs a finite number/);
+  assert.throws(() => evaluate("vorm == 'rond", look), /unexpected character/);
+});

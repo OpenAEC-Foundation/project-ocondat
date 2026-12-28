@@ -3,6 +3,29 @@
 import { basename } from 'node:path';
 
 const OWNERS = {
+  'import-renew-services.mjs': [
+    'patchkast', 'netwerkswitch', 'camera', 'intercom', 'kaartlezer', 'deurbel', 'sirene', 'bewegingsmelder-plafond', 'sleutelkluis',
+    'kleefmagneet', 'vlammelder', 'lijnrookmelder', 'sprinkler-hangend', 'sprinkler-staand', 'meterkast', 'thermostaat', 'wandlamp-uplight',
+    'mv-box', 'brandslanghaspelkast', 'luchtbehandelingskast', 'luchtbehandelingskast-modulair', 'plafondventilator', 'luchtgordijn',
+    'ventilatorconvector', 'membraanexpansievat', 'expansievat', 'centrifugaalpomp', 'inlinepomp',
+  ],
+  'import-renew-stairs-roofs.mjs': [
+    'trap-hout', 'betontrap', 'spiltrap', 'vlizotrap', 'ladder', 'trapleuning', 'kapspant', 'nokvorst', 'daktrim', 'loodslabbe',
+    'dakkapel-plat', 'dakkapel-aangekapt', 'dakkapel-zadeldak', 'hellingbaan',
+  ],
+  'import-renew-interior.mjs': [
+    'bureau-hoek', 'studiecel', 'bibliotheekstelling', 'legkast', 'legkast-dicht', 'boekenkast', 'kledingkast', 'salontafel', 'balie',
+    'inbouwhaard', 'schoolbord', 'spreekgestoelte', 'kassameubel', 'ligstoel', 'rolcontainer', 'eenpersoonsbed', 'tweepersoonsbed',
+    'loopband', 'hometrainer', 'spiegel-ovaal', 'wastafel', 'toilet-staand', 'wandcloset', 'gevelkraan',
+  ],
+  'import-renew-openings.mjs': [
+    'schuifpui', 'draaikiepraam', 'raam-met-roeden', 'vast-kozijn', 'stelkozijn', 'platdakraam', 'lichtkoepel-piramide', 'dakraam-hout',
+    'zonnescherm-screen', 'rolluik', 'sectionaaldeur', 'roldeur',
+  ],
+  'import-renew-outdoor.mjs': [
+    'brievenbus', 'informatiebord', 'basketbalpaal', 'haltepaal', 'parkeerautomaat', 'straatkast', 'schommel', 'bouwkeet',
+    'carport', 'serre', 'pergola', 'tuinhuis', 'brugleuning-beton', 'toiletcabine-mobiel', 'traphekje',
+  ],
   'import-transport.mjs': [
     'roltrap', 'traplift', 'plateaulift', 'dockleveller', 'liftkooi',
   ],

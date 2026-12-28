@@ -468,7 +468,7 @@ const fence = better('landschap/schutting', {
       shown('onderplaten-aan', 'od', set('onderplaten', { countX: 'n', stepX: 'a' }, box('onderplaat', [36, 'a - 36'], [-18, 18], [-150, 48], PREFAB))),
       shown('deklat-aan', 'dl', sideways('deklat', [[[37, 'h'], ['100 + tp', 'h'], ['100 + tp', 'h + 18'], [68, 'h + 28'], [37, 'h + 22']]], 0, 'n * a', 'hout'))];
   })(),
-  colours: { paal: [0.5, 0.36, 0.23, 0.9], regel: [0.52, 0.38, 0.24, 0.9], plank: [0.6, 0.43, 0.27, 0.9], deklat: [0.56, 0.4, 0.25, 0.9], schoor: [0.5, 0.36, 0.23, 0.9] },
+  colours: { paal: [0.5, 0.36, 0.23, 0.1], regel: [0.52, 0.38, 0.24, 0.1], plank: [0.6, 0.43, 0.27, 0.1], deklat: [0.56, 0.4, 0.25, 0.1], schoor: [0.5, 0.36, 0.23, 0.1] },
   note: 'De maten zijn gangbare maten en aangenomen; kijk voor een bestelling bij de leverancier. De paalkappen, de betonvoeten, de onderplaat en de schoren zijn een eigen voorbeeld.' });
 const deck = better('landschap/vlonder', {
   parameters: [no('gr', 'gr', 'Gegroefde planken', 'Grooved boards'), no('td', 'td', 'Tegels onder de regels', 'Tiles under the joists'), no('rb', 'rb', 'Randplanken', 'Edge boards')],
@@ -484,7 +484,7 @@ const deck = better('landschap/vlonder', {
         set('schroeven', { countX: n, stepX: gap, dx: 30, countY: 2, stepY: `0.72 * ${w}`, dy: `vg / 2 + 0.14 * ${w}` }, rods('schroef', [[[0, 0, `${top} - 1`], [0, 0, `${top} + 0.4`]]], 8, RVS, 5))),
       shown('randplanken', 'rb', box('randplank-voor', ['-tp', 'L + tp'], ['-tp', 0], [0, top], 'hout'), box('randplank-achter', ['-tp', 'L + tp'], ['B', 'B + tp'], [0, top], 'hout'), both((q, i) => box(`randplank-zij-${i + 1}`, q > 0 ? ['L', 'L + tp'] : ['-tp', 0], [0, 'B'], [0, top], 'hout')))];
   })(),
-  colours: { plank: [0.6, 0.43, 0.27, 0.9], 'plank-glad': [0.6, 0.43, 0.27, 0.9], regel: [0.45, 0.33, 0.21, 0.9], 'randplank-voor': [0.55, 0.39, 0.24, 0.9], 'randplank-achter': [0.55, 0.39, 0.24, 0.9], 'randplank-zij': [0.55, 0.39, 0.24, 0.9] },
+  colours: { plank: [0.6, 0.43, 0.27, 0.1], 'plank-glad': [0.6, 0.43, 0.27, 0.1], regel: [0.45, 0.33, 0.21, 0.1], 'randplank-voor': [0.55, 0.39, 0.24, 0.1], 'randplank-achter': [0.55, 0.39, 0.24, 0.1], 'randplank-zij': [0.55, 0.39, 0.24, 0.1] },
   note: 'De maten zijn gangbare maten en aangenomen; kijk voor een bestelling bij de leverancier. De plank past zich iets aan, zodat er hele planken op de breedte passen. De groeven, de tegels en de randplanken zijn een eigen voorbeeld.' });
 
 // --- Street -------------------------------------------------------------------------------------

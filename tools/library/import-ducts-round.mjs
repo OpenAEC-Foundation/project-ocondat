@@ -29,24 +29,24 @@ const depth = (d) => `if(${d} > 630, 100, if(${d} > 315, 60, 40))`;
 /** A part with this material takes the material and the colour of the type. */
 const M = '$finish';
 const FINISHES = {
-  verzinkt: { material: 'staal-thermisch-verzinkt', colour: [0.68, 0.7, 0.71, 0.4], nl: 'verzinkt', en: 'galvanised' },
-  rvs: { material: 'staal-rvs', colour: [0.8, 0.82, 0.84, 0.2], nl: 'RVS', en: 'stainless steel' },
-  aluminium: { material: 'metaal-aluminium', colour: [0.82, 0.84, 0.86, 0.3], nl: 'aluminium', en: 'aluminium' },
-  zwart: { material: 'staal-gelakt', colour: [0.07, 0.07, 0.075, 0.45], nl: 'zwart', en: 'black' },
-  wit: { material: 'staal-gelakt', colour: [0.92, 0.92, 0.91, 0.4], nl: 'wit', en: 'white' },
+  verzinkt: { material: 'staal-thermisch-verzinkt', colour: [0.68, 0.7, 0.71, 0.6], nl: 'verzinkt', en: 'galvanised' },
+  rvs: { material: 'staal-rvs', colour: [0.8, 0.82, 0.84, 0.8], nl: 'RVS', en: 'stainless steel' },
+  aluminium: { material: 'metaal-aluminium', colour: [0.82, 0.84, 0.86, 0.7], nl: 'aluminium', en: 'aluminium' },
+  zwart: { material: 'staal-gelakt', colour: [0.07, 0.07, 0.075, 0.55], nl: 'zwart', en: 'black' },
+  wit: { material: 'staal-gelakt', colour: [0.92, 0.92, 0.91, 0.6], nl: 'wit', en: 'white' },
   pp: { material: 'kunststof-polypropeen', colour: [0.62, 0.62, 0.58, 0.5], nl: 'PP grijs', en: 'grey PP' },
   ppel: { material: 'kunststof-polypropeen', colour: [0.09, 0.09, 0.095, 0.5], nl: 'PP-el zwart, geleidend', en: 'black conductive PP' },
-  pvc: { material: 'kunststof-pvc-hard', colour: [0.33, 0.35, 0.37, 0.4], nl: 'PVC-U donkergrijs', en: 'dark grey PVC-U' },
+  pvc: { material: 'kunststof-pvc-hard', colour: [0.33, 0.35, 0.37, 0.6], nl: 'PVC-U donkergrijs', en: 'dark grey PVC-U' },
   hdpezwart: { material: 'kunststof-pe', colour: [0.08, 0.08, 0.085, 0.5], nl: 'zwart', en: 'black' },
   hdpeblauw: { material: 'kunststof-pe', colour: [0.13, 0.33, 0.62, 0.5], nl: 'blauw', en: 'blue' },
   hdpewit: { material: 'kunststof-pe', colour: [0.9, 0.91, 0.9, 0.5], nl: 'wit', en: 'white' },
-  doekwit: { material: 'textiel', colour: [0.92, 0.92, 0.9, 0.95], nl: 'wit doek', en: 'white fabric' },
-  doekgrijs: { material: 'textiel', colour: [0.5, 0.52, 0.54, 0.95], nl: 'grijs doek', en: 'grey fabric' },
-  doekblauw: { material: 'textiel', colour: [0.12, 0.27, 0.52, 0.95], nl: 'blauw doek', en: 'blue fabric' },
-  doekzwart: { material: 'textiel', colour: [0.07, 0.07, 0.075, 0.95], nl: 'zwart doek', en: 'black fabric' },
+  doekwit: { material: 'textiel', colour: [0.92, 0.92, 0.9, 0.05], nl: 'wit doek', en: 'white fabric' },
+  doekgrijs: { material: 'textiel', colour: [0.5, 0.52, 0.54, 0.05], nl: 'grijs doek', en: 'grey fabric' },
+  doekblauw: { material: 'textiel', colour: [0.12, 0.27, 0.52, 0.05], nl: 'blauw doek', en: 'blue fabric' },
+  doekzwart: { material: 'textiel', colour: [0.07, 0.07, 0.075, 0.05], nl: 'zwart doek', en: 'black fabric' },
 };
 /** Paints that are only used here: material and colour. */
-const PAINT = { wool: ['isolatie-steenwol', 0.76, 0.68, 0.45, 0.95], foil: ['metaal-aluminium', 0.9, 0.91, 0.92, 0.2], foam: ['kunststof', 0.13, 0.13, 0.14, 0.9], foampale: ['kunststof', 0.28, 0.29, 0.31, 0.9], hole: ['kunststof', 0.02, 0.02, 0.02, 0.9] };
+const PAINT = { wool: ['isolatie-steenwol', 0.76, 0.68, 0.45, 0.05], foil: ['metaal-aluminium', 0.9, 0.91, 0.92, 0.8], foam: ['kunststof', 0.13, 0.13, 0.14, 0.1], foampale: ['kunststof', 0.28, 0.29, 0.31, 0.1], hole: ['kunststof', 0.02, 0.02, 0.02, 0.1] };
 const OWN = { name: 'OpenAEC', consulted: READ, use: 'Eigen maten als voorbeeld' };
 
 /** A type in a finish. `extra` holds words of its own that go into the name. */

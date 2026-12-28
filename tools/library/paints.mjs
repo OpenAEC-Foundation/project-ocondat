@@ -5,14 +5,14 @@ import { both, make, range } from './import-loose-building.mjs';
 import { type } from './import-library-parts.mjs';
 import { post, soft } from './shapes.mjs';
 
-/** Material, colour and roughness. */
+/** Material, colour and how much it shines. */
 const PAINTS = {
-  oak: ['hout', 0.66, 0.49, 0.3, 0.6], walnut: ['hout', 0.33, 0.21, 0.13, 0.55], pine: ['hout-vuren', 0.8, 0.63, 0.41, 0.7], ply: ['hout-plaatmateriaal-multiplex', 0.74, 0.58, 0.38, 0.6],
-  white: ['generiek', 0.93, 0.93, 0.92, 0.4], cream: ['generiek', 0.86, 0.82, 0.74, 0.7], pale: ['generiek', 0.8, 0.81, 0.8, 0.5], grey: ['generiek', 0.5, 0.52, 0.54, 0.5], dark: ['generiek', 0.17, 0.18, 0.2, 0.5], black: ['generiek', 0.05, 0.05, 0.055, 0.35],
-  cloth: ['generiek', 0.42, 0.46, 0.5, 0.95], sand: ['generiek', 0.72, 0.65, 0.54, 0.95], navy: ['generiek', 0.14, 0.21, 0.33, 0.95], moss: ['generiek', 0.32, 0.38, 0.27, 0.95], hide: ['generiek', 0.36, 0.2, 0.12, 0.5], teal: ['generiek', 0.12, 0.42, 0.43, 0.7],
-  red: ['generiek', 0.72, 0.1, 0.08, 0.45], blue: ['generiek', 0.1, 0.27, 0.5, 0.45], green: ['generiek', 0.16, 0.42, 0.25, 0.5], yellow: ['generiek', 0.94, 0.7, 0.08, 0.45], orange: ['generiek', 0.9, 0.4, 0.07, 0.45], skin: ['generiek', 0.72, 0.68, 0.64, 0.8],
-  steel: ['staal', 0.6, 0.62, 0.65, 0.35], coated: ['staal', 0.15, 0.16, 0.18, 0.45], enamel: ['staal', 0.9, 0.9, 0.89, 0.35], iron: ['staal-gietijzer', 0.1, 0.1, 0.105, 0.6], chrome: ['staal-rvs', 0.83, 0.85, 0.87, 0.15], zinc: ['staal-thermisch-verzinkt', 0.68, 0.7, 0.71, 0.45], alu: ['metaal-aluminium', 0.77, 0.79, 0.81, 0.35], brass: ['metaal-messing', 0.78, 0.6, 0.27, 0.3],
-  glass: ['glas', 0.62, 0.76, 0.8, 0.05], pane: ['glas', 0.1, 0.15, 0.19, 0.08], lit: ['glas', 0.98, 0.95, 0.84, 0.2], water: ['generiek', 0.2, 0.52, 0.66, 0.08], rubber: ['epdm', 0.06, 0.06, 0.065, 0.85], china: ['keramiek', 0.95, 0.95, 0.94, 0.15], stone: ['beton', 0.62, 0.61, 0.58, 0.85], cast: ['beton-prefab', 0.7, 0.69, 0.66, 0.8], leaf: ['beplanting', 0.2, 0.4, 0.17, 0.85],
+  oak: ['hout', 0.66, 0.49, 0.3, 0.4], walnut: ['hout', 0.33, 0.21, 0.13, 0.45], pine: ['hout-vuren', 0.8, 0.63, 0.41, 0.3], ply: ['hout-plaatmateriaal-multiplex', 0.74, 0.58, 0.38, 0.4],
+  white: ['generiek', 0.93, 0.93, 0.92, 0.6], cream: ['generiek', 0.86, 0.82, 0.74, 0.3], pale: ['generiek', 0.8, 0.81, 0.8, 0.5], grey: ['generiek', 0.5, 0.52, 0.54, 0.5], dark: ['generiek', 0.17, 0.18, 0.2, 0.5], black: ['generiek', 0.05, 0.05, 0.055, 0.65],
+  cloth: ['generiek', 0.42, 0.46, 0.5, 0.05], sand: ['generiek', 0.72, 0.65, 0.54, 0.05], navy: ['generiek', 0.14, 0.21, 0.33, 0.05], moss: ['generiek', 0.32, 0.38, 0.27, 0.05], hide: ['generiek', 0.36, 0.2, 0.12, 0.5], teal: ['generiek', 0.12, 0.42, 0.43, 0.3],
+  red: ['generiek', 0.72, 0.1, 0.08, 0.55], blue: ['generiek', 0.1, 0.27, 0.5, 0.55], green: ['generiek', 0.16, 0.42, 0.25, 0.5], yellow: ['generiek', 0.94, 0.7, 0.08, 0.55], orange: ['generiek', 0.9, 0.4, 0.07, 0.55], skin: ['generiek', 0.72, 0.68, 0.64, 0.2],
+  steel: ['staal', 0.6, 0.62, 0.65, 0.65], coated: ['staal', 0.15, 0.16, 0.18, 0.55], enamel: ['staal', 0.9, 0.9, 0.89, 0.65], iron: ['staal-gietijzer', 0.1, 0.1, 0.105, 0.4], chrome: ['staal-rvs', 0.83, 0.85, 0.87, 0.85], zinc: ['staal-thermisch-verzinkt', 0.68, 0.7, 0.71, 0.55], alu: ['metaal-aluminium', 0.77, 0.79, 0.81, 0.65], brass: ['metaal-messing', 0.78, 0.6, 0.27, 0.7],
+  glass: ['glas', 0.62, 0.76, 0.8, 0.95], pane: ['glas', 0.1, 0.15, 0.19, 0.92], lit: ['glas', 0.98, 0.95, 0.84, 0.8], water: ['generiek', 0.2, 0.52, 0.66, 0.92], rubber: ['epdm', 0.06, 0.06, 0.065, 0.15], china: ['keramiek', 0.95, 0.95, 0.94, 0.85], stone: ['beton', 0.62, 0.61, 0.58, 0.15], cast: ['beton-prefab', 0.7, 0.69, 0.66, 0.2], leaf: ['beplanting', 0.2, 0.4, 0.17, 0.15],
 };
 
 /** The nodes with real materials, and the colour of each part. */

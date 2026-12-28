@@ -124,10 +124,10 @@ const fanTop = (id, z, d, high = 120) => [round(`${id}-ring`, 'z', [[z, `0.47 * 
 const gauge = (id, [x, y, z], d, up = 40) => [rod(`${id}-steel`, 'z', z, `${z} + ${up}`, 12, 'brass', { dx: x, dy: y }), round(id, 'y', [[-24, 0], [-24, `${d} / 2 - 4`], [-26, `${d} / 2`], [0, `${d} / 2`], [0, 0]].map(([a, r]) => [a, r]), 'steel', { dx: x, dy: `${y} + 8`, dz: `${z} + ${up} + ${d} / 2 - 2` }), rod(`${id}-plaat`, 'y', -25, -24, `${d} - 9`, 'white', { dx: x, dy: `${y} + 8`, dz: `${z} + ${up} + ${d} / 2 - 2` }), rods(`${id}-naald`, [[[x, `${y} - 18`, `${z} + ${up} + ${d} / 2 - 2`], [`${x} - 0.25 * ${d}`, `${y} - 18`, `${z} + ${up} + 0.75 * ${d}`]]], 2, 'red', 4)];
 
 // --- Valves with a thread --------------------------------------------------------------------------
-const YELLOW = [0.94, 0.7, 0.08, 0.45];
-const BLUE = [0.1, 0.27, 0.5, 0.45];
-const STEEL = [0.83, 0.85, 0.87, 0.2];
-const BRASS = [0.78, 0.6, 0.27, 0.3];
+const YELLOW = [0.94, 0.7, 0.08, 0.55];
+const BLUE = [0.1, 0.27, 0.5, 0.55];
+const STEEL = [0.83, 0.85, 0.87, 0.8];
+const BRASS = [0.78, 0.6, 0.27, 0.7];
 /** Hexagon ends of a body with a thread inside; e is how long each of them is. */
 const sockets = (paint = 'brass', half = 'l / 2', e = '0.2 * l', sw = 'sw', d = 'd') => [hexagon('draadeind-1', `-(${half})`, `-(${half}) + ${e}`, sw, d, paint), hexagon('draadeind-2', `${half} - ${e}`, half, sw, d, paint)];
 const SMALL = ['d', 'l', 'sw', 'c', 'h', 'e'];
@@ -390,10 +390,10 @@ function DIA2() { return S('c', 'Diameter pomphuis', 'Diameter of the pump casin
 
 // --- Vessels, headers and heat exchangers ------------------------------------------------------------
 const TANK = HEAT('IfcTank', 'staal');
-const RED = [0.72, 0.1, 0.08, 0.45];
+const RED = [0.72, 0.1, 0.08, 0.55];
 const GREY = [0.5, 0.52, 0.54, 0.5];
-const WHITE = [0.93, 0.93, 0.92, 0.4];
-const BLACK = [0.05, 0.05, 0.055, 0.6];
+const WHITE = [0.93, 0.93, 0.92, 0.6];
+const BLACK = [0.05, 0.05, 0.055, 0.4];
 const SHOWN = (name, nl, en, on) => ({ name, symbol: name, kind: 'boolean', unit: '1', role: 'instance', default: { boolean: on }, names: [{ language: 'nl', text: nl }, { language: 'en', text: en }] });
 const OPEN = SHOWN('og', 'Opengewerkt tonen', 'Show cut open', false);
 /** The back half of an upright round wall between two radii. */
@@ -574,7 +574,7 @@ const GASWORK = [
       set('voeten-stand', { countX: 'if(og, 0, 1)' }, both((s, i) => [box(`zadel-${i + 1}`, [`${s} * 0.28 * l - 50`, `${s} * 0.28 * l + 50`], ['-0.36 * d', '0.36 * d'], [12, '250 + 0.17 * d'], 'white'), box(`voetplaat-${i + 1}`, [`${s} * 0.28 * l - 110`, `${s} * 0.28 * l + 110`], ['-0.42 * d', '0.42 * d'], [0, 12], 'zinc')])), set('grond-stand', { countX: 'if(og, 1, 0)' }, both((s, i) => box(`ballastplaat-${i + 1}`, [`${s} * 0.28 * l - 250`, `${s} * 0.28 * l + 250`], ['-0.6 * d', '0.6 * d'], ['-g - d - 180', '-g - d + 20'], 'stone')), both((s, i) => tube(`ankerband-${i + 1}`, 'x', `${s} * 0.28 * l - 30`, `${s} * 0.28 * l + 30`, 'd + 10', 'd', 'zinc', { dz: '-g - d / 2' })))],
     [[['bovengronds', 'above ground'], { og: false }], [['ondergronds', 'below ground'], { og: true }]].flatMap(([[nl, en], v]) => named(['Propaantank', 'Propane tank'], ['v', 'd', 'l'], [[1600, 1000, 2250], [2700, 1250, 2500], [5000, 1250, 4300], [8000, 1600, 4400], [12500, 1900, 4850], [18000, 1900, 6800], [34000, 2500, 7600]].map((r) => [[`${r[0]} l, ${nl}`, `${r[0]} l, ${en}`], r, v]), ['gastank', 'LPG', 'propaan', 'buitengebied'])), { note: 'Veiligheidsafstanden rond de tank volgen uit de voorschriften en zijn niet getekend.' }),
 ];
-const HOSE = [0.05, 0.05, 0.055, 0.7];
+const HOSE = [0.05, 0.05, 0.055, 0.3];
 const RENEW = [
   own(SOLAR('IfcSolarDevice', 'metaal-aluminium'), 'collectorveld-platdak', ['Zonnecollectoren op frame', 'Solar thermal collectors on a frame'], ['Rij vlakkeplaatcollectoren op een schuin frame met ballast, met koppelingen en een aanvoer- en retouraansluiting.', 'Row of flat-plate collectors on a sloping frame with ballast, with couplings and a supply and return connection.'], [B, LONG, T, count('n', 'Aantal collectoren', 'Number of collectors', 4, 1, 12), slope('a', 'a', 'Hellingshoek', 'Slope', 40, 15, 70)],
     [set('rij', { countX: 'n', stepX: 'b + 40', dx: '-(n - 1) * (b + 40) / 2' }, set('kanteling', { swing: 90, lean: 'a', dz: 180 }, box('collectorbak', [0, 'l'], ['-b / 2', 'b / 2'], [0, 't - 6'], 'coated'), box('absorber', [30, 'l - 30'], ['30 - b / 2', 'b / 2 - 30'], ['t - 6', 't - 3'], 'navy'), set('banen', { countY: 9, stepY: '(b - 60) / 9', dy: '-4 * (b - 60) / 9' }, box('absorberbaan', [32, 'l - 32'], [-1.5, 1.5], ['t - 4', 't - 2'], 'dark')), both((s, i) => box(`randlijst-${i + 1}`, [0, 'l'], [`${s} * (b / 2 - 15) - 15`, `${s} * (b / 2 - 15) + 15`], ['t - 6', 't + 4'], 'alu')), both((s, i) => box(`koplijst-${i + 1}`, s > 0 ? ['l - 30', 'l'] : [0, 30], ['30 - b / 2', 'b / 2 - 30'], ['t - 6', 't + 4'], 'alu')), both((s, i) => rod(`koppeling-${i + 1}`, 'y', '-b / 2 - 42', 'b / 2 + 2', 22, 'brass', { dx: s > 0 ? 'l - 90' : 90, dz: 't / 2' }))), both((s, i) => [box(`voetbalk-${i + 1}`, [`${s} * 0.32 * b - 20`, `${s} * 0.32 * b + 20`], [-60, 'l * cos(a) + 60'], [120, 160], 'alu'), rods(`achterstijl-${i + 1}`, [[[`${s} * 0.32 * b`, 'l * cos(a) - 60', 150], [`${s} * 0.32 * b`, '0.9 * l * cos(a)', '178 + 0.9 * l * sin(a)']]], 40, 'alu', 4), box(`tegel-voor-${i + 1}`, [`${s} * 0.32 * b - 150`, `${s} * 0.32 * b + 150`], [-60, 240], [0, 120], 'stone'), box(`tegel-achter-${i + 1}`, [`${s} * 0.32 * b - 150`, `${s} * 0.32 * b + 150`], ['l * cos(a) - 240', 'l * cos(a) + 60'], [0, 120], 'stone')]))],

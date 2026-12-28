@@ -10,16 +10,16 @@ import { line, rods } from './machines.mjs';
 import { both, can, four, range, set, sized, ware } from './paints.mjs';
 import { bar, facing, knob, loft, plate, post, ring, sideways, upright } from './shapes.mjs';
 
-/** Material, colour and roughness of what a house of that time was made of. */
+/** Material, colour and how much it shines of what a house of that time was made of. */
 const OLD = {
-  brick: ['metselwerk-baksteen', 0.56, 0.27, 0.19, 0.9], head: ['metselwerk-baksteen', 0.47, 0.22, 0.16, 0.9], clinker: ['metselwerk-baksteen', 0.33, 0.2, 0.18, 0.8], pale: ['metselwerk-geel', 0.74, 0.62, 0.42, 0.9], fire: ['metselwerk-geel', 0.8, 0.7, 0.52, 0.9],
-  lime: ['mortel-kalk', 0.78, 0.75, 0.69, 0.95], stucco: ['gips', 0.93, 0.92, 0.89, 0.85], reed: ['riet', 0.6, 0.51, 0.33, 0.95], concrete: ['beton', 0.63, 0.62, 0.59, 0.9], sandbed: ['grondstof-zand', 0.8, 0.71, 0.5, 1],
-  blue: ['natuursteen-hardsteen', 0.36, 0.38, 0.41, 0.6], sandstone: ['natuursteen-zandsteen', 0.78, 0.71, 0.58, 0.85], marble: ['natuursteen', 0.9, 0.89, 0.87, 0.2], slate: ['natuursteen-lei', 0.23, 0.26, 0.31, 0.6], slate2: ['natuursteen-lei', 0.28, 0.31, 0.35, 0.6],
-  fir: ['hout-vuren', 0.78, 0.61, 0.4, 0.75], beam: ['hout-grenen', 0.66, 0.47, 0.28, 0.75], pine2: ['hout-grenen', 0.72, 0.53, 0.33, 0.75], oaken: ['hout-eiken', 0.52, 0.37, 0.22, 0.6], teaky: ['hout-eiken', 0.36, 0.23, 0.13, 0.5],
-  gloss: ['hout-grenen', 0.91, 0.89, 0.83, 0.35], canal: ['hout-grenen', 0.11, 0.28, 0.21, 0.35], ox: ['hout-eiken', 0.42, 0.1, 0.09, 0.35],
-  cast2: ['staal-gietijzer', 0.17, 0.18, 0.2, 0.55], wrought: ['staal', 0.11, 0.11, 0.12, 0.6], red: ['staal', 0.42, 0.17, 0.13, 0.6], rivet: ['staal', 0.36, 0.14, 0.11, 0.55], lead: ['metaal-lood', 0.5, 0.52, 0.55, 0.6], zincs: ['metaal-zink', 0.6, 0.63, 0.65, 0.5], coppery: ['metaal-koper', 0.36, 0.6, 0.5, 0.6], messing: ['metaal-messing', 0.78, 0.6, 0.27, 0.3],
-  pantile: ['keramiek-dakpan', 0.66, 0.3, 0.19, 0.75], tile: ['keramiek', 0.92, 0.92, 0.89, 0.15], delft: ['keramiek', 0.24, 0.37, 0.6, 0.15], terra: ['keramiek-rood', 0.68, 0.34, 0.22, 0.7],
-  cloth2: ['textiel', 0.85, 0.82, 0.74, 0.95], window: ['glas', 0.62, 0.76, 0.8, 0.05], stainRed: ['glas', 0.7, 0.13, 0.1, 0.1], stainGold: ['glas', 0.92, 0.7, 0.2, 0.1], stainBlue: ['glas', 0.13, 0.3, 0.58, 0.1], stainGreen: ['glas', 0.28, 0.5, 0.28, 0.1], gold: ['metaal-koper', 0.87, 0.68, 0.2, 0.25],
+  brick: ['metselwerk-baksteen', 0.56, 0.27, 0.19, 0.1], head: ['metselwerk-baksteen', 0.47, 0.22, 0.16, 0.1], clinker: ['metselwerk-baksteen', 0.33, 0.2, 0.18, 0.2], pale: ['metselwerk-geel', 0.74, 0.62, 0.42, 0.1], fire: ['metselwerk-geel', 0.8, 0.7, 0.52, 0.1],
+  lime: ['mortel-kalk', 0.78, 0.75, 0.69, 0.05], stucco: ['gips', 0.93, 0.92, 0.89, 0.15], reed: ['riet', 0.6, 0.51, 0.33, 0.05], concrete: ['beton', 0.63, 0.62, 0.59, 0.1], sandbed: ['grondstof-zand', 0.8, 0.71, 0.5, 0],
+  blue: ['natuursteen-hardsteen', 0.36, 0.38, 0.41, 0.4], sandstone: ['natuursteen-zandsteen', 0.78, 0.71, 0.58, 0.15], marble: ['natuursteen', 0.9, 0.89, 0.87, 0.8], slate: ['natuursteen-lei', 0.23, 0.26, 0.31, 0.4], slate2: ['natuursteen-lei', 0.28, 0.31, 0.35, 0.4],
+  fir: ['hout-vuren', 0.78, 0.61, 0.4, 0.25], beam: ['hout-grenen', 0.66, 0.47, 0.28, 0.25], pine2: ['hout-grenen', 0.72, 0.53, 0.33, 0.25], oaken: ['hout-eiken', 0.52, 0.37, 0.22, 0.4], teaky: ['hout-eiken', 0.36, 0.23, 0.13, 0.5],
+  gloss: ['hout-grenen', 0.91, 0.89, 0.83, 0.65], canal: ['hout-grenen', 0.11, 0.28, 0.21, 0.65], ox: ['hout-eiken', 0.42, 0.1, 0.09, 0.65],
+  cast2: ['staal-gietijzer', 0.17, 0.18, 0.2, 0.45], wrought: ['staal', 0.11, 0.11, 0.12, 0.4], red: ['staal', 0.42, 0.17, 0.13, 0.4], rivet: ['staal', 0.36, 0.14, 0.11, 0.45], lead: ['metaal-lood', 0.5, 0.52, 0.55, 0.4], zincs: ['metaal-zink', 0.6, 0.63, 0.65, 0.5], coppery: ['metaal-koper', 0.36, 0.6, 0.5, 0.4], messing: ['metaal-messing', 0.78, 0.6, 0.27, 0.7],
+  pantile: ['keramiek-dakpan', 0.66, 0.3, 0.19, 0.25], tile: ['keramiek', 0.92, 0.92, 0.89, 0.85], delft: ['keramiek', 0.24, 0.37, 0.6, 0.85], terra: ['keramiek-rood', 0.68, 0.34, 0.22, 0.3],
+  cloth2: ['textiel', 0.85, 0.82, 0.74, 0.05], window: ['glas', 0.62, 0.76, 0.8, 0.95], stainRed: ['glas', 0.7, 0.13, 0.1, 0.9], stainGold: ['glas', 0.92, 0.7, 0.2, 0.9], stainBlue: ['glas', 0.13, 0.3, 0.58, 0.9], stainGreen: ['glas', 0.28, 0.5, 0.28, 0.9], gold: ['metaal-koper', 0.87, 0.68, 0.2, 0.75],
 };
 const BOOK = {
   1: ['Muren en aangebouwde schoorsteenen', 'Constructie van gebouwen Prof. J.G. Wattjes Deel 1-', 10], 2: ['Vrijstaande schoorsteenen haarden en smidsen', 'Constructie van gebouwen Prof. J.G. Wattjes Deel 2-', 7], 3: ['Funderingen en Kelders Rioleeringen', 'Constructie van gebouwen Prof. J.G. Wattjes Deel 3-', 8],

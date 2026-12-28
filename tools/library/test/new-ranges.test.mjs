@@ -5,6 +5,7 @@ import { loadLibrary } from '../build.mjs';
 import { classify } from '../src/classes.mjs';
 import { resolve } from '../src/engine.mjs';
 import { hangs } from '../src/battens.mjs';
+import { flatOnly } from '../src/views.mjs';
 
 const { families } = loadLibrary();
 const of = (id) => families.find((f) => f.family.identity.id === `nl-${id}`)?.family;
@@ -28,10 +29,17 @@ test('a roof tile has a least and a largest batten spacing that it can hang at',
   assert.ok(seen > 200, `${seen} sizes`);
 });
 
-test('pile symbols are there for a square and a round pile, with the same fillings', () => {
-  const fillings = (shape) => families.map((f) => f.family.identity.id).filter((id) => id.startsWith(`nl-paalsymbool-${shape}-`)).map((id) => id.split('-').slice(3).join('-')).sort();
-  assert.equal(fillings('rond').length, 10);
-  assert.deepEqual(fillings('rond'), fillings('vierkant'));
+test('the pile symbol is one component, square and round with the same fillings, and has no body', () => {
+  const family = of('paalsymbool');
+  const kinds = (shape) => [...new Set(family.types.map((t) => t.id.split('-')).filter(([s]) => s === shape).map(([, filling]) => filling))].sort();
+  assert.equal(kinds('rond').length, 10);
+  assert.deepEqual(kinds('rond'), kinds('vierkant'));
+  for (const type of family.types) {
+    const drawn = resolve(family, type.path);
+    assert.ok(flatOnly(family, drawn), type.id);
+    const across = drawn.profiles.flatMap((p) => p.loops.flat().map(([x]) => x));
+    assert.ok(Math.max(...across) >= drawn.values.b / 2 - 1, type.id);
+  }
 });
 
 test('an escalator grows with the height of the storey and has steps', () => {

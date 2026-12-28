@@ -5,10 +5,10 @@ import { node } from './import-library-parts.mjs';
 import { facing, sideways, upright } from './shapes.mjs';
 
 const PAINTS = {
-  yellow: ['staal', 0.95, 0.68, 0.04, 0.32], orange: ['staal', 0.93, 0.38, 0.05, 0.35], red: ['staal', 0.72, 0.09, 0.07, 0.35], blue: ['staal', 0.08, 0.25, 0.5, 0.35], white: ['staal', 0.9, 0.91, 0.9, 0.35], green: ['staal', 0.18, 0.42, 0.24, 0.4],
-  grey: ['staal', 0.36, 0.38, 0.4, 0.45], light: ['staal', 0.66, 0.68, 0.7, 0.4], dark: ['staal', 0.13, 0.14, 0.15, 0.55], chrome: ['staal-rvs', 0.82, 0.84, 0.86, 0.15], zinc: ['staal-thermisch-verzinkt', 0.7, 0.72, 0.73, 0.4],
-  rubber: ['epdm', 0.05, 0.05, 0.055, 0.85], hose: ['epdm', 0.07, 0.07, 0.075, 0.6], pane: ['glas', 0.1, 0.16, 0.2, 0.08], lamp: ['glas', 0.95, 0.95, 0.9, 0.12], amber: ['generiek', 0.96, 0.45, 0.03, 0.2], signal: ['generiek', 0.75, 0.04, 0.04, 0.25],
-  rope: ['staal', 0.3, 0.3, 0.31, 0.5], ballast: ['beton-prefab', 0.55, 0.55, 0.53, 0.85], plate: ['metaal-aluminium', 0.93, 0.7, 0.05, 0.4], alu: ['metaal-aluminium', 0.75, 0.77, 0.79, 0.35], wood: ['hout-plaatmateriaal-multiplex', 0.42, 0.27, 0.16, 0.6], timber: ['hout-vuren', 0.78, 0.6, 0.38, 0.7],
+  yellow: ['staal', 0.95, 0.68, 0.04, 0.68], orange: ['staal', 0.93, 0.38, 0.05, 0.65], red: ['staal', 0.72, 0.09, 0.07, 0.65], blue: ['staal', 0.08, 0.25, 0.5, 0.65], white: ['staal', 0.9, 0.91, 0.9, 0.65], green: ['staal', 0.18, 0.42, 0.24, 0.6],
+  grey: ['staal', 0.36, 0.38, 0.4, 0.55], light: ['staal', 0.66, 0.68, 0.7, 0.6], dark: ['staal', 0.13, 0.14, 0.15, 0.45], chrome: ['staal-rvs', 0.82, 0.84, 0.86, 0.85], zinc: ['staal-thermisch-verzinkt', 0.7, 0.72, 0.73, 0.6],
+  rubber: ['epdm', 0.05, 0.05, 0.055, 0.15], hose: ['epdm', 0.07, 0.07, 0.075, 0.4], pane: ['glas', 0.1, 0.16, 0.2, 0.92], lamp: ['glas', 0.95, 0.95, 0.9, 0.88], amber: ['generiek', 0.96, 0.45, 0.03, 0.8], signal: ['generiek', 0.75, 0.04, 0.04, 0.75],
+  rope: ['staal', 0.3, 0.3, 0.31, 0.5], ballast: ['beton-prefab', 0.55, 0.55, 0.53, 0.15], plate: ['metaal-aluminium', 0.93, 0.7, 0.05, 0.6], alu: ['metaal-aluminium', 0.75, 0.77, 0.79, 0.65], wood: ['hout-plaatmateriaal-multiplex', 0.42, 0.27, 0.16, 0.4], timber: ['hout-vuren', 0.78, 0.6, 0.38, 0.3],
 };
 const SHAPELESS = ['outline@1', 'circle@1', 'rectangle@1', 'place@1', 'pose@1'];
 

@@ -111,7 +111,7 @@ export function representations(family, familyDocument, familyText, materials, m
   const made = { '2d.ifcx': derived('2d', imported(IFCCAD_ID, SCHEMA_ID, id), drawingNodes) };
   const bar = family.identity.category === 'windows' && ifc?.code === 'IfcMember';
   if (bar || BODIES.has(family.identity.category) || results.some(({ result }) => result.profiles.some((p) => p.across))) for (const { result } of results) result.body = bodyOf(result, family);
-  if (results.some(({ result }) => result.solids.length || result.body)) {
+  if (results.some(({ result }) => result.solids.length || result.body?.length)) {
     const used = [...new Set(results.flatMap(({ result }) => (result.body ?? result.solids).map((s) => materials.get(s.material)?.document ?? materialsId)))].sort();
     made['3d.ifcx'] = derived('3d', imported('ifc', 'usd', SCHEMA_ID, id, ...used), (path, name, result) => modelNodes(path, name, result, materials, ifc, family.identity.category === 'connections' && family));
   }

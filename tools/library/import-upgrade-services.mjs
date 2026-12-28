@@ -125,7 +125,7 @@ ENGLISH['De buitenmaat, de rookgasafvoer en de diameter van de leidingen'] = 'Th
 
 const frameRing = (id, w, z0, z1, inset = 0) => { const loop = (d) => [[d, `${d} - b / 2`], [`l - ${d}`, `${d} - b / 2`], [`l - ${d}`, `b / 2 - ${d}`], [d, `b / 2 - ${d}`]]; return upright(id, [loop(`(${inset})`), loop(`(${w})`)], z0, `(${z1}) - (${z0})`, 'alu'); };
 const cell = (cut) => { const [x, y] = ['(l - 2 * r - 14) / nx / 2 - 1.2', '(b - 2 * r - 14) / ny / 2 - 1.2']; const p = [[1, -1, 0, 1], [1, 1, 0, -1], [1, 1, -1, 0], [-1, 1, 1, 0], [-1, 1, 0, -1], [-1, -1, 0, 1], [-1, -1, 1, 0], [1, -1, -1, 0]]; return [p.map(([sx, sy, ox, oy]) => [`${sx} * (${x}) + ${ox * cut}`, `${sy} * (${y}) + ${oy * cut}`])]; };
-const BLACK = { frame: [0.06, 0.06, 0.065, 0.4], bovenlip: [0.06, 0.06, 0.065, 0.4], onderlip: [0.06, 0.06, 0.065, 0.4], achterfolie: [0.04, 0.04, 0.05, 0.4], cel: [0.03, 0.035, 0.05, 0.25], stroomrail: [0.12, 0.13, 0.15, 0.3] };
+const BLACK = { frame: [0.06, 0.06, 0.065, 0.6], bovenlip: [0.06, 0.06, 0.065, 0.6], onderlip: [0.06, 0.06, 0.065, 0.6], achterfolie: [0.04, 0.04, 0.05, 0.6], cel: [0.03, 0.035, 0.05, 0.75], stroomrail: [0.12, 0.13, 0.15, 0.7] };
 const solarSizes = [[1650, 992, 40, '60 cellen', '60 cells', false], [1690, 996, 35, '120 halve cellen', '120 half cells', true], [1722, 1134, 30, '108 halve cellen', '108 half cells', true], [1762, 1134, 30, '108 halve cellen', '108 half cells', true], [1960, 992, 40, '72 cellen', '72 cells', false], [2094, 1134, 35, '132 halve cellen', '132 half cells', true], [2278, 1134, 35, '144 halve cellen', '144 half cells', true], [2384, 1303, 35, '132 halve cellen', '132 half cells', true]];
 const solar = better('60-installaties', 'zonnepaneel', 350, [
   frameRing('frame', 2, 0, 'h'), frameRing('bovenlip', 'r', 'h - 2', 'h - 0.2', 2), frameRing('onderlip', 'min(r, 28) + 2', 0, 2, 2),
@@ -272,7 +272,7 @@ const PIPES = [32, 40, 50, 63, 75, 80, 90, 110, 125, 160, 200, 250, 315, 400, 50
 const wallOf = (d) => (WALLS[d] ? { t: WALLS[d] } : {});
 const PIPE_WORDS = ['pvc', 'riolering', 'hwa', 'grijze buis'];
 /** The brown of a sewer pipe. */
-const SOIL = [0.52, 0.34, 0.24, 0.35];
+const SOIL = [0.52, 0.34, 0.24, 0.65];
 const drain = better('52-afvoer', 'afvoerbuis', 350, [
   // The free end is chamfered, so that it slides past the ring of the next socket.
   turned('buis', [[0, 'd / 2 - t'], ['L', 'd / 2 - t'], ['L', 'd / 2'], [6, 'd / 2'], [0, 'd / 2 - 0.55 * t']], 'kunststof-pvc-hard'), when('mofkeuze', 'mo', set('mofplaats', { dx: 'L' }, pipeSocket(1))),
@@ -420,7 +420,7 @@ const splitter = better('57-luchtbehandeling', 'geluiddemper-rechthoekig', 350, 
   note: [RANGE, OWN, ['Het aantal coulissen volgt uit de breedte.', 'The number of baffles follows from the width.']],
 });
 
-const BLACKED = { rand: [0.05, 0.05, 0.055, 0.4], schotel: [0.05, 0.05, 0.055, 0.4], schotelkegel: [0.05, 0.05, 0.055, 0.4] };
+const BLACKED = { rand: [0.05, 0.05, 0.055, 0.6], schotel: [0.05, 0.05, 0.055, 0.6], schotelkegel: [0.05, 0.05, 0.055, 0.6] };
 const extract = better('57-luchtbehandeling', 'afzuigventiel', 350, [
   // The ring with its rounded front, a foam seal behind it and the sleeve with two clamps in the duct.
   post('rand', [[0, 'd2 / 2'], [0, 'd / 2 - t'], [14, 'd / 2 - t'], [14, 'd / 2 - 7'], [12, 'd / 2 - 7'], [-1, 'd / 2 - 4'], [-5, 'd / 2 + 1'], [-5, 'd2 / 2 - 6'], [-4, 'd2 / 2 - 2'], [-2, 'd2 / 2']], 'white'), post('schuimring', [[0, 'd / 2 + 1'], [0, 'd2 / 2 - 3'], [3, 'd2 / 2 - 3'], [3, 'd / 2 + 1']], 'dark'), post('bus', [[0, 'd / 2 - t'], [0, 'd / 2'], [50, 'd / 2'], [50, 'd / 2 - t']], 'white'), post('busrubber', [[36, 'd / 2 - 0.2'], [36, 'd / 2 + 2'], [42, 'd / 2 + 0.5'], [42, 'd / 2 - 0.2']], 'rubber'),
@@ -477,7 +477,7 @@ const extinguisher = better('65-beveiliging', 'brandblusser', 350, [
 });
 ENGLISH['De diameter en de hoogte'] = 'The diameter and the height';
 
-const DARKED = (...parts) => Object.fromEntries(parts.map((p) => [p, [0.07, 0.07, 0.075, 0.4]]));
+const DARKED = (...parts) => Object.fromEntries(parts.map((p) => [p, [0.07, 0.07, 0.075, 0.6]]));
 const about = (n, f) => range(n).map((k) => (k * 2 * Math.PI) / n).map((a) => f(Math.cos(a).toFixed(4), Math.sin(a).toFixed(4), a));
 const smoke = better('65-beveiliging', 'rookmelder', 350, [
   post('voet', [['-0.3 * h', 0], ['-0.3 * h', '0.46 * d'], ['-0.24 * h', '0.49 * d'], ['-0.16 * h', 'd / 2'], [0, 'd / 2'], [0, 0]], 'white'), post('groef', [['-0.34 * h', 0], ['-0.34 * h', '0.43 * d'], ['-0.3 * h', '0.43 * d'], ['-0.3 * h', 0]], 'dark'), post('melder', [['-0.62 * h', 0], ['-0.62 * h', '0.36 * d'], ['-0.56 * h', '0.415 * d'], ['-0.42 * h', '0.445 * d'], ['-0.34 * h', '0.45 * d'], ['-0.34 * h', 0]], 'white'),
@@ -506,7 +506,7 @@ const heat = better('65-beveiliging', 'thermische-melder', 350, [
 const pane = (w, h, r, x = 0, z = 0) => rounded(w, h, r).map(([u, v]) => [`${u} + ${x}`, `${v} + ${z}`]);
 /** A plate with rounded corners on the wall, its middle at (x, z). */
 const tile = (id, w, h, r, y0, t, material, x = 0, z = 0) => facing(id, [rounded(w, h, r).map(([u, v]) => [`${u} + ${x}`, `${v} + ${z}`])], y0, t, material);
-const CALL = { groen: [[0.05, 0.42, 0.2, 0.45], 'deurontgrendeling', 'green, door release'], blauw: [[0.06, 0.2, 0.6, 0.45], 'algemeen alarm', 'blue, general alarm'], geel: [[0.95, 0.72, 0.05, 0.45], 'blusinstallatie', 'yellow, extinguishing system'] };
+const CALL = { groen: [[0.05, 0.42, 0.2, 0.55], 'deurontgrendeling', 'green, door release'], blauw: [[0.06, 0.2, 0.6, 0.55], 'algemeen alarm', 'blue, general alarm'], geel: [[0.95, 0.72, 0.05, 0.55], 'blusinstallatie', 'yellow, extinguishing system'] };
 const zc = 'zo + h / 2';
 const callPoint = better('65-beveiliging', 'handbrandmelder', 350, [
   tile('huis', 'b', 'h', 8, '-0.62 * l', '0.62 * l', 'red', 0, zc), tile('naad', 'b - 4', 'h - 4', 7, '-0.66 * l', '0.05 * l', 'black', 0, zc), tile('front', 'b', 'h', 8, '-0.94 * l', '0.28 * l', 'red', 0, zc), tile('frontrand', 'b - 5', 'h - 5', 7, '-l + 0.4', '0.07 * l', 'red', 0, zc),
@@ -533,11 +533,11 @@ const bell = better('65-beveiliging', 'brandbel', 350, [
   knob('klepel', [['-0.74 * l', 0], ['-0.74 * l', 7], ['-0.6 * l', 7], ['-0.6 * l', 0]], 'chrome', { dx: '0.36 * d', dz: 'zo - 0.18 * d' }), rods('klepelstang', [[['0.1 * d', '-0.62 * l', 'zo'], ['0.36 * d', '-0.66 * l', 'zo - 0.18 * d']]], 4, 'steel', 6),
   can('wartel', 'zo - 0.34 * d - 14', 'zo - 0.34 * d + 2', 22, 'black', { dy: '-0.22 * l' }), can('kabel', 'zo - 0.34 * d - 60', 'zo - 0.34 * d - 12', 8, 'red', { dy: '-0.22 * l' }), both((s, i) => box(`bevestigingsoor-${i + 1}`, s > 0 ? ['0.3 * d', '0.38 * d'] : ['-0.38 * d', '-0.3 * d'], [-4, 0], ['zo - 14', 'zo + 14'], 'red')), both((s, i) => knob(`schroef-${i + 1}`, [[-7, 0], [-7, 3], [-4, 5], [-4, 0]], 'chrome', { dx: `${s} * 0.35 * d`, dz: 'zo' })),
 ], {
-  types: [[100, 60], [125, 70], [300, 110]].map(([d, l]) => type(`Brandbel Ø${d}`, `Fire bell Ø${d}`, { d, l }, [`Ø${d}`, 'alarmbel', 'schel', 'ontruimingsalarm'], `d${d}`)).concat([[150, 79], [200, 85]].map(([d, l]) => ({ ...type(`Brandbel Ø${d}, verchroomd`, `Fire bell Ø${d}, chrome`, { d, l }, [`Ø${d}`, 'schoolbel', 'schel'], `d${d}-verchroomd`), colours: { bel: [0.83, 0.85, 0.87, 0.15], huis: [0.5, 0.52, 0.54, 0.5], bevestigingsoor: [0.5, 0.52, 0.54, 0.5] } }))),
+  types: [[100, 60], [125, 70], [300, 110]].map(([d, l]) => type(`Brandbel Ø${d}`, `Fire bell Ø${d}`, { d, l }, [`Ø${d}`, 'alarmbel', 'schel', 'ontruimingsalarm'], `d${d}`)).concat([[150, 79], [200, 85]].map(([d, l]) => ({ ...type(`Brandbel Ø${d}, verchroomd`, `Fire bell Ø${d}, chrome`, { d, l }, [`Ø${d}`, 'schoolbel', 'schel'], `d${d}-verchroomd`), colours: { bel: [0.83, 0.85, 0.87, 0.85], huis: [0.5, 0.52, 0.54, 0.5], bevestigingsoor: [0.5, 0.52, 0.54, 0.5] } }))),
   note: [OWN, ['De maat Ø150 is overgenomen.', 'Size Ø150 is taken over.']],
 });
 
-const BEACONS = { oranje: [[0.95, 0.45, 0.05, 0.25], 'amber'], blauw: [[0.08, 0.25, 0.75, 0.25], 'blue'], wit: [[0.92, 0.94, 0.95, 0.2], 'white'], groen: [[0.1, 0.6, 0.25, 0.25], 'green'] };
+const BEACONS = { oranje: [[0.95, 0.45, 0.05, 0.75], 'amber'], blauw: [[0.08, 0.25, 0.75, 0.75], 'blue'], wit: [[0.92, 0.94, 0.95, 0.8], 'white'], groen: [[0.1, 0.6, 0.25, 0.75], 'green'] };
 const zd = 'zo + d / 2';
 const beacon = better('65-beveiliging', 'flitslicht', 350, [
   knob('voet', [[-30, 0], [-30, '0.46 * d'], [-28, '0.49 * d'], [-25, 'd / 2'], [0, 'd / 2'], [0, 0]], 'white', { dz: zd }), knob('voetnaad', [[-16, '0.4 * d'], [-16, 'd / 2 + 0.04'], [-14, 'd / 2 + 0.04'], [-14, '0.4 * d']], 'dark', { dz: zd }), knob('kraag', [[-36, 0], [-36, '0.42 * d'], [-30, '0.44 * d'], [-30, 0]], 'white', { dz: zd }),
@@ -623,7 +623,7 @@ const pack = better('63-verlichting', 'wandarmatuur-buiten', 350, [
   [['lijst-onder', 0.055, 0.075], ['lijst-boven', 0.49, 0.51]].map(([id, a, c]) => box(id, ['8 - b / 2', 'b / 2 - 8'], id === 'lijst-onder' ? ['-0.8 * l', '-0.42 * l'] : ['-0.975 * l', '-0.94 * l'], [`zo - h / 2 + ${a} * h`, `zo - h / 2 + ${c} * h`], 'coated')), set('schroeven', { countX: 2, stepX: 'b - 28', dx: '14 - b / 2' }, knob('schroef', [['-0.42 * l - 3', 0], ['-0.42 * l - 3', 3], ['-0.42 * l', 4.5], ['-0.42 * l', 0]], 'chrome', { dz: 'zo - h / 2 + 0.03 * h + 3' })),
   can('wartel', 'zo - h / 2 - 12', 'zo - h / 2 + 2', 22, 'black', { dy: '-0.2 * l' }),
 ], {
-  types: [[180, 140, 90], [260, 210, 150], [300, 240, 180], [360, 300, 220]].map(([b, h, l]) => type(`Wandarmatuur buiten ${b} x ${h} x ${l}`, `Exterior wall light ${b} x ${h} x ${l}`, { b, h, l }, [`${b}x${h}x${l}`, 'gevellamp', 'buitenlamp'], `${b}x${h}x${l}`)).concat([[220, 180, 120], [432, 368, 270]].map(([b, h, l]) => ({ ...type(`Wandarmatuur buiten ${b} x ${h} x ${l}, wit`, `Exterior wall light ${b} x ${h} x ${l}, white`, { b, h, l }, [`${b}x${h}x${l}`, 'gevellamp', 'wit'], `${b}x${h}x${l}-wit`), colours: Object.fromEntries(['wandplaat', 'achterhuis', 'kap', 'kapzijde', 'koelrib', 'lijst-onder', 'lijst-boven'].map((p) => [p, [0.9, 0.9, 0.89, 0.4]])) }))),
+  types: [[180, 140, 90], [260, 210, 150], [300, 240, 180], [360, 300, 220]].map(([b, h, l]) => type(`Wandarmatuur buiten ${b} x ${h} x ${l}`, `Exterior wall light ${b} x ${h} x ${l}`, { b, h, l }, [`${b}x${h}x${l}`, 'gevellamp', 'buitenlamp'], `${b}x${h}x${l}`)).concat([[220, 180, 120], [432, 368, 270]].map(([b, h, l]) => ({ ...type(`Wandarmatuur buiten ${b} x ${h} x ${l}, wit`, `Exterior wall light ${b} x ${h} x ${l}, white`, { b, h, l }, [`${b}x${h}x${l}`, 'gevellamp', 'wit'], `${b}x${h}x${l}-wit`), colours: Object.fromEntries(['wandplaat', 'achterhuis', 'kap', 'kapzijde', 'koelrib', 'lijst-onder', 'lijst-boven'].map((p) => [p, [0.9, 0.9, 0.89, 0.6]])) }))),
   text: ['Gesloten lamp aan de gevel met een schuine kap, koelribben en een glazen venster, die naar beneden en naar voren schijnt.', 'Enclosed light on the facade with a sloping hood, cooling ribs and a glass window, that shines down and forward.'],
   note: [OWN, ['De maat 432 x 368 is overgenomen.', 'Size 432 x 368 is taken over.']],
 });
@@ -702,7 +702,7 @@ const dryer = better('62-krachtstroom', 'handendroger', 350, [
   both((s, i) => set(`aanzuig-${i + 1}`, { countZ: 6, stepZ: 11, dz: `${zc} - 28`, dx: `${s} * b / 2` }, box(`aanzuigsleuf-${i + 1}`, [-0.4, 0.4], ['-0.45 * l', '-0.15 * l'], [-2.2, 2.2], 'black'))), both((s, i) => rods(`kastschroef-${i + 1}`, [0.2, 0.85].map((z) => [[`${s} * (b / 2 - 3)`, -16, `zo + ${z} * h`], [`${s} * (b / 2 + 0.6)`, -16, `zo + ${z} * h`]]), 7, 'chrome', 8)),
   range(3).map((k) => box(`luchtstreep-${k + 1}`, [-11 + 9 * k, -7 + 9 * k], ['-l - 0.5', '6 - l'], ['zo + 0.4 * h', `zo + 0.4 * h + ${[20, 26, 20][k]}`], 'dark')),
 ], {
-  types: [type('Handendroger 260 x 320 x 160', 'Hand dryer 260 x 320 x 160', { b: 260, h: 320, l: 160 }, ['260x320x160', 'handdroger', 'handenblazer'], '260x320x160'), ...[[289, 225, 173], [240, 240, 200], [260, 320, 160]].map(([b, h, l]) => ({ ...type(`Handendroger ${b} x ${h} x ${l}, rvs`, `Hand dryer ${b} x ${h} x ${l}, stainless steel`, { b, h, l }, [`${b}x${h}x${l}`, 'handdroger', 'rvs'], `${b}x${h}x${l}-rvs`), colours: { kast: [0.74, 0.76, 0.78, 0.25] } })), ...[[289, 225, 173], [260, 320, 160]].map(([b, h, l]) => ({ ...type(`Handendroger ${b} x ${h} x ${l}, zwart`, `Hand dryer ${b} x ${h} x ${l}, black`, { b, h, l }, [`${b}x${h}x${l}`, 'handdroger', 'zwart'], `${b}x${h}x${l}-zwart`), colours: DARKED('kast') }))],
+  types: [type('Handendroger 260 x 320 x 160', 'Hand dryer 260 x 320 x 160', { b: 260, h: 320, l: 160 }, ['260x320x160', 'handdroger', 'handenblazer'], '260x320x160'), ...[[289, 225, 173], [240, 240, 200], [260, 320, 160]].map(([b, h, l]) => ({ ...type(`Handendroger ${b} x ${h} x ${l}, rvs`, `Hand dryer ${b} x ${h} x ${l}, stainless steel`, { b, h, l }, [`${b}x${h}x${l}`, 'handdroger', 'rvs'], `${b}x${h}x${l}-rvs`), colours: { kast: [0.74, 0.76, 0.78, 0.75] } })), ...[[289, 225, 173], [260, 320, 160]].map(([b, h, l]) => ({ ...type(`Handendroger ${b} x ${h} x ${l}, zwart`, `Hand dryer ${b} x ${h} x ${l}, black`, { b, h, l }, [`${b}x${h}x${l}`, 'handdroger', 'zwart'], `${b}x${h}x${l}-zwart`), colours: DARKED('kast') }))],
   text: ['Blaast warme lucht om handen te drogen, aan de wand, met een sensor en een uitblaas die kan draaien.', 'Blows warm air to dry hands, on the wall, with a sensor and a nozzle that can turn.'],
   note: [OWN, ['De buitenmaten van de eerste drie typen zijn overgenomen.', 'The outer sizes of the first three types are taken over.']],
 });
@@ -735,7 +735,7 @@ const wallSpeaker = better('64-communicatie', 'luidspreker-wand', 350, [
 ], {
   parameters: [yes('gr', 'g_r', 'Rooster tonen', 'Show the grille'), no('bg', 'b_g', 'Met wandbeugel', 'With a wall bracket'), many('nx', 'n_x', 'Gaatjes in de breedte', 'Holes across'), many('nz', 'n_z', 'Gaatjes in de hoogte', 'Holes upwards')],
   formulas: [{ parameter: 'nx', expression: 'max(3, round((b - 50) / 12))' }, { parameter: 'nz', expression: 'max(3, round((h - 50) / 12))' }],
-  types: [[130, 200, 60], [160, 240, 75], [220, 320, 85], [260, 400, 120], [300, 200, 80]].map(([b, h, dp]) => type(`Luidspreker wand ${b} x ${h}`, `Wall loudspeaker ${b} x ${h}`, { b, h, dp }, [`${b}x${h}`, 'speaker', 'omroep'], `${b}x${h}`)).concat([[191, 279, 68], [254, 356, 91]].map(([b, h, dp]) => ({ ...type(`Luidspreker wand ${b} x ${h}, zwart`, `Wall loudspeaker ${b} x ${h}, black`, { b, h, dp }, [`${b}x${h}`, 'speaker', 'zwart'], `${b}x${h}-zwart`), colours: { ...DARKED('kast', 'front', 'roosterplaat'), gaatje: [0.3, 0.3, 0.31, 0.6] } }))),
+  types: [[130, 200, 60], [160, 240, 75], [220, 320, 85], [260, 400, 120], [300, 200, 80]].map(([b, h, dp]) => type(`Luidspreker wand ${b} x ${h}`, `Wall loudspeaker ${b} x ${h}`, { b, h, dp }, [`${b}x${h}`, 'speaker', 'omroep'], `${b}x${h}`)).concat([[191, 279, 68], [254, 356, 91]].map(([b, h, dp]) => ({ ...type(`Luidspreker wand ${b} x ${h}, zwart`, `Wall loudspeaker ${b} x ${h}, black`, { b, h, dp }, [`${b}x${h}`, 'speaker', 'zwart'], `${b}x${h}-zwart`), colours: { ...DARKED('kast', 'front', 'roosterplaat'), gaatje: [0.3, 0.3, 0.31, 0.4] } }))),
   text: ['Luidsprekerkast voor aan een wand, voor omroep, muziek of ontruiming, met een geperforeerd rooster.', 'Loudspeaker cabinet for a wall, for announcements, music or evacuation, with a perforated grille.'],
   note: [OWN, ['De gaatjes in het rooster zijn als donkere stippen getekend.', 'The holes in the grille are drawn as dark dots.']],
 });
@@ -749,7 +749,7 @@ const ceilingSpeaker = better('64-communicatie', 'luidspreker-plafond', 350, [
   range(3).map((k) => set(`klem-${k + 1}`, { swing: 30 + 120 * k }, box(`klemvoet-${k + 1}`, ['0.435 * d', '0.47 * d'], [-7, 7], [0, '0.3 * dp'], 'white'), box(`klemlip-${k + 1}`, ['0.45 * d', '0.45 * d + 24'], [-6, 6], ['0.2 * dp', '0.2 * dp + 4'], 'dark'), rods(`klemschroef-${k + 1}`, [[['0.452 * d', 0, 2], ['0.452 * d', 0, '0.36 * dp']]], 4, 'chrome', 6))),
   set('klemmenplaats', { swing: 90 }, box('aansluitklem', ['0.18 * d', '0.18 * d + 16'], [-15, 15], ['0.68 * dp', '0.86 * dp'], 'green')), rods('kabel', [[[0, '0.18 * d + 14', '0.78 * dp'], [0, '0.18 * d + 60', '0.9 * dp']]], 6, 'black', 8),
 ], {
-  types: [[100, 60], [130, 70], [300, 120]].map(([d, dp]) => type(`Luidspreker plafond Ø${d}`, `Ceiling loudspeaker Ø${d}`, { d, dp }, [`Ø${d}`, 'speaker', 'inbouwluidspreker'], `d${d}`)).concat([[165, 80], [200, 95], [273, 114]].map(([d, dp]) => ({ ...type(`Luidspreker plafond Ø${d}, zwart`, `Ceiling loudspeaker Ø${d}, black`, { d, dp }, [`Ø${d}`, 'speaker', 'zwart'], `d${d}-zwart`), colours: { ...DARKED('rand', 'rooster'), gaatjes: [0.3, 0.3, 0.31, 0.6] } }))),
+  types: [[100, 60], [130, 70], [300, 120]].map(([d, dp]) => type(`Luidspreker plafond Ø${d}`, `Ceiling loudspeaker Ø${d}`, { d, dp }, [`Ø${d}`, 'speaker', 'inbouwluidspreker'], `d${d}`)).concat([[165, 80], [200, 95], [273, 114]].map(([d, dp]) => ({ ...type(`Luidspreker plafond Ø${d}, zwart`, `Ceiling loudspeaker Ø${d}, black`, { d, dp }, [`Ø${d}`, 'speaker', 'zwart'], `d${d}-zwart`), colours: { ...DARKED('rand', 'rooster'), gaatjes: [0.3, 0.3, 0.31, 0.4] } }))),
   text: ['Ronde inbouwluidspreker voor in een plafond, met een geperforeerd rooster, een korf met magneet en drie klemmen.', 'Round recessed loudspeaker for a ceiling, with a perforated grille, a basket with a magnet and three clamps.'],
   note: [OWN, ['De vorm van de korf en de magneet is aangenomen.', 'The shape of the basket and the magnet is assumed.'], ['De gaatjes in het rooster zijn als donkere stippen getekend.', 'The holes in the grille are drawn as dark dots.']],
 });
@@ -766,7 +766,7 @@ const dome = better('64-communicatie', 'domecamera', 350, [
   rods('infraroodlamp', about(12, (x, y) => [[`${x} * 0.425 * d`, `${y} * 0.425 * d`, -45.6], [`${x} * 0.425 * d`, `${y} * 0.425 * d`, -44]]), '0.032 * d', 'black', 10), rods('ringschroef', about(3, (x, y) => [[`${x} * 0.492 * d`, `${y} * 0.492 * d`, -20], [`${x} * 0.5 * d`, `${y} * 0.5 * d`, -20]]), 6, 'chrome', 6), can('kabel', 0, 50, 7, 'black', { dx: '0.2 * d' }), can('kabeldoorvoer', 0, 8, 18, 'rubber', { dx: '0.2 * d' }),
 ], {
   parameters: [yes('bo', 'b_o', 'Bol tonen', 'Show the bowl'), slope('dr', 'α', 'Draaiing van de camera', 'Rotation of the camera', 0, -180, 180), slope('hk', 'β', 'Kijkhoek omlaag', 'Viewing angle downwards', 50, 0, 90)],
-  types: [100, 140, 180, 200].map((d) => type(`Domecamera Ø${d}`, `Dome camera Ø${d}`, { d }, [`Ø${d}`, 'beveiligingscamera', 'bewakingscamera', 'cctv'], `d${d}`)).concat([120, 160].flatMap((d) => [type(`Domecamera Ø${d}, bol niet getekend`, `Dome camera Ø${d}, bowl not drawn`, { d, bo: false }, [`Ø${d}`, 'beveiligingscamera', 'bewakingscamera'], `d${d}-open`), { ...type(`Domecamera Ø${d}, zwart`, `Dome camera Ø${d}, black`, { d }, [`Ø${d}`, 'beveiligingscamera', 'zwart'], `d${d}-zwart`), colours: DARKED('voet', 'dekring') }, { ...type(`Domecamera Ø${d}, heldere bol`, `Dome camera Ø${d}, clear bowl`, { d }, [`Ø${d}`, 'beveiligingscamera', 'helder'], `d${d}-helder`), colours: { bol: [0.62, 0.76, 0.8, 0.05] } }])),
+  types: [100, 140, 180, 200].map((d) => type(`Domecamera Ø${d}`, `Dome camera Ø${d}`, { d }, [`Ø${d}`, 'beveiligingscamera', 'bewakingscamera', 'cctv'], `d${d}`)).concat([120, 160].flatMap((d) => [type(`Domecamera Ø${d}, bol niet getekend`, `Dome camera Ø${d}, bowl not drawn`, { d, bo: false }, [`Ø${d}`, 'beveiligingscamera', 'bewakingscamera'], `d${d}-open`), { ...type(`Domecamera Ø${d}, zwart`, `Dome camera Ø${d}, black`, { d }, [`Ø${d}`, 'beveiligingscamera', 'zwart'], `d${d}-zwart`), colours: DARKED('voet', 'dekring') }, { ...type(`Domecamera Ø${d}, heldere bol`, `Dome camera Ø${d}, clear bowl`, { d }, [`Ø${d}`, 'beveiligingscamera', 'helder'], `d${d}-helder`), colours: { bol: [0.62, 0.76, 0.8, 0.95] } }])),
   text: ['Camera in een doorzichtige bol aan het plafond; de camera is te draaien en te kantelen.', 'Camera in a clear bowl on the ceiling; the camera can be turned and tilted.'],
   note: [OWN, ['Het plafond ligt op z = 0.', 'The ceiling is at z = 0.']],
 });
