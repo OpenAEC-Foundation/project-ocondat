@@ -115,7 +115,7 @@ test('the page can say what it shows', () => {
 
 test('every class of the library has a place in a file', () => {
   // The elements that become another one, for they cannot stand on a storey by themselves.
-  const changed = new Set(['IfcAnnotation', 'IfcSpace', 'IfcRoad', 'IfcRailway', 'IfcVoidingFeature']);
+  const changed = new Set(['IfcAnnotation', 'IfcSpace', 'IfcSpatialZone', 'IfcRoad', 'IfcRailway', 'IfcVoidingFeature']);
   const classes = new Set();
   for (const folder of readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory() && !['materials', 'properties'].includes(d.name))) {
     for (const one of readdirSync(new URL(`${folder.name}/`, root), { withFileTypes: true }).filter((d) => d.isDirectory())) {

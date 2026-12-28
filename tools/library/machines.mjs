@@ -15,8 +15,9 @@ export const PAINTS = {
 };
 const SHAPELESS = ['outline@1', 'circle@1', 'rectangle@1', 'place@1', 'pose@1'];
 
-/** A formula without the noise of worked-out numbers. */
-const tidy = (v) => String(v).replace(/(?<![\w.])\d+(\.\d+)?(e[-+]?\d+)?/g, (n) => (/\.\d{3,}|e/.test(n) ? String(Math.round(Number(n) * 100) / 100) : n));
+const shorter = (n) => String(Math.abs(n) < 1 && Math.abs(n) >= 0.0001 ? Number(n.toPrecision(4)) : Math.round(n * 100) / 100);
+/** A formula without the noise of worked-out numbers; a factor below one keeps four digits, for it is often times a large size. */
+const tidy = (v) => String(v).replace(/(?<![\w.])\d+(\.\d+)?(e[-+]?\d+)?/g, (n) => (/\.\d{3,}|e/.test(n) ? shorter(Number(n)) : n));
 const tidied = (i) => ({ ...i, ...(i.expression === undefined ? {} : { expression: tidy(i.expression) }), ...(i.loops ? { loops: i.loops.map((l) => l.map(({ x, y }) => ({ x: tidy(x), y: tidy(y) }))) } : {}) });
 
 /** The nodes with real materials, and the colour of each part. */
