@@ -4167,4 +4167,9 @@ export const EN = {
   'Producten aanleveren': 'Submit products',
   'Voor fabrikanten en leveranciers: vraag om je producten en 3D-modellen op te nemen.': 'For makers and suppliers: ask to have your products and 3D models included.',
   'gratis': 'free',
+  'Open bouwonderdelen met maten, tekening en 3D-model. Download ze als IFCX, IFC, DWG, PDF of voor SketchUp.': 'Open building components with sizes, drawing and 3D model. Download them as IFCX, IFC, DWG, PDF or for SketchUp.',
+  'Zoek op naam, maat, code of IFC-type': 'Search by name, size, code or IFC type',
+  'Zoek in de bibliotheek': 'Search the library',
+  'Zoeken': 'Search',
+  'Filter op vakgebied en onderdeel': 'Filter by field of work and part',
 };
