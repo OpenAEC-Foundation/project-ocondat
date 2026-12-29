@@ -35,7 +35,7 @@ const divisionOf = (item) => DIVISIONS[item.category]?.find(([, code]) => item.i
 const FRAME_PARTS = /\/(kozijnhout|isolatieglas)$/;
 const ORDER = Object.keys(CATEGORIES);
 const rank = (item) => (ORDER.includes(kindOf(item)) ? ORDER.indexOf(kindOf(item)) : ORDER.length) * 2 + (item.historic ? 1 : 0);
-const UNITS = { mm2: 'mm²', m2: 'm²', m3: 'm³', 'kg/m2': 'kg/m²', 'kg/m3': 'kg/m³', 'cm2/m': 'cm²/m', 'cm3/m': 'cm³/m', 'cm4/m': 'cm⁴/m', cm2: 'cm²', 'm3/h': 'm³/h', 'm2K/W': 'm²·K/W', 1: '' };
+const UNITS = { mm2: 'mm²', m2: 'm²', m3: 'm³', 'kg/m2': 'kg/m²', 'kg/m3': 'kg/m³', 'cm2/m': 'cm²/m', 'cm3/m': 'cm³/m', 'cm4/m': 'cm⁴/m', cm2: 'cm²', cm3: 'cm³', cm4: 'cm⁴', 'm3/h': 'm³/h', 'm2K/W': 'm²·K/W', 1: '' };
 const DENSITY = 7850;
 const app = document.getElementById('app');
 

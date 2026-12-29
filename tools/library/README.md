@@ -41,6 +41,7 @@ ifcx-reference validate <nieuwe-map-3d>
 | bedden, kasten, zitmeubels, witgoed, liften en roltrap | gemaakt met `import-interior.mjs` |
 | `nl/terrein/*`: beplanting, straatmeubilair, voertuigen en bouwplaats | gemaakt met `import-site.mjs` |
 | paalpoeren, kelkpoeren, keerwanden, raat- en plaatliggers, koudgevormde gordingen, brugdelen, vangrails en kolomverbindingen | gemaakt met `import-structures.mjs` |
+| `nl/28-draagconstructie/gording-sadef-*`, `gording-hardeman-sigma` | gemaakt met `import-purlins.mjs` uit `sources/sadef/purlins.json` en `sources/hardeman/purlins.json`; de gezette doorsnede staat in `src/cold-formed.mjs` |
 | lampen, lichtmasten, elektrische toestellen, klimaattechniek, pompen, vaten en brandkranen | gemaakt met `import-technical.mjs` |
 | keukenkasten, extra sanitair, kantoormeubels, bijzondere deuren en lichtkoepels | gemaakt met `import-fittings.mjs` |
 | kranen met hun lastentabel | gemaakt met `import-cranes.mjs`, de tabellen staan in `sources/cranes` |
