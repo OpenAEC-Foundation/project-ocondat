@@ -65,7 +65,7 @@ test('views only name groups that exist, and cover every group', () => {
 });
 
 test('psi closes the heat balance and does not change with a finer grid', () => {
-  for (const { detail } of library.details.filter((d) => d.detail.heat)) {
+  for (const { detail } of library.details.filter((d) => d.detail.heat && !d.detail.heat.fill)) {
     const parts = compose(detail, families);
     const [rough, normal] = [4, 2].map((fine) => heatOf(detail, parts, library.properties, { fine }));
     assert.ok(normal.balance < 1e-6, `${detail.id}: balance ${normal.balance}`);

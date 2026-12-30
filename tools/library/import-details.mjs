@@ -8,6 +8,7 @@ import { evaluate, references } from './src/formula.mjs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { DETAIL_SCHEMA_ID, build as buildLayers } from './import-layers.mjs';
 import { compose, readDetail } from './src/detail.mjs';
+import { withHeat } from './details-heat.mjs';
 import { rowHouses } from './details-row-houses.mjs';
 import { placeOf } from './housing-places.mjs';
 import { halls } from './details-halls.mjs';
@@ -629,10 +630,12 @@ function follow({ stretch = [], choices, lifted, floors }, made, rows, behind, d
       }
       move(`sizes.${i}.at`, s.along === 'x' ? 'y' : 'x', s.at); s.stops.forEach((v, k) => move(`sizes.${i}.stops.${k}`, s.along, v)); });
     if (!heat) return;
-    heat.cuts.forEach((c, i) => move(`heat.cuts.${i}.at`, axisOf(c.edge), c.at));
+    const point = (at, v) => v.forEach((q, k) => move(`${at}.${k}`, 'xy'[k], q));
+    heat.cuts.forEach((c, i) => (c.from ? point(`heat.cuts.${i}.from`, c.from) : move(`heat.cuts.${i}.at`, axisOf(c.edge), c.at)));
     heat.zones.forEach((z, i) => ['x0', 'y0', 'x1', 'y1'].forEach((key) => put(own, `heat.zones.${i}.${key}`, z[key], [...beyondAt(key[0], key[0] === 'y' ? lift(z.x0, z[key]) : z[key]), ...(z.deep && key === 'y0' ? [`if(${SHALLOW}, -500, 0)`] : [])])));
     heat.flanks.forEach((f, i) => {
-      for (const key of ['inner', 'outer']) if (f[key] !== undefined) move(`heat.flanks.${i}.${key}`, axisOf(f.edge), f[key]);
+      for (const key of ['innerAt', 'outerAt']) if (f[key]) point(`heat.flanks.${i}.${key}`, f[key]);
+      for (const key of ['inner', 'outer', 'nta', 'to']) if (f[key] !== undefined) move(`heat.flanks.${i}.${key}`, axisOf(f.edge), f[key]);
       if (f.ground) put(own, `heat.flanks.${i}.ground.wall`, f.ground.wall, stretch.filter((s) => s.axis === 'x').map((s) => delta(s.by)));
     });
     (heat.nta?.reveals ?? []).forEach((r, i) => move(`heat.nta.reveals.${i}.at`, plane === 'horizontal' ? 'x' : 'y', r.at));
@@ -1149,7 +1152,7 @@ function gripsOf(parameter, rows, parameters) {
 }
 
 function detail(whole) {
-  const given = whole.made ? whole : withFloors(whole);
+  const given = whole.made ? whole : withFloors(withHeat(whole));
   // First as it stands, to see where its parts lie; then with what follows from its thicknesses.
   if (given.choices && !given.made) return detail({ ...given, made: compose(readDetail(JSON.parse(write({ ...given, stretch: [], made: null }).document)).source, byPath) });
   return write(given);
@@ -1195,7 +1198,7 @@ function write({ made, floors, choices = {}, stretch, shell, beam, own: mine, be
   /** The path of a type that is worked out from the choices. */
   const pathBy = (typeBy) => { const [folder, ...rest] = typeBy.split('/'); return `${families.get(folder).path}/types/${rest.join('/')}`; };
   // The window is solved apart: its glass, bead and frame.
-  const alone = heat?.alone ? { alone: { components: rows.filter((r) => ['glass', 'frame'].includes(r.group) && r.ref !== 'kozijnhout/stelkozijn-61x60').map((r) => r.id) } } : {};
+  const alone = heat?.alone ? { alone: { components: rows.filter((r) => (Array.isArray(heat.alone) ? heat.alone.some((k) => `${r.group}/${r.ref}`.startsWith(k)) : ['glass', 'frame'].includes(r.group)) && r.ref !== 'kozijnhout/stelkozijn-61x60').map((r) => r.id) } } : {};
   // The size is that of the reference window in EN 14351-1.
   // Its frame is one of the window sections: a sliding door, roof window or rooflight has values of its maker.
   const window = rows.some((r) => r.group === 'glass') && rows.some((r) => /^kozijnhout\/(stijl|onderdorpel|bovendorpel)-/.test(r.ref)) ? { window: { width: 1230, height: 1480, glazing: 'hr-plusplus-glas', ...(glass.length ? { glazings: ['hr-plusplus-glas', 'hr-plusplusplus-glas'] } : {}), spacer: 'kunststof', joints: ['beglazing', 'aansluiting'] } } : {};
