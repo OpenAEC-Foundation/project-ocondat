@@ -42,6 +42,8 @@ ifcx-reference validate <nieuwe-map-3d>
 | `nl/terrein/*`: beplanting, straatmeubilair, voertuigen en bouwplaats | gemaakt met `import-site.mjs` |
 | paalpoeren, kelkpoeren, keerwanden, raat- en plaatliggers, koudgevormde gordingen, brugdelen, vangrails en kolomverbindingen | gemaakt met `import-structures.mjs` |
 | `nl/28-draagconstructie/gording-sadef-*`, `gording-hardeman-sigma` | gemaakt met `import-purlins.mjs` uit `sources/sadef/purlins.json` en `sources/hardeman/purlins.json`; de gezette doorsnede staat in `src/cold-formed.mjs` |
+| betonkolommen en -balken, poeren op vier tot zes palen, raat-, cellen- en plaatligger, algemene koudgevormde profielen | opnieuw getekend met `import-upgrade-structure.mjs`, met afrondingen, lassen en wapening |
+| booster- en ventilatiewarmtepomp, waterslagdemper, douche-wtw, regenwaterunit, ontvochtiger, suskast, knikarm- en uitvalscherm, inbouwkasten voor vogels en vleermuizen; verdeler vloerverwarming | gemaakt met `import-more-mep.mjs` |
 | lampen, lichtmasten, elektrische toestellen, klimaattechniek, pompen, vaten en brandkranen | gemaakt met `import-technical.mjs` |
 | keukenkasten, extra sanitair, kantoormeubels, bijzondere deuren en lichtkoepels | gemaakt met `import-fittings.mjs` |
 | kranen met hun lastentabel | gemaakt met `import-cranes.mjs`, de tabellen staan in `sources/cranes` |

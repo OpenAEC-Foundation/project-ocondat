@@ -768,4 +768,5 @@ export const ENGLISH = {
   'De schotten, de spankanalen, de hijslussen en de opleggingen zijn een eigen voorbeeld.': 'The diaphragms, the tendon ducts, the lifting loops and the bearings are an example of our own.',
   'De opleggingen, de verdiepte randen, de trekbalk en de funderingsplaat zijn een eigen voorbeeld.': 'The bearings, the recessed edges, the tie beam and the footing are an example of our own.',
 };
+export { BAR, CAGE, CAGED, PILE, PILED, SEE, basket, better, bent, capTypes, evenly, hoop, pileCap, shown };
 if (process.argv[1]?.replaceAll('\\', '/').endsWith('import-upgrade-building.mjs')) writeFamilies(FAMILIES);

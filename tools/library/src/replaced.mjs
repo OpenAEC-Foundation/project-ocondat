@@ -35,6 +35,11 @@ const OWNERS = {
     'balustrade-glas', 'balustrade-plaat', 'borstwering-sandwich', 'boeiboord', 'schutting', 'vlonder', 'bakfiets', 'motorfiets', 'abri',
     'fietsoverkapping', 'laadpaal', 'brugligger-i', 'brugligger-u', 'brugligger-koker', 'brugpijler-v',
   ],
+  'import-more-mep.mjs': ['verdeler-vloerverwarming'],
+  'import-upgrade-structure.mjs': [
+    'poer-vier-palen', 'poer-vijf-palen', 'poer-zes-palen', 'raatligger', 'cellenligger', 'plaatligger', 'c-gording', 'z-gording', 'sigma-gording', 'hoedprofiel',
+    'balk-beton', 'ligger-beton-l', 'ligger-beton-t', 'kolom-beton', 'kolom-beton-prefab', 'kolom-beton-rond',
+  ],
   'import-upgrade-interior.mjs': [
     'urinoir', 'wastafelkraan', 'douchebak', 'bad', 'bad-vrijstaand', 'bidet', 'bekersifon', 'hoekstopkraan', 'close-in-boiler', 'drinkfontein',
     'schaamschot', 'toiletrolhouder', 'zeepdispenser', 'spiegel-wand', 'planchet', 'oven', 'magnetron', 'vaatwasser', 'wasmachine', 'wasdroger',
