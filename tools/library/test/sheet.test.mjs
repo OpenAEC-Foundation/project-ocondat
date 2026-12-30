@@ -83,9 +83,9 @@ test('break lines lie along the cut edges and nothing is left beyond them', () =
   }
 });
 
-test('every detail stands at 1:5, or a large one of a hall at 1:10 and its loading dock at 1:20, on a sheet that holds it, and the title block says what it is', () => {
+test('every detail stands at 1:5, or a large one of a hall or hospital at 1:10 and its loading dock at 1:20, on a sheet that holds it, and the title block says what it is', () => {
   for (const { detail, all } of details) {
-    assert.ok(detail.scale === 5 || (detail.scale === 10 && detail.number.startsWith('H-')) || (detail.scale === 20 && detail.place === 'laadkuil'), detail.id);
+    assert.ok(detail.scale === 5 || (detail.scale === 10 && /^[HZ]-/.test(detail.number)) || (detail.scale === 20 && detail.place === 'laadkuil'), detail.id);
     const sheet = frameOf(detail, all, wordsOf(detail, 'Bouwkundig'));
     const { frame, block } = sheet;
     const [x0, y0, x1, y1] = detail.frame;

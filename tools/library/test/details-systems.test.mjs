@@ -14,7 +14,7 @@ const placed = library.details.map((d) => d.detail).filter((d) => d.place);
 const housing = placed.filter((d) => SYSTEMS.includes(d.systems[0].system));
 const halls = placed.filter((d) => d.number.startsWith('H-'));
 const flats = placed.filter((d) => APARTMENT_SYSTEMS.includes(d.systems[0].system));
-const renovation = placed.filter((d) => ![housing, halls, flats].some((list) => list.includes(d)) && !d.number.startsWith('R-'));
+const renovation = placed.filter((d) => ![housing, halls, flats].some((list) => list.includes(d)) && !/^[RZ]-/.test(d.number));
 const fixed = (detail, system) => Object.fromEntries((detail.systems.find((s) => s.system === system).values ?? []).map((v) => [v.parameter, v.number]));
 const partsIn = (place, system) => {
   const detail = housing.find((d) => d.place === place && d.systems.some((s) => s.system === system));
@@ -114,6 +114,40 @@ test('a restoration shows old and new work, and names the guideline it follows',
     assert.ok(d.components.some((c) => !c.state), `${d.id} has nothing new`);
     assert.match(d.provenance.note, /Bron: Stichting ERM, (URL \d{4} .+ \(\d+-\d+-\d{4}\)|pagina )/, d.id);
     assert.match(JSON.stringify(d.notes), /stichtingerm\.nl/, d.id);
+  }
+});
+
+test('a hospital has its own details, numbered without a gap, on walls of one thickness', () => {
+  const hospital = placed.filter((d) => d.systems[0].system === 'ziekenhuis');
+  assert.deepEqual(hospital.map((d) => d.number).sort(), Array.from({ length: 40 }, (_, i) => `Z-${String(i + 1).padStart(2, '0')}`));
+  for (const d of hospital) {
+    assert.equal(d.place, d.id);
+    assert.ok(d.notes.some((n) => /geen psi-waarde/.test(n[0].text)), `${d.id} does not say why it has no psi value`);
+  }
+});
+
+test('the rated version of a door has thicker glass, a filled frame and intumescent strips', () => {
+  const find = (id) => placed.find((d) => d.id === `ziekenhuis-${id}`);
+  const types = (d, brandwerend) => compose(vary(d, { brandwerend }), families).map((p) => p.component.type);
+  for (const id of ['deur-staal-stijl', 'deur-staal-boven', 'pui-hout-stijl', 'pui-staal-stijl']) {
+    const [plain, rated] = [0, 1].map((v) => types(find(id), v));
+    assert.ok(!plain.some((t) => t.includes('/opschuimstrip/')) && rated.some((t) => t.includes('/opschuimstrip/')), id);
+    if (id.startsWith('pui')) assert.ok(plain.some((t) => t.endsWith('/gelaagd-10')) && rated.some((t) => t.endsWith('/brandwerend-16')) && !rated.some((t) => t.endsWith('/gelaagd-10')), id);
+  }
+});
+
+test('in a hospital detail no solid part runs through another one', () => {
+  // Thin steel stands in the insulation, screws and hangers go through boards, and a seal is pressed together.
+  const loose = /\/(isolatielaag|metalstudprofiel|schroef|omegadoorsnede|schuifdeurrail|vloergeleider|valdorpel|tochtprofiel-doorsnede|opschuimstrip|voegband|strook|kitvoeg|deurnaald|stalenkozijn|vulhout)\//;
+  for (const d of placed.filter((x) => x.number.startsWith('Z-'))) for (const brandwerend of [0, 1]) {
+    const own = d.parameters?.some((p) => p.name === 'brandwerend') ? { brandwerend } : {};
+    const boxes = compose(vary(d, own), families).filter((p) => !loose.test(p.component.type) && !p.component.type.includes('/vulhout-')).map((p) => { const pts = p.profiles.flatMap((q) => q.loops.flat()); return { id: p.component.id, type: p.component.type, box: [0, 1].flatMap((k) => [Math.min(...pts.map((q) => q[k])), Math.max(...pts.map((q) => q[k]))]) }; });
+    for (const [i, a] of boxes.entries()) for (const b of boxes.slice(i + 1)) {
+      const [w, h] = [0, 2].map((k) => Math.min(a.box[k + 1], b.box[k + 1]) - Math.max(a.box[k], b.box[k]));
+      // A frame is not a box: what lies in its rebate counts as inside it.
+      if (/binnenkozijnhout|stalenglaslat|rolscherm|hoekbeschermer|schuifdeurkap|vliesgevelstijl|binnenglas|wandplint/.test(a.type + b.type)) continue;
+      assert.ok(w < 0.6 || h < 0.6, `${d.id}: ${a.id} runs ${w.toFixed(1)} x ${h.toFixed(1)} through ${b.id}`);
+    }
   }
 });
 

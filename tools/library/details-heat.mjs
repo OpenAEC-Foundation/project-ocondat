@@ -224,6 +224,7 @@ const WITHOUT = [
   [/^hal-laadkuil/, ['De dockleveller en de put zijn niet overal gelijk van doorsnede. Er is geen psi-waarde berekend; dat vraagt drie dimensies.', 'The dock leveller and its pit do not have the same section throughout. No psi value was calculated; that needs three dimensions.']],
   [/^dakraam/, ['Er is geen psi-waarde berekend: die hoort bij het dakraam met zijn isolatiekraag en komt van de leverancier.', 'No psi value was calculated: it belongs to the roof window with its insulating collar and comes from the maker.']],
   [/^appartement-(trapbordes|woningentree)/, ['De temperatuur in het trappenhuis is niet bekend. Daarom is er geen psi-waarde berekend.', 'The temperature in the stairwell is not known, so no psi value was calculated.']],
+  [/^ziekenhuis-/, ['Dit detail ligt helemaal binnen de warme schil, dus hier hoort geen psi-waarde bij.', 'This detail lies wholly within the heated envelope, so there is no psi value here.']],
   [/^restauratie-/, ['Er is geen psi-waarde berekend: opbouw en isolatie van het bestaande gebouw verschillen per geval.', 'No psi value was calculated: the build-up and insulation of the existing building differ from case to case.']],
 ];
 
