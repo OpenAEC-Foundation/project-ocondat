@@ -254,7 +254,7 @@ const tie = (x, y, rotation, { L = 300, disc = 215 } = {}) => { const [dx, dy] =
 const edgeBeyond = (y) => [beyond('cladding', 'zetwerk/dakrandkap-190x60', 'left', 'x', 0, y, 895)];
 const EDGE_BEYOND = ['De lijnen achter de doorsnede zijn de dakrand langs de volgende zijde van het dak.', 'The lines behind the section are the roof edge along the next side of the roof.'];
 /** Outside air below such a head, on to the right edge. */
-const below = (x, top, right) => [zone('outside', x + 51, 0, x + 114, top - 153, 0.04), zone('outside', x + 114, 0, right, top + 4, 0.04), zone('outside', x + 104, top - 10, x + 114, top + 4, 0.04)];
+const below = (x, top, right) => [zone('outside', x + 51, 0, x + 114, top - 153, 0.04), zone('outside', x + 114, 0, right, top + 5, 0.04), zone('outside', x + 104, top - 10, x + 114, top + 5, 0.04)];
 /** A window sill on the CLT upstand, with its glass up to the top edge. */
 const sill = (top) => [flat('frame', 'kozijnhout/onderdorpel-67x114', 842, 920), up('glass', 'isolatieglas/hr-plus-plus-24', 869, 989, top - 989), up('frame', 'houten-deel/17x21', 848, 987)];
 /** Storey floor of CLT with a low CLT upstand below the window. */

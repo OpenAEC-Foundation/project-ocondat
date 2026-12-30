@@ -172,7 +172,7 @@ export const apartments = (kit) => {
       heat: {
         inside: 20, outside: 0, nta: { middle: true }, leaveOut: ['cladding', 'connector'],
         cuts: [{ edge: 'left', at: 0, extend: 1000 }, { edge: 'right', at: 1400, extend: 1000 }, { edge: 'top', at: 1000, extend: 1000 }],
-        zones: [zone('inside', 0, 420, 540, 1000, 0.13), zone('inside', 860, 420, 1400, 1000, 0.13), zone('outside', 0, -20, 1400, 140, 0.13)],
+        zones: [zone('inside', 0, 410, 550, 1000, 0.13), zone('inside', 850, 410, 1400, 1000, 0.13), zone('outside', 0, -20, 1400, 140, 0.13)],
         flanks: [{ buildUp: 'gevel', edge: 'left', inner: 550, outer: 700, rsi: 0.13, rse: 0.13 }, { buildUp: 'gevel', edge: 'right', inner: 850, outer: 700, rsi: 0.13, rse: 0.13 }],
       },
       choices: { woningwand: PARTYWALL, wanddikte: [100, 100, 120, 150], spouwisolatie: CAVITY }, stretch: [by('woningwand', 'x', 700), by('wanddikte', 'y', 360), by('spouwisolatie', 'y', 220)],
