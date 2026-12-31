@@ -4374,4 +4374,13 @@ export const EN = {
   'SIE · Inrichtingselementen': 'SIE · Street furniture and fittings',
   'SKG · Kadastrale informatie en Grenzen': 'SKG · Cadastre and boundaries',
   'SKL · Kabel en Leidingen': 'SKL · Cables and pipes',
+  'Roval geeft de dikte niet op; zij is uit de tekening gemeten.': 'Roval does not give the thickness; it is measured from the drawing.',
+  'Houd bij montage rekening met uitzetting, ongeveer 1 mm per meter.': 'Allow for expansion when fitting, about 1 mm per metre.',
+  'De kopschotten zijn vereenvoudigd; Roval heeft verschillende typen.': 'The end caps are simplified; Roval has several types.',
+  'Ankers, koppelplaten en bevestigingsgaten zijn niet getekend.': 'Anchors, coupling plates and fixing holes are not drawn.',
+  'De voorkant is 35 mm hoog en de opstand 20 mm.': 'The front is 35 mm high and the upstand 20 mm.',
+  'De maten 40 en 50 hebben een helling van 10 graden en een voorkant van 10 mm, de andere 15 graden en 15 mm.': 'Sizes 40 and 50 have a slope of 10 degrees and a front of 10 mm, the others 15 degrees and 15 mm.',
+  'Een maat die niet op de tekening staat, zoals de helling, is ook gemeten.': 'A size that is not on the drawing, such as the slope, is measured too.',
+  'De ribbels op de achterkant van sommige profielen zijn niet getekend.': 'The ridges on the back of some profiles are not drawn.',
+  'De maten en de vorm per artikel': 'The sizes and the shape per article',
 };

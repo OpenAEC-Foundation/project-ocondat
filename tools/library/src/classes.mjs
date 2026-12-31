@@ -55,7 +55,7 @@ const ELEMENTS = [
 
 // What can sit in more than one place of a building: the code of the place it is used in most.
 const USUAL = [
-  [/^gipsplaatschroef/, '22.13.17'], [/^(kozijnschroef|gb-(kozijn|raam|dorpel|neusijzer|puisteun|sluitplaat|kikkerplaat|vloerkozijn|instortbovendorpel)|waterslag|vensterbank$|raamdorpel-beton|glaslat|neuslat|profiel-)/, '31.2'],
+  [/^gipsplaatschroef/, '22.13.17'], [/^(kozijnschroef|gb-(kozijn|raam|dorpel|neusijzer|puisteun|sluitplaat|kikkerplaat|vloerkozijn|instortbovendorpel)|waterslag|lekdorpel-roval$|vensterbank$|raamdorpel-beton|glaslat|neuslat|profiel-)/, '31.2'],
   [/^vlonderschroef$/, '90.41'], [/^isolatieplug|^gb-eps-plug/, '21.2'],
   [/^(schroef-torx|houtdraadbout|tellerkopschroef|nagel|kram|slotbout|stokschroef|raveelijzer|gb-(gripankernagel|ringnagel|z1|slagschroefnagel|sherpa|clt|gripanker|hoekanker|xl-hoek|xs-hoek|heavy|koppel|verbindingsplaat|spijkerplaat|multinailplaat|kramplaat)|heco-|rothoblaas-)/, '28.11.11'],
   [/^(balkschoen|gb-(balk|raveel|i-ligger|regel|vloer|plank)|balk-vuren)/, '23.21.10'],

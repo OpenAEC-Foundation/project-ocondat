@@ -45,6 +45,7 @@ ifcx-reference validate <nieuwe-map-3d>
 | betonkolommen en -balken, poeren op vier tot zes palen, raat-, cellen- en plaatligger, algemene koudgevormde profielen | opnieuw getekend met `import-upgrade-structure.mjs`, met afrondingen, lassen en wapening |
 | booster- en ventilatiewarmtepomp, waterslagdemper, douche-wtw, regenwaterunit, ontvochtiger, suskast, knikarm- en uitvalscherm, inbouwkasten voor vogels en vleermuizen; verdeler vloerverwarming | gemaakt met `import-more-mep.mjs` |
 | strengenanker, klapanker, ankerscherm, afdekkap, damwandgording, stalen en prefab deksloof, buisstempel, Berliner wand, combiwand, beschoeiing, uitstroomklep, peilbuis; kadebolder, haalkom, kadeladder, fenders, wrijfstijl, meerpaal, dukdalf, remmingwerk, peilschaal | gemaakt met `import-quay.mjs` |
+| waterslagen Barok, Rococo en Primaire en lekdorpels van Roval, per artikel (`sources/roval/sills.json`) | gemaakt met `import-roval.mjs` |
 | NLCS 5.02 als standaard: lagen, lijntypen, arceringen, kleuren en symbolen (`library/shared/codes/nlcs-standard.ifcx`, pagina `nlcs/`) | gemaakt met `import-nlcs.mjs` |
 | lampen, lichtmasten, elektrische toestellen, klimaattechniek, pompen, vaten en brandkranen | gemaakt met `import-technical.mjs` |
 | keukenkasten, extra sanitair, kantoormeubels, bijzondere deuren en lichtkoepels | gemaakt met `import-fittings.mjs` |

@@ -27,7 +27,7 @@ function lineSample(type, { hex = '#1C1917', weight = 0.25, width = 60 } = {}) {
   for (const { at, shape, text, scale, x = 0, y = 0, rotation = 0 } of marks) {
     if (text !== undefined) { const t = svg('text', { x: fixed(at + x), y: fixed(-y), 'font-size': fixed(scale * 1.35), fill: hex, stroke: 'none' }); t.textContent = text; parts.push(t); continue; }
     const place = `translate(${fixed(at + x)} ${fixed(-y)}) rotate(${-rotation}) scale(${scale} ${-scale})`;
-    parts.push(svg('path', { transform: place, d: (shapes.get(shape) ?? []).map((l) => `M${l.map((p) => p.join(' ')).join('L')}`).join(''), 'vector-effect': 'non-scaling-stroke' }));
+    parts.push(svg('path', { transform: place, d: (shapes.get(shape) ?? []).map((l) => `M${l.map((p) => p.join(' ')).join('L')}`).join(''), 'stroke-width': fixed(Math.max(0.2, weight) / scale) }));
   }
   return svg('svg', { class: `nlcs-line${pale(hex) ? ' on-dark' : ''}`, viewBox: `-1 -4.5 ${width + 2} 9`, 'aria-hidden': 'true' },
     svg('g', { fill: 'none', stroke: hex, 'stroke-width': fixed(Math.max(0.2, weight)), 'stroke-linecap': 'round', translate: 'no' }, svg('path', { d: lines.join('') }), ...parts));
