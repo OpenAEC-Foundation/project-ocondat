@@ -1,0 +1,7 @@
+code	description	shown_as
+N	nieuw werk	N
+B	bestaand werk	B
+V	verwijderd/vervallen werk	V
+T	tijdelijk werk	T
+X	onafhankelijk van status/fase	B
+R	revisie	N

@@ -16,6 +16,7 @@ const FAMILIES = [
   [/^nl-(kelder|hoedligger|funderingsbalk$)/, BUILDING],
   [/^nl-(betonlaag|ballastlaag|aanvulling|stapelblok|betontegel|stelconplaat|trottoirtegel|straatsteen|grasbetontegel|traptrede-beton)$/, BOTH],
   [/^nl-(kokerligger-brug|kokerligger-brug-(twee|drie|vier)cellig|brugligger-(koker|i|u|boog|staal)|brugdekplaat|brugleuning-beton|brug-hout|brugpijler-(hamerstuk|v|kolommen|portaal)|brugjuk|landhoofd|brugoplegging-rubber)$/, INFRA],
+  [/^nl-(kadebolder|dubbele-bolder|haalkom|kadeladder|fender-(cilinder|d)|wrijfstijl|meerpaal-staal|dukdalf-hout|remmingwerk|peilschaal|peilbuis|strengenanker|klapanker|ankerscherm-legankers|ankerkop-afdekkap|gording-dubbel-unp|deksloof-(staal|prefab)|combiwand|beschoeiing-hout|damwand-uitstroomklep)$/, INFRA],
   [/^nl-(poer-kelk|poer-kelk-opgezet|ligger-beton-i|dakligger-beton-zadel|kolom-beton-consoles|(c|z|sigma)-gording|gording-(sadef-(zed|sigma|sigma-plus)|hardeman-sigma)|hoedprofiel|kolomschoen|raatligger|cellenligger)$/, BUILDING],
   [/^nl-(varkensrug|veiligheidstourniquet|wielstop|parkeervakken|drukknopmast)$/, BOTH],
   [/^nl-(laadpaal|laadpaal-openbaar|compactstation|straatkast|lichtmast-(conisch|arm|zon)|(signify|hydro)-[a-z-]+|spandraadverlichting|sportveldmast|hoge-lichtmast|laadlichtmast|gevelarmatuur-uithouder|grondspot|tbs-straatkolk)$/, SECTORS],

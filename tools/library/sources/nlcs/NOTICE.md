@@ -9,3 +9,8 @@ Changes: converted to tab-separated files and reduced to the columns Open
 Infra uses (objects with their per-status colours, lineweights and linetypes;
 colour palette; linetypes; statuses; disciplines; main groups; the NLCS-BGT
 5.0 mapping). Regenerate with `tools/nlcs_tables.py`.
+
+`statuses.tsv`, `disciplines.tsv`, `lineweights.tsv`, `linetypes.tsv`, `hatches.tsv`,
+`symbols.tsv` and `libraries.tsv` come from the same tables, reduced to the columns
+the library uses. `shapes.shp` is `lijntypes/autocad/NLCS.SHP` with other line ends.
+`import-nlcs.mjs` writes them to `library/shared/codes/nlcs-standard.ifcx`.

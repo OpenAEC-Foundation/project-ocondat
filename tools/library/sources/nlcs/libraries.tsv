@@ -1,0 +1,30 @@
+kind	code	name
+hatch	ACO	Constructies
+hatch	AGR	Groen
+hatch	AGW	GrondWerk
+hatch	AKG	Kadastrale informatie en Grenzen
+hatch	AMO	Milieu en Onderzoek
+hatch	AMW	MetselWerk
+hatch	AVH	VerHarding
+hatch	AOG	Ondergrond
+hatch	AIE	Inrichtingselementen
+symbol	SAL	Algemeen
+symbol	SMO	Milieu en Onderzoek
+symbol	SOG	OnderGrond
+symbol	SRI	RIolering
+symbol	SVH	VerHardingen
+symbol	SVW	Verkeerskunde Wegen
+symbol	SBV	BermbeveiligingsVoorzieningen
+symbol	SGW	Grondwerk
+symbol	SZZ	voor alle hoofdgroepen
+symbol	SOV	Openbare Verlichting
+symbol	SAM	Assen en Metrering
+symbol	SIW	Installaties Weg
+symbol	SVV	Verkeerskunde Vaarwegen
+symbol	SBC	BetonConstructies
+symbol	SFC	FunderingsConstructies
+symbol	SGC	GrondkerendeConstructies
+symbol	SGR	Groen
+symbol	SIE	InrichtingsElementen
+symbol	SKG	Kadastrale informatie en Grenzen
+symbol	SKL	Kabel en Leidingen

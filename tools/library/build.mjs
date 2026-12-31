@@ -56,6 +56,8 @@ export function loadLibrary(root = join(repository, 'library')) {
     symbolSets: holding('openaec::library::symbolset').map(readSymbols),
     families: holding('openaec::library::family').map((s) => ({ ...s, family: readFamily(s.document) })),
     codeLists: holding('openaec::library::codelist').map((s) => ({ ...s, list: s.document.data[0].attributes['openaec::library::codelist'] })),
+    // The Dutch CAD standard as a whole: layers, line types, hatches and colours.
+    cadStandards: holding('openaec::library::cadstandard').map((s) => ({ ...s, standard: s.document.data[0].attributes['openaec::library::cadstandard'] })),
     products: holding('openaec::library::products').map((s) => ({ ...s, list: s.document.data[0].attributes['openaec::library::products'] })),
     collections: holding('openaec::library::collection').map((s) => ({
       ...s, node: s.document.data.find((n) => n.attributes['openaec::library::collection']),
@@ -196,6 +198,12 @@ function writeDist(library, derived, target) {
     .map((s) => publish(`standards/${s.document.header.dataVersion}/${s.file.split('/').pop()}`, s.text));
   // Lists of codes, such as the objects of NLCS.
   const codeLists = library.codeLists.map(({ file, text, document, list }) => ({ system: list.system, count: list.codes.length, ...publish(`codes/${document.header.dataVersion}/${file.split('/').pop()}`, text) }));
+  const cadStandards = library.cadStandards.map(({ file, text, document, standard }) => {
+    const url = `codes/${document.header.dataVersion}/${file.split('/').pop()}`;
+    const published = publish(url, text);
+    writeFileSync(join(target, 'library', `api/v1/${url}.gz`), gzipSync(text, { level: 9 }));
+    return { system: standard.system, version: standard.version, names: document.data[0].attributes['openaec::library::names'], licence: standard.licence, uri: standard.uri, counts: { layers: standard.objects.length, linetypes: standard.linetypes.length, hatches: standard.hatches.length, colours: standard.colours.length, symbols: standard.symbols.length }, ...published };
+  });
   // Products of makers that a system can be made of, such as facing bricks.
   const products = library.products.map(({ file, text, document, list }) => ({ id: file.split('/').pop().replace('.ifcx', ''), maker: list.maker, kind: list.kind, names: document.data[0].attributes['openaec::library::names'], count: list.items.length, ...publish(`products/${document.header.dataVersion}/${file.split('/').pop()}`, text) }));
   // Drawing symbols: one list with the names to search, and per set its documents.
@@ -329,6 +337,7 @@ function writeDist(library, derived, target) {
       groups: GROUPS,
       sectors: Object.entries(SECTOR_GROUPS).map(([sector, { main, more }]) => ({ code: sector, groups: main, moreGroups: more })),
       codeLists,
+      cadStandards,
       products,
       symbols,
       texts,

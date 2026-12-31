@@ -35,7 +35,7 @@ const headOf = (html, address) => {
     '<meta name="twitter:card" content="summary">', `<meta name="twitter:title" content="${title}">`, `<meta name="twitter:description" content="${text}">`,
   ].map((line) => `\n  ${line}`).join('');
 };
-const PAGES = ['', 'api', 'cad', 'codes', 'co2', 'connections', 'generator', 'lift-plan', 'materials', 'norms', 'specifications', 'standards', 'submit', 'symbols', 'system-editor', 'techniques', 'values'];
+const PAGES = ['', 'api', 'cad', 'codes', 'co2', 'connections', 'generator', 'lift-plan', 'materials', 'nlcs', 'norms', 'specifications', 'standards', 'submit', 'symbols', 'system-editor', 'techniques', 'values'];
 for (const page of PAGES) {
   const file = join(target, page, 'index.html');
   const html = readFileSync(file, 'utf8');
