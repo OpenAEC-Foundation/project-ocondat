@@ -1,5 +1,6 @@
 // Library rules that a general IFCX loader does not know. Returns a list of
 // messages; an empty list means that everything is in order.
+import { RAW_CHAPTERS } from './gww.mjs';
 import { TEXTURES } from './texture.mjs';
 import { references } from './formula.mjs';
 import { NODE_TYPES, resolve } from './engine.mjs';
@@ -38,6 +39,8 @@ export function checkFamily(family, document, materials) {
   for (const { system, code, uri } of family.classification) {
     if (system === 'NL-SfB 2005' && code) check(/^\d\d(\.\d{1,2})?$/.test(code) && uri === nlsfbUri(code), `NL-SfB ${code} has another form or link`);
     if (system === 'STABU2') check(code in CHAPTERS, `STABU has no chapter ${code} here`);
+    if (system === 'RAW 2020') check(code in RAW_CHAPTERS, `RAW has no chapter ${code} here`);
+    if (system === 'IMBOR 2025' || system === 'RWS OTL') check(/^https:\/\/\S+$/.test(uri ?? ''), `${system} ${code} has no link`);
     if (system === 'ETIM 10.1') check(/^EC\d{6}$/.test(code), `ETIM ${code} has another form`);
   }
   for (const [, one, two] of JSON.stringify(document.data).matchAll(/"material","text":"([^"]+)"|"material":"([^"]+)"/g)) check(!DOUBLES.has(one ?? two), `material ${one ?? two} has a Dutch name in the library`);

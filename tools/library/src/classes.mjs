@@ -3,6 +3,7 @@
 // for the material; those two only serve to find the chapter. Only codes stand here: the names belong
 // to their owners and are behind the links.
 import { CODES } from './element-codes.mjs';
+import { gwwOf, GWW_SYSTEMS } from './gww.mjs';
 import { CHAPTERS, STABU_SOURCE, chapterOf } from './stabu.mjs';
 
 const NLSFB = 'https://identifier.buildingsmart.org/uri/nlsfb/nlsfb2005/2.2/class/';
@@ -71,6 +72,8 @@ const USUAL = [
 
 // NL-SfB is made for buildings; for a civil work or a street this is the code that comes closest.
 const NEAR = [
+  [/^(stuw-|vijzel-gemaal|vistrap|duiker-rond-kopmuur|ecoduiker|wadi|zinker|bergbezinkbassin)/, '90.52'], [/^sluisdeur-punt$/, '90.34'], [/^(tunnelring-geboord|tunnelbak-open|fietstunnel-koker|amfibieentunnel)$/, '28.2'], [/^(kademuur-blokken|zinkcaisson|diepwand)$/, '90.44.11'], [/^(dijk-dwarsprofiel|oever-stortsteen)$/, '90.43'],
+  [/^(steiger-hout|drijfsteiger|perron)$/, '90.41'], [/^(boei-|hectometerpaal)/, '90.72'], [/^vakwerkbrug-fiets$/, '28.11'], [/^voegovergang-vinger$/, '28.11.21'], [/^obstakelbeveiliger$/, '90.33'], [/^(wildrooster|overweg-boom)$/, '90.34'], [/^(bovenleidingportaal|stootjuk)$/, '90.6'],
   [/^brugdekplaat$/, '23.21.42'], [/^brugleuning/, '34.12.40'], [/^landhoofd$|^stapelblok$/, '90.44.11'], [/^brug-hout$/, '28.21'], [/^(brug|kokerligger-brug)/, '28.11'],
   [/^put-beton$|^duiker-/, '90.52'], [/^wegprofiel$/, '90.41.13'], [/^(rws-band|geleideband|traptrede-beton|vlonder$|draaicirkel-)/, '90.41'], [/^zwerfkei$/, '90.74'], [/^vijver$/, '90.43.10'], [/^bomenrij$/, '90.42.10'],
   [/^hellingbaan$/, '24.2'], [/^heftruck$/, '66.37'], [/^(ondergrondse-container|rolcontainer)$/, '90.71.10'], [/^(abri|fietsoverkapping)$/, '90.22.10'], [/^wielstop$/, '90.71.20'],
@@ -163,7 +166,7 @@ export function classify(fullId, classification, { category, isPart = false } = 
   const { code: element, reason } = found.reason && given?.code && !given.reason ? {} : found;
   // Equipment of the site has a group with one digit, which NL-SfB does not have here.
   const site = /^\d\./.test(element ?? '');
-  const kept = classification.filter((c) => !['STABU-Element', 'STABU2', 'ETIM 10.1'].includes(c.system)).map((c) => {
+  const kept = classification.filter((c) => !['STABU-Element', 'STABU2', 'ETIM 10.1', ...GWW_SYSTEMS].includes(c.system)).map((c) => {
     if (c.system !== 'NL-SfB 2005') return c;
     const code = site ? null : element ? four(element) : c.code;
     return code ? { system: c.system, code, uri: nlsfbUri(code), ...(reason ? { reason } : {}) } : c;
@@ -174,7 +177,7 @@ export function classify(fullId, classification, { category, isPart = false } = 
   const product = isPart ? null : find(PRODUCTS, id);
   return [...kept,
     ...(chapter ? [{ system: 'STABU2', code: chapter, uri: STABU_SOURCE, reason: `Hoofdstuk over ${CHAPTERS[chapter][0]}.` }] : []),
-    ...(product ? [{ system: 'ETIM 10.1', code: product, uri: `${ETIM}${product}` }] : [])];
+    ...(product ? [{ system: 'ETIM 10.1', code: product, uri: `${ETIM}${product}` }] : []), ...(isPart ? [] : gwwOf(id))];
 }
 /** The same component document with its codes; another document stays as it is. */
 export function classified(document) {

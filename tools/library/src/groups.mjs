@@ -4,7 +4,7 @@
 export const GROUPS = [
   ['foundation', 'Fundering', 'Foundations'],
   ['structure', 'Draagconstructie', 'Structure'],
-  ['bridge', 'Bruggen en kades', 'Bridges and quays'],
+  ['bridge', 'Bruggen, tunnels & water', 'Bridges, tunnels & waterways'],
   ['retaining', 'Grondkering', 'Earth retaining'],
   ['paving', 'Verharding', 'Paving'],
   ['track', 'Spoor', 'Track'],
@@ -47,6 +47,7 @@ const FAMILIES = [
   [/^nl-(abus-|hal-kraanbaan|kraanrail|kraanconsole)/, 'transport'],
   [/^nl-(keerwand|l-wand|damwand|combiwand|bosch-.*(keer|wand))/, 'retaining'],
   [/^nl-(kadebolder|dubbele-bolder|haalkom|kadeladder|fender-(cilinder|d)|wrijfstijl|meerpaal-staal|dukdalf-hout|remmingwerk|peilschaal)$/, 'bridge'],
+  [/^nl-(stuw-(schotbalken|klep)|sluisdeur-punt|vijzel-gemaal|ecoduiker|amfibieentunnel|vistrap|tunnelring-geboord|tunnelbak-open|fietstunnel-koker|steiger-hout|drijfsteiger|boei-(spits|stomp)|vakwerkbrug-fiets|voegovergang-vinger)$/, 'bridge'], [/^nl-(dijk-dwarsprofiel|oever-stortsteen|zinkcaisson|kademuur-blokken)$/, 'retaining'],
   [/^nl-(betontegel|stelconplaat|betonlaag|ballastlaag)$/, 'paving'],
   [/^nl-(put-beton|straatkolk|trottoirkolk|putdeksel-rond)$/, 'sewer'],
   [/^nl-(vlonderplank|onderligger-hardhout|vloerdruklaag|omegaprofiel|stootrubber|vloerranddoken|balkonplaat|galerijconsole|koudebrugblok)$/, 'floor'],
