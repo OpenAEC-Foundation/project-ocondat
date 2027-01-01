@@ -96,7 +96,7 @@ const read = (...keys) => keys.map((k) => { const [key, page = ''] = [k].flat();
 const NEAR = { double: 'double', roman: 'double', s: 'wave', hollow: 'wave', wave: 'wave', twin: 'double', troughs: 'troughs', flat: 'flat' };
 const tileOf = (m) => ({
   form: NEAR[m.shape], width: m.width, length: m.length, cover: m.cover, covers: [m.cover, m.cover], lath: m.lath, height: m.thickness + (m.shape === 'troughs' ? 14 : m.shape === 'flat' ? 14 : m.depth), thickness: m.thickness,
-  ridge: 40, eaves: m.lath[1] - 10, verge: [m.cover + 30, m.cover - 30], ridgeTile: { width: 220, step: 375 }, ...(m.shape === 'flat' ? { bond: true } : {}),
+  ridge: 40, eaves: m.lath[1] - 10, verge: [m.cover + (m.width - m.cover) / 2 - 6, m.cover - (m.width - m.cover) / 2 + 22], ridgeTile: { width: 220, step: 375 }, ...(m.shape === 'flat' ? { bond: true } : {}),
 });
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /** [model, maker, length, width, cover, lath, pitch, weight of one tile or per m2 with a minus, depth of the profile] */

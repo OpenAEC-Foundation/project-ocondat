@@ -18,6 +18,10 @@ const version = (file) => forum.match(new RegExp(`${file}\\?v=([0-9a-z]+)`))?.[1
 const NAV = `<div id="shared-nav"></div>\n  <script src="/shared/nav.js?v=${version('nav.js')}"></script>`;
 const STYLE = `<link rel="stylesheet" href="/shared/style.css?v=${version('style.css')}">\n  `;
 
+// The icons of the browser tab, as the homepage of the site has them.
+const ICONS = (readFileSync(join(website, 'index.html'), 'utf8').match(/<link rel="(?:icon|apple-touch-icon)"[^>]*>/g) ?? []).join('\n  ');
+if (!ICONS) throw new Error('The homepage of the site has no icon');
+
 const target = join(website, 'library');
 rmSync(target, { recursive: true, force: true });
 cpSync(source, target, { recursive: true });
@@ -40,11 +44,12 @@ for (const page of PAGES) {
   const file = join(target, page, 'index.html');
   const html = readFileSync(file, 'utf8');
   const patched = html
+    .replace('<link rel="icon" href="data:,">', ICONS)
     .replace(/<header class="bar">[\s\S]*?<\/header>/, NAV)
     .replace(/(<link rel="stylesheet" href="(?:\.\.\/)?style\.css">)/, `${STYLE}$1`)
     .replace(/<body(?: class="([^"]*)")?>/, (_, own) => `<body class="${own ? `${own} ` : ''}website">`)
     .replace(/<meta name="description" content="[^"]*">/, (line) => `${line}${headOf(html, `https://open-aec.com/library/${page ? `${page}/` : ''}`)}`);
-  for (const needed of ['id="shared-nav"', '/shared/style.css', 'website">', 'rel="canonical"']) if (!patched.includes(needed)) throw new Error(`${page || 'index'}: ${needed} is missing`);
+  for (const needed of ['id="shared-nav"', '/shared/style.css', 'website">', 'rel="canonical"', '/favicon.svg']) if (!patched.includes(needed)) throw new Error(`${page || 'index'}: ${needed} is missing`);
   writeFileSync(file, patched);
 }
 console.log(`Library copied to ${target}`);
