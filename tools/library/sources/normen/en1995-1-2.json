@@ -1,0 +1,578 @@
+{
+ "formulas": [
+  {
+   "id": "en1995-1-2-2-3-rekenwaarde-sterkte",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Rekenwaarde van sterkte en stijfheid bij brand (2.1, 2.2, 2.4, 2.5)",
+    "en": "Design value of strength and stiffness in fire (2.1, 2.2, 2.4, 2.5)"
+   },
+   "bron": "NEN-EN 1995-1-2 2.3(1), (3) (2.1), (2.2), (2.4), (2.5)",
+   "uitleg": {
+    "nl": "Bij brand telt de 20%-fractiel, met k_fi uit tabel 2.1 afgeleid van de karakteristieke waarde, en de modificatiefactor k_mod,fi, die 1,0 is in de gereduceerde-doorsnedemethode. De nationale bijlage houdt γ_M,fi = 1,0 aan.",
+    "en": "In fire the 20 % fractile counts, derived from the characteristic value with k_fi from table 2.1, and the modification factor k_mod,fi, which is 1.0 in the reduced cross-section method. The national annex keeps γ_M,fi = 1.0."
+   },
+   "code": "f_k = 24 N/mm^2\nS_05 = 7400 N/mm^2\nk_fi = 1.25\nk_mod,fi = 1.0\nγ_M,fi = 1.0\nf_20 = k_fi*f_k', (2.4)'\nS_20 = k_fi*S_05', (2.5)'\nf_d,fi = k_mod,fi*f_20/γ_M,fi', (2.1)'\nS_d,fi = k_mod,fi*S_20/γ_M,fi', (2.2)'"
+  },
+  {
+   "id": "en1995-1-2-2-3-rekenwaarde-verbinding",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Rekenwaarde van de weerstand van een verbinding bij brand (2.3, 2.6)",
+    "en": "Design resistance of a connection in fire (2.3, 2.6)"
+   },
+   "bron": "NEN-EN 1995-1-2 2.3(2), (4) (2.3), (2.6)",
+   "uitleg": {
+    "nl": "De karakteristieke weerstand zonder invloed van belastingsduur en vocht wordt met k_fi uit tabel 2.1 een 20%-fractiel en met de omrekenfactor η uit 6.2.2.1 of 6.4 een weerstand bij brand.",
+    "en": "The characteristic resistance without the effect of load duration and moisture becomes a 20 % fractile with k_fi from table 2.1 and a resistance in fire with the conversion factor η of 6.2.2.1 or 6.4."
+   },
+   "code": "R_k = 12 kN\nk_fi = 1.15\nη = 0.30\nγ_M,fi = 1.0\nR_20 = k_fi*R_k', (2.6)'\nR_d,t,fi = η*R_20/γ_M,fi', (2.3)'"
+  },
+  {
+   "id": "en1995-1-2-2-4-1-toets-weerstand",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Toets van de weerstand bij brand (2.7)",
+    "en": "Check of the resistance in fire (2.7)"
+   },
+   "bron": "NEN-EN 1995-1-2 2.4.1(2) (2.7)",
+   "uitleg": {
+    "nl": "Gedurende de vereiste brandduur mag het belastingseffect bij brand niet groter zijn dan de weerstand op dat tijdstip.",
+    "en": "During the required fire duration the effect of actions in fire may not exceed the resistance at that time."
+   },
+   "code": "E_d,fi = 4.5 kN*m\nR_d,t,fi = 8.3 kN*m\nUC = E_d,fi/R_d,t,fi', (2.7)'"
+  },
+  {
+   "id": "en1995-1-2-2-4-2-reductiefactor-belasting",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Reductiefactor η_fi voor de belasting bij brand (2.8, 2.9)",
+    "en": "Reduction factor η_fi for the load in fire (2.8, 2.9)"
+   },
+   "bron": "NEN-EN 1995-1-2 2.4.2(2), (3) (2.8), (2.9), (2.9a), (2.9b)",
+   "uitleg": {
+    "nl": "Het belastingseffect bij brand mag uit de berekening bij kamertemperatuur komen, verkleind met η_fi. De nationale bijlage geeft voor de vereenvoudiging η_fi = 0,45, en 0,7 voor opslagruimten (klasse E1); de berekende waarde uit (2.9), of de kleinste van (2.9a) en (2.9b), staat ernaast met de factoren van gevolgklasse 2. Bij (2.9a) is de ψ_0,1 van combinatie (6.10a) meegenomen; de uitgaven van deze norm drukken die niet, die van NEN-EN 1992-1-2 en NEN-EN 1993-1-2 wel.",
+    "en": "The effect of actions in fire may be taken from the design at room temperature, reduced by η_fi. For the simplification the national annex gives η_fi = 0.45, and 0.7 for storage areas (category E1); the calculated value from (2.9), or the smaller of (2.9a) and (2.9b), is shown next to it with the factors of consequence class 2. In (2.9a) the ψ_0,1 of combination (6.10a) is included; the editions of this standard do not print it, those of NEN-EN 1992-1-2 and NEN-EN 1993-1-2 do."
+   },
+   "code": "E_d = 10 kN*m\nklasse_E1 = 0\nG_k = 1.0 kN/m\nQ_k,1 = 1.75 kN/m\nγ_G = 1.35\nγ_Q,1 = 1.5\nξ = 0.89\nψ_0,1 = 0.4\nψ_fi = 0.3\nη_fi,610 = (G_k + ψ_fi*Q_k,1)/(γ_G*G_k + γ_Q,1*Q_k,1)', (2.9)'\nη_fi,610a = (G_k + ψ_fi*Q_k,1)/(γ_G*G_k + γ_Q,1*ψ_0,1*Q_k,1)', (2.9a)'\nη_fi,610b = (G_k + ψ_fi*Q_k,1)/(ξ*γ_G*G_k + γ_Q,1*Q_k,1)', (2.9b)'\nη_fi,berekend = min(η_fi,610a; η_fi,610b)\nη_fi = if(klasse_E1 ≡ 1; 0.7; 0.45)\nE_d,fi = η_fi*E_d', (2.8)'"
+  },
+  {
+   "id": "en1995-1-2-3-4-2-inbranding-eendimensionaal",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Eendimensionale inbranddiepte en minimale breedte (3.1, 3.3)",
+    "en": "One-dimensional charring depth and minimum width (3.1, 3.3)"
+   },
+   "bron": "NEN-EN 1995-1-2 3.4.2(1), (3), (4) (3.1), (3.3)",
+   "uitleg": {
+    "nl": "De inbranddiepte is de inbrandsnelheid β_0 uit tabel 3.1 maal de brandduur; rekenen met β_0 mag alleen als de doorsnede ten minste b_min breed is en de afronding van de hoeken, met een straal gelijk aan de inbranddiepte, wordt meegenomen.",
+    "en": "The charring depth is the charring rate β_0 from table 3.1 times the fire duration; β_0 may only be used if the cross-section is at least b_min wide and the rounding of the corners, with a radius equal to the charring depth, is taken into account."
+   },
+   "code": "β_0 = 0.65 mm/minute\nt = 30 minute\nb = 140 mm\nd_char,0 = β_0*t', (3.1)'\nb_min = if(d_char,0 ≥ 13 mm; 2*d_char,0 + 80 mm; 8.15*d_char,0)', (3.3)'\nr_hoek = d_char,0\nb_voldoet = if(b ≥ b_min; 1; 0)"
+  },
+  {
+   "id": "en1995-1-2-3-4-2-inbranding-schijnbaar",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Schijnbare inbranddiepte (3.2)",
+    "en": "Notional charring depth (3.2)"
+   },
+   "bron": "NEN-EN 1995-1-2 3.4.2(2) (3.2)",
+   "uitleg": {
+    "nl": "De schijnbare inbrandsnelheid β_n uit tabel 3.1 bevat al het effect van afgeronde hoeken en scheuren, zodat een rechthoekige restdoorsnede overblijft.",
+    "en": "The notional charring rate β_n from table 3.1 already includes the effect of corner rounding and fissures, so that a rectangular residual cross-section remains."
+   },
+   "code": "β_n = 0.80 mm/minute\nt = 30 minute\nb = 100 mm\nh = 240 mm\nd_char,n = β_n*t', (3.2)'\nb_r = b - 2*d_char,n\nh_r = h - d_char,n"
+  },
+  {
+   "id": "en1995-1-2-3-4-2-inbrandsnelheid-plaat",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Inbrandsnelheid van een plaat met andere dichtheid of dikte (3.4 tot 3.6)",
+    "en": "Charring rate of a panel with another density or thickness (3.4 to 3.6)"
+   },
+   "bron": "NEN-EN 1995-1-2 3.4.2(9) (3.4), (3.5), (3.6)",
+   "uitleg": {
+    "nl": "De inbrandsnelheid uit tabel 3.1 geldt voor 450 kg/m³ en 20 mm; voor een andere volumieke massa en voor platen dunner dan 20 mm wordt zij omgerekend.",
+    "en": "The charring rate of table 3.1 applies to 450 kg/m³ and 20 mm; it is converted for another density and for panels thinner than 20 mm."
+   },
+   "code": "β_0 = 0.90 mm/minute\nρ_k = 550 kg/m^3\nh_p = 15 mm\nk_ρ = sqrt(450 kg/m^3/ρ_k)', (3.5)'\nk_h = sqrt(20 mm/h_p)', (3.6)'\nβ_0,ρ,t = β_0*k_ρ*k_h', (3.4)'"
+  },
+  {
+   "id": "en1995-1-2-3-4-3-2-factor-k2-gips",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Inbrandsnelheid achter gipskartonplaat type F (3.7)",
+    "en": "Charring rate behind gypsum plasterboard type F (3.7)"
+   },
+   "bron": "NEN-EN 1995-1-2 3.4.3.2(1), (2) (3.7)",
+   "uitleg": {
+    "nl": "Tussen het begin van inbranden en het bezwijken van de bekleding wordt de inbrandsnelheid met k_2 verkleind; bij meer lagen telt de dikte van de binnenste laag. Voor steenwol staat k_2 in tabel 3.2.",
+    "en": "Between the start of charring and failure of the cladding the charring rate is reduced by k_2; with several layers the thickness of the inner layer counts. For rock fibre insulation k_2 is in table 3.2."
+   },
+   "code": "β_n = 0.80 mm/minute\nh_p = 15 mm\nk_2 = 1 - 0.018*h_p/mm', (3.7)'\nβ_beschermd = k_2*β_n"
+  },
+  {
+   "id": "en1995-1-2-3-4-3-2-inbranding-beschermd",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Inbranddiepte van een aanvankelijk beschermd oppervlak (3.8, 3.9)",
+    "en": "Charring depth of an initially protected surface (3.8, 3.9)"
+   },
+   "bron": "NEN-EN 1995-1-2 3.4.3.2(1), (4), (5) (3.8), (3.9)",
+   "uitleg": {
+    "nl": "Achter een bekleding begint het inbranden op t_ch, verloopt vertraagd (k_2) tot de bekleding op t_f bezwijkt, daarna dubbel zo snel (k_3 = 2) tot t_a, als de koollaag 25 mm is of de achterstand op onbeschermd hout is ingehaald, en vervolgens met de gewone snelheid.",
+    "en": "Behind a cladding charring starts at t_ch, proceeds slowly (k_2) until the cladding fails at t_f, then twice as fast (k_3 = 2) until t_a, when the char layer is 25 mm or the arrears on unprotected timber are made up, and after that at the normal rate."
+   },
+   "code": "β_n = 0.80 mm/minute\nk_2 = 0.73\nk_3 = 2\nt_ch = 28 minute\nt_f = 35 minute\nt = 60 minute\nt_a,gelijk = min(2*t_f; 25 mm/(k_3*β_n) + t_f)', (3.8), t_ch = t_f'\nt_a,later = (25 mm - (t_f - t_ch)*k_2*β_n)/(k_3*β_n) + t_f', (3.9), t_ch kleiner dan t_f'\nt_a = if(t_ch < t_f; t_a,later; t_a,gelijk)\nΔt_2 = max(min(t; t_f) - t_ch; 0 minute)\nΔt_3 = max(min(t; t_a) - t_f; 0 minute)\nΔt_4 = max(t - t_a; 0 minute)\nd_char,n = β_n*(k_2*Δt_2 + k_3*Δt_3 + Δt_4)"
+  },
+  {
+   "id": "en1995-1-2-3-4-3-3-begin-inbranden-hout",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Begin van inbranden achter houten bekleding (3.10, 3.14)",
+    "en": "Start of charring behind wood cladding (3.10, 3.14)"
+   },
+   "bron": "NEN-EN 1995-1-2 3.4.3.3(1) (3.10) en 3.4.3.4(2) (3.14)",
+   "uitleg": {
+    "nl": "Achter houtachtige platen of betimmering begint het inbranden als de bekleding zelf is weggebrand; de bekleding bezwijkt op hetzelfde moment. Bij meer lagen telt de totale dikte.",
+    "en": "Behind wood-based panels or panelling charring starts when the cladding itself has burnt through; the cladding fails at the same moment. With several layers the total thickness counts."
+   },
+   "code": "h_p = 18 mm\nβ_0 = 0.90 mm/minute\nt_ch = h_p/β_0 to minute', (3.10)'\nt_f = t_ch', (3.14)'"
+  },
+  {
+   "id": "en1995-1-2-3-4-3-3-begin-inbranden-gips",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Begin van inbranden achter gipskartonplaat (3.11, 3.12, 3.15)",
+    "en": "Start of charring behind gypsum plasterboard (3.11, 3.12, 3.15)"
+   },
+   "bron": "NEN-EN 1995-1-2 3.4.3.3(2), (3), (4) (3.11), (3.12) en 3.4.3.4(3) (3.15)",
+   "uitleg": {
+    "nl": "Het tijdstip volgt uit de dikte van de plaat, met een kortere tijd bij open voegen breder dan 2 mm. Bij twee lagen telt de binnenste voor 50 % (type A of H) of 80 % (type F) mee. Type A en H bezwijken op hetzelfde tijdstip; voor type F volgt t_f uit proeven.",
+    "en": "The time follows from the thickness of the board, with a shorter time at open joints wider than 2 mm. With two layers the inner one counts for 50 % (type A or H) or 80 % (type F). Type A and H fail at the same moment; for type F t_f follows from tests."
+   },
+   "code": "h_buiten = 12.5 mm\nh_binnen = 12.5 mm\ntype_F = 0\nopen_voeg = 0\nh_p = h_buiten + if(type_F ≡ 1; 0.8; 0.5)*h_binnen\nt_ch,gesloten = (2.8*h_p/mm - 14)*1 minute', (3.11)'\nt_ch,open = (2.8*h_p/mm - 23)*1 minute', (3.12)'\nt_ch = max(if(open_voeg ≡ 1; t_ch,open; t_ch,gesloten); 0 minute)\nt_f,AH = t_ch', (3.15), alleen type A en H'"
+  },
+  {
+   "id": "en1995-1-2-3-4-3-3-begin-inbranden-steenwol",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Begin van inbranden achter steenwol (3.13)",
+    "en": "Start of charring behind rock fibre insulation (3.13)"
+   },
+   "bron": "NEN-EN 1995-1-2 3.4.3.3(5) (3.13)",
+   "uitleg": {
+    "nl": "Bij liggers en kolommen achter steenwol volgt het tijdstip uit de dikte boven 20 mm en de wortel van de volumieke massa.",
+    "en": "For beams and columns behind rock fibre insulation the time follows from the thickness above 20 mm and the square root of the density."
+   },
+   "code": "h_ins = 60 mm\nρ_ins = 50 kg/m^3\nt_ch = 0.07*(h_ins/mm - 20)*sqrt(ρ_ins/(1 kg/m^3))*1 minute', (3.13)'"
+  },
+  {
+   "id": "en1995-1-2-3-4-3-4-lengte-bevestiging",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Vereiste lengte van de bevestiging van een bekleding (3.16)",
+    "en": "Required length of the fasteners of a cladding (3.16)"
+   },
+   "bron": "NEN-EN 1995-1-2 3.4.3.4(4) (3.16)",
+   "uitleg": {
+    "nl": "Het verbindingsmiddel moet door de plaat en de koollaag heen nog ten minste 10 mm in onverkoold hout steken.",
+    "en": "The fastener must reach through the panel and the char layer at least 10 mm into uncharred timber."
+   },
+   "code": "h_p = 15 mm\nd_char,0 = 13 mm\nl_a = 10 mm\nl_f = 45 mm\nl_f,req = h_p + d_char,0 + l_a', (3.16)'\nUC = l_f,req/l_f"
+  },
+  {
+   "id": "en1995-1-2-4-2-2-gereduceerde-doorsnede",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Gereduceerde doorsnede van een driezijdig verhitte ligger (4.1)",
+    "en": "Reduced cross-section of a beam heated on three sides (4.1)"
+   },
+   "bron": "NEN-EN 1995-1-2 4.2.2(1), (2), (5) (4.1) en tabel 4.1",
+   "uitleg": {
+    "nl": "Bij de inbranddiepte komt een laag zonder sterkte van ten hoogste 7 mm, die in de eerste 20 minuten aangroeit; de overblijvende doorsnede houdt de sterkte bij brand met k_mod,fi = 1,0. De nationale bijlage schrijft deze methode voor.",
+    "en": "A layer without strength of at most 7 mm, which builds up in the first 20 minutes, is added to the charring depth; the remaining cross-section keeps the fire strength with k_mod,fi = 1.0. The national annex prescribes this method."
+   },
+   "code": "b = 100 mm\nh = 240 mm\nf_m,k = 24 N/mm^2\nk_fi = 1.25\nγ_M,fi = 1.0\nβ_n = 0.80 mm/minute\nt = 30 minute\nM_d,fi = 4.5 kN*m\nd_0 = 7 mm\nk_0 = min(t/(20 minute); 1.0)\nd_char,n = β_n*t', (3.2)'\nd_ef = d_char,n + k_0*d_0', (4.1)'\nb_ef = b - 2*d_ef\nh_ef = h - d_ef\nW_ef = b_ef*h_ef^2/6\nf_m,d,fi = k_fi*f_m,k/γ_M,fi\nM_Rd,fi = W_ef*f_m,d,fi to kN*m\nUC = M_d,fi/M_Rd,fi"
+  },
+  {
+   "id": "en1995-1-2-4-2-2-k0-beschermd",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Factor k_0 voor een beschermd oppervlak",
+    "en": "Factor k_0 for a protected surface"
+   },
+   "bron": "NEN-EN 1995-1-2 4.2.2(2), (3)",
+   "uitleg": {
+    "nl": "Begint het inbranden pas na 20 minuten, dan groeit de laag zonder sterkte lineair aan tot het tijdstip t_ch; anders geldt de aangroei in 20 minuten zoals bij onbeschermd hout.",
+    "en": "If charring only starts after 20 minutes, the layer without strength builds up linearly until time t_ch; otherwise the build-up in 20 minutes applies as for unprotected timber."
+   },
+   "code": "t_ch = 28 minute\nt = 24 minute\nd_0 = 7 mm\nk_0 = min(t/max(t_ch; 20 minute); 1.0)\nd_k0 = k_0*d_0"
+  },
+  {
+   "id": "en1995-1-2-4-2-2-k0-holle-ruimte",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Factor k_0 voor een oppervlak aan een holle ruimte",
+    "en": "Factor k_0 for a surface facing a cavity"
+   },
+   "bron": "NEN-EN 1995-1-2 4.2.2(4)",
+   "uitleg": {
+    "nl": "Aan de zijde van een holle ruimte in een wand of vloer is k_0 bij het bezwijken van gipskarton type A of houten bekleding 0,3 en een kwartier later 1; achter type F loopt k_0 lineair op tot 1 bij het begin van inbranden.",
+    "en": "On the side of a cavity in a wall or floor, k_0 is 0.3 when type A plasterboard or wood cladding fails and 1 a quarter of an hour later; behind type F, k_0 rises linearly to 1 at the start of charring."
+   },
+   "code": "t = 30 minute\nt_f = 21 minute\nt_ch = 28 minute\nk_0,A = min(0.3 + 0.7*(max(t; t_f) - t_f)/(15 minute); 1.0)', vanaf t_f'\nk_0,F = min(t/t_ch; 1.0)"
+  },
+  {
+   "id": "en1995-1-2-4-2-3-gereduceerde-eigenschappen",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Gereduceerde-materiaaleigenschappenmethode (4.2 tot 4.4) - niet in Nederland",
+    "en": "Reduced properties method (4.2 to 4.4) - not in the Netherlands"
+   },
+   "bron": "NEN-EN 1995-1-2 4.2.3(3), (4) (4.2), (4.3), (4.4)",
+   "uitleg": {
+    "nl": "Let op: de nationale bijlage schrijft de gereduceerde doorsnede van 4.2.2 voor, dus deze methode mag in Nederland niet. Zij houdt de restdoorsnede zonder extra laag aan en verlaagt de sterkte met de verhouding van de verhitte omtrek tot de oppervlakte; in de eerste 20 minuten lineair vanaf 1.",
+    "en": "Note: the national annex prescribes the reduced cross-section of 4.2.2, so this method may not be used in the Netherlands. It keeps the residual cross-section without an extra layer and lowers the strength by the ratio of heated perimeter to area; linearly from 1 in the first 20 minutes."
+   },
+   "code": "b_r = 92 mm\nh_r = 216 mm\nt = 30 minute\np = b_r + 2*h_r\nA_r = b_r*h_r\np_A = p/A_r*1 m\nk_mod,fi,m = 1.0 - p_A/200', (4.2), buigsterkte'\nk_mod,fi,c = 1.0 - p_A/125', (4.3), druksterkte'\nk_mod,fi,t = 1.0 - p_A/330', (4.4), treksterkte en elasticiteitsmodulus'\nk_t = min(t/(20 minute); 1)\nk_mod,fi = 1 - k_t*(1 - k_mod,fi,m)', buigsterkte op tijdstip t'"
+  },
+  {
+   "id": "en1995-1-2-4-3-4-verschuivingsmodulus",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Verschuivingsmodulus van een verbinding bij brand (4.5)",
+    "en": "Slip modulus of a connection in fire (4.5)"
+   },
+   "bron": "NEN-EN 1995-1-2 4.3.4(2) (4.5)",
+   "uitleg": {
+    "nl": "De verschuivingsmodulus in de uiterste grenstoestand (EN 1995-1-1, 2.2.2) wordt bij brand vermenigvuldigd met η_f uit tabel 4.2, die voor nagels en schroeven veel lager is dan voor bouten, stiften en deuvels.",
+    "en": "The slip modulus in the ultimate limit state (EN 1995-1-1, 2.2.2) is multiplied in fire by η_f from table 4.2, which is much lower for nails and screws than for bolts, dowels and connectors."
+   },
+   "code": "K_ser = 4490 N/mm\nη_f = 0.67\nK_u = 2/3*K_ser\nK_fi = K_u*η_f', (4.5)'"
+  },
+  {
+   "id": "en1995-1-2-6-2-1-1-extra-houtmaat",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Extra houtmaat voor een hogere brandwerendheid van een verbinding (6.1)",
+    "en": "Extra timber size for a higher fire resistance of a connection (6.1)"
+   },
+   "bron": "NEN-EN 1995-1-2 6.2.1.1(2), (3) (6.1) en 6.2.2.2(2)",
+   "uitleg": {
+    "nl": "Voor meer brandwerendheid dan de basiswaarde t_d,fi uit tabel 6.1 worden de dikte en breedte van de zijhouten en de eind- en randafstanden vergroot met a_fi, met een toeslag k_flux voor de warmte die het verbindingsmiddel naar binnen voert. Dezelfde maat geldt voor een houten plug; boven 30 minuten wordt de eindafstand met het dubbele vergroot.",
+    "en": "For more fire resistance than the basic value t_d,fi of table 6.1, the thickness and width of the side members and the end and edge distances are increased by a_fi, with an extra k_flux for the heat that the fastener conducts inwards. The same size applies to a timber plug; above 30 minutes the end distance is increased by twice that amount."
+   },
+   "code": "β_n = 0.80 mm/minute\nk_flux = 1.5\nt_req = 30 minute\nt_d,fi = 15 minute\na_fi = β_n*k_flux*(t_req - t_d,fi)', (6.1)'\na_fi,eind = if(t_req > 30 minute; 2; 1)*a_fi"
+  },
+  {
+   "id": "en1995-1-2-6-2-1-2-bescherming-verbinding",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Vereiste bescherming van een verbinding (6.2, 6.3)",
+    "en": "Required protection of a connection (6.2, 6.3)"
+   },
+   "bron": "NEN-EN 1995-1-2 6.2.1.2(1), (2) (6.2), (6.3)",
+   "uitleg": {
+    "nl": "De bekleding over een verbinding moet het inbranden zo lang uitstellen dat samen met een deel van de eigen brandwerendheid t_d,fi (tabel 6.1) de vereiste tijd wordt gehaald; dat deel is groter bij gipskarton type F dan bij hout of type A en H.",
+    "en": "The cladding over a connection must delay charring long enough to reach the required time together with part of its own fire resistance t_d,fi (table 6.1); that part is larger for plasterboard type F than for wood or type A and H."
+   },
+   "code": "t_req = 60 minute\nt_d,fi = 15 minute\nt_ch = 56 minute\ntype_F = 0\nt_ch,req = if(type_F ≡ 1; t_req - 1.2*t_d,fi; t_req - 0.5*t_d,fi)', (6.2), (6.3)'\nUC = t_ch,req/t_ch"
+  },
+  {
+   "id": "en1995-1-2-6-2-2-1-dikte-zijhout",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Minimale dikte van het zijhout bij bouten en stiften (6.4)",
+    "en": "Minimum thickness of the side member for bolts and dowels (6.4)"
+   },
+   "bron": "NEN-EN 1995-1-2 6.2.2.1(1) (6.4)",
+   "uitleg": {
+    "nl": "De gereduceerde-belastingsmethode voor bouten en stiften geldt alleen als het zijhout ten minste 50 mm dik is, en dikker bij een diameter boven 12 mm.",
+    "en": "The reduced load method for bolts and dowels only applies if the side member is at least 50 mm thick, and thicker for a diameter above 12 mm."
+   },
+   "code": "d = 16 mm\nt_zijhout = 63 mm\nt_1 = max(50 mm; 50 mm + 1.25*(d - 12 mm))', (6.4)'\nUC = t_1/t_zijhout"
+  },
+  {
+   "id": "en1995-1-2-6-2-2-1-weerstand-verbinding",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Weerstand van een onbeschermde verbinding bij brand (6.5, 6.6)",
+    "en": "Resistance of an unprotected connection in fire (6.5, 6.6)"
+   },
+   "bron": "NEN-EN 1995-1-2 6.2.2.1(2) (6.5), (6.6)",
+   "uitleg": {
+    "nl": "De karakteristieke afschuifweerstand van EN 1995-1-1, hoofdstuk 8, neemt bij een standaardbrand exponentieel af met de tijd; k en de langste geldige tijd staan in tabel 6.3, hier voor stiften hout-op-hout. De rekenwaarde volgt uit (2.3).",
+    "en": "The characteristic shear resistance of EN 1995-1-1, chapter 8, decreases exponentially with time in a standard fire; k and the longest valid time are in table 6.3, here for timber-to-timber dowels. The design value follows from (2.3)."
+   },
+   "code": "F_v,Rk = 22 kN\nk = 0.04\nt_d,fi = 30 minute\nt_max = 40 minute\nk_fi = 1.15\nγ_M,fi = 1.0\nF_v,Ed,fi = 5 kN\nη = exp(-k*t_d,fi/minute)', (6.6)'\nF_v,Rk,fi = η*F_v,Rk', (6.5)'\nF_v,Rd,fi = k_fi*F_v,Rk,fi/γ_M,fi', (2.3)'\ntijd_geldig = if(t_d,fi ≤ t_max; 1; 0)\nUC = F_v,Ed,fi/F_v,Rd,fi"
+  },
+  {
+   "id": "en1995-1-2-6-2-2-1-brandwerendheid-verbinding",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Brandwerendheid van een belaste onbeschermde verbinding (6.7)",
+    "en": "Fire resistance of a loaded unprotected connection (6.7)"
+   },
+   "bron": "NEN-EN 1995-1-2 6.2.2.1(3) (6.7)",
+   "uitleg": {
+    "nl": "De tijd tot bezwijken volgt uit de benutting η_0 van de verbinding bij kamertemperatuur (hier belasting gedeeld door sterkte; de Nederlandse uitgave omschrijft het omgekeerd), de reductiefactor η_fi voor de belasting en k uit tabel 6.3, die ook de langste geldige tijd geeft.",
+    "en": "The time to failure follows from the utilisation η_0 of the connection at room temperature (here load divided by strength; the Dutch edition describes the inverse), the reduction factor η_fi for the load and k from table 6.3, which also gives the longest valid time."
+   },
+   "code": "η_fi = 0.45\nη_0 = 0.80\nk_mod = 0.8\nγ_M = 1.3\nk_fi = 1.15\nγ_M,fi = 1.0\nk = 0.065\nt_max = 30 minute\nt_berekend = -1/k*ln(η_fi*η_0*k_mod*γ_M,fi/(γ_M*k_fi))*1 minute', (6.7)'\nt_d,fi = min(t_berekend; t_max)"
+  },
+  {
+   "id": "en1995-1-2-6-2-2-1-extra-houtmaat",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Extra houtmaat bij nagels en schroeven, gereduceerde belasting (6.8)",
+    "en": "Extra timber size for nails and screws, reduced load method (6.8)"
+   },
+   "bron": "NEN-EN 1995-1-2 6.2.2.1(6) (6.8)",
+   "uitleg": {
+    "nl": "Moeten nagels of schroeven zonder uitstekende kop langer meegaan dan t_d,fi uit (6.7), tot ten hoogste 30 minuten, dan worden de zijhouten en de eind- en randafstanden vergroot met de inbranding in de ontbrekende tijd.",
+    "en": "If nails or screws without projecting heads must last longer than t_d,fi of (6.7), up to 30 minutes, the side members and the end and edge distances are increased by the charring in the missing time."
+   },
+   "code": "β_n = 0.80 mm/minute\nt_req = 30 minute\nt_d,fi = 18 minute\na_fi = β_n*(t_req - t_d,fi)', (6.8)'"
+  },
+  {
+   "id": "en1995-1-2-6-4-schroef-uittrekken",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Omrekenfactor η voor een op uittrekken belaste schroef (6.9 tot 6.11)",
+    "en": "Conversion factor η for an axially loaded screw (6.9 to 6.11)"
+   },
+   "bron": "NEN-EN 1995-1-2 6.4(3), (4) (6.9), (6.10), (6.11)",
+   "uitleg": {
+    "nl": "De axiale weerstand van een beschermde schroef daalt met de brandduur en stijgt met de zijdelingse houtdekking a_1; de dekking aan de andere zijde (a_2) en onder de punt (a_3) moet 40 en 20 mm groter zijn. Is de dekking aan beide zijden gelijk, dan geldt 1,25 maal de brandduur.",
+    "en": "The axial resistance of a protected screw drops with the fire duration and rises with the side cover a_1; the cover on the other side (a_2) and below the tip (a_3) must be 40 and 20 mm larger. If the cover is equal on both sides, 1.25 times the fire duration applies."
+   },
+   "code": "a_1 = 40 mm\na_2 = 80 mm\na_3 = 60 mm\nt_d,fi = 30 minute\nfactor_t = if(a_2 ≥ a_1 + 40 mm; 1; 1.25)', (6.9)'\na_3,voldoet = if(a_3 ≥ a_1 + 20 mm; 1; 0)', (6.10)'\nx_a = a_1/mm\nx_t = factor_t*t_d,fi/minute\nη_b = (0.44*x_a - 0.264*x_t)/(0.2*x_t + 5)', (6.11b)'\nη_c = (0.56*x_a - 0.36*x_t + 7.32)/(0.2*x_t + 23)', (6.11c)'\nη = if(x_a ≤ 0.6*x_t; 0; if(x_a ≤ 0.8*x_t + 5; η_b; if(x_a < x_t + 28; η_c; 1)))', (6.11)'"
+  },
+  {
+   "id": "en1995-1-2-6-5-kops-hout",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Inbranding van kops hout in een ambachtelijke verbinding",
+    "en": "Charring of end grain in a carpentry joint"
+   },
+   "bron": "NEN-EN 1995-1-2 6.5(1) (nationale bijlage)",
+   "uitleg": {
+    "nl": "De nationale bijlage voegt toe dat het inbranden evenwijdig aan de vezel 1,2 maal zo snel gaat als de waarde van tabel 3.1; het contactvlak van bijvoorbeeld een pen wordt met beide inbranddiepten verkleind.",
+    "en": "The national annex adds that charring parallel to the grain is 1.2 times as fast as the value of table 3.1; the contact area of, for example, a tenon is reduced by both charring depths."
+   },
+   "code": "β_n = 0.80 mm/minute\nt = 30 minute\nβ_kops = 1.2*β_n\nd_char,n = β_n*t\nd_char,kops = β_kops*t"
+  },
+  {
+   "id": "en1995-1-2-7-1-1-dikte-wandplaat",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Minimale dikte van een wandplaat (7.1)",
+    "en": "Minimum thickness of a wall panel (7.1)"
+   },
+   "bron": "NEN-EN 1995-1-2 7.1.1(2) (7.1)",
+   "uitleg": {
+    "nl": "Een plaat in een brandwerende wand is ten minste 8 mm dik en ten minste een zeventigste van de hart-op-hartafstand van de stijlen.",
+    "en": "A panel in a fire-resisting wall is at least 8 mm thick and at least one seventieth of the stud spacing."
+   },
+   "code": "l_p = 600 mm\nt_p = 12 mm\nt_p,min = max(l_p/70; 8 mm)', (7.1)'\nUC = t_p,min/t_p"
+  },
+  {
+   "id": "en1995-1-2-a-2-inbrandsnelheid-parametrisch",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Inbrandsnelheid bij een parametrische brand (A.1 tot A.5)",
+    "en": "Charring rate in a parametric fire (A.1 to A.5)"
+   },
+   "bron": "NEN-EN 1995-1-2 bijlage A, A.2(1) (A.1), (A.2), (A.3), (A.4), (A.5)",
+   "uitleg": {
+    "nl": "In de opwarmfase van een natuurlijke brand volgt de inbrandsnelheid van onbeschermd naaldhout uit de openingfactor O en de absorptiecoëfficiënt b van de omhulling, hier met twee ramen. De nationale bijlage maakt bijlage A normatief.",
+    "en": "In the heating phase of a natural fire the charring rate of unprotected softwood follows from the opening factor O and the absorptivity b of the enclosure, here with two windows. The national annex makes annex A normative."
+   },
+   "code": "β_n = 0.80 mm/minute\nA_1 = 4.0 m^2\nh_1 = 2.0 m\nA_2 = 3.0 m^2\nh_2 = 1.5 m\nA_t = 180 m^2\nρ_b = 1800 kg/m^3\nc_b = 1000 J/(kg*K)\nλ_b = 0.80 W/(m*K)\nA_v = A_1 + A_2\nh_eq = (A_1*h_1 + A_2*h_2)/A_v', (A.5)'\nO = A_v/A_t*sqrt(h_eq/(1000 mm))', (A.3), in m^0,5'\nb_t = sqrt(ρ_b/(1 kg/m^3)*(c_b/(1 J/(kg*K)))*(λ_b/(1 W/(m*K))))', (A.4), in J/(m^2 s^0,5 K)'\nΓ = (O/b_t)^2/(0.04/1160)^2', (A.2)'\nβ_par = 1.5*β_n*(0.2*sqrt(Γ) - 0.04)/(0.16*sqrt(Γ) + 0.08)', (A.1)'"
+  },
+  {
+   "id": "en1995-1-2-a-2-inbranddiepte-parametrisch",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Inbranddiepte bij een parametrische brand (A.6, A.7)",
+    "en": "Charring depth in a parametric fire (A.6, A.7)"
+   },
+   "bron": "NEN-EN 1995-1-2 bijlage A, A.2(2) (A.6), (A.7)",
+   "uitleg": {
+    "nl": "De inbrandsnelheid blijft constant tot t_0, dat uit de vuurbelasting en de openingfactor volgt, en daalt daarna in 2·t_0 lineair naar nul; de regels gelden tot t_0 = 40 minuten en tot een inbranding van een kwart van de breedte en de hoogte. In (A.6b) drukt de Nederlandse uitgave een extra factor t; die is hier als drukfout weggelaten, zodat (A.6a), (A.6b) en (A.6c) op elkaar aansluiten.",
+    "en": "The charring rate stays constant until t_0, which follows from the fire load and the opening factor, and then drops linearly to zero in 2·t_0; the rules apply up to t_0 = 40 minutes and up to charring of a quarter of the width and depth. The Dutch edition prints an extra factor t in (A.6b); it is left out here as a misprint, so that (A.6a), (A.6b) and (A.6c) join up."
+   },
+   "code": "β_par = 1.10 mm/minute\nq_t,d = 120 MJ/m^2\nO = 0.052\nb = 200 mm\nh = 400 mm\nt = 45 minute\nt_0 = 0.009*q_t,d/(1 MJ/m^2)/O*1 minute', (A.7)'\nd_char,a = β_par*t', (A.6a)'\nd_char,b = β_par*(1.5*t - t^2/(4*t_0) - t_0/4)', (A.6b)'\nd_char,c = 2*β_par*t_0', (A.6c)'\nd_char = if(t ≤ t_0; d_char,a; if(t ≤ 3*t_0; d_char,b; d_char,c))\nregels_gelden = if(and(t_0 ≤ 40 minute; d_char ≤ b/4; d_char ≤ h/4); 1; 0)"
+  },
+  {
+   "id": "en1995-1-2-a-3-kmod-parametrisch",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Modificatiefactor voor buiging na een parametrische brand (A.8, A.9)",
+    "en": "Modification factor for bending after a parametric fire (A.8, A.9)"
+   },
+   "bron": "NEN-EN 1995-1-2 bijlage A, A.3(2) (A.8), (A.9)",
+   "uitleg": {
+    "nl": "Tot 3·t_0 is de factor de verhouding tussen het weerstandsmoment van de effectieve doorsnede en dat van de restdoorsnede, omdat de nationale bijlage de methode van 4.2.3 uitsluit; op 5·t_0 volgt hij uit de inbranddiepte, met een lineair verloop ertussen. Voor naaldhouten liggers vanaf 130 mm breed.",
+    "en": "Up to 3·t_0 the factor is the ratio between the section modulus of the effective and the residual cross-section, because the national annex excludes the method of 4.2.3; at 5·t_0 it follows from the charring depth, with a linear course in between. For softwood beams at least 130 mm wide."
+   },
+   "code": "b = 200 mm\nh = 400 mm\nt_0 = 20.8 minute\nt = 80 minute\nd_char,n = 45.8 mm\nd_0 = 7 mm\nW_r = (b - 2*d_char,n)*(h - d_char,n)^2/6\nW_ef = (b - 2*(d_char,n + d_0))*(h - d_char,n - d_0)^2/6\nk_mod,fi,3 = W_ef/W_r', (A.9), tot 3 t_0'\nk_mod,fi,5 = 1.0 - 3.2*d_char,n/b', (A.8), op 5 t_0'\nk_mod,fi = k_mod,fi,3 + (k_mod,fi,5 - k_mod,fi,3)*min(max((t - 3*t_0)/(2*t_0); 0); 1)"
+  },
+  {
+   "id": "en1995-1-2-c-2-1-inbrandsnelheid-geisoleerd",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Inbranding van stijl of balk in een volledig geïsoleerd element (C.1 tot C.5)",
+    "en": "Charring of a stud or joist in a fully insulated assembly (C.1 to C.5)"
+   },
+   "bron": "NEN-EN 1995-1-2 bijlage C, C.2.1(2) tot (5) (C.1), (C.2), (C.3), (C.4), (C.5)",
+   "uitleg": {
+    "nl": "Bij een volledig gevulde holte brandt vooral de smalle zijde in. De snelheid volgt uit de breedte (k_s, tabel C.1), de vorm (k_n = 1,5), de gipskartonplaat type F zolang die zit (k_2, lager bij voegen van configuratie 1 en 3) en na het bezwijken een versnelling k_3 bij steenwol. De nationale bijlage maakt bijlage C normatief.",
+    "en": "With a completely filled cavity mainly the narrow side chars. The rate follows from the width (k_s, table C.1), the shape (k_n = 1.5), the plasterboard type F as long as it is in place (k_2, another value at joints of configuration 1 and 3) and an acceleration k_3 after failure for rock fibre insulation. The national annex makes annex C normative."
+   },
+   "code": "β_0 = 0.65 mm/minute\nk_s = 1.3\nk_n = 1.5\nh_p = 15 mm\nvoeg_1_of_3 = 0\nt_ch = 28 minute\nt_f = 40 minute\nt = 45 minute\nk_2 = if(voeg_1_of_3 ≡ 1; 0.86 - 0.0037*h_p/mm; 1.05 - 0.0073*h_p/mm)', (C.3), (C.4)'\nk_3 = 0.036*t_f/minute + 1', (C.5)'\nβ_n,1 = k_s*k_2*k_n*β_0', (C.1), van t_ch tot t_f'\nβ_n,2 = k_s*k_3*k_n*β_0', (C.2), na t_f'\nd_char,n = β_n,1*max(min(t; t_f) - t_ch; 0 minute) + β_n,2*max(t - t_f; 0 minute)"
+  },
+  {
+   "id": "en1995-1-2-c-2-3-bezwijken-bekleding",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Bezwijken van bekleding op een geïsoleerd element (C.6 tot C.8)",
+    "en": "Failure of cladding on an insulated assembly (C.6 to C.8)"
+   },
+   "bron": "NEN-EN 1995-1-2 bijlage C, C.2.2(1) (C.6) en C.2.3(1), (2) (C.7), (C.8)",
+   "uitleg": {
+    "nl": "Houtachtige platen bezwijken vier minuten voordat zij zijn doorgebrand en dan begint ook het hout erachter in te branden; gipskartonplaat type A of H bezwijkt na een tijd die uit de dikte volgt.",
+    "en": "Wood-based panels fail four minutes before they have burnt through, and then the timber behind them starts to char as well; plasterboard type A or H fails after a time that follows from its thickness."
+   },
+   "code": "h_p,hout = 18 mm\nβ_0 = 0.90 mm/minute\nh_p,gips = 12.5 mm\nt_f,hout = h_p,hout/β_0 - 4 minute to minute', (C.7)'\nt_ch,hout = t_f,hout', (C.6)'\nt_f,gips = (2.8*h_p,gips/mm - 14)*1 minute', (C.8)'"
+  },
+  {
+   "id": "en1995-1-2-c-2-3-uittrekken-bevestiging",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Bezwijken van een plaat door uittrekken van de bevestiging (C.9 tot C.11)",
+    "en": "Failure of a panel by pull-out of the fasteners (C.9 to C.11)"
+   },
+   "bron": "NEN-EN 1995-1-2 bijlage C, C.2.3(5), (6) (C.9), (C.10), (C.11)",
+   "uitleg": {
+    "nl": "De plaat valt af als de koollaag zover is gegroeid dat de bevestiging nog maar 10 mm in onverkoold hout zit; bij een voeg op de stijl gaat het inbranden sneller (k_j = 1,15). Zijn de platen op stalen regels bevestigd, dan geldt de formule voor die regels met hun dikte in plaats van h_p en k_j = 1,0.",
+    "en": "The panel falls off when the char layer has grown so far that the fastener is only 10 mm deep in uncharred timber; at a joint on the stud charring is faster (k_j = 1.15). If the panels are fixed to steel channels, the formula applies to those channels with their thickness instead of h_p and k_j = 1.0."
+   },
+   "code": "t_ch = 28 minute\nl_f = 41 mm\nl_a,min = 10 mm\nh_p = 15 mm\nk_s = 1.3\nk_2 = 0.94\nk_n = 1.5\nvoeg = 0\nβ_0 = 0.65 mm/minute\nk_j = if(voeg ≡ 1; 1.15; 1.0)', (C.10), (C.11)'\nt_f = t_ch + (l_f - l_a,min - h_p)/(k_s*k_2*k_n*k_j*β_0) to minute', (C.9)'"
+  },
+  {
+   "id": "en1995-1-2-c-2-3-stalen-regels",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Bezwijken van stalen regels na het afvallen van de platen (C.12)",
+    "en": "Failure of steel channels after the panels have fallen (C.12)"
+   },
+   "bron": "NEN-EN 1995-1-2 bijlage C, C.2.3(7) (C.12)",
+   "uitleg": {
+    "nl": "Houden stalen regels de isolatie op haar plaats nadat de platen zijn bezweken, dan bezwijken zij als ook hun bevestiging minder dan 10 mm in onverkoold hout zit; na t_f telt de hogere inbrandsnelheid met k_3.",
+    "en": "If steel channels keep the insulation in place after the panels have failed, they fail when their fasteners too are less than 10 mm deep in uncharred timber; after t_f the higher charring rate with k_3 counts."
+   },
+   "code": "t_ch = 28 minute\nt_f = 40 minute\nl_f = 45 mm\nl_a,min = 10 mm\nt_s = 1 mm\nk_s = 1.3\nk_2 = 0.94\nk_3 = 2.44\nk_n = 1.5\nβ_0 = 0.65 mm/minute\nt_sf = t_f + (l_f - l_a,min - k_s*k_2*k_n*β_0*(t_f - t_ch) - t_s)/(k_s*k_3*k_n*β_0) to minute', (C.12)'"
+  },
+  {
+   "id": "en1995-1-2-c-3-kmod-geisoleerd",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Reductie van sterkte en stijfheid in een geïsoleerd element (C.13, C.14)",
+    "en": "Reduction of strength and stiffness in an insulated assembly (C.13, C.14)"
+   },
+   "bron": "NEN-EN 1995-1-2 bijlage C, C.3(1), (2) (C.13), (C.14)",
+   "uitleg": {
+    "nl": "De sterkte en de elasticiteitsmodulus van de restdoorsnede dalen lineair met de inbranddiepte ten opzichte van de hoogte; de waarden a_0 en a_1 staan in de tabellen C.2 en C.3, b_0 en b_1 in de tabellen C.4 en C.5.",
+    "en": "The strength and the modulus of elasticity of the residual cross-section drop linearly with the charring depth relative to the depth of the member; the values a_0 and a_1 are in tables C.2 and C.3, b_0 and b_1 in tables C.4 and C.5."
+   },
+   "code": "h = 145 mm\nd_char,n = 29.8 mm\na_0 = 0.55\na_1 = 0.40\nb_0 = 0.60\nb_1 = 0.84\nk_mod,fm,fi = a_0 - a_1*d_char,n/h', (C.13)'\nk_mod,E,fi = b_0 - b_1*d_char,n/h', (C.14)'"
+  },
+  {
+   "id": "en1995-1-2-d-2-inbrandsnelheid-holle-ruimte",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Inbrandsnelheid van een balk in een element met holle ruimte",
+    "en": "Charring rate of a joist in an assembly with a void cavity"
+   },
+   "bron": "NEN-EN 1995-1-2 bijlage D, D.2(1) (nationale bijlage)",
+   "uitleg": {
+    "nl": "De nationale bijlage vergroot de schijnbare inbrandsnelheid voor balken smaller of lager dan 120 mm in een wand of vloer zonder isolatie: in de hoogterichting op grond van de breedte, in de breedterichting op grond van de hoogte. De nationale bijlage maakt bijlage D normatief.",
+    "en": "The national annex increases the notional charring rate for joists narrower or shallower than 120 mm in a wall or floor without insulation: in the depth direction based on the width, in the width direction based on the depth. The national annex makes annex D normative."
+   },
+   "code": "β_n = 0.80 mm/minute\nb = 71 mm\nh = 196 mm\nξ_h = if(b ≥ 120 mm; 1.0; 1.6 - b/(200 mm))\nξ_b = if(h ≥ 120 mm; 1.0; 1.6 - h/(200 mm))\nβ_n,h = ξ_h*β_n\nβ_n,b = ξ_b*β_n"
+  },
+  {
+   "id": "en1995-1-2-d-4-bezwijken-bekleding",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Bezwijken van bekleding op een element met holle ruimte (D.1 tot D.5)",
+    "en": "Failure of cladding on an assembly with a void cavity (D.1 to D.5)"
+   },
+   "bron": "NEN-EN 1995-1-2 bijlage D, D.3 (D.1), (D.2) en D.4 (D.3), (D.4), (D.5)",
+   "uitleg": {
+    "nl": "Houten bekleding bezwijkt vier minuten voor het doorbranden. Gipskartonplaat type A of H bezwijkt na een tijd uit de dikte, iets eerder bij verende regels 400 tot 600 mm hart op hart; bij twee lagen telt de binnenste voor de helft. De brede zijden van de balk beginnen dan in te branden, de smalle zijde achter gips al volgens (3.11) of (3.12).",
+    "en": "Wood cladding fails four minutes before burning through. Plasterboard type A or H fails after a time that follows from its thickness, slightly earlier with resilient channels at 400 to 600 mm spacing; with two layers the inner one counts for half. The wide sides of the joist then start to char, the narrow side behind plasterboard already according to (3.11) or (3.12)."
+   },
+   "code": "h_p,hout = 18 mm\nβ_0 = 0.90 mm/minute\nh_p,gips = 12.5 mm\nregels_ver_uiteen = 0\nt_f,hout = h_p,hout/β_0 - 4 minute to minute', (D.3)'\nt_ch,hout = t_f,hout', (D.1)'\nt_f,gips = (2.8*h_p,gips/mm - if(regels_ver_uiteen ≡ 1; 12; 11))*1 minute', (D.4), (D.5)'\nt_ch,breed = t_f,gips', (D.2)'"
+  },
+  {
+   "id": "en1995-1-2-e-2-1-scheidende-functie",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Scheidende functie van een wand of vloer (E.1, E.2)",
+    "en": "Separating function of a wall or floor (E.1, E.2)"
+   },
+   "bron": "NEN-EN 1995-1-2 bijlage E, E.1(4) (E.1) en E.2.1(1) (E.2)",
+   "uitleg": {
+    "nl": "De tijd tot opwarming van de koude zijde is de som over de lagen van basisisolatiewaarde (E.2.2) maal positiecoëfficiënt (tabellen E.3 tot E.5) maal voegcoëfficiënt (tabellen E.6 en E.7). Hier een wand van gipskarton type A, 95 mm steenwol en gipskarton type A; bij een vloer van onderen verhit gaan de positiecoëfficiënten van tabel E.3 maal 0,8. De nationale bijlage maakt bijlage E normatief.",
+    "en": "The time until the cold side heats up is the sum over the layers of basic insulation value (E.2.2) times position coefficient (tables E.3 to E.5) times joint coefficient (tables E.6 and E.7). Here a wall of plasterboard type A, 95 mm rock fibre and plasterboard type A; for a floor heated from below the position coefficients of table E.3 are multiplied by 0.8. The national annex makes annex E normative."
+   },
+   "code": "t_req = 30 minute\nt_ins,0,1 = 17.5 minute\nk_pos,1 = 0.79\nk_j,1 = 1.0\nt_ins,0,2 = 19 minute\nk_pos,2 = 1.0\nk_j,2 = 1.0\nt_ins,0,3 = 17.5 minute\nk_pos,3 = 1.5\nk_j,3 = 1.0\nt_ins = t_ins,0,1*k_pos,1*k_j,1 + t_ins,0,2*k_pos,2*k_j,2 + t_ins,0,3*k_pos,3*k_j,3', (E.2)'\nUC = t_req/t_ins', (E.1)'"
+  },
+  {
+   "id": "en1995-1-2-e-2-2-basisisolatie-plaat",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Basisisolatiewaarde van een plaat (E.3 tot E.6)",
+    "en": "Basic insulation value of a panel (E.3 to E.6)"
+   },
+   "bron": "NEN-EN 1995-1-2 bijlage E, E.2.2(2) (E.3), (E.4), (E.5), (E.6)",
+   "uitleg": {
+    "nl": "De basisisolatiewaarde is evenredig met de dikte van de plaat, met per materiaal een eigen factor en een minimale volumieke massa: 450 kg/m³ voor triplex, 600 voor spaan- en vezelplaat en 400 voor houten betimmering.",
+    "en": "The basic insulation value is proportional to the thickness of the panel, with its own factor and minimum density for each material: 450 kg/m³ for plywood, 600 for particleboard and fibreboard and 400 for wood panelling."
+   },
+   "code": "h_p = 12.5 mm\nt_ins,0,triplex = 0.95*h_p/mm*1 minute', (E.3)'\nt_ins,0,spaanplaat = 1.1*h_p/mm*1 minute', (E.4)'\nt_ins,0,betimmering = 0.5*h_p/mm*1 minute', (E.5)'\nt_ins,0,gips = 1.4*h_p/mm*1 minute', (E.6)'"
+  },
+  {
+   "id": "en1995-1-2-e-2-2-basisisolatie-wol",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Basisisolatiewaarde van een holte met isolatie (E.7, E.8)",
+    "en": "Basic insulation value of a cavity with insulation (E.7, E.8)"
+   },
+   "bron": "NEN-EN 1995-1-2 bijlage E, E.2.2(3), (4) (E.7), (E.8)",
+   "uitleg": {
+    "nl": "De bijdrage van de wol volgt uit haar dikte en de dichtheidsfactor k_dens uit tabel E.2; steenwol levert twee keer zoveel als glaswol. Een lege holte van 45 tot 200 mm diep telt voor 5 minuten.",
+    "en": "The contribution of the wool follows from its thickness and the density factor k_dens from table E.2; rock fibre gives twice as much as glass fibre. An empty cavity 45 to 200 mm deep counts for 5 minutes."
+   },
+   "code": "h_ins = 95 mm\nk_dens,steenwol = 1.0\nk_dens,glaswol = 0.9\nt_ins,0,steenwol = 0.2*h_ins/mm*k_dens,steenwol*1 minute', (E.7)'\nt_ins,0,glaswol = 0.1*h_ins/mm*k_dens,glaswol*1 minute', (E.8)'\nt_ins,0,leeg = 5.0 minute"
+  },
+  {
+   "id": "en1995-1-2-e-2-3-positiecoefficient",
+   "groep": "en1995",
+   "naam": {
+    "nl": "Positiecoëfficiënt van enkele platen (E.9, E.10)",
+    "en": "Position coefficient of single panels (E.9, E.10)"
+   },
+   "bron": "NEN-EN 1995-1-2 bijlage E, E.2.3(1) (E.9), (E.10)",
+   "uitleg": {
+    "nl": "Een plaat aan de brandzijde met isolatie erachter krijgt een positiecoëfficiënt die met haar dikte stijgt tot 1; een plaat aan de koude zijde achter glaswol een die met de dikte van de plaat aan de brandzijde stijgt. De overige gevallen staan in de tabellen E.3 en E.4.",
+    "en": "A panel on the fire side with insulation behind it gets a position coefficient that rises with its thickness up to 1; a panel on the cold side behind glass fibre gets one that rises with the thickness of the panel on the fire side. The other cases are in tables E.3 and E.4."
+   },
+   "code": "h_p = 12.5 mm\nk_pos,brandzijde = min(0.02*h_p/mm + 0.54; 1)', (E.9)'\nk_pos,koude_zijde = 0.07*h_p/mm - 0.17', (E.10)'"
+  }
+ ]
+}

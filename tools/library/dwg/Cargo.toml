@@ -1,0 +1,26 @@
+[package]
+name = "openaec-library-dwg"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Writes the drawings and models of the building library as DWG, in the browser."
+license = "MPL-2.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Adds reading back, for the test.
+check = []
+
+[dependencies]
+acadrust = { version = "0.6.8", default-features = false }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[workspace]

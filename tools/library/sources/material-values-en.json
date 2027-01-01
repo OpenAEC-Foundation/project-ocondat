@@ -1,0 +1,39 @@
+{
+ "names": {
+  "Spouw (niet gevent.)": "Cavity (unventilated)", "Spouw (gevent.)": "Cavity (ventilated)", "Cementmortel": "Cement mortar", "Kalkmortel": "Lime mortar", "Gipsmortel": "Gypsum mortar", "Isolerende mortel": "Insulating mortar",
+  "Basalt / Graniet": "Basalt / granite", "Kalksteen zacht": "Limestone, soft", "Zandsteen": "Sandstone", "Leisteen": "Slate", "Kalkzandsteen": "Calcium silicate", "A2 (Poriso)": "A2 (Poriso)", "A3 (Isolatiesteen)": "A3 (insulating brick)", "B1 (Rood)": "B1 (red)", "B4 (Gevelklinkers)": "B4 (facade clinkers)",
+  "Baksteen": "Brick", "Snelbouw": "Hollow brick", "Beton gewapend": "Concrete, reinforced", "Beton ongewapend": "Concrete, plain", "Cellenbeton": "Aerated concrete", "Lichtbeton": "Lightweight concrete", "Schuimbeton": "Foamed concrete", "Cementdekvloer": "Cement screed", "Anhydriet dekvloer": "Anhydrite screed", "Magnesiet dekvloer": "Magnesite screed", "Breedplaatvloer": "Lattice plank floor", "Kanaalplaatvloer": "Hollow-core slab",
+  "Gipskartonplaat": "Gypsum board", "Gipskarton brandwerend": "Gypsum board, fire resistant", "Gipsvezelplaat (Fermacell)": "Gypsum fibre board (Fermacell)", "Cellulair glas (Foamglas)": "Cellular glass (Foamglas)", "Cementgebonden plaat": "Cement-bonded board", "Vezelcementplaat": "Fibre cement board", "Magnesiumoxideplaat": "Magnesium oxide board",
+  "Naaldhout": "Softwood", "Loofhout": "Hardwood", "Hardhout / Multiplex": "Hardwood / plywood", "Tropisch hardhout": "Tropical hardwood", "Spaanplaat": "Chipboard", "Zachtboard": "Softboard", "Houtwolcement": "Wood wool cement", "CLT Vuren (NTA 8800 forfaitair)": "CLT spruce (NTA 8800 default)", "CLT Vuren C24 (ETA)": "CLT spruce C24 (ETA)", "CLT Grenen": "CLT pine", "CLT Lariks": "CLT larch",
+  "Minerale wol (dekens)": "Mineral wool (blankets)", "Minerale wol (platen)": "Mineral wool (boards)", "Steenwol hoge dichtheid": "Stone wool, high density", "Glaswol": "Glass wool", "Vermiculiet": "Vermiculite", "EPS grijs (Neopor)": "EPS, grey (Neopor)", "PIR alu-bekleed": "PIR, aluminium faced", "Resolschuim (phenol)": "Phenolic foam", "PE-schuim": "PE foam",
+  "Houtwol": "Wood wool", "Houtvezelisolatie": "Wood fibre insulation", "Houtvezelplaat (droog)": "Wood fibre board (dry)", "Cellulose (inblaas)": "Cellulose (blown in)", "Schapenwol": "Sheep wool", "Hennep": "Hemp", "Vlas": "Flax", "Kurk (platen)": "Cork (boards)", "Kurk (granulaat)": "Cork (granulate)", "Kokos": "Coir", "Stro": "Straw",
+  "PE-folie": "PE film", "125S (dampremmend)": "125S (vapour control)", "100S (dampremmend)": "100S (vapour control)", "125AV (dampdicht alu)": "125AV (vapour tight, aluminium)", "150A (dampdicht gewapend)": "150A (vapour tight, reinforced)", "200AK (zelfklevend)": "200AK (self-adhesive)", "Active (variabel)": "Active (variable)", "125G (dampopen gevel)": "125G (vapour open, facade)", "170AG (alu gevel)": "170AG (aluminium, facade)", "AVS 4 (vloerfolie)": "AVS 4 (floor film)",
+  "INTELLO (variabel)": "INTELLO (variable)", "DB+ (dampremmend)": "DB+ (vapour control)", "DA (damprem)": "DA (vapour control)", "SOLITEX MENTO (dampopen)": "SOLITEX MENTO (vapour open)", "SOLITEX PLUS (dampopen)": "SOLITEX PLUS (vapour open)", "SOLITEX WELDANO (dampopen)": "SOLITEX WELDANO (vapour open)", "PVC dakbedekking": "PVC roofing", "TPO/FPO dakbedekking": "TPO/FPO roofing", "Aluminium (pure folie)": "Aluminium (plain foil)",
+  "Tegelwerk keramisch": "Ceramic tiles", "Tegels natuursteen": "Natural stone tiles", "Stucwerk gips": "Gypsum plaster", "Stucwerk kalk-cement": "Lime-cement render", "Spachtelputz": "Skim render", "Sierpleister mineraal": "Decorative render, mineral", "Acrylaat pleister": "Acrylic render", "Silicaat pleister": "Silicate render", "Siliconen pleister": "Silicone render", "Leemstuc": "Clay plaster",
+  "Parket massief": "Solid parquet", "Laminaat": "Laminate", "PVC vloer": "PVC flooring", "Tapijt synthetisch": "Synthetic carpet", "Ondervloer EPS": "Underlay, EPS", "Ondervloer PUR": "Underlay, PUR", "Ondervloer rubber": "Underlay, rubber",
+  "Staal": "Steel", "RVS": "Stainless steel", "Koper": "Copper", "Zink": "Zinc", "Lood": "Lead", "Polyetheen (PE)": "Polyethylene (PE)", "Polypropyleen (PP)": "Polypropylene (PP)", "PVC hard": "PVC, rigid", "PVC zacht": "PVC, soft", "Polycarbonaat": "Polycarbonate", "PMMA (Acrylaat)": "PMMA (acrylic)", "Siliconen": "Silicone", "Glas float": "Float glass", "Glasblokken": "Glass blocks",
+  "Aarde droog": "Soil, dry", "Aarde vochtig": "Soil, moist", "Zand droog": "Sand, dry", "Grind": "Gravel",
+  "IJzer van voor 1900": "Iron from before 1900", "IJzer en vloeistaal na 1900": "Iron and mild steel after 1900", "Smeedijzer": "Wrought iron", "Staal van voor 1905": "Steel from before 1905", "Baksteenmetselwerk tot 1945": "Brick masonry up to 1945", "Baksteenmetselwerk na 1945": "Brick masonry after 1945",
+  "Steenwol": "Stone wool", "Resolschuim": "Phenolic foam", "Houtvezel": "Wood fibre", "Cellulair glas": "Cellular glass"
+ },
+ "notes": {
+  "Waarde voor een dikte tot en met 40 mm.": "Value for a thickness up to 40 mm.",
+  "Nog naast de normtekst leggen.": "Still to be checked against the standard.",
+  "Geëxtrudeerd profiel.": "Extruded section.", "De vloeigrens is hier de 0,2%-rekgrens.": "The yield strength is the 0.2% proof strength.",
+  "Het getal in de naam is de gemiddelde kubusdruksterkte in kgf/cm², geen karakteristieke waarde.": "The number in the name is the mean cube strength in kgf/cm², not a characteristic value.",
+  "De K-naam is later aan deze kwaliteit gegeven.": "The K name was given to this quality later.",
+  "De cilindersterkte is de waarde waarmee je nu mag rekenen volgens de richtlijn.": "The cylinder strength is the value the guideline allows today.",
+  "Rekenwaarden en E volgen uit de formules van NEN 6720 en zijn nagelezen in een tweede bron.": "Design values and E follow from the formulas of NEN 6720 and were checked in a second source.",
+  "Rekenwaarden en E zijn uitgerekend met de formules van NEN 6720.": "Design values and E were worked out with the formulas of NEN 6720.",
+  "Gebruik de rekenwaarde uit de richtlijn, niet de vloeigrens gedeeld door 1,15.": "Use the design value of the guideline, not the yield strength divided by 1.15.",
+  "Buitenlandse waarde: er is geen Nederlandse bron gevonden.": "Foreign value: no Dutch source was found.",
+  "Laat bij een echt gebouw het staal beproeven.": "For a real building, have the steel tested.",
+  "K17 is dezelfde kwaliteit als het oude vuren van kwaliteit C; daar is geen sterkte met bron van gevonden.": "K17 is the same quality as the old spruce of quality C; no strength with a source was found for it.",
+  "Voor stenen met ten hoogste 25% perforatie.": "For bricks with at most 25% perforation.",
+  "Gemiddelde, geen karakteristieke waarde.": "Mean, not a characteristic value.",
+  "Nu S235.": "Now S235.", "Nu S275.": "Now S275.", "Nu S355.": "Now S355.",
+  "De naam geeft de treksterkte; de vloeigrens is die van S235.": "The name gives the tensile strength; the yield strength is that of S235.",
+  "De naam geeft de treksterkte; de vloeigrens is die van S275.": "The name gives the tensile strength; the yield strength is that of S275.",
+  "De naam geeft de treksterkte; de vloeigrens is die van S355.": "The name gives the tensile strength; the yield strength is that of S355."
+ }
+}

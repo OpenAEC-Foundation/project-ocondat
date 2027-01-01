@@ -1,0 +1,1124 @@
+{
+ "formulas": [
+  {
+   "id": "en1991-1-4-4-2-waarschijnlijkheidsfactor",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Waarschijnlijkheidsfactor c_prob (4.2)",
+    "en": "Probability factor c_prob (4.2)"
+   },
+   "bron": "NEN-EN 1991-1-4 4.2(2) opmerking 4 (4.2), tabel NB.2",
+   "uitleg": {
+    "nl": "Rekent de basiswindsnelheid om naar een andere referentieperiode R in jaren; in Nederland is deze opmerking normatief en volgen K en n uit tabel NB.2 per windgebied.",
+    "en": "Converts the basic wind velocity to another reference period R in years; in the Netherlands this note is normative and K and n come from table NB.2 per wind area."
+   },
+   "code": "R = 15\nK = 0.234\nn = 0.5\nv_b = 27 m/s\np = 1 - exp(-1/R)\nc_prob = ((1 - K*ln(-ln(1 - p)))/(1 - K*ln(-ln(0.98))))^n', (4.2)'\nv_b,R = c_prob*v_b"
+  },
+  {
+   "id": "en1991-1-4-4-3-2-afstand-ruwheidsgebied",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Afstand R van het gebied voor de terreincategorie (tabel NB.4)",
+    "en": "Distance R of the area that sets the terrain category (table NB.4)"
+   },
+   "bron": "NEN-EN 1991-1-4 4.3.2(1), tabel NB.4",
+   "uitleg": {
+    "nl": "Het gebied rond het bouwwerk waarin de ruwheid wordt beoordeeld reikt tot 50 maal de bouwwerkhoogte, met minimaal 500 m en maximaal 5000 m (Nederlandse bijlage).",
+    "en": "The area around the structure in which the roughness is judged reaches 50 times the height of the structure, at least 500 m and at most 5000 m (Dutch annex)."
+   },
+   "code": "h = 24 m\nR = min(max(50*h; 500 m); 5000 m)"
+  },
+  {
+   "id": "en1991-1-4-4-3-2-ruwheidslengte-bebouwing",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Ruwheidslengte uit de bebouwingsdichtheid (NB.4.1)",
+    "en": "Roughness length from the building density (NB.4.1)"
+   },
+   "bron": "NEN-EN 1991-1-4 4.3.2(1) (NB.4.1)",
+   "uitleg": {
+    "nl": "Nederlandse regel: de ruwheidslengte van een sector volgt uit de bebouwingsdichtheid α en de naar oppervlakte gewogen gemiddelde hoogte; bij z_0 van minstens 0,5 m mag terreincategorie III (bebouwd) worden aangehouden.",
+    "en": "Dutch rule: the roughness length of a sector follows from the building density α and the mean height weighted by area; with z_0 of at least 0.5 m terrain category III (built-up) may be used."
+   },
+   "code": "α = 0.30\nh_1 = 9 m\nA_1 = 12000 m^2\nh_2 = 15 m\nA_2 = 5000 m^2\nh_3 = 6 m\nA_3 = 8000 m^2\nh_gem = (h_1*A_1 + h_2*A_2 + h_3*A_3)/(A_1 + A_2 + A_3)\nz_0 = 0.5*α*h_gem', (NB.4.1)'\nbebouwd = if(z_0 ≥ 0.5 m; 1; 0)"
+  },
+  {
+   "id": "en1991-1-4-4-4-standaardafwijking-turbulentie",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Standaardafwijking van de turbulentie (4.6)",
+    "en": "Standard deviation of the turbulence (4.6)"
+   },
+   "bron": "NEN-EN 1991-1-4 4.4(1) (4.6), (4.7)",
+   "uitleg": {
+    "nl": "De standaardafwijking van de turbulentie volgt uit de terreinfactor, de basiswindsnelheid en de turbulentiefactor; gedeeld door de gemiddelde windsnelheid geeft dat de turbulentie-intensiteit.",
+    "en": "The standard deviation of the turbulence follows from the terrain factor, the basic wind velocity and the turbulence factor; divided by the mean wind velocity it gives the turbulence intensity."
+   },
+   "code": "k_r = 0.209\nv_b = 27 m/s\nk_I = 1.0\nv_m = 25.5 m/s\nσ_v = k_r*v_b*k_I', (4.6)'\nI_v = σ_v/v_m', (4.7)'"
+  },
+  {
+   "id": "en1991-1-4-5-3-windkracht-som-elementen",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Windkracht als som over elementen (5.4)",
+    "en": "Wind force as a sum over elements (5.4)"
+   },
+   "bron": "NEN-EN 1991-1-4 5.3(2) (5.4)",
+   "uitleg": {
+    "nl": "De windkracht op een constructie uit de krachtcoëfficiënten van de afzonderlijke delen, elk met zijn eigen stuwdruk en referentie-oppervlakte.",
+    "en": "The wind force on a structure from the force coefficients of its separate parts, each with its own peak velocity pressure and reference area."
+   },
+   "code": "c_sc_d = 1.0\nc_f,1 = 1.3\nq_p,1 = 0.85 kN/m^2\nA_ref,1 = 40 m^2\nc_f,2 = 1.3\nq_p,2 = 1.02 kN/m^2\nA_ref,2 = 40 m^2\nF_w = c_sc_d*(c_f,1*q_p,1*A_ref,1 + c_f,2*q_p,2*A_ref,2) to kN', (5.4)'"
+  },
+  {
+   "id": "en1991-1-4-5-3-windkracht-uit-druk",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Windkracht uit uitwendige en inwendige druk (5.5), (5.6)",
+    "en": "Wind force from external and internal pressure (5.5), (5.6)"
+   },
+   "bron": "NEN-EN 1991-1-4 5.3(3) (5.5), (5.6)",
+   "uitleg": {
+    "nl": "De uitwendige kracht is de som van de drukken op de zijden maal hun oppervlakte, vermenigvuldigd met de bouwwerkfactor; voor de inwendige kracht geldt die factor niet.",
+    "en": "The external force is the sum of the pressures on the faces times their area, multiplied by the structural factor; the factor does not apply to the internal force."
+   },
+   "code": "c_sc_d = 1.0\nw_e,1 = 0.68 kN/m^2\nA_ref,1 = 120 m^2\nw_e,2 = 0.43 kN/m^2\nA_ref,2 = 120 m^2\nw_i = 0.17 kN/m^2\nA_ref,i = 120 m^2\nF_w,e = c_sc_d*(w_e,1*A_ref,1 + w_e,2*A_ref,2) to kN', (5.5)'\nF_w,i = w_i*A_ref,i to kN', (5.6)'"
+  },
+  {
+   "id": "en1991-1-4-5-3-wrijving-verwaarlozen",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Wrijving verwaarlozen? 5.3(4)",
+    "en": "Neglect friction? 5.3(4)"
+   },
+   "bron": "NEN-EN 1991-1-4 5.3(4)",
+   "uitleg": {
+    "nl": "Wrijving mag buiten beschouwing blijven als de vlakken evenwijdig aan de wind samen niet groter zijn dan vier maal de vlakken loodrecht op de wind (loef- en lijzijde).",
+    "en": "Friction may be left out when the surfaces parallel to the wind together are no larger than four times the surfaces perpendicular to the wind (windward and leeward)."
+   },
+   "code": "A_evenwijdig = 900 m^2\nA_loodrecht = 300 m^2\nUC = A_evenwijdig/(4*A_loodrecht)\nverwaarlozen = if(UC ≤ 1; 1; 0)"
+  },
+  {
+   "id": "en1991-1-4-6-3-1-referentiehoogte-zs",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Referentiehoogte z_s voor de bouwwerkfactor (figuur 6.1)",
+    "en": "Reference height z_s for the structural factor (figure 6.1)"
+   },
+   "bron": "NEN-EN 1991-1-4 6.3.1, figuur 6.1",
+   "uitleg": {
+    "nl": "Voor verticale constructies zoals gebouwen is z_s gelijk aan 0,6 maal de hoogte; voor horizontale en puntachtige constructies ligt z_s op halve hoogte van het lichaam boven de vrije hoogte h_1. Nooit lager dan z_min.",
+    "en": "For vertical structures such as buildings z_s is 0.6 times the height; for horizontal and point-like structures z_s lies at mid-height of the body above the clearance h_1. Never lower than z_min."
+   },
+   "code": "h = 60 m\nh_1 = 5 m\nh_d = 2 m\nz_min = 4 m\nz_s,verticaal = max(0.6*h; z_min)\nz_s,horizontaal = max(h_1 + h_d/2; z_min)"
+  },
+  {
+   "id": "en1991-1-4-6-3-1-bouwwerkfactor",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Bouwwerkfactor c_s·c_d (6.1), (6.2), (6.3)",
+    "en": "Structural factor c_s·c_d (6.1), (6.2), (6.3)"
+   },
+   "bron": "NEN-EN 1991-1-4 6.3.1(1) (6.1), (6.2), (6.3)",
+   "uitleg": {
+    "nl": "De bouwwerkfactor uit de piekfactor, de turbulentie-intensiteit op z_s en de achtergrond- en resonantierespons, met de splitsing in afmetingsfactor en dynamische factor; in Nederland volgen k_p, B² en R² uit bijlage C en is c_s·c_d minstens 0,85.",
+    "en": "The structural factor from the peak factor, the turbulence intensity at z_s and the background and resonance response, split into size factor and dynamic factor; in the Netherlands k_p, B² and R² follow from annex C and c_s·c_d is at least 0.85."
+   },
+   "code": "k_p = 3.47\nI_v = 0.193\nB2 = 0.51\nR2 = 0.15\nc_s = (1 + 7*I_v*sqrt(B2))/(1 + 7*I_v)', (6.2)'\nc_d = (1 + 2*k_p*I_v*sqrt(B2 + R2))/(1 + 7*I_v*sqrt(B2))', (6.3)'\nc_sc_d = max((1 + 2*k_p*I_v*sqrt(B2 + R2))/(1 + 7*I_v); 0.85)', (6.1)'"
+  },
+  {
+   "id": "en1991-1-4-6-1-dynamische-factor-nb",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Bouwwerkfactor met c_d = 1,05 (Nederlandse bijlage)",
+    "en": "Structural factor with c_d = 1.05 (Dutch annex)"
+   },
+   "bron": "NEN-EN 1991-1-4 6.1(1), tabel NB.22 – C.1",
+   "uitleg": {
+    "nl": "Voor een gebouw lager dan 50 m met h/b kleiner dan 5 mag in Nederland c_d = 1,05 worden aangehouden; de afmetingsfactor c_s komt uit tabel NB.22 – C.1 of uit (6.2).",
+    "en": "For a building lower than 50 m with h/b smaller than 5 the Dutch annex allows c_d = 1.05; the size factor c_s comes from table NB.22 – C.1 or from (6.2)."
+   },
+   "code": "h = 30 m\nb = 20 m\nc_s = 0.85\nc_d = 1.05\ntoepasbaar = if(and(h < 50 m; h/b < 5); 1; 0)\nc_sc_d = max(c_s*c_d; 0.85)"
+  },
+  {
+   "id": "en1991-1-4-7-2-2-zones-gevel",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Zones A, B en C op de zijgevel (figuur 7.5)",
+    "en": "Zones A, B and C on the side wall (figure 7.5)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.2.2(2), figuur 7.5",
+   "uitleg": {
+    "nl": "De maat e is de kleinste van b en 2h; zone A is e/5 lang, zone B loopt tot e en zone C beslaat de rest van de gevel. De drukcoëfficiënten per zone komen uit tabel NB.6 – 7.1.",
+    "en": "The measure e is the smaller of b and 2h; zone A is e/5 long, zone B runs up to e and zone C covers the rest of the wall. The pressure coefficients per zone come from table NB.6 – 7.1."
+   },
+   "code": "b = 30 m\nd = 20 m\nh = 8 m\ne = min(b; 2*h)\nl_A = min(e/5; d)\nl_B = min(4/5*e; d - l_A)\nl_C = max(d - e; 0 m)"
+  },
+  {
+   "id": "en1991-1-4-7-2-2-loef-en-lijzijde",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Windkracht op loef- en lijzijde samen met factor 0,85",
+    "en": "Wind force on windward and leeward face together with factor 0.85"
+   },
+   "bron": "NEN-EN 1991-1-4 7.2.2(3), 7.2.2(4)",
+   "uitleg": {
+    "nl": "Worden de drukken op loefzijde (zone D) en lijzijde (zone E) samen genomen, dan mag de resulterende kracht in Nederland met 0,85 worden vermenigvuldigd voor het ontbreken van correlatie; c_pe uit tabel NB.6 – 7.1.",
+    "en": "When the pressures on the windward face (zone D) and the leeward face (zone E) are taken together, the Dutch annex allows the resulting force to be multiplied by 0.85 for lack of correlation; c_pe from table NB.6 – 7.1."
+   },
+   "code": "q_p = 0.85 kN/m^2\nc_pe,D = 0.8\nc_pe,E = -0.5\nA_ref = 240 m^2\nc_sc_d = 1.0\nF_w = 0.85*c_sc_d*(c_pe,D - c_pe,E)*q_p*A_ref to kN"
+  },
+  {
+   "id": "en1991-1-4-7-2-3-zones-plat-dak",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Zones F, G, H en I op een plat dak (figuur 7.6)",
+    "en": "Zones F, G, H and I on a flat roof (figure 7.6)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.2.3, figuur 7.6",
+   "uitleg": {
+    "nl": "De hoekzones F zijn e/4 breed en e/10 diep, G ligt ertussen, H loopt tot e/2 en I beslaat de rest; de referentiehoogte is h plus de hoogte van een borstwering. De drukcoëfficiënten komen uit tabel NB.7 – 7.2.",
+    "en": "The corner zones F are e/4 wide and e/10 deep, G lies between them, H runs to e/2 and I covers the rest; the reference height is h plus the height of a parapet. The pressure coefficients come from table NB.7 – 7.2."
+   },
+   "code": "b = 30 m\nd = 20 m\nh = 8 m\nh_p = 0.5 m\nz_e = h + h_p\ne = min(b; 2*h)\nA_F = e/4*e/10\nA_G = (b - e/2)*e/10\nA_H = b*(min(e/2; d) - e/10)\nA_I = b*max(d - e/2; 0 m)"
+  },
+  {
+   "id": "en1991-1-4-7-2-7-geschakeld-dak",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Minimale horizontale kracht op een geschakeld dak",
+    "en": "Minimum horizontal force on a multispan roof"
+   },
+   "bron": "NEN-EN 1991-1-4 7.2.7(4)",
+   "uitleg": {
+    "nl": "Een geschakeld dak zonder resulterende horizontale kracht wordt toch berekend op een horizontale kracht van 0,05 maal de stuwdruk maal de grondoppervlakte van elk dak.",
+    "en": "A multispan roof without a resulting horizontal force is still designed for a horizontal force of 0.05 times the velocity pressure times the plan area of each roof."
+   },
+   "code": "q_p = 0.85 kN/m^2\nA_shed = 450 m^2\nF_h = 0.05*q_p*A_shed to kN"
+  },
+  {
+   "id": "en1991-1-4-7-2-9-inwendige-druk-dominante-zijde",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Inwendige druk bij een dominante zijde (7.1), (7.2)",
+    "en": "Internal pressure with a dominant face (7.1), (7.2)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.2.9(5) (7.1), (7.2)",
+   "uitleg": {
+    "nl": "Zijn de openingen in één zijde twee keer zo groot als in de overige zijden samen, dan is c_pi 0,75 maal c_pe bij die openingen; bij drie keer of meer 0,90 maal, met lineaire interpolatie ertussen.",
+    "en": "When the openings in one face are twice those in the other faces together, c_pi is 0.75 times c_pe at those openings; at three times or more 0.90 times, with linear interpolation in between."
+   },
+   "code": "A_dominant = 25 m^2\nA_overig = 10 m^2\nc_pe = 0.8\nr = A_dominant/A_overig\ndominant = if(r ≥ 2; 1; 0)\nc_pi = (0.75 + 0.15*(min(max(r; 2); 3) - 2))*c_pe', (7.1), (7.2)'"
+  },
+  {
+   "id": "en1991-1-4-7-2-9-openingsverhouding",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Openingsverhouding μ voor de inwendige druk (7.3)",
+    "en": "Opening ratio μ for the internal pressure (7.3)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.2.9(6) (7.3), figuur 7.13",
+   "uitleg": {
+    "nl": "Het aandeel van de openingen in zones met onderdruk of nul in alle openingen; hiermee wordt c_pi afgelezen uit figuur 7.13. Ligt de afgelezen waarde tussen −0,3 en +0,2, dan worden in Nederland beide grenzen aangehouden.",
+    "en": "The share of the openings in zones with suction or zero in all openings; with it c_pi is read from figure 7.13. When the value read lies between −0.3 and +0.2, the Dutch annex requires both limits."
+   },
+   "code": "A_openingen,neg = 3.0 m^2\nA_openingen,totaal = 4.0 m^2\nμ = A_openingen,neg/A_openingen,totaal', (7.3)'"
+  },
+  {
+   "id": "en1991-1-4-7-2-10-drukvereffening",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Nettodruk op de buitenste laag met drukvereffening (NB.7.1)",
+    "en": "Net pressure on the outer layer with pressure equalisation (NB.7.1)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.2.10(4) (NB.7.1)",
+   "uitleg": {
+    "nl": "Nederlandse regel voor gevels en daken met meer lagen: de belasting op de buitenste laag volgt uit c_pe maal de drukvereffeningscoëfficiënt c_eq (1 bij c_pe,10; 1,3 of een waarde uit tabel NB.13 tot NB.17 bij c_pe,1).",
+    "en": "Dutch rule for walls and roofs with several layers: the load on the outer layer follows from c_pe times the pressure equalisation coefficient c_eq (1 with c_pe,10; 1.3 or a value from tables NB.13 to NB.17 with c_pe,1)."
+   },
+   "code": "q_p = 0.85 kN/m^2\nc_pe = -1.4\nc_eq = 1.3\nc_p,net = c_eq*c_pe', (NB.7.1)'\nw_net = q_p*c_p,net"
+  },
+  {
+   "id": "en1991-1-4-7-2-12-luifel",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Windbelasting op een luifel aan een gebouw (figuur NB.7)",
+    "en": "Wind load on a canopy fixed to a building (figure NB.7)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.2.12, tabel NB.18 – 8, figuur NB.7 – 6",
+   "uitleg": {
+    "nl": "Zone A aan de zijranden is zo breed als de kleinste van d_1/4 en b_1/2; de nettodrukcoëfficiënt komt uit tabel NB.18 – 8 bij h_1/h en h_1/d_1, met de stuwdruk op gebouwhoogte.",
+    "en": "Zone A along the side edges is as wide as the smaller of d_1/4 and b_1/2; the net pressure coefficient comes from table NB.18 – 8 at h_1/h and h_1/d_1, with the velocity pressure at building height."
+   },
+   "code": "b_1 = 6 m\nd_1 = 2 m\nh_1 = 3 m\nh = 10 m\nq_p = 0.85 kN/m^2\nc_p,net = -1.4\ne = min(d_1/4; b_1/2)\nr_h = h_1/h\nr_d = h_1/d_1\nw_net = q_p*c_p,net"
+  },
+  {
+   "id": "en1991-1-4-7-4-2-beschutte-wand",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Nettodrukcoëfficiënt van een beschutte wand (7.6)",
+    "en": "Net pressure coefficient of a sheltered wall (7.6)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.4.2(1) (7.6), figuur 7.20, tabel NB.17 – 7.9",
+   "uitleg": {
+    "nl": "Staat er aan de loefzijde een even hoge of hogere wand, dan wordt c_p,net uit tabel NB.17 – 7.9 verminderd met de beschuttingsfactor ψ_s uit figuur 7.20; niet in de eindzones over een lengte h.",
+    "en": "When an equally high or higher wall stands on the windward side, c_p,net from table NB.17 – 7.9 is reduced by the shelter factor ψ_s from figure 7.20; not in the end zones over a length h."
+   },
+   "code": "c_p,net = 1.2\nψ_s = 0.6\nq_p = 0.60 kN/m^2\nc_p,net,s = ψ_s*c_p,net', (7.6)'\nw_net = q_p*c_p,net,s"
+  },
+  {
+   "id": "en1991-1-4-7-4-3-reclamebord",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Windkracht en wringing op een (reclame)bord (7.7), (7.8)",
+    "en": "Wind force and torsion on a signboard (7.7), (7.8)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.4.3 (7.7), (7.8), figuur 7.21",
+   "uitleg": {
+    "nl": "Een bord dat meer dan h/4 boven het maaiveld hangt krijgt c_f = 1,8 op het oppervlak b·h, met de stuwdruk op het midden van het bord en een horizontale excentriciteit van een kwart van de breedte.",
+    "en": "A signboard more than h/4 above ground gets c_f = 1.8 on the area b·h, with the velocity pressure at the centre of the board and a horizontal eccentricity of a quarter of the width."
+   },
+   "code": "b = 4 m\nh = 2 m\nz_g = 3 m\nq_p = 0.60 kN/m^2\nc_sc_d = 1.0\nc_f = 1.80', (7.7)'\nz_e = z_g + h/2\nA_ref = b*h\ne = 0.25*b', (7.8)'\nF_w = c_sc_d*c_f*q_p*A_ref to kN\nM_T = F_w*e to kN*m"
+  },
+  {
+   "id": "en1991-1-4-7-5-wrijvingsoppervlak",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Referentie-oppervlakte voor wrijving (figuur 7.22)",
+    "en": "Reference area for friction (figure 7.22)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.5(3), figuur 7.22, tabel 7.10",
+   "uitleg": {
+    "nl": "Wrijving werkt op de vlakken evenwijdig aan de wind voorbij een afstand van de kleinste van 2b en 4h vanaf de loefrand; hier voor een rechthoekig gebouw met plat dak (twee gevels en het dak). c_fr komt uit tabel 7.10.",
+    "en": "Friction acts on the surfaces parallel to the wind beyond a distance of the smaller of 2b and 4h from the windward edge; here for a rectangular building with a flat roof (two walls and the roof). c_fr comes from table 7.10."
+   },
+   "code": "b = 20 m\nd = 80 m\nh = 8 m\nc_fr = 0.02\nq_p = 0.70 kN/m^2\nx_0 = min(2*b; 4*h)\nA_fr = (2*h + b)*max(d - x_0; 0 m)\nF_fr = c_fr*q_p*A_fr to kN', (5.7)'"
+  },
+  {
+   "id": "en1991-1-4-7-6-rechthoekige-doorsnede",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Krachtcoëfficiënt van een rechthoekige doorsnede (7.9), (7.10)",
+    "en": "Force coefficient of a rectangular section (7.9), (7.10)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.6 (7.9), (7.10), figuren 7.23, 7.24, 7.36",
+   "uitleg": {
+    "nl": "De krachtcoëfficiënt uit de basiswaarde c_f,0 (figuur 7.23), de reductie voor afgeronde hoeken ψ_r (figuur 7.24) en de eindeffectfactor ψ_λ (figuur 7.36), op het oppervlak lengte maal breedte.",
+    "en": "The force coefficient from the basic value c_f,0 (figure 7.23), the reduction for rounded corners ψ_r (figure 7.24) and the end-effect factor ψ_λ (figure 7.36), on the area length times width."
+   },
+   "code": "c_f,0 = 2.1\nψ_r = 1.0\nψ_λ = 0.75\nℓ = 12 m\nb = 0.4 m\nq_p = 0.90 kN/m^2\nc_sc_d = 1.0\nc_f = c_f,0*ψ_r*ψ_λ', (7.9)'\nA_ref = ℓ*b', (7.10)'\nF_w = c_sc_d*c_f*q_p*A_ref to kN"
+  },
+  {
+   "id": "en1991-1-4-7-7-scherphoekige-doorsnede",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Krachtcoëfficiënt van een scherphoekig profiel (7.11), (7.12)",
+    "en": "Force coefficient of a sharp-edged section (7.11), (7.12)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.7 (7.11), (7.12), figuur 7.25",
+   "uitleg": {
+    "nl": "Voor profielen met scherpe randen is c_f,0 gelijk aan 2,0 (in Nederland voorgeschreven), verminderd met de eindeffectfactor; de referentie-oppervlakte is per richting lengte maal breedte of diepte.",
+    "en": "For sections with sharp edges c_f,0 equals 2.0 (prescribed in the Netherlands), reduced by the end-effect factor; the reference area per direction is length times width or depth."
+   },
+   "code": "c_f,0 = 2.0\nψ_λ = 0.8\nℓ = 6 m\nb = 0.3 m\nd = 0.15 m\nq_p = 0.90 kN/m^2\nc_f = c_f,0*ψ_λ', (7.11)'\nA_ref,x = ℓ*b', (7.12)'\nA_ref,y = ℓ*d', (7.12)'\nF_w,x = c_f*q_p*A_ref,x to kN\nF_w,y = c_f*q_p*A_ref,y to kN"
+  },
+  {
+   "id": "en1991-1-4-7-8-veelhoekige-doorsnede",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Krachtcoëfficiënt van een regelmatige veelhoek (7.13), (7.14)",
+    "en": "Force coefficient of a regular polygon (7.13), (7.14)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.8 (7.13), (7.14), tabel 7.11",
+   "uitleg": {
+    "nl": "Voor een regelmatige veelhoek met vijf of meer zijden komt c_f,0 uit tabel 7.11; de breedte b is de diameter van de omschreven cirkel.",
+    "en": "For a regular polygon with five or more sides c_f,0 comes from table 7.11; the width b is the diameter of the circumscribed circle."
+   },
+   "code": "c_f,0 = 1.30\nψ_λ = 0.85\nℓ = 15 m\nb = 0.5 m\nq_p = 0.90 kN/m^2\nc_f = c_f,0*ψ_λ', (7.13)'\nA_ref = ℓ*b', (7.14)'\nF_w = c_f*q_p*A_ref to kN"
+  },
+  {
+   "id": "en1991-1-4-7-9-1-reynoldsgetal",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Reynoldsgetal van een cilinder (7.15)",
+    "en": "Reynolds number of a cylinder (7.15)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.9.1(1) (7.15), figuur 7.27 opmerking 2",
+   "uitleg": {
+    "nl": "Het reynoldsgetal uit de diameter en de pieksnelheid, die volgt uit de extreme stuwdruk; de kinematische viscositeit van lucht is 15·10⁻⁶ m²/s.",
+    "en": "The Reynolds number from the diameter and the peak velocity, which follows from the peak velocity pressure; the kinematic viscosity of air is 15·10⁻⁶ m²/s."
+   },
+   "code": "b = 0.6 m\nq_p = 0.90 kN/m^2\nρ = 1.25 kg/m^3\nν = 15e-6 m^2/s\nv = sqrt(2*q_p/ρ) to m/s\nRe = b*v/ν', (7.15)'"
+  },
+  {
+   "id": "en1991-1-4-7-9-1-drukcoefficient-cilinder",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Uitwendige drukcoëfficiënt op een cilinder (7.16), (7.17)",
+    "en": "External pressure coefficient on a cylinder (7.16), (7.17)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.9.1 (7.16), (7.17), figuur 7.27, tabel 7.12",
+   "uitleg": {
+    "nl": "De drukcoëfficiënt zonder eindeffecten c_p,0 (figuur 7.27) maal een eindeffectfactor die tussen de hoek van de laagste druk α_min en het loslaatpunt α_A van 1 naar ψ_λ loopt.",
+    "en": "The pressure coefficient without end effects c_p,0 (figure 7.27) times an end-effect factor that runs from 1 to ψ_λ between the angle of minimum pressure α_min and the separation point α_A."
+   },
+   "code": "α = 100 deg\nα_min = 80 deg\nα_A = 120 deg\nψ_λ = 0.7\nc_p,0 = -1.2\nψ_λα = if(α ≤ α_min; 1; if(α < α_A; ψ_λ + (1 - ψ_λ)*cos(π/2*((α - α_min)/(α_A - α_min))); ψ_λ))', (7.17)'\nc_pe = c_p,0*ψ_λα', (7.16)'"
+  },
+  {
+   "id": "en1991-1-4-7-9-2-cilinder",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Krachtcoëfficiënt van een cilinder (7.19), (7.20)",
+    "en": "Force coefficient of a cylinder (7.19), (7.20)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.9.2 (7.19), (7.20), figuur 7.28, tabel 7.13",
+   "uitleg": {
+    "nl": "De basiswaarde c_f,0 wordt in figuur 7.28 afgelezen bij het reynoldsgetal en de equivalente ruwheid k/b (k uit tabel 7.13) en vermenigvuldigd met de eindeffectfactor.",
+    "en": "The basic value c_f,0 is read from figure 7.28 at the Reynolds number and the equivalent roughness k/b (k from table 7.13) and multiplied by the end-effect factor."
+   },
+   "code": "b = 0.6 m\nℓ = 20 m\nk = 0.2 mm\nc_f,0 = 0.75\nψ_λ = 0.8\nq_p = 0.90 kN/m^2\nc_sc_d = 1.0\nk_b = k/b\nc_f = c_f,0*ψ_λ', (7.19)'\nA_ref = ℓ*b', (7.20)'\nF_w = c_sc_d*c_f*q_p*A_ref to kN"
+  },
+  {
+   "id": "en1991-1-4-7-9-3-cilinders-in-rij",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Krachtcoëfficiënt van cilinders in een rij (7.21)",
+    "en": "Force coefficient of cylinders in a row (7.21)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.9.3 (7.21), tabel 7.14",
+   "uitleg": {
+    "nl": "Voor verticale cilinders in een rij wordt de krachtcoëfficiënt vergroot met κ, die afhangt van de hartafstand a gedeeld door de diameter b; geldig voor a/b groter dan 2,5.",
+    "en": "For vertical cylinders in a row the force coefficient is increased by κ, which depends on the spacing a divided by the diameter b; valid for a/b larger than 2.5."
+   },
+   "code": "a = 3 m\nb = 0.6 m\nc_f,0 = 0.75\nψ_λ = 0.8\nκ = if(a/b < 3.5; 1.15; if(a/b < 30; (210 - a/b)/180; 1.00))\nc_f = c_f,0*ψ_λ*κ', (7.21)'\ngeldig = if(a/b > 2.5; 1; 0)"
+  },
+  {
+   "id": "en1991-1-4-7-10-bol",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Windkracht op een bol (7.22), (7.23), (7.24)",
+    "en": "Wind force on a sphere (7.22), (7.23), (7.24)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.10 (7.22), (7.23), (7.24), figuur 7.30",
+   "uitleg": {
+    "nl": "De horizontale krachtcoëfficiënt komt uit figuur 7.30 en wordt 1,6 maal zo groot als de bol dichter dan een halve diameter bij een vlak ligt; dan werkt er ook een verticale kracht met c_f,z = 0,6.",
+    "en": "The horizontal force coefficient comes from figure 7.30 and becomes 1.6 times as large when the sphere is closer than half a diameter to a plane; then a vertical force with c_f,z = 0.6 acts as well."
+   },
+   "code": "b = 3 m\nz_g = 1 m\nc_f,x,0 = 0.3\nq_p = 0.90 kN/m^2\nc_f,x = if(z_g < b/2; 1.6*c_f,x,0; c_f,x,0)\nc_f,z = if(z_g > b/2; 0; 0.60)', (7.22)'\nA_ref = π*b^2/4', (7.23)'\nz_e = z_g + b/2', (7.24)'\nF_x = c_f,x*q_p*A_ref to kN\nF_z = c_f,z*q_p*A_ref to kN"
+  },
+  {
+   "id": "en1991-1-4-7-11-vakwerk",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Windkracht op een vakwerk (7.25), (7.26), (7.27)",
+    "en": "Wind force on a lattice structure (7.25), (7.26), (7.27)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.11 (7.25), (7.26), (7.27), figuren 7.33 tot 7.35",
+   "uitleg": {
+    "nl": "De volheidsgraad is het geprojecteerde oppervlak van staven en knoopplaten gedeeld door het omsloten oppervlak; daarmee wordt c_f,0 afgelezen uit figuur 7.33 tot 7.35, en de kracht werkt op het stavenoppervlak.",
+    "en": "The solidity ratio is the projected area of members and gusset plates divided by the enclosed area; with it c_f,0 is read from figures 7.33 to 7.35, and the force acts on the member area."
+   },
+   "code": "ℓ = 20 m\nd = 2 m\nA_staven = 9.0 m^2\nA_knoopplaten = 0.6 m^2\nc_f,0 = 1.7\nψ_λ = 0.95\nq_p = 0.90 kN/m^2\nA = A_staven + A_knoopplaten\nA_c = d*ℓ\nφ = A/A_c', (7.26)'\nc_f = c_f,0*ψ_λ', (7.25)'\nA_ref = A', (7.27)'\nF_w = c_f*q_p*A_ref to kN"
+  },
+  {
+   "id": "en1991-1-4-7-12-vrije-vlag",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Krachtcoëfficiënt van een vrije vlag (tabel 7.15)",
+    "en": "Force coefficient of a free flag (table 7.15)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.12, tabel 7.15",
+   "uitleg": {
+    "nl": "Voor een vrij wapperende vlag hangt c_f af van de massa per oppervlakte, de hoogte en het oppervlak (h·ℓ voor een rechthoek, de helft voor een driehoek); een vast opgespannen vlag heeft c_f = 1,8.",
+    "en": "For a freely flying flag c_f depends on the mass per area, the height and the area (h·ℓ for a rectangle, half of it for a triangle); a fixed flag has c_f = 1.8."
+   },
+   "code": "h = 2 m\nℓ = 3 m\nm_f = 0.2 kg/m^2\nρ = 1.25 kg/m^3\nq_p = 0.80 kN/m^2\nA_ref = h*ℓ\nc_f = 0.02 + 0.7*m_f/(ρ*h)*(A_ref/h^2)^(-1.25)\nF_w = c_f*q_p*A_ref to kN"
+  },
+  {
+   "id": "en1991-1-4-7-13-slankheid-scherphoekig",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Effectieve slankheid λ voor hoekige doorsneden en vakwerken (tabel 7.16)",
+    "en": "Effective slenderness λ for angular sections and lattices (table 7.16)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.13(2), tabel 7.16 nr. 1 tot 3",
+   "uitleg": {
+    "nl": "Voor veelhoekige, rechthoekige en scherphoekige doorsneden en vakwerken is λ de kleinste van 70 en 2ℓ/b bij ℓ onder 15 m of 1,4ℓ/b bij ℓ vanaf 50 m, met lineaire interpolatie naar ℓ ertussen.",
+    "en": "For polygonal, rectangular and sharp-edged sections and lattices λ is the smaller of 70 and 2ℓ/b for ℓ below 15 m or 1.4ℓ/b for ℓ from 50 m, with linear interpolation on ℓ in between."
+   },
+   "code": "ℓ = 30 m\nb = 1.5 m\nλ_15 = min(2*ℓ/b; 70)\nλ_50 = min(1.4*ℓ/b; 70)\nλ = if(ℓ < 15 m; λ_15; if(ℓ ≥ 50 m; λ_50; λ_15 + (λ_50 - λ_15)*(ℓ - 15 m)/(35 m)))"
+  },
+  {
+   "id": "en1991-1-4-7-13-slankheid-cilinder",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Effectieve slankheid λ voor cilinders (tabel 7.16)",
+    "en": "Effective slenderness λ for cylinders (table 7.16)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.13(2), tabel 7.16 nr. 1 tot 3",
+   "uitleg": {
+    "nl": "Voor cirkelvormige cilinders is λ de kleinste van 70 en ℓ/b bij ℓ onder 15 m of 0,7ℓ/b bij ℓ vanaf 50 m, met lineaire interpolatie naar ℓ ertussen.",
+    "en": "For circular cylinders λ is the smaller of 70 and ℓ/b for ℓ below 15 m or 0.7ℓ/b for ℓ from 50 m, with linear interpolation on ℓ in between."
+   },
+   "code": "ℓ = 30 m\nb = 0.6 m\nλ_15 = min(ℓ/b; 70)\nλ_50 = min(0.7*ℓ/b; 70)\nλ = if(ℓ < 15 m; λ_15; if(ℓ ≥ 50 m; λ_50; λ_15 + (λ_50 - λ_15)*(ℓ - 15 m)/(35 m)))"
+  },
+  {
+   "id": "en1991-1-4-7-13-volheidsgraad",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Volheidsgraad φ voor de eindeffectfactor (7.28)",
+    "en": "Solidity ratio φ for the end-effect factor (7.28)"
+   },
+   "bron": "NEN-EN 1991-1-4 7.13(3) (7.28), figuur 7.36",
+   "uitleg": {
+    "nl": "De som van de geprojecteerde oppervlakken van de elementen gedeeld door het omsloten oppervlak ℓ·b; met φ en λ wordt de eindeffectfactor ψ_λ afgelezen uit figuur 7.36.",
+    "en": "The sum of the projected areas of the members divided by the enclosed area ℓ·b; with φ and λ the end-effect factor ψ_λ is read from figure 7.36."
+   },
+   "code": "A = 9.6 m^2\nℓ = 20 m\nb = 2 m\nA_c = ℓ*b\nφ = A/A_c', (7.28)'"
+  },
+  {
+   "id": "en1991-1-4-8-1-windkracht-met-verkeer",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Windkracht op een brug samen met verkeer (F*_W)",
+    "en": "Wind force on a bridge together with traffic (F*_W)"
+   },
+   "bron": "NEN-EN 1991-1-4 8.1(4), 8.1(5), 8.3.2 (8.2)",
+   "uitleg": {
+    "nl": "Met verkeer als overheersende belasting wordt in Nederland de grootste genomen van ψ_0 maal de windkracht en de kracht bij een basiswindsnelheid van 23 m/s (wegverkeer) of 25 m/s (spoorverkeer); ψ_0 komt uit NEN-EN 1990.",
+    "en": "With traffic as the leading action the Dutch annex takes the larger of ψ_0 times the wind force and the force at a basic wind velocity of 23 m/s (road traffic) or 25 m/s (rail traffic); ψ_0 comes from NEN-EN 1990."
+   },
+   "code": "ρ = 1.25 kg/m^3\nv_b,0 = 27 m/s\nv_b,0,v = 23 m/s\nc_e = 2.34\nc_f,x = 1.3\nA_ref,x = 150 m^2\nψ_0 = 0.3\nC = c_e*c_f,x\nF_Wk = 0.5*ρ*v_b,0^2*C*A_ref,x to kN', (8.2)'\nF_W,v = 0.5*ρ*v_b,0,v^2*C*A_ref,x to kN\nF_W,maatgevend = max(ψ_0*F_Wk; F_W,v)"
+  },
+  {
+   "id": "en1991-1-4-8-3-1-krachtcoefficient-brugdek",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Krachtcoëfficiënt van een brugdek: hellende zijde en dwarshelling",
+    "en": "Force coefficient of a bridge deck: inclined face and transverse slope"
+   },
+   "bron": "NEN-EN 1991-1-4 8.3.1(1) (8.1), 8.3.1(2), 8.3.1(3), figuur 8.3",
+   "uitleg": {
+    "nl": "De basiswaarde c_fx,0 uit figuur 8.3 mag 0,5 % per graad helling van de loefzijde worden verlaagd, tot 30 %; bij een dwarshelling van het dek moet hij in Nederland 3 % per graad worden verhoogd, tot 25 %.",
+    "en": "The basic value c_fx,0 from figure 8.3 may be reduced by 0.5 % per degree of inclination of the windward face, up to 30 %; with a transverse slope of the deck the Dutch annex requires an increase of 3 % per degree, up to 25 %."
+   },
+   "code": "c_fx,0 = 1.3\nα_1 = 20 deg\nβ = 2 deg\nc_f,x,hellend = c_fx,0*(1 - min(0.005*α_1/(1 deg); 0.30))\nc_f,x,dwarshelling = c_fx,0*(1 + min(0.03*β/(1 deg); 0.25))"
+  },
+  {
+   "id": "en1991-1-4-8-3-1-referentieoppervlakte-brugdek",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Referentie-oppervlakte van een brugdek in dwarsrichting (tabel 8.1)",
+    "en": "Reference area of a bridge deck in the transverse direction (table 8.1)"
+   },
+   "bron": "NEN-EN 1991-1-4 8.3.1(4), tabel 8.1, figuur 8.5",
+   "uitleg": {
+    "nl": "Zonder verkeer telt de hoogte van het dek plus 0,3 m voor elke open leuning of open vangrail en de volle hoogte d_1 voor elke dichte leuning of geluidscherm, maal de lengte.",
+    "en": "Without traffic the depth of the deck counts plus 0.3 m for each open parapet or open safety barrier and the full height d_1 for each solid parapet or noise barrier, times the length."
+   },
+   "code": "d = 1.8 m\nL = 40 m\nn_open = 2\nn_dicht = 0\nd_1 = 1.0 m\nd_tot = d + n_open*0.3 m + n_dicht*d_1\nA_ref,x = d_tot*L"
+  },
+  {
+   "id": "en1991-1-4-8-3-2-windkracht-vereenvoudigd",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Windkracht op een brugdek, vereenvoudigde methode (8.2)",
+    "en": "Wind force on a bridge deck, simplified method (8.2)"
+   },
+   "bron": "NEN-EN 1991-1-4 8.3.2(1) (8.2), tabel NB.18 – 8.2",
+   "uitleg": {
+    "nl": "Zonder dynamische berekening volgt de kracht in dwarsrichting uit de basisstuwdruk, de windbelastingsfactor C = c_e·c_f,x en de referentie-oppervlakte; in Nederland mag C ook uit tabel NB.18 – 8.2 komen.",
+    "en": "Without a dynamic analysis the transverse force follows from the basic velocity pressure, the wind load factor C = c_e·c_f,x and the reference area; in the Netherlands C may also be taken from table NB.18 – 8.2."
+   },
+   "code": "ρ = 1.25 kg/m^3\nv_b = 27 m/s\nc_e = 2.34\nc_f,x = 1.3\nA_ref,x = 96 m^2\nC = c_e*c_f,x\nF_W = 0.5*ρ*v_b^2*C*A_ref,x to kN', (8.2)'"
+  },
+  {
+   "id": "en1991-1-4-8-3-3-brugdek-verticaal",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Verticale windkracht op een brugdek (8.3)",
+    "en": "Vertical wind force on a bridge deck (8.3)"
+   },
+   "bron": "NEN-EN 1991-1-4 8.3.3 (8.3), figuur NB.8 – 8.6",
+   "uitleg": {
+    "nl": "De liftkracht werkt naar boven en naar beneden op het oppervlak breedte maal lengte, met c_f,z = ±0,9 of een waarde uit figuur NB.8 – 8.6, en grijpt aan op een kwart van de breedte uit het midden.",
+    "en": "The lift force acts upwards and downwards on the area width times length, with c_f,z = ±0.9 or a value from figure NB.8 – 8.6, and acts at a quarter of the width from the centre."
+   },
+   "code": "b = 12 m\nL = 40 m\nq_p = 1.10 kN/m^2\nc_f,z = 0.9\nA_ref,z = b*L', (8.3)'\nF_z = c_f,z*q_p*A_ref,z to kN\ne = b/4\nM_x = F_z*e to kN*m"
+  },
+  {
+   "id": "en1991-1-4-8-3-4-brugdek-langsrichting",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Windkracht op een brugdek in langsrichting",
+    "en": "Wind force on a bridge deck in the longitudinal direction"
+   },
+   "bron": "NEN-EN 1991-1-4 8.3.4(1)",
+   "uitleg": {
+    "nl": "In Nederland is de kracht in langsrichting 40 % van de kracht in dwarsrichting, voor plaatliggerbruggen en vakwerkbruggen, en treedt hij op samen met een even grote kracht in dwarsrichting.",
+    "en": "In the Netherlands the longitudinal force is 40 % of the transverse force, for plate girder bridges and truss bridges, and it acts together with an equally large transverse force."
+   },
+   "code": "F_w,x = 220 kN\nF_w,y = 0.40*F_w,x"
+  },
+  {
+   "id": "en1991-1-4-a-3-orografiefactor",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Orografiefactor c_o (A.1), (A.2), (A.3)",
+    "en": "Orography factor c_o (A.1), (A.2), (A.3)"
+   },
+   "bron": "NEN-EN 1991-1-4 A.3(3) (A.1), (A.2), (A.3), tabel A.2",
+   "uitleg": {
+    "nl": "De toename van de gemiddelde windsnelheid over een heuvel of klif uit de helling aan loefzijde Φ = H/L_u en de locatiefactor s (figuur A.2 of A.3, of de formules A.4 tot A.13).",
+    "en": "The increase of the mean wind velocity over a hill or cliff from the upwind slope Φ = H/L_u and the location factor s (figure A.2 or A.3, or formulas A.4 to A.13)."
+   },
+   "code": "H = 30 m\nL_u = 200 m\ns_o = 0.48\nΦ = H/L_u\nL_e = if(Φ < 0.3; L_u; H/0.3)\nc_o = if(Φ < 0.05; 1; if(Φ < 0.3; 1 + 2*s_o*Φ; 1 + 0.6*s_o))', (A.1), (A.2), (A.3)'"
+  },
+  {
+   "id": "en1991-1-4-a-3-locatiefactor-loefzijde",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Orografische locatiefactor s aan de loefzijde (A.4), (A.5), (A.6)",
+    "en": "Orographic location factor s on the upwind side (A.4), (A.5), (A.6)"
+   },
+   "bron": "NEN-EN 1991-1-4 A.3(5) a) (A.4), (A.5), (A.6)",
+   "uitleg": {
+    "nl": "Voor een punt vóór de top (X negatief) op hoogte z boven het terrein; geldig voor X/L_u tussen −1,5 en 0 en z/L_e tot 2, daarbuiten is s nul.",
+    "en": "For a point before the crest (X negative) at height z above the terrain; valid for X/L_u between −1.5 and 0 and z/L_e up to 2, outside that s is zero."
+   },
+   "code": "X = -50 m\nz = 10 m\nL_u = 200 m\nL_e = 200 m\nz_r = z/L_e\nA = 0.1552*z_r^4 - 0.8575*z_r^3 + 1.8133*z_r^2 - 1.9115*z_r + 1.0124', (A.5)'\nB = 0.3542*z_r^2 - 1.0577*z_r + 2.6456', (A.6)'\ns_o = if(or(X/L_u < -1.5; z_r > 2); 0; A*exp(B*X/L_u))', (A.4)'"
+  },
+  {
+   "id": "en1991-1-4-a-3-locatiefactor-lijzijde-klif",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Orografische locatiefactor s achter een klif of steil talud (A.7) tot (A.10)",
+    "en": "Orographic location factor s behind a cliff or escarpment (A.7) to (A.10)"
+   },
+   "bron": "NEN-EN 1991-1-4 A.3(5) b) (A.7), (A.8), (A.9), (A.10)",
+   "uitleg": {
+    "nl": "Voor een punt voorbij de rand van een klif; de logaritmen zijn die met grondtal 10. Onder z/L_e = 0,1 geldt de waarde bij 0,1, tussen X/L_e = 0 en 0,1 wordt geïnterpoleerd met de waarde boven de rand, en voorbij X/L_e = 3,5 of z/L_e = 2 is s nul.",
+    "en": "For a point beyond the edge of a cliff; the logarithms are to base 10. Below z/L_e = 0.1 the value at 0.1 applies, between X/L_e = 0 and 0.1 it is interpolated with the value above the edge, and beyond X/L_e = 3.5 or z/L_e = 2 s is zero."
+   },
+   "code": "X = 60 m\nz = 20 m\nL_e = 200 m\nx_r = X/L_e\nz_r = max(z/L_e; 0.1)\nl_z = log10(z_r)\nA = -1.3420*l_z^3 - 0.8222*l_z^2 + 0.4609*l_z - 0.0791', (A.8)'\nB = -1.0196*l_z^3 - 0.8910*l_z^2 + 0.5343*l_z - 0.1156', (A.9)'\nC = 0.8030*l_z^3 + 0.4236*l_z^2 - 0.5738*l_z + 0.1606', (A.10)'\nl_x = log10(max(x_r; 0.1))\ns_1 = A*l_x^2 + B*l_x + C', (A.7)'\ns_0 = 0.1552*z_r^4 - 0.8575*z_r^3 + 1.8133*z_r^2 - 1.9115*z_r + 1.0124', (A.5)'\ns_o = if(or(x_r > 3.5; z/L_e > 2); 0; if(x_r ≥ 0.1; s_1; s_0 + (s_1 - s_0)*x_r/0.1))"
+  },
+  {
+   "id": "en1991-1-4-a-3-locatiefactor-lijzijde-heuvel",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Orografische locatiefactor s achter een heuvel of bergkam (A.11), (A.12), (A.13)",
+    "en": "Orographic location factor s behind a hill or ridge (A.11), (A.12), (A.13)"
+   },
+   "bron": "NEN-EN 1991-1-4 A.3(5) c) (A.11), (A.12), (A.13)",
+   "uitleg": {
+    "nl": "Voor een punt voorbij de top van een heuvel, met de lengte van de helling aan lijzijde L_d; geldig voor X/L_d tot 2 en z/L_e tot 2, daarbuiten is s nul.",
+    "en": "For a point beyond the crest of a hill, with the length of the downwind slope L_d; valid for X/L_d up to 2 and z/L_e up to 2, outside that s is zero."
+   },
+   "code": "X = 100 m\nz = 10 m\nL_d = 200 m\nL_e = 200 m\nz_r = z/L_e\nA = 0.1552*z_r^4 - 0.8575*z_r^3 + 1.8133*z_r^2 - 1.9115*z_r + 1.0124', (A.12)'\nB = -0.3056*z_r^2 + 1.0212*z_r - 1.7637', (A.13)'\ns_o = if(or(X/L_d > 2; z_r > 2); 0; A*exp(B*X/L_d))', (A.11)'"
+  },
+  {
+   "id": "en1991-1-4-a-4-hoog-naburig-gebouw",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Referentiehoogte naast een hoog gebouw (A.14)",
+    "en": "Reference height next to a tall building (A.14)"
+   },
+   "bron": "NEN-EN 1991-1-4 A.4(1) (A.14), figuur A.4",
+   "uitleg": {
+    "nl": "Staat het bouwwerk bij een gebouw dat meer dan twee keer zo hoog is als de omgeving, dan wordt de stuwdruk bepaald op de hoogte z_n als die groter is dan de eigen referentiehoogte (in Nederland normatief).",
+    "en": "When the structure stands near a building more than twice as high as its surroundings, the velocity pressure is taken at the height z_n when that exceeds its own reference height (normative in the Netherlands)."
+   },
+   "code": "h_high = 60 m\nh_ave = 12 m\nd_large = 40 m\nh_low = 15 m\nx = 80 m\nz_e = 15 m\nr = if(h_high ≤ 2*d_large; h_high; 2*d_large)\nz_n = if(x ≤ r; r/2; if(x < 2*r; 0.5*(r - (1 - 2*h_low/r)*(x - r)); h_low))', (A.14)'\nz_e,reken = if(h_high > 2*h_ave; max(z_n; z_e); z_e)"
+  },
+  {
+   "id": "en1991-1-4-b-1-turbulentielengteschaal",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Turbulentielengteschaal L(z) (B.1)",
+    "en": "Turbulent length scale L(z) (B.1)"
+   },
+   "bron": "NEN-EN 1991-1-4 B.1(1) (B.1)",
+   "uitleg": {
+    "nl": "De gemiddelde grootte van een windvlaag op hoogte z, uit de referentielengte 300 m op 200 m hoogte en een exponent die van de ruwheidslengte afhangt; onder z_min geldt de waarde op z_min.",
+    "en": "The mean size of a gust at height z, from the reference length 300 m at 200 m height and an exponent that depends on the roughness length; below z_min the value at z_min applies."
+   },
+   "code": "z = 36 m\nz_0 = 0.2 m\nz_min = 4 m\nz_t = 200 m\nL_t = 300 m\nα = 0.67 + 0.05*ln(z_0/(1 m))\nL = L_t*(max(z; z_min)/z_t)^α', (B.1)'"
+  },
+  {
+   "id": "en1991-1-4-b-1-spectrale-dichtheid",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Dimensieloze spectrale dichtheid S_L (B.2)",
+    "en": "Non-dimensional power spectral density S_L (B.2)"
+   },
+   "bron": "NEN-EN 1991-1-4 B.1(2) (B.2)",
+   "uitleg": {
+    "nl": "De verdeling van de windenergie over de frequenties bij de eigenfrequentie van de constructie, uit de dimensieloze frequentie f_L = n·L/v_m.",
+    "en": "The distribution of the wind energy over the frequencies at the natural frequency of the structure, from the non-dimensional frequency f_L = n·L/v_m."
+   },
+   "code": "n_1,x = 0.77 Hz\nL = 109 m\nv_m = 29.4 m/s\nf_L = n_1,x*L/v_m\nS_L = 6.8*f_L/(1 + 10.2*f_L)^(5/3)', (B.2)'"
+  },
+  {
+   "id": "en1991-1-4-b-2-piekfactor",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Piekfactor k_p en frequentie in een vlaag ν (B.4), (B.5)",
+    "en": "Peak factor k_p and up-crossing frequency ν (B.4), (B.5)"
+   },
+   "bron": "NEN-EN 1991-1-4 B.2(3), B.2(4) (B.4), (B.5)",
+   "uitleg": {
+    "nl": "De verhouding tussen de grootste waarde van de fluctuerende respons en haar standaardafwijking, bij een middelingstijd van 600 s; ν is minstens 0,08 Hz en k_p minstens 3.",
+    "en": "The ratio between the largest value of the fluctuating response and its standard deviation, for an averaging time of 600 s; ν is at least 0.08 Hz and k_p at least 3."
+   },
+   "code": "n_1,x = 0.77 Hz\nB2 = 0.51\nR2 = 0.15\nT = 600 s\nν = max(n_1,x*sqrt(R2/(B2 + R2)); 0.08 Hz)', (B.5)'\nk_p = max(sqrt(2*ln(ν*T)) + 0.6/sqrt(2*ln(ν*T)); 3)', (B.4)'"
+  },
+  {
+   "id": "en1991-1-4-b-2-achtergrondrespons-procedure-1",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Achtergrondresponsfactor B² volgens procedure 1 (B.3)",
+    "en": "Background factor B² by procedure 1 (B.3)"
+   },
+   "bron": "NEN-EN 1991-1-4 B.2(2) (B.3)",
+   "uitleg": {
+    "nl": "De achtergrondrespons uit breedte, hoogte en turbulentielengteschaal op z_s. Let op: in Nederland is dit lid niet van toepassing en geldt (C.1) uit bijlage C.",
+    "en": "The background response from width, height and turbulent length scale at z_s. Note: in the Netherlands this clause does not apply and (C.1) of annex C is used."
+   },
+   "code": "b = 30 m\nh = 60 m\nL = 109 m\nB2 = 1/(1 + 0.9*((b + h)/L)^0.63)', (B.3)'"
+  },
+  {
+   "id": "en1991-1-4-b-2-resonantierespons-procedure-1",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Resonantieresponsfactor R² met aerodynamische admittantie (B.6), (B.7), (B.8)",
+    "en": "Resonance response factor R² with aerodynamic admittance (B.6), (B.7), (B.8)"
+   },
+   "bron": "NEN-EN 1991-1-4 B.2(5), B.2(6) (B.6), (B.7), (B.8)",
+   "uitleg": {
+    "nl": "De resonantierespons uit het logaritmisch decrement, de spectrale dichtheid en de admittantiefuncties voor hoogte en breedte. Let op: in Nederland zijn deze leden niet van toepassing en gelden (C.2) en (C.3).",
+    "en": "The resonance response from the logarithmic decrement, the spectral density and the admittance functions for height and width. Note: in the Netherlands these clauses do not apply and (C.2) and (C.3) are used."
+   },
+   "code": "b = 30 m\nh = 60 m\nL = 109 m\nf_L = 2.85\nS_L = 0.0666\nδ = 0.10\nη_h = 4.6*h/L*f_L\nη_b = 4.6*b/L*f_L\nR_h = 1/η_h - 1/(2*η_h^2)*(1 - exp(-2*η_h))', (B.7)'\nR_b = 1/η_b - 1/(2*η_b^2)*(1 - exp(-2*η_b))', (B.8)'\nR2 = π^2/(2*δ)*S_L*R_h*R_b', (B.6)'"
+  },
+  {
+   "id": "en1991-1-4-b-3-aantal-vlaagbelastingen",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Aantal vlaagbelastingen N_g bij een belastingsniveau (B.9)",
+    "en": "Number of gust loads N_g at a load level (B.9)"
+   },
+   "bron": "NEN-EN 1991-1-4 B.3(1) (B.9), figuur B.3",
+   "uitleg": {
+    "nl": "Het effect ΔS, als percentage van het effect S_k van de wind met een herhalingstijd van 50 jaar, dat in 50 jaar N_g keer wordt bereikt of overschreden; de logaritme heeft grondtal 10.",
+    "en": "The effect ΔS, as a percentage of the effect S_k of the wind with a 50 year return period, that is reached or exceeded N_g times in 50 years; the logarithm is to base 10."
+   },
+   "code": "N_g = 10000\nΔS_Sk = 0.7*log10(N_g)^2 - 17.4*log10(N_g) + 100', (B.9)'"
+  },
+  {
+   "id": "en1991-1-4-b-4-versnelling-procedure-1",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Standaardafwijking van de versnelling volgens procedure 1 (B.10), (B.12)",
+    "en": "Standard deviation of the acceleration by procedure 1 (B.10), (B.12)"
+   },
+   "bron": "NEN-EN 1991-1-4 B.4 (B.10), (B.12)",
+   "uitleg": {
+    "nl": "De versnelling in de windrichting op hoogte z uit de equivalente massa per lengte en de coëfficiënt K_x voor een trillingsvorm (z/h)^ζ op vlak terrein. Let op: in Nederland is B.4 niet van toepassing en geldt (C.4).",
+    "en": "The along-wind acceleration at height z from the equivalent mass per length and the coefficient K_x for a mode shape (z/h)^ζ on flat terrain. Note: in the Netherlands B.4 does not apply and (C.4) is used."
+   },
+   "code": "c_f = 1.3\nρ = 1.25 kg/m^3\nb = 30 m\nh = 60 m\nz = 60 m\nz_s = 36 m\nz_0 = 0.2 m\nI_v = 0.193\nv_m = 22 m/s\nR = 0.39\nm_1,x = 150000 kg/m\nζ = 1.5\nK_x = (2*ζ + 1)*((ζ + 1)*(ln(z_s/z_0) + 0.5) - 1)/((ζ + 1)^2*ln(z_s/z_0))', (B.12)'\nΦ_1,x = (z/h)^ζ\nσ_a,x = c_f*ρ*b*I_v*v_m^2/m_1,x*R*K_x*Φ_1,x to m/s^2', (B.10)'"
+  },
+  {
+   "id": "en1991-1-4-c-2-achtergrondrespons",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Achtergrondresponsfactor B² (C.1)",
+    "en": "Background factor B² (C.1)"
+   },
+   "bron": "NEN-EN 1991-1-4 C.2(2) (C.1)",
+   "uitleg": {
+    "nl": "Het ontbreken van volledige correlatie van de druk over het oppervlak, uit breedte en hoogte ten opzichte van de turbulentielengteschaal op z_s; in Nederland de voorgeschreven formule.",
+    "en": "The lack of full correlation of the pressure over the surface, from width and height relative to the turbulent length scale at z_s; the prescribed formula in the Netherlands."
+   },
+   "code": "b = 30 m\nh = 60 m\nL = 109 m\nB2 = 1/(1 + 3/2*sqrt((b/L)^2 + (h/L)^2 + (b/L*h/L)^2))', (C.1)'"
+  },
+  {
+   "id": "en1991-1-4-c-2-resonantierespons",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Resonantieresponsfactor R² met afmetingsreductie K_s (C.2), (C.3)",
+    "en": "Resonance response factor R² with size reduction K_s (C.2), (C.3)"
+   },
+   "bron": "NEN-EN 1991-1-4 C.2(4), C.2(5) (C.2), (C.3), tabel C.1",
+   "uitleg": {
+    "nl": "De resonantierespons uit het logaritmisch decrement, de spectrale dichtheid en de afmetingsreductie; G_y en G_z volgen uit de trillingsvorm (tabel C.1: uniform 1/2, lineair 3/8, parabolisch 5/18, sinusvormig 4/π²) en de vervalconstanten zijn 11,5.",
+    "en": "The resonance response from the logarithmic decrement, the spectral density and the size reduction; G_y and G_z follow from the mode shape (table C.1: uniform 1/2, linear 3/8, parabolic 5/18, sinusoidal 4/π²) and the decay constants are 11.5."
+   },
+   "code": "b = 30 m\nh = 60 m\nn_1,x = 0.77 Hz\nv_m = 29.4 m/s\nS_L = 0.0666\nδ = 0.10\nG_y = 1/2\nG_z = 3/8\nc_y = 11.5\nc_z = 11.5\nφ_y = c_y*b*n_1,x/v_m\nφ_z = c_z*h*n_1,x/v_m\nK_s = 1/(1 + sqrt((G_y*φ_y)^2 + (G_z*φ_z)^2 + (2/π*G_y*φ_y*G_z*φ_z)^2))', (C.3)'\nR2 = π^2/(2*δ)*S_L*K_s', (C.2)'"
+  },
+  {
+   "id": "en1991-1-4-c-bouwwerkfactor-volledig",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Bouwwerkfactor c_s·c_d van een gebouw, volledige berekening (bijlage C)",
+    "en": "Structural factor c_s·c_d of a building, full calculation (annex C)"
+   },
+   "bron": "NEN-EN 1991-1-4 6.3.1 (6.1), B.1 (B.1), (B.2), B.2 (B.4), (B.5), C.2 (C.1), (C.2), (C.3), F.2 (F.2)",
+   "uitleg": {
+    "nl": "De hele keten voor een gebouw zoals in Nederland voorgeschreven: windsnelheid en turbulentie op z_s, lengteschaal, spectrum, B² en R² volgens bijlage C, piekfactor en c_s·c_d met ondergrens 0,85. z_0 en z_min komen uit tabel NB.3 – 4.1.",
+    "en": "The whole chain for a building as prescribed in the Netherlands: wind velocity and turbulence at z_s, length scale, spectrum, B² and R² by annex C, peak factor and c_s·c_d with lower limit 0.85. z_0 and z_min come from table NB.3 – 4.1."
+   },
+   "code": "h = 60 m\nb = 30 m\nv_b = 27 m/s\nz_0 = 0.2 m\nz_min = 4 m\nc_o = 1.0\nk_I = 1.0\nδ = 0.10\nG_y = 1/2\nG_z = 3/8\nn_1,x = 46 Hz/(h/(1 m))', (F.2)'\nz_s = max(0.6*h; z_min)\nk_r = 0.19*(z_0/(0.05 m))^0.07', (4.5)'\nv_m = k_r*ln(z_s/z_0)*c_o*v_b', (4.3), (4.4)'\nI_v = k_I/(c_o*ln(z_s/z_0))', (4.7)'\nα = 0.67 + 0.05*ln(z_0/(1 m))\nL = 300 m*(z_s/(200 m))^α', (B.1)'\nf_L = n_1,x*L/v_m\nS_L = 6.8*f_L/(1 + 10.2*f_L)^(5/3)', (B.2)'\nB2 = 1/(1 + 3/2*sqrt((b/L)^2 + (h/L)^2 + (b/L*h/L)^2))', (C.1)'\nφ_y = 11.5*b*n_1,x/v_m\nφ_z = 11.5*h*n_1,x/v_m\nK_s = 1/(1 + sqrt((G_y*φ_y)^2 + (G_z*φ_z)^2 + (2/π*G_y*φ_y*G_z*φ_z)^2))', (C.3)'\nR2 = π^2/(2*δ)*S_L*K_s', (C.2)'\nν = max(n_1,x*sqrt(R2/(B2 + R2)); 0.08 Hz)', (B.5)'\nk_p = max(sqrt(2*ln(ν*600 s)) + 0.6/sqrt(2*ln(ν*600 s)); 3)', (B.4)'\nc_sc_d = max((1 + 2*k_p*I_v*sqrt(B2 + R2))/(1 + 7*I_v); 0.85)', (6.1)'"
+  },
+  {
+   "id": "en1991-1-4-c-4-versnelling",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Versnelling in de windrichting (C.4)",
+    "en": "Along-wind acceleration (C.4)"
+   },
+   "bron": "NEN-EN 1991-1-4 C.4(2), C.4(3) (C.4), tabel C.1",
+   "uitleg": {
+    "nl": "De standaardafwijking van de versnelling uit de referentiemassa per oppervlakte en de constanten K_y en K_z van de trillingsvorm (tabel C.1); de piekwaarde volgt met de piekfactor bij ν gelijk aan de eigenfrequentie. In Nederland de voorgeschreven methode.",
+    "en": "The standard deviation of the acceleration from the reference mass per area and the constants K_y and K_z of the mode shape (table C.1); the peak value follows with the peak factor at ν equal to the natural frequency. The prescribed method in the Netherlands."
+   },
+   "code": "c_f = 1.3\nρ = 1.25 kg/m^3\nI_v = 0.193\nv_m = 22 m/s\nR = 0.39\nK_y = 1\nK_z = 3/2\nΦ = 1.0\nΦ_max = 1.0\nμ_ref = 5000 kg/m^2\nn_1,x = 0.77 Hz\nσ_a,x = c_f*ρ*I_v*v_m^2*R*K_y*K_z*Φ/(μ_ref*Φ_max) to m/s^2', (C.4)'\nk_p = max(sqrt(2*ln(n_1,x*600 s)) + 0.6/sqrt(2*ln(n_1,x*600 s)); 3)', (B.4)'\na_max = k_p*σ_a,x"
+  },
+  {
+   "id": "en1991-1-4-e-1-kritische-windsnelheid",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Kritische windsnelheid voor wervelvorming (E.1), (E.2)",
+    "en": "Critical wind velocity for vortex shedding (E.1), (E.2)"
+   },
+   "bron": "NEN-EN 1991-1-4 E.1.2(2) (E.1), E.1.3.1(1) (E.2), tabel E.1",
+   "uitleg": {
+    "nl": "De windsnelheid waarbij de wervelfrequentie gelijk is aan de eigenfrequentie dwars op de wind; wervelvorming hoeft niet te worden onderzocht als die snelheid groter is dan 1,25 maal de gemiddelde windsnelheid. St komt uit tabel E.1.",
+    "en": "The wind velocity at which the shedding frequency equals the cross-wind natural frequency; vortex shedding need not be examined when that velocity exceeds 1.25 times the mean wind velocity. St comes from table E.1."
+   },
+   "code": "b = 2.0 m\nn_i,y = 0.6 Hz\nSt = 0.18\nv_m = 30 m/s\nv_crit = b*n_i,y/St to m/s', (E.2)'\nonderzoeken = if(v_crit > 1.25*v_m; 0; 1)', (E.1)'"
+  },
+  {
+   "id": "en1991-1-4-e-1-kritische-windsnelheid-ovaliseren",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Kritische windsnelheid voor ovaliseren van een schaal (E.3)",
+    "en": "Critical wind velocity for ovalling of a shell (E.3)"
+   },
+   "bron": "NEN-EN 1991-1-4 E.1.3.1(2) (E.3)",
+   "uitleg": {
+    "nl": "Bij een cilindrische schaal treedt ovaliseren op als de wervelfrequentie de helft is van de eigenfrequentie van de ovaliserende trilling.",
+    "en": "A cylindrical shell ovals when the shedding frequency is half the natural frequency of the ovalling vibration."
+   },
+   "code": "b = 2.0 m\nn_i,0 = 5.3 Hz\nSt = 0.18\nv_crit = b*n_i,0/(2*St) to m/s', (E.3)'"
+  },
+  {
+   "id": "en1991-1-4-e-1-scrutongetal",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Scrutongetal Sc (E.4)",
+    "en": "Scruton number Sc (E.4)"
+   },
+   "bron": "NEN-EN 1991-1-4 E.1.3.3 (E.4)",
+   "uitleg": {
+    "nl": "De gevoeligheid voor trillingen uit de constructieve demping en de verhouding tussen de massa van de constructie en die van de lucht; ρ = 1,25 kg/m³.",
+    "en": "The susceptibility to vibrations from the structural damping and the ratio between the mass of the structure and that of the air; ρ = 1.25 kg/m³."
+   },
+   "code": "δ_s = 0.012\nm_i,e = 600 kg/m\nρ = 1.25 kg/m^3\nb = 2.0 m\nSc = 2*δ_s*m_i,e/(ρ*b^2)', (E.4)'"
+  },
+  {
+   "id": "en1991-1-4-e-1-reynoldsgetal-kritisch",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Reynoldsgetal bij de kritische windsnelheid (E.5)",
+    "en": "Reynolds number at the critical wind velocity (E.5)"
+   },
+   "bron": "NEN-EN 1991-1-4 E.1.3.4 (E.5)",
+   "uitleg": {
+    "nl": "Het reynoldsgetal van een cilinder bij de kritische windsnelheid, nodig voor de laterale krachtcoëfficiënt uit figuur E.2.",
+    "en": "The Reynolds number of a cylinder at the critical wind velocity, needed for the lateral force coefficient from figure E.2."
+   },
+   "code": "b = 2.0 m\nv_crit = 6.67 m/s\nν = 15e-6 m^2/s\nRe = b*v_crit/ν', (E.5)'"
+  },
+  {
+   "id": "en1991-1-4-e-1-4-traagheidskracht",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Traagheidskracht per lengte door wervelvorming (E.6)",
+    "en": "Inertia force per length from vortex shedding (E.6)"
+   },
+   "bron": "NEN-EN 1991-1-4 E.1.4 (E.6)",
+   "uitleg": {
+    "nl": "De belasting dwars op de wind op een plaats langs de constructie, uit de trillende massa, de eigenfrequentie, de trillingsvorm en de grootste uitwijking.",
+    "en": "The cross-wind load at a position along the structure, from the vibrating mass, the natural frequency, the mode shape and the largest displacement."
+   },
+   "code": "m_s = 600 kg/m\nn_i,y = 0.6 Hz\nΦ_i,y = 1.0\ny_F,max = 0.27 m\nF_w = m_s*(2*π*n_i,y)^2*Φ_i,y*y_F,max to kN/m', (E.6)'"
+  },
+  {
+   "id": "en1991-1-4-e-1-5-2-uitwijking-methode-1",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Grootste uitwijking door wervelvorming, methode 1 (E.7)",
+    "en": "Largest displacement from vortex shedding, method 1 (E.7)"
+   },
+   "bron": "NEN-EN 1991-1-4 E.1.5.2.1 (E.7), tabellen E.2 tot E.5",
+   "uitleg": {
+    "nl": "De uitwijking dwars op de wind uit het strouhalgetal, het scrutongetal, de trillingsvormfactor K, de correlatielengtefactor K_W en de laterale krachtcoëfficiënt; in Nederland de methode voor vermoeiing en bruikbaarheid.",
+    "en": "The cross-wind displacement from the Strouhal number, the Scruton number, the mode shape factor K, the correlation length factor K_W and the lateral force coefficient; in the Netherlands the method for fatigue and serviceability."
+   },
+   "code": "b = 2.0 m\nSt = 0.18\nSc = 2.88\nK = 0.13\nK_W = 0.488\nc_lat = 0.2\ny_F,max = b/(St^2*Sc)*K*K_W*c_lat', (E.7)'"
+  },
+  {
+   "id": "en1991-1-4-e-1-5-2-laterale-krachtcoefficient",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Laterale krachtcoëfficiënt c_lat (tabel E.3)",
+    "en": "Lateral force coefficient c_lat (table E.3)"
+   },
+   "bron": "NEN-EN 1991-1-4 E.1.5.2.2(2), tabel E.3",
+   "uitleg": {
+    "nl": "De basiswaarde c_lat,0 (tabel E.2 of figuur E.2) geldt tot een verhouding van kritische en gemiddelde windsnelheid van 0,83, loopt daarna lineair af en is nul vanaf 1,25.",
+    "en": "The basic value c_lat,0 (table E.2 or figure E.2) applies up to a ratio of critical to mean wind velocity of 0.83, then decreases linearly and is zero from 1.25."
+   },
+   "code": "c_lat,0 = 0.2\nv_crit = 6.67 m/s\nv_m,Lj = 30 m/s\nr_v = v_crit/v_m,Lj\nc_lat = if(r_v ≤ 0.83; c_lat,0; if(r_v < 1.25; (3 - 2.4*r_v)*c_lat,0; 0))"
+  },
+  {
+   "id": "en1991-1-4-e-1-5-2-correlatielengte",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Effectieve correlatielengte L_j (tabel E.4)",
+    "en": "Effective correlation length L_j (table E.4)"
+   },
+   "bron": "NEN-EN 1991-1-4 E.1.5.2.3, tabel E.4",
+   "uitleg": {
+    "nl": "De correlatielengte is 6 maal de breedte bij kleine uitwijkingen en groeit met de uitwijking tot 12 maal de breedte; uitwijking en correlatielengte worden samen iteratief bepaald.",
+    "en": "The correlation length is 6 times the width for small displacements and grows with the displacement up to 12 times the width; displacement and correlation length are found together by iteration."
+   },
+   "code": "b = 2.0 m\ny_F = 0.27 m\nL_j = b*if(y_F/b < 0.1; 6; if(y_F/b ≤ 0.6; 4.8 + 12*y_F/b; 12))"
+  },
+  {
+   "id": "en1991-1-4-e-1-5-2-correlatielengtefactor",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Correlatielengtefactor K_W voor eenvoudige constructies (tabel E.5)",
+    "en": "Correlation length factor K_W for simple structures (table E.5)"
+   },
+   "bron": "NEN-EN 1991-1-4 E.1.5.2.4(2), tabel E.5",
+   "uitleg": {
+    "nl": "Benaderingen voor de eerste trillingsvorm met λ = ℓ/b: een uitkraging (K = 0,13), een ligger op twee steunpunten (K = 0,10) en een tweezijdig ingeklemde ligger (K = 0,11); K_W is hoogstens 0,6.",
+    "en": "Approximations for the first mode with λ = ℓ/b: a cantilever (K = 0.13), a simply supported beam (K = 0.10) and a beam clamped at both ends (K = 0.11); K_W is at most 0.6."
+   },
+   "code": "b = 2.0 m\nℓ = 60 m\nL_j = 12 m\nλ = ℓ/b\nr_L = L_j/b/λ\nK_W,uitkraging = min(3*r_L*(1 - r_L + 1/3*r_L^2); 0.6)\nK_W,scharnierend = min(cos(π/2*(1 - r_L)); 0.6)\nK_W,ingeklemd = min(r_L + 1/π*sin(π*(1 - r_L)); 0.6)"
+  },
+  {
+   "id": "en1991-1-4-e-1-5-2-aantal-spanningscycli",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Aantal spanningscycli door wervelvorming (E.10)",
+    "en": "Number of stress cycles from vortex shedding (E.10)"
+   },
+   "bron": "NEN-EN 1991-1-4 E.1.5.2.6 (E.10)",
+   "uitleg": {
+    "nl": "Het aantal wisselingen over de levensduur, met v_0 gelijk aan 20 % van de gemiddelde windsnelheid en een bandbreedtefactor ε_0 van 0,3 (0,15 bij methode 2); minstens 10⁴.",
+    "en": "The number of cycles over the service life, with v_0 equal to 20 % of the mean wind velocity and a bandwidth factor ε_0 of 0.3 (0.15 with method 2); at least 10⁴."
+   },
+   "code": "t_jaar = 50\nn_y = 0.6 Hz\nε_0 = 0.3\nv_crit = 6.67 m/s\nv_m = 30 m/s\nT = 3.2e7 s*t_jaar\nv_0 = 0.2*v_m\nN_cycli = max(2*T*n_y*ε_0*(v_crit/v_0)^2*exp(-(v_crit/v_0)^2); 1e4)', (E.10)'"
+  },
+  {
+   "id": "en1991-1-4-e-1-5-2-cilinders-in-rij",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Wervelvorming bij cilinders in een rij of groep (E.11), (E.12)",
+    "en": "Vortex shedding of cylinders in a row or group (E.11), (E.12)"
+   },
+   "bron": "NEN-EN 1991-1-4 E.1.5.2.7 (E.11), (E.12), tabel E.8",
+   "uitleg": {
+    "nl": "Voor vrijstaande cilinders op een rij wordt c_lat tot a/b = 10 anderhalf keer zo groot (lineair terug naar 1 bij a/b = 15) en hangt het strouhalgetal van a/b af; voor gekoppelde cilinders met a/b tot 3 geldt de interferentiefactor K_iv uit tabel E.8.",
+    "en": "For free-standing cylinders in a row c_lat becomes one and a half times as large up to a/b = 10 (linearly back to 1 at a/b = 15) and the Strouhal number depends on a/b; for coupled cylinders with a/b up to 3 the interference factor K_iv from table E.8 applies."
+   },
+   "code": "a = 6 m\nb = 2.0 m\nc_lat,enkel = 0.2\nK_iv = 1.5\nr_a = a/b\nc_lat,vrij = c_lat,enkel*if(r_a ≤ 10; 1.5; if(r_a < 15; 1.5 - 0.5*(r_a - 10)/5; 1))', (E.11)'\nSt = if(r_a ≤ 9; 0.1 + 0.085*log10(r_a); 0.18)', (E.11)'\nc_lat,gekoppeld = K_iv*c_lat,enkel', (E.12)'"
+  },
+  {
+   "id": "en1991-1-4-e-1-5-3-uitwijking-methode-2",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Grootste uitwijking door wervelvorming, methode 2 (E.13) tot (E.17)",
+    "en": "Largest displacement from vortex shedding, method 2 (E.13) to (E.17)"
+   },
+   "bron": "NEN-EN 1991-1-4 E.1.5.3 (E.13), (E.15), (E.16), (E.17), tabel E.6",
+   "uitleg": {
+    "nl": "Voor uitkragende constructies zoals schoorstenen: de standaardafwijking van de uitwijking uit de constanten C_c, K_a en a_L (tabel E.6) en de piekfactor; in Nederland de methode voor de uiterste grenstoestand.",
+    "en": "For cantilevered structures such as chimneys: the standard deviation of the displacement from the constants C_c, K_a and a_L (table E.6) and the peak factor; in the Netherlands the method for the ultimate limit state."
+   },
+   "code": "b = 2.0 m\nh = 60 m\nSt = 0.18\nSc = 2.88\nm_e = 600 kg/m\nρ = 1.25 kg/m^3\nC_c = 0.009\nK_a = 0.92\na_L = 0.4\nc_1 = a_L^2/2*(1 - Sc/(4*π*K_a))', (E.16)'\nc_2 = ρ*b^2/m_e*a_L^2/K_a*C_c^2/St^4*b/h', (E.16)'\nσ_y = b*sqrt(c_1 + sqrt(c_1^2 + c_2))', (E.15)'\nk_p = sqrt(2)*(1 + 1.2*atan(0.75*(Sc/(4*π*K_a))^4))', (E.17)'\ny_max = σ_y*k_p', (E.13)'"
+  },
+  {
+   "id": "en1991-1-4-e-2-galloping",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Beginwindsnelheid voor galloping (E.18), (E.19), (E.20)",
+    "en": "Onset wind velocity of galloping (E.18), (E.19), (E.20)"
+   },
+   "bron": "NEN-EN 1991-1-4 E.2.2 (E.18), (E.19), (E.20), E.2.3 (E.21), (E.22), tabellen E.7 en E.8",
+   "uitleg": {
+    "nl": "De windsnelheid waarbij galloping begint moet groter zijn dan 1,25 maal de gemiddelde windsnelheid; ligt hij tussen 0,7 en 1,5 maal de kritische snelheid voor wervelvorming, dan kan er wisselwerking zijn. a_G komt uit tabel E.7, voor gekoppelde cilinders gelden Sc, a_G en b uit tabel E.8.",
+    "en": "The wind velocity at which galloping starts must exceed 1.25 times the mean wind velocity; when it lies between 0.7 and 1.5 times the critical velocity for vortex shedding, interaction may occur. a_G comes from table E.7, for coupled cylinders Sc, a_G and b from table E.8 apply."
+   },
+   "code": "Sc = 60\na_G = 2.0\nn_1,y = 1.5 Hz\nb = 0.5 m\nv_m = 28 m/s\nv_crit = 6.25 m/s\nv_CG = 2*Sc/a_G*n_1,y*b to m/s', (E.18)'\nUC = 1.25*v_m/v_CG', (E.19)'\nr_v = v_CG/v_crit\nwisselwerking = if(and(r_v > 0.7; r_v < 1.5); 1; 0)', (E.20)'"
+  },
+  {
+   "id": "en1991-1-4-e-3-interferentiegalloping",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Beginwindsnelheid voor interferentiegalloping (E.23)",
+    "en": "Onset wind velocity of interference galloping (E.23)"
+   },
+   "bron": "NEN-EN 1991-1-4 E.3(2) (E.23)",
+   "uitleg": {
+    "nl": "Voor twee of meer vrijstaande cilinders dicht bij elkaar (a/b kleiner dan 3), met de stabiliteitsparameter a_IG = 3,0.",
+    "en": "For two or more free-standing cylinders close together (a/b smaller than 3), with the stability parameter a_IG = 3.0."
+   },
+   "code": "a = 4 m\nb = 2.0 m\nSc = 10\na_IG = 3.0\nn_1,y = 0.6 Hz\nv_CIG = 3.5*n_1,y*b*sqrt(a/b*Sc/a_IG) to m/s', (E.23)'\ngeldig = if(a/b < 3; 1; 0)"
+  },
+  {
+   "id": "en1991-1-4-e-4-divergentie",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Kritische windsnelheid voor divergentie (E.24), (E.25), (E.26)",
+    "en": "Critical wind velocity for divergence (E.24), (E.25), (E.26)"
+   },
+   "bron": "NEN-EN 1991-1-4 E.4.3 (E.24), (E.25), (E.26), figuur E.6",
+   "uitleg": {
+    "nl": "Voor plaatvormige constructies: de divergentiesnelheid uit de torsiestijfheid per lengte en de verandering van de momentcoëfficiënt met de rotatie (figuur E.6); hij moet groter zijn dan twee maal de gemiddelde windsnelheid.",
+    "en": "For plate-like structures: the divergence velocity from the torsional stiffness per length and the rate of change of the moment coefficient with rotation (figure E.6); it must exceed twice the mean wind velocity."
+   },
+   "code": "k_Θ = 2000 kN\nρ = 1.25 kg/m^3\nd = 10 m\ndc_M = 1.2\nv_m = 30 m/s\nv_div = sqrt(2*k_Θ/(ρ*d^2*dc_M)) to m/s', (E.24)'\nUC = 2*v_m/v_div', (E.26)'\nM = 40 kN\nc_M = M/(0.5*ρ*v_m^2*d^2)', (E.25)'"
+  },
+  {
+   "id": "en1991-1-4-f-2-eigenfrequentie-uit-doorbuiging",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Eigenfrequentie uit de doorbuiging onder eigen gewicht (F.1)",
+    "en": "Natural frequency from the deflection under self-weight (F.1)"
+   },
+   "bron": "NEN-EN 1991-1-4 F.2(1) (F.1)",
+   "uitleg": {
+    "nl": "Voor een uitkraging met een massa aan de top: de eerste buigfrequentie uit de grootste verplaatsing wanneer het eigen gewicht in de trillingsrichting werkt.",
+    "en": "For a cantilever with a mass at the top: the first bending frequency from the largest displacement when the self-weight acts in the direction of vibration."
+   },
+   "code": "g = 9.81 m/s^2\nx_1 = 20 mm\nn_1 = 1/(2*π)*sqrt(g/x_1) to Hz', (F.1)'"
+  },
+  {
+   "id": "en1991-1-4-f-2-eigenfrequentie-gebouw",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Eigenfrequentie van een gebouw met meer verdiepingen (F.2)",
+    "en": "Natural frequency of a multi-storey building (F.2)"
+   },
+   "bron": "NEN-EN 1991-1-4 F.2(2) (F.2)",
+   "uitleg": {
+    "nl": "Schatting van de eerste buigfrequentie in Hz uit de hoogte in meters, bedoeld voor gebouwen hoger dan 50 m.",
+    "en": "Estimate of the first bending frequency in Hz from the height in metres, meant for buildings higher than 50 m."
+   },
+   "code": "h = 60 m\nn_1 = 46 Hz/(h/(1 m))', (F.2)'"
+  },
+  {
+   "id": "en1991-1-4-f-2-eigenfrequentie-schoorsteen",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Eigenfrequentie van een schoorsteen (F.3), (F.4)",
+    "en": "Natural frequency of a chimney (F.3), (F.4)"
+   },
+   "bron": "NEN-EN 1991-1-4 F.2(3) (F.3), (F.4), figuur F.1",
+   "uitleg": {
+    "nl": "Schatting uit de diameter aan de top, de effectieve hoogte en de verhouding tussen het dragende en het totale gewicht; ε_1 is 1000 voor staal en 700 voor beton en metselwerk (met maten in meters).",
+    "en": "Estimate from the diameter at the top, the effective height and the ratio between the structural and the total weight; ε_1 is 1000 for steel and 700 for concrete and masonry (with dimensions in metres)."
+   },
+   "code": "b = 2.0 m\nh_1 = 60 m\nh_2 = 0 m\nW_s = 350 kN\nW_t = 350 kN\nε_1 = 1000 m/s\nh_eff = h_1 + h_2/3', (F.4)'\nn_1 = ε_1*b/h_eff^2*sqrt(W_s/W_t) to Hz', (F.3)'"
+  },
+  {
+   "id": "en1991-1-4-f-2-eigenfrequentie-ovaliseren",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Eigenfrequentie voor ovaliseren van een cilindrische schaal (F.5)",
+    "en": "Ovalling frequency of a cylindrical shell (F.5)"
+   },
+   "bron": "NEN-EN 1991-1-4 F.2(4) (F.5)",
+   "uitleg": {
+    "nl": "De laagste eigenfrequentie van een lange cilindrische schaal zonder verstijvingsringen, uit wanddikte, elasticiteitsmodulus, massa per oppervlakte en diameter.",
+    "en": "The lowest natural frequency of a long cylindrical shell without stiffening rings, from wall thickness, modulus of elasticity, mass per area and diameter."
+   },
+   "code": "t = 8 mm\nE = 210000 MPa\nν = 0.3\nμ_s = 62.8 kg/m^2\nb = 2.0 m\nn_1,0 = 0.492*sqrt(t^3*E/(μ_s*(1 - ν^2)*b^4)) to Hz', (F.5)'"
+  },
+  {
+   "id": "en1991-1-4-f-2-eigenfrequentie-brug",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Verticale buigfrequentie van een plaat- of kokerbrug (F.6)",
+    "en": "Vertical bending frequency of a plate or box girder bridge (F.6)"
+   },
+   "bron": "NEN-EN 1991-1-4 F.2(5) (F.6), figuur F.2",
+   "uitleg": {
+    "nl": "Uit de grootste overspanning, de buigstijfheid en de massa per lengte; K is π voor een enkele overspanning op twee steunpunten, 3,9 voor een uitkraging met steunpunt, 4,7 bij twee inklemmingen en komt anders uit figuur F.2.",
+    "en": "From the largest span, the bending stiffness and the mass per length; K is π for a single simply supported span, 3.9 for a propped cantilever, 4.7 with two fixed ends and otherwise comes from figure F.2."
+   },
+   "code": "K = 3.1416\nL = 40 m\nE = 35000 MPa\nI_b = 2.0 m^4\nm_l = 20000 kg/m\nn_1,B = K^2/(2*π*L^2)*sqrt(E*I_b/m_l) to Hz', (F.6)'"
+  },
+  {
+   "id": "en1991-1-4-f-2-torsieconstante-koker",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Torsieconstante van een koker (F.12)",
+    "en": "Torsion constant of a box (F.12)"
+   },
+   "bron": "NEN-EN 1991-1-4 F.2(7) (F.12)",
+   "uitleg": {
+    "nl": "De torsieconstante van één koker uit het ingesloten oppervlak en de som van lengte gedeeld door dikte van de wanden langs de omtrek.",
+    "en": "The torsion constant of a single box from the enclosed area and the sum of length divided by thickness of the walls along the perimeter."
+   },
+   "code": "b_k = 4.0 m\nh_k = 2.0 m\nt_boven = 250 mm\nt_onder = 200 mm\nt_lijf = 400 mm\nA_j = b_k*h_k\nsom_s_t = b_k/t_boven + b_k/t_onder + 2*h_k/t_lijf\nJ_j = 4*A_j^2/som_s_t to m^4', (F.12)'"
+  },
+  {
+   "id": "en1991-1-4-f-3-trillingsvorm",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Fundamentele trillingsvorm (F.13), tabel F.1",
+    "en": "Fundamental mode shape (F.13), table F.1"
+   },
+   "bron": "NEN-EN 1991-1-4 F.3 (F.13), tabel F.1",
+   "uitleg": {
+    "nl": "Voor gebouwen, torens en schoorstenen een machtsfunctie van de hoogte (ζ van 0,6 voor slanke raamwerken tot 2,5 voor stalen vakwerktorens); voor liggers een sinus bij twee steunpunten en een cosinusvorm bij twee inklemmingen.",
+    "en": "For buildings, towers and chimneys a power function of the height (ζ from 0.6 for slender frames to 2.5 for steel lattice towers); for beams a sine with two supports and a cosine shape with two fixed ends."
+   },
+   "code": "z = 40 m\nh = 60 m\nζ = 1.5\nx = 5 m\nℓ = 20 m\nΦ_1 = (z/h)^ζ', (F.13)'\nΦ_1,scharnierend = sin(π*x/ℓ)\nΦ_1,ingeklemd = 0.5*(1 - cos(2*π*x/ℓ))"
+  },
+  {
+   "id": "en1991-1-4-f-5-demping",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Logaritmisch decrement van de demping (F.15), (F.16), (F.18)",
+    "en": "Logarithmic decrement of damping (F.15), (F.16), (F.18)"
+   },
+   "bron": "NEN-EN 1991-1-4 F.5 (F.15), (F.16), (F.18), tabel F.2",
+   "uitleg": {
+    "nl": "De som van constructieve demping (tabel F.2), aerodynamische demping en demping door bijzondere voorzieningen; de aerodynamische demping volgt uit de equivalente massa per oppervlakte, of per lengte als de trillingsvorm over de breedte constant is.",
+    "en": "The sum of structural damping (table F.2), aerodynamic damping and damping from special devices; the aerodynamic damping follows from the equivalent mass per area, or per length when the mode shape is constant over the width."
+   },
+   "code": "δ_s = 0.05\nδ_d = 0\nc_f = 1.3\nρ = 1.25 kg/m^3\nb = 30 m\nv_m = 29.4 m/s\nn_1 = 0.77 Hz\nμ_e = 5000 kg/m^2\nm_e = 150000 kg/m\nδ_a = c_f*ρ*v_m/(2*n_1*μ_e)', (F.16)'\nδ_a,lengte = c_f*ρ*b*v_m/(2*n_1*m_e)', (F.18)'\nδ = δ_s + δ_a + δ_d', (F.15)'"
+  },
+  {
+   "id": "en1991-1-4-nb-a-luchtdoorlatendheid",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Luchtdoorlatendheid van een laag (bijlage NB.A)",
+    "en": "Air permeability of a layer (annex NB.A)"
+   },
+   "bron": "NEN-EN 1991-1-4 bijlage NB.A",
+   "uitleg": {
+    "nl": "Nederlandse bijlage: de luchtdoorlatendheid is de equivalente oppervlakte gedeeld door de oppervlakte, met de gemeten luchtdoorlatendheidscoëfficiënt C in dm³/(s·Paⁿ) en de stromingsexponent n uit twee punten van de gemeten kromme (drukverschil in Pa, volumestroom in dm³/s).",
+    "en": "Dutch annex: the air permeability is the equivalent area divided by the area, with the measured air permeability coefficient C in dm³/(s·Paⁿ) and the flow exponent n from two points of the measured curve (pressure difference in Pa, volume flow in dm³/s)."
+   },
+   "code": "A = 10 m^2\nC = 12\nρ = 1.25\np_1 = 10\nq_1 = 50\np_2 = 100\nq_2 = 220\nn = (log10(q_2) - log10(q_1))/(log10(p_2) - log10(p_1))\nA_eq = C*ρ^0.5/(1000*2^n)*1 m^2\nμ_l = A_eq/A"
+  }
+ ]
+}

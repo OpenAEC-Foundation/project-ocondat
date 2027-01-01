@@ -1,0 +1,480 @@
+{
+ "formulas": [
+  {
+   "id": "en1991-1-2-3-1-nettowarmtestroom",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Nettowarmtestroomdichtheid op een oppervlak",
+    "en": "Net heat flux to a surface"
+   },
+   "bron": "NEN-EN 1991-1-2 3.1 (3.1), (3.2), (3.3)",
+   "uitleg": {
+    "nl": "Som van convectie en straling op het oppervlak, met temperaturen als getal in °C; Θ_r mag gelijk aan Θ_g zijn bij een element dat rondom in brand staat, en α_c volgt uit 3.2 of 3.3 (25, 35 of 50 W/m²K).",
+    "en": "Sum of convection and radiation to the surface, with temperatures as numbers in °C; Θ_r may equal Θ_g for a member fully engulfed in fire, and α_c follows from 3.2 or 3.3 (25, 35 or 50 W/m²K)."
+   },
+   "code": "Θ_g = 842\nΘ_r = 842\nΘ_m = 500\nα_c = 25 W/(m^2*K)\nΦ = 1.0\nε_m = 0.8\nε_f = 1.0\nσ_SB = 5.67*10^(-8) W/(m^2*K^4)\nh_net,c = α_c*(Θ_g - Θ_m)*1 K to kW/m^2', (3.2)'\nh_net,r = Φ*ε_m*ε_f*σ_SB*((Θ_r + 273)^4 - (Θ_m + 273)^4)*1 K^4 to kW/m^2', (3.3)'\nh_net = h_net,c + h_net,r', (3.1)'"
+  },
+  {
+   "id": "en1991-1-2-3-2-1-standaardbrandkromme",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Standaardbrandkromme",
+    "en": "Standard temperature-time curve"
+   },
+   "bron": "NEN-EN 1991-1-2 3.2.1 (3.4)",
+   "uitleg": {
+    "nl": "Gastemperatuur in °C na t minuten standaardbrand; hierbij hoort α_c = 25 W/m²K.",
+    "en": "Gas temperature in °C after t minutes of standard fire; α_c = 25 W/m²K applies."
+   },
+   "code": "t_brand = 60 minute\nΘ_g = 20 + 345*log10(8*t_brand/(1 minute) + 1)', (3.4)'"
+  },
+  {
+   "id": "en1991-1-2-3-2-2-externe-brandkromme",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Kromme voor externe brand",
+    "en": "External fire curve"
+   },
+   "bron": "NEN-EN 1991-1-2 3.2.2 (3.5)",
+   "uitleg": {
+    "nl": "Gastemperatuur in °C bij een element aan de buitenzijde na t minuten; hierbij hoort α_c = 25 W/m²K.",
+    "en": "Gas temperature in °C near a member on the outside after t minutes; α_c = 25 W/m²K applies."
+   },
+   "code": "t_brand = 30 minute\nt_min = t_brand/(1 minute)\nΘ_g = 660*(1 - 0.687*exp(-0.32*t_min) - 0.313*exp(-3.8*t_min)) + 20', (3.5)'"
+  },
+  {
+   "id": "en1991-1-2-3-2-3-koolwaterstofkromme",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Koolwaterstofkromme",
+    "en": "Hydrocarbon curve"
+   },
+   "bron": "NEN-EN 1991-1-2 3.2.3 (3.6), (3.7)",
+   "uitleg": {
+    "nl": "Gastemperatuur in °C bij een koolwaterstofbrand na t minuten; hierbij hoort α_c = 50 W/m²K.",
+    "en": "Gas temperature in °C in a hydrocarbon fire after t minutes; α_c = 50 W/m²K applies."
+   },
+   "code": "t_brand = 30 minute\nt_min = t_brand/(1 minute)\nΘ_g = 1080*(1 - 0.325*exp(-0.167*t_min) - 0.675*exp(-2.5*t_min)) + 20', (3.6)'\nα_c = 50 W/(m^2*K)', (3.7)'"
+  },
+  {
+   "id": "en1991-1-2-4-3-2-belastingseffect-brand",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Belastingseffect en belastingsniveau bij brand",
+    "en": "Effect of actions and load level in fire"
+   },
+   "bron": "NEN-EN 1991-1-2 4.3.2(2) (4.1), 4.3.3 (4.2)",
+   "uitleg": {
+    "nl": "Belastingseffect bij brand als vast deel η_fi van dat bij normale temperatuur, met η_fi uit het materiaaldeel, en het belastingsniveau η_fi,t ten opzichte van de weerstand R_d.",
+    "en": "Effect of actions in fire as a fixed share η_fi of that at normal temperature, with η_fi from the material part, and the load level η_fi,t relative to the resistance R_d."
+   },
+   "code": "E_d = 120 kN*m\nR_d = 150 kN*m\nη_fi = 0.7\nE_fi,d = η_fi*E_d to kN*m', (4.1)'\nη_fi,t = E_fi,d/R_d', (4.2)'"
+  },
+  {
+   "id": "en1991-1-2-1-6-openingen",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Openingen, openingsfactor en Ω van een brandcompartiment",
+    "en": "Openings, opening factor and Ω of a fire compartment"
+   },
+   "bron": "NEN-EN 1991-1-2 1.6",
+   "uitleg": {
+    "nl": "Oppervlakte, gewogen hoogte en breedte van de ramen (hier twee soorten), de openingsfactor O in m^0,5 en Ω in MJ/m², zoals gebruikt in bijlage B; A_t is de omhullende oppervlakte inclusief openingen.",
+    "en": "Area, weighted height and width of the windows (here two types), the opening factor O in m^0.5 and Ω in MJ/m², as used in annex B; A_t is the enclosure area including openings."
+   },
+   "code": "n_1 = 4\nw_1 = 2.0 m\nh_1 = 1.5 m\nn_2 = 2\nw_2 = 1.0 m\nh_2 = 2.0 m\nA_f = 100 m^2\nA_t = 360 m^2\nq_f,d = 400 MJ/m^2\nA_v = n_1*w_1*h_1 + n_2*w_2*h_2\nh_eq = (n_1*w_1*h_1*h_1 + n_2*w_2*h_2*h_2)/A_v\nw_t = n_1*w_1 + n_2*w_2\nO = (A_v/A_t)*sqrt(h_eq/(1 m))\nΩ = A_f*q_f,d/sqrt(A_v*A_t) to MJ/m^2"
+  },
+  {
+   "id": "en1991-1-2-b-2-verhouding-dw",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Verhouding D/W van het brandcompartiment",
+    "en": "Ratio D/W of the fire compartment"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage B, B.2(2)-(4) (B.1), (B.2), (B.3)",
+   "uitleg": {
+    "nl": "Verhouding D/W bij ramen in één wand, in meer wanden en met een kern van L_c bij W_c; bijlage B is in Nederland normatief. Wand 1 is de wand met het grootste raamoppervlak.",
+    "en": "Ratio D/W with windows in one wall, in several walls and with a core of L_c by W_c; annex B is normative in the Netherlands. Wall 1 is the wall with the largest window area."
+   },
+   "code": "W_1 = 15 m\nW_2 = 12 m\nA_v1 = 12 m^2\nA_v = 18 m^2\nL_c = 4 m\nW_c = 5 m\nDW_één_wand = W_2/W_1', (B.1)'\nDW_meer_wanden = (W_2/W_1)*(A_v1/A_v)', (B.2)'\nDW_kern = (W_2 - L_c)*A_v1/((W_1 - W_c)*A_v)', (B.3)'"
+  },
+  {
+   "id": "en1991-1-2-b-4-1-brandvermogen",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Brandvermogen bij natuurlijke ventilatie",
+    "en": "Rate of heat release with natural ventilation"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage B, B.4.1(1) (B.4)",
+   "uitleg": {
+    "nl": "Brandvermogen als kleinste van de brandstofbeheerste en de ventilatiebeheerste waarde, voor vlammen buiten de gevel; τ_F is 1200 s en q_f,d moet groter zijn dan 200 MJ/m².",
+    "en": "Rate of heat release as the smaller of the fuel controlled and the ventilation controlled value, for flames outside the facade; τ_F is 1200 s and q_f,d must exceed 200 MJ/m²."
+   },
+   "code": "A_f = 100 m^2\nq_f,d = 400 MJ/m^2\nτ_F = 1200 s\nA_v = 15 m^2\nh_eq = 1.5 m\nA_t = 360 m^2\nDW = 0.8\nO = (A_v/A_t)*sqrt(h_eq/(1 m))\nQ_brandstof = A_f*q_f,d/τ_F to MW\nQ_ventilatie = 3.15*(1 - exp(-0.036/O))*(A_v/(1 m^2))*sqrt((h_eq/(1 m))/DW)*1 MW\nQ = min(Q_brandstof; Q_ventilatie)', (B.4)'"
+  },
+  {
+   "id": "en1991-1-2-b-4-1-compartimenttemperatuur",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Compartimenttemperatuur bij natuurlijke ventilatie",
+    "en": "Compartment temperature with natural ventilation"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage B, B.4.1(2) (B.5)",
+   "uitleg": {
+    "nl": "Temperatuur in het brandcompartiment in K uit de openingsfactor O en Ω volgens 1.6, met T_0 = 293 K.",
+    "en": "Temperature in the fire compartment in K from the opening factor O and Ω according to 1.6, with T_0 = 293 K."
+   },
+   "code": "O = 0.051\nΩ = 544\nT_0 = 293 K\nT_f = 6000 K*(1 - exp(-0.1/O))*sqrt(O)*(1 - exp(-0.00286*Ω)) + T_0', (B.5)'"
+  },
+  {
+   "id": "en1991-1-2-b-4-1-vlamhoogte",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Vlamhoogte bij natuurlijke ventilatie",
+    "en": "Flame height with natural ventilation"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage B, B.4.1(3) (B.6), (B.7)",
+   "uitleg": {
+    "nl": "Hoogte van de vlam boven de bovenzijde van het raam uit het brandvermogen in MW, met daarnaast de vereenvoudigde vorm voor ρ_g = 0,45 kg/m³.",
+    "en": "Height of the flame above the top of the window from the rate of heat release in MW, with the simplified form for ρ_g = 0.45 kg/m³ beside it."
+   },
+   "code": "Q = 29.3 MW\nA_v = 15 m^2\nh_eq = 1.5 m\nw_t = 10 m\nρ_g = 0.45\ng_val = 9.81\nx_Q = (Q/(1 MW))/((A_v/(1 m^2))*ρ_g*sqrt(h_eq/(1 m)*g_val))\nL_L = max(0 m; h_eq*(2.37*x_Q^(2/3) - 1))', (B.6)'\nL_L,eenvoudig = max(0 m; 1.9*((Q/(1 MW))/(w_t/(1 m)))^(2/3)*1 m - h_eq)', (B.7)'"
+  },
+  {
+   "id": "en1991-1-2-b-4-1-vlamprojectie",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Horizontale projectie en lengte van de vlam bij natuurlijke ventilatie",
+    "en": "Horizontal projection and length of the flame with natural ventilation"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage B, B.4.1(6), (7) (B.8), (B.9), (B.10), (B.11), (B.12), (B.13)",
+   "uitleg": {
+    "nl": "Afstand van de vlam tot de gevel en vlamlengte langs de as, met of zonder doorgaande wand boven het raam (wand = 1 of 0); s_raam is de afstand tot het dichtstbijzijnde andere raam.",
+    "en": "Distance of the flame from the facade and flame length along the axis, with or without a wall above the window (wand = 1 or 0); s_raam is the distance to the nearest other window."
+   },
+   "code": "wand = 1\nh_eq = 1.5 m\nw_t = 10 m\ns_raam = 3 m\nL_L = 2.4 m\nL_H,laag = h_eq/3', (B.8)'\nL_H,los = 0.3*h_eq*(h_eq/w_t)^0.54', (B.9)'\nL_H,overig = 0.454*h_eq*(h_eq/(2*w_t))^0.54', (B.10)'\nL_H,geen_wand = 0.6*h_eq*(L_L/h_eq)^(1/3)', (B.11)'\nL_H = if(wand ≡ 0; L_H,geen_wand; if(h_eq ≤ 1.25*w_t; L_H,laag; if(s_raam > 4*w_t; L_H,los; L_H,overig)))\nL_f1 = L_L + h_eq/2', (B.12)'\nL_f2 = sqrt(L_L^2 + (L_H - h_eq/3)^2) + h_eq/2', (B.13)'\nL_f = if(L_L ≤ 0 m; 0 m; if(and(wand ≡ 1; h_eq ≤ 1.25*w_t); L_f1; L_f2))"
+  },
+  {
+   "id": "en1991-1-2-b-4-1-vlamtemperatuur",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Vlamtemperatuur bij natuurlijke ventilatie",
+    "en": "Flame temperature with natural ventilation"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage B, B.4.1(8), (10) (B.14), (B.15)",
+   "uitleg": {
+    "nl": "Temperatuur van de vlam bij het raam en op afstand L_x langs de as, in K; geldig zolang L_f·w_t/Q en L_x·w_t/Q kleiner zijn dan 1 (m²/MW).",
+    "en": "Temperature of the flame at the window and at distance L_x along the axis, in K; valid as long as L_f·w_t/Q and L_x·w_t/Q are below 1 (m²/MW)."
+   },
+   "code": "Q = 29.3 MW\nw_t = 10 m\nL_f = 2.8 m\nL_x = 1.5 m\nT_0 = 293 K\nr_f = (L_f*w_t/(1 m^2))/(Q/(1 MW))\nr_x = (L_x*w_t/(1 m^2))/(Q/(1 MW))\nT_w = 520 K/(1 - 0.4725*r_f) + T_0', (B.14)'\nT_z = (T_w - T_0)*(1 - 0.4725*r_x) + T_0', (B.15)'\ngeldig = if(and(r_f < 1; r_x < 1); 1; 0)"
+  },
+  {
+   "id": "en1991-1-2-b-4-emissie-en-convectie",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Emissiefactor van de vlam en warmteoverdrachtscoëfficiënt",
+    "en": "Flame emissivity and convective heat transfer coefficient"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage B, B.4.1(11), (12) (B.16), (B.17) en B.4.2(10), (11) (B.26), (B.27)",
+   "uitleg": {
+    "nl": "Emissiefactor uit de vlamdikte d_f, en α_c voor een uitwendig element met maat d_eq bij natuurlijke en bij gedwongen ventilatie met windsnelheid u.",
+    "en": "Emissivity from the flame thickness d_f, and α_c for an external member of size d_eq with natural and with forced ventilation at wind speed u."
+   },
+   "code": "d_f = 1.0 m\nd_eq = 0.3 m\nQ = 29.3 MW\nA_v = 15 m^2\nu_wind = 6 m/s\nε_f = 1 - exp(-0.3*d_f/(1 m))', (B.16), (B.26)'\nq_v = (Q/(1 MW))/(A_v/(1 m^2))\nα_c,natuurlijk = 4.67*(1 m/d_eq)^0.4*q_v^0.6*1 W/(m^2*K)', (B.17)'\nα_c,gedwongen = 9.8*(1 m/d_eq)^0.4*(q_v/17.5 + u_wind/(1.6 m/s))^0.6*1 W/(m^2*K)', (B.27)'"
+  },
+  {
+   "id": "en1991-1-2-b-4-1-balkon",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Vlam bij een balkon of overstek, natuurlijke ventilatie",
+    "en": "Flame at a balcony or overhang, natural ventilation"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage B, B.4.1(13), (14)",
+   "uitleg": {
+    "nl": "Aangepaste vlamhoogte en projectie door een balkon met diepte W_a over de volle raambreedte; bij een wand boven het raam en h_eq ≤ 1,25 w_t (geval = 1) neemt de hoogte sterker af dan in de andere gevallen (geval = 0), waar L_H eerst opnieuw volgt uit de verlaagde L_L.",
+    "en": "Adjusted flame height and projection due to a balcony of depth W_a over the full window width; with a wall above the window and h_eq ≤ 1.25 w_t (geval = 1) the height drops more than in the other cases (geval = 0), where L_H first follows again from the reduced L_L."
+   },
+   "code": "geval = 1\nW_a = 0.6 m\nL_L = 2.4 m\nL_H = 0.5 m\nL_L,balkon = max(0 m; L_L - if(geval ≡ 1; W_a*(1 + sqrt(2)); W_a))\nL_H,balkon = L_H + W_a"
+  },
+  {
+   "id": "en1991-1-2-b-4-2-gedwongen-brand",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Brandvermogen en compartimenttemperatuur bij gedwongen ventilatie",
+    "en": "Rate of heat release and compartment temperature with forced ventilation"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage B, B.4.2(1), (2) (B.18), (B.19)",
+   "uitleg": {
+    "nl": "Brandvermogen uit de vuurlast en de brandduur τ_F van 1200 s, en de compartimenttemperatuur in K uit Ω volgens 1.6 (in MJ/m²).",
+    "en": "Rate of heat release from the fire load and the fire duration τ_F of 1200 s, and the compartment temperature in K from Ω according to 1.6 (in MJ/m²)."
+   },
+   "code": "A_f = 100 m^2\nq_f,d = 400 MJ/m^2\nτ_F = 1200 s\nA_v = 15 m^2\nA_t = 360 m^2\nT_0 = 293 K\nQ = A_f*q_f,d/τ_F to MW', (B.18)'\nΩ = A_f*q_f,d/sqrt(A_v*A_t)/(1 MJ/m^2)\nT_f = 1200 K*(1 - exp(-0.00228*Ω)) + T_0', (B.19)'"
+  },
+  {
+   "id": "en1991-1-2-b-4-2-gedwongen-vlam",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Vlamafmetingen bij gedwongen ventilatie",
+    "en": "Flame dimensions with forced ventilation"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage B, B.4.2(3)-(6) (B.20), (B.21), (B.22), (B.23)",
+   "uitleg": {
+    "nl": "Hoogte, horizontale projectie, breedte en lengte van de vlam bij doorstroming met windsnelheid u, met Q in MW en maten in m.",
+    "en": "Height, horizontal projection, width and length of the flame with through draught at wind speed u, with Q in MW and dimensions in m."
+   },
+   "code": "Q = 33.3 MW\nA_v = 15 m^2\nh_eq = 1.5 m\nw_t = 10 m\nu_wind = 6 m/s\nu_getal = u_wind/(1 m/s)\nL_L = 1.366*(1/u_getal)^0.43*(Q/(1 MW))/sqrt(A_v/(1 m^2))*1 m - h_eq', (B.20)'\nL_H = 0.605*(u_getal^2/(h_eq/(1 m)))^0.22*(L_L + h_eq)', (B.21)'\nw_f = w_t + 0.4*L_H', (B.22)'\nL_f = sqrt(L_L^2 + L_H^2)', (B.23)'"
+  },
+  {
+   "id": "en1991-1-2-b-4-2-gedwongen-vlamtemperatuur",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Vlamtemperatuur bij gedwongen ventilatie",
+    "en": "Flame temperature with forced ventilation"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage B, B.4.2(7), (9) (B.24), (B.25)",
+   "uitleg": {
+    "nl": "Temperatuur van de vlam bij het raam en op afstand L_x langs de as, in K; geldig zolang L_f·√A_v/Q kleiner is dan 1 (m²/MW).",
+    "en": "Temperature of the flame at the window and at distance L_x along the axis, in K; valid as long as L_f·√A_v/Q is below 1 (m²/MW)."
+   },
+   "code": "Q = 33.3 MW\nA_v = 15 m^2\nL_f = 8.4 m\nL_x = 3.0 m\nT_0 = 293 K\nr_f = (L_f*sqrt(A_v)/(1 m^2))/(Q/(1 MW))\nr_x = (L_x*sqrt(A_v)/(1 m^2))/(Q/(1 MW))\nT_w = 520 K/(1 - 0.3325*r_f) + T_0', (B.24)'\nT_z = (1 - 0.3325*r_x)*(T_w - T_0) + T_0', (B.25)'\ngeldig = if(r_f < 1; 1; 0)"
+  },
+  {
+   "id": "en1991-1-2-b-5-totale-zichtfactor",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Totale zichtfactor van een uitwendig element",
+    "en": "Overall configuration factor of an external member"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage B, B.5 (B.28), (B.29)",
+   "uitleg": {
+    "nl": "Gewogen zichtfactor over de vier zijden van een element, voor de straling uit een opening (Φ_f) en op dezelfde manier voor een vlam (Φ_z); C_i is 0 voor een beschermde en 1 voor een onbeschermde zijde, Φ_i volgt uit bijlage G.",
+    "en": "Weighted configuration factor over the four sides of a member, for the radiation from an opening (Φ_f) and in the same way for a flame (Φ_z); C_i is 0 for a protected and 1 for an unprotected side, Φ_i follows from annex G."
+   },
+   "code": "C_1 = 1\nC_2 = 1\nC_3 = 1\nC_4 = 1\nΦ_1 = 0.30\nΦ_2 = 0\nΦ_3 = 0.12\nΦ_4 = 0.12\nd_1 = 300 mm\nd_2 = 300 mm\nΦ_tot = ((C_1*Φ_1 + C_2*Φ_2)*d_1 + (C_3*Φ_3 + C_4*Φ_4)*d_2)/((C_1 + C_2)*d_1 + (C_3 + C_4)*d_2)', (B.28), (B.29)'"
+  },
+  {
+   "id": "en1991-1-2-c-vlamlengte-lokale-brand",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Vlamlengte van een lokale brand",
+    "en": "Flame length of a localised fire"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage C (3), (11) (C.1)",
+   "uitleg": {
+    "nl": "Vlamlengte uit de diameter en het vermogen van de brandhaard, en of de vlam het plafond raakt (1 = ja); geldt voor D ≤ 10 m en Q ≤ 50 MW. Bijlage C is informatief.",
+    "en": "Flame length from the diameter and the rate of heat release of the fire, and whether the flame reaches the ceiling (1 = yes); applies for D ≤ 10 m and Q ≤ 50 MW. Annex C is informative."
+   },
+   "code": "D = 2.0 m\nQ = 4 MW\nH = 5 m\nL_f = -1.02*D + 0.0148*(Q/(1 W))^(2/5)*1 m', (C.1)'\nraakt_plafond = if(L_f ≥ H; 1; 0)"
+  },
+  {
+   "id": "en1991-1-2-c-pluimtemperatuur",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Temperatuur in de pluim van een lokale brand",
+    "en": "Temperature in the plume of a localised fire"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage C (4), (5) (C.2), (C.3)",
+   "uitleg": {
+    "nl": "Temperatuur in °C op hoogte z langs de as van een vlam die het plafond niet raakt, met het denkbeeldige nulpunt z_0 en een convectief deel van 80 %; begrensd op 900 °C.",
+    "en": "Temperature in °C at height z along the axis of a flame that does not reach the ceiling, with the virtual origin z_0 and a convective part of 80 %; limited to 900 °C."
+   },
+   "code": "D = 2.0 m\nQ = 4 MW\nz = 5 m\nQ_c = 0.8*Q\nz_0 = -1.02*D + 0.00524*(Q/(1 W))^(2/5)*1 m', (C.3)'\nΘ_z = min(20 + 0.25*(Q_c/(1 W))^(2/3)*((z - z_0)/(1 m))^(-5/3); 900)', (C.2)'"
+  },
+  {
+   "id": "en1991-1-2-c-warmtestroom-plafond",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Warmtestroom op het plafond door een lokale brand",
+    "en": "Heat flux at the ceiling from a localised fire"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage C (6)-(9) (C.4), (C.5), (C.6), (C.7), (C.8)",
+   "uitleg": {
+    "nl": "Warmtestroomdichtheid op afstand r van de as wanneer de vlam het plafond raakt, uit de horizontale vlamlengte L_h en de denkbeeldige hittebron z_bron.",
+    "en": "Heat flux at distance r from the axis when the flame reaches the ceiling, from the horizontal flame length L_h and the virtual heat source z_bron."
+   },
+   "code": "D = 3.0 m\nQ = 15 MW\nH = 4.0 m\nr = 2.0 m\nQ_H = (Q/(1 W))/(1.11*10^6*(H/(1 m))^2.5)', (C.6)'\nQ_D = (Q/(1 W))/(1.11*10^6*(D/(1 m))^2.5)', (C.8)'\nL_h = 2.9*H*Q_H^0.33 - H', (C.5)'\nz_bron = if(Q_D < 1; 2.4*D*(Q_D^(2/5) - Q_D^(2/3)); 2.4*D*(1 - Q_D^(2/5)))', (C.7)'\ny = (r + H + z_bron)/(L_h + H + z_bron)\nh_getal = if(y ≤ 0.30; 100000; if(y < 1.0; 136300 - 121000*y; 15000*y^(-3.7)))\nh_punt = h_getal*1 W/m^2 to kW/m^2', (C.4)'"
+  },
+  {
+   "id": "en1991-1-2-c-netto-warmtestroom-plafond",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Nettowarmtestroom op het plafond door lokale branden",
+    "en": "Net heat flux at the ceiling from localised fires"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage C (10), (12) (C.9), (C.10)",
+   "uitleg": {
+    "nl": "Som van de warmtestromen van meer lokale branden, begrensd op 100 kW/m², verminderd met wat het oppervlak van Θ_m °C door convectie en straling weer afgeeft.",
+    "en": "Sum of the heat fluxes of several localised fires, limited to 100 kW/m², less what the surface at Θ_m °C loses again by convection and radiation."
+   },
+   "code": "h_1 = 60 kW/m^2\nh_2 = 15 kW/m^2\nΘ_m = 400\nα_c = 35 W/(m^2*K)\nΦ = 1.0\nε_m = 0.8\nε_f = 1.0\nσ_SB = 5.67*10^(-8) W/(m^2*K^4)\nh_tot = min(h_1 + h_2; 100 kW/m^2)', (C.10)'\nh_net = h_tot - α_c*(Θ_m - 20)*1 K - Φ*ε_m*ε_f*σ_SB*((Θ_m + 273)^4 - 293^4)*1 K^4 to kW/m^2', (C.9)'"
+  },
+  {
+   "id": "en1991-1-2-d-1-gaswet",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Druk van het gas in een eenzonemodel",
+    "en": "Gas pressure in a one-zone model"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage D, D.1(3) (D.1)",
+   "uitleg": {
+    "nl": "Inwendige druk volgens de ideale gaswet met R = 287 J/kgK; bijlage D is informatief.",
+    "en": "Internal pressure from the ideal gas law with R = 287 J/kgK; annex D is informative."
+   },
+   "code": "ρ_g = 0.35 kg/m^3\nR_gas = 287 J/(kg*K)\nT_g = 1000 K\nP_int = ρ_g*R_gas*T_g to kPa', (D.1)'"
+  },
+  {
+   "id": "en1991-1-2-d-1-balansen",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Massa- en energiebalans van een eenzonemodel",
+    "en": "Mass and energy balance of a one-zone model"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage D, D.1(4)-(6) (D.2), (D.4)",
+   "uitleg": {
+    "nl": "Verandering van massa en inwendige energie van het gas op één tijdstip, uit de stromen door de openingen, het brandvermogen Q, het verlies aan de wanden en de straling naar buiten.",
+    "en": "Change of mass and internal energy of the gas at one instant, from the flows through the openings, the rate of heat release Q, the loss to the enclosure and the radiation to the outside."
+   },
+   "code": "m_in = 5.0 kg/s\nm_uit = 5.3 kg/s\nm_fi = 0.4 kg/s\nQ = 9 MW\nc_gas = 1000 J/(kg*K)\nT_f = 1100 K\nT_amb = 293 K\nA_t = 360 m^2\nA_hv = 15 m^2\nh_net = 8 kW/m^2\nσ_SB = 5.67*10^(-8) W/(m^2*K^4)\ndm_dt = m_in - m_uit + m_fi', (D.2)'\nQ_uit = m_uit*c_gas*T_f to MW\nQ_in = m_in*c_gas*T_amb to MW\nQ_wand = (A_t - A_hv)*h_net to MW\nQ_rad = A_hv*σ_SB*T_f^4 to MW\ndE_dt = Q - Q_uit + Q_in - Q_wand - Q_rad to MW', (D.4)'"
+  },
+  {
+   "id": "en1991-1-2-e-1-vuurbelasting-nb",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Rekenwaarde van de vuurbelasting volgens de nationale bijlage",
+    "en": "Design fire load density to the national annex"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage E, E.1 (NB.1), (NB.2), (NB.3)",
+   "uitleg": {
+    "nl": "De nationale bijlage vervangt (E.1): eerst q_f,d met verbrandingsfactor m_v = 0,8 voor de brandkromme, daarna de risicofactor δ_qf uit tabel NB.1 op zowel het vermogen per m² als de vuurbelasting. Alleen onderbouwd voor staalconstructies.",
+    "en": "The national annex replaces (E.1): first q_f,d with combustion factor m_v = 0.8 for the fire curve, then the risk factor δ_qf from table NB.1 on both the rate of heat release per m² and the fire load density. Substantiated for steel structures only."
+   },
+   "code": "q_f,k = 570 MJ/m^2\nm_v = 0.8\nδ_qf = 1.10\nRHR_f,d = 250 kW/m^2\nq_f,d = q_f,k*m_v', (NB.1)'\nRHR_f,r = RHR_f,d*δ_qf', (NB.2)'\nq_f,r = q_f,d*δ_qf', (NB.3)'"
+  },
+  {
+   "id": "en1991-1-2-e-1-referentiekans-nb",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Vermenigvuldigingsfactor van de referentiekans volgens de nationale bijlage",
+    "en": "Multiplication factor of the reference probability to the national annex"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage E, E.1 (NB.4), (NB.5)",
+   "uitleg": {
+    "nl": "Product van de factoren voor oppervlakte, gebruik (tabel NB.3), actieve voorzieningen (tabel NB.4, 1 als een voorziening ontbreekt) en gevolgklasse (tabel NB.5); met p_tot volgt δ_qf uit tabel NB.1. Gekalibreerd tot A_f = 1000 m².",
+    "en": "Product of the factors for floor area, use (table NB.3), active measures (table NB.4, 1 if a measure is absent) and consequence class (table NB.5); p_tot gives δ_qf from table NB.1. Calibrated up to A_f = 1000 m²."
+   },
+   "code": "A_f = 500 m^2\np_2 = 1\np_sprinkler = 1\np_detectie = 0.0625\np_melding = 0.25\np_CC = 0.03\np_1 = A_f/(25 m^2)', (NB.5)'\np_tot = p_1*p_2*p_sprinkler*p_detectie*p_melding*p_CC', (NB.4)'"
+  },
+  {
+   "id": "en1991-1-2-e-2-karakteristieke-vuurlast",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Karakteristieke vuurlast en vuurbelasting",
+    "en": "Characteristic fire load and fire load density"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage E, E.2.2 (E.2), (E.3)",
+   "uitleg": {
+    "nl": "Som over de brandbare materialen (hier drie) van massa maal nettoverbrandingswaarde maal de factor Ψ voor afscherming, gedeeld door de vloeroppervlakte; H_u volgt uit tabel NB.6.",
+    "en": "Sum over the combustible materials (here three) of mass times net calorific value times the factor Ψ for protection, divided by the floor area; H_u follows from table NB.6."
+   },
+   "code": "M_1 = 2000 kg\nH_u1 = 18 MJ/kg\nΨ_1 = 1.0\nM_2 = 300 kg\nH_u2 = 40 MJ/kg\nΨ_2 = 1.0\nM_3 = 500 kg\nH_u3 = 17 MJ/kg\nΨ_3 = 0.0\nA_f = 100 m^2\nQ_fi,k = M_1*H_u1*Ψ_1 + M_2*H_u2*Ψ_2 + M_3*H_u3*Ψ_3', (E.2)'\nq_f,k = Q_fi,k/A_f to MJ/m^2', (E.3)'"
+  },
+  {
+   "id": "en1991-1-2-e-2-4-verbrandingswaarde-vochtig",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Nettoverbrandingswaarde van vochtig materiaal",
+    "en": "Net calorific value of moist material"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage E, E.2.4(2) (E.4)",
+   "uitleg": {
+    "nl": "Verbrandingswaarde in MJ/kg van een materiaal met een vochtgehalte van u procent van het droge gewicht.",
+    "en": "Calorific value in MJ/kg of a material with a moisture content of u percent of the dry weight."
+   },
+   "code": "H_u0 = 18 MJ/kg\nu_vocht = 12\nH_u = H_u0*(1 - 0.01*u_vocht) - 0.025*u_vocht*1 MJ/kg', (E.4)'"
+  },
+  {
+   "id": "en1991-1-2-e-4-brandvermogen-kromme",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Verloop van het brandvermogen in de tijd",
+    "en": "Rate of heat release over time"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage E, E.4 (E.5), (E.6)",
+   "uitleg": {
+    "nl": "Groei met t², een plateau bij de laagste van het brandstof- en het ventilatiebeheerste vermogen, en een lineaire afname nadat 70 % van de vuurlast is verbrand; de tijdstippen volgen uit de vuurlast. In Nederland mag het vermogen worden verlaagd zonder de brandduur te verlengen: dan volgt de tijd uit het vermogen zonder de verlaging. t_α en RHR_f volgen uit de tabellen NB.9 en NB.10.",
+    "en": "Growth with t², a plateau at the lower of the fuel and the ventilation controlled rate, and a linear decay after 70 % of the fire load has burnt; the times follow from the fire load. In the Netherlands the rate may be reduced without extending the fire duration: the times then follow from the unreduced rate. t_α and RHR_f follow from tables NB.9 and NB.10."
+   },
+   "code": "t_α = 300 s\nRHR_f = 250 kW/m^2\nA_fi = 100 m^2\nq_f = 500 MJ/m^2\nA_v = 15 m^2\nh_eq = 1.5 m\nm_v = 0.8\nH_u = 17.5 MJ/kg\nQ_brandstof = RHR_f*A_fi to MW\nQ_ventilatie = 0.10*m_v*H_u/(1 MJ/kg)*(A_v/(1 m^2))*sqrt(h_eq/(1 m))*1 MW', (E.6)'\nQ_plateau = min(Q_brandstof; Q_ventilatie)\nt_1 = t_α*sqrt(Q_plateau/(1 MW)) to minute', (E.5)'\nE_tot = q_f*A_fi to MJ\nE_groei = Q_plateau*t_1/3 to MJ\nt_2 = t_1 + (0.7*E_tot - E_groei)/Q_plateau to minute\nt_3 = t_2 + 2*0.3*E_tot/Q_plateau to minute"
+  },
+  {
+   "id": "en1991-1-2-g-1-zichtfactor-infinitesimaal",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Zichtfactor tussen twee kleine oppervlakken",
+    "en": "Configuration factor between two small surfaces"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage G, G.1(1) (G.1)",
+   "uitleg": {
+    "nl": "Aandeel van de straling van een klein oppervlak dat een ander klein oppervlak op afstand S bereikt, met de hoeken tussen de normalen en de verbindingslijn; bijlage G is in Nederland normatief.",
+    "en": "Share of the radiation from a small surface that reaches another small surface at distance S, with the angles between the normals and the connecting line; annex G is normative in the Netherlands."
+   },
+   "code": "θ_1 = 30 deg\nθ_2 = 20 deg\nS_12 = 4 m\nA_2 = 0.10 m^2\nF_12 = cos(θ_1)*cos(θ_2)*A_2/(pi*S_12^2)', (G.1)'"
+  },
+  {
+   "id": "en1991-1-2-g-3-zichtfactor-evenwijdig",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Zichtfactor van een zone, ontvangend oppervlak evenwijdig",
+    "en": "Configuration factor of a zone, receiving surface parallel"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage G, G.3(5)a (G.2)",
+   "uitleg": {
+    "nl": "Bijdrage van één rechthoekige zone met een hoek in punt X; h en w zijn de hoogte en breedte van de zone en s de afstand van P tot X.",
+    "en": "Contribution of one rectangular zone with a corner at point X; h and w are the height and width of the zone and s the distance from P to X."
+   },
+   "code": "h_zone = 1.5 m\nw_zone = 1.0 m\ns_PX = 2.0 m\na_v = h_zone/s_PX\nb_v = w_zone/s_PX\nΦ_zone = 1/(2*pi)*(a_v/sqrt(1 + a_v^2)*atan(b_v/sqrt(1 + a_v^2)) + b_v/sqrt(1 + b_v^2)*atan(a_v/sqrt(1 + b_v^2)))', (G.2)'"
+  },
+  {
+   "id": "en1991-1-2-g-3-zichtfactor-loodrecht",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Zichtfactor van een zone, ontvangend oppervlak loodrecht",
+    "en": "Configuration factor of a zone, receiving surface perpendicular"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage G, G.3(5)b (G.3)",
+   "uitleg": {
+    "nl": "Bijdrage van één rechthoekige zone wanneer het ontvangende oppervlak loodrecht op het stralende oppervlak staat.",
+    "en": "Contribution of one rectangular zone when the receiving surface is perpendicular to the radiating surface."
+   },
+   "code": "h_zone = 1.5 m\nw_zone = 1.0 m\ns_PX = 2.0 m\na_v = h_zone/s_PX\nb_v = w_zone/s_PX\nΦ_zone = 1/(2*pi)*(atan(a_v) - 1/sqrt(1 + b_v^2)*atan(a_v/sqrt(1 + b_v^2)))', (G.3)'"
+  },
+  {
+   "id": "en1991-1-2-g-3-zichtfactor-hoek",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Zichtfactor van een zone, ontvangend oppervlak onder een hoek",
+    "en": "Configuration factor of a zone, receiving surface at an angle"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage G, G.3(5)c (G.4)",
+   "uitleg": {
+    "nl": "Bijdrage van één rechthoekige zone wanneer het ontvangende oppervlak een hoek θ met het stralende oppervlak maakt; bij θ = 90° volgt (G.3).",
+    "en": "Contribution of one rectangular zone when the receiving surface makes an angle θ with the radiating surface; θ = 90° gives (G.3)."
+   },
+   "code": "h_zone = 1.5 m\nw_zone = 1.0 m\ns_PX = 2.0 m\nθ = 60 deg\na_v = h_zone/s_PX\nb_v = w_zone/s_PX\nr_1 = sqrt(1 + b_v^2 - 2*b_v*cos(θ))\nr_2 = sqrt(a_v^2 + sin(θ)^2)\nΦ_A = atan(a_v) - (1 - b_v*cos(θ))/r_1*atan(a_v/r_1)\nΦ_B = a_v*cos(θ)/r_2*(atan((b_v - cos(θ))/r_2) + atan(cos(θ)/r_2))\nΦ_zone = 1/(2*pi)*(Φ_A + Φ_B)', (G.4)'"
+  },
+  {
+   "id": "en1991-1-2-g-3-zones-optellen",
+   "groep": "en1991",
+   "naam": {
+    "nl": "Zones van een stralend oppervlak samenstellen",
+    "en": "Combining the zones of a radiating surface"
+   },
+   "bron": "NEN-EN 1991-1-2 bijlage G, G.3(3), (4)",
+   "uitleg": {
+    "nl": "Ligt X binnen het stralende oppervlak, dan tellen de vier zones op; ligt X erbuiten, dan gaan de twee zones tot de nabije rand af van de twee zones tot de verre rand.",
+    "en": "If X lies within the radiating surface the four zones add up; if X lies outside it, the two zones to the near edge are subtracted from the two zones to the far edge."
+   },
+   "code": "Φ_1 = 0.075\nΦ_2 = 0.075\nΦ_3 = 0.040\nΦ_4 = 0.040\nΦ_binnen = Φ_1 + Φ_2 + Φ_3 + Φ_4\nΦ_ver_1 = 0.110\nΦ_ver_2 = 0.060\nΦ_nabij_1 = 0.050\nΦ_nabij_2 = 0.030\nΦ_buiten = Φ_ver_1 + Φ_ver_2 - Φ_nabij_1 - Φ_nabij_2"
+  }
+ ]
+}

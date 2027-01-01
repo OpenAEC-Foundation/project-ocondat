@@ -1,0 +1,587 @@
+{
+ "uitleg": "Formules die uit kennis zijn geschreven of bewust van de druk afwijken, nagelopen tegen de uitgaven van de normen in eigen bezit. gecontroleerd: elke formule gezien en gelijk; deels: een deel is niet afgedrukt of wijkt bewust af, zie de opmerking; niet: geen van de formules is in een beschikbare uitgave afgedrukt.",
+ "datum": "2026-12-22",
+ "formules": {
+  "en1990-d7-rekenwaarde-direct": {
+   "status": "gecontroleerd"
+  },
+  "en1990-d7-rekenwaarde-direct-lognormaal": {
+   "status": "gecontroleerd"
+  },
+  "en1990-d7-rekenwaarde-via-karakteristiek": {
+   "status": "gecontroleerd"
+  },
+  "en1990-d7-rekenwaarde-via-karakteristiek-lognormaal": {
+   "status": "gecontroleerd"
+  },
+  "en1990-d8-karakteristieke-weerstand": {
+   "status": "gecontroleerd"
+  },
+  "en1990-d8-karakteristieke-weerstand-veel-proeven": {
+   "status": "gecontroleerd"
+  },
+  "en1990-d8-rekenwaarde-weerstand": {
+   "status": "gecontroleerd"
+  },
+  "en1990-d8-variatiecoefficient-weerstand": {
+   "status": "gecontroleerd"
+  },
+  "en1990-d8-voorkennis-een-proef": {
+   "status": "gecontroleerd"
+  },
+  "en1990-d8-voorkennis-meer-proeven": {
+   "status": "gecontroleerd"
+  },
+  "en1991-1-7-a-5-2-trekbanden-dragende-wanden": {
+   "status": "gecontroleerd"
+  },
+  "en1991-1-7-c-2-1-harde-stoot": {
+   "status": "gecontroleerd"
+  },
+  "en1991-1-7-c-2-1-prismatisch-voorwerp": {
+   "status": "gecontroleerd"
+  },
+  "en1991-1-7-c-3-afwijkend-wegvoertuig": {
+   "status": "gecontroleerd"
+  },
+  "en1991-1-7-c-4-3-binnenvaartschip": {
+   "status": "gecontroleerd"
+  },
+  "en1991-1-7-c-4-4-zeeschip": {
+   "status": "gecontroleerd"
+  },
+  "en1991-1-7-d-1-aardgasontploffing": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-11-6-4-lichtbeton-pons-met-wapening": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-12-6-5-2-ongewapend-slanke-wand": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-3-1-2-sterkte-in-de-tijd": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-3-1-4-krimp": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-3-1-4-kruipvervorming": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-3-1-4-niet-lineaire-kruip": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-5-10-5-1-verlies-elastische-verkorting": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-5-2-imperfectie-schoring-en-schijven": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-5-8-8-nominale-kromming": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-6-2-3-extra-trekkracht-langswapening": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-6-2-3-maximale-dwarskrachtwapening": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-6-3-2-wringing-schuifstroom-en-wapening": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-6-4-3-factor-beta-middenkolom": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-6-4-3-factor-beta-rand-en-hoekkolom": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-6-4-4-pons-kolomvoet": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-7-2-spanningsbeperking-staal": {
+   "status": "deels",
+   "opmerking": "De formule klopt; de nationale bijlage drukt voor k_3, k_4 en k_5 in alle uitgaven 0,0, hier staan de aanbevolen waarden."
+  },
+  "en1992-1-1-7-3-4-effectieve-wapeningsverhouding-voorspanning": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-9-2-2-beugelafstanden-nb": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-9-8-2-2-verankering-funderingsvoet": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-1-h-1-2-tweede-orde-buiging": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-2-2-4-2-reductiefactor-610": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-2-2-4-2-reductiefactor-belasting": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-2-3-2-3-betonstaal-spanning-rek": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-2-5-2-gemiddelde-wapeningsafstand": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-2-b-1-momentcapaciteit": {
+   "status": "gecontroleerd"
+  },
+  "en1992-1-2-b-1-wapeningslagen": {
+   "status": "gecontroleerd"
+  },
+  "en1992-4-6-3-2-ankerrail-krachtverdeling": {
+   "status": "deels",
+   "opmerking": "Gezien: (6.5), (6.3). Niet afgedrukt in de beschikbare uitgaven: (6.4). (6.4) gesteund door een zichtbare verwante formule."
+  },
+  "en1992-4-7-2-1-4-betonkegel": {
+   "status": "niet",
+   "opmerking": "Niet afgedrukt in de beschikbare uitgaven: (7.2), (7.1). (7.2), (7.1) bevestigd in gepubliceerde berekeningen van fabrikanten."
+  },
+  "en1992-4-7-2-1-4-betonkegel-enkel-anker": {
+   "status": "deels",
+   "opmerking": "Gezien: (7.3). Niet afgedrukt in de beschikbare uitgaven: (7.2). (7.2) bevestigd in gepubliceerde berekeningen van fabrikanten."
+  },
+  "en1992-4-7-2-1-4-factor-drukkracht": {
+   "status": "niet",
+   "opmerking": "Niet afgedrukt in de beschikbare uitgaven: (7.7). (7.7) bevestigd in gepubliceerde berekeningen van fabrikanten."
+  },
+  "en1992-4-7-2-1-4-factoren-betonkegel": {
+   "status": "niet",
+   "opmerking": "Niet afgedrukt in de beschikbare uitgaven: (7.4), (7.5), (7.6). (7.4), (7.5), (7.6) bevestigd in gepubliceerde berekeningen van fabrikanten."
+  },
+  "en1992-4-7-2-1-4-smal-element": {
+   "status": "niet",
+   "opmerking": "Niet afgedrukt in de beschikbare uitgaven: (7.8), (7.9), (7.10). (7.8), (7.9) bevestigd in gepubliceerde berekeningen van fabrikanten. (7.10) gesteund door een zichtbare verwante formule."
+  },
+  "en1992-4-7-2-1-5-uittrekken-kopanker": {
+   "status": "deels",
+   "opmerking": "Gezien: (7.11). Niet afgedrukt in de beschikbare uitgaven: (7.12). (7.12) alleen uit kennis."
+  },
+  "en1992-4-7-2-1-6-lijmanker-enkel": {
+   "status": "niet",
+   "opmerking": "Niet afgedrukt in de beschikbare uitgaven: (7.14a), (7.14b), (7.14). (7.14a), (7.14) bevestigd in gepubliceerde berekeningen van fabrikanten. (7.14b) alleen uit kennis."
+  },
+  "en1992-4-7-2-1-6-lijmanker-factoren": {
+   "status": "deels",
+   "opmerking": "Gezien: (7.20). Niet afgedrukt in de beschikbare uitgaven: (7.5), (7.21). (7.5), (7.21) bevestigd in gepubliceerde berekeningen van fabrikanten."
+  },
+  "en1992-4-7-2-1-6-lijmanker-groepsfactor": {
+   "status": "niet",
+   "opmerking": "Niet afgedrukt in de beschikbare uitgaven: (7.19), (7.18), (7.17). (7.19), (7.18), (7.17) bevestigd in gepubliceerde berekeningen van fabrikanten."
+  },
+  "en1992-4-7-2-1-6-lijmanker-kenmerkende-afstand": {
+   "status": "niet",
+   "opmerking": "Niet afgedrukt in de beschikbare uitgaven: (7.15), (7.16). (7.15), (7.16) bevestigd in gepubliceerde berekeningen van fabrikanten."
+  },
+  "en1992-4-7-2-1-6-lijmanker-uittrekken-en-beton": {
+   "status": "niet",
+   "opmerking": "Niet afgedrukt in de beschikbare uitgaven: (7.14), (7.13). (7.14), (7.13) bevestigd in gepubliceerde berekeningen van fabrikanten."
+  },
+  "en1992-4-7-2-1-7-factor-elementdikte": {
+   "status": "niet",
+   "opmerking": "Niet afgedrukt in de beschikbare uitgaven: (7.24). (7.24) bevestigd in gepubliceerde berekeningen van fabrikanten."
+  },
+  "en1992-4-7-2-1-7-splijten": {
+   "status": "niet",
+   "opmerking": "Niet afgedrukt in de beschikbare uitgaven: (7.4), (7.23). (7.4), (7.23) bevestigd in gepubliceerde berekeningen van fabrikanten."
+  },
+  "en1992-4-7-2-1-8-zijdelings-uitbreken": {
+   "status": "deels",
+   "opmerking": "Gezien: (7.26), (7.27). Niet afgedrukt in de beschikbare uitgaven: (7.25). (7.25) alleen uit kennis."
+  },
+  "en1992-4-7-2-1-8-zijdelings-uitbreken-factoren": {
+   "status": "deels",
+   "opmerking": "Gezien: (7.28). Niet afgedrukt in de beschikbare uitgaven: (7.29), (7.30). (7.29), (7.30) alleen uit kennis."
+  },
+  "en1992-4-7-2-2-3-staalbreuk-afschuiving": {
+   "status": "niet",
+   "opmerking": "Niet afgedrukt in de beschikbare uitgaven: (7.34), (7.35). (7.35) bevestigd in gepubliceerde berekeningen van fabrikanten. (7.34) alleen uit kennis."
+  },
+  "en1992-4-7-2-2-3-staalbreuk-met-hefboomsarm": {
+   "status": "deels",
+   "opmerking": "Gezien: (7.38). Niet afgedrukt in de beschikbare uitgaven: (7.37). (7.37) gesteund door een zichtbare verwante formule."
+  },
+  "en1992-4-7-2-2-5-factoren-betonrand": {
+   "status": "deels",
+   "opmerking": "Gezien: (7.45), (7.46), (7.47). Niet afgedrukt in de beschikbare uitgaven: (7.48). (7.48) bevestigd in gepubliceerde berekeningen van fabrikanten."
+  },
+  "en1992-4-7-2-2-6-aanvullende-wapening-afschuiving": {
+   "status": "deels",
+   "opmerking": "Gezien: (7.51), (7.53). Niet afgedrukt in de beschikbare uitgaven: (7.52). (7.52) gesteund door een zichtbare verwante formule."
+  },
+  "en1992-4-7-2-3-2-trek-en-afschuiving-wapening": {
+   "status": "niet",
+   "opmerking": "Niet afgedrukt in de beschikbare uitgaven: (7.57). (7.57) gesteund door een zichtbare verwante formule."
+  },
+  "en1992-4-7-4-1-5-ankerrail-betonkegel": {
+   "status": "deels",
+   "opmerking": "Gezien: (7.60). Niet afgedrukt in de beschikbare uitgaven: (7.2). (7.2) bevestigd in gepubliceerde berekeningen van fabrikanten."
+  },
+  "en1992-4-7-4-1-5-ankerrail-factoren-kegel": {
+   "status": "deels",
+   "opmerking": "Gezien: (7.61), (7.63). Niet afgedrukt in de beschikbare uitgaven: (7.64). (7.64) alleen uit kennis."
+  },
+  "en1992-4-7-4-1-5-ankerrail-kenmerkende-afstand": {
+   "status": "deels",
+   "opmerking": "Gezien: (7.62). Niet afgedrukt in de beschikbare uitgaven: (7.63a). (7.63a) alleen uit kennis."
+  },
+  "en1992-4-7-4-1-7-ankerrail-zijdelings-uitbreken": {
+   "status": "deels",
+   "opmerking": "Gezien: (7.26), (7.71). Niet afgedrukt in de beschikbare uitgaven: (7.70), (7.69). (7.70), (7.69) alleen uit kennis."
+  },
+  "en1992-4-7-4-2-5-ankerrail-factoren-rand": {
+   "status": "deels",
+   "opmerking": "Gezien: (7.80), (7.82), (7.84), (7.79), (7.83). Niet afgedrukt in de beschikbare uitgaven: (7.81). (7.81) alleen uit kennis."
+  },
+  "en1992-4-7-4-3-1-ankerrail-trek-en-afschuiving-beton": {
+   "status": "deels",
+   "opmerking": "Gezien: (7.92). Niet afgedrukt in de beschikbare uitgaven: (7.90), (7.91). (7.90), (7.91) gesteund door een zichtbare verwante formule."
+  },
+  "en1992-4-a-2-2-dwarskracht-geen-extra-toets": {
+   "status": "deels",
+   "opmerking": "Gezien: (A.1), (A.2). Niet afgedrukt in de beschikbare uitgaven: (A.3). (A.3) alleen uit kennis."
+  },
+  "en1992-4-c-3-staalbreuk-maatgevend": {
+   "status": "deels",
+   "opmerking": "Gezien: (C.2). Niet afgedrukt in de beschikbare uitgaven: (C.1). (C.1) gesteund door een zichtbare verwante formule."
+  },
+  "en1992-4-c-4-4-horizontale-aardbevingslast": {
+   "status": "deels",
+   "opmerking": "Gezien: (C.3), (C.4). De kracht volgens NEN-EN 1998-1 (4.24) staat niet in de beschikbare uitgaven; dezelfde vorm als de zichtbare (C.5)."
+  },
+  "en1992-4-c-6-seismische-verplaatsing": {
+   "status": "deels",
+   "opmerking": "Gezien: (C.10), (C.11a). Niet afgedrukt in de beschikbare uitgaven: (C.11b). (C.11b) gesteund door een zichtbare verwante formule."
+  },
+  "en1992-4-d-4-2-2-brand-betonkegel": {
+   "status": "deels",
+   "opmerking": "Gezien: (D.2), (D.3). Niet afgedrukt in de beschikbare uitgaven: (7.2). (7.2) bevestigd in gepubliceerde berekeningen van fabrikanten."
+  },
+  "en1992-4-d-4-brand-staalbreuk": {
+   "status": "deels",
+   "opmerking": "Gezien: (D.1), (D.6), (D.7), (7.38). Niet afgedrukt in de beschikbare uitgaven: (7.37). (7.37) gesteund door een zichtbare verwante formule."
+  },
+  "en1992-4-g-2-vereenvoudigde-methode-b": {
+   "status": "deels",
+   "opmerking": "Gezien: (G.2). Niet afgedrukt in de beschikbare uitgaven: (G.1). (G.1) gesteund door een zichtbare verwante formule."
+  },
+  "en1993-1-1-5-2-1-drukkracht-ligger": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-5-3-2-imperfectie-uit-knikvorm": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-5-3-2-lokale-vooruitbuiging-nodig": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-5-3-3-schoorsysteem": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-2-2-netto-oppervlak": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-2-5-buiging-klasse-3-en-4": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-2-6-elastische-schuifspanning": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-2-6-schuifspanning-lijf": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-2-7-dwarskracht-en-torsie": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-2-9-2-klasse-3": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-2-9-3-klasse-4": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-2-9-mn-rechthoek": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-2-9-normaalkracht-verwaarlozen": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-3-1-knik-klasse-4": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-3-3-druk-en-buiging": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-3-4-algemene-methode": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-3-4-algemene-methode-doorsnede": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-4-1-samengestelde-drukstaaf": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-4-3-raamwerkstaaf": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-6-4-4-gekoppelde-hoekprofielen": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-b-interactiefactoren-klasse-1-2": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-b-interactiefactoren-klasse-3-4": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-b-kzy-torsiegevoelig": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-bb-2-1-beplating-als-zijdelingse-steun": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-bb-2-2-doorgaande-torsiesteun": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-1-nb-nb-4-kritiek-kipmoment": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-2-3-2-1-spanning-rek-koolstofstaal": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-2-4-2-3-2-knik": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-2-4-2-3-3-kip": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-2-4-2-3-5-interactie-klasse-1-2": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-2-4-2-3-5-interactie-klasse-3": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-2-b-2-1-straling-tegenover-opening": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-2-b-2-1-straling-tussen-openingen": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-2-b-2-2-vlamdikte-tussen-openingen": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-2-b-4-vlamas-en-absorptie": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-2-b-5-1-2-ligger-vlam-boven": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-2-tabel-4-2-profielfactor-open": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-5-4-5-3-kolomknik-onverstijfde-plaat": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-5-4-5-3-kolomknik-verstijfde-plaat": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-5-4-5-4-interactie-plooien-en-knik": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-5-9-3-3-tussenverstijving": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-5-d-2-1-geprofileerd-lijf-moment": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-5-d-2-2-geprofileerd-lijf-dwarskracht": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-3-10-3-hoekprofiel-een-flens": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-3-6-1-stuik-binnenbout": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-3-9-2-glijweerstand-met-trek": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-5-2-2-5-kolomvoet-stijf": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-5-2-3-classificatie-sterkte": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-5-3-transformatieparameter": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-6-2-4-t-stuk-methode-2": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-6-2-4-t-stuk-trek": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-6-2-4-t-stuk-zonder-wrikkrachten": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-6-2-6-1-kolomlijf-afschuiving": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-6-2-6-2-kolomlijf-druk": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-6-2-6-3-kolomlijf-trek": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-6-3-4-rotatiestijfheid-kolomvoet": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-4-2-chs-i-h-rhs-wandstaaf": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-4-2-chs-interactie": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-4-2-chs-k-n-verbinding": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-4-2-chs-momentweerstand": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-4-2-chs-plaat-dwars": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-4-2-chs-plaat-langs": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-4-2-chs-t-y-verbinding": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-4-2-chs-x-verbinding": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-4-3-chs-ruimtelijke-verbinding": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-5-2-interactie-lineair": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-5-2-randstaaf-in-tussenruimte": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-5-2-rhs-k-n-overlap": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-5-2-rhs-k-n-tussenruimte": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-5-2-rhs-knieverbinding": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-5-2-rhs-moment-in-het-vlak": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-5-2-rhs-moment-uit-het-vlak": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-5-2-rhs-plaat-dwars": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-5-2-rhs-plaat-langs": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-5-2-rhs-t-y-x-verbinding": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-5-2-rhs-zijwand-randstaaf": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-5-2-shs-k-n-tussenruimte": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-5-3-rhs-ruimtelijke-verbinding": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-6-i-randstaaf-k-n-tussenruimte": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-6-i-randstaaf-moment": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-6-i-randstaaf-t-y-x": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-6-i-randstaaf-verstijfd": {
+   "status": "gecontroleerd"
+  },
+  "en1993-1-8-7-7-u-randstaaf-k-n-tussenruimte": {
+   "status": "gecontroleerd"
+  },
+  "en1995-1-1-2-3-2-2-stijfheid-eindwaarde-ugt": {
+   "status": "gecontroleerd"
+  },
+  "en1995-1-1-6-3-2-knik-twee-assen": {
+   "status": "gecontroleerd"
+  },
+  "en1995-1-1-6-4-2-taps-eenzijdig": {
+   "status": "gecontroleerd"
+  },
+  "en1995-1-1-6-4-3-topzone-trek-loodrecht": {
+   "status": "gecontroleerd"
+  },
+  "en1995-1-1-6-4-4-vingerlas-rechte-ligger": {
+   "status": "gecontroleerd"
+  },
+  "en1995-1-1-6-5-2-uitkeping-bij-oplegging": {
+   "status": "gecontroleerd"
+  },
+  "en1995-1-1-7-3-3-vloertrilling-eisen": {
+   "status": "gecontroleerd"
+  },
+  "en1995-1-1-8-1-4-splijten-kracht-onder-hoek": {
+   "status": "gecontroleerd"
+  },
+  "en1995-1-1-8-7-2-uittreksterkte-schroef-algemeen": {
+   "status": "gecontroleerd"
+  },
+  "en1995-1-1-8-8-5-2-hechtplaat-plaatsterkte": {
+   "status": "deels",
+   "opmerking": "(8.59): alle uitgaven drukken F_x,Ed, hier staat F_y,Ed. De overige formules kloppen met de druk."
+  },
+  "en1995-1-1-9-1-1-lijmvoeg-lijf-flens": {
+   "status": "gecontroleerd"
+  },
+  "en1995-1-1-9-1-2-dunne-flenzen-lijmvoeg": {
+   "status": "deels",
+   "opmerking": "(9.14): de druk heeft h_f in de noemer, hier staat b_w. De overige formules kloppen met de druk."
+  },
+  "en1995-1-1-9-2-5-3-stabiliteitsverband": {
+   "status": "gecontroleerd"
+  },
+  "en1995-1-1-c-3-kolom-met-klossen": {
+   "status": "gecontroleerd"
+  },
+  "en1995-1-1-c-4-vakwerkkolom": {
+   "status": "gecontroleerd"
+  },
+  "en1995-1-2-2-4-2-reductiefactor-belasting": {
+   "status": "deels",
+   "opmerking": "(2.9a): de druk mist ψ_0,1; de zusternormen voor beton en staal bij brand hebben die wel. De overige formules kloppen met de druk."
+  },
+  "en1995-1-2-3-4-2-inbranding-eendimensionaal": {
+   "status": "gecontroleerd"
+  },
+  "en1995-1-2-6-2-2-1-brandwerendheid-verbinding": {
+   "status": "deels",
+   "opmerking": "(6.7) klopt; de omschrijving van η_0 is in de druk het omgekeerde van wat de formule nodig heeft."
+  },
+  "en1995-1-2-a-2-inbranddiepte-parametrisch": {
+   "status": "deels",
+   "opmerking": "(A.6b): alle uitgaven drukken een extra factor t, die hier is weggelaten. De overige formules kloppen met de druk."
+  },
+  "en1995-1-2-d-2-inbrandsnelheid-holle-ruimte": {
+   "status": "deels",
+   "opmerking": "De waarden kloppen; de druk noemt vier keer ξ_h, hier zijn de laatste twee als ξ_b gelezen, zoals de lijst van symbolen zegt."
+  }
+ }
+}

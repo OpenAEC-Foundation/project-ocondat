@@ -1,0 +1,223 @@
+# file | Dutch | English, below the set and the group they belong to
+@ tekenblokken Architecture
+= zitten | Banken en stoelen | Sofas and chairs
+Chair | Stoel | Chair
+ChairUpholstered | Fauteuil | Armchair
+ChairWoodArms | Fauteuil, houten leuningen | Armchair, wooden arms
+CouchUpholstered | Bank, 2 zitplaatsen | Sofa, 2 seats
+SofaUpholstered | Bank, 3 zitplaatsen | Sofa, 3 seats
+SectionalArmL | Hoekbank, armdeel 1 | Sectional sofa, arm part 1
+SectionalArmR | Hoekbank, armdeel 2 | Sectional sofa, arm part 2
+SectionalCorner | Hoekbank, hoekdeel | Sectional sofa, corner
+SectionalLoungeL | Hoekbank, ligdeel 1 | Sectional sofa, lounge 1
+SectionalLoungeR | Hoekbank, ligdeel 2 | Sectional sofa, lounge 2
+SectionalNoArm | Hoekbank, middendeel | Sectional sofa, middle part
+FootStoolUpholstered | Voetenbank | Footstool
+= slapen | Bedden | Beds
+BedSingle | Bed, eenpersoons | Bed, single
+BedDouble | Bed, tweepersoons | Bed, double
+BedQueen | Bed, tweepersoons breed | Bed, queen
+BedKing | Bed, tweepersoons extra breed | Bed, king
+= wonen | Tafels en recreatie | Tables and leisure
+TableOval-90-72x44x | Tafel, ovaal met inlegbladen | Table, oval with leaves
+TableRect-90-72x44 | Tafel, rechthoekig met inlegbladen | Table, rectangular with leaves
+TableRnd-48 | Tafel, rond 1220 | Table, round 1220
+Bar-48 | Bar | Bar
+PokerTable | Pokertafel | Poker table
+PoolTable-8 | Pooltafel | Pool table
+Fireplace | Open haard | Fireplace
+WoodStove-Med | Houtkachel, middel | Wood stove, medium
+WoodStove-Sml | Houtkachel, klein | Wood stove, small
+Television-55 | Televisie, 55 inch | Television, 55 inch
+= keuken | Keuken en was | Kitchen and laundry
+Range-ElecBackCtrl | Fornuis, elektrisch, bediening achter | Range, electric, controls at the back
+Range-ElecFrontCtrl | Fornuis, elektrisch, bediening voor | Range, electric, controls at the front
+Range-GasBackCtrl | Fornuis, gas, bediening achter | Range, gas, controls at the back
+Range-GasFrontCtrl | Fornuis, gas, bediening voor | Range, gas, controls at the front
+Range-Hood | Afzuigkap | Range hood
+Refrigerator-SglDoor | Koelkast, enkele deur | Refrigerator, single door
+Refrigerator-SbS | Koelkast, dubbele deur | Refrigerator, side by side
+Dishwasher | Vaatwasser | Dishwasher
+Washer | Wasmachine | Washing machine
+Dryer | Droger | Dryer
+LowerCorner | Onderkast, hoek | Base cabinet, corner
+LowerCornerAlt1 | Onderkast, schuine hoek | Base cabinet, angled corner
+Sink-Single | Spoelbak, enkel | Sink, single
+Sink-Double | Spoelbak, dubbel | Sink, double
+Sink-Insert | Spoelbak, inbouw | Sink, inset
+Sink-Stand | Uitstortgootsteen | Utility sink
+= sanitair | Sanitair | Sanitary
+Bathtub-60x30 | Ligbad 1524 x 762 | Bathtub 1524 x 762
+Bathtub-72x30 | Ligbad 1829 x 762 | Bathtub 1829 x 762
+ShowerBase-30x30 | Douchebak 762 x 762 | Shower tray 762 x 762
+ShowerBase-36x36 | Douchebak 914 x 914 | Shower tray 914 x 914
+ShowerBase-36x36Cnr | Douchebak, vijfhoekig 914 x 914 | Shower tray, five-sided 914 x 914
+Sink | Wastafel, ovaal | Washbasin, oval
+Toilet | Toilet met reservoir | Toilet with cistern
+= deuren | Deuren en ramen | Doors and windows
+ExtrSwng-36RH | Buitendeur 914 | Exterior door 914
+ExtrSwng-Dbl36 | Buitendeur, dubbel 2 x 914 | Exterior door, double 2 x 914
+ExtrSlider-72 | Schuifpui 1829 | Sliding patio door 1829
+IntrSwng-32RH | Binnendeur 813 | Interior door 813
+IntrSwng-Dbl32 | Binnendeur, dubbel 2 x 813 | Interior door, double 2 x 813
+IntrPocket-32 | Schuifdeur in de wand 813 | Pocket door 813
+IntrSlidr-Dbl32 | Schuifdeuren langs elkaar 2 x 813 | Bypass sliding doors 2 x 813
+IntrBifold-32 | Vouwdeur 813 | Bifold door 813
+IntrBifold-Dbl36 | Vouwdeur, dubbel 2 x 914 | Bifold door, double 2 x 914
+Csmt-24 | Draairaam 610 | Casement window 610
+Csmt-36 | Draairaam 914 | Casement window 914
+Garage-9x8 | Garagedeur 2743 | Garage door 2743
+Garage-16x8 | Garagedeur, dubbel 4877 | Garage door, double 4877
+= groen | Bomen en struiken | Trees and shrubs
+DeciduousTree | Loofboom, bovenaanzicht | Deciduous tree, plan
+ConiferousTree | Naaldboom, bovenaanzicht | Coniferous tree, plan
+DeciduousShrub | Loofstruik, bovenaanzicht | Deciduous shrub, plan
+ConiferousShrub | Naaldstruik, bovenaanzicht | Coniferous shrub, plan
+Tree1 | Boom, bovenaanzicht | Tree, plan
+Shrub1 | Struik, bovenaanzicht | Shrub, plan
+@ tekenblokken InfoTech
+= ict | ICT en netwerk | IT and network
+19in9u | Netwerkkast 19 inch, 9 HE | Rack 19 inch, 9U
+19in21u | Netwerkkast 19 inch, 21 HE | Rack 19 inch, 21U
+19in42u | Netwerkkast 19 inch, 42 HE | Rack 19 inch, 42U
+CableManager | Kabelgeleider | Cable manager
+Server1U | Server, 1 HE | Server, 1U
+Server2U | Server, 2 HE | Server, 2U
+Server4U | Server, 4 HE | Server, 4U
+Cloud | Cloud | Cloud
+Firewall | Firewall | Firewall
+Hub | Hub | Hub
+Inkjet | Inkjetprinter | Inkjet printer
+Laser | Laserprinter | Laser printer
+Laptop | Laptop | Laptop
+Monitor | Beeldscherm | Monitor
+PC | Computer | Computer
+Server | Server | Server
+MediaFibre | Glasvezel | Optical fibre
+MediaTwistedPair | Netwerkkabel, getwist | Twisted pair cable
+OpticalNetworkTerm | Glasvezelaansluiting | Optical network terminal
+Switch | Switch | Switch
+WirelessAP | Draadloos toegangspunt | Wireless access point
+WirelessRouterFW | Draadloze router met firewall | Wireless router with firewall
+@ detailtekeningen .
+= lijnen | Lijnen en maaiveld | Lines and ground
+afbreek kolom rond 150mm | Afbreeklijn, ronde kolom | Break line, round column
+afbreek kolom vierkant 150mm | Afbreeklijn, vierkante kolom | Break line, square column
+break line 0 25 m break line | Afbreeklijn | Break line
+g referentiepunt type 1 | Referentiepunt | Reference point
+hoogtesymbool | Hoogtemaat | Level mark
+maaiveld std | Maaiveld | Ground level
+maaiveld type 1 | Maaiveld, breed | Ground level, wide
+= fundering | Fundering en vloer | Foundation and floor
+ps bekisting 2d type 01 | EPS-bekisting funderingsbalk | EPS formwork for a foundation beam
+ventilatie koker kruiprmt | Ventilatiekoker kruipruimte | Crawl space ventilation duct
+paal aanzicht type 1 | Paal, aanzicht smal | Pile, view, narrow
+paal aanzicht type 2 | Paal, aanzicht breed | Pile, view, wide
+ribcassettervloer dwarssnede | Ribcassettevloer, oplegging dwars | Ribbed floor, bearing across
+ribcassettervloer langssnede | Ribcassettevloer, oplegging langs | Ribbed floor, bearing along
+ribcassettevloer dwars 1200 | Ribcassettevloer 1200 | Ribbed floor 1200
+ribcassettevloer dwars 900 | Ribcassettevloer 900 | Ribbed floor 900
+vl vloerverwarmingslangen | Vloerverwarming, leidingen | Underfloor heating pipes
+verstelbare tegeldrager | Tegeldrager, verstelbaar | Paving support, adjustable
+vijzel h 125 | Vijzel verhoogde vloer 125 | Raised floor pedestal 125
+= ankers | Ankers en verbindingen | Anchors and connections
+anker recht | Anker, recht | Anchor, straight
+ankerrail | Ankerrail | Anchor channel
+balkanker balkhoogte 196 | Balkanker 196 | Beam hanger 196
+dakvoetanker 25x170 6x60 | Dakvoetanker | Eaves anchor
+hsb vloeranker 25x170 6x60 | Vloeranker houtskeletbouw | Floor anchor for timber frame
+l anker zwaar 120x90 | Hoekanker, zwaar 120 x 90 | Angle bracket, heavy 120 x 90
+l anker zwaar 150x75 | Hoekanker, zwaar 150 x 75 | Angle bracket, heavy 150 x 75
+l anker 60x60 | Hoekanker 60 x 60 | Angle bracket 60 x 60
+l anker 90x60 | Hoekanker 90 x 60 | Angle bracket 90 x 60
+l anker 90x90 | Hoekanker 90 x 90 | Angle bracket 90 x 90
+l anker schuin 90x90 | Hoekanker, schuin 90 x 90 | Angle bracket, sloped 90 x 90
+kozijnstelhoek 65x180 175 | Kozijnstelhoek | Frame fixing bracket
+vloer kozijnstrip vlak | Kozijnstrip, vlak | Frame strip, flat
+vloer kozijnstrip hg 25 | Kozijnstrip, hoogte 25 | Frame strip, height 25
+vloer kozijnstrip hg 60 | Kozijnstrip, hoogte 60 | Frame strip, height 60
+alum anker gevelbekleding l profiel 120mm | Gevelbekledinganker, L-profiel 120 | Cladding bracket, L-section 120
+alum anker gevelbekleding t profiel 150mm | Gevelbekledinganker, T-profiel 150 | Cladding bracket, T-section 150
+stelblokje | Stelblokje | Setting block
+= wanden | Wanden en lateien | Walls and lintels
+blok kalkzandsteen 198x100 | Kalkzandsteen blok 100 x 198 | Calcium silicate block 100 x 198
+cellenbeton 150x600 brandwand | Cellenbeton wandplaat 150 x 600 | Aerated concrete panel 150 x 600
+cellenbeton 150x750 brandwand | Cellenbeton wandplaat 150 x 750 | Aerated concrete panel 150 x 750
+stalen latei type a 90x120x3 | Stalen latei, omgezet 90 x 120 | Steel lintel, folded 90 x 120
+stalen latei type a 90x150x4 | Stalen latei, omgezet 90 x 150 | Steel lintel, folded 90 x 150
+stalen latei type b 90x120x3 | Stalen latei 90 x 120 | Steel lintel 90 x 120
+prefab betonlatei 100x140 schoon v31 | Betonlatei met waterhol 100 x 140 | Concrete lintel with drip 100 x 140
+stalen kozijn 50x120 muurd 100 | Stalen kozijn 50 x 120 | Steel door frame 50 x 120
+stalen kozijn kierdichting 50x125 sp 15x48 | Stalen kozijn met kierdichting 50 x 125 | Steel door frame with seal 50 x 125
+= voegen | Voegen en glas | Joints and glass
+holle kitvoeg br w | Kitvoeg, hol | Sealant joint, hollow
+schuine kitvoeg | Kitvoeg, schuin | Sealant joint, sloped
+kitvoeg op rugvulling holle kitvoeg 10mm | Kitvoeg op rugvulling 10 | Sealant joint on backing 10
+kitvoeg op rugvulling holle kitvoeg 15mm | Kitvoeg op rugvulling 15 | Sealant joint on backing 15
+kitvoeg op rugvulling schuine kitvoeg 15mm | Kitvoeg op rugvulling, schuin 15 | Sealant joint on backing, sloped 15
+rugvulling kitvoeg afgeronde rugvulling | Rugvulling, rond | Backing, round
+compressieband b 20 | Compressieband 20 | Compression tape 20
+compressieband b 30 | Compressieband 30 | Compression tape 30
+dubbelglas 4 16 8 | Dubbel glas 4-16-8 | Double glazing 4-16-8
+dubbelglas 6 12 6 | Dubbel glas 6-12-6 | Double glazing 6-12-6
+tripleglas 4 12 4 12 4 | Drievoudig glas 4-12-4-12-4 | Triple glazing 4-12-4-12-4
+tripleglas 8 12 6 12 12 | Drievoudig glas 8-12-6-12-12 | Triple glazing 8-12-6-12-12
+glaslatblokje generiek | Glasblokje, schuin | Glazing block, sloped
+deurkruk | Deurkruk | Door handle
+deur tochtprofiel type 1 | Tochtprofiel deur | Door draught seal
+= gevel | Gevelafwerking | Facade finish
+ht channelsiding 19x136 | Houten channelsiding 19 x 136 | Timber channel siding 19 x 136
+ht rabbatdeel 19x136 | Houten rabatdeel 19 x 136 | Timber rebated board 19 x 136
+ht zweeds rabbat 19x136 v3 | Houten Zweeds rabat 19 x 136 | Timber Swedish weatherboard 19 x 136
+druip afsluitprofiel gevelisolatiesyst afsluitprof 10mm | Afsluitprofiel gevelisolatie 10 | End profile for facade insulation 10
+druip afsluitprofiel gevelisolatiesyst druiplijst | Druiplijst gevelisolatie | Drip profile for facade insulation
+sokkelprofiel gevelisolatiesyst sokkelprofiel 90mm | Sokkelprofiel gevelisolatie 90 | Base profile for facade insulation 90
+= binnen | Binnenafwerking | Interior finish
+mdf ankerlat 12x95 | MDF ankerlat 12 x 95 | MDF rebated batten 12 x 95
+mdf koplat 22x92 | MDF koplat 22 x 92 | MDF end trim 22 x 92
+mdf koplat 22x120 | MDF koplat 22 x 120 | MDF end trim 22 x 120
+mdf dagkantafwerking kdh 400 | MDF dagkantafwerking | MDF reveal lining
+rvs hoekbeschermer 42 f rvs l30x30 | Hoekbeschermer, rvs 30 x 30 | Corner guard, stainless 30 x 30
+rvs hoekbeschermer 42 f rvs l40x40 | Hoekbeschermer, rvs 40 x 40 | Corner guard, stainless 40 x 40
+tegelhoekprofiel hoekprofiel 10mm | Tegelhoekprofiel 10 | Tile corner profile 10
+tegelhoekprofiel kwartrond 8mm | Tegelprofiel, kwartrond 8 | Tile profile, quarter round 8
+plint hout hardhout 12x50 | Plint, hout 12 x 50 | Skirting, timber 12 x 50
+plint mdf lakdragerfolie mdf 12x55 | Plint, MDF 12 x 55 | Skirting, MDF 12 x 55
+plint mdf lakdragerfolie mdf12x70 | Plint, MDF 12 x 70 | Skirting, MDF 12 x 70
+plint pvc l16x75 | Plint, pvc 16 x 75 | Skirting, PVC 16 x 75
+plint pvc l19x100 | Plint, pvc 19 x 100 | Skirting, PVC 19 x 100
+plint alum gezet 70x2 | Plint, aluminium gezet 70 | Skirting, folded aluminium 70
+rvs vloerstrip | Vloerstrip | Floor strip
+rvs vloerstrip alum tapijtstop | Tapijtstrip | Carpet strip
+= plafonds | Plafonds | Ceilings
+plafond l profiel randprofiel 24x24 | Plafond randprofiel 24 x 24 | Ceiling edge profile 24 x 24
+plafond t profiel profiel 16mm | Plafond T-profiel 16 | Ceiling T-profile 16
+plafond t profiel profiel 24mm | Plafond T-profiel 24 | Ceiling T-profile 24
+plafondhanger afhanganker | Plafondhanger, afhanganker | Ceiling hanger, anchor
+plafondhanger bevestigingsanker | Plafondhanger, bevestigingsanker | Ceiling hanger, fixing clip
+plafondhanger snelafhanger | Plafondhanger, snelafhanger | Ceiling hanger, quick hanger
+plafondhanger hanger systeemplafond | Plafondhanger, systeemplafond | Ceiling hanger, tile ceiling
+vast plafond houten regelwerk | Vast plafond op houten regels | Fixed ceiling on timber battens
+verlaagd plafond hwc | Verlaagd plafond, houtwolcement | Suspended ceiling, wood wool cement
+verlaagd plafond minerale wol | Verlaagd plafond, minerale wol | Suspended ceiling, mineral wool
+verlaagd plafond minerale wol verdekt | Verlaagd plafond, minerale wol verdekt | Suspended ceiling, mineral wool, concealed
+= dak | Dak en hemelwater | Roof and rainwater
+dakpan type 1 | Dakpan | Roof tile
+00 g gind laag dak | Grindlaag op dak | Gravel layer on a roof
+90 g mossedum | Mos-sedum | Moss and sedum
+mossedum detail maaiveld in detail | Mos-sedum met drainagelaag | Moss and sedum with drainage layer
+bakgoot type 1 | Bakgoot | Box gutter
+bakgoot zink b37 dakhelling 45 | Bakgoot, zink B37 | Box gutter, zinc B37
+bakgoot zink b44 dakhelling 50 | Bakgoot, zink B44 | Box gutter, zinc B44
+mastgoot zink 30 M44 dakhelling 30 | Mastgoot, zink M44 | Half-round gutter, zinc M44
+mastgoot zink 45 M37 dakhelling 45 | Mastgoot, zink M37 | Half-round gutter, zinc M37
+hwa 70mm plattegrond | Hemelwaterafvoer 70, plattegrond | Downpipe 70, plan
+hwa 100mm plattegrond | Hemelwaterafvoer 100, plattegrond | Downpipe 100, plan
+hwa 70mm snede | Hemelwaterafvoer 70, aanzicht | Downpipe 70, view
+noodoverloop | Noodoverloop | Emergency overflow
+stadsuitloop uitloop 60 hwa 80 muurd 200 | Stadsuitloop | Parapet outlet
+= buiten | Bestrating en groen | Paving and planting
+bestrating betonstraatsteen 210x105x80 | Betonstraatsteen 105 x 80 | Concrete paving block 105 x 80
+betontegel std | Betontegel 300 x 50 | Concrete paving slab 300 x 50
+straatklinker std | Straatklinker 100 x 50 | Paving brick 100 x 50
+di boom | Boom, eenvoudig | Tree, simple

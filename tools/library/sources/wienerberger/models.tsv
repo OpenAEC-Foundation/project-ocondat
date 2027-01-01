@@ -1,0 +1,24 @@
+id	name	form	width	length	lath_min	lath_max	cover_min	cover_max	height	thickness	pitch	ridge	eaves	verge_left	verge_right	ridge_width	bond	sheet
+actua-10-eb	Actua 10 EB	flat	303	472	310	380	262	262	31	12	25	40	340	172	214	200	1	Infoblad Actua 10 EB
+alegra-10	Alegra 10	roll	304	477	333	370	254	254	46	12	25	85	300	210	225	225	0	Infoblad Alegra 10
+alegra-12	Alegra 12	roll	270	433	340	370	208	216	46	11	25	35	320	187	228	225	0	Infoblad Alegra 12
+datura	Datura	flat	251	404	270	307	211	211	30	12	25	40	290	130	210	200	1	Infoblad Datura
+domino	Domino	flat	257	436	343	354	225	225	40	12	25	60	300	161	191	200	0	Infoblad Domino
+jura-nova	Jura Nova	troughs	306	471	335	390	263	263	32	12	25	35	360	225	257	202	0	Infoblad Jura Nova
+leipan-301	Leipan 301	flat	170	270	90	110	170	170	12	12	40	40	85	85	85	200	1	Infoblad Leipan 301
+madura	Madura	wave	287	457	335	370	234	240	60	12	25	40	310	205	255	225	0	Infoblad Madura
+maduramax	MaduraMax	wave	303	476	355	389	250	257	60	12	25	40	320	224	261	225	0	Infoblad MaduraMax
+mikado	Mikado	flat	275	446	343	371	229	229	49	12	25	40	320	97	190	200	0	Infoblad Mikado
+modula	Modula	double	328	443	320	370	300	300	40	12	25	45	340	136	160	225	0	Infoblad Modula
+ovh-klassiek	OVH Klassiek	wave	267	367	308	308	204	204	68	11	25	35	245	190	230	225	0	Infoblad OVH Klassiek
+ovh-vario	OVH Vario	wave	256	382	305	320	200	204	65	10	25	35	255	198	216	225	0	Infoblad OVH Vario
+oude-holle-451	Oude Holle 451	wave	246	348	277	277	194	194	65	17	25	30	240	172	205	230	0	Infoblad Oude Holle 451
+standard-mulden	Standard Mulden	troughs	242	420	336	347	210	210	30	12	25	60	280	183	207	200	0	Infoblad Standard Mulden
+tuile-du-nord-18	Tuile du Nord 18	roll	255	322	235	260	225	225	39	12	25	40	215	207	190	230	0	Infoblad Tuile du Nord 18
+tuile-du-nord-44	Tuile du Nord 44	roll	221	304	248	248	195	195	38	15	25	40	215	166	185	230	0	Infoblad Tuile du Nord 44
+tuile-du-nord-993	Tuile du Nord 993	roll	255	322	248	248	210	210	38	15	25	35	215	174	212	230	0	Infoblad Tuile du Nord 993
+tuile-du-nord-opalys	Tuile du Nord Opalys	double	440	304	253	260	403	403	45	13	25	40	213	180	194	208	0	Infoblad Tuile du Nord Opalys
+vauban	Vauban	flat	202	366	258	273	168	168	30	14	25	40	250	130	197	200	1	Infoblad Vauban
+vhv-klassiek	VHV Klassiek	wave	261	371	288	308	218	218	52	10	25	35	255	186	225	225	0	Infoblad VHV Klassiek
+vhv-vario	VHV Vario	wave	269	379	288	308	216	222	60	11	25	40	255	187	229	225	0	Infoblad VHV Vario
+visio	Visio	flat	265	450	350	380	221	221	54	12	25	40	320	149	190	200	0	Infoblad Visio

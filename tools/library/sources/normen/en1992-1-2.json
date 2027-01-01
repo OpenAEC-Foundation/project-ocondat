@@ -1,0 +1,676 @@
+{
+ "formulas": [
+  {
+   "id": "en1992-1-2-2-3-materiaaleigenschappen",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Rekenwaarde van materiaaleigenschappen bij brand",
+    "en": "Design value of material properties in fire"
+   },
+   "bron": "NEN-EN 1992-1-2 2.3 (2.1), (2.2a), (2.2b)",
+   "uitleg": {
+    "nl": "Sterkte of stijfheid bij brand met de reductiefactor k_θ, en een thermische eigenschap waarvan een toename gunstig of ongunstig is; γ_M,fi is in Nederland 1,0 voor gebouwen en volgt voor andere werken per project uit NEN-EN 1990.",
+    "en": "Strength or stiffness in fire with the reduction factor k_θ, and a thermal property for which an increase is favourable or unfavourable; γ_M,fi is 1.0 for buildings in the Netherlands and follows per project from NEN-EN 1990 for other works."
+   },
+   "code": "X_k = 500 N/mm^2\nk_θ = 0.78\nγ_M,fi = 1.0\nX_d,fi = k_θ*X_k/γ_M,fi', (2.1)'\nX_kθ = 1.36 W/(m*K)\nX_d,fi,gunstig = X_kθ/γ_M,fi', (2.2a)'\nX_d,fi,ongunstig = γ_M,fi*X_kθ', (2.2b)'"
+  },
+  {
+   "id": "en1992-1-2-2-4-2-reductiefactor-belasting",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Reductiefactor η_fi voor het belastingsniveau bij brand",
+    "en": "Reduction factor η_fi for the load level in fire"
+   },
+   "bron": "NEN-EN 1992-1-2 2.4.2(2), (3) (2.4), (2.5a), (2.5b)",
+   "uitleg": {
+    "nl": "Kleinste verhouding tussen de belasting bij brand en de combinaties (6.10a) en (6.10b); in het voorbeeld de Nederlandse factoren voor CC2, met ξ·γ_G = 1,2. ψ_fi is ψ_1 of ψ_2 volgens de nationale bijlage bij NEN-EN 1990; 0,7 mag als vereenvoudiging.",
+    "en": "Smallest ratio of the load in fire to the combinations (6.10a) and (6.10b); the example has the Dutch factors for CC2, with ξ·γ_G = 1.2. ψ_fi is ψ_1 or ψ_2 according to the national annex to NEN-EN 1990; 0.7 may be used as a simplification."
+   },
+   "code": "G_k = 5.0 kN/m\nQ_k,1 = 3.0 kN/m\nγ_G = 1.35\nγ_Q,1 = 1.5\nξ = 0.89\nψ_0,1 = 0.5\nψ_fi = 0.3\nE_d = 100 kN*m\nη_fi,a = (G_k + ψ_fi*Q_k,1)/(γ_G*G_k + γ_Q,1*ψ_0,1*Q_k,1)', (2.5a)'\nη_fi,b = (G_k + ψ_fi*Q_k,1)/(ξ*γ_G*G_k + γ_Q,1*Q_k,1)', (2.5b)'\nη_fi = min(η_fi,a; η_fi,b)\nE_d,fi = η_fi*E_d', (2.4)'"
+  },
+  {
+   "id": "en1992-1-2-2-4-2-reductiefactor-610",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Reductiefactor η_fi bij combinatie (6.10)",
+    "en": "Reduction factor η_fi with combination (6.10)"
+   },
+   "bron": "NEN-EN 1992-1-2 2.4.2(3) (2.5)",
+   "uitleg": {
+    "nl": "Verhouding tussen de belasting bij brand en de enkele combinatie (6.10); in Nederland gelden voor sterkte de combinaties (6.10a) en (6.10b), en dus (2.5a) en (2.5b).",
+    "en": "Ratio of the load in fire to the single combination (6.10); in the Netherlands the combinations (6.10a) and (6.10b) apply for strength, and so (2.5a) and (2.5b)."
+   },
+   "code": "G_k = 5.0 kN/m\nQ_k,1 = 3.0 kN/m\nγ_G = 1.35\nγ_Q,1 = 1.5\nψ_fi = 0.3\nη_fi = (G_k + ψ_fi*Q_k,1)/(γ_G*G_k + γ_Q,1*Q_k,1)', (2.5)'"
+  },
+  {
+   "id": "en1992-1-2-2-4-1-toets-brand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Toets van het draagvermogen bij brand",
+    "en": "Verification of the resistance in fire"
+   },
+   "bron": "NEN-EN 1992-1-2 2.4.1(2) (2.3), 5.2(2) (5.1)",
+   "uitleg": {
+    "nl": "Belastingseffect gedeeld door de weerstand op tijdstip t; moet ten hoogste 1,0 zijn gedurende de hele vereiste tijd.",
+    "en": "Effect of actions divided by the resistance at time t; must not exceed 1.0 during the whole required period."
+   },
+   "code": "E_d,fi = 60 kN*m\nR_d,t,fi = 85 kN*m\nUC = E_d,fi/R_d,t,fi', (2.3), (5.1)'"
+  },
+  {
+   "id": "en1992-1-2-3-2-2-1-beton-druk",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Spanning-rekrelatie van beton op druk bij verhoogde temperatuur",
+    "en": "Stress-strain relation of concrete in compression at elevated temperature"
+   },
+   "bron": "NEN-EN 1992-1-2 3.2.2.1, figuur 3.1",
+   "uitleg": {
+    "nl": "Betonspanning bij rek ε, met f_c,θ, ε_c1,θ en ε_cu1,θ uit tabel 3.1 bij de betontemperatuur; voor de dalende tak is hier de toegelaten rechte lijn gebruikt.",
+    "en": "Concrete stress at strain ε, with f_c,θ, ε_c1,θ and ε_cu1,θ from table 3.1 at the concrete temperature; the permitted straight line is used here for the descending branch."
+   },
+   "code": "f_ck = 30 N/mm^2\nk_c = 0.60\nε_c1,θ = 0.0150\nε_cu1,θ = 0.0325\nε = 0.008\nf_c,θ = k_c*f_ck\nσ_stijgend = 3*ε*f_c,θ/(ε_c1,θ*(2 + (ε/ε_c1,θ)^3))\nσ_dalend = f_c,θ*(ε_cu1,θ - ε)/(ε_cu1,θ - ε_c1,θ)\nσ_c,θ = if(ε ≤ ε_c1,θ; σ_stijgend; max(σ_dalend; 0 N/mm^2))"
+  },
+  {
+   "id": "en1992-1-2-3-2-2-2-treksterkte",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Treksterkte van beton bij verhoogde temperatuur",
+    "en": "Tensile strength of concrete at elevated temperature"
+   },
+   "bron": "NEN-EN 1992-1-2 3.2.2.2 (3.1)",
+   "uitleg": {
+    "nl": "Treksterkte die tussen 100 °C en 600 °C recht afneemt tot nul; gewoonlijk wordt de treksterkte verwaarloosd.",
+    "en": "Tensile strength that decreases linearly to zero between 100 °C and 600 °C; the tensile strength is normally ignored."
+   },
+   "code": "θ = 300\nf_ck,t = 2.0 N/mm^2\nk_c,t = if(θ ≤ 100; 1.0; max(1.0 - (θ - 100)/500; 0))\nf_ck,t,θ = k_c,t*f_ck,t', (3.1)'"
+  },
+  {
+   "id": "en1992-1-2-3-2-3-betonstaal-spanning-rek",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Spanning-rekrelatie van betonstaal bij verhoogde temperatuur",
+    "en": "Stress-strain relation of reinforcing steel at elevated temperature"
+   },
+   "bron": "NEN-EN 1992-1-2 3.2.3, figuur 3.3",
+   "uitleg": {
+    "nl": "Rechte tak tot de proportionaliteitsgrens, ellips tot ε_sy, vloeiplateau tot ε_st en daling tot nul bij ε_su; de reductiefactoren staan in tabel 3.2a (klasse N), ε_st en ε_su hangen af van de wapeningsklasse. Voor voorspanstaal geldt hetzelfde model met tabel 3.3.",
+    "en": "Straight branch up to the proportional limit, ellipse up to ε_sy, yield plateau up to ε_st and decrease to zero at ε_su; the reduction factors are in table 3.2a (class N), ε_st and ε_su depend on the ductility class. The same model applies to prestressing steel with table 3.3."
+   },
+   "code": "f_yk = 500 N/mm^2\nE_s = 200000 N/mm^2\nk_sy = 0.78\nk_sp = 0.36\nk_E = 0.60\nε_sy = 0.02\nε_st = 0.15\nε_su = 0.20\nε = 0.005\nf_sy,θ = k_sy*f_yk\nf_sp,θ = k_sp*f_yk\nE_s,θ = k_E*E_s\nε_sp = f_sp,θ/E_s,θ\nc_e = (f_sy,θ - f_sp,θ)^2/((ε_sy - ε_sp)*E_s,θ - 2*(f_sy,θ - f_sp,θ))\na_e = sqrt((ε_sy - ε_sp)*(ε_sy - ε_sp + c_e/E_s,θ))\nb_e = sqrt(c_e*(ε_sy - ε_sp)*E_s,θ + c_e^2)\nσ_ellips = f_sp,θ - c_e + b_e/a_e*sqrt(max(a_e^2 - (ε_sy - ε)^2; 0))\nσ_daling = f_sy,θ*max(min(1 - (ε - ε_st)/(ε_su - ε_st); 1); 0)\nσ_s,θ = if(ε ≤ ε_sp; ε*E_s,θ; if(ε ≤ ε_sy; σ_ellips; if(ε ≤ ε_st; f_sy,θ; σ_daling)))"
+  },
+  {
+   "id": "en1992-1-2-3-2-4-factor-beta",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Factor β voor voorspanstaal",
+    "en": "Factor β for prestressing steel"
+   },
+   "bron": "NEN-EN 1992-1-2 3.2.4(2) (3.2)",
+   "uitleg": {
+    "nl": "β voor klasse A uit de eigenschappen bij normale temperatuur; in Nederland mag altijd klasse B met β = 0,9 en alleen met proeven klasse A.",
+    "en": "β for class A from the properties at normal temperature; in the Netherlands class B with β = 0.9 may always be used and class A only with tests."
+   },
+   "code": "f_pk = 1860 N/mm^2\nf_p0,1k = 1640 N/mm^2\nE_p = 195000 N/mm^2\nε_ud = 0.0315\nε_uk = 0.035\nε_e = f_p0,1k/E_p\nβ_A = (ε_ud - ε_e)/(ε_uk - ε_e)*(f_pk - f_p0,1k)/f_pk + f_p0,1k/f_pk', (3.2)'\nβ_B = 0.9"
+  },
+  {
+   "id": "en1992-1-2-3-3-1-thermische-rek-beton",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Thermische rek van beton",
+    "en": "Thermal strain of concrete"
+   },
+   "bron": "NEN-EN 1992-1-2 3.3.1",
+   "uitleg": {
+    "nl": "Rek ten opzichte van de lengte bij 20 °C, voor kiezelhoudend en voor kalksteenhoudend toeslagmateriaal, met θ in °C tussen 20 en 1200.",
+    "en": "Strain relative to the length at 20 °C, for siliceous and for calcareous aggregates, with θ in °C between 20 and 1200."
+   },
+   "code": "θ = 500\nε_c,kiezel = if(θ ≤ 700; -1.8*10^(-4) + 9*10^(-6)*θ + 2.3*10^(-11)*θ^3; 14*10^(-3))\nε_c,kalksteen = if(θ ≤ 805; -1.2*10^(-4) + 6*10^(-6)*θ + 1.4*10^(-11)*θ^3; 12*10^(-3))"
+  },
+  {
+   "id": "en1992-1-2-3-3-2-soortelijke-warmte",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Soortelijke warmte van beton",
+    "en": "Specific heat of concrete"
+   },
+   "bron": "NEN-EN 1992-1-2 3.3.2(1), (2)",
+   "uitleg": {
+    "nl": "Soortelijke warmte bij θ °C van droog beton, en met de piek tussen 100 °C en 115 °C voor een vochtgehalte u van 0 tot 3 gewichtsprocenten die daarna recht afneemt tot 200 °C.",
+    "en": "Specific heat at θ °C of dry concrete, and with the peak between 100 °C and 115 °C for a moisture content u of 0 to 3 % by weight that then decreases linearly up to 200 °C."
+   },
+   "code": "θ = 150\nu_vocht = 1.5\nc_droog = if(θ ≤ 100; 900; if(θ ≤ 200; 900 + (θ - 100); if(θ ≤ 400; 1000 + (θ - 200)/2; 1100)))\nc_piek = if(u_vocht ≤ 1.5; 900 + (1470 - 900)*u_vocht/1.5; 1470 + (2020 - 1470)*(u_vocht - 1.5)/1.5)\nc_nat = if(or(θ < 100; θ > 200); c_droog; if(θ ≤ 115; c_piek; c_piek + (1000 - c_piek)*(θ - 115)/85))\nc_p,droog = c_droog*1 J/(kg*K)\nc_p = c_nat*1 J/(kg*K)"
+  },
+  {
+   "id": "en1992-1-2-3-3-2-volumieke-massa",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Volumieke massa en volumetrische warmte van beton",
+    "en": "Density and volumetric specific heat of concrete"
+   },
+   "bron": "NEN-EN 1992-1-2 3.3.2(3), (4)",
+   "uitleg": {
+    "nl": "Volumieke massa die door vochtverlies afneemt met de temperatuur θ in °C, en het product met de soortelijke warmte c_p bij die temperatuur.",
+    "en": "Density that decreases with the temperature θ in °C due to water loss, and its product with the specific heat c_p at that temperature."
+   },
+   "code": "θ = 500\nρ_20 = 2300 kg/m^3\nc_p = 1100 J/(kg*K)\nk_ρ = if(θ ≤ 115; 1; if(θ ≤ 200; 1 - 0.02*(θ - 115)/85; if(θ ≤ 400; 0.98 - 0.03*(θ - 200)/200; 0.95 - 0.07*(θ - 400)/800)))\nρ_θ = k_ρ*ρ_20\nc_v = ρ_θ*c_p to MJ/(m^3*K)"
+  },
+  {
+   "id": "en1992-1-2-3-3-3-warmtegeleiding",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Warmtegeleidingscoëfficiënt van beton",
+    "en": "Thermal conductivity of concrete"
+   },
+   "bron": "NEN-EN 1992-1-2 3.3.3, 6.3(1)",
+   "uitleg": {
+    "nl": "In Nederland geldt de bovengrens voor kiezelhoudend en de ondergrens voor kalksteenhoudend toeslagmateriaal, ook voor hogesterktebeton; θ in °C.",
+    "en": "In the Netherlands the upper limit applies to siliceous and the lower limit to calcareous aggregates, also for high strength concrete; θ in °C."
+   },
+   "code": "θ = 500\nλ_c,kiezel = (2 - 0.2451*(θ/100) + 0.0107*(θ/100)^2)*1 W/(m*K)\nλ_c,kalksteen = (1.36 - 0.136*(θ/100) + 0.0057*(θ/100)^2)*1 W/(m*K)"
+  },
+  {
+   "id": "en1992-1-2-3-4-thermische-rek-staal",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Thermische rek van betonstaal en voorspanstaal",
+    "en": "Thermal strain of reinforcing and prestressing steel"
+   },
+   "bron": "NEN-EN 1992-1-2 3.4",
+   "uitleg": {
+    "nl": "Rek ten opzichte van de lengte bij 20 °C, met θ in °C tussen 20 en 1200.",
+    "en": "Strain relative to the length at 20 °C, with θ in °C between 20 and 1200."
+   },
+   "code": "θ = 500\nε_s,θ = if(θ ≤ 750; -2.416*10^(-4) + 1.2*10^(-5)*θ + 0.4*10^(-8)*θ^2; if(θ ≤ 860; 11*10^(-3); -6.2*10^(-3) + 2*10^(-5)*θ))\nε_p,θ = -2.016*10^(-4) + 10^(-5)*θ + 0.4*10^(-8)*θ^2"
+  },
+  {
+   "id": "en1992-1-2-4-2-4-3-drukwapening-klasse-n",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Sterkteafname van drukwapening, klasse N",
+    "en": "Strength reduction of compression reinforcement, class N"
+   },
+   "bron": "NEN-EN 1992-1-2 4.2.4.3(1)",
+   "uitleg": {
+    "nl": "Factor k_s voor de 0,2 %-rekgrens bij θ °C, voor drukwapening en voor trekwapening met een rek onder 2 %; klasse N mag in Nederland altijd. Voor trekwapening met een rek vanaf 2 % geldt tabel 3.2a.",
+    "en": "Factor k_s for the 0.2 % proof strength at θ °C, for compression reinforcement and for tension reinforcement with a strain below 2 %; class N may always be used in the Netherlands. Table 3.2a applies to tension reinforcement with a strain from 2 %."
+   },
+   "code": "θ = 450\nf_yk = 500 N/mm^2\nγ_s,fi = 1.0\nk_hoog = if(θ ≤ 700; 0.1 - 0.47*(θ - 700)/200; 0.1*(1200 - θ)/500)\nk_laag = if(θ ≤ 400; 0.7 - 0.3*(θ - 400)/300; 0.57 - 0.13*(θ - 500)/100)\nk_s = if(θ ≤ 100; 1.0; if(θ ≤ 500; k_laag; k_hoog))\nf_scd,fi = k_s*f_yk/γ_s,fi"
+  },
+  {
+   "id": "en1992-1-2-4-2-4-3-drukwapening-klasse-x",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Sterkteafname van drukwapening, klasse X",
+    "en": "Strength reduction of compression reinforcement, class X"
+   },
+   "bron": "NEN-EN 1992-1-2 4.2.4.3(1)",
+   "uitleg": {
+    "nl": "Factor k_s voor de 0,2 %-rekgrens bij θ °C voor wapening van klasse X; in Nederland alleen toegestaan met bewijs uit proeven.",
+    "en": "Factor k_s for the 0.2 % proof strength at θ °C for class X reinforcement; only permitted in the Netherlands with evidence from tests."
+   },
+   "code": "θ = 550\nk_1 = if(θ ≤ 400; 0.8 - 0.2*(θ - 400)/300; if(θ ≤ 500; 0.6 - 0.2*(θ - 500)/100; 0.33 - 0.27*(θ - 600)/100))\nk_2 = if(θ ≤ 700; 0.15 - 0.18*(θ - 700)/100; if(θ ≤ 800; 0.08 - 0.07*(θ - 800)/100; 0.05 - 0.03*(θ - 900)/100))\nk_3 = if(θ ≤ 1000; 0.04 - 0.01*(θ - 1000)/100; 0.04*(1200 - θ)/200)\nk_s = if(θ ≤ 100; 1.0; if(θ ≤ 600; k_1; if(θ ≤ 900; k_2; k_3)))"
+  },
+  {
+   "id": "en1992-1-2-4-3-3-totale-rek",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Totale rek in een geavanceerde berekening",
+    "en": "Total strain in an advanced calculation"
+   },
+   "bron": "NEN-EN 1992-1-2 4.3.3(5) (4.15)",
+   "uitleg": {
+    "nl": "Som van de thermische rek, de rek door spanning, de kruiprek en de tijdelijke rek; de laatste drie zijn bij druk negatief als uitzetting positief is.",
+    "en": "Sum of the thermal strain, the strain due to stress, the creep strain and the transient strain; the last three are negative in compression if expansion is positive."
+   },
+   "code": "ε_th = 0.0072\nε_σ = -0.0020\nε_kruip = -0.0005\nε_tr = -0.0030\nε = ε_th + ε_σ + ε_kruip + ε_tr', (4.15)'"
+  },
+  {
+   "id": "en1992-1-2-4-6-voegopening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Opening in een voeg",
+    "en": "Opening in a joint"
+   },
+   "bron": "NEN-EN 1992-1-2 4.6(4)",
+   "uitleg": {
+    "nl": "Voor de thermische isolatie is een voeg ten hoogste 20 mm breed en niet dieper dan de helft van de minimale dikte d van het scheidende element; 1 is voldaan.",
+    "en": "For thermal insulation a joint is at most 20 mm wide and not deeper than half the minimum thickness d of the separating member; 1 means satisfied."
+   },
+   "code": "b_voeg = 15 mm\nt_voeg = 50 mm\nd_min = 120 mm\nvoldoet = if(and(b_voeg ≤ 20 mm; t_voeg ≤ d_min/2); 1; 0)"
+  },
+  {
+   "id": "en1992-1-2-5-2-voorspanning-wapeningsafstand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Toeslag op de wapeningsafstand voor voorspanstaal",
+    "en": "Increase of the axis distance for prestressing steel"
+   },
+   "bron": "NEN-EN 1992-1-2 5.2(5)",
+   "uitleg": {
+    "nl": "De wapeningsafstand a uit de tabellen neemt toe met 10 mm voor staven (kritieke temperatuur 400 °C) en 15 mm voor draden en strengen (350 °C), wat volgt uit (5.3).",
+    "en": "The axis distance a from the tables increases by 10 mm for bars (critical temperature 400 °C) and 15 mm for wires and strands (350 °C), which follows from (5.3)."
+   },
+   "code": "a_tabel = 40 mm\na_staaf = a_tabel + 0.1*(500 - 400)*1 mm\na_streng = a_tabel + 0.1*(500 - 350)*1 mm"
+  },
+  {
+   "id": "en1992-1-2-5-2-referentiekromme-betonstaal",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Referentiekromme van betonstaal voor de kritieke temperatuur",
+    "en": "Reference curve of reinforcing steel for the critical temperature"
+   },
+   "bron": "NEN-EN 1992-1-2 5.2(6), figuur 5.1 kromme 1",
+   "uitleg": {
+    "nl": "Factor k_s bij θ °C die bij de tabellen van hoofdstuk 5 en bijlage E hoort, voor warmgewalst en koudvervormd betonstaal.",
+    "en": "Factor k_s at θ °C that belongs to the tables of section 5 and annex E, for hot rolled and cold worked reinforcing steel."
+   },
+   "code": "θ = 500\nk_s = if(θ ≤ 350; 1.0; if(θ ≤ 500; 1.0 - 0.4*(θ - 350)/150; if(θ ≤ 700; 0.61 - 0.5*(θ - 500)/200; 0.1 - 0.1*(θ - 700)/500)))"
+  },
+  {
+   "id": "en1992-1-2-5-2-referentiekromme-voorspanstaal",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Referentiekrommen van voorspanstaal voor de kritieke temperatuur",
+    "en": "Reference curves of prestressing steel for the critical temperature"
+   },
+   "bron": "NEN-EN 1992-1-2 5.2(6), figuur 5.1 krommen 2 en 3",
+   "uitleg": {
+    "nl": "Factor k_p bij θ °C ten opzichte van f_pk, voor staven en voor draden en strengen.",
+    "en": "Factor k_p at θ °C relative to f_pk, for bars and for wires and strands."
+   },
+   "code": "θ = 350\nk_eind = 0.1 - 0.1*(θ - 550)/650\nk_p,staaf = if(θ ≤ 200; 1.0; if(θ ≤ 400; 1.0 - 0.45*(θ - 200)/200; if(θ ≤ 550; 0.55 - 0.45*(θ - 400)/150; k_eind)))\nk_p,streng = if(θ ≤ 100; 1.0; if(θ ≤ 350; 1.0 - 0.45*(θ - 100)/250; if(θ ≤ 550; 0.55 - 0.45*(θ - 350)/200; k_eind)))"
+  },
+  {
+   "id": "en1992-1-2-5-2-kritieke-temperatuur",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Aanpassing van de wapeningsafstand aan de kritieke temperatuur",
+    "en": "Adjustment of the axis distance to the critical temperature"
+   },
+   "bron": "NEN-EN 1992-1-2 5.2(7), (8) (5.2), (5.3)",
+   "uitleg": {
+    "nl": "Staalspanning bij brand, de kritieke temperatuur in °C uit de omgekeerde referentiekromme van betonstaal, en de aangepaste wapeningsafstand uit de tabellen 5.5, 5.6 of 5.9; geldig tussen 350 °C en 700 °C.",
+    "en": "Steel stress in fire, the critical temperature in °C from the inverted reference curve of reinforcing steel, and the adjusted axis distance from tables 5.5, 5.6 or 5.9; valid between 350 °C and 700 °C."
+   },
+   "code": "η_fi = 0.60\nf_yk = 500 N/mm^2\nγ_s = 1.15\nA_s,req = 900 mm^2\nA_s,prov = 1005 mm^2\na_tabel = 40 mm\nσ_s,fi = η_fi*f_yk/γ_s*A_s,req/A_s,prov', (5.2)'\nk_s = σ_s,fi/f_yk\nθ_cr = if(k_s ≥ 0.6; 350 + 150*(1 - k_s)/0.4; 500 + 200*(0.61 - k_s)/0.5)\nΔa = 0.1*(500 - θ_cr)*1 mm', (5.3)'\na_nodig = a_tabel + Δa\ngeldig = if(and(θ_cr > 350; θ_cr < 700); 1; 0)"
+  },
+  {
+   "id": "en1992-1-2-5-2-breedte-lage-temperatuur",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Vergroting van de breedte bij een lage kritieke temperatuur",
+    "en": "Increase of the width at a low critical temperature"
+   },
+   "bron": "NEN-EN 1992-1-2 5.2(10) (5.4)",
+   "uitleg": {
+    "nl": "Minimale breedte van een element op trek of van de trekzone van een balk als de kritieke temperatuur onder 400 °C ligt.",
+    "en": "Minimum width of a tension member or of the tension zone of a beam if the critical temperature is below 400 °C."
+   },
+   "code": "b_min = 200 mm\nθ_cr = 350\nb_mod = b_min + 0.8*max(400 - θ_cr; 0)*1 mm', (5.4)'"
+  },
+  {
+   "id": "en1992-1-2-5-2-gemiddelde-wapeningsafstand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Gemiddelde wapeningsafstand bij meer lagen",
+    "en": "Average axis distance with several layers"
+   },
+   "bron": "NEN-EN 1992-1-2 5.2(15), (17) (5.5)",
+   "uitleg": {
+    "nl": "Afstand gewogen naar staafoppervlakte, met a_i tot het dichtstbijzijnde verhitte vlak; bij staal van verschillende sterkte weegt ook f_yk mee. Elke staaf houdt ten minste de helft van a_m (en de waarde voor R 30 bij één laag).",
+    "en": "Distance weighted by bar area, with a_i to the nearest heated face; with steel of different strength f_yk is included in the weight. Every bar keeps at least half of a_m (and the value for R 30 in a single layer)."
+   },
+   "code": "A_s1 = 982 mm^2\na_1 = 45 mm\nf_yk1 = 500 N/mm^2\nA_s2 = 628 mm^2\na_2 = 90 mm\nf_yk2 = 500 N/mm^2\na_m = (A_s1*a_1 + A_s2*a_2)/(A_s1 + A_s2)', (5.5)'\na_m,sterkte = (A_s1*f_yk1*a_1 + A_s2*f_yk2*a_2)/(A_s1*f_yk1 + A_s2*f_yk2)\nvoldoet_staaf = if(min(a_1; a_2) ≥ a_m/2; 1; 0)"
+  },
+  {
+   "id": "en1992-1-2-5-3-2-geldigheid-methode-a",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Geldigheid van methode A voor kolommen",
+    "en": "Validity of method A for columns"
+   },
+   "bron": "NEN-EN 1992-1-2 5.3.2(2)",
+   "uitleg": {
+    "nl": "Grenzen voor lengte, excentriciteit en wapening van een geschoorde kolom; de Nederlandse e_max is 0,4 h vanaf een kolombreedte van 300 mm en daaronder 0,15 h.",
+    "en": "Limits on length, eccentricity and reinforcement of a braced column; the Dutch e_max is 0.4 h from a column width of 300 mm and 0.15 h below that."
+   },
+   "code": "b = 300 mm\nh_k = 300 mm\nl_0,fi = 2.0 m\nM_0Ed,fi = 30 kN*m\nN_0Ed,fi = 700 kN\nA_s = 1257 mm^2\ne_1 = M_0Ed,fi/N_0Ed,fi to mm\ne_max = if(b ≥ 300 mm; 0.4*h_k; 0.15*h_k)\ngeldig = if(and(l_0,fi ≤ 3 m; e_1 ≤ e_max; A_s < 0.04*b*h_k); 1; 0)"
+  },
+  {
+   "id": "en1992-1-2-5-3-2-brandwerendheid-kolom",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Brandwerendheid van een kolom, methode A",
+    "en": "Fire resistance of a column, method A"
+   },
+   "bron": "NEN-EN 1992-1-2 5.3.2(3), (4) (5.6), (5.7)",
+   "uitleg": {
+    "nl": "Brandwerendheid in minuten uit belastingsgraad, wapeningsafstand, lengte, afmeting en aantal staven; geldig voor a van 25 tot 80 mm, l_0,fi van 2 tot 6 m, b_r van 200 tot 450 mm en h ≤ 1,5 b. Een kortere of dikkere kolom rekent met de grenswaarde.",
+    "en": "Fire resistance in minutes from degree of utilisation, axis distance, length, size and number of bars; valid for a from 25 to 80 mm, l_0,fi from 2 to 6 m, b_r from 200 to 450 mm and h ≤ 1.5 b. A shorter or thicker column uses the limiting value."
+   },
+   "code": "b = 300 mm\nh_k = 300 mm\na = 40 mm\nl_0,fi = 2.0 m\nn_staven = 8\nA_s = 1608 mm^2\nf_yd = 435 N/mm^2\nf_cd = 20 N/mm^2\nα_cc = 1.0\nN_Ed,fi = 900 kN\nN_Rd = 1900 kN\nμ_fi = N_Ed,fi/N_Rd', (5.6)'\nA_c = b*h_k\nω = A_s*f_yd/(A_c*f_cd)\nb_r = min(2*A_c/(b + h_k); 450 mm)\nR_ηfi = 83*(1.00 - μ_fi*(1 + ω)/(0.85/α_cc + ω))\nR_a = 1.60*(a/(1 mm) - 30)\nR_l = 9.60*(5 - max(l_0,fi/(1 m); 2))\nR_b = 0.09*b_r/(1 mm)\nR_n = if(n_staven > 4; 12; 0)\nR_fi = 120*((R_ηfi + R_a + R_l + R_b + R_n)/120)^1.8*1 minute', (5.7)'"
+  },
+  {
+   "id": "en1992-1-2-5-3-3-kolom-methode-b",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Belastingsniveau, excentriciteit en slankheid, methode B",
+    "en": "Load level, eccentricity and slenderness, method B"
+   },
+   "bron": "NEN-EN 1992-1-2 5.3.3(2) (5.8a), (5.8b), (5.8c)",
+   "uitleg": {
+    "nl": "Ingangswaarden van tabel 5.2b voor geschoorde kolommen, met de grenzen e/b ≤ 0,25, e ≤ 100 mm en λ_fi ≤ 30; l_0,fi mag voor tussenverdiepingen 0,5 l zijn als meer dan 30 minuten vereist is.",
+    "en": "Input values of table 5.2b for braced columns, with the limits e/b ≤ 0.25, e ≤ 100 mm and λ_fi ≤ 30; l_0,fi may be 0.5 l for intermediate storeys if more than 30 minutes is required."
+   },
+   "code": "b = 300 mm\nh_k = 300 mm\nA_s = 1608 mm^2\nf_yd = 435 N/mm^2\nf_cd = 20 N/mm^2\nN_0Ed,fi = 900 kN\nM_0Ed,fi = 30 kN*m\nl_0,fi = 1.6 m\nA_c = b*h_k\nω = A_s*f_yd/(A_c*f_cd)\nn_fi = N_0Ed,fi/(0.7*(A_c*f_cd + A_s*f_yd))', (5.8a)'\ne_1 = M_0Ed,fi/N_0Ed,fi to mm', (5.8b)'\ni_min = min(b; h_k)/sqrt(12)\nλ_fi = l_0,fi/i_min', (5.8c)'\ngeldig = if(and(e_1/b ≤ 0.25; e_1 ≤ 100 mm; λ_fi ≤ 30); 1; 0)"
+  },
+  {
+   "id": "en1992-1-2-5-4-wandslankheid",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Slankheid van een wand bij brand",
+    "en": "Slenderness of a wall in fire"
+   },
+   "bron": "NEN-EN 1992-1-2 5.4.1(2), (3), 5.4.2(3)",
+   "uitleg": {
+    "nl": "Vrije hoogte gedeeld door dikte van niet-dragende en dragende wanden is ten hoogste 40; met kalksteenhoudend toeslagmateriaal mag de minimale dikte uit tabel 5.3 of 5.4 met 10 % omlaag.",
+    "en": "Clear height divided by thickness of non-loadbearing and loadbearing walls is at most 40; with calcareous aggregates the minimum thickness from table 5.3 or 5.4 may be reduced by 10 %."
+   },
+   "code": "h_wand = 3.0 m\nt_wand = 120 mm\nt_tabel = 120 mm\nUC_slankheid = (h_wand/t_wand)/40\nt_min,kalksteen = 0.9*t_tabel"
+  },
+  {
+   "id": "en1992-1-2-5-6-1-onderflens-i-balk",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Onderflens van een I-vormige balk",
+    "en": "Bottom flange of an I-shaped beam"
+   },
+   "bron": "NEN-EN 1992-1-2 5.6.1(5), (6) (5.9), (5.10)",
+   "uitleg": {
+    "nl": "Effectieve hoogte van de onderflens, die ten minste b_min moet zijn, en de grotere wapeningsafstand wanneer de flens breder is dan 1,4 b_w en b·d_eff kleiner is dan 2b_min²; b_min volgt uit tabel 5.5.",
+    "en": "Effective height of the bottom flange, which must be at least b_min, and the larger axis distance if the flange is wider than 1.4 b_w and b·d_eff is less than 2b_min²; b_min follows from table 5.5."
+   },
+   "code": "b = 360 mm\nb_w = 140 mm\nd_1 = 150 mm\nd_2 = 120 mm\nb_min = 200 mm\na = 45 mm\nd_eff = d_1 + 0.5*d_2', (5.9)'\nvoldoet_hoogte = if(d_eff ≥ b_min; 1; 0)\na_flens = max(a*(1.85 - d_eff/b_min*sqrt(b_w/b)); a)', (5.10)'\na_eff = if(and(b > 1.4*b_w; b*d_eff < 2*b_min^2); a_flens; a)"
+  },
+  {
+   "id": "en1992-1-2-5-6-3-bovenwapening-verloop",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Verloop van de bovenwapening bij doorgaande balken en platen",
+    "en": "Curtailment of the top reinforcement of continuous beams and slabs"
+   },
+   "bron": "NEN-EN 1992-1-2 5.6.3(3) (5.11)",
+   "uitleg": {
+    "nl": "Minimale bovenwapening op afstand x uit de hartlijn van een tussensteunpunt voor R 90 en hoger, tot x = 0,3 l_eff; l_eff is de grootste van de aangrenzende overspanningen.",
+    "en": "Minimum top reinforcement at distance x from the centre line of an intermediate support for R 90 and above, up to x = 0.3 l_eff; l_eff is the larger of the adjacent spans."
+   },
+   "code": "A_s,req,0 = 1500 mm^2\nl_eff = 6.0 m\nx = 1.2 m\nA_s,req,x = A_s,req,0*(1 - 2.5*x/l_eff)', (5.11)'\ngeldig = if(x ≤ 0.3*l_eff; 1; 0)"
+  },
+  {
+   "id": "en1992-1-2-5-6-3-dwarskracht-eerste-steunpunt",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Vergrote breedte bij het eerste tussensteunpunt",
+    "en": "Increased width at the first intermediate support"
+   },
+   "bron": "NEN-EN 1992-1-2 5.6.3(6)",
+   "uitleg": {
+    "nl": "Voor R 120 tot en met R 240 gelden de grotere breedten van tabel 5.7 als het eindsteunpunt geen moment opneemt en V_Ed groter is dan 2/3 van V_Rd,max; 1 betekent tabel 5.7 toepassen.",
+    "en": "For R 120 to R 240 the larger widths of table 5.7 apply if the end support has no moment resistance and V_Ed exceeds 2/3 of V_Rd,max; 1 means apply table 5.7."
+   },
+   "code": "eindmoment = 0\nV_Ed = 420 kN\nV_Rd,max = 600 kN\ntabel_5_7 = if(and(eindmoment ≡ 0; V_Ed > 2/3*V_Rd,max); 1; 0)"
+  },
+  {
+   "id": "en1992-1-2-5-6-4-minimale-doorsnede",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Minimale doorsnede van trekelementen en alzijdig verhitte balken",
+    "en": "Minimum cross-section of tension members and beams heated on all sides"
+   },
+   "bron": "NEN-EN 1992-1-2 5.6.4(1) (5.12), 5.5(3), 5.6.1(7)",
+   "uitleg": {
+    "nl": "De doorsnede is ten minste 2b_min², met b_min uit de tabellen 5.5 tot 5.7; een alzijdig verhitte balk is ook niet lager dan b_min. Dezelfde oppervlakte moet in de trekzone overblijven bij gaten in het lijf.",
+    "en": "The cross-section is at least 2b_min², with b_min from tables 5.5 to 5.7; a beam heated on all sides is also not lower than b_min. The same area must remain in the tension zone with openings in the web."
+   },
+   "code": "b = 250 mm\nh_b = 400 mm\nb_min = 200 mm\nA_c,min = 2*b_min^2', (5.12)'\nUC_A = A_c,min/(b*h_b)\nUC_h = b_min/h_b"
+  },
+  {
+   "id": "en1992-1-2-5-7-3-minimum-bovenwapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Minimale bovenwapening van doorgaande platen bij brand",
+    "en": "Minimum top reinforcement of continuous slabs in fire"
+   },
+   "bron": "NEN-EN 1992-1-2 5.7.3(3)",
+   "uitleg": {
+    "nl": "Minimaal 0,5 % van de betondoorsnede boven tussensteunpunten, onder meer bij koudvervormd staal of zonder momentopname bij de eindsteunpunten van een tweeveldsplaat; per meter breedte.",
+    "en": "At least 0.5 % of the concrete section above intermediate supports, for example with cold worked steel or without moment resistance at the end supports of a two-span slab; per metre width."
+   },
+   "code": "h_s = 200 mm\nA_s,min_per_m = 0.005*h_s*1 m to mm^2"
+  },
+  {
+   "id": "en1992-1-2-6-4-2-1-gereduceerde-dikte-hsb",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Gereduceerde betondikte van kolommen en wanden in hogesterktebeton",
+    "en": "Reduced concrete depth of columns and walls in high strength concrete"
+   },
+   "bron": "NEN-EN 1992-1-2 6.4.2.1(3), (4) (6.4)",
+   "uitleg": {
+    "nl": "Diepte van de 500 °C-isotherm vergroot met k_hsb: in Nederland 1,1 voor klasse 1 en 1,3 voor klasse 2 van tabel 6.1N, klasse 3 heeft geen waarde. Bij de zonemethode hoort de verlaagde elasticiteitsmodulus.",
+    "en": "Depth of the 500 °C isotherm increased by k_hsb: in the Netherlands 1.1 for class 1 and 1.3 for class 2 of table 6.1N, class 3 has no value. The reduced modulus of elasticity belongs to the zone method."
+   },
+   "code": "a_z,500 = 30 mm\nk_hsb = 1.1\nb = 400 mm\na_z = k_hsb*a_z,500', (6.4)'\nb_fi = b - 2*a_z\nk_c = 0.75\nE_c = 38000 N/mm^2\nE_c,fi = k_c^2*E_c"
+  },
+  {
+   "id": "en1992-1-2-6-4-2-2-momentcapaciteit-hsb",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Momentcapaciteit van balken en platen in hogesterktebeton",
+    "en": "Moment capacity of beams and slabs in high strength concrete"
+   },
+   "bron": "NEN-EN 1992-1-2 6.4.2.2(2) (6.5)",
+   "uitleg": {
+    "nl": "Momentcapaciteit van de gereduceerde doorsnede binnen de 500 °C-isotherm, verminderd met k_mom uit tabel 6.2N, die in Nederland normatief is.",
+    "en": "Moment capacity of the reduced section within the 500 °C isotherm, reduced by k_mom from table 6.2N, which is normative in the Netherlands."
+   },
+   "code": "M_500 = 180 kN*m\nk_mom = 0.98\nM_d,fi = M_500*k_mom', (6.5)'"
+  },
+  {
+   "id": "en1992-1-2-6-4-3-tabelwaarden-hsb",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Tabelwaarden voor hogesterktebeton",
+    "en": "Tabulated data for high strength concrete"
+   },
+   "bron": "NEN-EN 1992-1-2 6.4.3(1)",
+   "uitleg": {
+    "nl": "De minimale maten en de wapeningsafstand uit hoofdstuk 5 nemen toe met de factor k_hsb uit 6.4.2.1; de toeslag op de maat is dubbel als het element niet slechts aan één zijde wordt verhit.",
+    "en": "The minimum dimensions and the axis distance from section 5 increase with the factor k_hsb from 6.4.2.1; the addition to the dimension is doubled if the member is not heated on one side only."
+   },
+   "code": "k_hsb = 1.1\na_tabel = 40 mm\nb_tabel = 300 mm\nh_tabel = 120 mm\na_nodig = k_hsb*a_tabel\nh_nodig = h_tabel + (k_hsb - 1)*a_tabel\nb_nodig = b_tabel + 2*(k_hsb - 1)*a_tabel"
+  },
+  {
+   "id": "en1992-1-2-b-1-wapeningslagen",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Sterkte en ligging van wapeningslagen, 500 °C-isothermmethode",
+    "en": "Strength and position of reinforcement layers, 500 °C isotherm method"
+   },
+   "bron": "NEN-EN 1992-1-2 bijlage B, B.1.2(3), (4) (B.1), (B.2)",
+   "uitleg": {
+    "nl": "Gemiddelde sterktefactor per laag van gelijke staven en de ligging van het zwaartepunt van twee lagen, gemeten vanaf de onderkant van de gereduceerde doorsnede; B.1 is in Nederland normatief.",
+    "en": "Average strength factor per layer of equal bars and the position of the centroid of two layers, measured from the bottom of the reduced section; B.1 is normative in the Netherlands."
+   },
+   "code": "k_hoek = 0.45\nn_hoek = 2\nk_midden = 0.75\nn_midden = 2\na_1 = 45 mm\nk_v2 = 0.90\na_2 = 90 mm\nk_v1 = (n_hoek*k_hoek + n_midden*k_midden)/(n_hoek + n_midden)', (B.1)'\na = (a_1*k_v1 + a_2*k_v2)/(k_v1 + k_v2)', (B.2)'"
+  },
+  {
+   "id": "en1992-1-2-b-1-willekeurige-wapening",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Gemiddelde sterkte en ligging van willekeurig verdeelde wapening",
+    "en": "Average strength and position of arbitrarily placed reinforcement"
+   },
+   "bron": "NEN-EN 1992-1-2 bijlage B, B.1.2(6) (B.4), (B.5)",
+   "uitleg": {
+    "nl": "Gemiddelde staalsterkte van een groep staven (hier drie) met eigen temperatuur, sterkte en oppervlakte, en het zwaartepunt van hun krachten.",
+    "en": "Average steel strength of a group of bars (here three) with their own temperature, strength and area, and the centroid of their forces."
+   },
+   "code": "k_1 = 0.45\nf_sd1 = 500 N/mm^2\nA_1 = 402 mm^2\na_1 = 45 mm\nk_2 = 0.75\nf_sd2 = 500 N/mm^2\nA_2 = 402 mm^2\na_2 = 45 mm\nk_3 = 0.95\nf_sd3 = 500 N/mm^2\nA_3 = 226 mm^2\na_3 = 100 mm\nF_1 = k_1*f_sd1*A_1 to kN\nF_2 = k_2*f_sd2*A_2 to kN\nF_3 = k_3*f_sd3*A_3 to kN\nf_sd,fi,gem = (F_1 + F_2 + F_3)/(A_1 + A_2 + A_3) to N/mm^2', (B.4)'\na = (a_1*F_1 + a_2*F_2 + a_3*F_3)/(F_1 + F_2 + F_3)', (B.5)'"
+  },
+  {
+   "id": "en1992-1-2-b-1-momentcapaciteit",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Momentcapaciteit met de 500 °C-isothermmethode",
+    "en": "Moment capacity with the 500 °C isotherm method"
+   },
+   "bron": "NEN-EN 1992-1-2 bijlage B, B.1.2(7) (B.6), (B.7), (B.8), (B.9), (B.10)",
+   "uitleg": {
+    "nl": "Moment van een rechthoek met breedte b_fi en hoogte d_fi binnen de 500 °C-isotherm, met trek- en drukwapening op hun eigen temperatuur; de hefboomsarm z volgt hier uit ω_k voor een spanningsblok met η = 1. In (B.8) is de kracht in de drukwapening A_sc gebruikt, gelijk aan die in A_s2.",
+    "en": "Moment of a rectangle with width b_fi and depth d_fi within the 500 °C isotherm, with tension and compression reinforcement at their own temperature; the lever arm z follows here from ω_k for a stress block with η = 1. In (B.8) the force in the compression reinforcement A_sc is used, equal to that in A_s2."
+   },
+   "code": "b_fi = 240 mm\nd_fi = 450 mm\nf_ck = 30 N/mm^2\nf_yk = 500 N/mm^2\nγ_M,fi = 1.0\nk_s = 0.70\nk_sc = 0.60\nA_s = 1257 mm^2\nA_sc = 226 mm^2\nz_sc = 410 mm\nf_cd,fi = f_ck/γ_M,fi\nf_sd,fi = k_s*f_yk/γ_M,fi\nf_scd,fi = k_sc*f_yk/γ_M,fi\nA_s2 = A_sc*f_scd,fi/f_sd,fi\nA_s1 = A_s - A_s2', (B.9)'\nω_k = A_s1*f_sd,fi/(b_fi*d_fi*f_cd,fi)', (B.7)'\nz = d_fi*(1 - 0.5*ω_k)\nM_u1 = A_s1*f_sd,fi*z to kN*m', (B.6)'\nM_u2 = A_sc*f_scd,fi*z_sc to kN*m', (B.8)'\nM_u = M_u1 + M_u2', (B.10)'"
+  },
+  {
+   "id": "en1992-1-2-b-2-gemiddelde-reductie",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Gemiddelde reductie van de betonsterkte, zonemethode",
+    "en": "Mean reduction of the concrete strength, zone method"
+   },
+   "bron": "NEN-EN 1992-1-2 bijlage B, B.2(6) (B.11)",
+   "uitleg": {
+    "nl": "Gemiddelde van k_c in het midden van ten minste drie even dikke zones (hier vier) over de halve breedte, met een correctie voor het temperatuurverloop binnen een zone; B.2 is in Nederland normatief.",
+    "en": "Mean of k_c at the middle of at least three zones of equal thickness (here four) over half the width, with a correction for the temperature gradient within a zone; B.2 is normative in the Netherlands."
+   },
+   "code": "n_z = 4\nk_c1 = 0.20\nk_c2 = 0.65\nk_c3 = 0.90\nk_c4 = 0.97\nk_c,m = (1 - 0.2/n_z)/n_z*(k_c1 + k_c2 + k_c3 + k_c4)', (B.11)'"
+  },
+  {
+   "id": "en1992-1-2-b-2-beschadigde-zone",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Breedte van de beschadigde zone, zonemethode",
+    "en": "Width of the damaged zone, zone method"
+   },
+   "bron": "NEN-EN 1992-1-2 bijlage B, B.2(7), (8) (B.12), (B.13)",
+   "uitleg": {
+    "nl": "Dikte a_z die per verhitte zijde vervalt, voor balken en platen en voor kolommen en wanden met tweede-orde-effecten; w is de halve breedte bij verhitting aan twee zijden en k_c,M hoort bij het midden van de doorsnede.",
+    "en": "Thickness a_z that is lost per heated face, for beams and slabs and for columns and walls with second order effects; w is half the width with heating on two sides and k_c,M belongs to the middle of the section."
+   },
+   "code": "w = 150 mm\nk_c,m = 0.646\nk_c,M = 0.98\na_z,balk = w*(1 - k_c,m/k_c,M)', (B.12)'\na_z,kolom = w*(1 - (k_c,m/k_c,M)^1.3)', (B.13)'\nb_fi,balk = 2*(w - a_z,balk)\nb_fi,kolom = 2*(w - a_z,kolom)"
+  },
+  {
+   "id": "en1992-1-2-b-3-stijfheid-kolom",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Stijfheid van een kolom bij brand",
+    "en": "Stiffness of a column in fire"
+   },
+   "bron": "NEN-EN 1992-1-2 bijlage B, B.3.1(5)",
+   "uitleg": {
+    "nl": "Equivalente stijfheid van de gereduceerde betondoorsnede volgens B.2 voor een nauwkeuriger effectieve lengte; B.3 is informatief.",
+    "en": "Equivalent stiffness of the reduced concrete section according to B.2 for a more accurate effective length; B.3 is informative."
+   },
+   "code": "k_c,M = 0.90\nE_c = 33000 N/mm^2\nb_z = 220 mm\nh_z = 220 mm\nI_z = b_z*h_z^3/12\nEI_z = k_c,M^2*E_c*I_z to kN*m^2"
+  },
+  {
+   "id": "en1992-1-2-b-3-resterend-moment",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Resterende eerste-orde-momentcapaciteit van een kolom",
+    "en": "Remaining first order moment capacity of a column"
+   },
+   "bron": "NEN-EN 1992-1-2 bijlage B, B.3.2(8), (9)",
+   "uitleg": {
+    "nl": "De uiterste momentcapaciteit bij N_Ed,fi verminderd met het tweede-orde-moment bij de bijbehorende kromming, vergeleken met het eerste-orde-moment bij brand; het tweede-orde-moment is hier N_Ed,fi maal de doorbuiging κ·l_0,fi²/c_κ met c_κ ≈ 10.",
+    "en": "The ultimate moment capacity at N_Ed,fi less the second order moment at the corresponding curvature, compared with the first order moment in fire; the second order moment is here N_Ed,fi times the deflection κ·l_0,fi²/c_κ with c_κ ≈ 10."
+   },
+   "code": "N_Ed,fi = 700 kN\nκ = 0.02/(1 m)\nl_0,fi = 3.0 m\nc_κ = 10\nM_Rd,fi = 75 kN*m\nM_0Ed,fi = 40 kN*m\nM_2,fi = N_Ed,fi*κ*l_0,fi^2/c_κ to kN*m\nM_0Rd,fi = M_Rd,fi - M_2,fi\nUC = M_0Ed,fi/M_0Rd,fi"
+  },
+  {
+   "id": "en1992-1-2-c-knik-kolom",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Knik van een kolom bij brand met de tabellen van bijlage C",
+    "en": "Column buckling in fire with the tables of annex C"
+   },
+   "bron": "NEN-EN 1992-1-2 bijlage C (1)-(3) (C.1)",
+   "uitleg": {
+    "nl": "Belastingsniveau en wapeningsverhouding om λ_fi,max uit de tabellen C.2 tot C.7 te halen, en de toets van de slankheid (ten hoogste 55); bijlage C is in Nederland normatief en geldt tot f_ck = 50 N/mm². Toets beide asrichtingen met h_as als maat in de knikrichting; b is de kleinste maat en alleen de wapening bij de twee uiterste randen telt mee.",
+    "en": "Load level and reinforcement ratio to take λ_fi,max from tables C.2 to C.7, and the check of the slenderness (at most 55); annex C is normative in the Netherlands and applies up to f_ck = 50 N/mm². Check both axes with h_as as the dimension in the buckling direction; b is the smaller dimension and only the reinforcement near the two outer faces counts."
+   },
+   "code": "b = 300 mm\nh_k = 300 mm\nh_as = 300 mm\nA_sc,e = 603 mm^2\nA_st,e = 603 mm^2\nf_cd = 20 N/mm^2\nf_yd = 435 N/mm^2\nα_cc = 1.0\nN_Ed,fi = 700 kN\nM_0Ed,fi = 14 kN*m\nl_0,fi = 2.0 m\nλ_fi,max = 30\nA_c = b*h_k\nF_s = 2*min(A_sc,e; A_st,e)*f_yd to kN\nω = F_s/(A_c*f_cd/α_cc)\nn_fi = N_Ed,fi/(A_c*f_cd/α_cc + F_s)', (C.1)'\ne_N = max(M_0Ed,fi/N_Ed,fi; h_as/30; 20 mm) to mm\nλ_fi = l_0,fi/(h_as/sqrt(12))\nUC = λ_fi/min(λ_fi,max; 55)"
+  },
+  {
+   "id": "en1992-1-2-d-3-sterkten-dwarskracht",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Sterkten voor dwarskracht en wringing bij brand",
+    "en": "Strengths for shear and torsion in fire"
+   },
+   "bron": "NEN-EN 1992-1-2 bijlage D, D.3(2), (3), (6), D.4",
+   "uitleg": {
+    "nl": "Druk- en treksterkte van het beton bij de zonemethode en de sterkte van de beugels bij de temperatuur in punt P, waarna de formules van NEN-EN 1992-1-1 op de gereduceerde doorsnede gelden; bij de 500 °C-isothermmethode zijn k_c en k_ct gelijk aan 1. Bijlage D is informatief en niet volledig getoetst.",
+    "en": "Compressive and tensile strength of the concrete with the zone method and the strength of the links at the temperature in point P, after which the formulas of NEN-EN 1992-1-1 apply to the reduced section; with the 500 °C isotherm method k_c and k_ct are 1. Annex D is informative and not fully verified."
+   },
+   "code": "f_ck = 30 N/mm^2\nf_ctk = 2.0 N/mm^2\nf_ywk = 500 N/mm^2\nγ_M,fi = 1.0\nk_c,M = 0.90\nk_ct,M = 0.80\nk_s,P = 0.70\nf_cd,fi = k_c,M*f_ck/γ_M,fi\nf_ctd,fi = k_ct,M*f_ctk/γ_M,fi\nf_sd,fi = k_s,P*f_ywk/γ_M,fi"
+  },
+  {
+   "id": "en1992-1-2-e-2-vrij-opgelegd",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Moment en momentweerstand van een vrij opgelegde balk of plaat bij brand",
+    "en": "Moment and moment resistance of a simply supported beam or slab in fire"
+   },
+   "bron": "NEN-EN 1992-1-2 bijlage E, E.2 (E.1), (E.2), (E.3)",
+   "uitleg": {
+    "nl": "Veldmoment uit de gelijkmatige belasting bij brand tegenover de weerstand uit de berekening bij normale temperatuur, met k_s bij de staaltemperatuur volgens figuur 5.1; A_s,prov/A_s,req telt mee tot 1,3. Bijlage E is in Nederland normatief.",
+    "en": "Span moment from the uniform load in fire against the resistance from the calculation at normal temperature, with k_s at the steel temperature according to figure 5.1; A_s,prov/A_s,req counts up to 1.3. Annex E is normative in the Netherlands."
+   },
+   "code": "w_Ed,fi = 18 kN/m\nl_eff = 6.0 m\nM_Ed = 140 kN*m\nA_s,req = 900 mm^2\nA_s,prov = 1005 mm^2\nγ_s = 1.15\nγ_s,fi = 1.0\nk_s = 0.60\nM_Ed,fi = w_Ed,fi*l_eff^2/8 to kN*m', (E.2)'\nM_Rd,fi = γ_s/γ_s,fi*k_s*M_Ed*min(A_s,prov/A_s,req; 1.3)', (E.3)'\nUC = M_Ed,fi/M_Rd,fi', (E.1)'"
+  },
+  {
+   "id": "en1992-1-2-e-3-steunpuntsmoment",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Momentweerstand bij een steunpunt van een doorgaande balk of plaat bij brand",
+    "en": "Moment resistance at a support of a continuous beam or slab in fire"
+   },
+   "bron": "NEN-EN 1992-1-2 bijlage E, E.3(4), (5) (E.4)",
+   "uitleg": {
+    "nl": "Weerstand waarbij de effectieve hoogte met de wapeningsafstand a afneemt; a volgt uit tabel 5.5 kolom 5 voor balken en tabel 5.8 kolom 3 voor platen. Is de bovenwapening warmer dan 350 °C, of voorspanstaal warmer dan 100 °C, dan geldt ook k_top uit figuur 5.1.",
+    "en": "Resistance in which the effective depth decreases with the axis distance a; a follows from table 5.5 column 5 for beams and table 5.8 column 3 for slabs. If the top reinforcement is hotter than 350 °C, or prestressing steel hotter than 100 °C, k_top from figure 5.1 applies as well."
+   },
+   "code": "M_Ed = 160 kN*m\nA_s,req = 1100 mm^2\nA_s,prov = 1257 mm^2\nγ_s = 1.15\nγ_s,fi = 1.0\nd = 450 mm\na = 35 mm\nk_top = 1.0\nM_Rd,fi = γ_s/γ_s,fi*M_Ed*min(A_s,prov/A_s,req; 1.3)*(d - a)/d*k_top to kN*m', (E.4)'"
+  },
+  {
+   "id": "en1992-1-2-e-3-evenwicht-doorgaand",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Evenwicht van een doorgaande overspanning bij brand",
+    "en": "Equilibrium of a continuous span in fire"
+   },
+   "bron": "NEN-EN 1992-1-2 bijlage E, E.3(3), figuur E.1",
+   "uitleg": {
+    "nl": "Veldmoment dat overblijft als de steunpunten M_1 en M_2 leveren, uit het evenwicht met een gelijkmatige belasting; dit moet binnen de veldweerstand volgens (E.3) blijven. Kies M_1 en M_2 ten hoogste gelijk aan de weerstand volgens (E.4).",
+    "en": "Span moment that remains if the supports provide M_1 and M_2, from equilibrium with a uniform load; it must stay within the span resistance according to (E.3). Choose M_1 and M_2 not larger than the resistance according to (E.4)."
+   },
+   "code": "w_Ed,fi = 25 kN/m\nl_eff = 7.0 m\nM_1 = 60 kN*m\nM_2 = 110 kN*m\nM_Rd,fi,veld = 85 kN*m\nM_0 = w_Ed,fi*l_eff^2/8 to kN*m\nM_veld = M_0 - (M_1 + M_2)/2 + (M_1 - M_2)^2/(16*M_0)\nUC = M_veld/M_Rd,fi,veld"
+  },
+  {
+   "id": "en1992-1-2-e-3-verankeringslengte",
+   "groep": "en1992",
+   "naam": {
+    "nl": "Verankeringslengte bij brand",
+    "en": "Anchorage length in fire"
+   },
+   "bron": "NEN-EN 1992-1-2 bijlage E, E.3(6) (E.5)",
+   "uitleg": {
+    "nl": "Vereiste verankeringslengte bij brand uit l_bd volgens NEN-EN 1992-1-1 en de partiële factoren; de staaf loopt vanaf het steunpunt ten minste deze lengte door voorbij het momentennulpunt bij brand.",
+    "en": "Required anchorage length in fire from l_bd according to NEN-EN 1992-1-1 and the partial factors; from the support the bar extends at least this length beyond the point of zero moment in fire."
+   },
+   "code": "l_bd = 600 mm\nγ_s = 1.15\nγ_s,fi = 1.0\nγ_c = 1.5\nγ_c,fi = 1.0\nl_bd,fi = γ_s/γ_s,fi*γ_c,fi/γ_c*l_bd', (E.5)'"
+  }
+ ]
+}
