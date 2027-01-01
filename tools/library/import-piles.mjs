@@ -1,6 +1,7 @@
 // Makes the piles beside those of the parts library, and the cold-formed sheet piles. Sizes come
 // from the product pages of a piling contractor and the catalogues of a steel manufacturer.
 //   node tools/library/import-piles.mjs
+import { readFileSync } from 'node:fs';
 import {
   B, BARS, CAGE, D, EXAMPLE, H, PILE, PLATE, ROUND, STRANDS, T, TOE, cage, disc, family, free, head, node, prestressed, size, source, standing, turnUp, type, upright, writeFamilies,
 } from './import-library-parts.mjs';
@@ -17,7 +18,8 @@ const REINFORCED = 'De wapeningskorf is een voorbeeld; de constructeur bepaalt d
 const bars = (d) => ({ n: d < 450 ? 5 : 6, ds: 16 });
 const CONCRETE = 'beton-c20-25';
 const DP = size('dp', 'd_p', 'Diameter paalpunt', 'Tip diameter');
-const HP = [['200 x 43', 200, 205, 9, 9, 54.1], ['220 x 57', 210, 225, 11, 11, 72.9], ['260 x 75', 249, 265, 12, 12, 95.5], ['305 x 110', 308, 311, 15.3, 15.4, 140], ['320 x 117', 311, 308, 16, 16, 150], ['360 x 152', 356, 376, 17.8, 17.9, 194], ['400 x 213', 368, 400, 24, 24, 271]];
+const HP_SOURCE = JSON.parse(readFileSync(new URL('./sources/arcelormittal/hp-piles.json', import.meta.url), 'utf8'));
+const HP = HP_SOURCE.piles;
 /** The fillet that brings the section to the area of the catalogue. */
 const fillet = (h, b, tw, tf, A) => Math.round(Math.sqrt((A * 100 - 2 * b * tf - (h - 2 * tf) * tw) / (4 - Math.PI)) * 10) / 10;
 
@@ -46,7 +48,7 @@ export const PILES = [
   pile('stalen-h-paal', ['Stalen H-paal', 'Steel H pile'], ['Gewalst breedflensprofiel met even dikke flenzen en lijf, als heipaal.', 'Rolled wide-flange section with flanges and web of equal thickness, as a driven pile.'], '17.21', 300, 'hp-305x110',
     [H, B, size('tw', 't_w', 'Lijfdikte', 'Web thickness'), size('tf', 't_f', 'Flensdikte', 'Flange thickness'), size('r', 'r', 'Afronding', 'Fillet radius'), ...PILE],
     [node('doorsnede', 'iShape', { h: 'h', b: 'b', tw: 'tw', tf: 'tf', r: 'r', r2: 0, slope: 0 }), standing('paal', 'doorsnede', TOE, 'L - hs', 'staal'), head('doorsnede', 'staal')],
-    HP.map(([name, h, b, tw, tf, A]) => type(`HP ${name}`, `HP ${name}`, { h, b, tw, tf, r: fillet(h, b, tw, tf, A) }, [`HP ${name}`, `HP${name.replaceAll(' ', '')}`], `hp-${name.replaceAll(' ', '')}`)), [STEEL], 'De afronding volgt uit de oppervlakte in de catalogus. Dit is een keuze uit de reeks.', 'staal'),
+    HP.map(([name, h, b, tw, tf, A]) => type(`HP ${name}`, `HP ${name}`, { h, b, tw, tf, r: fillet(h, b, tw, tf, A) }, [`HP ${name}`, `HP${name.replaceAll(' ', '')}`], `hp-${name.replaceAll(' ', '')}`)), [STEEL, { name: HP_SOURCE.source, url: HP_SOURCE.url, consulted: HP_SOURCE.consulted, use: 'De maten en de oppervlakte per profiel' }], 'De afronding volgt uit de oppervlakte.', 'staal'),
   pile('micropaal', ['Micropaal', 'Micropile'], ['Dunne paal van een doorgaande draadstaaf in een groutlichaam, met een plaat en moer in de fundering.', 'Slender pile of a continuously threaded bar in a grout body, with a plate and nut in the foundation.'], '17.12', 350, 'd50',
     [size('ds', 'd_s', 'Diameter staaf', 'Bar diameter'), size('sw', 's_w', 'Sleutelwijdte moer', 'Width across flats'), size('m', 'm', 'Hoogte moer', 'Nut height'), size('bp', 'b_p', 'Breedte plaat', 'Plate width'), size('tp', 't_p', 'Dikte plaat', 'Plate thickness'), free('dg', 'd_g', 'Diameter groutlichaam', 'Grout body diameter', 200, 80), free('L', 'L', 'Paallengte', 'Pile length', 3000, 500), free('hk', 'h_k', 'Staaf in de fundering', 'Bar in the foundation', 400, 100)],
     [turnUp('grout', [['-L', 0], ['-L + 100', 0], ['-L + 100', 'ds/2'], [0, 'ds/2'], [0, 'dg/2'], ['-L', 'dg/2']], 'mortel-cement'), disc('staafdoorsnede', 'ds'), standing('staaf', 'staafdoorsnede', '-L + 100', 'L - 100 + hk', 'betonstaal-b500', { ifc: 'IfcReinforcingBar' }),

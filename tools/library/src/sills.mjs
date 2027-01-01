@@ -52,3 +52,44 @@ export function endPlate({ A, hv, ha, slope, t }, over = 10) {
   const tan = Math.tan(rad(slope)); const corner = A * tan - t / Math.cos(rad(slope));
   return [[-A, -hv - corner], [0, 0], [0, ha], [-A, over - corner]].map(([y, z]) => [round(y), round(z), 0]);
 }
+
+/**
+ * A folded cap on a wall `bm` wide, t thick: a deep left side of `left` with a return, a top, and a right
+ * side of `front`. `lean` turns the right side out by 20 degrees, `rim` puts a raised edge at the left,
+ * `slope` lets the top fall to the right, `ridge` makes a roof of two slopes and `round` a half-round
+ * left edge. The top of the wall is z = 0 and the wall stands in the middle under y = 0.
+ */
+export function copingOutline({ t, return: back, front, extra, left, bm, lean, rim, slope = 0, ridge = 0, round: bent }) {
+  const width = bm + extra;
+  // The left side hangs 30 mm in front of the wall, or as the drawing of the half-round one says.
+  const x0 = -bm / 2 - (bent ? 60 : 30);
+  const x1 = x0 + width;
+  // The middle line of the sheet, from the left return to the right one.
+  const fall = (x) => (ridge ? -Math.abs(x - (x0 + x1) / 2) * Math.tan(rad(ridge)) : -(x - x0) * Math.tan(rad(slope)));
+  const level = 12; // room for the clips between the wall and the cap
+  const lift = level - Math.min(...[-bm / 2, bm / 2].map(fall)) - t / 2 + t;
+  const z = (x) => fall(x) + lift;
+  const [a, b] = [x0 + t / 2, x1 - t / 2];
+  const line = [];
+  if (bent) {
+    const r = left / 2 - t / 2; const c = [a + r, z(a) - r];
+    line.push([x0 + 45, c[1] - r]); for (let k = 0; k <= 12; k += 1) { const g = -Math.PI / 2 - (Math.PI * k) / 12; line.push([c[0] + r * Math.cos(g), c[1] + r * Math.sin(g)]); }
+  } else {
+    const high = z(a) + (rim ? left - front : 0); const foot = z(a) + t / 2 - front + t / 2;
+    line.push([x0 + back, foot], [a, foot], [a, high]);
+    if (rim) line.push([a + 1.4 * (left - front), z(a + 1.4 * (left - front))]);
+  }
+  if (ridge) line.push([(x0 + x1) / 2, z((x0 + x1) / 2)]);
+  line.push([b, z(b)]);
+  const g = lean ? rad(20) : 0; const down = front - t;
+  const foot = [b + down * Math.sin(g), z(b) - down * Math.cos(g)];
+  line.push(foot, [foot[0] - (back - t / 2) * Math.cos(g), foot[1] - (back - t / 2) * Math.sin(g)]);
+  // The sheet: the line moved half its thickness to either side, with mitred corners.
+  const side = (s) => line.map((p, i) => {
+    const way = (q, w) => { const l = Math.hypot(w[0] - q[0], w[1] - q[1]); return [(w[0] - q[0]) / l, (w[1] - q[1]) / l]; };
+    const u = i ? way(line[i - 1], p) : way(p, line[1]); const v = i < line.length - 1 ? way(p, line[i + 1]) : u;
+    const n = [-(u[1] + v[1]), u[0] + v[0]]; const scale = 2 / (n[0] ** 2 + n[1] ** 2);
+    return [round(p[0] + (s * t * n[0] * scale) / 2), round(p[1] + (s * t * n[1] * scale) / 2), 0];
+  });
+  return [...side(-1), ...side(1).reverse()];
+}

@@ -1,27 +1,30 @@
 {
- "note": "Sizes from the dimensioned drawings per article of Roval Aluminium and from its brochure on sills of July 2025. A = depth, hv = height of the front, ha = height of the upstand from the outer corner, lip = return under the front, slope in degrees. The drawings give no thickness: t and tr are measured from them, and so is everything listed under measured.",
+ "note": "Sizes from the dimensioned drawings per article of Roval Aluminium and from its brochure on sills of July 2025. A = depth, hv = height of the front, ha = height of the upstand from the outer corner, lip = return under the front, slope in degrees. The thickness t comes from the CAD drawing of Roval with all sills; what is listed under measured is read from the drawings, as is the thickness tr of a ribbed upstand.",
  "maker": "Roval",
  "source": "Roval Aluminium, brochure Waterslagen en lekdorpels en tekeningen per artikel",
  "url": "https://www.roval.nl/waterslagen",
  "consulted": "2026-12-31",
  "series": {
-  "barok": { "slope": 5, "hv": 35, "ha": 20, "lip": 10, "t": 1.7, "longest": 6000, "articles": { "305110": 110, "305130": 130, "305150": 150, "305170": 170, "305190": 190, "305210": 210, "305230": 230, "305250": 250, "305270": 270, "305320": 320 } },
-  "rococo": { "slope": 15, "hv": 35, "ha": 20, "lip": 10, "t": 1.6, "longest": 6000, "articles": { "410055": 55, "410075": 75, "410090": 90, "410110": 110, "410130": 130, "410150": 150, "410170": 170, "410190": 190 } },
-  "primaire": { "slope": 15, "hv": 15, "ha": 20, "lip": 0, "t": 2.1, "longest": 6000, "articles": { "152040": 40, "152050": 50, "153060": 60, "153070": 70, "153080": 80, "153090": 90, "153100": 100, "153120": 120, "153140": 140 }, "special": { "152040": { "slope": 10, "hv": 10, "ha": 15 }, "152050": { "slope": 10, "hv": 10, "ha": 15 } } }
+  "barok": { "slope": 5, "hv": 35, "ha": 20, "lip": 10, "t": 1.8, "longest": 6000, "articles": { "305110": 110, "305130": 130, "305150": 150, "305170": 170, "305190": 190, "305210": 210, "305230": 230, "305250": 250, "305270": 270, "305320": 320 } },
+  "rococo": { "slope": 15, "hv": 35, "ha": 20, "lip": 10, "t": 1.5, "longest": 6000, "articles": { "410055": 55, "410075": 75, "410090": 90, "410110": 110, "410130": 130, "410150": 150, "410170": 170, "410190": 190 } },
+  "primaire": { "slope": 15, "hv": 15, "ha": 20, "lip": 0, "t": 2.2, "longest": 6000, "articles": { "152040": 40, "152050": 50, "153060": 60, "153070": 70, "153080": 80, "153090": 90, "153100": 100, "153120": 120, "153140": 140 }, "special": { "152040": { "slope": 10, "hv": 10, "ha": 15 }, "152050": { "slope": 10, "hv": 10, "ha": 15 } } }
  },
  "drips": [
-  { "article": "157265", "A": 15, "hv": 4, "ha": 9, "slope": 20, "t": 2.2, "tr": 2.5, "measured": ["hv", "slope"] },
-  { "article": "157673", "A": 20, "hv": 4, "ha": 10, "slope": 20, "t": 2.2, "tr": 2.5, "measured": ["hv", "slope"] },
-  { "article": "157674", "A": 25, "hv": 4, "ha": 10, "slope": 20, "t": 2.2, "tr": 2.5, "measured": ["hv", "slope"] },
-  { "article": "157675", "A": 35, "hv": 7, "ha": 20, "below": 5.8, "slope": 20, "t": 2.2, "tr": 2.5, "measured": ["hv", "slope", "below"] },
-  { "article": "164440", "A": 26, "hv": 5, "ha": 12.5, "slope": 15, "t": 1.7, "measured": ["slope"] },
-  { "article": "157687", "A": 18, "hv": 20, "ha": 13, "slope": 5, "t": 1.7, "tr": 2.5, "measured": ["slope"] },
-  { "article": "157688", "A": 22, "hv": 20, "ha": 22, "below": 8.3, "slope": 30, "t": 1.7, "measured": ["slope", "below"] },
-  { "article": "157679", "A": 34, "hv": 22, "ha": 30, "slope": 15, "t": 1.8, "hook": 9, "measured": ["slope"] },
-  { "article": "157680", "A": 38, "hv": 25, "ha": 30, "slope": 15, "t": 2.3, "measured": ["slope"] },
-  { "article": "157682", "A": 43, "hv": 20, "ha": 35, "slope": 15, "t": 2.3, "foot": 3, "measured": ["slope"] },
-  { "article": "157395", "A": 22, "hv": 18.3, "ha": 16, "slope": 30, "t": 1.7, "double": [3.2, 9], "measured": ["hv", "slope", "double"] },
-  { "article": "157250", "A": 30, "hv": 4.2, "ha": 19, "slope": 25, "t": 1.7, "measured": ["hv", "slope", "outline"],
+  { "article": "157265", "A": 15, "hv": 4, "ha": 9, "slope": 20, "t": 2, "tr": 2.5, "measured": ["hv", "slope"] },
+  { "article": "157673", "A": 20, "hv": 4, "ha": 10, "slope": 20, "t": 2, "tr": 2.5, "measured": ["hv", "slope"] },
+  { "article": "157674", "A": 25, "hv": 4, "ha": 10, "slope": 20, "t": 2, "tr": 2.5, "measured": ["hv", "slope"] },
+  { "article": "157675", "A": 35, "hv": 7, "ha": 20, "below": 5.8, "slope": 20, "t": 2, "tr": 2.5, "measured": ["hv", "slope", "below"] },
+  { "article": "164440", "A": 26, "hv": 5, "ha": 12.5, "slope": 15, "t": 1.5, "measured": ["slope"] },
+  { "article": "157687", "A": 18, "hv": 20, "ha": 13, "slope": 5, "t": 1.5, "tr": 2.5, "measured": ["slope"] },
+  { "article": "157688", "A": 22, "hv": 20, "ha": 22, "below": 8.3, "slope": 30, "t": 1.5, "measured": ["slope", "below"] },
+  { "article": "157679", "A": 34, "hv": 22, "ha": 30, "slope": 15, "t": 1.5, "hook": 9, "measured": ["slope"] },
+  { "article": "157680", "A": 38, "hv": 25, "ha": 30, "slope": 15, "t": 2, "measured": ["slope"] },
+  { "article": "157682", "A": 43, "hv": 20, "ha": 35, "slope": 15, "t": 2, "foot": 3, "measured": ["slope"] },
+  { "article": "157395", "A": 22, "hv": 18.3, "ha": 16, "slope": 30, "t": 1.5, "double": [3, 9], "measured": ["hv", "slope", "double"] },
+  { "article": "157250", "A": 30, "hv": 4.2, "ha": 19, "slope": 25, "t": 1.5, "measured": ["hv", "slope", "outline"],
     "outline": [[0, 0], [1.8, 0], [2.2, 1.2], [3.6, 2.4], [22.7, 11.6], [24.4, 11.1], [24.4, 6.6], [25.3, 6], [26.1, 6.6], [26.1, 12.6], [30, 23.2], [30, 25], [28.9, 25], [26.1, 16.6], [24.8, 14.7], [23.4, 14], [3.6, 4.6], [1.4, 3.3], [0.4, 1.8]] }
- ]
+ ],
+ "copings": { "t": 2, "return": 15, "front": 50, "source": "Roval Aluminium, CAD-tekening Muurafdekkingen",
+  "types": { "A": { "extra": 50, "left": 70, "lean": true, "rim": true }, "B": { "extra": 60, "left": 70, "rim": true }, "C": { "extra": 50, "left": 50, "lean": true }, "D": { "extra": 60, "left": 50 },
+   "E": { "extra": 50, "left": 50, "lean": true, "slope": 2 }, "F": { "extra": 60, "left": 50, "slope": 2 }, "G": { "extra": 60, "left": 50, "ridge": 5 }, "H": { "extra": 90, "left": 60, "round": true } } }
 }

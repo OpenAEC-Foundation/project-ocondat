@@ -13,7 +13,7 @@ const T = (nl, en) => [{ language: 'nl', text: nl }, { language: 'en', text: en 
 const ALU = 'metaal-aluminium';
 const slope = { name: 'helling', symbol: 'α', kind: 'number', unit: 'deg', role: 'fixed', names: T('Helling', 'Slope') };
 const SIZES = [size('A', 'A', 'Diepte', 'Depth'), size('hv', 'h_v', 'Hoogte voorkant', 'Height of the front'), size('ha', 'h_a', 'Hoogte opstand', 'Height of the upstand'), slope, size('t', 't', 'Dikte', 'Thickness')];
-const THICK = 'Roval geeft de dikte niet op; zij is uit de tekening gemeten.';
+const THICK = 'De dikte komt uit de CAD-tekening van Roval.';
 
 /** The articles of a series, each with all its sizes. */
 export const rowsOf = (key) => { const { articles, special = {}, longest, ...shared } = ROVAL.series[key]; return Object.entries(articles).map(([article, A]) => ({ article, A, ...shared, ...special[article] })); };
@@ -43,6 +43,6 @@ export const FAMILIES = tidy([
   sill('primaire', 'Primaire', 'Aluminium waterslag met een lage, rechte voorkant, met een helling van 10 of 15 graden.', 'Aluminium sill with a low, straight front, with a slope of 10 or 15 degrees.', '153100', 'De maten 40 en 50 hebben een helling van 10 graden en een voorkant van 10 mm, de andere 15 graden en 15 mm.', false),
   family('lekdorpel-roval', ['Lekdorpel, Roval', 'Drip profile, Roval'], ['Smal aluminium profiel onder een raam of deur dat het water over de dorpel naar buiten leidt.', 'Narrow aluminium profile below a window or door that leads the water out over the sill.'],
     ROVAL.drips.map((row) => type(row, `Lekdorpel Roval ${row.article}, ${row.A} mm`, `Drip profile Roval ${row.article}, ${row.A} mm`, [`lekdorpel ${row.A}`, 'lekprofiel', 'druipprofiel', 'waterslag'], false)), '157680',
-    `${THICK} Een maat die niet op de tekening staat, zoals de helling, is ook gemeten. De ribbels op de achterkant van sommige profielen zijn niet getekend.`, 6000, false),
+    `${THICK} Een maat die niet op de tekening staat, zoals de helling, is gemeten. De ribbels op de achterkant van sommige profielen zijn niet getekend.`, 6000, false),
 ]);
 if (process.argv[1]?.replaceAll('\\', '/').endsWith('import-roval.mjs')) writeFamilies(FAMILIES);

@@ -318,7 +318,7 @@ const united = (p) => (['number', 'integer'].includes(p.kind) && p.unit === unde
 const reasoned = (c) => (c.system === 'NL-SfB 2005' && !c.code && !c.reason ? { ...c, reason: 'Hangt af van de plaats van het onderdeel in het gebouw.' } : c);
 /** Colours of parts as red, green, blue and, if wanted, how much they shine; all from 0 to 1. */
 const finishes = (colours) => Object.entries(colours).map(([part, [r, g, b, shine, render]]) => ({ part, colour: [r, g, b], ...(shine === undefined ? {} : { shine }), ...(render ? { render } : {}) }));
-export function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types: own, sources, note: said, colours, formulas = [], constraints = [], loadChart, motion = movementOf(id) }) {
+export function documentOf({ id, name, text, folder, category, material, lod, preview, classification, parameters, nodes, types: own, sources, note: said, colours, historic = false, formulas = [], constraints = [], loadChart, motion = movementOf(id) }) {
   const types = ranged(id, own);
   const note = types.length > own.length ? [said, 'De andere maten zijn een eigen maatreeks.'].filter(Boolean).join(' ') : said;
   const path = `/library/nl/${folder}/${id}`;
@@ -331,7 +331,7 @@ export function documentOf({ id, name, text, folder, category, material, lod, pr
       children: Object.fromEntries(types.map((t) => [t.id, `${path}/types/${t.id}`])),
       attributes: {
         'openaec::label': name[0],
-        'openaec::library::family': { id: `nl-${id}`, version: VERSION, status: 'proof', category: kindOf(id, category), region: 'NL', license: 'CC-BY-4.0', licenseStatus: 'final', lod, ...(material ? { material } : {}), preview },
+        'openaec::library::family': { id: `nl-${id}`, version: VERSION, status: 'proof', category: kindOf(id, category), region: 'NL', license: 'CC-BY-4.0', licenseStatus: 'final', lod, ...(material ? { material } : {}), preview, ...(historic ? { historic: true } : {}) },
         'openaec::library::names': T(...name),
         'openaec::library::descriptions': T(...text),
         // The code of the Dutch CAD standard for civil works, where the whole family has one.
