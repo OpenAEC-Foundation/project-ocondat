@@ -8,9 +8,11 @@ import { evaluate, references } from './src/formula.mjs';
 import { SCHEMA_ID, header, serialize } from './src/ifcx.mjs';
 import { DETAIL_SCHEMA_ID, build as buildLayers } from './import-layers.mjs';
 import { compose, readDetail } from './src/detail.mjs';
+import { withHeat } from './details-heat.mjs';
 import { rowHouses } from './details-row-houses.mjs';
 import { placeOf } from './housing-places.mjs';
 import { halls } from './details-halls.mjs';
+import { hospital } from './details-hospital.mjs';
 import { APART, renovation } from './details-renovation.mjs';
 import { apartments } from './details-apartments.mjs';
 import { CATNIC } from './layers-openings.mjs';
@@ -69,7 +71,7 @@ const rails = (x, ...ys) => ys.map((y) => flat('cladding', 'gevelregel/28x59', x
 const zone = (side, x0, y0, x1, y1, r) => ({ side, x0, y0, x1, y1, resistance: typeof r === 'number' ? { side: r, up: r, down: r } : r });
 const AIR = { side: 0.13, up: 0.1, down: 0.17 };
 /** What a build-up is for: the side heat goes, and whether an Rc is asked of it. */
-const USE = { dak: 'roof', 'hellend-dak': 'roof', galerijvloer: 'outside', vloerrand: 'band', 'begane-grondvloer': 'ground', verdiepingsvloer: 'inner-floor', 'woningscheidende-wand': 'inner-wall', trappenhuiswand: 'inner-wall', voorzetwand: 'inner-wall' };
+const USE = { dak: 'roof', 'hellend-dak': 'roof', galerijvloer: 'outside', vloerrand: 'band', 'begane-grondvloer': 'ground', verdiepingsvloer: 'inner-floor', 'woningscheidende-wand': 'inner-wall', trappenhuiswand: 'inner-wall', voorzetwand: 'inner-wall', binnenwand: 'inner-wall', 'dubbele-wand': 'inner-wall' };
 const line = (id, names, from, to) => ({ id, names: T(...names), use: USE[id] ?? 'facade', from, to });
 const WALL = ['Gevel', 'Facade'];
 const VENTILATED = ['De gevelbekleding met geventileerde spouw telt niet mee in de warmteberekening.', 'The cladding with its ventilated cavity is left out of the heat calculation.'];
@@ -254,7 +256,7 @@ const tie = (x, y, rotation, { L = 300, disc = 215 } = {}) => { const [dx, dy] =
 const edgeBeyond = (y) => [beyond('cladding', 'zetwerk/dakrandkap-190x60', 'left', 'x', 0, y, 895)];
 const EDGE_BEYOND = ['De lijnen achter de doorsnede zijn de dakrand langs de volgende zijde van het dak.', 'The lines behind the section are the roof edge along the next side of the roof.'];
 /** Outside air below such a head, on to the right edge. */
-const below = (x, top, right) => [zone('outside', x + 51, 0, x + 114, top - 153, 0.04), zone('outside', x + 114, 0, right, top + 4, 0.04), zone('outside', x + 104, top - 10, x + 114, top + 4, 0.04)];
+const below = (x, top, right) => [zone('outside', x + 51, 0, x + 114, top - 153, 0.04), zone('outside', x + 114, 0, right, top + 5, 0.04), zone('outside', x + 104, top - 10, x + 114, top + 5, 0.04)];
 /** A window sill on the CLT upstand, with its glass up to the top edge. */
 const sill = (top) => [flat('frame', 'kozijnhout/onderdorpel-67x114', 842, 920), up('glass', 'isolatieglas/hr-plus-plus-24', 869, 989, top - 989), up('frame', 'houten-deel/17x21', 848, 987)];
 /** Storey floor of CLT with a low CLT upstand below the window. */
@@ -410,7 +412,8 @@ const PARAMETERS = [
   { name: 'paaltype', names: T('Paaltype', 'Pile type'), default: 0, choices: [{ value: 0, names: T('vierkant, prefab', 'square, precast') }, { value: 1, names: T('rond, prefab', 'round, precast') }] },
   { name: 'paalmaat', names: T('Paalmaat', 'Pile size'), default: 290, unit: 'mm', choices: [[220, 0], [250, 0], [290, 0], [320, 0], [300, 1], [400, 1]].map(([value, round]) => ({ value, names: round ? T(`\u00d8${value} mm`, `\u00d8${value} mm`) : T(`${value} x ${value} mm`, `${value} x ${value} mm`), when: `paaltype == ${round}` })) },
   { name: 'bekisting', names: T('Bekisting van de balk', 'Formwork of the beam'), default: 0, choices: [{ value: 0, names: T('geen, traditioneel', 'none, traditional') }, { value: 1, names: T('PS-kist, 80 mm', 'EPS formwork, 80 mm'), when: 'fundering == 1' }] },
-  ...[['stuclaag', 'Stuclaag', 'Plaster'], ['designplint', 'Designplint', 'Design skirting'], ['rollaag', 'Rollaag onderin de gevel', 'Soldier course at the foot'], ['stootvoegen', 'Open stootvoegen', 'Open head joints'], ['plafond', 'Vrijhangend plafond', 'Suspended ceiling'], ['folie_binnen', 'Folie binnen', 'Foil inside'], ['folie_buiten', 'Folie buiten', 'Foil outside'], ['tape', 'Luchtdichte tape', 'Airtight tape'], ['gevelbekleding', 'Gevelbekleding', 'Cladding'], ['ankers', 'Hoekankers', 'Angle brackets'], ['schroeven', 'Schroeven', 'Screws'], ['wapening', 'Wapening', 'Reinforcement']].map(([name, nl, en]) => ({ name, names: T(nl, en), default: 1, choices: YES })),
+  ...[['stuclaag', 'Stuclaag', 'Plaster'], ['designplint', 'Designplint', 'Design skirting'], ['rollaag', 'Rollaag onderin de gevel', 'Soldier course at the foot'], ['stootvoegen', 'Open stootvoegen', 'Open head joints'], ['plafond', 'Vrijhangend plafond', 'Suspended ceiling'], ['folie_binnen', 'Folie binnen', 'Foil inside'], ['folie_buiten', 'Folie buiten', 'Foil outside'], ['tape', 'Luchtdichte tape', 'Airtight tape'], ['gevelbekleding', 'Gevelbekleding', 'Cladding'], ['ankers', 'Hoekankers', 'Angle brackets'], ['schroeven', 'Schroeven', 'Screws'], ['wapening', 'Wapening', 'Reinforcement'], ['tegelwerk', 'Tegelwerk', 'Tiles']].map(([name, nl, en]) => ({ name, names: T(nl, en), default: 1, choices: YES })),
+  { name: 'brandwerend', names: T('Uitvoering', 'Version'), default: 0, choices: [{ value: 0, names: T('zonder brandeis', 'no fire requirement') }, { value: 1, names: T('brandwerend, 30 minuten', 'fire-resisting, 30 minutes') }] },
 ];
 /** Layers that can be made thicker; a detail names the sizes it offers, the first one being its own. */
 const THICKNESS = { gevelisolatie: ['Isolatie in de gevel', 'Insulation in the facade'], spouwisolatie: ['Isolatie in de spouw', 'Insulation in the cavity'], vloerisolatie: ['Isolatie onder de vloer', 'Insulation below the floor'], dakisolatie: ['Isolatie op het dak', 'Insulation on the roof'], dekvloer: ['Dekvloer', 'Screed'], split: ['Splitlaag', 'Grit layer'], vloer: ['Dikte van de vloer', 'Thickness of the slab'], wand: ['Dikte per blad', 'Thickness of each leaf'], spouw: ['Spouw tussen de bladen', 'Cavity between the leaves'] };
@@ -629,10 +632,12 @@ function follow({ stretch = [], choices, lifted, floors }, made, rows, behind, d
       }
       move(`sizes.${i}.at`, s.along === 'x' ? 'y' : 'x', s.at); s.stops.forEach((v, k) => move(`sizes.${i}.stops.${k}`, s.along, v)); });
     if (!heat) return;
-    heat.cuts.forEach((c, i) => move(`heat.cuts.${i}.at`, axisOf(c.edge), c.at));
+    const point = (at, v) => v.forEach((q, k) => move(`${at}.${k}`, 'xy'[k], q));
+    heat.cuts.forEach((c, i) => (c.from ? point(`heat.cuts.${i}.from`, c.from) : move(`heat.cuts.${i}.at`, axisOf(c.edge), c.at)));
     heat.zones.forEach((z, i) => ['x0', 'y0', 'x1', 'y1'].forEach((key) => put(own, `heat.zones.${i}.${key}`, z[key], [...beyondAt(key[0], key[0] === 'y' ? lift(z.x0, z[key]) : z[key]), ...(z.deep && key === 'y0' ? [`if(${SHALLOW}, -500, 0)`] : [])])));
     heat.flanks.forEach((f, i) => {
-      for (const key of ['inner', 'outer']) if (f[key] !== undefined) move(`heat.flanks.${i}.${key}`, axisOf(f.edge), f[key]);
+      for (const key of ['innerAt', 'outerAt']) if (f[key]) point(`heat.flanks.${i}.${key}`, f[key]);
+      for (const key of ['inner', 'outer', 'nta', 'to']) if (f[key] !== undefined) move(`heat.flanks.${i}.${key}`, axisOf(f.edge), f[key]);
       if (f.ground) put(own, `heat.flanks.${i}.ground.wall`, f.ground.wall, stretch.filter((s) => s.axis === 'x').map((s) => delta(s.by)));
     });
     (heat.nta?.reveals ?? []).forEach((r, i) => move(`heat.nta.reveals.${i}.at`, plane === 'horizontal' ? 'x' : 'y', r.at));
@@ -1052,6 +1057,7 @@ const DETAILS = [
   ...renovation({ flat, up, cores, beyond, line, level, OVER, UNDER, PEIL }),
   ...restoration({ flat, up, beyond, line, level, OVER, screw, DOWN }),
   ...halls({ flat, up, beyond, line, level, OVER, UNDER, PEIL }),
+  ...hospital({ flat, up, line, level, OVER, UNDER, PEIL }),
   ...apartments({ flat, up, cores, tape, tie, line, zone, level, OVER, UNDER, PEIL, RAW, AIR, BEAM, SLAB, footing, cageSizes, beyond, reveal, ANCHORED, DOOR, NOTES: { NIBS, FORMWORK, REBAR } }),
 ]
   // The older apartment details are the ones without a place of their own.
@@ -1149,13 +1155,13 @@ function gripsOf(parameter, rows, parameters) {
 }
 
 function detail(whole) {
-  const given = whole.made ? whole : withFloors(whole);
+  const given = whole.made ? whole : withFloors(withHeat(whole));
   // First as it stands, to see where its parts lie; then with what follows from its thicknesses.
   if (given.choices && !given.made) return detail({ ...given, made: compose(readDetail(JSON.parse(write({ ...given, stretch: [], made: null }).document)).source, byPath) });
   return write(given);
 }
 
-function write({ made, floors, choices = {}, stretch, shell, beam, own: mine, bearing = false, least, id, number, place, systems, roof, facade, breaks, plane = 'vertical', scale = 5, subject, names, text, frame, parts, behind = [], demolished, buildUps, levels, junctions, heat, notes, sizes, lifted, datumAt, source: from }) {
+function write({ made, floors, defaults = {}, choices = {}, stretch, shell, beam, own: mine, bearing = false, least, id, number, place, systems, roof, facade, breaks, plane = 'vertical', scale = 5, subject, names, text, frame, parts, behind = [], demolished, buildUps, levels, junctions, heat, notes, sizes, lifted, datumAt, source: from }) {
   const path = `${HOME}/${id}`;
   const counts = {};
   const rows = parts.map((p) => {
@@ -1185,7 +1191,7 @@ function write({ made, floors, choices = {}, stretch, shell, beam, own: mine, be
   if (floors) for (const p of materials.vloerisolatie ?? []) for (const c of p.choices) if (c.value !== p.default) c.when = and(c.when, 'grondvloer == 0');
   if (sorts.length && choices.vloer) materials.vloer = [{ ...sizeOf(['vloer', choices.vloer]) }].map((p) => ({ ...p, choices: p.choices.map((c) => (c.value === 320 ? { ...c, when: 'vloersoort != 2' } : c)) }));
   const extras = [...(shells.binnenblad ?? []), ...glass, ...lintelOf(rows), ...(beam ? beamOf({ choices, floors, ...beam, wall: Boolean(choices.wanddikte && shell?.cast), grown: (stretch ?? []).filter((s) => s.axis === 'x' && s.by !== 'balkpeil' && s.at < (beam.right ?? Infinity) && s.at > 0).map((s) => `(${s.by} - ${choices[s.by][0]})`) }) : [])];
-  const parameters = [...PARAMETERS.slice(0, 4).map((p) => (p.name === 'overspanning' ? { ...p, default: bearing ? 0 : 1 } : p)), ...(floors ? [FLOORS] : []), ...(shells.binnenblad ?? []), ...sorts, ...Object.entries(choices).sort(([a], [b]) => (b === 'wanddikte') - (a === 'wanddikte')).flatMap((c) => materials[c[0]] ?? [sizeOf(c)]), ...extras.filter((p) => !(shells.binnenblad ?? []).includes(p)), ...PARAMETERS.slice(4)];
+  const parameters = [...PARAMETERS.slice(0, 4).map((p) => (p.name === 'overspanning' ? { ...p, default: bearing ? 0 : 1 } : p)), ...(floors ? [FLOORS] : []), ...(shells.binnenblad ?? []), ...sorts, ...Object.entries(choices).sort(([a], [b]) => (b === 'wanddikte') - (a === 'wanddikte')).flatMap((c) => materials[c[0]] ?? [sizeOf(c)]), ...extras.filter((p) => !(shells.binnenblad ?? []).includes(p)), ...PARAMETERS.slice(4)].map((p) => (p.name in defaults ? { ...p, default: defaults[p.name] } : p));
   const framed = rows.some((r) => r.ref === 'spouwlat/vuren-46');
   for (const p of parameters) if (p.name === 'negge') p.range = WINDOW.range(framed);
   const named = new Set([...rows, ...beyondRows].flatMap((r) => [...(r.when ? references(r.when) : []), ...(r.formulas ?? []).flatMap((f) => references(f.expression))]));
@@ -1195,7 +1201,7 @@ function write({ made, floors, choices = {}, stretch, shell, beam, own: mine, be
   /** The path of a type that is worked out from the choices. */
   const pathBy = (typeBy) => { const [folder, ...rest] = typeBy.split('/'); return `${families.get(folder).path}/types/${rest.join('/')}`; };
   // The window is solved apart: its glass, bead and frame.
-  const alone = heat?.alone ? { alone: { components: rows.filter((r) => ['glass', 'frame'].includes(r.group) && r.ref !== 'kozijnhout/stelkozijn-61x60').map((r) => r.id) } } : {};
+  const alone = heat?.alone ? { alone: { components: rows.filter((r) => (Array.isArray(heat.alone) ? heat.alone.some((k) => `${r.group}/${r.ref}`.startsWith(k)) : ['glass', 'frame'].includes(r.group)) && r.ref !== 'kozijnhout/stelkozijn-61x60').map((r) => r.id) } } : {};
   // The size is that of the reference window in EN 14351-1.
   // Its frame is one of the window sections: a sliding door, roof window or rooflight has values of its maker.
   const window = rows.some((r) => r.group === 'glass') && rows.some((r) => /^kozijnhout\/(stijl|onderdorpel|bovendorpel)-/.test(r.ref)) ? { window: { width: 1230, height: 1480, glazing: 'hr-plusplus-glas', ...(glass.length ? { glazings: ['hr-plusplus-glas', 'hr-plusplusplus-glas'] } : {}), spacer: 'kunststof', joints: ['beglazing', 'aansluiting'] } } : {};
@@ -1211,7 +1217,7 @@ function write({ made, floors, choices = {}, stretch, shell, beam, own: mine, be
         'openaec::library::names': T(...names),
         'openaec::library::descriptions': T(...text),
         'openaec::library::provenance': mine
-          ? { source: `Eigen principedetails voor ${id.startsWith('appartement-') ? 'appartementen in kalkzandsteen en beton' : { V: 'verbouw', H: 'hallenbouw', R: 'restauratie' }[number[0]] ?? 'seriematige woningbouw'}`, rights: 'own', note: `Opgezet uit onderdelen van de bibliotheek, met gangbare maten.${from ? ` ${from}` : ''}` }
+          ? { source: `Eigen principedetails voor ${id.startsWith('appartement-') ? 'appartementen in kalkzandsteen en beton' : { V: 'verbouw', H: 'hallenbouw', R: 'restauratie', Z: 'ziekenhuizen' }[number[0]] ?? 'seriematige woningbouw'}`, rights: 'own', note: `Opgezet uit onderdelen van de bibliotheek, met gangbare maten.${from ? ` ${from}` : ''}` }
           : { source: 'Principedetails van 3BM voor appartementen in CLT en HSB', rights: 'own', note: 'Opnieuw opgezet uit onderdelen van de bibliotheek; maten afgerond op hele millimeters.' },
         'openaec::detail': { id, version: VERSION, status: 'proof', subject, plane, license: 'CC-BY-4.0', number, ...(place ? { place, systems } : {}), ...(roof ? { roof } : {}), ...(facade ? { facade } : {}), scale, frame, breaks, buildUps, ...(own.length ? { parameters: own } : {}), ...(formulas.length ? { formulas } : {}), ...(sizes ? { sizes: sizes.map(({ free, ...s }) => s) } : {}), ...(junctions ? { junctions } : {}), ...window, ...(levels ? { levels } : {}), ...(datumAt ? { datumAt } : {}), ...(demolished ? { demolished } : {}), ...(heat ? { heat: { ...heat, zones: heat.zones.map(({ deep: _, ...z }) => z), ...alone } } : {}), notes: [...notes, ...(materials.spouwisolatie || materials.dakisolatie?.[0].choices.length > 3 ? [MAKERS] : [])].map((n) => T(...n)) },
       },

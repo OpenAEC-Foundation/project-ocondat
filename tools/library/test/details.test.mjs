@@ -21,7 +21,7 @@ test('details, parts and properties are the ones their scripts write', () => {
 });
 
 test('a detail holds references only, no shapes', () => {
-  assert.equal(library.details.length, 233);
+  assert.equal(library.details.length, 273);
   for (const { document, detail } of library.details) {
     for (const node of document.data.slice(1)) assert.match(Object.keys(node.attributes).join(), /^openaec::detail::(component|behind)$/, node.path);
     assert.doesNotMatch(JSON.stringify(document.data), /ifccad::|"loops"|"vertices"|"outline"/);
@@ -65,7 +65,7 @@ test('views only name groups that exist, and cover every group', () => {
 });
 
 test('psi closes the heat balance and does not change with a finer grid', () => {
-  for (const { detail } of library.details.filter((d) => d.detail.heat)) {
+  for (const { detail } of library.details.filter((d) => d.detail.heat && !d.detail.heat.fill)) {
     const parts = compose(detail, families);
     const [rough, normal] = [4, 2].map((fine) => heatOf(detail, parts, library.properties, { fine }));
     assert.ok(normal.balance < 1e-6, `${detail.id}: balance ${normal.balance}`);

@@ -44,3 +44,26 @@ test('ISO 10211 case 2: metal through insulation', () => {
   close(Math.abs(r.flow[0]), 9.5, 0.1, 'flow');
   for (const [name, x, y, wanted, only] of [['A', 0, 0, 7.1], ['B', 500, 0, 0.8], ['C', 0, 6, 7.9], ['D', 15, 6, 6.3], ['E', 500, 6, 0.8], ['F', 0, 11, 16.4, aluminium], ['G', 15, 11, 16.3, aluminium], ['H', 0, 47.5, 16.8], ['I', 500, 47.5, 18.3]]) close(at(r, x, -y, only), wanted, 0.1, name);
 });
+
+test('a roof at a slope gives the heat flow of the hand calculation', () => {
+  for (const degrees of [6, 40, 55]) {
+    const [c, s] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
+    const at = (u, v) => [u * c - v * s, u * s + v * c];
+    const layer = (v0, v1, conductivity) => ({ loops: [[at(0, v0), at(1500, v0), at(1500, v1), at(0, v1)]], conductivity });
+    const air = ([x, y], temperature, resistance) => ({ x0: x - 3, y0: y - 3, x1: x + 3, y1: y + 3, temperature, resistance });
+    const r = solve({
+      parts: [layer(0, 12.5, 0.25), layer(12.5, 197.5, 0.035), layer(197.5, 206.5, 0.13)], fill: true,
+      zones: [air(at(750, -40), 20, { side: 0.13, up: 0.1, down: 0.17 }), air(at(750, 260), 0, 0.04)],
+      ends: [{ from: at(1500, 0), along: [c, s], extend: 0 }, { from: at(0, 0), along: [-c, -s], extend: 0 }],
+    });
+    close(r.flow[0] / 30, 1 / (0.1 + 0.05 + 0.185 / 0.035 + 0.009 / 0.13 + 0.04), 0.0005, `U at ${degrees} degrees`);
+  }
+});
+
+test('air fills the room up to the parts, still in a gap and in a closed cavity', () => {
+  const zones = [{ x0: 0, y0: -40, x1: 20, y1: -20, temperature: 20, resistance: 0.13 }, { x0: 0, y0: 340, x1: 20, y1: 360, temperature: 0, resistance: 0.04 }];
+  const flow = (gap) => solve({ parts: [{ loops: rect(0, 0, 500, 100), conductivity: 0.5 }, { loops: rect(0, 100 + gap, 500, 200 + gap), conductivity: 0.5 }], zones, fill: true }).flow[0] / 20 / 0.5;
+  close(flow(0), 1 / (0.13 + 0.4 + 0.04), 1e-6, 'no gap');
+  close(flow(5), 1 / (0.13 + 0.4 + 0.04 + 0.005 / 0.044), 1e-6, 'a gap of 5 mm');
+  close(flow(50), 1 / (0.13 + 0.4 + 0.04 + 1 / 5.37), 1e-6, 'a cavity of 50 mm');
+});
